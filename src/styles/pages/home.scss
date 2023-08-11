@@ -1,0 +1,32 @@
+.home__show-all-button {
+  width: px(156);
+  margin: 0 auto;
+}
+
+.home__subscribe-button {
+  width: px(183);
+  margin: 0 auto;
+}
+
+.home__ad {
+  background: #e8f2ff;
+  padding: px(10) 0;
+
+  &--1 & {
+    &__image {
+      height: px(65);
+    }
+  }
+
+  &--2 & {
+    &__image {
+      height: px(130);
+    }
+  }
+}
+
+.home__ad-image {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}

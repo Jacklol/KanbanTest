@@ -1,0 +1,81 @@
+h1 {
+  font-size: px(32);
+  line-height: px(32);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: px(20);
+  line-height: px(26);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  font-weight: 300;
+}
+
+h3 {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+h4 {
+  font-style: normal;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+p,
+a {
+  font-style: normal;
+  font-weight: 300;
+  font-size: px(20);
+  line-height: px(25);
+  margin: 0;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+a a:link {
+  color: var(--white);
+}
+
+div {
+  font-style: normal;
+  font-weight: 300;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.text-center {
+  text-align: center;
+}
+
+strong {
+  font-weight: 400;
+}

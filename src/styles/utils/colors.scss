@@ -1,0 +1,9 @@
+@each $color, $hex in $colors {
+  .text-#{'' + $color} {
+    color: var(--#{'' + $color});
+  }
+
+  .bg-#{'' + $color} {
+    background-color: var(--#{'' + $color});
+  }
+}

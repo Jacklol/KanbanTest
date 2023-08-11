@@ -1,0 +1,239 @@
+@each $space in $spaces {
+  // positives
+  .m-#{$space} {
+    margin: px(#{$space});
+  }
+
+  .mx-#{$space} {
+    margin-left: px(#{$space});
+    margin-right: px(#{$space});
+  }
+
+  .my-#{$space} {
+    margin-top: px(#{$space});
+    margin-bottom: px(#{$space});
+  }
+
+  .px-#{$space} {
+    padding-left: px(#{$space});
+    padding-right: px(#{$space});
+  }
+
+  .py-#{$space} {
+    padding-top: px(#{$space});
+    padding-bottom: px(#{$space});
+  }
+
+  .p-#{$space} {
+    padding: px(#{$space});
+  }
+
+  @each $side in $sides {
+    .m#{str-slice($side, 0, 1)}-#{$space} {
+      margin-#{$side}: px(#{$space});
+    }
+
+    .p#{str-slice($side, 0, 1)}-#{$space} {
+      padding-#{$side}: px(#{$space});
+    }
+  }
+
+  // negatives
+  .-m-#{$space} {
+    margin: -px(#{$space});
+  }
+
+  .-mx-#{$space} {
+    margin-left: -px(#{$space});
+    margin-right: -px(#{$space});
+  }
+
+  .-my-#{$space} {
+    margin-top: -px(#{$space});
+    margin-bottom: -px(#{$space});
+  }
+
+  .-px-#{$space} {
+    padding-left: -px(#{$space});
+    padding-right: -px(#{$space});
+  }
+
+  .-py-#{$space} {
+    padding-top: -px(#{$space});
+    padding-bottom: -px(#{$space});
+  }
+
+  .-p-#{$space} {
+    padding: -px(#{$space});
+  }
+
+  @each $side in $sides {
+    .-m#{str-slice($side, 0, 1)}-#{$space} {
+      margin-#{$side}: -px(#{$space});
+    }
+
+    .-p#{str-slice($side, 0, 1)}-#{$space} {
+      padding-#{$side}: -px(#{$space});
+    }
+  }
+}
+
+// auto
+.m-auto {
+  margin: auto;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.my-auto {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.px-auto {
+  padding-left: auto;
+  padding-right: auto;
+}
+
+.py-auto {
+  padding-top: auto;
+  padding-bottom: auto;
+}
+
+.p-auto {
+  padding: auto;
+}
+
+@each $side in $sides {
+  .m#{str-slice($side, 0, 1)}-auto {
+    margin-#{$side}: auto;
+  }
+
+  .p#{str-slice($side, 0, 1)}-auto {
+    padding-#{$side}: auto;
+  }
+}
+
+// importants
+
+@each $space in $spaces {
+  // positives
+  .im-#{$space} {
+    margin: px(#{$space}) !important;
+  }
+
+  .imx-#{$space} {
+    margin-left: px(#{$space}) !important;
+    margin-right: px(#{$space}) !important;
+  }
+
+  .imy-#{$space} {
+    margin-top: px(#{$space}) !important;
+    margin-bottom: px(#{$space}) !important;
+  }
+
+  .ipx-#{$space} {
+    padding-left: px(#{$space}) !important;
+    padding-right: px(#{$space}) !important;
+  }
+
+  .ipy-#{$space} {
+    padding-top: px(#{$space}) !important;
+    padding-bottom: px(#{$space}) !important;
+  }
+
+  .ip-#{$space} {
+    padding: px(#{$space}) !important;
+  }
+
+  @each $side in $sides {
+    .im#{str-slice($side, 0, 1)}-#{$space} {
+      margin-#{$side}: px(#{$space}) !important;
+    }
+
+    .ip#{str-slice($side, 0, 1)}-#{$space} {
+      padding-#{$side}: px(#{$space}) !important;
+    }
+  }
+
+  // negatives
+  .i-m-#{$space} {
+    margin: -px(#{$space}) !important;
+  }
+
+  .i-mx-#{$space} {
+    margin-left: -px(#{$space}) !important;
+    margin-right: -px(#{$space}) !important;
+  }
+
+  .i-my-#{$space} {
+    margin-top: -px(#{$space}) !important;
+    margin-bottom: -px(#{$space}) !important;
+  }
+
+  .i-px-#{$space} {
+    padding-left: -px(#{$space}) !important;
+    padding-right: -px(#{$space}) !important;
+  }
+
+  .i-py-#{$space} {
+    padding-top: -px(#{$space}) !important;
+    padding-bottom: -px(#{$space}) !important;
+  }
+
+  .i-p-#{$space} {
+    padding: -px(#{$space}) !important;
+  }
+
+  @each $side in $sides {
+    .i-m#{str-slice($side, 0, 1)}-#{$space} {
+      margin-#{$side}: -px(#{$space}) !important;
+    }
+
+    .i-p#{str-slice($side, 0, 1)}-#{$space} {
+      padding-#{$side}: -px(#{$space}) !important;
+    }
+  }
+}
+
+// auto
+.im-auto {
+  margin: auto !important;
+}
+
+.imx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.imy-auto {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+.ipx-auto {
+  padding-left: auto !important;
+  padding-right: auto !important;
+}
+
+.ipy-auto {
+  padding-top: auto !important;
+  padding-bottom: auto !important;
+}
+
+.ip-auto {
+  padding: auto !important;
+}
+
+@each $side in $sides {
+  .im#{str-slice($side, 0, 1)}-auto {
+    margin-#{$side}: auto !important;
+  }
+
+  .ip#{str-slice($side, 0, 1)}-auto {
+    padding-#{$side}: auto !important;
+  }
+}

@@ -1,0 +1,47 @@
+.row {
+  display: flex;
+  flex-direction: row;
+  margin-left: px(-5);
+  margin-right: px(-5);
+}
+
+.col {
+  padding-left: px(5);
+  padding-right: px(5);
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-reverse {
+  flex-direction: row-reverse;
+}
+
+.flex-column-reverse {
+  flex-direction: column-reverse;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+@each $value in $justifies {
+  .justify-#{$value} {
+    justify-content: $value;
+  }
+}
+
+@each $value in $aligns {
+  .items-#{$value} {
+    align-items: $value;
+  }
+}

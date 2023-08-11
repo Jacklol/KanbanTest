@@ -1,0 +1,14 @@
+@each $size, $value in $sizes {
+  .w-#{'' + $size} {
+    width: $value;
+  }
+
+  .h-#{'' + $size} {
+    height: $value;
+  }
+}
+
+.container {
+  padding: 0 px($container-padding);
+  margin: 0 auto;
+}
