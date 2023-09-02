@@ -1,0 +1,32 @@
+.search {
+    padding: px(0) px(15);
+    &-input {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: px(40);
+        border: px(1) solid #000;
+        margin-top: px(20);
+        & > svg {
+            margin-left: px(15);
+            width: px(17.02);
+            height: px(17.02);
+        }
+        & > input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            outline: 0;
+            border: 0;
+            padding: px(7) px(15) px(7) px(42);
+            font-size: px(20);
+            line-height: px(26);
+            color: #00000080;
+        }
+    }
+}

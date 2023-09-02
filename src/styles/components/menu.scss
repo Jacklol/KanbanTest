@@ -20,7 +20,7 @@
             background: transparent;
         }
         &::-webkit-scrollbar-thumb {
-            background: #0a84fe;
+            background: rgba(0, 0, 0, 0.16);
             border-radius: px(2);
         }
         &::-webkit-scrollbar-thumb:hover {

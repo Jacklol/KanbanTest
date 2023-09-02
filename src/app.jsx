@@ -65,7 +65,7 @@ export const App = () => {
     }
 
     const [showFilter, setShowFilter] = useState(false)
-    const [showSearch, setShowSearch] = useState(false)
+    const [showSearch, setShowSearch] = useState(true)
 
     return (
         <>

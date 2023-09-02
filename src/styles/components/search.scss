@@ -14,17 +14,39 @@
         max-width: 768px;
         width: 100%;
         height: px(4);
+        &-overflow {
+            height: calc(100vh - px(24));
+            overflow-y: auto;
+            &::-webkit-scrollbar {
+                width: px(3);
+            }
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            &::-webkit-scrollbar-thumb {
+                background: rgba(0, 0, 0, 0.16);
+                border-radius: px(2);
+            }
+            &::-webkit-scrollbar-thumb:hover {
+                background: #087bef;
+            }
+        }
         .close-popup-line {
+            width: 100%;
+            height: px(10);
+            position: relative;
+            z-index: 32;
+            background-color: #fff;
+            padding-top: px(10);
             & svg {
                 position: absolute;
-                top: 0;
+                bottom: 0;
                 left: 50%;
                 z-index: 32;
                 width: px(30);
                 height: px(4);
                 z-index: 32;
                 transform: translateX(-50%);
-                margin-top: px(10);
             }
         }
     }

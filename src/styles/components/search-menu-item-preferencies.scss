@@ -1,0 +1,51 @@
+.search-menu-item-preferencies {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 768px;
+    height: 100vh;
+    background-color: #fff;
+    z-index: 32;
+    &-overflow {
+        height: calc(100vh - px(15));
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+            width: px(3);
+        }
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.16);
+            border-radius: px(2);
+        }
+        &::-webkit-scrollbar-thumb:hover {
+            background: #087bef;
+        }
+    }
+    &-container {
+        padding: px(79) px(15) px(0) px(15);
+        & > h2 {
+            font-size: px(32);
+            line-height: px(43);
+            padding-bottom: px(18);
+        }
+    }
+    &-inputs {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: px(10);
+    }
+    &-close {
+        position: absolute;
+        top: px(19);
+        right: px(15);
+        svg {
+            width: px(17);
+            height: px(17);
+        }
+    }
+}
