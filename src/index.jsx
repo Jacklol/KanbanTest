@@ -1,11 +1,12 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.scss';
-import { App } from './app';
+import React from "react"
+import ReactDOM from "react-dom/client"
+import "./index.scss"
+import { App } from "./app"
 
-const root = ReactDOM.createRoot(document.querySelector('body'));
+const appContainer = document.querySelector("body")
+const root = ReactDOM.createRoot(appContainer)
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+    <React.StrictMode>
+        <App />
+    </React.StrictMode>
+)

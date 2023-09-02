@@ -1,0 +1,44 @@
+.map-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 30;
+    background-color: #fff;
+    .return-button-fixed {
+        gap: px(10);
+        position: fixed;
+        left: px(15);
+        top: px(5);
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - px(15));
+        height: px(1);
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        z-index: 20;
+    }
+    @media (min-width: 768px) {
+        .return-button-fixed {
+            position: fixed;
+            width: 100%;
+            max-width: 738px;
+            left: px(15);
+            top: px(5);
+            left: 50%;
+            transform: translateX(-50%);
+            height: px(1);
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+    }
+    // & .rounded-button-container {
+    //     display: flex;
+    //     align-items: flex-start;
+    //     justify-content: flex-start;
+    //     z-index: 31;
+    // }
+}

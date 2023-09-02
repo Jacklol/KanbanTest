@@ -1,0 +1,8 @@
+.filters {
+    &-container {
+        max-width: 768px;
+        top: 0;
+        left: 50%;
+        transform: translateY(-50%);
+    }
+}

@@ -1,9 +1,73 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+ul[class],
+ol[class] {
+  padding: 0;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+ul[class],
+ol[class] {
+  list-style: none;
+}
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+article > * + * {
+  margin-top: 1em;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 h1 {
   font-size: px(32);
   line-height: px(32);
   text-align: center;
-  margin: 0;
-  padding: 0;
+  font-weight: 300;
+}
+h2.h1 {
+  font-size: px(32);
+  line-height: px(32);
+  text-align: center;
   font-weight: 300;
 }
 
@@ -11,23 +75,21 @@ h2 {
   font-size: px(20);
   line-height: px(26);
   text-align: center;
-  margin: 0;
-  padding: 0;
   font-weight: 300;
 }
 
 h3 {
   font-style: normal;
   font-weight: 600;
-  font-size: 30px;
-  line-height: 36px;
+  font-size: px(30);
+  line-height: px(36);
 }
 
 h4 {
   font-style: normal;
   font-weight: 300;
-  font-size: 20px;
-  line-height: 24px;
+  font-size: px(20);
+  line-height: px(24);
 }
 
 p,
@@ -36,7 +98,6 @@ a {
   font-weight: 300;
   font-size: px(20);
   line-height: px(25);
-  margin: 0;
 }
 
 a {
@@ -51,8 +112,8 @@ a a:link {
 div {
   font-style: normal;
   font-weight: 300;
-  font-size: 10px;
-  line-height: 12px;
+  font-size: px(10);
+  line-height: px(12);
 }
 
 .uppercase {
