@@ -1,8 +1,33 @@
 .slider {
   &__image {
-    height: px(290);
     width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+}
+.home_page-hero {
+  position: relative;
+  max-height: px(290);
+  & .swiper-pagination-bullets {
+    position: absolute;
+    bottom: px(10);
+    gap: px(5);
+    display: flex;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
+    & .swiper-pagination-bullet {
+      display: flex;
+      width: px(10);
+      height: px(10);
+      border-radius: 100%;
+      background-color: #fff;
+      transition: all 0.3s;
+      &-active {
+        transition: all 0.3s;
+        background-color: #39ca1c;
+      }
+    }
   }
 }

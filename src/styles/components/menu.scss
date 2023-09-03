@@ -1,0 +1,178 @@
+.menu {
+    position: absolute;
+    top: px(60);
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url("../../assets/images/menu__bg.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 100;
+    &__overflow-scroll {
+        width: 100%;
+        height: calc(100vh - px(60));
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+            width: px(3);
+        }
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: #0a84fe;
+            border-radius: px(2);
+        }
+        &::-webkit-scrollbar-thumb:hover {
+            background: #087bef;
+        }
+    }
+    &__item {
+        position: absolute;
+        background-color: #fff;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        &-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+    }
+    &__container {
+        position: relative;
+        & > div {
+            &:nth-child(1) {
+                width: px(109);
+                height: px(109);
+                top: px(10);
+                left: px(22);
+            }
+            &:nth-child(2) {
+                width: px(76);
+                height: px(76);
+                top: px(35);
+                left: px(133);
+                svg {
+                    width: px(28.21);
+                    height: px(28.21);
+                }
+            }
+            &:nth-child(3) {
+                width: px(88);
+                height: px(88);
+                top: px(32);
+                right: px(21);
+                svg {
+                    width: px(27.5);
+                    height: px(26.23);
+                }
+            }
+            &:nth-child(4) {
+                width: px(90);
+                height: px(90);
+                top: px(121);
+                left: px(26);
+                svg {
+                    width: px(18.51);
+                    height: px(23.87);
+                }
+                p {
+                    font-size: px(15);
+                    line-height: px(20);
+                }
+            }
+            &:nth-child(5) {
+                width: px(86);
+                height: px(86);
+                top: px(113);
+                left: px(118);
+                p {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    font-size: px(15);
+                    line-height: px(20);
+                }
+            }
+            &:nth-child(6) {
+                width: px(100);
+                height: px(100);
+                top: px(122);
+                right: px(14);
+                p {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    font-size: px(15);
+                    line-height: px(20);
+                }
+            }
+            &:nth-child(7) {
+                width: px(77);
+                height: px(77);
+                top: px(213);
+                left: px(18);
+            }
+            &:nth-child(8) {
+                width: px(93);
+                height: px(93);
+                top: px(201);
+                left: px(97);
+                p {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    font-size: px(15);
+                    line-height: px(20);
+                }
+            }
+            &:nth-child(9) {
+                width: px(109);
+                height: px(109);
+                top: px(224);
+                right: px(19);
+                background-color: #0d0c4f;
+                svg {
+                    width: px(51.92);
+                    height: px(61.41);
+                }
+            }
+            &:nth-child(10) {
+                width: px(88);
+                height: px(88);
+                top: px(283);
+                left: px(52);
+                svg {
+                    width: px(24.5);
+                    height: px(31);
+                }
+            }
+            &:nth-child(11) {
+                width: px(64);
+                height: px(64);
+                top: px(298);
+                right: px(114);
+                svg {
+                    width: px(24.71);
+                    height: px(29.65);
+                }
+            }
+            &:nth-child(12) {
+                width: px(40);
+                height: px(40);
+                top: px(331);
+                right: px(29);
+                svg {
+                    width: px(28);
+                    height: px(6);
+                }
+            }
+        }
+    }
+}

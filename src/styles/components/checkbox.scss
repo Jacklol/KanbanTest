@@ -1,3 +1,42 @@
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
 .checkbox {
-  
+    &-input {
+        display: none;
+    }
+    &-custom {
+        min-width: px(31);
+        min-height: px(31);
+        border: px(1) solid #3f3f3f;
+        background-color: white;
+        border-radius: 50%;
+        margin-right: px(10);
+        position: relative;
+    }
+    &-input:checked + &-custom:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: px(17);
+        min-height: px(17);
+        background-color: #0a84fe;
+        border-radius: 50%;
+    }
+    &-input:checked ~ .checkbox-label-text {
+        color: #0a84fe;
+    }
+    &-label {
+        &-text {
+            font-size: px(15);
+            line-height: px(20);
+            color: #000;
+        }
+    }
 }
