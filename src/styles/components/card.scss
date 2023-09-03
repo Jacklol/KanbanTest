@@ -41,4 +41,14 @@
     font-size: px(15);
     line-height: px(15);
   }
+
+  &--outlined {
+    border: px(2) solid #0a84fe;
+    height: px(306);
+
+    .card__address-wrapper {
+      padding: px(4);
+      padding-bottom: px(10);
+    }
+  }
 }
