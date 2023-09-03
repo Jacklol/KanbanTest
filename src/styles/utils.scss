@@ -5,3 +5,19 @@
 @import 'utils/grid';
 @import 'utils/spacing';
 @import 'utils/boundaries';
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.sticky {
+  position: sticky;
+}

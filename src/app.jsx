@@ -32,7 +32,7 @@ import { ScrollUpToTopArrow } from "./components/scroll-up-to-top"
 import { MapButton } from "./components/map-btn"
 import SettingsButton from "./components/settings-button"
 // import FavoriteButton from "./components/favorite-button"
-import { Map } from "./components/map"
+import { YandexMap } from "./components/yandex-map"
 
 export const App = () => {
     const handleScrollToTop = () => {
@@ -268,7 +268,7 @@ export const App = () => {
                     <SettingsButton />
                     <MapButton setMapOpen={setMapOpen} />
                 </div>
-                {isMapOpen && <Map setMapOpen={setMapOpen} />}
+                {isMapOpen && <YandexMap setMapOpen={setMapOpen} />}
             </div>
         </>
     )
