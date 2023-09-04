@@ -36,7 +36,7 @@ export const SearchMenuItemGamesSvg = () => {
                     transform='translate(3.406 11.725) rotate(13)'
                     fill='none'
                     stroke='#000'
-                    stroke-width='4'
+                    strokeWidth='4'
                 >
                     <rect
                         id='fill'
@@ -48,7 +48,7 @@ export const SearchMenuItemGamesSvg = () => {
                     <path
                         d='M0,2h1.5167797803878784M2,0v15.143181800842285M1.5167797803878784,13.143181800842285h-1.5167797803878784M-0.4832202196121216,15.143181800842285v-15.143181800842285'
                         fill='none'
-                        clip-path='url(#clip)'
+                        clipPath='url(#clip)'
                     />
                 </g>
                 <g
@@ -57,7 +57,7 @@ export const SearchMenuItemGamesSvg = () => {
                     transform='translate(17.12 9.357) rotate(90)'
                     fill='none'
                     stroke='#000'
-                    stroke-width='4'
+                    strokeWidth='4'
                 >
                     <rect
                         id='fill-2'
@@ -69,7 +69,7 @@ export const SearchMenuItemGamesSvg = () => {
                     <path
                         d='M0,2h1.5167793035507202M2,0v16.25090980529785M1.5167793035507202,14.250909805297852h-1.5167793035507202M-0.4832206964492798,16.25090980529785v-16.25090980529785'
                         fill='none'
-                        clip-path='url(#clip-2)'
+                        clipPath='url(#clip-2)'
                     />
                 </g>
                 <g
@@ -78,7 +78,7 @@ export const SearchMenuItemGamesSvg = () => {
                     transform='matrix(-0.978, 0.208, -0.208, -0.978, 24.128, 26.532)'
                     fill='none'
                     stroke='#000'
-                    stroke-width='2'
+                    strokeWidth='2'
                 >
                     <rect
                         id='fill-3'
@@ -90,7 +90,7 @@ export const SearchMenuItemGamesSvg = () => {
                     <path
                         d='M0,1h1.5167797803878784M1,0v21.262266159057617M1.5167797803878784,20.262266159057617h-1.5167797803878784M0.5167797803878784,21.262266159057617v-21.262266159057617'
                         fill='none'
-                        clip-path='url(#clip-3)'
+                        clipPath='url(#clip-3)'
                     />
                 </g>
                 <g
@@ -99,7 +99,7 @@ export const SearchMenuItemGamesSvg = () => {
                     transform='matrix(-0.875, -0.485, 0.485, -0.875, 19.524, 6.669)'
                     fill='none'
                     stroke='#000'
-                    stroke-width='4'
+                    strokeWidth='4'
                 >
                     <rect
                         id='fill-4'
@@ -111,7 +111,7 @@ export const SearchMenuItemGamesSvg = () => {
                     <path
                         d='M0,2h1.5167794227600098M2,0v6.784725666046143M1.5167794227600098,4.784725666046143h-1.5167794227600098M-0.48322057723999023,6.784725666046143v-6.784725666046143'
                         fill='none'
-                        clip-path='url(#clip-4)'
+                        clipPath='url(#clip-4)'
                     />
                 </g>
             </g>
