@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: flex-start;
     &.border-bottom {
-        border-bottom: px(1) solid rgba(0, 0, 0, 0.16);
+        border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
     }
     svg {
         &:nth-child(1) {
