@@ -8,7 +8,11 @@ import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
 import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
 import { SearchMenuItemFilter } from "./search-menu-item-filter"
 
-export const SearchMenu = ({ setPreferenciesOpen }) => {
+export const SearchMenu = ({
+    setPreferenciesOpen,
+    gamesOpen,
+    setGamesOpen,
+}) => {
     const [selectedItem, setSelectedItem] = useState(null)
     const [searchMenuOpen, setSearchMenuOpen] = useState(false)
     const searchMenuItems = [
@@ -24,6 +28,7 @@ export const SearchMenu = ({ setPreferenciesOpen }) => {
             title: "Игра. Отдых. Услуги",
             popupTitle: "Игра. Отдых. Услуги",
             border: true,
+            games: true,
         },
         {
             svg: <SearchMenuItemEducationSvg />,
@@ -69,6 +74,8 @@ export const SearchMenu = ({ setPreferenciesOpen }) => {
                 <SearchMenuItemFilter
                     selectedItem={selectedItem}
                     setSearchMenuOpen={setSearchMenuOpen}
+                    gamesOpen={gamesOpen}
+                    setGamesOpen={setGamesOpen}
                 />
             )}
         </div>

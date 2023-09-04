@@ -55,7 +55,11 @@ export const Search = ({ setShowSearch }) => {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                     />
-                    <SearchMenu setPreferenciesOpen={setPreferenciesOpen} />
+                    <SearchMenu
+                        setPreferenciesOpen={setPreferenciesOpen}
+                        gamesOpen={gamesOpen}
+                        setGamesOpen={setGamesOpen}
+                    />
                 </div>
             </div>
             {preferensiesOpen && (

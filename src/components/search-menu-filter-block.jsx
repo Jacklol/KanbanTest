@@ -10,6 +10,11 @@ export const SearchMenuFilterBlock = () => {
             </div>
             <div className='search-menu-filter-block-bottom'>
                 <SearchMenuFilterBlockItem />
+                <SearchMenuFilterBlockItem />
+                <SearchMenuFilterBlockItem />
+                <SearchMenuFilterBlockItem />
+                <SearchMenuFilterBlockItem />
+                <SearchMenuFilterBlockItem />
             </div>
         </div>
     )
