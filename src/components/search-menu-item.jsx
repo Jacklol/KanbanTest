@@ -5,23 +5,20 @@ export const SearchMenuItem = ({
     title,
     border,
     strong,
-    setPreferenciesOpen,
+    setPreferencesOpen,
     handleMenuItemClick,
     index,
 }) => {
     const handleSearchMenuItemClick = () => {
-        if (setPreferenciesOpen) {
-            setPreferenciesOpen(true)
+        if (setPreferencesOpen) {
+            setPreferencesOpen(true)
         } else if (handleMenuItemClick) {
             handleMenuItemClick(index)
         }
     }
     return (
-        <div
-            className={`search-menu-item${border ? " border-bottom" : ""}`}
-            onClick={handleSearchMenuItemClick}
-        >
-            {svg}
+        <div className='search-menu-item' onClick={handleSearchMenuItemClick}>
+            <img src={`${svg}`} />
             <h3 className={`search-menu-item-title${strong ? " strong" : ""}`}>
                 {typeof title === "object"
                     ? `${title.country} / ${title.currency}`

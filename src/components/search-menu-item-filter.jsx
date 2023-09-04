@@ -7,15 +7,7 @@ export const SearchMenuItemFilter = ({
     selectedItem,
     setSearchMenuOpen,
     gamesOpen,
-    setGamesOpen,
 }) => {
-    useEffect(() => {
-        if (selectedItem.games) {
-            setGamesOpen(true)
-        } else {
-            setGamesOpen(false)
-        }
-    }, [selectedItem.games])
     return (
         <div className='search-menu-item-filter-container'>
             <div
@@ -45,8 +37,6 @@ export const SearchMenuItemFilter = ({
                     <div className='search-menu-item-filter-horiz-slider'></div>
                     {gamesOpen && (
                         <div className='search-menu-item-filter-games'>
-                            <SearchMenuFilterBlockGame />
-                            <SearchMenuFilterBlockGame />
                             <SearchMenuFilterBlockGame />
                             <SearchMenuFilterBlockGame />
                         </div>

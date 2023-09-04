@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from "react"
 import { Select } from "./select"
-import { SearchMenuItemPreferenciesOption } from "./search-menu-item-preferencies-option"
+import { SearchMenuItemPreferencesOption } from "./search-menu-item-preferences-option"
 
-export const SearchMenuItemPreferenciesSelect = ({
+export const SearchMenuItemPreferencesSelect = ({
     title,
     value,
     arrowDown,
     options,
+    onSelect,
 }) => {
     const [isOpen, setIsOpen] = useState(false)
     const [showScroll, setShowScroll] = useState(false)
-    const [optionStates, setOptionStates] = useState(
-        options.map(() => false) // Создаем массив состояний для каждой опции, изначально все закрыты
-    )
+    const [optionStates, setOptionStates] = useState(options.map(() => false))
+    const [selectedOption, setSelectedOption] = useState(value)
 
     useEffect(() => {
         if (options.length > 2) {
@@ -25,16 +25,20 @@ export const SearchMenuItemPreferenciesSelect = ({
     const handleOptionClick = (index) => {
         const newOptionStates = optionStates.map((_, i) => i === index)
         setOptionStates(newOptionStates)
+        const selectedValue = options[index]
+        setSelectedOption(selectedValue)
+        setIsOpen(false)
+        onSelect(selectedValue)
     }
 
     return (
         <Select
-            className='search-menu-item-preferencies-select'
+            className='search-menu-item-preferences-select'
             onClick={() => setIsOpen(!isOpen)}
         >
-            <div className='search-menu-item-preferencies-select-container'>
+            <div className='search-menu-item-preferences-select-container'>
                 {title && <p>{title}</p>}
-                {value && <h3>{value}</h3>}
+                {selectedOption ? <h3>{selectedOption}</h3> : <h3>{value}</h3>}
                 {arrowDown && (
                     <svg
                         xmlns='http://www.w3.org/2000/svg'
@@ -63,12 +67,12 @@ export const SearchMenuItemPreferenciesSelect = ({
             </div>
             {isOpen && (
                 <div
-                    className={`search-menu-item-preferencies-options-overflow ${
+                    className={`search-menu-item-preferences-options-overflow ${
                         showScroll ? "scroll" : ""
                     }`}
                 >
                     {options.map((option, index) => (
-                        <SearchMenuItemPreferenciesOption
+                        <SearchMenuItemPreferencesOption
                             key={index}
                             option={option}
                             isOpen={optionStates[index]}

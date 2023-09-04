@@ -1,7 +1,8 @@
-import React from "react"
+import React, { useState } from "react"
 import { SearchMenuFilterBlockItem } from "./search-menu-filter-block-item"
 
 export const SearchMenuFilterBlock = () => {
+    const [filterItemActive, setFilterItemActive] = useState(false)
     return (
         <div className='search-menu-filter-block'>
             <div className='search-menu-filter-block-top'>

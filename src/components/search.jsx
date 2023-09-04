@@ -1,43 +1,110 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
 import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
-import SearchMenuItemPreferencies from "./search-menu-item-preferencies"
+import { SearchMenuItemPreferences } from "./search-menu-item-preferences"
 import RoundedReturn from "./rounded-return"
-import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games"
-import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education"
-import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
-import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
 
 export const Search = ({ setShowSearch }) => {
-    const [preferensiesOpen, setPreferenciesOpen] = useState(false)
-    const [gamesOpen, setGamesOpen] = useState(false)
-    const [educationOpen, setEducationOpen] = useState(false)
-    const [tourOpen, setTourOpen] = useState(false)
-    const [tournamentOpen, setTournamentOpen] = useState(false)
+    const [preferencesOpen, setPreferencesOpen] = useState(false)
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
+    const [discountTypes, setDiscountTypes] = useState([])
+    const [disciplineTypes, setDisciplineTypes] = useState([])
+    const [tournamentTypes, setTournamentTypes] = useState([])
+    const [participantTypes, setParticipantTypes] = useState([])
+    const [standingTypes, setStandingTypes] = useState([])
+    const [directionTypes, setDirectionTypes] = useState([])
+    const [ballTypes, setBallTypes] = useState([])
+    const [servicesType, setServicesType] = useState([])
+    useEffect(() => {
+        const fetchDiscountType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/discount-type`
+            )
+            const result = await request.json()
+            setDiscountTypes(result)
+        }
+        fetchDiscountType()
+        const fetchDisciplineType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/discipline-type`
+            )
+            const result = await request.json()
+            setDisciplineTypes(result)
+        }
+        fetchDisciplineType()
+        const fetchTournamentType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/tournament-type`
+            )
+            const result = await request.json()
+            setTournamentTypes(result)
+        }
+        fetchTournamentType()
+        const fetchParticipantType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/participant-type`
+            )
+            const result = await request.json()
+            setParticipantTypes(result)
+        }
+        fetchParticipantType()
+        const fetchStandingType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/standing-type`
+            )
+            const result = await request.json()
+            setStandingTypes(result)
+        }
+        fetchStandingType()
+        const fetchDirectionType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/direction-type`
+            )
+            const result = await request.json()
+            setDirectionTypes(result)
+        }
+        fetchDirectionType()
+        const fetchBallType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/ball-type`
+            )
+            const result = await request.json()
+            setBallTypes(result)
+        }
+        fetchBallType()
+        const fetchServiceType = async () => {
+            const request = await fetch(
+                `${process.env.REACT_APP_API_URL}/ball-type`
+            )
+            const result = await request.json()
+            setServicesType(result)
+        }
+        fetchServiceType()
+    }, [])
+
     const clearSearchInput = () => {
         setSearchValue("")
     }
     const searchInputResults = [
         {
-            svg: <SearchMenuItemGamesSvg />,
+            // svg: <SearchMenuItemGamesSvg />,
             title: "Москоу Кантри Клаб",
             location: "Г. о. Красногорск, р. п. Н…",
         },
         {
-            svg: <SearchMenuItemEducationSvg />,
+            // svg: <SearchMenuItemEducationSvg />,
             title: "Сколково гольф",
             location: "Московская область",
         },
         {
-            svg: <SearchMenuItemTourSvg />,
+            // svg: <SearchMenuItemTourSvg />,
             title: "Емельян Пугачев",
             location: "Воронежская губерния",
         },
         {
-            svg: <SearchMenuItemTournamentSvg />,
+            // svg: <SearchMenuItemTournamentSvg />,
             title: "Спортакиада сильнейш…",
             location: "Тверская область, д. Ле…",
         },
@@ -55,16 +122,12 @@ export const Search = ({ setShowSearch }) => {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                     />
-                    <SearchMenu
-                        setPreferenciesOpen={setPreferenciesOpen}
-                        gamesOpen={gamesOpen}
-                        setGamesOpen={setGamesOpen}
-                    />
+                    <SearchMenu setPreferencesOpen={setPreferencesOpen} />
                 </div>
             </div>
-            {preferensiesOpen && (
-                <SearchMenuItemPreferencies
-                    setPreferenciesOpen={setPreferenciesOpen}
+            {preferencesOpen && (
+                <SearchMenuItemPreferences
+                    setPreferencesOpen={setPreferencesOpen}
                 />
             )}
             {searchInputOpen && (
