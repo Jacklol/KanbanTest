@@ -1,0 +1,33 @@
+.search-input-results {
+    &-item {
+        &-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        &-svg {
+            svg {
+                width: px(25);
+            }
+        }
+        &-content {
+            padding-left: px(24);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            h3 {
+                font-size: px(20);
+                line-height: px(27);
+                font-weight: 500;
+            }
+            p {
+                font-size: px(20);
+                line-height: px(27);
+                font-weight: 300;
+            }
+        }
+    }
+}

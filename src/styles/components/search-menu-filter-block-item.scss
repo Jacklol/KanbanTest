@@ -1,0 +1,19 @@
+.search-menu-filter-block {
+    &-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    &-checkbox {
+        .checkbox-custom {
+            margin-right: 0;
+            border-radius: 0;
+            min-width: px(17);
+            min-height: px(17);
+        }
+        .checkbox-input:checked + .checkbox-custom:after {
+            border-radius: 0;
+        }
+    }
+}

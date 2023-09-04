@@ -1,0 +1,50 @@
+.search-menu-item {
+    position: relative;
+    padding: px(20) 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    &.border-bottom {
+        border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
+    }
+    svg {
+        &:nth-child(1) {
+            width: px(22);
+            height: px(14.67);
+        }
+        &:nth-child(2) {
+            width: px(24.13);
+            height: px(26.85);
+        }
+        &:nth-child(3) {
+            width: px(25.81);
+            height: px(25.81);
+        }
+        &:nth-child(4) {
+            width: px(25.21);
+            height: px(30.25);
+        }
+        &:nth-child(5) {
+            width: px(24.55);
+            height: px(22.1);
+        }
+    }
+    &-title {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: px(50);
+        font-size: px(20);
+        line-height: px(26);
+        font-weight: 300;
+        &.strong {
+            font-weight: 500;
+        }
+    }
+    &-submit {
+        border-radius: 0;
+        width: 100%;
+        margin-top: px(10);
+    }
+}

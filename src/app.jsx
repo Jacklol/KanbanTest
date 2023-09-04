@@ -64,8 +64,7 @@ export const App = () => {
   };
 
   const [showFilter, setShowFilter] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
-
+  const [showSearch, setShowSearch] = useState(true);
   return (
     <>
       {/* <FavoriteButton /> */}
@@ -234,12 +233,10 @@ export const App = () => {
           </section>
         </main>
         <Footer />
-        {scrollActive && (
-          <ScrollUpToTopArrow
-            scrollActive={scrollActive}
-            handleScrollToTop={handleScrollToTop}
-          />
-        )}
+        <ScrollUpToTopArrow
+          scrollActive={scrollActive}
+          handleScrollToTop={handleScrollToTop}
+        />
         <div className="bottom_overlay-buttons">
           <SettingsButton />
           <MapButton setMapOpen={setMapOpen} />

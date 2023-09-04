@@ -1,0 +1,15 @@
+.search-input-results {
+    &-container {
+        width: 100%;
+        position: absolute;
+        top: 102%;
+        background-color: #fff;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: px(17);
+        padding-top: px(87);
+    }
+}

@@ -1,0 +1,21 @@
+.select {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    padding: px(4) px(18) px(4) px(18);
+    border: px(1) solid rgba(0, 0, 0, 0.3);
+    & svg.arrow-down {
+        position: absolute;
+        top: 50%;
+        right: px(18);
+        transform: translateY(-50%);
+        width: px(8);
+        height: px(6);
+        transition: all 0.3s;
+        &.open {
+            transform: (rotate(180deg));
+            transition: all 0.3s;
+        }
+    }
+}
