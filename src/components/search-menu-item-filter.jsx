@@ -1,21 +1,37 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useState } from "react"
 import { Button } from "./button"
 import { SearchMenuFilterBlock } from "./search-menu-filter-block"
-import { SearchMenuFilterBlockGame } from "./search-menu-filter-block-game"
+import RangeSlider from "./range-slider"
+import usePosition from "../hooks/usePosition"
 
-export const SearchMenuItemFilter = ({
-    selectedItem,
-    setSearchMenuOpen,
-    gamesOpen,
-    setGamesOpen,
-}) => {
-    useEffect(() => {
-        if (selectedItem.games) {
-            setGamesOpen(true)
-        } else {
-            setGamesOpen(false)
-        }
-    }, [selectedItem.games])
+export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
+    const { position, error } = usePosition()
+    const getDefaultStateMapping = () => ({
+        discount: [],
+        discipline: [],
+        tournament: [],
+        participant: [],
+        standing: [],
+        direction: [],
+        ball: [],
+        price: [],
+        service: [],
+        gameType: "sport",
+        location: {
+            prefferedDistance: "",
+            currentLat: "",
+            currentLon: "",
+        },
+    })
+    const [filterTotalOptions, setFilterTotalOptions] = useState(
+        getDefaultStateMapping
+    )
+    useEffect(() => {}, [filterTotalOptions])
+
+    const handleFilterTotalOptions = (data) => {
+        setFilterTotalOptions(data)
+    }
+    const [sliderValue, setSliderValue] = useState(200)
     return (
         <div className='search-menu-item-filter-container'>
             <div
@@ -41,18 +57,41 @@ export const SearchMenuItemFilter = ({
             </div>
             <div className='search-menu-item-filter-overflow'>
                 <div className='search-menu-item-filter-content'>
-                    <h2>{selectedItem.popupTitle}</h2>
-                    <div className='search-menu-item-filter-horiz-slider'></div>
-                    {gamesOpen && (
-                        <div className='search-menu-item-filter-games'>
-                            <SearchMenuFilterBlockGame />
-                            <SearchMenuFilterBlockGame />
-                            <SearchMenuFilterBlockGame />
-                            <SearchMenuFilterBlockGame />
+                    <h2>{selectedItem.title}</h2>
+                    {position && (
+                        <div className='search-menu-item-filter-horiz-slider'>
+                            <div className='search-menu-item-filter-horiz-slider-data'>
+                                <div>
+                                    <p>{sliderValue}</p>
+                                    <span>км</span>
+                                </div>
+                                <div>
+                                    <p>26</p>
+                                    <span>шт.</span>
+                                </div>
+                            </div>
+                            <RangeSlider
+                                min={-300}
+                                marks={[2800]}
+                                max={4000}
+                                value={sliderValue}
+                                onChange={setSliderValue}
+                            />
                         </div>
                     )}
                     <div className='search-menu-item-filter-items'>
-                        <SearchMenuFilterBlock />
+                        {selectedItem.filters.map((filter) => {
+                            return (
+                                <SearchMenuFilterBlock
+                                    filter={filter}
+                                    handleFilterTotalOptions={
+                                        handleFilterTotalOptions
+                                    }
+                                    sliderValue={sliderValue}
+                                    position={position}
+                                />
+                            )
+                        })}
                     </div>
                     <Button>Применить</Button>
                 </div>

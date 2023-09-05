@@ -2,7 +2,7 @@ import React, { useState } from "react"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
 import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
-import SearchMenuItemPreferencies from "./search-menu-item-preferencies"
+import SearchMenuItemPreferences from "./search-menu-item-preferences"
 import RoundedReturn from "./rounded-return"
 import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games"
 import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education"
@@ -11,7 +11,7 @@ import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tou
 import { useEffect } from "react"
 
 export const Search = ({ setShowSearch }) => {
-    const [preferensiesOpen, setPreferenciesOpen] = useState(false)
+    const [preferensiesOpen, setPreferencesOpen] = useState(false)
     const [gamesOpen, setGamesOpen] = useState(false)
     const [educationOpen, setEducationOpen] = useState(false)
     const [tourOpen, setTourOpen] = useState(false)
@@ -46,12 +46,12 @@ export const Search = ({ setShowSearch }) => {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                     />
-                    <SearchMenu setPreferenciesOpen={setPreferenciesOpen} />
+                    <SearchMenu setPreferencesOpen={setPreferencesOpen} />
                 </div>
             </div>
             {preferensiesOpen && (
-                <SearchMenuItemPreferencies
-                    setPreferenciesOpen={setPreferenciesOpen}
+                <SearchMenuItemPreferences
+                    setPreferencesOpen={setPreferencesOpen}
                 />
             )}
             {searchInputOpen && (

@@ -56,3 +56,5 @@ export const SearchMenuItemEducationSvg = () => {
         </svg>
     )
 }
+
+export default SearchMenuItemEducationSvg

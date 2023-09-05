@@ -24,11 +24,11 @@
                 background: transparent;
             }
             &::-webkit-scrollbar-thumb {
-                background: rgba(0, 0, 0, 0.5);
+                background: transparent;
                 border-radius: px(2);
             }
             &::-webkit-scrollbar-thumb:hover {
-                background: #087bef;
+                background: transparent;
             }
         }
         .close-popup-line {
@@ -48,6 +48,17 @@
                 height: px(4);
                 z-index: 32;
                 transform: translateX(-50%);
+                line {
+                    transition: all 0.3s;
+                }
+            }
+            &:hover {
+                & svg {
+                    line {
+                        stroke: #007aff;
+                        transition: all 0.3s;
+                    }
+                }
             }
         }
     }

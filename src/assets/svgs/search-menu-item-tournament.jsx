@@ -19,3 +19,5 @@ export const SearchMenuItemTournamentSvg = () => {
         </svg>
     )
 }
+
+export default SearchMenuItemTournamentSvg

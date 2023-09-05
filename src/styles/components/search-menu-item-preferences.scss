@@ -1,4 +1,4 @@
-.search-menu-item-preferencies {
+.search-menu-item-preferences {
     position: fixed;
     top: 0;
     left: 0;
@@ -17,11 +17,11 @@
             background: transparent;
         }
         &::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.5);
+            background: transparent;
             border-radius: px(2);
         }
         &::-webkit-scrollbar-thumb:hover {
-            background: #087bef;
+            background: transparent;
         }
     }
     &-container {
@@ -64,11 +64,11 @@
                 background: transparent;
             }
             &::-webkit-scrollbar-thumb {
-                background: rgba(0, 0, 0, 0.5);
+                background: transparent;
                 border-radius: px(2);
             }
             &::-webkit-scrollbar-thumb:hover {
-                background: #087bef;
+                background: transparent;
             }
             position: absolute;
             top: 100%;
@@ -90,6 +90,11 @@
         line-height: px(27);
         padding: px(4) px(18);
         border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
+        transition: all 0.3s;
+        &:hover {
+            transition: all 0.3s;
+            background-color: rgba(0, 0, 0, 0.16);
+        }
         &:last-child {
             border-bottom: 0;
         }
