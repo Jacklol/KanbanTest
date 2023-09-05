@@ -1,65 +1,67 @@
-import React, { useState } from "react";
-import { ClosePopupLine } from "../assets/svgs/close-popup-line";
-import SearchInput from "./search-input";
-import { SearchMenu } from "./search-menu";
-import SearchMenuItemPreferencies from "./search-menu-item-preferencies";
-import RoundedReturn from "./rounded-return";
-import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games";
-import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education";
-import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour";
-import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament";
-import { useEffect } from "react";
+import React, { useState } from "react"
+import { ClosePopupLine } from "../assets/svgs/close-popup-line"
+import SearchInput from "./search-input"
+import { SearchMenu } from "./search-menu"
+import SearchMenuItemPreferencies from "./search-menu-item-preferencies"
+import RoundedReturn from "./rounded-return"
+import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games"
+import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education"
+import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
+import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
+import { useEffect } from "react"
 
 export const Search = ({ setShowSearch }) => {
-  const [preferensiesOpen, setPreferenciesOpen] = useState(false);
-  const [gamesOpen, setGamesOpen] = useState(false);
-  const [educationOpen, setEducationOpen] = useState(false);
-  const [tourOpen, setTourOpen] = useState(false);
-  const [tournamentOpen, setTournamentOpen] = useState(false);
-  const [searchInputOpen, setSearchInputOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState(" ");
-  const [searchResult, setSearchResult] = useState([]);
-  const clearSearchInput = () => {
-    setSearchValue("");
-  };
+    const [preferensiesOpen, setPreferenciesOpen] = useState(false)
+    const [gamesOpen, setGamesOpen] = useState(false)
+    const [educationOpen, setEducationOpen] = useState(false)
+    const [tourOpen, setTourOpen] = useState(false)
+    const [tournamentOpen, setTournamentOpen] = useState(false)
+    const [searchInputOpen, setSearchInputOpen] = useState(false)
+    const [searchValue, setSearchValue] = useState(" ")
+    const [searchResult, setSearchResult] = useState([])
+    const clearSearchInput = () => {
+        setSearchValue("")
+    }
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const data = await fetch(
-        `${process.env.REACT_APP_API_URL}/search?term=${searchValue}`
-      );
-      const result = await data.json();
-      setSearchResult(result.data);
-    };
-    fetchData();
-  }, [searchValue]);
+    useEffect(() => {
+        const fetchData = async () => {
+            const data = await fetch(
+                `${process.env.REACT_APP_API_URL}/search?term=${searchValue}`
+            )
+            const result = await data.json()
+            setSearchResult(result.data)
+        }
+        fetchData()
+    }, [searchValue])
 
-  return (
-    <div className="search-container">
-      <ClosePopupLine setShowSearch={setShowSearch} />
-      <div className="search">
-        <div className="search-container-overflow">
-          <SearchInput
-            searchInputOpen={searchInputOpen}
-            searchInputResult={searchResult}
-            setSearchInputOpen={setSearchInputOpen}
-            searchValue={searchValue}
-            setSearchValue={setSearchValue}
-          />
-          <SearchMenu setPreferenciesOpen={setPreferenciesOpen} />
+    return (
+        <div className='search-container'>
+            <ClosePopupLine setShowSearch={setShowSearch} />
+            <div className='search'>
+                <div className='search-container-overflow'>
+                    <SearchInput
+                        searchInputOpen={searchInputOpen}
+                        searchInputResult={searchResult}
+                        setSearchInputOpen={setSearchInputOpen}
+                        searchValue={searchValue}
+                        setSearchValue={setSearchValue}
+                    />
+                    <SearchMenu setPreferenciesOpen={setPreferenciesOpen} />
+                </div>
+            </div>
+            {preferensiesOpen && (
+                <SearchMenuItemPreferencies
+                    setPreferenciesOpen={setPreferenciesOpen}
+                />
+            )}
+            {searchInputOpen && (
+                <RoundedReturn
+                    setSearchInputOpen={setSearchInputOpen}
+                    clearSearchInput={clearSearchInput}
+                />
+            )}
         </div>
-      </div>
-      {preferensiesOpen && (
-        <SearchMenuItemPreferencies setPreferenciesOpen={setPreferenciesOpen} />
-      )}
-      {searchInputOpen && (
-        <RoundedReturn
-          setSearchInputOpen={setSearchInputOpen}
-          clearSearchInput={clearSearchInput}
-        />
-      )}
-    </div>
-  );
-};
+    )
+}
 
-export default Search;
+export default Search

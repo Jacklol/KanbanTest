@@ -1,2 +1,34 @@
 .search-menu-filter-block {
+    &-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        h4 {
+            font-size: px(20);
+            line-height: px(26);
+        }
+    }
+    &-reset {
+        font-size: px(15);
+        line-height: px(20);
+        color: #0a84fe;
+        cursor: pointer;
+    }
+    &-bottom {
+        padding-top: px(15);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: px(15);
+    }
+    &-item {
+        h5 {
+            width: 100%;
+            margin: 0;
+            font-size: px(20);
+            line-height: px(26);
+            font-weight: 300;
+        }
+    }
 }

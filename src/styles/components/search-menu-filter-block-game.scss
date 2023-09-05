@@ -1,0 +1,36 @@
+.search-menu-filter-block-game {
+    padding: px(9) px(0);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: px(1) solid rgba(0, 0, 0, 0.3);
+    &-svg {
+        width: px(24.13);
+        height: px(26.85);
+        svg {
+            min-width: px(24.13);
+            min-height: px(26.85);
+        }
+    }
+    &-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        & > div:last-child {
+            padding-left: px(24);
+            h3 {
+                font-size: px(20);
+                line-height: px(26);
+                color: rgba(0, 0, 0, 0.5);
+                font-weight: 300;
+            }
+            p {
+                font-size: px(20);
+                line-height: px(26);
+                color: rgba(0, 0, 0);
+                font-weight: 300;
+            }
+        }
+    }
+}

@@ -17,7 +17,7 @@
             background: transparent;
         }
         &::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.16);
+            background: rgba(0, 0, 0, 0.5);
             border-radius: px(2);
         }
         &::-webkit-scrollbar-thumb:hover {
@@ -64,7 +64,7 @@
                 background: transparent;
             }
             &::-webkit-scrollbar-thumb {
-                background: rgba(0, 0, 0, 0.16);
+                background: rgba(0, 0, 0, 0.5);
                 border-radius: px(2);
             }
             &::-webkit-scrollbar-thumb:hover {
@@ -78,7 +78,7 @@
             max-height: px(64);
             overflow: hidden;
             z-index: 20;
-            border: px(1) solid rgba(0, 0, 0, 0.16);
+            border: px(1) solid rgba(0, 0, 0, 0.5);
             &.scroll {
                 overflow: auto;
             }
@@ -89,7 +89,7 @@
         font-size: px(20);
         line-height: px(27);
         padding: px(4) px(18);
-        border-bottom: px(1) solid rgba(0, 0, 0, 0.16);
+        border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
         &:last-child {
             border-bottom: 0;
         }
