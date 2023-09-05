@@ -1,8 +1,21 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { Button } from "./button"
 import { SearchMenuFilterBlock } from "./search-menu-filter-block"
+import { SearchMenuFilterBlockGame } from "./search-menu-filter-block-game"
 
-export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
+export const SearchMenuItemFilter = ({
+    selectedItem,
+    setSearchMenuOpen,
+    gamesOpen,
+    setGamesOpen,
+}) => {
+    useEffect(() => {
+        if (selectedItem.games) {
+            setGamesOpen(true)
+        } else {
+            setGamesOpen(false)
+        }
+    }, [selectedItem.games])
     return (
         <div className='search-menu-item-filter-container'>
             <div
@@ -26,13 +39,23 @@ export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
                     />
                 </svg>
             </div>
-            <div className='search-menu-item-filter-content'>
-                <h2>{selectedItem.popupTitle}</h2>
-                <div className='search-menu-item-filter-horiz-slider'></div>
-                <div className='search-menu-item-filter-items'>
-                    <SearchMenuFilterBlock />
+            <div className='search-menu-item-filter-overflow'>
+                <div className='search-menu-item-filter-content'>
+                    <h2>{selectedItem.popupTitle}</h2>
+                    <div className='search-menu-item-filter-horiz-slider'></div>
+                    {gamesOpen && (
+                        <div className='search-menu-item-filter-games'>
+                            <SearchMenuFilterBlockGame />
+                            <SearchMenuFilterBlockGame />
+                            <SearchMenuFilterBlockGame />
+                            <SearchMenuFilterBlockGame />
+                        </div>
+                    )}
+                    <div className='search-menu-item-filter-items'>
+                        <SearchMenuFilterBlock />
+                    </div>
+                    <Button>Применить</Button>
                 </div>
-                <Button>Применить</Button>
             </div>
         </div>
     )
