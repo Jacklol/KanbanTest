@@ -20,11 +20,11 @@
             background: transparent;
         }
         &::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.5);
+            background: transparent;
             border-radius: px(2);
         }
         &::-webkit-scrollbar-thumb:hover {
-            background: #087bef;
+            background: transparent;
         }
     }
     &__item {

@@ -1,9 +1,11 @@
 .search-menu-filter-block {
+    width: 100%;
     &-item {
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
     }
     &-checkbox {
         .checkbox-custom {

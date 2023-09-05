@@ -38,6 +38,7 @@ export const SearchMenuItemPreferencesSelect = ({
         >
             <div className='search-menu-item-preferences-select-container'>
                 {title && <p>{title}</p>}
+                {/* Отобразите выбранную опцию прямо здесь */}
                 {selectedOption ? <h3>{selectedOption}</h3> : <h3>{value}</h3>}
                 {arrowDown && (
                     <svg
@@ -47,21 +48,29 @@ export const SearchMenuItemPreferencesSelect = ({
                         viewBox='0 0 8 6'
                         className={`arrow-down ${isOpen ? "open" : ""}`}
                     >
-                        <g
-                            id='down-arrow'
-                            transform='translate(-2.247 -55.333)'
+                        <svg
+                            xmlns='http://www.w3.org/2000/svg'
+                            width='8'
+                            height='6'
+                            viewBox='0 0 8 6'
+                            className={`arrow-down ${isOpen ? "open" : ""}`}
                         >
                             <g
-                                id='Сгруппировать_37'
-                                transform='translate(2.247 55.333)'
+                                id='down-arrow'
+                                transform='translate(-2.247 -55.333)'
                             >
-                                <path
-                                    id='Контур_29'
-                                    d='M0,53.333l4,6,4-6Z'
-                                    transform='translate(0 -53.333)'
-                                />
+                                <g
+                                    id='Сгруппировать_37'
+                                    transform='translate(2.247 55.333)'
+                                >
+                                    <path
+                                        id='Контур_29'
+                                        d='M0,53.333l4,6,4-6Z'
+                                        transform='translate(0 -53.333)'
+                                    />
+                                </g>
                             </g>
-                        </g>
+                        </svg>
                     </svg>
                 )}
             </div>

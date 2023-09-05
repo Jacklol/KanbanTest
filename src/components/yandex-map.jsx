@@ -42,7 +42,6 @@ export const YandexMap = ({
         isMapOpen && window.scrollTo(0, 0)
     }, [isMapOpen])
 
-    console.log(selectedCard)
     return (
         <div className='map-container'>
             <div

@@ -1,38 +1,29 @@
 import React, { useEffect, useState } from "react"
 import SearchMenuItem from "./search-menu-item"
 import { SearchMenuItemFilter } from "./search-menu-item-filter"
+import { filtersDataArray } from "../data/filters"
 
 export const SearchMenu = ({ setPreferencesOpen }) => {
     const [selectedItem, setSelectedItem] = useState(null)
     const [searchMenuOpen, setSearchMenuOpen] = useState(false)
-    const [searchMenuItems, setSearchMenuItems] = useState([])
-    useEffect(() => {
-        const fetchData = async () => {
-            const request = await fetch("http://localhost:3001/api/event-type")
-            const result = await request.json()
-            setSearchMenuItems(result)
-        }
-        fetchData()
-    }, [])
+    const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray)
+
     const handleMenuItemClick = (index) => {
         setSelectedItem(searchMenuItems[index])
         setSearchMenuOpen(!searchMenuOpen)
     }
-    console.log(selectedItem)
-
     return (
         <div className='search-menu-container'>
             <div className='search-menu'>
                 <SearchMenuItem
-                    setPreferencesOpen={setPreferencesOpen}
+                    // setPreferencesOpen={setPreferencesOpen}
                     handleMenuItemClick={handleMenuItemClick}
                 />
                 {searchMenuItems.map((searchMenuItem, index) => (
                     <SearchMenuItem
                         key={index}
-                        svg={`${process.env.REACT_APP_STATIC_URL}${searchMenuItem.iconUrl}`}
-                        title={searchMenuItem.typeName}
-                        strong={searchMenuItem.strong}
+                        svg={searchMenuItem.iconUrl}
+                        title={searchMenuItem.title}
                         index={index}
                         handleMenuItemClick={handleMenuItemClick}
                     />
