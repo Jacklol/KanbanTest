@@ -15,10 +15,10 @@ export const SearchMenu = ({ setPreferencesOpen }) => {
     return (
         <div className='search-menu-container'>
             <div className='search-menu'>
-                <SearchMenuItem
+                {/* <SearchMenuItem
                     // setPreferencesOpen={setPreferencesOpen}
                     handleMenuItemClick={handleMenuItemClick}
-                />
+                /> */}
                 {searchMenuItems.map((searchMenuItem, index) => (
                     <SearchMenuItem
                         key={index}
