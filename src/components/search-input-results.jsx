@@ -6,15 +6,17 @@ export const SearchInputResults = ({ searchInputResults }) => {
         console.log(searchInputResults)
     })
     return (
-        <div className='search-input-results-container'>
-            {searchInputResults.map((searchInputResult) => (
-                <SearchInputResultsItem
-                    svg={searchInputResult.svg}
-                    title={searchInputResult.name}
-                    location={searchInputResult.region}
-                    eventTypeId={searchInputResult.eventTypeId}
-                />
-            ))}
+        <div className='search-input-results-container-overflow'>
+            <div className='search-input-results-container'>
+                {searchInputResults.map((searchInputResult) => (
+                    <SearchInputResultsItem
+                        svg={searchInputResult.svg}
+                        title={searchInputResult.name}
+                        location={searchInputResult.region}
+                        eventTypeId={searchInputResult.eventTypeId}
+                    />
+                ))}
+            </div>
         </div>
     )
 }

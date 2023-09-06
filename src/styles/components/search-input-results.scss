@@ -2,7 +2,7 @@
     &-container {
         width: 100%;
         position: absolute;
-        top: 102%;
+        top: 0;
         background-color: #fff;
         z-index: 1;
         display: flex;
@@ -11,5 +11,26 @@
         justify-content: flex-start;
         gap: px(17);
         padding-top: px(87);
+        padding-bottom: px(30);
+        &-overflow {
+            width: 100%;
+            height: calc(100vh - px(60));
+            overflow-y: auto;
+            position: absolute;
+            top: 100%;
+            &::-webkit-scrollbar {
+                width: px(3);
+            }
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            &::-webkit-scrollbar-thumb {
+                background: transparent;
+                border-radius: px(2);
+            }
+            &::-webkit-scrollbar-thumb:hover {
+                background: transparent;
+            }
+        }
     }
 }
