@@ -89,7 +89,6 @@
         font-size: px(20);
         line-height: px(27);
         padding: px(4) px(18);
-        border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
         transition: all 0.3s;
         &:hover {
             transition: all 0.3s;
@@ -97,6 +96,9 @@
         }
         &:last-child {
             border-bottom: 0;
+        }
+        &-border {
+            border-bottom: px(1) solid rgba(0, 0, 0, 0.5);
         }
     }
     &-close {

@@ -9,20 +9,23 @@ import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-educ
 import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
 import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
 import { useEffect } from "react"
+import { ResultsList } from "./results-list"
 
 export const Search = ({ setShowSearch }) => {
-    const [preferensiesOpen, setPreferencesOpen] = useState(false)
-    const [gamesOpen, setGamesOpen] = useState(false)
-    const [educationOpen, setEducationOpen] = useState(false)
-    const [tourOpen, setTourOpen] = useState(false)
-    const [tournamentOpen, setTournamentOpen] = useState(false)
+    const [preferencesOpen, setPreferencesOpen] = useState(false)
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState(" ")
     const [searchResult, setSearchResult] = useState([])
+    const [resultsListOpen, setResultsListOpen] = useState(false)
+    const [resultsListItems, setResultsListItems] = useState([])
+    const [selectedPreferences, setSelectedPreferences] = useState({
+        country: "Россия",
+        currency: "Рубль",
+        iconUrl: "/russia.png",
+    })
     const clearSearchInput = () => {
         setSearchValue("")
     }
-
     useEffect(() => {
         const fetchData = async () => {
             const data = await fetch(
@@ -46,18 +49,38 @@ export const Search = ({ setShowSearch }) => {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                     />
-                    <SearchMenu setPreferencesOpen={setPreferencesOpen} />
+                    <SearchMenu
+                        setPreferencesOpen={setPreferencesOpen}
+                        selectedPreferences={selectedPreferences}
+                        setResultsListItems={setResultsListItems}
+                        resultsListItems={resultsListItems}
+                        setResultsListOpen={setResultsListOpen}
+                    />
                 </div>
             </div>
-            {preferensiesOpen && (
-                <SearchMenuItemPreferences
-                    setPreferencesOpen={setPreferencesOpen}
-                />
+            {preferencesOpen && (
+                <>
+                    <SearchMenuItemPreferences
+                        setPreferencesOpen={setPreferencesOpen}
+                        setSelectedPreferences={setSelectedPreferences}
+                    />
+                </>
             )}
             {searchInputOpen && (
                 <RoundedReturn
                     setSearchInputOpen={setSearchInputOpen}
                     clearSearchInput={clearSearchInput}
+                />
+            )}
+            {resultsListOpen && (
+                <ResultsList
+                    resultsListItems={resultsListItems}
+                    setResultsListOpen={setResultsListOpen}
+                    searchInputOpen={searchInputOpen}
+                    searchInputResult={searchResult}
+                    setSearchInputOpen={setSearchInputOpen}
+                    searchValue={searchValue}
+                    setSearchValue={setSearchValue}
                 />
             )}
         </div>

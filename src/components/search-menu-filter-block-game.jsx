@@ -2,7 +2,6 @@ import React from "react"
 import Checkbox from "./checkbox"
 
 export const SearchMenuFilterBlockGame = ({ filter }) => {
-    console.log(filter)
     return (
         <div className='search-menu-filter-block-game'>
             {filter.options.map((option) => {

@@ -1,13 +1,17 @@
 import React from "react"
 import Option from "./option"
 
-export const SearchMenuItemPreferencesOption = ({ option, onClick }) => {
+export const SearchMenuItemPreferencesOption = ({ option, onSelect }) => {
     return (
-        <Option
-            className='search-menu-item-preferences-option'
-            onClick={onClick}
+        <div
+            onClick={() => {
+                onSelect(option)
+            }}
+            className='search-menu-item-preferences-option-border'
         >
-            {option}
-        </Option>
+            <Option className='search-menu-item-preferences-option'>
+                {option}
+            </Option>
+        </div>
     )
 }

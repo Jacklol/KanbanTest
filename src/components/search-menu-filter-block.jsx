@@ -3,87 +3,23 @@ import { SearchMenuFilterBlockItem } from "./search-menu-filter-block-item"
 import Checkbox from "./checkbox"
 import { SearchMenuFilterGameSvg } from "./../assets/svgs/games"
 
-export const SearchMenuFilterBlock = ({
-    filter,
-    handleFilterTotalOptions,
-    sliderValue,
-    position,
-}) => {
-    const [resetClickActive, setResetClickActive] = useState(false)
+export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     const [selectedOptions, setSelectedOptions] = useState([])
     const [selectedOption, setSelectedOption] = useState(null)
 
-    const [gameType, setGameType] = useState("sport")
-    const [discount, setDiscount] = useState([])
-    const [discipline, setDiscipline] = useState([])
-    const [tournament, setTournament] = useState([])
-    const [participant, setParticipant] = useState([])
-    const [standing, setStanding] = useState([])
-    const [direction, setDirection] = useState([])
-    const [ball, setBall] = useState([])
-    const [price, setPrice] = useState([])
-    const [service, setService] = useState([])
-
-    const stateMapping = {
-        discount: { state: discount, setState: setDiscount },
-        discipline: { state: discipline, setState: setDiscipline },
-        tournament: { state: tournament, setState: setTournament },
-        participant: { state: participant, setState: setParticipant },
-        standing: { state: standing, setState: setStanding },
-        direction: { state: direction, setState: setDirection },
-        ball: { state: ball, setState: setBall },
-        price: { state: price, setState: setPrice },
-        service: { state: service, setState: setService },
-        gameType: { state: gameType, setState: setGameType },
-        location: {
-            prefferedDistance: sliderValue,
-            currentLat: position ? position.latitude : "",
-            currentLon: position ? position.longitude : "",
-        },
-    }
+    useEffect(() => {
+        onChange &&
+            onChange(
+                filter?.type === "checkbox" ? selectedOptions : selectedOption
+            )
+    }, [selectedOptions, selectedOption])
 
     const toggleOption = (option) => {
-        if (selectedOptions.includes(option)) {
-            setSelectedOptions(
-                selectedOptions.filter((item) => item !== option)
-            )
-        } else {
-            setSelectedOptions([...selectedOptions, option])
-        }
-        const stateInfo = stateMapping[filter.value]
-        if (!stateInfo) {
-            return
-        }
+        const newOptions = selectedOptions.includes(option)
+            ? selectedOptions.filter((item) => item !== option)
+            : [...selectedOptions, option]
 
-        const { state, setState } = stateInfo
-        if (state.includes(option.value)) {
-            setState(state.filter((item) => item !== option.value))
-        } else {
-            setState([...state, option.value])
-        }
-        if (selectedOptions.length > 0) {
-            setResetClickActive(true)
-        } else {
-            setResetClickActive(false)
-        }
-        handleFilterTotalOptions(stateMapping)
-    }
-
-    const handleOptionClick = (option) => {
-        setSelectedOption(option)
-        handleFilterTotalOptions(stateMapping)
-    }
-
-    const handleResetClick = () => {
-        setSelectedOption(null)
-        setSelectedOptions([])
-
-        if (stateMapping[filter.value]) {
-            const { setState } = stateMapping[filter.value]
-            setState([])
-        }
-        setResetClickActive(false)
-        handleFilterTotalOptions(stateMapping)
+        setSelectedOptions(newOptions)
     }
 
     return (
@@ -94,9 +30,9 @@ export const SearchMenuFilterBlock = ({
                         <h4>{filter.title}</h4>
                         <div
                             className={`search-menu-filter-block-reset ${
-                                resetClickActive ? "" : "disable"
+                                selectedOptions?.length > 0 ? "" : "disable"
                             }`}
-                            onClick={handleResetClick}
+                            onClick={() => setSelectedOptions([])}
                         >
                             сбросить
                         </div>
@@ -106,8 +42,10 @@ export const SearchMenuFilterBlock = ({
                             <SearchMenuFilterBlockItem
                                 key={option.label}
                                 option={option}
-                                isSelected={selectedOptions.includes(option)}
-                                toggleOption={() => toggleOption(option)}
+                                isSelected={selectedOptions.includes(
+                                    option?.value
+                                )}
+                                toggleOption={() => toggleOption(option?.value)}
                             />
                         ))}
                     </div>
@@ -116,18 +54,17 @@ export const SearchMenuFilterBlock = ({
                 <div className='search-menu-filter-block-game'>
                     {filter.options.map((option, index) => {
                         const isChecked =
-                            selectedOption === option ||
-                            (index === 0 && selectedOption === null)
+                            selectedOption == null
+                                ? index === 0
+                                : selectedOption === option?.value
+
                         return (
                             <div
                                 key={option.label}
                                 className={`search-menu-filter-block-game-item ${
                                     isChecked ? "selected" : ""
                                 }`}
-                                onClick={() => {
-                                    handleOptionClick(option)
-                                    setGameType(option.value)
-                                }}
+                                onClick={() => setSelectedOption(option?.value)}
                             >
                                 <div className='search-menu-filter-block-game-content'>
                                     <div className='search-menu-filter-block-game-svg'>

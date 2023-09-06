@@ -3,11 +3,16 @@ import SearchMenuItem from "./search-menu-item"
 import { SearchMenuItemFilter } from "./search-menu-item-filter"
 import { filtersDataArray } from "../data/filters"
 
-export const SearchMenu = ({ setPreferencesOpen }) => {
+export const SearchMenu = ({
+    setPreferencesOpen,
+    selectedPreferences,
+    setResultsListItems,
+    resultsListItems,
+    setResultsListOpen,
+}) => {
     const [selectedItem, setSelectedItem] = useState(null)
     const [searchMenuOpen, setSearchMenuOpen] = useState(false)
     const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray)
-
     const handleMenuItemClick = (index) => {
         setSelectedItem(searchMenuItems[index])
         setSearchMenuOpen(!searchMenuOpen)
@@ -15,10 +20,12 @@ export const SearchMenu = ({ setPreferencesOpen }) => {
     return (
         <div className='search-menu-container'>
             <div className='search-menu'>
-                {/* <SearchMenuItem
-                    // setPreferencesOpen={setPreferencesOpen}
+                <SearchMenuItem
+                    setPreferencesOpen={setPreferencesOpen}
                     handleMenuItemClick={handleMenuItemClick}
-                /> */}
+                    selectedPreferences={selectedPreferences}
+                    strong
+                />
                 {searchMenuItems.map((searchMenuItem, index) => (
                     <SearchMenuItem
                         key={index}
@@ -33,6 +40,9 @@ export const SearchMenu = ({ setPreferencesOpen }) => {
                 <SearchMenuItemFilter
                     selectedItem={selectedItem}
                     setSearchMenuOpen={setSearchMenuOpen}
+                    setResultsListItems={setResultsListItems}
+                    resultsListItems={resultsListItems}
+                    setResultsListOpen={setResultsListOpen}
                 />
             )}
         </div>

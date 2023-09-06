@@ -10,7 +10,12 @@ export const Option = ({
     ...props
 }) => {
     return (
-        <div {...props} className={`option ${className || ""}`} style={style}>
+        <div
+            {...props}
+            className={`option ${className || ""}`}
+            style={style}
+            onClick={onClick}
+        >
             {arrowDown && (
                 <svg
                     xmlns='http://www.w3.org/2000/svg'

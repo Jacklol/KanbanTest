@@ -8,12 +8,14 @@ export const SearchMenuItemPreferencesSelect = ({
     arrowDown,
     options,
     onSelect,
+    selectedCountry,
+    selectedRegion,
+    selectedLanguage,
+    selectedCurrency,
 }) => {
     const [isOpen, setIsOpen] = useState(false)
     const [showScroll, setShowScroll] = useState(false)
-    const [optionStates, setOptionStates] = useState(options.map(() => false))
-    const [selectedOption, setSelectedOption] = useState(value)
-
+    const [selectedOption, setSelectedOption] = useState()
     useEffect(() => {
         if (options.length > 2) {
             setShowScroll(true)
@@ -22,15 +24,6 @@ export const SearchMenuItemPreferencesSelect = ({
         }
     }, [options])
 
-    const handleOptionClick = (index) => {
-        const newOptionStates = optionStates.map((_, i) => i === index)
-        setOptionStates(newOptionStates)
-        const selectedValue = options[index]
-        setSelectedOption(selectedValue)
-        setIsOpen(false)
-        onSelect(selectedValue)
-    }
-
     return (
         <Select
             className='search-menu-item-preferences-select'
@@ -38,8 +31,15 @@ export const SearchMenuItemPreferencesSelect = ({
         >
             <div className='search-menu-item-preferences-select-container'>
                 {title && <p>{title}</p>}
-                {/* Отобразите выбранную опцию прямо здесь */}
-                {selectedOption ? <h3>{selectedOption}</h3> : <h3>{value}</h3>}
+                {selectedCountry ? (
+                    <h3>{selectedCountry}</h3>
+                ) : selectedRegion ? (
+                    <h3>{selectedRegion}</h3>
+                ) : selectedLanguage ? (
+                    <h3>{selectedLanguage}</h3>
+                ) : (
+                    <h3>{selectedCurrency}</h3>
+                )}
                 {arrowDown && (
                     <svg
                         xmlns='http://www.w3.org/2000/svg'
@@ -84,8 +84,11 @@ export const SearchMenuItemPreferencesSelect = ({
                         <SearchMenuItemPreferencesOption
                             key={index}
                             option={option}
-                            isOpen={optionStates[index]}
-                            onClick={() => handleOptionClick(index)}
+                            setSelectedOption={setSelectedOption}
+                            onSelect={() => {
+                                onSelect(option)
+                                setSelectedOption(option)
+                            }}
                         />
                     ))}
                 </div>

@@ -1,25 +1,36 @@
 import React from "react"
+
 export const SearchMenuItem = ({
     svg,
     title,
     border,
     strong,
-    // setPreferencesOpen,
+    setPreferencesOpen,
     handleMenuItemClick,
     index,
+    selectedPreferences,
 }) => {
     const handleSearchMenuItemClick = () => {
-        if (handleMenuItemClick) {
+        if (setPreferencesOpen) {
+            setPreferencesOpen(true)
+        } else if (handleMenuItemClick) {
             handleMenuItemClick(index)
         }
     }
     return (
-        <div className='search-menu-item' onClick={handleSearchMenuItemClick}>
-            <img src={`${process.env.REACT_APP_SITE_URL}${svg}`} />
+        <div
+            className={`search-menu-item${border ? " border-bottom" : ""}`}
+            onClick={handleSearchMenuItemClick}
+        >
+            {title ? (
+                <img src={`${process.env.REACT_APP_SITE_URL}${svg}`} />
+            ) : (
+                <img src={`${selectedPreferences.iconUrl}`} />
+            )}
             <h3 className={`search-menu-item-title${strong ? " strong" : ""}`}>
-                {typeof title === "object"
-                    ? `${title.country} / ${title.currency}`
-                    : `${title}`}
+                {title
+                    ? `${title}`
+                    : `${selectedPreferences.country} / ${selectedPreferences.currency}`}
             </h3>
         </div>
     )
