@@ -11,7 +11,7 @@ import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tou
 import { useEffect } from "react"
 import { ResultsList } from "./results-list"
 
-export const Search = ({ setShowSearch }) => {
+export const Search = ({ setShowSearch, toggleLockClass }) => {
     const [preferencesOpen, setPreferencesOpen] = useState(false)
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState(" ")
@@ -39,7 +39,10 @@ export const Search = ({ setShowSearch }) => {
 
     return (
         <div className='search-container'>
-            <ClosePopupLine setShowSearch={setShowSearch} />
+            <ClosePopupLine
+                setShowSearch={setShowSearch}
+                toggleLockClass={toggleLockClass}
+            />
             <div className='search'>
                 <div className='search-container-overflow'>
                     <SearchInput

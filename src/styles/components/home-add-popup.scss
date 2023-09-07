@@ -1,0 +1,63 @@
+.home-add-popup {
+    &-container {
+        position: fixed;
+        top: 0;
+        background-color: #fff;
+        z-index: 33;
+        max-width: 768px;
+        width: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 100vh;
+        &-overflow {
+            width: 100%;
+            height: calc(100vh - px(20));
+            overflow-y: auto;
+            position: absolute;
+            &::-webkit-scrollbar {
+                width: px(3);
+            }
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            &::-webkit-scrollbar-thumb {
+                background: transparent;
+                border-radius: px(2);
+            }
+            &::-webkit-scrollbar-thumb:hover {
+                background: transparent;
+            }
+        }
+    }
+    &-content {
+        padding-top: px(60);
+        .home__ad--4 {
+            padding: px(10) px(15);
+            background-color: #fff;
+            margin-bottom: px(10);
+        }
+        &-desc {
+            padding: 0 px(42);
+            p {
+                font-size: px(20);
+                line-height: px(26);
+                color: rgba(0, 0, 0, 0.5);
+                text-align: center;
+            }
+        }
+    }
+    &-search-btn {
+        &-container {
+            position: absolute;
+            bottom: px(34);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        & .rounded-button-container {
+            svg {
+                width: px(22.36);
+                height: px(22.36);
+            }
+        }
+    }
+}

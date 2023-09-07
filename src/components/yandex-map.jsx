@@ -41,6 +41,31 @@ export const YandexMap = ({
 
         isMapOpen && window.scrollTo(0, 0)
     }, [isMapOpen])
+    const [yMapsCards, setYMapsCards] = useState([])
+    console.log(yMapsCards[0])
+    const requestObject = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ skip: 0 }),
+    }
+    useEffect(() => {
+        fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("response isn't Ok")
+                }
+                return response.json()
+            })
+            .then((data) => {
+                setYMapsCards(data.data)
+                console.log(data.data)
+            })
+            .catch((error) => {
+                console.error(error)
+            })
+    }, [])
 
     return (
         <div className='map-container'>
@@ -68,25 +93,31 @@ export const YandexMap = ({
                 <YMaps version={"2.1.79"}>
                     <Map
                         {...props}
-                        defaultState={{ center: cards[0].geometry, zoom: 5 }}
+                        defaultState={{
+                            center: [
+                                yMapsCards[0]?.coordinates[0],
+                                yMapsCards[0]?.coordinates[1],
+                            ],
+                            zoom: 5,
+                        }}
                         modules={["geoObject.addon.hint"]}
                         className={`w-full h-full ${className || ""}`}
                         onClick={() => {
                             setSelectedCard(null)
                         }}
                     >
-                        {cards.map(({ title, geometry, id }) => (
+                        {yMapsCards.map(({ name, coordinates, id }) => (
                             <Placemark
-                                geometry={geometry}
+                                geometry={[coordinates[0], coordinates[1]]}
                                 options={{
                                     iconColor: "red",
                                 }}
                                 properties={{
-                                    hintContent: title,
+                                    hintContent: name,
                                 }}
                                 onClick={() =>
                                     setSelectedCard(
-                                        cards.find((c) => c?.id === id)
+                                        yMapsCards.find((c) => c?.id === id)
                                     )
                                 }
                             />
@@ -105,10 +136,10 @@ export const YandexMap = ({
                         }}
                     >
                         <Card
-                            title={selectedCard?.title}
-                            addressTitle={selectedCard?.addressTitle}
-                            address={selectedCard?.address}
-                            image={selectedCard?.image}
+                            title={selectedCard?.name}
+                            addressTitle={selectedCard?.region}
+                            address={selectedCard?.region}
+                            image={selectedCard?.img}
                             className='w-full'
                             outlined
                         />

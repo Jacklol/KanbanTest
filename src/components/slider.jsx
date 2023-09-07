@@ -4,7 +4,7 @@ import { Pagination } from "swiper/modules"
 import "swiper/scss"
 import { HeroSearch } from "./hero-search"
 
-export const Slider = ({ images, setShowSearch }) => {
+export const Slider = ({ images, setShowSearch, toggleLockClass }) => {
     return (
         <Swiper
             spaceBetween={0}
@@ -21,7 +21,10 @@ export const Slider = ({ images, setShowSearch }) => {
                     />
                 </SwiperSlide>
             ))}
-            <HeroSearch setShowSearch={setShowSearch} />
+            <HeroSearch
+                setShowSearch={setShowSearch}
+                toggleLockClass={toggleLockClass}
+            />
         </Swiper>
     )
 }

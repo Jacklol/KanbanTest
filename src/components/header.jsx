@@ -2,6 +2,7 @@ import React from "react"
 import { Menu } from "./menu"
 import Filters from "./filters"
 import Search from "./search"
+import { HomeAddPopup } from "./home-add-popup"
 
 export const Header = ({
     isAuth,
@@ -11,6 +12,9 @@ export const Header = ({
     setShowFilter,
     showSearch,
     setShowSearch,
+    toggleLockClass,
+    showAdd,
+    setShowAdd,
 }) => {
     return (
         <header className='header'>
@@ -19,7 +23,11 @@ export const Header = ({
                     <li className='navbar__item navbar-item'>
                         <div
                             className='navbar-item__link'
-                            onClick={() => setShowSearch(true)}
+                            onClick={() => {
+                                setShowAdd(true)
+                                setShowSearch(true)
+                                toggleLockClass()
+                            }}
                         >
                             <svg
                                 xmlns='http://www.w3.org/2000/svg'
@@ -230,7 +238,13 @@ export const Header = ({
                 </ul>
             </nav>
             {menuToggleOpen && <Menu />}
-            {showSearch && <Search setShowSearch={setShowSearch} />}
+            {showAdd && <HomeAddPopup />}
+            {showSearch && (
+                <Search
+                    setShowSearch={setShowSearch}
+                    toggleLockClass={toggleLockClass}
+                />
+            )}
             {showFilter && <Filters />}
         </header>
     )
