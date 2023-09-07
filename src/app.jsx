@@ -64,7 +64,7 @@ export const App = () => {
     }
 
     const [showFilter, setShowFilter] = useState(false)
-    const [showSearch, setShowSearch] = useState(true)
+    const [showSearch, setShowSearch] = useState(false)
     return (
         <>
             {/* <FavoriteButton /> */}

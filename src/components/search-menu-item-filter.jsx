@@ -4,7 +4,13 @@ import { SearchMenuFilterBlock } from "./search-menu-filter-block"
 import RangeSlider from "./range-slider"
 import usePosition from "../hooks/usePosition"
 
-export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
+export const SearchMenuItemFilter = ({
+    selectedItem,
+    setSearchMenuOpen,
+    setResultsListItems,
+    resultsListItems,
+    setResultsListOpen,
+}) => {
     const { position, error } = usePosition()
     const getDefaultStateMapping = () => ({
         discount: [],
@@ -18,20 +24,49 @@ export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
         service: [],
         gameType: "sport",
         location: {
-            prefferedDistance: "",
-            currentLat: "",
-            currentLon: "",
+            preferredDistance: 200,
+            currentLat: position ? position.latitude : 0,
+            currentLon: position ? position.longitude : 0,
         },
     })
     const [filterTotalOptions, setFilterTotalOptions] = useState(
         getDefaultStateMapping
     )
-    useEffect(() => {}, [filterTotalOptions])
+    console.log(filterTotalOptions)
 
-    const handleFilterTotalOptions = (data) => {
-        setFilterTotalOptions(data)
+    useEffect(() => {
+        setFilterTotalOptions({
+            ...filterTotalOptions,
+            location: {
+                ...filterTotalOptions?.location,
+                currentLat: position && position.latitude,
+                currentLon: position && position.longitude,
+            },
+        })
+    }, [position])
+    const requestObject = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ skip: 0, take: 100, where: filterTotalOptions }),
     }
-    const [sliderValue, setSliderValue] = useState(200)
+    useEffect(() => {
+        fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("response isn't Ok")
+                }
+                return response.json()
+            })
+            .then((data) => {
+                setResultsListItems(data)
+            })
+            .catch((error) => {
+                console.error(error)
+            })
+    }, [filterTotalOptions])
+
     return (
         <div className='search-menu-item-filter-container'>
             <div
@@ -62,20 +97,36 @@ export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
                         <div className='search-menu-item-filter-horiz-slider'>
                             <div className='search-menu-item-filter-horiz-slider-data'>
                                 <div>
-                                    <p>{sliderValue}</p>
+                                    <p>
+                                        {
+                                            filterTotalOptions?.location
+                                                ?.preferredDistance
+                                        }
+                                    </p>
                                     <span>км</span>
                                 </div>
                                 <div>
-                                    <p>26</p>
+                                    <p>{resultsListItems.data.length}</p>
                                     <span>шт.</span>
                                 </div>
                             </div>
                             <RangeSlider
-                                min={-300}
-                                marks={[2800]}
-                                max={4000}
-                                value={sliderValue}
-                                onChange={setSliderValue}
+                                min={0}
+                                marks={[500]}
+                                max={600}
+                                value={
+                                    filterTotalOptions?.location
+                                        ?.preferredDistance
+                                }
+                                onChange={(preferredDistance) =>
+                                    setFilterTotalOptions({
+                                        ...filterTotalOptions,
+                                        location: {
+                                            ...filterTotalOptions?.location,
+                                            preferredDistance,
+                                        },
+                                    })
+                                }
                             />
                         </div>
                     )}
@@ -84,16 +135,24 @@ export const SearchMenuItemFilter = ({ selectedItem, setSearchMenuOpen }) => {
                             return (
                                 <SearchMenuFilterBlock
                                     filter={filter}
-                                    handleFilterTotalOptions={
-                                        handleFilterTotalOptions
-                                    }
-                                    sliderValue={sliderValue}
+                                    onChange={(selected) => {
+                                        console.log("SELECTED", {
+                                            ...filterTotalOptions,
+                                            [filter?.value]: selected,
+                                        })
+                                        setFilterTotalOptions({
+                                            ...filterTotalOptions,
+                                            [filter?.value]: selected,
+                                        })
+                                    }}
                                     position={position}
                                 />
                             )
                         })}
                     </div>
-                    <Button>Применить</Button>
+                    <Button onClick={() => setResultsListOpen(true)}>
+                        Применить
+                    </Button>
                 </div>
             </div>
         </div>

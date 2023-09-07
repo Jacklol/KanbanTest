@@ -7,8 +7,8 @@ export const RoundedReturn = ({ setSearchInputOpen, clearSearchInput }) => {
         <div
             className='rounded-return-container'
             onClick={() => {
-                setSearchInputOpen(false)
-                clearSearchInput()
+                setSearchInputOpen && setSearchInputOpen(false)
+                clearSearchInput && clearSearchInput()
             }}
         >
             <div className='rounded-return'>

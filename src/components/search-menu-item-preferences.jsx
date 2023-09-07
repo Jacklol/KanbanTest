@@ -2,56 +2,29 @@ import React, { useEffect, useState } from "react"
 import CloseArrowSvg from "../assets/svgs/close-arrow"
 import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
 import Button from "./button"
+import { countriesDataArray } from "../data/countries"
 
-export const SearchMenuItemPreferences = ({ setPreferencesOpen }) => {
-    const [countries, setCountries] = useState([])
-    useEffect(() => {
-        const fetchCountry = async () => {
-            try {
-                const request = await fetch(
-                    `${process.env.REACT_APP_API_URL}/country`
-                )
-                const result = await request.json()
-                setCountries(result)
-            } catch (error) {
-                console.error("Error fetching data:", error)
-            }
-        }
-        fetchCountry()
-    }, [])
-
-    const searchMenuItemPreferencesOptions = {
-        countries: countries.map((c) => c.name),
-        regions: countries.map((c) => c.regions.map((r) => r.name)),
-        languages: ["Русский", "Белоруский", "Казахский"],
-        currency: ["Рубль", "Евро", "Доллар"],
-    }
-
-    const [selectedCountry, setSelectedCountry] = useState("Россия")
-    const [selectedRegion, setSelectedRegion] = useState("Московская область")
-    const [selectedLanguage, setSelectedLanguage] = useState("Русский")
-    const [selectedCurrency, setSelectedCurrency] = useState("Рубль")
-
-    const handleCountrySelect = (country) => {
-        setSelectedCountry(country)
-    }
-
-    const handleRegionSelect = (region) => {
-        setSelectedRegion(region)
-    }
-
-    const handleLanguageSelect = (language) => {
-        setSelectedLanguage(language)
-    }
-
-    const handleCurrencySelect = (currency) => {
-        setSelectedCurrency(currency)
-    }
-
-    const filteredRegions = countries.find(
-        (country) => country.name === selectedCountry
+export const SearchMenuItemPreferences = ({
+    setPreferencesOpen,
+    setSelectedPreferences,
+}) => {
+    const [selectedCountry, setSelectedCountry] = useState(
+        countriesDataArray[0].countryName
     )
-
+    const [selectedRegion, setSelectedRegion] = useState("")
+    const [selectedCurrency, setSelectedCurrency] = useState("")
+    const [selectedLanguage, setSelectedLanguage] = useState("")
+    const getCountryData = (selectedCountry) => {
+        return countriesDataArray.find(
+            (country) => country.countryName === selectedCountry
+        )
+    }
+    const selectedCountryData = getCountryData(selectedCountry)
+    useEffect(() => {
+        setSelectedRegion(selectedCountryData.regions[0].name)
+        setSelectedLanguage(selectedCountryData.languages[0].name)
+        setSelectedCurrency(selectedCountryData.currencies[0].name)
+    }, [selectedCountry, selectedCountryData])
     return (
         <div className='search-menu-item-preferences'>
             <div
@@ -66,42 +39,55 @@ export const SearchMenuItemPreferences = ({ setPreferencesOpen }) => {
                     <div className='search-menu-item-preferences-inputs'>
                         <SearchMenuItemPreferencesSelect
                             title='Страна'
-                            value={selectedCountry}
-                            options={searchMenuItemPreferencesOptions.countries}
+                            options={countriesDataArray.map(
+                                (country) => country.countryName
+                            )}
                             arrowDown
-                            onSelect={handleCountrySelect}
+                            selectedCountry={selectedCountry}
+                            onSelect={(value) => setSelectedCountry(value)}
                         />
                         {selectedCountry && (
                             <SearchMenuItemPreferencesSelect
                                 title='Регион'
-                                value={selectedRegion}
-                                options={
-                                    filteredRegions
-                                        ? filteredRegions.regions.map(
-                                              (r) => r.name
-                                          )
-                                        : []
-                                }
+                                options={selectedCountryData.regions.map(
+                                    (region) => region.name
+                                )}
+                                selectedRegion={selectedRegion}
                                 arrowDown
-                                onSelect={handleRegionSelect}
+                                onSelect={(value) => setSelectedRegion(value)}
                             />
                         )}
+
                         <SearchMenuItemPreferencesSelect
                             title='Язык'
-                            value={selectedLanguage}
-                            options={searchMenuItemPreferencesOptions.languages}
+                            options={selectedCountryData.languages.map(
+                                (language) => language.name
+                            )}
+                            selectedLanguage={selectedLanguage}
                             arrowDown
-                            onSelect={handleLanguageSelect}
+                            onSelect={(value) => setSelectedLanguage(value)}
                         />
                         <SearchMenuItemPreferencesSelect
                             title='Валюта'
-                            value={selectedCurrency}
-                            options={searchMenuItemPreferencesOptions.currency}
+                            options={selectedCountryData.currencies.map(
+                                (currency) => currency.name
+                            )}
+                            selectedCurrency={selectedCurrency}
                             arrowDown
-                            onSelect={handleCurrencySelect}
+                            onSelect={(value) => setSelectedCurrency(value)}
                         />
                     </div>
-                    <Button className='search-menu-item-submit'>
+                    <Button
+                        className='search-menu-item-submit'
+                        onClick={() => {
+                            setSelectedPreferences({
+                                country: selectedCountry,
+                                currency: selectedCurrency,
+                                iconUrl: selectedCountryData.iconUrl,
+                            })
+                            setPreferencesOpen(false)
+                        }}
+                    >
                         Применить
                     </Button>
                 </div>

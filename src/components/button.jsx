@@ -13,6 +13,7 @@ export const Button = ({
             {...props}
             className={`button ${className || ""}`}
             style={style}
+            onClick={onClick}
         >
             {mail && (
                 <svg

@@ -1,42 +1,71 @@
-.search-menu-filter-block-game {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
+.search-menu-filter-block {
     &-item {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: px(1) solid rgba(0, 0, 0, 0.3);
-        padding: px(9) px(0);
-    }
-    &-svg {
-        width: px(24.13);
-        height: px(26.85);
-        svg {
-            min-width: px(24.13);
-            min-height: px(26.85);
+        position: relative;
+        & label {
+            &.checkbox-label.search-menu-filter-block-checkbox {
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 1;
+            }
+        }
+        h5 {
+            position: relative;
+            z-index: 2;
+        }
+        &.selected {
+            h5 {
+                color: #0a84fe;
+            }
         }
     }
-    &-content {
+    &-game {
+        width: 100%;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         justify-content: flex-start;
-        & > div:last-child {
-            padding-left: px(24);
-            h3 {
-                font-size: px(20);
-                line-height: px(26);
-                color: rgba(0, 0, 0, 0.5);
-                font-weight: 300;
+        &-item {
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: px(1) solid rgba(0, 0, 0, 0.3);
+            padding: px(9) px(0);
+            &.selected {
+                h5 {
+                    color: #0a84fe;
+                }
             }
-            p {
-                font-size: px(20);
-                line-height: px(26);
-                color: rgba(0, 0, 0);
-                font-weight: 300;
+        }
+        &-svg {
+            width: px(24.13);
+            height: px(26.85);
+            svg {
+                min-width: px(24.13);
+                min-height: px(26.85);
+            }
+        }
+        &-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            & > div:last-child {
+                padding-left: px(24);
+                h3 {
+                    font-size: px(20);
+                    line-height: px(26);
+                    color: rgba(0, 0, 0, 0.5);
+                    font-weight: 300;
+                }
+                p {
+                    font-size: px(20);
+                    line-height: px(26);
+                    color: rgba(0, 0, 0);
+                    font-weight: 300;
+                }
             }
         }
     }

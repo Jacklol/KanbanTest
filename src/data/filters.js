@@ -2,6 +2,7 @@ export const filtersDataArray = [
     {
         title: "Игра. Отдых. Услуги",
         value: "games",
+        eventType: "game",
         iconUrl: "/games.svg",
         filters: [
             {
@@ -37,7 +38,7 @@ export const filtersDataArray = [
                     { label: "Поло", value: "polo" },
                     { label: "Мотогонки", value: "motorcycle_racing" },
                     { label: "Гольф", value: "golf" },
-                    { label: "Рэгби", value: "rugby" },
+                    { label: "Регби", value: "rugby" },
                 ],
             },
         ],
@@ -45,6 +46,7 @@ export const filtersDataArray = [
     {
         title: "Турниры. Соревнования",
         value: "tournaments",
+        eventType: "tournaments",
         iconUrl: "/tournament.svg",
         filters: [
             {
@@ -121,7 +123,7 @@ export const filtersDataArray = [
                     { label: "Поло", value: "polo" },
                     { label: "Мотогонки", value: "motorcycle_racing" },
                     { label: "Гольф", value: "golf" },
-                    { label: "Рэгби", value: "rugby" },
+                    { label: "Регби", value: "rugby" },
                 ],
             },
             {
@@ -149,6 +151,7 @@ export const filtersDataArray = [
     {
         title: "Туры. Гиды.",
         value: "guides_education",
+        eventType: "guides_education",
         iconUrl: "/tour-golf.svg",
         filters: [
             {
@@ -234,7 +237,7 @@ export const filtersDataArray = [
                     { label: "Поло", value: "polo" },
                     { label: "Мотогонки", value: "motorcycle_racing" },
                     { label: "Гольф", value: "golf" },
-                    { label: "Рэгби", value: "rugby" },
+                    { label: "Регби", value: "rugby" },
                 ],
             },
             {
@@ -360,7 +363,7 @@ export const filtersDataArray = [
                     { label: "Поло", value: "polo" },
                     { label: "Мотогонки", value: "motorcycle_racing" },
                     { label: "Гольф", value: "golf" },
-                    { label: "Рэгби", value: "rugby" },
+                    { label: "Регби", value: "rugby" },
                 ],
             },
             {
