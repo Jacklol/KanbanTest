@@ -17,14 +17,6 @@ import sliderImage5 from "./assets/images/slider/1.png"
 import boomImage from "./assets/images/boom.png"
 import cocktailImage from "./assets/images/cocktail.png"
 import icecreamImage from "./assets/images/icecream.png"
-import cardImage1 from "./assets/images/cards/1.png"
-import cardImage2 from "./assets/images/cards/2.png"
-import cardImage3 from "./assets/images/cards/3.png"
-import cardImage4 from "./assets/images/cards/4.png"
-import cardImage5 from "./assets/images/cards/5.png"
-import cardImage6 from "./assets/images/cards/6.png"
-import cardImage7 from "./assets/images/cards/7.png"
-import cardImage8 from "./assets/images/cards/8.png"
 import ad1Image from "./assets/images/ad-1.png"
 import ad2Image from "./assets/images/ad-2.png"
 import ad3Image from "./assets/images/ad-3.png"
@@ -33,8 +25,27 @@ import { MapButton } from "./components/map-btn"
 import SettingsButton from "./components/settings-button"
 // import FavoriteButton from "./components/favorite-button"
 import { YandexMap } from "./components/yandex-map"
+import { EventsCards } from "./components/events-cards"
 
 export const App = () => {
+    const [isLocked, setIsLocked] = useState(false)
+    const [showAdd, setShowAdd] = useState(false)
+    const [isChecked, setIsChecked] = useState(false)
+    useEffect(() => {
+        if (isLocked) {
+            document.documentElement.classList.add("lock")
+        } else {
+            document.documentElement.classList.remove("lock")
+        }
+        return () => {
+            document.documentElement.classList.remove("lock")
+        }
+    }, [isLocked])
+
+    const toggleLockClass = () => {
+        setIsLocked(!isLocked)
+    }
+
     const handleScrollToTop = () => {
         window.scrollTo({
             top: 0,
@@ -46,7 +57,8 @@ export const App = () => {
         const handleScroll = () => {
             const scrollTop =
                 window.pageYOffset || document.documentElement.scrollTop
-            setScrollActive(scrollTop >= 200)
+            setScrollActive(scrollTop >= 369)
+            console.log(scrollTop)
         }
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
@@ -65,6 +77,52 @@ export const App = () => {
 
     const [showFilter, setShowFilter] = useState(false)
     const [showSearch, setShowSearch] = useState(false)
+    const [subscription, setSubscription] = useState("")
+    const [subscriptionResponse, setSubscriptionResponse] = useState("")
+    useEffect(() => {
+        if (subscription.trim() === "") {
+            setIsChecked(false)
+        }
+    }, [subscription])
+    const handleSubmit = (e) => {
+        setSubscriptionResponse("")
+        e.preventDefault()
+
+        const requestObject = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email: subscription }),
+        }
+
+        fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
+            .then((response) => {
+                if (response.status === 409) {
+                    setSubscriptionResponse("Email уже существует")
+                } else if (response.status === 421) {
+                    setSubscriptionResponse(
+                        "Временные неполадки в системе. Повторите попытку позже"
+                    )
+                } else if (response.status === 400) {
+                    setSubscriptionResponse(
+                        "Введен некорректный адрес электронной почты"
+                    )
+                } else if (response.status === 201) {
+                    setSubscriptionResponse("Ваша подписка успешно создана")
+                } else {
+                    setSubscriptionResponse(
+                        "Произошла ошибка: " + response.statusText
+                    )
+                }
+                return response.json()
+            })
+            .catch((error) => {
+                setSubscriptionResponse(
+                    "При отправке формы произошла ошибка: " + error.message
+                )
+            })
+    }
     return (
         <>
             {/* <FavoriteButton /> */}
@@ -72,11 +130,17 @@ export const App = () => {
                 {!menuToggleOpen && (
                     <section className='home__ad home__ad--1'>
                         <div className='container'>
-                            <img
-                                src={ad1Image}
-                                className='home__ad-image'
-                                alt='home-ad-1'
-                            />
+                            <a
+                                href='https://yudginstudio.com'
+                                target='_blank'
+                                rel='noopener noreferrer'
+                            >
+                                <img
+                                    src={ad1Image}
+                                    className='home__ad-image'
+                                    alt='home-ad-1'
+                                />
+                            </a>
                         </div>
                     </section>
                 )}
@@ -88,18 +152,23 @@ export const App = () => {
                     setShowFilter={setShowFilter}
                     showSearch={showSearch}
                     setShowSearch={setShowSearch}
+                    toggleLockClass={toggleLockClass}
+                    showAdd={showAdd}
+                    setShowAdd={setShowAdd}
                 />
                 <main>
                     <Slider
                         images={[
-                            sliderImage1,
-                            sliderImage2,
-                            sliderImage3,
-                            sliderImage4,
-                            sliderImage5,
+                            { type: "image", src: sliderImage1 },
+                            { type: "image", src: sliderImage2 },
+                            { type: "image", src: sliderImage3 },
+                            { type: "image", src: sliderImage4 },
+                            { type: "youtube", src: "4YxkN_e3MjA" },
+                            { type: "image", src: sliderImage5 },
                         ]}
                         isAuth={isAuth}
                         setShowSearch={setShowSearch}
+                        toggleLockClass={toggleLockClass}
                     />
 
                     <section>
@@ -134,7 +203,11 @@ export const App = () => {
                                     <ImageBlock src={icecreamImage} />
                                 </div>
                                 <div className='col'>
-                                    <ImageBlock video='#' src={cocktailImage} />
+                                    <ImageBlock
+                                        video
+                                        videoId='4YxkN_e3MjA'
+                                        src={cocktailImage}
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -143,64 +216,7 @@ export const App = () => {
                         <div className='container'>
                             <h2 className='h1 mb-25'>Заголовок</h2>
                             <div className='row'>
-                                <div className='col w-1/2'>
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage1}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage2}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage3}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage4}
-                                        className='mb-10'
-                                    />
-                                </div>
-                                <div className='col w-1/2 pt-20'>
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage5}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        fullSize
-                                        image={cardImage6}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage7}
-                                        className='mb-10'
-                                    />
-                                    <Card
-                                        title='Москоу Кантри Клаб'
-                                        addressTitle='Московская область'
-                                        address='Г. о. Красногорск, р. п. Нахабино'
-                                        image={cardImage8}
-                                        className='mb-10'
-                                    />
-                                </div>
+                                <EventsCards />
                             </div>
                             <Button className='home__show-all-button mt-20'>
                                 Показать все
@@ -209,11 +225,17 @@ export const App = () => {
                     </section>
                     <section className='home__ad home__ad--2'>
                         <div className='container'>
-                            <img
-                                src={ad2Image}
-                                className='home__ad-image'
-                                alt='home-ad-2'
-                            />
+                            <a
+                                href='https://yudginstudio.com'
+                                target='_blank'
+                                rel='noopener noreferrer'
+                            >
+                                <img
+                                    src={ad2Image}
+                                    className='home__ad-image'
+                                    alt='home-ad-2'
+                                />
+                            </a>
                         </div>
                     </section>
                     <section className='bg-green pt-15 pb-20'>
@@ -230,31 +252,50 @@ export const App = () => {
                                 продуктах из мира гольфа
                                 <br />и получите скидку 15%
                             </p>
-                            <form>
+                            <form onSubmit={handleSubmit}>
                                 <Input
                                     className='mt-10 mb-25'
                                     placeholder='E-mail'
+                                    onChange={(e) =>
+                                        setSubscription(e.target.value)
+                                    }
+                                    value={subscription}
                                 />
                                 <Checkbox
+                                    onChange={(e) =>
+                                        setIsChecked(e.target.checked)
+                                    }
+                                    checked={isChecked}
                                     className='mb-20'
-                                    label='Принимаю условия<br>
-политики конфиденциальности и даю согласие на обработку персональных данных '
+                                    label='Принимаю условия политики конфиденциальности и даю согласие на обработку персональных данных'
                                 />
                                 <Button
                                     className='home__subscribe-button mt-20'
-                                    mail
+                                    type='submit'
+                                    disabled={!isChecked}
                                 >
                                     Подписаться
                                 </Button>
+                                {subscriptionResponse && (
+                                    <p className='form-response-output'>
+                                        {subscriptionResponse}
+                                    </p>
+                                )}
                             </form>
                         </div>
                     </section>
                     <section className='home__ad home__ad--3 ip-0'>
-                        <img
-                            src={ad3Image}
-                            className='home__ad-image'
-                            alt='home-ad-3'
-                        />
+                        <a
+                            href='https://yudginstudio.com'
+                            target='_blank'
+                            rel='noopener noreferrer'
+                        >
+                            <img
+                                src={ad3Image}
+                                className='home__ad-image'
+                                alt='home-ad-3'
+                            />
+                        </a>
                     </section>
                 </main>
                 <Footer />
@@ -262,7 +303,11 @@ export const App = () => {
                     scrollActive={scrollActive}
                     handleScrollToTop={handleScrollToTop}
                 />
-                <div className='bottom_overlay-buttons'>
+                <div
+                    className={`bottom_overlay-buttons ${
+                        scrollActive ? "scroll-active" : "scroll-no-active"
+                    }`}
+                >
                     <SettingsButton />
                     <MapButton setMapOpen={setMapOpen} />
                 </div>

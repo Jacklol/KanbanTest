@@ -10,10 +10,11 @@
         position: fixed;
         top: 0;
         left: 50%;
-        transform: translateX(-50%);
         max-width: 768px;
         width: 100%;
-        height: px(4);
+        height: 4px;
+        transform: translateX(-50%);
+
         &-overflow {
             height: calc(100vh - px(24));
             overflow-y: auto;

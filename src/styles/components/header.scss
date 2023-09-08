@@ -56,9 +56,9 @@
       position: relative;
       span {
         position: absolute;
-        width: px(23);
+        width: px(31);
         height: px(23);
-        border-radius: 100%;
+        border-radius: px(20);
         background-color: #ff0a0a;
         border-radius: px(1) solid #fff;
         font-size: px(17);
@@ -67,7 +67,7 @@
         align-items: center;
         justify-content: center;
         top: 0;
-        right: 0;
+        right: px(-12);
       }
     }
   }

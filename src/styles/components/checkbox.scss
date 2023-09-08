@@ -37,6 +37,11 @@
             font-size: px(15);
             line-height: px(20);
             color: #000;
+            cursor: pointer;
+            transition: all 0.3s;
+            &:hover {
+                color: #0a84fe;
+            }
         }
     }
 }

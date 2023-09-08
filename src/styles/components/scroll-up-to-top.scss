@@ -11,6 +11,16 @@
     align-items: flex-end;
     justify-content: flex-end;
     z-index: 20;
+    &.scroll-active {
+        visibility: visible;
+        opacity: 1;
+        transition: all 0.3s;
+    }
+    &.scroll-no-active {
+        visibility: hidden;
+        opacity: 0;
+        transition: all 0.3s;
+    }
 }
 @media (min-width: 768px) {
     .scroll-up-to-top-container {
