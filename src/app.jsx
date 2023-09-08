@@ -30,6 +30,7 @@ import { EventsCards } from "./components/events-cards"
 export const App = () => {
     const [isLocked, setIsLocked] = useState(false)
     const [showAdd, setShowAdd] = useState(false)
+    const [isChecked, setIsChecked] = useState(false)
     useEffect(() => {
         if (isLocked) {
             document.documentElement.classList.add("lock")
@@ -56,7 +57,8 @@ export const App = () => {
         const handleScroll = () => {
             const scrollTop =
                 window.pageYOffset || document.documentElement.scrollTop
-            setScrollActive(scrollTop >= 200)
+            setScrollActive(scrollTop >= 369)
+            console.log(scrollTop)
         }
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
@@ -75,6 +77,52 @@ export const App = () => {
 
     const [showFilter, setShowFilter] = useState(false)
     const [showSearch, setShowSearch] = useState(false)
+    const [subscription, setSubscription] = useState("")
+    const [subscriptionResponse, setSubscriptionResponse] = useState("")
+    useEffect(() => {
+        if (subscription.trim() === "") {
+            setIsChecked(false)
+        }
+    }, [subscription])
+    const handleSubmit = (e) => {
+        setSubscriptionResponse("")
+        e.preventDefault()
+
+        const requestObject = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email: subscription }),
+        }
+
+        fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
+            .then((response) => {
+                if (response.status === 409) {
+                    setSubscriptionResponse("Email уже существует")
+                } else if (response.status === 421) {
+                    setSubscriptionResponse(
+                        "Временные неполадки в системе. Повторите попытку позже"
+                    )
+                } else if (response.status === 400) {
+                    setSubscriptionResponse(
+                        "Введен некорректный адрес электронной почты"
+                    )
+                } else if (response.status === 201) {
+                    setSubscriptionResponse("Ваша подписка успешно создана")
+                } else {
+                    setSubscriptionResponse(
+                        "Произошла ошибка: " + response.statusText
+                    )
+                }
+                return response.json()
+            })
+            .catch((error) => {
+                setSubscriptionResponse(
+                    "При отправке формы произошла ошибка: " + error.message
+                )
+            })
+    }
     return (
         <>
             {/* <FavoriteButton /> */}
@@ -111,11 +159,12 @@ export const App = () => {
                 <main>
                     <Slider
                         images={[
-                            sliderImage1,
-                            sliderImage2,
-                            sliderImage3,
-                            sliderImage4,
-                            sliderImage5,
+                            { type: "image", src: sliderImage1 },
+                            { type: "image", src: sliderImage2 },
+                            { type: "image", src: sliderImage3 },
+                            { type: "image", src: sliderImage4 },
+                            { type: "youtube", src: "4YxkN_e3MjA" },
+                            { type: "image", src: sliderImage5 },
                         ]}
                         isAuth={isAuth}
                         setShowSearch={setShowSearch}
@@ -154,7 +203,11 @@ export const App = () => {
                                     <ImageBlock src={icecreamImage} />
                                 </div>
                                 <div className='col'>
-                                    <ImageBlock video='#' src={cocktailImage} />
+                                    <ImageBlock
+                                        video
+                                        videoId='4YxkN_e3MjA'
+                                        src={cocktailImage}
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -199,22 +252,35 @@ export const App = () => {
                                 продуктах из мира гольфа
                                 <br />и получите скидку 15%
                             </p>
-                            <form>
+                            <form onSubmit={handleSubmit}>
                                 <Input
                                     className='mt-10 mb-25'
                                     placeholder='E-mail'
+                                    onChange={(e) =>
+                                        setSubscription(e.target.value)
+                                    }
+                                    value={subscription}
                                 />
                                 <Checkbox
+                                    onChange={(e) =>
+                                        setIsChecked(e.target.checked)
+                                    }
+                                    checked={isChecked}
                                     className='mb-20'
-                                    label='Принимаю условия<br>
-политики конфиденциальности и даю согласие на обработку персональных данных '
+                                    label='Принимаю условия политики конфиденциальности и даю согласие на обработку персональных данных'
                                 />
                                 <Button
                                     className='home__subscribe-button mt-20'
-                                    mail
+                                    type='submit'
+                                    disabled={!isChecked}
                                 >
                                     Подписаться
                                 </Button>
+                                {subscriptionResponse && (
+                                    <p className='form-response-output'>
+                                        {subscriptionResponse}
+                                    </p>
+                                )}
                             </form>
                         </div>
                     </section>
@@ -237,7 +303,11 @@ export const App = () => {
                     scrollActive={scrollActive}
                     handleScrollToTop={handleScrollToTop}
                 />
-                <div className='bottom_overlay-buttons'>
+                <div
+                    className={`bottom_overlay-buttons ${
+                        scrollActive ? "scroll-active" : "scroll-no-active"
+                    }`}
+                >
                     <SettingsButton />
                     <MapButton setMapOpen={setMapOpen} />
                 </div>

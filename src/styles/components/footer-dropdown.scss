@@ -10,6 +10,7 @@
         padding: px(0) px(15);
         & .dropdown {
             &-container {
+                cursor: pointer;
                 width: 100%;
                 display: flex;
                 flex-direction: column;
@@ -20,6 +21,20 @@
                 padding-bottom: px(30);
                 &.active {
                     padding-bottom: px(20);
+                }
+                &:hover {
+                    .dropdown-header {
+                        h3 {
+                            transition: all 0.3s;
+                            color: #087bef;
+                        }
+                        svg {
+                            path {
+                                transition: all 0.3s;
+                                fill: #087bef;
+                            }
+                        }
+                    }
                 }
             }
             &-header {
@@ -32,12 +47,16 @@
                     .footer-dropdown-svg {
                         transition: all 0.3s;
                         transform: rotate(180deg);
+                        path {
+                            transition: all 0.3s;
+                        }
                     }
                 }
                 h3 {
                     font-size: px(20);
                     line-height: px(26);
                     color: #ffffff;
+                    transition: all 0.3s;
                 }
                 .footer-dropdown-svg {
                     transition: all 0.3s;

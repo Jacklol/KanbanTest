@@ -1,12 +1,19 @@
 import React from "react"
 import ad4Image from "../assets/images/ad-4.png"
 import RoundedButton from "./rounded-button"
+import CloseArrowSvg from "../assets/svgs/close-arrow"
 
-export const HomeAddPopup = () => {
+export const HomeAddPopup = ({ setShowAdd, showAdd }) => {
     return (
         <div className='home-add-popup-container'>
             <div className='home-add-popup-container-overflow'>
                 <div className='home-add-popup-content'>
+                    <div
+                        className='search-menu-item-preferences-close'
+                        onClick={() => setShowAdd(!showAdd)}
+                    >
+                        <CloseArrowSvg />
+                    </div>
                     <div className='home__ad home__ad--4'>
                         <a
                             href='https://yudginstudio.com'
@@ -22,14 +29,18 @@ export const HomeAddPopup = () => {
                     </div>
                     <div className='home-add-popup-content-desc'>
                         <p>
-                            Выберите раздел с фильтрами или ищите по
+                            Выберите раздел с<br />
+                            фильтрами или ищите
                             <br />
-                            названиям, региону, …
+                            по названиям, региону, …
                         </p>
                     </div>
                 </div>
                 <div className='home-add-popup-search-btn-container'>
-                    <div className='home-add-popup-search-btn'>
+                    <div
+                        className='home-add-popup-search-btn'
+                        onClick={() => setShowAdd(!showAdd)}
+                    >
                         <RoundedButton bgShadow>
                             <svg
                                 xmlns='http://www.w3.org/2000/svg'

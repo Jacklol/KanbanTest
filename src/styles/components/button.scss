@@ -65,6 +65,16 @@
   align-items: flex-end;
   justify-content: center;
   z-index: 20;
+  &.scroll-active {
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.3s;
+  }
+  &.scroll-no-active {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
 }
 @media (min-width: 768px) {
   .bottom_overlay-buttons {

@@ -238,7 +238,9 @@ export const Header = ({
                 </ul>
             </nav>
             {menuToggleOpen && <Menu />}
-            {showAdd && <HomeAddPopup />}
+            {showAdd && (
+                <HomeAddPopup showAdd={showAdd} setShowAdd={setShowAdd} />
+            )}
             {showSearch && (
                 <Search
                     setShowSearch={setShowSearch}
