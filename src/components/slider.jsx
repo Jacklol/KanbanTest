@@ -5,7 +5,7 @@ import "swiper/scss"
 import { HeroSearch } from "./hero-search"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
 import YouTube from "react-youtube"
-
+import SlideImage from "../assets/images/slider/1.png"
 export const Slider = ({
     images,
     setShowSearch,
@@ -156,7 +156,7 @@ export const Slider = ({
                             <div className='home_page-hero-popup-content'>
                                 <h3>Фото. Видео</h3>
                                 <img
-                                    src={images[selectedSlideIndex]}
+                                    src={`${SlideImage}`}
                                     alt={`home_page-hero-popup-${selectedSlideIndex}`}
                                 />
                             </div>
@@ -182,14 +182,14 @@ export const Slider = ({
                         >
                             <Swiper
                                 spaceBetween={0}
-                                modules={[Pagination]}
+                                modules={[Pagination, Navigation]}
                                 pagination={{ clickable: true }}
-                                className='home_page-hero'
-                                onSlideChange={() => {
-                                    if (isVideoPlaying) {
-                                        setIsVideoPlaying(false)
-                                    }
+                                navigation={{
+                                    prevEl: ".swiper-button-prev",
+                                    nextEl: ".swiper-button-next",
                                 }}
+                                className='home_page-hero'
+                                ref={sliderRef}
                             >
                                 {images.map((img, i) => (
                                     <SwiperSlide key={i}>
@@ -198,15 +198,13 @@ export const Slider = ({
                                                 src={img.src}
                                                 className='slider__image'
                                                 alt={`slider-${i}`}
+                                                onClick={() => openPopup(i)}
                                             />
                                         ) : img.type === "youtube" ? (
                                             <div className='swiper-youtube'>
                                                 <YouTube
                                                     videoId={img.src}
                                                     opts={videoOpts}
-                                                    onPlay={() => {
-                                                        setIsVideoPlaying(true)
-                                                    }}
                                                     onPause={() => {
                                                         setIsVideoPlaying(false)
                                                     }}
@@ -215,10 +213,8 @@ export const Slider = ({
                                         ) : null}
                                     </SwiperSlide>
                                 ))}
-                                <HeroSearch
-                                    setShowSearch={setShowSearch}
-                                    toggleLockClass={toggleLockClass}
-                                />
+                                <div className='swiper-button-prev' />
+                                <div className='swiper-button-next' />
                             </Swiper>
                         </div>
                     </div>

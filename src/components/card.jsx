@@ -1,5 +1,5 @@
 import React from "react"
-
+import cardImage from "../assets/images/cards/1.png"
 export const Card = ({
     className,
     image,
@@ -19,7 +19,7 @@ export const Card = ({
         >
             {title && <h2 className='card__title'>{title}</h2>}
             <img
-                src={image}
+                src={`${cardImage}`}
                 className={`card__image ${fullSize ? "card__image--full" : ""}`}
                 alt='card-pic'
             />
