@@ -14,7 +14,7 @@
         padding-bottom: px(30);
         &-overflow {
             width: 100%;
-            height: calc(100vh - px(60));
+            height: calc(100% - px(60));
             overflow-y: auto;
             position: absolute;
             top: 100%;

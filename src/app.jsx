@@ -26,6 +26,7 @@ import SettingsButton from "./components/settings-button"
 // import FavoriteButton from "./components/favorite-button"
 import { YandexMap } from "./components/yandex-map"
 import { EventsCards } from "./components/events-cards"
+import ExternalLink from "./components/ExternalLink"
 
 export const App = () => {
     const [isLocked, setIsLocked] = useState(false)
@@ -130,17 +131,13 @@ export const App = () => {
                 {!menuToggleOpen && (
                     <section className='home__ad home__ad--1'>
                         <div className='container'>
-                            <a
-                                href='https://yudginstudio.com'
-                                target='_blank'
-                                rel='noopener noreferrer'
-                            >
+                            <ExternalLink href='https://yudginstudio.by'>
                                 <img
                                     src={ad1Image}
                                     className='home__ad-image'
                                     alt='home-ad-1'
                                 />
-                            </a>
+                            </ExternalLink>
                         </div>
                     </section>
                 )}
@@ -197,16 +194,21 @@ export const App = () => {
                             <ImageBlock
                                 className='mb-10 mt-25'
                                 src={boomImage}
+                                adLink='https://yudginstudio.by/'
                             />
                             <div className='row mb-10'>
                                 <div className='col'>
-                                    <ImageBlock src={icecreamImage} />
+                                    <ImageBlock
+                                        src={icecreamImage}
+                                        adLink='https://yudginstudio.by/'
+                                    />
                                 </div>
                                 <div className='col'>
                                     <ImageBlock
                                         video
                                         videoId='4YxkN_e3MjA'
                                         src={cocktailImage}
+                                        adLink='https://yudginstudio.by/'
                                     />
                                 </div>
                             </div>
@@ -225,17 +227,13 @@ export const App = () => {
                     </section>
                     <section className='home__ad home__ad--2'>
                         <div className='container'>
-                            <a
-                                href='https://yudginstudio.com'
-                                target='_blank'
-                                rel='noopener noreferrer'
-                            >
+                            <ExternalLink href='https://https://yudginstudio.by'>
                                 <img
                                     src={ad2Image}
                                     className='home__ad-image'
                                     alt='home-ad-2'
                                 />
-                            </a>
+                            </ExternalLink>
                         </div>
                     </section>
                     <section className='bg-green pt-15 pb-20'>
@@ -285,17 +283,13 @@ export const App = () => {
                         </div>
                     </section>
                     <section className='home__ad home__ad--3 ip-0'>
-                        <a
-                            href='https://yudginstudio.com'
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
+                        <ExternalLink href='https://https://yudginstudio.by'>
                             <img
                                 src={ad3Image}
                                 className='home__ad-image'
                                 alt='home-ad-3'
                             />
-                        </a>
+                        </ExternalLink>
                     </section>
                 </main>
                 <Footer />

@@ -2,6 +2,7 @@ import React from "react"
 import ad4Image from "../assets/images/ad-4.png"
 import RoundedButton from "./rounded-button"
 import CloseArrowSvg from "../assets/svgs/close-arrow"
+import ExternalLink from "./ExternalLink"
 
 export const HomeAddPopup = ({ setShowAdd, showAdd }) => {
     return (
@@ -15,17 +16,13 @@ export const HomeAddPopup = ({ setShowAdd, showAdd }) => {
                         <CloseArrowSvg />
                     </div>
                     <div className='home__ad home__ad--4'>
-                        <a
-                            href='https://yudginstudio.com'
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
+                        <ExternalLink href='https://https://yudginstudio.by'>
                             <img
                                 src={ad4Image}
                                 className='home__ad-image'
                                 alt='home-ad-4'
                             />
-                        </a>
+                        </ExternalLink>
                     </div>
                     <div className='home-add-popup-content-desc'>
                         <p>
