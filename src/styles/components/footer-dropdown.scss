@@ -22,20 +22,6 @@
                 &.active {
                     padding-bottom: px(20);
                 }
-                &:hover {
-                    .dropdown-header {
-                        h3 {
-                            transition: all 0.3s;
-                            color: #087bef;
-                        }
-                        svg {
-                            path {
-                                transition: all 0.3s;
-                                fill: #087bef;
-                            }
-                        }
-                    }
-                }
             }
             &-header {
                 width: 100%;

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { Pagination } from "swiper/modules"
+import { Navigation, Pagination } from "swiper/modules"
 import "swiper/scss"
 import { HeroSearch } from "./hero-search"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
@@ -81,8 +81,12 @@ export const Slider = ({
         <>
             <Swiper
                 spaceBetween={0}
-                modules={[Pagination]}
+                modules={[Pagination, Navigation]}
                 pagination={{ clickable: true }}
+                navigation={{
+                    prevEl: ".swiper-button-prev",
+                    nextEl: ".swiper-button-next",
+                }}
                 className='home_page-hero'
                 ref={sliderRef}
             >
@@ -108,6 +112,8 @@ export const Slider = ({
                         ) : null}
                     </SwiperSlide>
                 ))}
+                <div className='swiper-button-prev' />
+                <div className='swiper-button-next' />
                 <HeroSearch
                     setShowSearch={setShowSearch}
                     toggleLockClass={toggleLockClass}
