@@ -20,6 +20,7 @@ import icecreamImage from "./assets/images/icecream.png"
 import ad1Image from "./assets/images/ad-1.png"
 import ad2Image from "./assets/images/ad-2.png"
 import ad3Image from "./assets/images/ad-3.png"
+import ad5Image from "./assets/images/ad-5.png"
 import { ScrollUpToTopArrow } from "./components/scroll-up-to-top"
 import { MapButton } from "./components/map-btn"
 import SettingsButton from "./components/settings-button"
@@ -27,8 +28,16 @@ import SettingsButton from "./components/settings-button"
 import { YandexMap } from "./components/yandex-map"
 import { EventsCards } from "./components/events-cards"
 import ExternalLink from "./components/ExternalLink"
+import DraggableModal from "./components/draggable-modal"
 
 export const App = () => {
+    const [showAdPopup, setShowAdPopup] = useState(false)
+    useEffect(() => {
+        if (window.location.hash === "#ad") {
+            toggleLockClass()
+            setShowAdPopup(true)
+        }
+    }, [])
     const [isLocked, setIsLocked] = useState(false)
     const [showAdd, setShowAdd] = useState(false)
     const [isChecked, setIsChecked] = useState(false)
@@ -315,6 +324,26 @@ export const App = () => {
                 </div>
                 {isMapOpen && (
                     <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
+                )}
+                {showAdPopup && (
+                    <DraggableModal
+                        setShowAdPopup={setShowAdPopup}
+                        toggleLockClass={toggleLockClass}
+                    >
+                        <div className='home__ad-container-overflow'>
+                            <div className='home__ad home__ad--5'>
+                                <div className='container'>
+                                    <ExternalLink href='https://yudginstudio.by'>
+                                        <img
+                                            src={ad5Image}
+                                            className='home__ad-image'
+                                            alt='home-ad-1'
+                                        />
+                                    </ExternalLink>
+                                </div>
+                            </div>
+                        </div>
+                    </DraggableModal>
                 )}
             </div>
         </>

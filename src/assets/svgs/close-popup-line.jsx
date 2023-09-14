@@ -1,12 +1,17 @@
 import React from "react"
 
-export const ClosePopupLine = ({ setShowSearch, toggleLockClass }) => {
+export const ClosePopupLine = ({
+    setShowSearch,
+    toggleLockClass,
+    setShowAdPopup,
+}) => {
     return (
         <div
             className='close-popup-line'
             onClick={() => {
-                setShowSearch(false)
-                toggleLockClass(false)
+                setShowSearch && setShowSearch(false)
+                toggleLockClass && toggleLockClass(false)
+                setShowAdPopup && setShowAdPopup(false)
             }}
         >
             <svg

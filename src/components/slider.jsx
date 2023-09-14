@@ -74,7 +74,7 @@ export const Slider = ({
     const closePopup = () => {
         setIsPopupOpen(false)
         setSelectedSlideIndex(null)
-        toggleLockClass(false)
+        toggleLockClass()
     }
 
     return (

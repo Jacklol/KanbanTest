@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect, useRef } from "react"
 import { TelegramSvg } from "../assets/svgs/telegram"
 import { VkontakteSvg } from "../assets/svgs/vkontakte"
 import YoutubeSvg from "../assets/svgs/youtube"
@@ -28,7 +28,22 @@ export const Footer = () => {
             link: "link",
         },
     ]
+    const paymentMethodsRef = useRef(null)
+    const handleScrollFooterPayments = (event) => {
+        const delta = event.deltaY || event.detail || event.wheelDelta
+        if (delta !== 0) {
+            const currentScrollLeft = paymentMethodsRef.current.scrollLeft
+            paymentMethodsRef.current.scrollLeft = currentScrollLeft + delta
+        }
+    }
+    useEffect(() => {
+        const element = paymentMethodsRef.current
+        element.addEventListener("wheel", handleScrollFooterPayments)
 
+        return () => {
+            element.removeEventListener("wheel", handleScrollFooterPayments)
+        }
+    }, [])
     return (
         <footer>
             <div className='footer__content'>
@@ -62,7 +77,10 @@ export const Footer = () => {
                         <FooterProtection />
                         <p>Безопасные покупки</p>
                     </div>
-                    <div className='footer__payment-methods-images'>
+                    <div
+                        className='footer__payment-methods-images'
+                        ref={paymentMethodsRef}
+                    >
                         <div className='footer__payment-methods-images-img jcb'>
                             <JCB />
                         </div>

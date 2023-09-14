@@ -51,6 +51,10 @@
     width: px(27.5);
     height: px(26.23);
   }
+  & .close {
+    width: px(17) !important;
+    height: px(17) !important;
+  }
 }
 
 .bottom_overlay-buttons {

@@ -8,7 +8,7 @@
         height: 100vh;
         transform: translateX(-50%);
         background-color: #fff;
-        z-index: 32;
+        z-index: 101;
         .close-popup-line {
             cursor: pointer;
             width: 100%;
@@ -17,15 +17,16 @@
             z-index: 32;
             background-color: #fff;
             padding-top: px(10);
+            padding-bottom: px(10);
             & svg {
                 position: absolute;
-                bottom: 0;
+                bottom: 50%;
                 left: 50%;
                 z-index: 32;
                 width: px(30);
                 height: px(4);
                 z-index: 32;
-                transform: translateX(-50%);
+                transform: translate(-50%, 50%);
                 line {
                     transition: all 0.3s;
                 }
