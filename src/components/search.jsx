@@ -10,6 +10,7 @@ import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
 import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
 import { useEffect } from "react"
 import { ResultsList } from "./results-list"
+import DraggableModal from "./draggable-modal"
 
 export const Search = ({ setShowSearch, toggleLockClass }) => {
     const [preferencesOpen, setPreferencesOpen] = useState(false)
@@ -38,11 +39,10 @@ export const Search = ({ setShowSearch, toggleLockClass }) => {
     }, [searchValue])
 
     return (
-        <div className='search-container'>
-            <ClosePopupLine
-                setShowSearch={setShowSearch}
-                toggleLockClass={toggleLockClass}
-            />
+        <DraggableModal
+            setShowSearch={setShowSearch}
+            toggleLockClass={toggleLockClass}
+        >
             <div className='search'>
                 <div className='search-container-overflow'>
                     <SearchInput
@@ -86,7 +86,7 @@ export const Search = ({ setShowSearch, toggleLockClass }) => {
                     setSearchValue={setSearchValue}
                 />
             )}
-        </div>
+        </DraggableModal>
     )
 }
 

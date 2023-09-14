@@ -238,7 +238,7 @@ export const App = () => {
                     </section>
                     <section className='bg-green pt-15 pb-20'>
                         <div className='container'>
-                            <p className='text-center mb-15'>
+                            <p className='text-center mb-10'>
                                 <strong>
                                     Подпишитесь на нашу
                                     <br />
@@ -265,12 +265,13 @@ export const App = () => {
                                     }
                                     checked={isChecked}
                                     className='mb-20'
-                                    label='Принимаю условия политики конфиденциальности и даю согласие на обработку персональных данных'
+                                    label='Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных'
                                 />
                                 <Button
                                     className='home__subscribe-button mt-20'
                                     type='submit'
                                     disabled={!isChecked}
+                                    mail
                                 >
                                     Подписаться
                                 </Button>
@@ -302,7 +303,7 @@ export const App = () => {
                         scrollActive ? "scroll-active" : "scroll-no-active"
                     }`}
                 >
-                    <SettingsButton />
+                    <SettingsButton setShowAdd={setShowAdd} />
                     <MapButton setMapOpen={setMapOpen} />
                 </div>
                 {isMapOpen && (

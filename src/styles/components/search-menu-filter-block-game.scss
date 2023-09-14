@@ -4,7 +4,7 @@
         & label {
             &.checkbox-label.search-menu-filter-block-checkbox {
                 position: absolute;
-                right: 0;
+                right: px(8);
                 top: 50%;
                 transform: translateY(-50%);
                 z-index: 1;
@@ -37,6 +37,11 @@
             &.selected {
                 h5 {
                     color: #0a84fe;
+                }
+            }
+            & .checkbox-label {
+                & .checkbox-custom {
+                    margin-right: 0;
                 }
             }
         }

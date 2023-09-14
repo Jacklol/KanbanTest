@@ -14,6 +14,9 @@
             min-width: px(17);
             min-height: px(17);
         }
+        .checkbox-input:checked + .checkbox-custom {
+            border: 0;
+        }
         .checkbox-input:checked + .checkbox-custom:after {
             border-radius: 0;
         }
