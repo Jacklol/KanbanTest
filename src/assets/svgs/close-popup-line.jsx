@@ -6,7 +6,7 @@ export const ClosePopupLine = ({ setShowSearch, toggleLockClass }) => {
             className='close-popup-line'
             onClick={() => {
                 setShowSearch(false)
-                toggleLockClass()
+                toggleLockClass(false)
             }}
         >
             <svg

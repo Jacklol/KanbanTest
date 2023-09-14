@@ -14,8 +14,8 @@
   background-color: #ffffff;
   border-radius: px(40);
   .search-svg {
-    width: px(21.36);
-    height: px(21.36);
+    min-width: px(21.36);
+    min-height: px(21.36);
   }
   input {
     padding: 0;
@@ -24,6 +24,7 @@
     height: px(26);
     font-size: px(20);
     line-height: px(26);
+    font-weight: 400;
     &:focus-visible {
       border: 0;
       border-color: transparent;
