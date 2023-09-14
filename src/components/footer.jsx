@@ -7,6 +7,8 @@ import { FooterProtection } from "../assets/svgs/footer-protection"
 import { JCB } from "../assets/svgs/jcb"
 import Visa from "../assets/svgs/visa"
 import Mastercard from "../assets/svgs/mastercard"
+import { Paypal } from "../assets/svgs/paypal"
+import Mir from "../assets/svgs/mir"
 
 export const Footer = () => {
     const projectXOptions = [
@@ -69,6 +71,12 @@ export const Footer = () => {
                         </div>
                         <div className='footer__payment-methods-images-img mastercard'>
                             <Mastercard />
+                        </div>
+                        <div className='footer__payment-methods-images-img mir'>
+                            <Mir />
+                        </div>
+                        <div className='footer__payment-methods-images-img paypal'>
+                            <Paypal />
                         </div>
                     </div>
                 </div>

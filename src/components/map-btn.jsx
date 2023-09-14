@@ -4,15 +4,13 @@ import mapBtnImg from "../assets/images/map-btn-img.png"
 
 export const MapButton = ({ setMapOpen }) => {
     return (
-        <div onClick={() => setMapOpen(true)}>
-            <RoundedButton bgColor='rgba(255, 255, 255, 0.5)'>
-                <img
-                    src={mapBtnImg}
-                    alt='action-map-button'
-                    className='map-btn-img'
-                />
-            </RoundedButton>
-        </div>
+        <RoundedButton bgColor='rgba(255, 255, 255, 0.5)' onClick={setMapOpen}>
+            <img
+                src={mapBtnImg}
+                alt='action-map-button'
+                className='map-btn-img'
+            />
+        </RoundedButton>
     )
 }
 

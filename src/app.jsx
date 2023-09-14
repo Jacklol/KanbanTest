@@ -80,6 +80,7 @@ export const App = () => {
     const [showSearch, setShowSearch] = useState(false)
     const [subscription, setSubscription] = useState("")
     const [subscriptionResponse, setSubscriptionResponse] = useState("")
+    const [showAllEventsCards, setShowAllEventsCards] = useState(false)
     useEffect(() => {
         if (subscription.trim() === "") {
             setIsChecked(false)
@@ -220,9 +221,11 @@ export const App = () => {
                             <div className='row'>
                                 <EventsCards />
                             </div>
-                            <Button className='home__show-all-button mt-20'>
-                                Показать все
-                            </Button>
+                            {showAllEventsCards && (
+                                <Button className='home__show-all-button mt-20'>
+                                    Показать все
+                                </Button>
+                            )}
                         </div>
                     </section>
                     <section className='home__ad home__ad--2'>
@@ -238,7 +241,7 @@ export const App = () => {
                     </section>
                     <section className='bg-green pt-15 pb-20'>
                         <div className='container'>
-                            <p className='text-center mb-15'>
+                            <p className='text-center mb-10'>
                                 <strong>
                                     Подпишитесь на нашу
                                     <br />
@@ -265,12 +268,13 @@ export const App = () => {
                                     }
                                     checked={isChecked}
                                     className='mb-20'
-                                    label='Принимаю условия политики конфиденциальности и даю согласие на обработку персональных данных'
+                                    label='Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных'
                                 />
                                 <Button
                                     className='home__subscribe-button mt-20'
                                     type='submit'
                                     disabled={!isChecked}
+                                    mail
                                 >
                                     Подписаться
                                 </Button>
@@ -302,7 +306,11 @@ export const App = () => {
                         scrollActive ? "scroll-active" : "scroll-no-active"
                     }`}
                 >
-                    <SettingsButton />
+                    <SettingsButton
+                        setShowAdd={setShowAdd}
+                        setShowSearch={setShowSearch}
+                        toggleLockClass={toggleLockClass}
+                    />
                     <MapButton setMapOpen={setMapOpen} />
                 </div>
                 {isMapOpen && (
