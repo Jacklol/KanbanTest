@@ -23,6 +23,16 @@
   &:active {
     background-color: #0873de;
   }
+  &:disabled {
+    background-color: #0a84fe;
+    opacity: 0.5;
+    &:hover {
+      background-color: #0a84fe;
+    }
+    &:active {
+      background-color: #0a84fe;
+    }
+  }
 }
 .rounded-button-container {
   display: flex;
@@ -50,6 +60,10 @@
   & .favorite {
     width: px(27.5);
     height: px(26.23);
+  }
+  & .close {
+    width: px(17) !important;
+    height: px(17) !important;
   }
 }
 

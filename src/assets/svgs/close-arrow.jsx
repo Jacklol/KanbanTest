@@ -7,6 +7,7 @@ export default function CloseArrowSvg() {
             width='17'
             height='17'
             viewBox='0 0 17 17'
+            className='close'
         >
             <g id='cancel' transform='translate(-2209 1344.999)'>
                 <g

@@ -7,7 +7,7 @@ export const Paypal = () => {
             width='800px'
             height='800px'
             viewBox='0 -140 780 780'
-            enable-background='new 0 0 780 500'
+            enableBackground='new 0 0 780 500'
             version='1.1'
             xmlSpace='preserve'
             className='paypal'

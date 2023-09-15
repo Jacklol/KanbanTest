@@ -20,15 +20,23 @@ import icecreamImage from "./assets/images/icecream.png"
 import ad1Image from "./assets/images/ad-1.png"
 import ad2Image from "./assets/images/ad-2.png"
 import ad3Image from "./assets/images/ad-3.png"
+import ad5Image from "./assets/images/ad-5.png"
 import { ScrollUpToTopArrow } from "./components/scroll-up-to-top"
 import { MapButton } from "./components/map-btn"
 import SettingsButton from "./components/settings-button"
-// import FavoriteButton from "./components/favorite-button"
 import { YandexMap } from "./components/yandex-map"
 import { EventsCards } from "./components/events-cards"
 import ExternalLink from "./components/ExternalLink"
+import DraggableModal from "./components/draggable-modal"
 
 export const App = () => {
+    const [showAdPopup, setShowAdPopup] = useState(false)
+    useEffect(() => {
+        if (window.location.hash === "#ad") {
+            toggleLockClass()
+            setShowAdPopup(true)
+        }
+    }, [])
     const [isLocked, setIsLocked] = useState(false)
     const [showAdd, setShowAdd] = useState(false)
     const [isChecked, setIsChecked] = useState(false)
@@ -54,12 +62,14 @@ export const App = () => {
         })
     }
     const [scrollActive, setScrollActive] = useState(false)
+    const [scrollActiveBottom, setScrollActiveBottom] = useState(false)
     useEffect(() => {
         const handleScroll = () => {
-            const scrollTop =
-                window.pageYOffset || document.documentElement.scrollTop
+            const scrollTop = document.documentElement.scrollTop
             setScrollActive(scrollTop >= 369)
-            console.log(scrollTop)
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight
+            setScrollActiveBottom(window.scrollY >= scrollableHeight - 800)
         }
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
@@ -75,11 +85,12 @@ export const App = () => {
     const setMapOpen = () => {
         setIsMapOpen(!isMapOpen)
     }
-
+    const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`
     const [showFilter, setShowFilter] = useState(false)
     const [showSearch, setShowSearch] = useState(false)
     const [subscription, setSubscription] = useState("")
     const [subscriptionResponse, setSubscriptionResponse] = useState("")
+    const [error, setError] = useState("")
     const [showAllEventsCards, setShowAllEventsCards] = useState(false)
     useEffect(() => {
         if (subscription.trim() === "") {
@@ -101,21 +112,17 @@ export const App = () => {
         fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
             .then((response) => {
                 if (response.status === 409) {
-                    setSubscriptionResponse("Email уже существует")
+                    setError("Email уже существует")
                 } else if (response.status === 421) {
-                    setSubscriptionResponse(
+                    setError(
                         "Временные неполадки в системе. Повторите попытку позже"
                     )
                 } else if (response.status === 400) {
-                    setSubscriptionResponse(
-                        "Введен некорректный адрес электронной почты"
-                    )
+                    setError("Введен некорректный адрес электронной почты")
                 } else if (response.status === 201) {
                     setSubscriptionResponse("Ваша подписка успешно создана")
                 } else {
-                    setSubscriptionResponse(
-                        "Произошла ошибка: " + response.statusText
-                    )
+                    setError("Произошла ошибка: " + response.statusText)
                 }
                 return response.json()
             })
@@ -218,11 +225,23 @@ export const App = () => {
                     <section className='bg-green pt-10 pb-20'>
                         <div className='container'>
                             <h2 className='h1 mb-25'>Заголовок</h2>
-                            <div className='row'>
-                                <EventsCards />
+                            <div
+                                className={`row events-cards-container ${
+                                    showAllEventsCards && "show-all"
+                                }`}
+                            >
+                                <EventsCards
+                                    setShowAllEventsCards={
+                                        setShowAllEventsCards
+                                    }
+                                    showAllEventsCards={showAllEventsCards}
+                                />
                             </div>
-                            {showAllEventsCards && (
-                                <Button className='home__show-all-button mt-20'>
+                            {!showAllEventsCards && (
+                                <Button
+                                    className='home__show-all-button mt-20'
+                                    onClick={() => setShowAllEventsCards(true)}
+                                >
                                     Показать все
                                 </Button>
                             )}
@@ -262,6 +281,14 @@ export const App = () => {
                                     }
                                     value={subscription}
                                 />
+                                {error && (
+                                    <p
+                                        className='form-response-output text-error'
+                                        style={{ marginTop: px(-11) }}
+                                    >
+                                        {error}
+                                    </p>
+                                )}
                                 <Checkbox
                                     onChange={(e) =>
                                         setIsChecked(e.target.checked)
@@ -298,7 +325,7 @@ export const App = () => {
                 </main>
                 <Footer />
                 <ScrollUpToTopArrow
-                    scrollActive={scrollActive}
+                    scrollActive={scrollActiveBottom}
                     handleScrollToTop={handleScrollToTop}
                 />
                 <div
@@ -315,6 +342,26 @@ export const App = () => {
                 </div>
                 {isMapOpen && (
                     <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
+                )}
+                {showAdPopup && (
+                    <DraggableModal
+                        setShowAdPopup={setShowAdPopup}
+                        toggleLockClass={toggleLockClass}
+                    >
+                        <div className='home__ad-container-overflow'>
+                            <div className='home__ad home__ad--5'>
+                                <div className='container'>
+                                    <ExternalLink href='https://yudginstudio.by'>
+                                        <img
+                                            src={ad5Image}
+                                            className='home__ad-image'
+                                            alt='home-ad-1'
+                                        />
+                                    </ExternalLink>
+                                </div>
+                            </div>
+                        </div>
+                    </DraggableModal>
                 )}
             </div>
         </>

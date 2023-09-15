@@ -6,6 +6,7 @@ export const Button = ({
     onClick,
     mail,
     children,
+    disabled,
     ...props
 }) => {
     return (
@@ -14,6 +15,7 @@ export const Button = ({
             className={`button ${className || ""}`}
             style={style}
             onClick={onClick}
+            disabled={disabled}
         >
             {mail && (
                 <svg

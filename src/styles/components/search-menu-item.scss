@@ -15,24 +15,32 @@
         img {
             min-width: px(22);
             min-height: px(14.67);
+            max-width: px(22);
+            max-height: px(14.67);
         }
     }
     &:nth-child(2) {
         img {
             min-width: px(24.13);
             min-height: px(26.85);
+            max-width: px(24.13);
+            max-height: px(26.85);
         }
     }
     &:nth-child(3) {
         img {
             min-width: px(25.81);
             min-height: px(25.81);
+            max-width: px(24.13);
+            max-height: px(26.85);
         }
     }
     &:nth-child(4) {
         img {
             min-width: px(25.21);
             min-height: px(30.25);
+            max-width: px(24.13);
+            max-height: px(26.85);
         }
     }
     &:nth-child(5) {

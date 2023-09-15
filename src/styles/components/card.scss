@@ -52,3 +52,11 @@
     }
   }
 }
+.events-cards-container {
+  height: px(1270);
+  overflow: hidden;
+  &.show-all {
+    height: 100%;
+    overflow: visible;
+  }
+}

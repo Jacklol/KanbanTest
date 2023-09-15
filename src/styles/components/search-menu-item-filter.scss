@@ -2,9 +2,10 @@
     &-container {
         position: fixed;
         top: 0;
-        left: 0;
+        left: calc(50% - px(160));
         background-color: #fff;
         width: 100%;
+        max-width: 768px;
         height: 100vh;
         z-index: 30;
     }

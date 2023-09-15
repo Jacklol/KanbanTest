@@ -6,6 +6,7 @@ import { HeroSearch } from "./hero-search"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
 import YouTube from "react-youtube"
 import SlideImage from "../assets/images/slider/1.png"
+
 export const Slider = ({
     images,
     setShowSearch,
@@ -20,6 +21,7 @@ export const Slider = ({
 
     const [screenWidth, setScreenWidth] = useState(window.innerWidth)
     const [screenHeight, setScreenHeight] = useState(window.innerHeight)
+
     const videoOpts = {
         playerVars: {
             fs: 1,
@@ -74,14 +76,20 @@ export const Slider = ({
     const closePopup = () => {
         setIsPopupOpen(false)
         setSelectedSlideIndex(null)
-        toggleLockClass(false)
+        toggleLockClass()
+    }
+
+    const handleSwiperSlideChange = () => {
+        if (isVideoPlaying) {
+            setIsVideoPlaying(false)
+        }
     }
 
     return (
         <>
             <Swiper
                 spaceBetween={0}
-                modules={[Pagination, Navigation]}
+                modules={[Navigation, Pagination]}
                 pagination={{ clickable: true }}
                 navigation={{
                     prevEl: ".swiper-button-prev",
@@ -89,6 +97,7 @@ export const Slider = ({
                 }}
                 className='home_page-hero'
                 ref={sliderRef}
+                onSlideChange={handleSwiperSlideChange}
             >
                 {images.map((img, i) => (
                     <SwiperSlide key={i}>
@@ -122,101 +131,84 @@ export const Slider = ({
 
             {isPopupOpen && screenWidthVertical && (
                 <div className='home_page-hero-popup'>
-                    <div className='home_page-hero-popup'>
-                        <div className='home_page-hero-popup-overflow'>
-                            <div
-                                class='search-menu-item-preferences-close'
-                                onClick={closePopup}
+                    <div className='home_page-hero-popup-overflow'>
+                        <div
+                            className='search-menu-item-preferences-close'
+                            onClick={closePopup}
+                        >
+                            <svg
+                                xmlns='http://www.w3.org/2000/svg'
+                                width='17'
+                                height='17'
+                                viewBox='0 0 17 17'
                             >
-                                <svg
-                                    xmlns='http://www.w3.org/2000/svg'
-                                    width='17'
-                                    height='17'
-                                    viewBox='0 0 17 17'
+                                <g
+                                    id='cancel'
+                                    transform='translate(-2209 1344.999)'
                                 >
                                     <g
-                                        id='cancel'
-                                        transform='translate(-2209 1344.999)'
+                                        id='Сгруппировать_39'
+                                        data-name='Сгруппировать 39'
+                                        transform='translate(2209 -1344.999)'
                                     >
-                                        <g
-                                            id='Сгруппировать_39'
-                                            data-name='Сгруппировать 39'
-                                            transform='translate(2209 -1344.999)'
-                                        >
-                                            <path
-                                                id='Контур_32'
-                                                data-name='Контур 32'
-                                                d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                                                transform='translate(0 -0.001)'
-                                            ></path>
-                                        </g>
+                                        <path
+                                            id='Контур_32'
+                                            data-name='Контур 32'
+                                            d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
+                                            transform='translate(0 -0.001)'
+                                        ></path>
                                     </g>
-                                </svg>
-                            </div>
-                            <div className='home_page-hero-popup-content'>
-                                <h3>Фото. Видео</h3>
-                                <img
-                                    src={`${SlideImage}`}
-                                    alt={`home_page-hero-popup-${selectedSlideIndex}`}
-                                />
-                            </div>
+                                </g>
+                            </svg>
+                        </div>
+                        <div className='home_page-hero-popup-content'>
+                            <h3>Фото. Видео</h3>
+                            <img
+                                src={`${SlideImage}`}
+                                alt={`home_page-hero-popup-${selectedSlideIndex}`}
+                            />
                         </div>
                     </div>
                 </div>
             )}
             {isPopupOpen && screenWidthHorizontal && (
-                <div
-                    className='home_page-hero-popup'
-                    style={{ height: "100vh", width: "100vw" }}
-                >
-                    <div
-                        className='home_page-hero-popup'
-                        style={{ height: "100vh)", width: "100vw" }}
-                    >
-                        <div onClick={closePopup}>
-                            <ClosePopupLine />
-                        </div>
-                        <div
-                            className='home_page-hero-popup-content horizontal'
-                            style={{ height: "100%", width: "100%" }}
+                <div className='home_page-hero-popup horizontal'>
+                    <div className='home_page-hero-popup-content horizontal'>
+                        <Swiper
+                            spaceBetween={0}
+                            modules={[Navigation]}
+                            navigation={{
+                                prevEl: ".swiper-button-prev",
+                                nextEl: ".swiper-button-next",
+                            }}
+                            className='home_page-hero horizontal'
+                            onSlideChange={handleSwiperSlideChange}
                         >
-                            <Swiper
-                                spaceBetween={0}
-                                modules={[Pagination, Navigation]}
-                                pagination={{ clickable: true }}
-                                navigation={{
-                                    prevEl: ".swiper-button-prev",
-                                    nextEl: ".swiper-button-next",
-                                }}
-                                className='home_page-hero'
-                                ref={sliderRef}
-                            >
-                                {images.map((img, i) => (
-                                    <SwiperSlide key={i}>
-                                        {img.type === "image" ? (
-                                            <img
-                                                src={img.src}
-                                                className='slider__image'
-                                                alt={`slider-${i}`}
-                                                onClick={() => openPopup(i)}
+                            {images.map((img, i) => (
+                                <SwiperSlide key={i}>
+                                    {img.type === "image" ? (
+                                        <img
+                                            src={img.src}
+                                            className='slider__image'
+                                            alt={`slider-${i}`}
+                                            onClick={() => openPopup(i)}
+                                        />
+                                    ) : img.type === "youtube" ? (
+                                        <div className='swiper-youtube'>
+                                            <YouTube
+                                                videoId={img.src}
+                                                opts={videoOpts}
+                                                onPause={() => {
+                                                    setIsVideoPlaying(false)
+                                                }}
                                             />
-                                        ) : img.type === "youtube" ? (
-                                            <div className='swiper-youtube'>
-                                                <YouTube
-                                                    videoId={img.src}
-                                                    opts={videoOpts}
-                                                    onPause={() => {
-                                                        setIsVideoPlaying(false)
-                                                    }}
-                                                />
-                                            </div>
-                                        ) : null}
-                                    </SwiperSlide>
-                                ))}
-                                <div className='swiper-button-prev' />
-                                <div className='swiper-button-next' />
-                            </Swiper>
-                        </div>
+                                        </div>
+                                    ) : null}
+                                </SwiperSlide>
+                            ))}
+                            <div className='swiper-button-prev' />
+                            <div className='swiper-button-next' />
+                        </Swiper>
                     </div>
                 </div>
             )}

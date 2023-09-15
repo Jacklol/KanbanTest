@@ -88,6 +88,20 @@ footer {
             white-space: nowrap;
             gap: px(15);
             max-width: px(290);
+            &::-webkit-scrollbar {
+                width: px(1);
+                height: px(4);
+            }
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            &::-webkit-scrollbar-thumb {
+                background: #363d45;
+                border-radius: px(2);
+            }
+            &::-webkit-scrollbar-thumb:hover {
+                background: #363d45;
+            }
             &-img {
                 display: flex;
                 align-items: center;
