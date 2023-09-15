@@ -32,8 +32,6 @@ export const SearchMenuItemFilter = ({
     const [filterTotalOptions, setFilterTotalOptions] = useState(
         getDefaultStateMapping
     )
-    console.log(filterTotalOptions)
-
     useEffect(() => {
         setFilterTotalOptions({
             ...filterTotalOptions,
@@ -42,6 +40,7 @@ export const SearchMenuItemFilter = ({
                 currentLat: position && position.latitude,
                 currentLon: position && position.longitude,
             },
+            eventType: selectedItem.eventType,
         })
     }, [position])
     const requestObject = {
@@ -65,6 +64,18 @@ export const SearchMenuItemFilter = ({
             .catch((error) => {
                 console.error(error)
             })
+    }, [filterTotalOptions])
+    const [isFiltersSelected, setIsFiltersSelected] = useState(false)
+    useEffect(() => {
+        const hasSelectedFilters = Object.values(filterTotalOptions).some(
+            (value) => {
+                if (Array.isArray(value)) {
+                    return value.length > 0
+                }
+                return false
+            }
+        )
+        setIsFiltersSelected(hasSelectedFilters)
     }, [filterTotalOptions])
 
     return (
@@ -134,12 +145,9 @@ export const SearchMenuItemFilter = ({
                         {selectedItem.filters.map((filter) => {
                             return (
                                 <SearchMenuFilterBlock
+                                    key={filter?.value}
                                     filter={filter}
                                     onChange={(selected) => {
-                                        console.log("SELECTED", {
-                                            ...filterTotalOptions,
-                                            [filter?.value]: selected,
-                                        })
                                         setFilterTotalOptions({
                                             ...filterTotalOptions,
                                             [filter?.value]: selected,
@@ -150,7 +158,10 @@ export const SearchMenuItemFilter = ({
                             )
                         })}
                     </div>
-                    <Button onClick={() => setResultsListOpen(true)}>
+                    <Button
+                        onClick={() => setResultsListOpen(true)}
+                        disabled={!isFiltersSelected}
+                    >
                         Применить
                     </Button>
                 </div>

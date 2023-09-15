@@ -17,8 +17,8 @@ export const FooterDropdown = ({ options, label }) => {
             </div>
             {isOpen && (
                 <ul className='dropdown-options'>
-                    {options.map((option) => (
-                        <a href={option.link}>
+                    {options.map((option, key) => (
+                        <a href={option.link} key={key}>
                             <li
                                 key={option.value}
                                 onClick={() => handleOptionClick(option)}

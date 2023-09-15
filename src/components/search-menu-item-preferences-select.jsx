@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react"
 import { Select } from "./select"
 import { SearchMenuItemPreferencesOption } from "./search-menu-item-preferences-option"
+import DraggableModal from "./draggable-modal"
 
 export const SearchMenuItemPreferencesSelect = ({
     title,
@@ -75,23 +76,26 @@ export const SearchMenuItemPreferencesSelect = ({
                 )}
             </div>
             {isOpen && (
-                <div
-                    className={`search-menu-item-preferences-options-overflow ${
-                        showScroll ? "scroll" : ""
-                    }`}
-                >
-                    {options.map((option, index) => (
-                        <SearchMenuItemPreferencesOption
-                            key={index}
-                            option={option}
-                            setSelectedOption={setSelectedOption}
-                            onSelect={() => {
-                                onSelect(option)
-                                setSelectedOption(option)
-                            }}
-                        />
-                    ))}
-                </div>
+                <DraggableModal>
+                    <div className='search-menu-item-preferences-options-container'>
+                        <div className='select search-menu-item-preferences-select'>
+                            {title && <p>{title}</p>}
+                        </div>
+                        <div className='search-menu-item-preferences-options-overflow'>
+                            {options.map((option, index) => (
+                                <SearchMenuItemPreferencesOption
+                                    key={index}
+                                    option={option}
+                                    setSelectedOption={setSelectedOption}
+                                    onSelect={() => {
+                                        onSelect(option)
+                                        setSelectedOption(option)
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                </DraggableModal>
             )}
         </Select>
     )

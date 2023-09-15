@@ -10,7 +10,7 @@ export const ClosePopupLine = ({
             className='close-popup-line'
             onClick={() => {
                 setShowSearch && setShowSearch(false)
-                toggleLockClass && toggleLockClass(false)
+                toggleLockClass && toggleLockClass()
                 setShowAdPopup && setShowAdPopup(false)
             }}
         >

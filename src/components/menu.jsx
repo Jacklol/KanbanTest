@@ -27,8 +27,9 @@ export const Menu = () => {
         <div className='menu'>
             <div className='menu__overflow-scroll'>
                 <div className='menu__container'>
-                    {menuItems.map((menuItem) => (
+                    {menuItems.map((menuItem, key) => (
                         <MenuItem
+                            key={key}
                             icon={menuItem.icon}
                             title={menuItem.title}
                             link={menuItem.link}

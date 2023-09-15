@@ -18,10 +18,11 @@
             background-color: #fff;
             padding-top: px(10);
             padding-bottom: px(10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             & svg {
                 position: absolute;
-                bottom: 50%;
-                left: 50%;
                 z-index: 32;
                 width: px(30);
                 height: px(4);

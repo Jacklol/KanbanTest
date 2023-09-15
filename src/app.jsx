@@ -24,7 +24,6 @@ import ad5Image from "./assets/images/ad-5.png"
 import { ScrollUpToTopArrow } from "./components/scroll-up-to-top"
 import { MapButton } from "./components/map-btn"
 import SettingsButton from "./components/settings-button"
-// import FavoriteButton from "./components/favorite-button"
 import { YandexMap } from "./components/yandex-map"
 import { EventsCards } from "./components/events-cards"
 import ExternalLink from "./components/ExternalLink"
@@ -68,7 +67,6 @@ export const App = () => {
             const scrollTop =
                 window.pageYOffset || document.documentElement.scrollTop
             setScrollActive(scrollTop >= 369)
-            console.log(scrollTop)
         }
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
@@ -227,11 +225,23 @@ export const App = () => {
                     <section className='bg-green pt-10 pb-20'>
                         <div className='container'>
                             <h2 className='h1 mb-25'>Заголовок</h2>
-                            <div className='row'>
-                                <EventsCards />
+                            <div
+                                className={`row events-cards-container ${
+                                    showAllEventsCards && "show-all"
+                                }`}
+                            >
+                                <EventsCards
+                                    setShowAllEventsCards={
+                                        setShowAllEventsCards
+                                    }
+                                    showAllEventsCards={showAllEventsCards}
+                                />
                             </div>
-                            {showAllEventsCards && (
-                                <Button className='home__show-all-button mt-20'>
+                            {!showAllEventsCards && (
+                                <Button
+                                    className='home__show-all-button mt-20'
+                                    onClick={() => setShowAllEventsCards(true)}
+                                >
                                     Показать все
                                 </Button>
                             )}

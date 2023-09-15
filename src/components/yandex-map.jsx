@@ -42,7 +42,6 @@ export const YandexMap = ({
         isMapOpen && window.scrollTo(0, 0)
     }, [isMapOpen])
     const [yMapsCards, setYMapsCards] = useState([])
-    console.log(yMapsCards[0])
     const requestObject = {
         method: "POST",
         headers: {
@@ -60,7 +59,6 @@ export const YandexMap = ({
             })
             .then((data) => {
                 setYMapsCards(data.data)
-                console.log(data.data)
             })
             .catch((error) => {
                 console.error(error)
@@ -158,7 +156,7 @@ export const YandexMap = ({
                                 title={selectedCard?.name}
                                 addressTitle={selectedCard?.region}
                                 address={selectedCard?.region}
-                                image={selectedCard?.img}
+                                image={selectedCard?.image}
                                 className='w-full'
                                 outlined
                             />

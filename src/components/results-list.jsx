@@ -38,9 +38,10 @@ export const ResultsList = ({
                     </svg>
                 </div>
                 <div className='results-list-content'>
-                    {resultsListItems?.data?.map((resultsListItem) => {
+                    {resultsListItems?.data?.map((resultsListItem, key) => {
                         return (
                             <ResultsListItem
+                                key={key}
                                 resultsListItem={resultsListItem}
                             />
                         )

@@ -22,8 +22,8 @@ export default function Mir() {
                 y2='-978.524'
                 gradientTransform='matrix(.32 0 0 .32 459.34 646.84)'
             >
-                <stop offset='.3' stop-color='#00b4e6' />
-                <stop offset='1' stop-color='#088ccb' />
+                <stop offset='.3' stopColor='#00b4e6' />
+                <stop offset='1' stopColor='#088ccb' />
             </linearGradient>
             <path
                 fill='url(#a)'

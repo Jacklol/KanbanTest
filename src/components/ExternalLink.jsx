@@ -1,6 +1,6 @@
 import React from "react"
 
-export const ExternalLink = ({ href, children }) => {
+export const ExternalLink = ({ href, children, className }) => {
     const handleLinkClick = (event) => {
         event.preventDefault()
         const confirmed = window.confirm(
@@ -13,6 +13,7 @@ export const ExternalLink = ({ href, children }) => {
 
     return (
         <a
+            className={className}
             href={href}
             onClick={handleLinkClick}
             target='_blank'
