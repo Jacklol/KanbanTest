@@ -25,6 +25,7 @@ export const SearchMenuItemPreferences = ({
         setSelectedLanguage(selectedCountryData.languages[0].name)
         setSelectedCurrency(selectedCountryData.currencies[0].name)
     }, [selectedCountry, selectedCountryData])
+    const [showSelect, setShowSelect] = useState(false)
     return (
         <div className='search-menu-item-preferences'>
             <div
@@ -45,6 +46,8 @@ export const SearchMenuItemPreferences = ({
                             arrowDown
                             selectedCountry={selectedCountry}
                             onSelect={(value) => setSelectedCountry(value)}
+                            showSelect={showSelect}
+                            setShowSelect={setShowSelect}
                         />
                         {selectedCountry && (
                             <SearchMenuItemPreferencesSelect
@@ -55,6 +58,8 @@ export const SearchMenuItemPreferences = ({
                                 selectedRegion={selectedRegion}
                                 arrowDown
                                 onSelect={(value) => setSelectedRegion(value)}
+                                showSelect={showSelect}
+                                setShowSelect={setShowSelect}
                             />
                         )}
 
@@ -66,6 +71,8 @@ export const SearchMenuItemPreferences = ({
                             selectedLanguage={selectedLanguage}
                             arrowDown
                             onSelect={(value) => setSelectedLanguage(value)}
+                            showSelect={showSelect}
+                            setShowSelect={setShowSelect}
                         />
                         <SearchMenuItemPreferencesSelect
                             title='Валюта'
@@ -75,6 +82,8 @@ export const SearchMenuItemPreferences = ({
                             selectedCurrency={selectedCurrency}
                             arrowDown
                             onSelect={(value) => setSelectedCurrency(value)}
+                            showSelect={showSelect}
+                            setShowSelect={setShowSelect}
                         />
                     </div>
                     <Button

@@ -62,11 +62,14 @@ export const App = () => {
         })
     }
     const [scrollActive, setScrollActive] = useState(false)
+    const [scrollActiveBottom, setScrollActiveBottom] = useState(false)
     useEffect(() => {
         const handleScroll = () => {
-            const scrollTop =
-                window.pageYOffset || document.documentElement.scrollTop
+            const scrollTop = document.documentElement.scrollTop
             setScrollActive(scrollTop >= 369)
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight
+            setScrollActiveBottom(window.scrollY >= scrollableHeight - 800)
         }
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
@@ -82,11 +85,12 @@ export const App = () => {
     const setMapOpen = () => {
         setIsMapOpen(!isMapOpen)
     }
-
+    const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`
     const [showFilter, setShowFilter] = useState(false)
     const [showSearch, setShowSearch] = useState(false)
     const [subscription, setSubscription] = useState("")
     const [subscriptionResponse, setSubscriptionResponse] = useState("")
+    const [error, setError] = useState("")
     const [showAllEventsCards, setShowAllEventsCards] = useState(false)
     useEffect(() => {
         if (subscription.trim() === "") {
@@ -108,21 +112,17 @@ export const App = () => {
         fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
             .then((response) => {
                 if (response.status === 409) {
-                    setSubscriptionResponse("Email уже существует")
+                    setError("Email уже существует")
                 } else if (response.status === 421) {
-                    setSubscriptionResponse(
+                    setError(
                         "Временные неполадки в системе. Повторите попытку позже"
                     )
                 } else if (response.status === 400) {
-                    setSubscriptionResponse(
-                        "Введен некорректный адрес электронной почты"
-                    )
+                    setError("Введен некорректный адрес электронной почты")
                 } else if (response.status === 201) {
                     setSubscriptionResponse("Ваша подписка успешно создана")
                 } else {
-                    setSubscriptionResponse(
-                        "Произошла ошибка: " + response.statusText
-                    )
+                    setError("Произошла ошибка: " + response.statusText)
                 }
                 return response.json()
             })
@@ -281,6 +281,14 @@ export const App = () => {
                                     }
                                     value={subscription}
                                 />
+                                {error && (
+                                    <p
+                                        className='form-response-output text-error'
+                                        style={{ marginTop: px(-11) }}
+                                    >
+                                        {error}
+                                    </p>
+                                )}
                                 <Checkbox
                                     onChange={(e) =>
                                         setIsChecked(e.target.checked)
@@ -317,7 +325,7 @@ export const App = () => {
                 </main>
                 <Footer />
                 <ScrollUpToTopArrow
-                    scrollActive={scrollActive}
+                    scrollActive={scrollActiveBottom}
                     handleScrollToTop={handleScrollToTop}
                 />
                 <div

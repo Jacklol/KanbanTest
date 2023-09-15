@@ -1,7 +1,7 @@
 .search-menu-item-preferences {
     position: fixed;
     top: 0;
-    left: 0;
+    left: calc(50% - px(160));
     width: 100%;
     max-width: 768px;
     height: 100vh;
@@ -131,6 +131,13 @@
         svg {
             width: px(17);
             height: px(17);
+        }
+    }
+}
+.opened-options {
+    & .search-menu-item-preferences-options-container {
+        & .select.search-menu-item-preferences-select {
+            pointer-events: none;
         }
     }
 }

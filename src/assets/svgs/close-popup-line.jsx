@@ -1,18 +1,12 @@
 import React from "react"
 
-export const ClosePopupLine = ({
-    setShowSearch,
-    toggleLockClass,
-    setShowAdPopup,
-}) => {
+export const ClosePopupLine = ({ style = {}, onPointerDown, onClick }) => {
     return (
         <div
+            style={style}
+            onPointerDown={onPointerDown}
             className='close-popup-line'
-            onClick={() => {
-                setShowSearch && setShowSearch(false)
-                toggleLockClass && toggleLockClass()
-                setShowAdPopup && setShowAdPopup(false)
-            }}
+            onClick={onClick}
         >
             <svg
                 xmlns='http://www.w3.org/2000/svg'
