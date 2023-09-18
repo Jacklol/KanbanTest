@@ -7,7 +7,7 @@ import {
     useDragControls,
 } from "framer-motion"
 
-export default function DraggableModal({ children, show, onClose }) {
+export const DraggableModal = ({ children, show, onClose }) => {
     const controls = useAnimation()
     const dragControls = useDragControls()
     const [dragging, setDragging] = useState(false)
@@ -66,3 +66,5 @@ export default function DraggableModal({ children, show, onClose }) {
         </AnimatePresence>
     )
 }
+
+export default DraggableModal

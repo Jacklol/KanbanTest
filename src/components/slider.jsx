@@ -6,6 +6,7 @@ import { HeroSearch } from "./hero-search"
 import { ClosePopupLine } from "../assets/svgs/close-popup-line"
 import YouTube from "react-youtube"
 import SlideImage from "../assets/images/slider/1.png"
+import DraggableModal from "./draggable-modal"
 
 export const Slider = ({
     images,
@@ -70,19 +71,13 @@ export const Slider = ({
     const openPopup = (index) => {
         setSelectedSlideIndex(index)
         setIsPopupOpen(true)
-        toggleLockClass(true)
+        toggleLockClass()
     }
 
     const closePopup = () => {
         setIsPopupOpen(false)
         setSelectedSlideIndex(null)
         toggleLockClass()
-    }
-
-    const handleSwiperSlideChange = () => {
-        if (isVideoPlaying) {
-            setIsVideoPlaying(false)
-        }
     }
 
     return (
@@ -97,7 +92,6 @@ export const Slider = ({
                 }}
                 className='home_page-hero'
                 ref={sliderRef}
-                onSlideChange={handleSwiperSlideChange}
             >
                 {images.map((img, i) => (
                     <SwiperSlide key={i}>
@@ -110,13 +104,11 @@ export const Slider = ({
                             />
                         ) : img.type === "youtube" ? (
                             <div className='swiper-youtube'>
-                                <YouTube
-                                    videoId={img.src}
-                                    opts={videoOpts}
-                                    onPause={() => {
-                                        setIsVideoPlaying(false)
-                                    }}
-                                />
+                                <video autoPlay muted loop>
+                                    <source src={img.src} type='video/mp4' />
+                                    Ваш браузер не поддерживает видео данного
+                                    формата.
+                                </video>
                             </div>
                         ) : null}
                     </SwiperSlide>
@@ -162,7 +154,6 @@ export const Slider = ({
                             </svg>
                         </div>
                         <div className='home_page-hero-popup-content'>
-                            <h3>Фото. Видео</h3>
                             <img
                                 src={`${SlideImage}`}
                                 alt={`home_page-hero-popup-${selectedSlideIndex}`}
@@ -172,44 +163,54 @@ export const Slider = ({
                 </div>
             )}
             {isPopupOpen && screenWidthHorizontal && (
-                <div className='home_page-hero-popup horizontal'>
-                    <div className='home_page-hero-popup-content horizontal'>
-                        <Swiper
-                            spaceBetween={0}
-                            modules={[Navigation]}
-                            navigation={{
-                                prevEl: ".swiper-button-prev",
-                                nextEl: ".swiper-button-next",
-                            }}
-                            className='home_page-hero horizontal'
-                            onSlideChange={handleSwiperSlideChange}
-                        >
-                            {images.map((img, i) => (
-                                <SwiperSlide key={i}>
-                                    {img.type === "image" ? (
-                                        <img
-                                            src={img.src}
-                                            className='slider__image'
-                                            alt={`slider-${i}`}
-                                            onClick={() => openPopup(i)}
-                                        />
-                                    ) : img.type === "youtube" ? (
-                                        <div className='swiper-youtube'>
-                                            <YouTube
-                                                videoId={img.src}
-                                                opts={videoOpts}
-                                                onPause={() => {
-                                                    setIsVideoPlaying(false)
-                                                }}
-                                            />
-                                        </div>
-                                    ) : null}
-                                </SwiperSlide>
-                            ))}
-                            <div className='swiper-button-prev' />
-                            <div className='swiper-button-next' />
-                        </Swiper>
-                    </div>
+                <div className='home_page-hero-popup-draggable'>
+                    <DraggableModal
+                        show={isPopupOpen}
+                        onClose={() => {
+                            setIsPopupOpen(false)
+                            toggleLockClass()
+                        }}
+                    >
+                        <div className='home_page-hero-popup horizontal'>
+                            <div className='home_page-hero-popup-content horizontal'>
+                                <Swiper
+                                    spaceBetween={0}
+                                    modules={[Navigation]}
+                                    navigation={{
+                                        prevEl: ".popup-arrow-prev",
+                                        nextEl: ".popup-arrow-next",
+                                    }}
+                                    className='home_page-hero horizontal'
+                                >
+                                    {images.map((img, i) => (
+                                        <SwiperSlide key={i}>
+                                            {img.type === "image" ? (
+                                                <img
+                                                    src={img.src}
+                                                    className='slider__image'
+                                                    alt={`slider-${i}`}
+                                                />
+                                            ) : img.type === "youtube" ? (
+                                                <div className='swiper-youtube'>
+                                                    <video autoPlay muted loop>
+                                                        <source
+                                                            src={img.src}
+                                                            type='video/mp4'
+                                                        />
+                                                        Ваш браузер не
+                                                        поддерживает видео
+                                                        данного формата.
+                                                    </video>
+                                                </div>
+                                            ) : null}
+                                        </SwiperSlide>
+                                    ))}
+                                </Swiper>
+                                <div className='swiper-button-prev popup-arrow-prev' />
+                                <div className='swiper-button-next popup-arrow-next' />
+                            </div>
+                        </div>
+                    </DraggableModal>
                 </div>
             )}
         </>

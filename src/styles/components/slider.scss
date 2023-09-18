@@ -11,20 +11,13 @@
   max-height: px(290);
   & .swiper-wrapper {
     & .swiper-slide {
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      min-height: 100%;
-    }
-    & .swiper-youtube {
-      height: 100%;
-      min-height: 100%;
-      max-height: 100%;
-      & > div {
-        height: 100%;
-        iframe {
+      & .swiper-youtube {
+        overflow: hidden;
+        height: px(290);
+        video {
+          object-fit: cover;
+          height: 100%;
           width: 100%;
-          height: px(290);
         }
       }
     }
@@ -38,6 +31,7 @@
     left: 50%;
     transform: translateX(-50%);
     & .swiper-pagination-bullet {
+      cursor: pointer;
       display: flex;
       width: px(10);
       height: px(10);
@@ -52,6 +46,15 @@
   }
   &-popup {
     padding-bottom: px(0);
+    &-draggable {
+      position: relative;
+      z-index: 101;
+      & .draggable-modal-container {
+        & .close-popup-line {
+          z-index: 102;
+        }
+      }
+    }
     &-overflow {
       width: 100%;
       height: calc(100vh - px(20));
@@ -109,16 +112,68 @@
       background-color: transparent;
       &.horizontal {
         margin-top: 0;
+        & .search-menu-item-preferences-close {
+          z-index: 121;
+        }
         & .swiper {
           width: calc(100% - px(40));
           height: 100%;
           max-height: 100%;
           & .swiper-wrapper {
             & .swiper-slide {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
               & .slider__image {
+                width: px(280);
+                height: px(253);
                 object-fit: contain;
               }
+              & .swiper-youtube {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                object-fit: cover;
+                video {
+                  width: 100%;
+                  max-width: px(280);
+                  height: 100%;
+                  max-height: px(253);
+                }
+              }
             }
+          }
+        }
+        & .popup-arrow-prev {
+          position: absolute;
+          color: #000;
+          width: px(15);
+          height: px(15);
+          background-color: #39ca1c;
+          border-radius: px(30);
+          left: px(2.5);
+          &::after {
+            content: "←";
+            font-size: px(10);
+            line-height: px(10);
+          }
+        }
+        & .popup-arrow-next {
+          position: absolute;
+          color: #000;
+          width: px(15);
+          height: px(15);
+          background-color: #39ca1c;
+          border-radius: px(30);
+          right: px(2.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          &::after {
+            content: "→";
+            font-size: px(10);
+            line-height: px(10);
           }
         }
       }
