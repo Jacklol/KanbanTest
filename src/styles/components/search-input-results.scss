@@ -9,7 +9,10 @@
         align-items: flex-start;
         justify-content: flex-start;
         gap: px(17);
-        padding: px(87) px(15) px(30);
+        padding: px(87) 0 px(30);
+        &.no-items {
+            padding: px(142) 0 px(30);
+        }
         &-overflow {
             width: 100%;
             max-width: 768px;
@@ -20,7 +23,6 @@
             top: 0;
             left: calc(50% - px(160));
             z-index: 1;
-            height: px(40);
             &::-webkit-scrollbar {
                 width: px(3);
             }

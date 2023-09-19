@@ -27,7 +27,7 @@ export const SearchInput = ({
             return () => {
                 document.removeEventListener("mousedown", handleClickOutside)
             }
-        }, [setSearchInputOpen])
+        }, [])
     }
 
     useOutsideAlerter()

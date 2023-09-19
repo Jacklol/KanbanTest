@@ -10,10 +10,10 @@ import {
     Slider,
 } from "./components"
 import sliderImage1 from "./assets/images/slider/1.png"
-import sliderImage2 from "./assets/images/slider/1.png"
-import sliderImage3 from "./assets/images/slider/1.png"
+import sliderImage2 from "./assets/images/slider/2.png"
+import sliderImage3 from "./assets/images/slider/2.png"
 import sliderImage4 from "./assets/images/slider/1.png"
-import sliderImage5 from "./assets/images/slider/1.png"
+import sliderImage5 from "./assets/images/slider/2.png"
 import boomImage from "./assets/images/boom.png"
 import cocktailImage from "./assets/images/cocktail.png"
 import icecreamImage from "./assets/images/icecream.png"
