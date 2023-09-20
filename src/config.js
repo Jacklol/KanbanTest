@@ -1,4 +1,3 @@
-export const config = { 
-    apiUrl: 'http://localhost:3001',  
-
+export const config = {    
+    baseUrl: process.env.REACT_APP_API_URL,
 };

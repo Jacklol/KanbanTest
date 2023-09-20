@@ -2,13 +2,6 @@ import React from 'react';
 import { RedirectWithQuery } from '../components';
 import { routes } from '../constants/Routes';
 
-
-
-
-
-
-
-
 export const RootRouter = () => {
   /*   const activeUser = useTypeSelector(selectActiveUser);
   const breakingPath = useSelector(selectBreakingPath);

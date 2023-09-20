@@ -2,16 +2,17 @@
 
 import axios from 'axios';
 import { Cookies } from 'react-cookie';
-import StatusCode from '../../types/Errors/StatusCode';
+import StatusCode from '@types/Errors';
 import { ServerRequestError, throwNetworkError } from './errors';
+import { config } from '../../config';
 
 export const axiosInstance = axios.create({
     withCredentials: false,
 });
 
 export const getApiPath = () => {
-    const { apiUrl } = config;
-    return `${apiUrl}`;
+    const { baseUrl } = config;
+    return `${baseUrl}`;
 };
 
 export const request = async({

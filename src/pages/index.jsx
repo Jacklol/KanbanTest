@@ -1,19 +1,11 @@
+import  routes  from '@constants/Routes';
+import { Route, Routes } from 'react-router-dom';
+import { TestPage } from './TestPage';
+import { HomePage } from './HomePage';
 
-import { routes } from '../constants/Routes';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import {TestPage} from './TestPage';
 export const Router = () => (
-  <BrowserRouter>
   <Routes>
-    <Route exact path={routes.users} element={ <TestPage />}>    
-    </Route>
-   {/*  <Route exact path={routes.documents}>
-      <CheckLogin>
-        <UserContent>
-          <Documents />
-        </UserContent>
-      </CheckLogin>
-    </Route>    */}
+    <Route path='/' element={<HomePage />} />
+    <Route path={routes.users} element={<TestPage />} />
   </Routes>
-  </BrowserRouter>
 );

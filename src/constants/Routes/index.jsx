@@ -1,4 +1,4 @@
-export const routes = {
+ const routes = {
   login: '/local',
   users: '/users',
   incidentId: '/incident/:incidentId',
@@ -10,3 +10,5 @@ export const routes = {
   dashboard: '/dashboard',
   directoryExpert: '/directory-expert',
 };
+
+export default routes;
