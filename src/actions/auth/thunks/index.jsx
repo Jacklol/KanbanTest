@@ -1,4 +1,4 @@
-export { login, LOGIN } from './login';
+export { sendPhone, SEND_PHONE } from './sendPhone';
+export { confirmPhone, CONFIRM_PHONE } from './confirmPhone';
 export { logout, LOGOUT } from './logout';
-export { initAuth } from './initAuth';
-export { setActiveUser, SET_ACTIVE_USER } from './setActiveUser';
+export { loadSystemData } from './loadSystemData';

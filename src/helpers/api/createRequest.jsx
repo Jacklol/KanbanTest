@@ -59,7 +59,7 @@ export let createRequest = ({
                             }
                         }
 
-                        axios.post(`${getApiPath()}/web/auth/refresh`, {
+                        axios.post(`${getApiPath()}/api/auth/refresh`, {
                             refreshToken: token,
                         }, {
                             headers,

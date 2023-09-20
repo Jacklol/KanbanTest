@@ -7,7 +7,7 @@ import { ServerRequestError, throwNetworkError } from './errors';
 import { config } from '../../config';
 
 export const axiosInstance = axios.create({
-    withCredentials: false,
+    withCredentials: true,
 });
 
 export const getApiPath = () => {
@@ -24,12 +24,12 @@ export const request = async({
     responseType,
     onUploadProgress,
 }) => {
-    const cookies = new Cookies();
-    const accessToken = cookies.get('accessToken') || '';
+/*     const cookies = new Cookies();
+    const accessToken = cookies.get('access_token') || ''; */
 
-    if (accessToken) {
+/*     if (accessToken) {
         headers.Authorization = `Bearer ${accessToken}`;
-    }
+    } */
 
 /*     if (typeof window !== 'undefined') {
         const mindboxDeviceUUID = localStorage.getItem('mindboxDeviceUUID');
