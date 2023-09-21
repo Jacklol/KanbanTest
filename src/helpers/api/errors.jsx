@@ -7,7 +7,7 @@
  * Для правильного транспайлинга следует либо использовать @babel/plugin-transform-classes (для babel 7) либо вообще не
  * транспайлить наследование классов (сейчас именно так и происходит)
  */
-
+import { notifyError } from '@api/helpers/alertNotification';
 // Ошибка при запросе
 export class RequestError extends Error {
     constructor(message) {

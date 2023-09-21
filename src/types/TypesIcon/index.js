@@ -1,0 +1,3 @@
+const TypesIcon = {
+  HUMAN: 'HUMAN',
+};
