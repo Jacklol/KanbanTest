@@ -1,13 +1,12 @@
 import { request } from '@/helpers/api/request';
 
 
-export const sendPhone = async (tel) => {
+
+
+export const sendPhone = async (data) => {
     await request({
-        url: 'web/auth/phone',
+        url: `auth/login/start`,
         method: 'POST',
-        data: {
-            phoneNumber: tel,
-            clientRequestType: 'website',
-        },
+        data
     });
 };

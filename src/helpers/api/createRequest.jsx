@@ -3,7 +3,7 @@ import { getApiPath } from '@/helpers/api/request';
 import { getSessionFromStorage, removeSessionFromStorage, setSessionToStorageWithNewRefreshToken } from '@/helpers/auth/session';
 import { selectLoadersByName } from '@/selectors/loaders';
 import  StatusCode  from '@/types/Errors';
-import  LoaderState  from '@/types/Loaders/LoaderState';
+import  {LoaderState}  from '@/types/Loaders/LoaderState';
 import axios from 'axios';
 
 

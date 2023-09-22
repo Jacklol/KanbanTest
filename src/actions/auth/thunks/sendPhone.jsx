@@ -8,6 +8,6 @@ export const sendPhone = createAsyncThunk(
     SEND_PHONE,
     createRequest({
         type: SEND_PHONE,
-        loader: (tel) => authApi.sendPhone(tel),
+        loader: (data) => authApi.sendPhone(data),
     }),
 );

@@ -1,5 +1,6 @@
  const routes = {
-  login: '/local',
+  login: '/login',
+  blocked: '/blocked',
   users: '/users',
   incidentId: '/incident/:incidentId',
   incident: '/incident',

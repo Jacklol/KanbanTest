@@ -1,10 +1,12 @@
 import { colors } from '@/constants/Colors';
-import TypesIcon from '@types/TypesIcon';
+import {TypesIcon} from '@types/TypesIcon';
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
+import { ReactComponent as Close } from './icons/close.svg';
 
 const sprite = {
-  [TypesIcon.Human]: Human,
+  [TypesIcon.HUMAN]: Human,
+  [TypesIcon.CLOSE]: Close,
 };
 
 export const Icon = ({

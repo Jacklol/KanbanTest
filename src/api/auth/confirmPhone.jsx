@@ -1,5 +1,4 @@
 import { request } from '@/helpers/api/request';
-import { ConfirmPhoneContact, ConfirmPhoneData } from '@/types/Endpoints/auth/ConfirmPhoneContact';
 import { setSessionToStorage } from '@/helpers/auth/session';
 
 export const confirmPhone = async ({
@@ -8,7 +7,7 @@ export const confirmPhone = async ({
     fingerprint = 'web',
     isCart,
 }) => {
-    const { data } = await request<ConfirmPhoneContact>({
+    const { data } = await request({
         url: 'web/auth/phone/confirm',
         method: 'POST',
         data: {
