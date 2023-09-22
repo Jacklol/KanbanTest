@@ -3,33 +3,39 @@ import {TypesIcon} from '@types/TypesIcon';
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as Close } from './icons/close.svg';
+import { ReactComponent as Back } from './icons/back.svg';
+import { ReactComponent as redClose } from './icons/redClose.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: Close,
+  [TypesIcon.BACK]: Back,
+  [TypesIcon.REDCLOSE]: redClose,
 };
 
-export const Icon = ({
-  type,
-  xmlns = 'http://www.w3.org/2000/svg',
-  xmlnsXlink = 'http://www.w3.org/1999/xlink',
-  viewBox = '0 0 24 24',
-  width = '24px',
-  height = '24px',
-  fill = colors.brown,
-  color = '',
-  onClick,
-  onMouseDown,
-  opacity,
-  strokeOpacity,
-  fillOpacity,
-  className,
-  onMouseOver,
-}) => {
+export const Icon = (props) => {
+  const {
+    type,
+    xmlns = 'http://www.w3.org/2000/svg',
+    xmlnsXlink = 'http://www.w3.org/1999/xlink',
+    viewBox = '0 0 24 24',
+    width = '24px',
+    height = '24px',
+    fill = colors.brown,
+    color = '',
+    onClick,
+    onMouseDown,
+    opacity,
+    strokeOpacity,
+    fillOpacity,
+    className,
+    onMouseOver,
+  } = props;
   const IconComponent = sprite[type];
 
   return (
     <IconComponent
+    {...props}
       onClick={onClick}
       xmlns={xmlns}
       xmlnsXlink={xmlnsXlink}

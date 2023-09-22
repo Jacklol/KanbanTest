@@ -1,7 +1,7 @@
- const routes = {
+export const routes = {
   login: '/login',
   blocked: '/blocked',
-  users: '/users',
+  profile: '/profile',
   incidentId: '/incident/:incidentId',
   incident: '/incident',
   documents: '/documents',
@@ -12,4 +12,4 @@
   directoryExpert: '/directory-expert',
 };
 
-export default routes;
+

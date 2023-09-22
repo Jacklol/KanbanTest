@@ -1,7 +1,7 @@
 export const colors = {
     background_60: '#ACACAC99',
 
-    red: '#D62300',
+    red: '#FF0A0A',
     redError: '#D14545',
     red_10: '#D6230019',
     redDark: '#A71B00',

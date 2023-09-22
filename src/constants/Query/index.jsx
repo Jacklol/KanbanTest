@@ -1,4 +1,4 @@
-const queryParams = {
+export const queryParams = {
   VENDOR: 'vendor',
   CATEGORY: 'category',
   PAGE: 'page',
@@ -8,4 +8,4 @@ const queryParams = {
   SIZE: 'size'
 };
 
-export default queryParams;
+
