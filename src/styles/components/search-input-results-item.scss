@@ -1,14 +1,26 @@
 .search-input-results {
+    & > p.no-items {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: px(20);
+        line-height: px(26);
+        font-weight: 400;
+        padding-bottom: px(40);
+        color: #00000080;
+    }
     &-item {
         &-container {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: flex-start;
+            padding: 0 px(15);
         }
         &-svg {
             svg {
-                width: px(25);
+                min-width: px(25);
+                min-height: px(27);
             }
         }
         &-content {

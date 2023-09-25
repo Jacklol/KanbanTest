@@ -9,11 +9,14 @@
         align-items: flex-start;
         justify-content: flex-start;
         gap: px(17);
-        padding: px(87) px(15) px(30);
+        padding: px(87) 0 px(30);
+        &.no-items {
+            padding: px(142) 0 px(30);
+        }
         &-overflow {
             width: 100%;
             max-width: 768px;
-            height: calc(100% - px(10));
+            height: 100%;
             background-color: #fff;
             overflow-y: auto;
             position: fixed;

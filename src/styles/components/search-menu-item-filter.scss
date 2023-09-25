@@ -39,6 +39,7 @@
     &-content {
         padding: 0 px(15) px(18) px(15);
         & > h2 {
+            font-weight: 400;
             font-size: px(32);
             line-height: px(32);
             text-align: left;
@@ -69,10 +70,12 @@
                 display: flex;
                 align-items: flex-end;
                 p {
+                    font-weight: 400;
                     font-size: px(20);
                     line-height: px(26);
                 }
                 span {
+                    font-weight: 400;
                     font-size: px(20);
                     line-height: px(26);
                     color: rgba(0, 0, 0, 0.5);

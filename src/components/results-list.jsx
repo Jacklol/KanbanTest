@@ -1,6 +1,5 @@
 import React from "react"
 import { ResultsListItem } from "./results-list-item"
-import SearchInput from "./search-input"
 import RoundedReturn from "./rounded-return"
 
 export const ResultsList = ({
@@ -32,7 +31,7 @@ export const ResultsList = ({
                             transform='translate(0 2)'
                             fill='none'
                             stroke='#000'
-                            stroke-width='4'
+                            strokeWidth='4'
                             opacity='0.298'
                         ></line>
                     </svg>

@@ -106,7 +106,16 @@ export const ImageBlock = ({
                                 </svg>
                             </div>
                         )}
-                        {videoActive && <YouTube videoId={videoId} />}
+                        {videoActive && (
+                            <video autoPlay muted loop>
+                                <source
+                                    src='/video-example.mp4'
+                                    type='video/mp4'
+                                />
+                                Ваш браузер не поддерживает видео данного
+                                формата.
+                            </video>
+                        )}
                     </div>
                 )}
             </div>
