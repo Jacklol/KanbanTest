@@ -1,19 +1,23 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { createRootReducer } from '../reducers';
+import logger from 'redux-logger';
 
-const makeStore = () => configureStore({
+const makeStore = () =>
+  configureStore({
     reducer: createRootReducer(),
     devTools: process.env.NODE_ENV !== 'production',
-    middleware: getDefaultMiddleware => getDefaultMiddleware({
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
         serializableCheck: {
-            // Ignore these field paths in all actions
-            ignoredActionPaths: ['payload.onSuccessAction'],
-            // Ignore these paths in the state
-            ignoredPaths: ['modals'],
-        },
-    }),
-});
+          // Ignore these field paths in all actions
+          ignoredActionPaths: ['payload.onSuccessAction'],
+          // Ignore these paths in the state
+          ignoredPaths: ['modals'],
+      },
+      })
+    
+  });
 
 export const store = makeStore();
 
@@ -22,5 +26,4 @@ export const store = makeStore();
 export const useAppDispatch = () => useDispatch();
 
 // типизация селектора
-export const useTypeSelector= useSelector;
-
+export const useTypeSelector = useSelector;
