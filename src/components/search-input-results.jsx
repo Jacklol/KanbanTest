@@ -1,10 +1,15 @@
-import React, { useEffect } from "react"
+import React from "react"
 import SearchInputResultsItem from "./search-input-results-item"
+import SearchInputResultsNoItem from "./search-input-results-no-item"
 
 export const SearchInputResults = ({ searchInputResults }) => {
     return (
         <div className='search-input-results-container-overflow'>
-            <div className='search-input-results-container'>
+            <div
+                className={`search-input-results-container ${
+                    searchInputResults.length <= 0 && "no-items"
+                }`}
+            >
                 {searchInputResults.map((searchInputResult, key) => (
                     <SearchInputResultsItem
                         key={key}
@@ -14,6 +19,7 @@ export const SearchInputResults = ({ searchInputResults }) => {
                         eventTypeId={searchInputResult.eventTypeId}
                     />
                 ))}
+                {searchInputResults.length <= 0 && <SearchInputResultsNoItem />}
             </div>
         </div>
     )

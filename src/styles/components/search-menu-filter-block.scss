@@ -4,6 +4,7 @@
         align-items: center;
         justify-content: space-between;
         h4 {
+            font-weight: 400;
             color: rgba(0, 0, 0, 0.5);
             font-size: px(20);
             line-height: px(26);
@@ -15,6 +16,7 @@
         color: #0a84fe;
         cursor: pointer;
         transition: all 0.3s;
+        font-weight: 400;
         &.disable {
             opacity: 0;
             visibility: hidden;

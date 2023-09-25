@@ -10,10 +10,10 @@ import {
     Slider,
 } from "./components"
 import sliderImage1 from "./assets/images/slider/1.png"
-import sliderImage2 from "./assets/images/slider/1.png"
-import sliderImage3 from "./assets/images/slider/1.png"
+import sliderImage2 from "./assets/images/slider/2.png"
+import sliderImage3 from "./assets/images/slider/2.png"
 import sliderImage4 from "./assets/images/slider/1.png"
-import sliderImage5 from "./assets/images/slider/1.png"
+import sliderImage5 from "./assets/images/slider/2.png"
 import boomImage from "./assets/images/boom.png"
 import cocktailImage from "./assets/images/cocktail.png"
 import icecreamImage from "./assets/images/icecream.png"
@@ -168,7 +168,10 @@ export const App = () => {
                             { type: "image", src: sliderImage2 },
                             { type: "image", src: sliderImage3 },
                             { type: "image", src: sliderImage4 },
-                            { type: "youtube", src: "4YxkN_e3MjA" },
+                            {
+                                type: "youtube",
+                                src: "/video-example.mp4",
+                            },
                             { type: "image", src: sliderImage5 },
                         ]}
                         isAuth={isAuth}

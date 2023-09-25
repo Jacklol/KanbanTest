@@ -11,6 +11,7 @@
             }
         }
         h5 {
+            font-weight: 400;
             position: relative;
             z-index: 2;
         }
@@ -60,16 +61,18 @@
             & > div:last-child {
                 padding-left: px(24);
                 h3 {
+                    font-weight: 400;
                     font-size: px(20);
                     line-height: px(26);
                     color: rgba(0, 0, 0, 0.5);
-                    font-weight: 300;
+                    font-weight: 400;
                 }
                 p {
+                    font-weight: 400;
                     font-size: px(20);
                     line-height: px(26);
                     color: rgba(0, 0, 0);
-                    font-weight: 300;
+                    font-weight: 400;
                 }
             }
         }
