@@ -21,7 +21,7 @@ export const Search = () => {
     const [resultsListItems, setResultsListItems] = useState([])
     const [selectedPreferences, setSelectedPreferences] = useState({
         country: "Россия",
-        currency: "Рубль",
+        currency: "рубль",
         iconUrl: "/russia.png",
     })
     const clearSearchInput = () => {
@@ -40,7 +40,6 @@ export const Search = () => {
 
     return (
         <>
-            {" "}
             <div className='search'>
                 <div className='search-container-overflow'>
                     <SearchInput

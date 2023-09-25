@@ -57,13 +57,12 @@
         font-size: px(20);
         line-height: px(26);
         font-weight: 400;
-        &.strong {
-            font-weight: 500;
-        }
+        color: #000;
     }
     &-submit {
         border-radius: 0;
         width: 100%;
         margin-top: px(10);
+        height: px(60);
     }
 }

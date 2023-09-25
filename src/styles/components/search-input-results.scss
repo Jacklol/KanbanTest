@@ -9,7 +9,16 @@
         align-items: flex-start;
         justify-content: flex-start;
         gap: px(17);
-        padding: px(87) 0 px(30);
+        padding: px(73) 0 px(30);
+        & .rounded-return-container {
+            position: static;
+            transform: none;
+            padding-top: px(70);
+            bottom: px(54);
+            & .rounded-return {
+                position: static;
+            }
+        }
         &.no-items {
             padding: px(142) 0 px(30);
         }

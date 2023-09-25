@@ -17,6 +17,7 @@
   &__items {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     height: 100%;
     list-style: none;
     margin: 0;
@@ -42,7 +43,11 @@
 .navbar-item {
   width: px(40);
   height: 100%;
-
+  &.search {
+    width: px(18.36);
+    height: px(18.36);
+    padding: 0;
+  }
   &__link {
     cursor: pointer;
     line-height: 0;
@@ -52,6 +57,14 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
+    &.search {
+      width: px(18.36);
+      height: px(18.36);
+      padding: 0;
+      &:hover {
+        background-color: transparent;
+      }
+    }
     &:hover {
       background-color: rgb(231, 231, 231);
     }
@@ -79,8 +92,8 @@
     vertical-align: bottom;
 
     &--search {
-      width: px(21.36);
-      height: px(21.36);
+      min-width: px(21.36);
+      min-height: px(21.36);
     }
 
     &--golf {
