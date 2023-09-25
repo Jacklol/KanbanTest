@@ -1,16 +1,23 @@
-import { colors } from '@/constants/Colors';
-import {TypesIcon} from '@types/TypesIcon';
+
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as Close } from './icons/close.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as redClose } from './icons/redClose.svg';
+import { ReactComponent as lock } from './icons/lock.svg';
+import { ReactComponent as backet } from './icons/backet.svg';
+import { ReactComponent as bigLock } from './icons/bigLock.svg';
+import { colors } from '../../constants/Colors';
+import { TypesIcon } from '../../types/TypesIcon';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: Close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
+  [TypesIcon.LOCK]: lock,
+  [TypesIcon.BASKET]: backet,
+  [TypesIcon.BIGLOCK]: bigLock,
 };
 
 export const Icon = (props) => {

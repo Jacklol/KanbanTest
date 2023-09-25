@@ -23,12 +23,13 @@ import {
 } from '@components';
 import ExternalLink from '@components/ExternalLink';
 import DraggableModal from '@components/draggable-modal';
-import { EventsCards } from '@components/events-cards';
+
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { YandexMap } from '@components/yandex-map';
 import { useEffect, useState } from 'react';
+import EventsCards from '../../components/events-cards';
 
 export const HomePage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -93,6 +94,7 @@ export const HomePage = () => {
   const [subscriptionResponse, setSubscriptionResponse] = useState('');
   const [error, setError] = useState('');
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+
   useEffect(() => {
     if (subscription.trim() === '') {
       setIsChecked(false);

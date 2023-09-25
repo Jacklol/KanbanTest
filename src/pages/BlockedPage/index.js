@@ -4,7 +4,10 @@ import * as S from './styled';
 import { Link } from 'react-router-dom';
 
 export const BlockedPage = () => {
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  const px = (size) =>
+    size < 0
+      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
+      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   return (
     <main>

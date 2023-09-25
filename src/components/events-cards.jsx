@@ -7,7 +7,8 @@ import cardImage5 from "../assets/images/cards/5.png"
 import cardImage6 from "../assets/images/cards/6.png"
 import cardImage7 from "../assets/images/cards/7.png"
 import cardImage8 from "../assets/images/cards/8.png"
-import Card from "./card"
+import Card from "./Card"
+
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
     const advertCards = [

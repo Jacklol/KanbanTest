@@ -17,12 +17,12 @@ const applyParam = (oldParams, newParams, key) => {
 const getSearch = (search) => {
     const searchParams = new URLSearchParams(search);
     const newSearchParams = new URLSearchParams();
-    applyParam(searchParams, newSearchParams, queryParams.CATEGORY);
+/*     applyParam(searchParams, newSearchParams, queryParams.CATEGORY);
     applyParam(searchParams, newSearchParams, queryParams.VENDOR);
     applyParam(searchParams, newSearchParams, queryParams.PAGE);
     applyParam(searchParams, newSearchParams, queryParams.SORT);
     applyParam(searchParams, newSearchParams, queryParams.FILTER);
-    applyParam(searchParams, newSearchParams, queryParams.QUICK_VIEW);
+    applyParam(searchParams, newSearchParams, queryParams.QUICK_VIEW); */
 
     return newSearchParams.toString();
 };

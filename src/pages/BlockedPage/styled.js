@@ -4,19 +4,26 @@ import { Button, Input } from '@components';
 const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
-  padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
+  padding: ${px(20)} ${px(15)} ${px(72)} ${px(15)};
+  display: flex;
+  flex-direction: column;
+`;
+
+export const StyledWrapper = styled.div`
+  padding: ${px(20)} ${px(0)} ${px(12)} ${px(15)};
+  display: flex;
+  flex: 1;
+   justify-content: center;
 `;
 
 export const StyledText = styled.p`
   color: #000000;
-  size: ${px(32)};
+  font-size: ${px(32)};
+  margin-bottom: ${px(10)};
 `;
 
-export const StyledInput = styled(Input)`
-  border: ${px(1)} solid #dddddd;
-  border-radius: ${px(0)};
-  padding: ${px(17)} ${px(20)} ${px(17)} ${px(18)};
-  margin: ${px(18)} ${px(0)} ${px(10)} ${px(0)};
+export const StyledTextBody = styled.p`
+  color: #000000;
   font-size: ${px(20)};
 `;
 
@@ -30,11 +37,11 @@ export const StyledButton = styled(Button)`
 
 export const StyledButtonReg = styled(Button)`
   font-size: ${px(20)};
-  background-color: #ffff !important;
   border-radius: ${px(0)};
   padding: ${px(17)} ${px(12)} ${px(17)} ${px(13)};
+  margin-top: ${px(24)};
   border: ${px(1)} solid #dddddd;
-  color: #000000;
+
 `;
 
 export const StyledButtonContainer = styled.div`

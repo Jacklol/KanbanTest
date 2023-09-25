@@ -3,5 +3,7 @@ export const TypesIcon = {
   CLOSE: 'CLOSE',
   BACK: 'BACK',
   REDCLOSE: 'REDCLOSE',
+  LOCK: 'LOCK',
+  BASKET: 'BASKET',
+  BIGLOCK: 'BIGLOCK',
 };
-

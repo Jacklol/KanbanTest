@@ -4,6 +4,7 @@ import Filters from './filters';
 import Search from './search';
 import { HomeAddPopup } from './home-add-popup';
 import DraggableModal from './draggable-modal';
+import { Link } from 'react-router-dom';
 
 export const Header = ({
   isAuth,
@@ -66,7 +67,7 @@ export const Header = ({
           {!isAuth && <p className="navbar__item-text">бронируй и играй</p>}
           {isAuth && !menuToggleOpen && (
             <li className="navbar__item navbar-item">
-              <a className="navbar-item__link" href="/#">
+              <Link className="navbar-item__link" to="/login">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 25.213 30.251"
@@ -117,7 +118,7 @@ export const Header = ({
                     />
                   </g>
                 </svg>
-              </a>
+              </Link>
             </li>
           )}
           {isAuth && (
@@ -157,7 +158,7 @@ export const Header = ({
           )}
           {isAuth && !menuToggleOpen && (
             <li className="navbar__item navbar-item">
-              <a className="navbar-item__link notifications" href="/#">
+              <Link className="navbar-item__link notifications" to="/login">
                 <span>15</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -173,12 +174,12 @@ export const Header = ({
                     />
                   </g>
                 </svg>
-              </a>
+              </Link>
             </li>
           )}
           {!menuToggleOpen && (
             <li className="navbar__item navbar-item">
-              <a className="navbar-item__link" href="/#">
+              <a className="navbar-item__link" href="/login">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 40 40"
