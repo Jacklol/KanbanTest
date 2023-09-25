@@ -168,7 +168,7 @@ export const HomePage = () => {
               { type: 'image', src: sliderImage2 },
               { type: 'image', src: sliderImage3 },
               { type: 'image', src: sliderImage4 },
-              { type: 'youtube', src: '4YxkN_e3MjA' },
+              { type: 'youtube', src: '/video-example.mp4' },
               { type: 'image', src: sliderImage5 },
             ]}
             isAuth={isAuth}
