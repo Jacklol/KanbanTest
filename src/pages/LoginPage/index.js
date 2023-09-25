@@ -22,6 +22,9 @@ export const LoginPage = () => {
     console.log('validateNumber', regex.test(phone));
     setIsValid(regex.test(phone));
   };
+  const handleClose = () => {
+    navigate('/');
+  };
 
   const handleSendNumber = () => {
     validateNumber();
@@ -49,11 +52,13 @@ export const LoginPage = () => {
           <S.StyledContainer>
             <div>
             <S.StyledIconWrap>
+
               <Icon
                 type={TypesIcon.CLOSE}
                 viewBox='0 0 17 17'
                 width={px(17)}
                 height={px(17)}
+                onClick={handleClose}
               />
               </S.StyledIconWrap>
               <S.StyledHeaderContainer>
@@ -63,6 +68,7 @@ export const LoginPage = () => {
                   width={px(40)}
                   height={px(40)}
                   fill={colors.black}
+             
                 />
                 <S.StyledText className='text-center'>Вход</S.StyledText>
               </S.StyledHeaderContainer>

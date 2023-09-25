@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { singnUp } from '../../actions/auth/thunks';
 import * as S from './styled';
+import { useNavigate } from 'react-router-dom';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
@@ -32,6 +34,10 @@ export const RegistrationPage = () => {
     dispatch(singnUp({ phone, name }));
   };
 
+  const handleClose = () => {
+    navigate('/');
+  };
+
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   return (
@@ -46,6 +52,7 @@ export const RegistrationPage = () => {
                   viewBox='0 0 17 17'
                   width={px(17)}
                   height={px(17)}
+                  onClick={handleClose}
                 />
               </S.StyledIconWrap>
               <S.StyledHeaderContainer>
