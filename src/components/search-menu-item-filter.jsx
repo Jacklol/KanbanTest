@@ -70,7 +70,7 @@ export const SearchMenuItemFilter = ({
         const hasSelectedFilters = Object.values(filterTotalOptions).some(
             (value) => {
                 if (Array.isArray(value)) {
-                    return value.length > 0
+                    return value?.length > 0
                 }
                 return false
             }
@@ -117,7 +117,7 @@ export const SearchMenuItemFilter = ({
                                     <span>км</span>
                                 </div>
                                 <div>
-                                    <p>{resultsListItems.data.length}</p>
+                                    <p>{resultsListItems?.data?.length}</p>
                                     <span>шт.</span>
                                 </div>
                             </div>

@@ -62,8 +62,7 @@ export const RegistrationPage = () => {
                   width={px(27)}
                   height={px(35)}
                   fill={colors.black}
-                />
-                <S.StyledText className='text-center'>Регистрация</S.StyledText>
+                /> <S.StyledText className='text-center'>Регистрация</S.StyledText>
               </S.StyledHeaderContainer>
               <S.StyledInput
                 placeholder='Введите номер телефона...'
