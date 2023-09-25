@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react"
 import { ReturnButton } from "./return-button"
 import { YMaps, Map, Placemark } from "react-yandex-maps"
-import { Card, RoundedButton } from "."
+import { RoundedButton } from "."
 import cardImage3 from "../assets/images/cards/3.png"
 import cardImage1 from "../assets/images/cards/1.png"
+import Card from "./Card"
 
 const cards = [
     {
@@ -154,6 +155,7 @@ export const YandexMap = ({
                         >
                             <Card
                                 title={selectedCard?.name}
+                                blocked={selectedCard.blocked}
                                 addressTitle={selectedCard?.region}
                                 address={selectedCard?.region}
                                 image={selectedCard?.image}
