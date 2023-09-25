@@ -4,6 +4,7 @@ import Filters from "./filters"
 import Search from "./search"
 import { HomeAddPopup } from "./home-add-popup"
 import DraggableModal from "./draggable-modal"
+import { Link } from "react-router-dom"
 
 export const Header = ({
     isAuth,
@@ -71,7 +72,7 @@ export const Header = ({
                     )}
                     {isAuth && !menuToggleOpen && (
                         <li className='navbar__item navbar-item'>
-                            <a className='navbar-item__link' href='/#'>
+                            <Link className='navbar-item__link' to='/login'>
                                 <svg
                                     xmlns='http://www.w3.org/2000/svg'
                                     viewBox='0 0 25.213 30.251'
@@ -125,7 +126,7 @@ export const Header = ({
                                         />
                                     </g>
                                 </svg>
-                            </a>
+                            </Link>
                         </li>
                     )}
                     {isAuth && (
@@ -184,9 +185,9 @@ export const Header = ({
                     )}
                     {isAuth && !menuToggleOpen && (
                         <li className='navbar__item navbar-item'>
-                            <a
+                            <Link
                                 className='navbar-item__link notifications'
-                                href='/#'
+                                to='/login'
                             >
                                 <span>15</span>
                                 <svg
@@ -206,12 +207,12 @@ export const Header = ({
                                         />
                                     </g>
                                 </svg>
-                            </a>
+                            </Link>
                         </li>
                     )}
                     {!menuToggleOpen && (
                         <li className='navbar__item navbar-item'>
-                            <a className='navbar-item__link' href='/#'>
+                            <Link className='navbar-item__link' to='/login'>
                                 <svg
                                     xmlns='http://www.w3.org/2000/svg'
                                     viewBox='0 0 40 40'
@@ -256,7 +257,7 @@ export const Header = ({
                                         </g>
                                     </g>
                                 </svg>
-                            </a>
+                            </Link>
                         </li>
                     )}
                 </ul>
