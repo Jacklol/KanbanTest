@@ -30,6 +30,7 @@ import SettingsButton from "@components/settings-button"
 import { YandexMap } from "@components/yandex-map"
 import { useEffect, useState } from "react"
 import EventsCards from "../../components/events-cards"
+const regex= /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
     const [showAdPopup, setShowAdPopup] = useState(false)
@@ -92,7 +93,6 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [subscriptionResponse, setSubscriptionResponse] = useState('');
   const [error, setError] = useState('');
-  const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
 
     useEffect(() => {
@@ -111,6 +111,7 @@ export const HomePage = () => {
       },
       body: JSON.stringify({ email: subscription }),
     };
+
     fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
       .then((response) => {
         if (response.status === 409) {
@@ -132,14 +133,6 @@ export const HomePage = () => {
         );
       });
   };
-
-  const handleChangeEmail = (e) => {
-    console.log('e', e);
-    setSubscription(e);
-    console.log('reg', regex.test(e));
-    setIsValidEmail(regex.test(e));
-  };
-
   return (
     <>
       <div className='global-container'>
@@ -179,8 +172,7 @@ export const HomePage = () => {
               { type: 'image', src: sliderImage5 },
             ]}
             isAuth={isAuth}
-            setShowSearch={setShowSearch}
-            toggleLockClass={toggleLockClass}
+            setShowSearch={setShowSearch}  
           />
 
                     <section>
@@ -206,10 +198,17 @@ export const HomePage = () => {
 
           <section>
             <div className='container'>
-              <ImageBlock className='mb-10 mt-25' src={boomImage} />
+              <ImageBlock
+                className='mb-10 mt-25'
+                src={boomImage}
+                adLink='https://yudginstudio.by/'
+              />
               <div className='row mb-10'>
                 <div className='col'>
-                  <ImageBlock src={icecreamImage} />
+                  <ImageBlock
+                    src={icecreamImage}
+                    adLink='https://yudginstudio.by/'
+                  />
                 </div>
                 <div className='col'>
                   <ImageBlock
@@ -272,9 +271,9 @@ export const HomePage = () => {
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className={`mt-10 mb-25 ${!isValidEmail && 'error'}`}
+                  className='mt-10 mb-25'
                   placeholder='E-mail'
-                  onChange={(e) => handleChangeEmail(e.target.value)}
+                  onChange={(e) => setSubscription(e.target.value)}
                   value={subscription}
                 />
                 {error && (
@@ -306,7 +305,9 @@ export const HomePage = () => {
             </div>
           </section>
           <section className='home__ad home__ad--3 ip-0'>
-            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
+            <ExternalLink href='https://https://yudginstudio.by'>
+              <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
+            </ExternalLink>
           </section>
         </main>
         <Footer />
