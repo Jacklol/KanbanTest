@@ -1,5 +1,10 @@
 export const colors = {
+
     background_60: '#ACACAC99',
+    black: '#000000',
+    blue: '#0A84FE',
+    gray: '#DDDDDD',
+   
 
     red: '#FF0A0A',
     redError: '#D14545',
@@ -35,7 +40,7 @@ export const colors = {
     white_59: '#FFFFFF96',
 
     blackSienna: '#2B0200',
-    black: '#000000',
+
 
     coffee: '#845F50',
 

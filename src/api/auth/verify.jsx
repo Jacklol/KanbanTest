@@ -3,9 +3,9 @@ import { request } from '@/helpers/api/request';
 
 
 
-export const sendPhone = async (data) => {
+export const verify = async (data) => {
     await request({
-        url: `auth/login/start`,
+        url: `auth/verify`,
         method: 'POST',
         data
     });

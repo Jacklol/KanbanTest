@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import * as S from './styled';
+import CustomAlert from '../../components/CustomAlert';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -47,6 +48,7 @@ export const LoginPage = () => {
 
   return (
     <>
+{/*     <CustomAlert/> */}
       <div>
         <main>
           <S.StyledContainer>

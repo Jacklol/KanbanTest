@@ -2,12 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createRequest } from '@/helpers/api/createRequest';
 import * as authApi from '@/api/auth';
 
-export const SEND_PHONE = 'auth/sendPhone';
+export const LOGIN_END = 'auth/loginEnd';
 
-export const sendPhone = createAsyncThunk(
-    SEND_PHONE,
+export const loginEnd = createAsyncThunk(
+    LOGIN_END,
     createRequest({
-        type: SEND_PHONE,
-        loader: (data) => authApi.sendPhone(data),
+        type: LOGIN_END,
+        loader: (data) => authApi.loginEnd(data),
     }),
 );
