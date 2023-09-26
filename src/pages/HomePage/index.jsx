@@ -244,7 +244,6 @@ export const HomePage = () => {
           </section>
           <section className='home__ad home__ad--2'>
             <div className='container'>
-              F
               <ExternalLink href='https://https://yudginstudio.by'>
                 <img
                   src={ad2Image}

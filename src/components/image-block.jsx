@@ -14,14 +14,7 @@ export const ImageBlock = ({
   return (
     <>
       <div {...props} className={`image-block ${className || ''}`}>
-        {!video &&
-          (adLink ? (
-            <ExternalLink href={adLink}>
-              <img className='image-block__image' alt='block' src={src} />
-            </ExternalLink>
-          ) : (
-            <img className='image-block__image' alt='block' src={src} />
-          ))}
+        {!video && <img className='image-block__image' alt='block' src={src} />}
         {video && (
           <div
             className='image-block__image__video-add'
