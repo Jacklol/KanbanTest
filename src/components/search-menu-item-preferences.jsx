@@ -3,6 +3,7 @@ import CloseArrowSvg from "../assets/svgs/close-arrow"
 import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
 import Button from "./button"
 import { countriesDataArray } from "../data/countries"
+import usePosition from './../hooks/usePosition';
 
 export const SearchMenuItemPreferences = ({
     setPreferencesOpen,
@@ -14,6 +15,8 @@ export const SearchMenuItemPreferences = ({
     const [selectedRegion, setSelectedRegion] = useState("")
     const [selectedCurrency, setSelectedCurrency] = useState("")
     const [selectedLanguage, setSelectedLanguage] = useState("")
+    const { position, error } = usePosition()
+  
     const getCountryData = (selectedCountry) => {
         return countriesDataArray.find(
             (country) => country.countryName === selectedCountry

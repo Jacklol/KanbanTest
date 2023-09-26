@@ -96,6 +96,7 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [subscriptionResponse, setSubscriptionResponse] = useState('');
   const [error, setError] = useState('');
+  const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
 
   useEffect(() => {
@@ -114,7 +115,6 @@ export const HomePage = () => {
       },
       body: JSON.stringify({ email: subscription }),
     };
-
     fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
       .then((response) => {
         if (response.status === 409) {
@@ -136,6 +136,17 @@ export const HomePage = () => {
         );
       });
   };
+
+  const handleChangeEmail = (e) => {
+    console.log('e',e)
+    setSubscription(e);
+    console.log('reg',regex.test(e))
+    setIsValidEmail(regex.test(e))
+    
+
+
+  };
+  
   return (
     <>
       <div className='global-container'>
@@ -275,9 +286,9 @@ export const HomePage = () => {
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className={`mt-10 mb-25 ${!regex.test(subscription) ? "error" : ""}`}
+                  className={`mt-10 mb-25 ${!isValidEmail&&"error" }`}
                   placeholder='E-mail'
-                  onChange={(e) => setSubscription(e.target.value)}
+                  onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
            
                 />
