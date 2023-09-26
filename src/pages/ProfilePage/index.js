@@ -6,35 +6,35 @@ import { Header } from '../../components/header';
 import * as S from './styled';
 
 export const ProfilePage = () => {
-  const dispatch = useDispatch();
-  const [showFilter, setShowFilter] = useState(false);
-  const [phone, setPhone] = useState('');
-  const [name, setName] = useState('');
-  const [error, setError] = useState('');
-  const [isValid, setIsValid] = useState(false);
-  const [isAuth, setIsAuth] = useState(false);
-  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-  const [isLocked, setIsLocked] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
-  const [showAdd, setShowAdd] = useState(false);
+    const dispatch = useDispatch()
+    const [showFilter, setShowFilter] = useState(false)
+    const [phone, setPhone] = useState("")
+    const [name, setName] = useState("")
+    const [error, setError] = useState("")
+    const [isValid, setIsValid] = useState(false)
+    const [isAuth, setIsAuth] = useState(false)
+    const [menuToggleOpen, setMenuToggleOpen] = useState(false)
+    const [isLocked, setIsLocked] = useState(false)
+    const [showSearch, setShowSearch] = useState(false)
+    const [showAdd, setShowAdd] = useState(false)
 
-  useEffect(() => {
-    if (window.location.pathname.includes('/auth')) {
-      setIsAuth(true);
+    useEffect(() => {
+        if (window.location.pathname.includes("/auth")) {
+            setIsAuth(true)
+        }
+    }, [])
+
+    const toggleLockClass = () => {
+        setIsLocked(!isLocked)
     }
-  }, []);
 
-  const toggleLockClass = () => {
-    setIsLocked(!isLocked);
-  };
+    const handleLogin = () => {}
 
-  const handleLogin = () => {};
-
-  const handleLogout = () => {
-    /*     validateNumber();
+    const handleLogout = () => {
+        /*     validateNumber();
     console.log('isValid', isValid);
     dispatch(singnUp({ phone, name })); */
-  };
+    }
 
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },

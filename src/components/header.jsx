@@ -14,7 +14,6 @@ export const Header = ({
     setShowFilter,
     showSearch,
     setShowSearch,
-    toggleLockClass,
     showAdd,
     setShowAdd,
 }) => {
@@ -23,13 +22,11 @@ export const Header = ({
             <nav className='header__navbar navbar'>
                 <ul className={`navbar__items ${menuToggleOpen && "center"}`}>
                     {!menuToggleOpen && (
-                        <li className='navbar__item navbar-item'>
+                        <li className='navbar__item navbar-item search'>
                             <div
-                                className='navbar-item__link'
+                                className='navbar-item__link search'
                                 onClick={() => {
-                                    setShowAdd(true)
                                     setShowSearch(true)
-                                    toggleLockClass()
                                 }}
                             >
                                 <svg
@@ -270,13 +267,9 @@ export const Header = ({
                 show={showSearch}
                 onClose={() => {
                     setShowSearch(false)
-                    toggleLockClass()
                 }}
             >
-                <Search
-                    setShowSearch={setShowSearch}
-                    toggleLockClass={toggleLockClass}
-                />
+                <Search setShowSearch={setShowSearch} />
             </DraggableModal>
             {showFilter && <Filters />}
         </header>

@@ -8,12 +8,7 @@ import YouTube from "react-youtube"
 import SlideImage from "../assets/images/slider/1.png"
 import DraggableModal from "./draggable-modal"
 
-export const Slider = ({
-    images,
-    setShowSearch,
-    toggleLockClass,
-    youtubeSrc,
-}) => {
+export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
     const [isPopupOpen, setIsPopupOpen] = useState(false)
     const [selectedSlideIndex, setSelectedSlideIndex] = useState(null)
     const [isVideoPlaying, setIsVideoPlaying] = useState(false)
@@ -71,13 +66,11 @@ export const Slider = ({
     const openPopup = (index) => {
         setSelectedSlideIndex(index)
         setIsPopupOpen(true)
-        toggleLockClass()
     }
 
     const closePopup = () => {
         setIsPopupOpen(false)
         setSelectedSlideIndex(null)
-        toggleLockClass()
     }
 
     return (
@@ -115,10 +108,7 @@ export const Slider = ({
                 ))}
                 <div className='swiper-button-prev' />
                 <div className='swiper-button-next' />
-                <HeroSearch
-                    setShowSearch={setShowSearch}
-                    toggleLockClass={toggleLockClass}
-                />
+                <HeroSearch setShowSearch={setShowSearch} />
             </Swiper>
 
             {isPopupOpen && screenWidthVertical && (
@@ -154,28 +144,82 @@ export const Slider = ({
                             </svg>
                         </div>
                         <div className='home_page-hero-popup-content'>
-                            <img
-                                src={`${SlideImage}`}
-                                alt={`home_page-hero-popup-${selectedSlideIndex}`}
-                            />
+                            <h3>Фото. Видео</h3>
+                            <Swiper
+                                spaceBetween={0}
+                                modules={[Navigation, Pagination]}
+                                pagination={{ clickable: true }}
+                                navigation={{
+                                    prevEl: ".popup-arrow-prev",
+                                    nextEl: ".popup-arrow-next",
+                                }}
+                                className='home_page-hero horizontal'
+                            >
+                                {images.map((img, i) => (
+                                    <SwiperSlide key={i}>
+                                        {img.type === "image" ? (
+                                            <img
+                                                src={img.src}
+                                                className='slider__image'
+                                                alt={`slider-${i}`}
+                                            />
+                                        ) : img.type === "youtube" ? (
+                                            <div className='swiper-youtube'>
+                                                <video autoPlay muted loop>
+                                                    <source
+                                                        src={img.src}
+                                                        type='video/mp4'
+                                                    />
+                                                    Ваш браузер не поддерживает
+                                                    видео данного формата.
+                                                </video>
+                                            </div>
+                                        ) : null}
+                                    </SwiperSlide>
+                                ))}
+                            </Swiper>
                         </div>
                     </div>
                 </div>
             )}
             {isPopupOpen && screenWidthHorizontal && (
-                <div className='home_page-hero-popup-draggable'>
-                    <DraggableModal
-                        show={isPopupOpen}
-                        onClose={() => {
-                            setIsPopupOpen(false)
-                            toggleLockClass()
-                        }}
-                    >
+                <div className='home_page-hero-popup horizontal'>
+                    <div className='home_page-hero-popup-overflow'>
+                        <div
+                            className='search-menu-item-preferences-close'
+                            onClick={closePopup}
+                        >
+                            <svg
+                                xmlns='http://www.w3.org/2000/svg'
+                                width='17'
+                                height='17'
+                                viewBox='0 0 17 17'
+                            >
+                                <g
+                                    id='cancel'
+                                    transform='translate(-2209 1344.999)'
+                                >
+                                    <g
+                                        id='Сгруппировать_39'
+                                        data-name='Сгруппировать 39'
+                                        transform='translate(2209 -1344.999)'
+                                    >
+                                        <path
+                                            id='Контур_32'
+                                            data-name='Контур 32'
+                                            d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
+                                            transform='translate(0 -0.001)'
+                                        ></path>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
                         <div className='home_page-hero-popup horizontal'>
                             <div className='home_page-hero-popup-content horizontal'>
                                 <Swiper
                                     spaceBetween={0}
-                                    modules={[Navigation]}
+                                    modules={[Navigation, Pagination]}
+                                    pagination={{ clickable: true }}
                                     navigation={{
                                         prevEl: ".popup-arrow-prev",
                                         nextEl: ".popup-arrow-next",
@@ -210,7 +254,7 @@ export const Slider = ({
                                 <div className='swiper-button-next popup-arrow-next' />
                             </div>
                         </div>
-                    </DraggableModal>
+                    </div>
                 </div>
             )}
         </>

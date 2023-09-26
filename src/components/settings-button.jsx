@@ -1,11 +1,7 @@
 import React from "react"
 import RoundedButton from "./rounded-button"
 
-export const SettingsButton = ({
-    setShowAdd,
-    setShowSearch,
-    toggleLockClass,
-}) => {
+export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
     return (
         <RoundedButton
             bgColor='#39CA1C'
@@ -13,7 +9,6 @@ export const SettingsButton = ({
             onClick={() => {
                 setShowAdd(true)
                 setShowSearch(true)
-                toggleLockClass(true)
             }}
         >
             <svg

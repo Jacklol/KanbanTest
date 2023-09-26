@@ -37,7 +37,7 @@ export const SearchInput = ({
             <div className='search-input' ref={wrapperRef}>
                 <SearchSvg />
                 <Input
-                    placeholder='Искать'
+                    placeholder='Искать...'
                     value={searchValue}
                     onChange={(e) => {
                         setSearchValue(e.target.value)
@@ -46,7 +46,10 @@ export const SearchInput = ({
                 />
             </div>
             {searchInputOpen && (
-                <SearchInputResults searchInputResults={searchInputResult} />
+                <SearchInputResults
+                    searchInputResults={searchInputResult}
+                    setSearchInputOpen={setSearchInputOpen}
+                />
             )}
         </div>
     )

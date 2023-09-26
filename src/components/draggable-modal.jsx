@@ -37,13 +37,13 @@ export const DraggableModal = ({ children, show, onClose }) => {
                         if (
                             point?.y > window.innerHeight / 2 ||
                             velocity?.y > 20
-                        )
+                        ) {
                             onClose && onClose()
-                        else
+                        } else {
                             controls.start({
                                 y: 0,
                             })
-
+                        }
                         setDragging(false)
                     }}
                     onDragStart={() => setDragging(true)}
@@ -58,7 +58,9 @@ export const DraggableModal = ({ children, show, onClose }) => {
                         style={{
                             touchAction: "auto",
                         }}
-                        onPointerDown={(e) => dragControls.start(e)}
+                        onPointerDown={(e) => {
+                            dragControls.start(e)
+                        }}
                     />
                     {children}
                 </motion.div>

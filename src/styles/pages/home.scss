@@ -3,7 +3,16 @@
   margin: 0 auto;
   white-space: nowrap;
 }
-
+.home-page {
+  &_main {
+    &-title {
+      line-height: px(32);
+    }
+    &-subtitle {
+      line-height: px(27);
+    }
+  }
+}
 .home__subscribe-button {
   width: px(183);
   margin: 0 auto;
@@ -12,6 +21,11 @@
     user-select: none;
     cursor: not-allowed;
     opacity: 0.5;
+  }
+}
+.home_subscribe-link {
+  & .checkbox-label-text {
+    color: #0a84fe;
   }
 }
 

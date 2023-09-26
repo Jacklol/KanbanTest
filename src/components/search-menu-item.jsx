@@ -27,7 +27,7 @@ export const SearchMenuItem = ({
             ) : (
                 <img src={`${selectedPreferences.iconUrl}`} />
             )}
-            <h3 className={`search-menu-item-title${strong ? " strong" : ""}`}>
+            <h3 className='search-menu-item-title'>
                 {title
                     ? `${title}`
                     : `${selectedPreferences.country} / ${selectedPreferences.currency}`}

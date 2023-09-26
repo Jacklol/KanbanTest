@@ -26,7 +26,7 @@ export const SearchMenu = ({
                     selectedPreferences={selectedPreferences}
                     strong
                 />
-                {searchMenuItems.map((searchMenuItem, index) => (
+                {searchMenuItems?.map((searchMenuItem, index) => (
                     <SearchMenuItem
                         key={index}
                         svg={searchMenuItem.iconUrl}
