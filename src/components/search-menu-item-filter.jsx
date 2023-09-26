@@ -142,7 +142,7 @@ export const SearchMenuItemFilter = ({
                         </div>
                     )}
                     <div className='search-menu-item-filter-items'>
-                        {selectedItem.filters.map((filter) => {
+                        {selectedItem?.filters?.map((filter) => {
                             return (
                                 <SearchMenuFilterBlock
                                     key={filter?.value}

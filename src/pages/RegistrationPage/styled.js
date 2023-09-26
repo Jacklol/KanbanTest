@@ -5,6 +5,7 @@ const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
   padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
+  height: 100vh;
 `;
 
 export const StyledText = styled.p`

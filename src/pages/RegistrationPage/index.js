@@ -3,9 +3,10 @@ import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { singnUp } from '../../actions/auth/thunks';
+import { singnUp, verify } from '../../actions/auth/thunks';
 import * as S from './styled';
 import { useNavigate } from 'react-router-dom';
+
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
@@ -13,9 +14,11 @@ export const RegistrationPage = () => {
 
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
+  const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [isValid, setIsValid] = useState(false);
-
+  const [isCode, setIsCode] = useState(false);
+console.log('isCode', isCode)
   const validateNumber = () => {
     const regex =
       /^(?:\+?(?:7|375))?[\s-]?(?:\(?\d{3}\)?[\s-]?\d{2}[\s-]?\d{2})$/;
@@ -24,14 +27,15 @@ export const RegistrationPage = () => {
 
   const handleReg = () => {
     validateNumber();
+    setIsCode((prev) => !prev);
     console.log('isValid', isValid);
     dispatch(singnUp({ phone, name }));
   };
 
-  const handleSendNumber = () => {
+  const handleRegCode = () => {
     validateNumber();
     console.log('isValid', isValid);
-    dispatch(singnUp({ phone, name }));
+    dispatch(verify({ phone, code }));
   };
 
   const handleClose = () => {
@@ -62,19 +66,32 @@ export const RegistrationPage = () => {
                   width={px(27)}
                   height={px(35)}
                   fill={colors.black}
-                /> <S.StyledText className='text-center'>Регистрация</S.StyledText>
+                />{' '}
+                <S.StyledText className='text-center'>Регистрация</S.StyledText>
               </S.StyledHeaderContainer>
               <S.StyledInput
                 placeholder='Введите номер телефона...'
                 onChange={(e) => setPhone(e.target.value)}
                 value={phone}
               />
-              <S.StyledInput
-                placeholder='Введите имя, название...'
-                onChange={(e) => setName(e.target.value)}
-                value={name}
-              />
-              <S.StyledButton type='submit' onClick={handleReg}>
+              {!isCode && (
+                <S.StyledInput
+                  placeholder='Введите имя, название...'
+                  onChange={(e) => setName(e.target.value)}
+                  value={name}
+                />
+              )}
+              {isCode && (
+                <S.StyledInput
+                  placeholder='Ввести код…'
+                  onChange={(e) => setCode(e.target.value)}
+                  value={code}
+                />
+              )}
+              <S.StyledButton
+                type='submit'
+                onClick={!isCode ? handleReg : handleRegCode}
+              >
                 Зарегистрироваться
               </S.StyledButton>
             </div>
