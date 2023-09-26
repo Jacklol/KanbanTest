@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { singnUp, verify } from '../../actions/auth/thunks';
 import * as S from './styled';
 import { useNavigate } from 'react-router-dom';
+import Checkbox from '../../components/checkbox';
 
 
 export const RegistrationPage = () => {
@@ -18,6 +19,7 @@ export const RegistrationPage = () => {
   const [error, setError] = useState('');
   const [isValid, setIsValid] = useState(false);
   const [isCode, setIsCode] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
 console.log('isCode', isCode)
   const validateNumber = () => {
     const regex =
@@ -88,6 +90,12 @@ console.log('isCode', isCode)
                   value={code}
                 />
               )}
+              <Checkbox
+                  onChange={(e) => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  className='mb-20'
+                  label='Согласие  на обработку данных'
+                />
               <S.StyledButton
                 type='submit'
                 onClick={!isCode ? handleReg : handleRegCode}

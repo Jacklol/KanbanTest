@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Header } from '../../components/header';
+
 import * as S from './styled';
 
 export const ProfilePage = () => {
