@@ -216,13 +216,13 @@ export const HomePage = () => {
               <ImageBlock
                 className='mb-10 mt-25'
                 src={boomImage}
-                adLink='https://yudginstudio.by/'
+               
               />
               <div className='row mb-10'>
                 <div className='col'>
                   <ImageBlock
                     src={icecreamImage}
-                    adLink='https://yudginstudio.by/'
+               
                   />
                 </div>
                 <div className='col'>
