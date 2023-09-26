@@ -44,11 +44,19 @@ export const filtersDataArray = [
         ],
     },
     {
-        title: "Турниры. Соревнования",
-        value: "tournaments",
-        eventType: "tournaments",
-        iconUrl: "/tournament.svg",
+        title: "Обучение. Тренеры",
+        value: "guides_education",
+        iconUrl: "/guide.svg",
         filters: [
+            {
+                title: "Стоимость",
+                type: "checkbox",
+                value: "price",
+                options: [
+                    { value: "one_hour", label: "1 час" },
+                    { value: "something_else", label: "Что-то еще" },
+                ],
+            },
             {
                 title: "Вид турнира",
                 type: "checkbox",
@@ -144,6 +152,19 @@ export const filtersDataArray = [
                     { label: "Желтый", value: "yellow" },
                     { label: "Белый", value: "white" },
                     { label: "Розовый", value: "pink" },
+                ],
+            },
+            {
+                title: "Услуги",
+                type: "checkbox",
+                value: "service",
+                options: [
+                    { label: "Проживание", value: "accommodation" },
+                    { label: "Обучение", value: "education" },
+                    { label: "Машина", value: "car" },
+                    { label: "Оборудование", value: "equipment" },
+                    { label: "Аренда оборудования", value: "equipment_rent" },
+                    { label: "Что-то еще", value: "something_else" },
                 ],
             },
         ],
@@ -276,19 +297,11 @@ export const filtersDataArray = [
         ],
     },
     {
-        title: "Обучение. Тренеры",
-        value: "guides_education",
-        iconUrl: "/guide.svg",
+        title: "Соревнования. Турниры",
+        value: "tournaments",
+        eventType: "tournaments",
+        iconUrl: "/tournament.svg",
         filters: [
-            {
-                title: "Стоимость",
-                type: "checkbox",
-                value: "price",
-                options: [
-                    { value: "one_hour", label: "1 час" },
-                    { value: "something_else", label: "Что-то еще" },
-                ],
-            },
             {
                 title: "Вид турнира",
                 type: "checkbox",
@@ -384,19 +397,6 @@ export const filtersDataArray = [
                     { label: "Желтый", value: "yellow" },
                     { label: "Белый", value: "white" },
                     { label: "Розовый", value: "pink" },
-                ],
-            },
-            {
-                title: "Услуги",
-                type: "checkbox",
-                value: "service",
-                options: [
-                    { label: "Проживание", value: "accommodation" },
-                    { label: "Обучение", value: "education" },
-                    { label: "Машина", value: "car" },
-                    { label: "Оборудование", value: "equipment" },
-                    { label: "Аренда оборудования", value: "equipment_rent" },
-                    { label: "Что-то еще", value: "something_else" },
                 ],
             },
         ],

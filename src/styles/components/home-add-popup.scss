@@ -45,6 +45,19 @@
                 color: rgba(0, 0, 0, 0.5);
                 text-align: center;
             }
+            & .home-add-popup-search-btn-container {
+                padding-top: px(3);
+                padding-bottom: px(10);
+                position: static;
+                transform: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                & .home-add-popup-search-btn {
+                    width: px(50);
+                    height: px(50);
+                }
+            }
         }
     }
     &-search-btn {

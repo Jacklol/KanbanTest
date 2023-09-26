@@ -3,7 +3,7 @@
   height: px(304);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-radius: px(10);
   overflow: hidden;
 
@@ -21,11 +21,13 @@
   &__title {
     font-weight: 600;
     margin-top: px(20);
+    padding-bottom: px(31);
   }
 
   &__address-wrapper {
     padding: px(8);
     padding-bottom: px(10);
+    padding-top: px(14);
   }
 
   &__address-title {
@@ -33,13 +35,12 @@
     line-height: px(15);
     margin: 0;
     font-weight: 400;
-    margin-bottom: px(5);
   }
 
   &__address {
     margin: 0;
     font-size: px(15);
-    line-height: px(15);
+    line-height: px(20);
   }
 
   &--outlined {
@@ -47,8 +48,9 @@
     height: px(306);
 
     .card__address-wrapper {
-      padding: px(4);
+      padding: px(8);
       padding-bottom: px(10);
+      padding-top: px(14);
     }
   }
 }
@@ -58,5 +60,6 @@
   &.show-all {
     height: 100%;
     overflow: visible;
+    margin-bottom: 0;
   }
 }

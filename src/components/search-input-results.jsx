@@ -1,8 +1,12 @@
 import React from "react"
 import SearchInputResultsItem from "./search-input-results-item"
 import SearchInputResultsNoItem from "./search-input-results-no-item"
+import RoundedReturn from "./rounded-return"
 
-export const SearchInputResults = ({ searchInputResults }) => {
+export const SearchInputResults = ({
+    searchInputResults,
+    setSearchInputOpen,
+}) => {
     return (
         <div className='search-input-results-container-overflow'>
             <div
@@ -20,6 +24,7 @@ export const SearchInputResults = ({ searchInputResults }) => {
                     />
                 ))}
                 {searchInputResults.length <= 0 && <SearchInputResultsNoItem />}
+                <RoundedReturn setSearchInputOpen={setSearchInputOpen} />
             </div>
         </div>
     )

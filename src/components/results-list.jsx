@@ -1,6 +1,7 @@
 import React from "react"
 import { ResultsListItem } from "./results-list-item"
 import RoundedReturn from "./rounded-return"
+import SearchInputResultsNoItem from "./search-input-results-no-item"
 
 export const ResultsList = ({
     resultsListItems,
@@ -37,17 +38,21 @@ export const ResultsList = ({
                     </svg>
                 </div>
                 <div className='results-list-content'>
-                    {resultsListItems?.data?.map((resultsListItem, key) => {
-                        return (
-                            <ResultsListItem
-                                key={key}
-                                resultsListItem={resultsListItem}
-                            />
-                        )
-                    })}
+                    {resultsListItems?.data?.length > 0 ? (
+                        resultsListItems?.data?.map((resultsListItem, key) => {
+                            return (
+                                <ResultsListItem
+                                    key={key}
+                                    resultsListItem={resultsListItem}
+                                />
+                            )
+                        })
+                    ) : (
+                        <SearchInputResultsNoItem />
+                    )}
+                    <RoundedReturn setSearchInputOpen={setResultsListOpen} />
                 </div>
             </div>
-            <RoundedReturn setSearchInputOpen={setResultsListOpen} />
         </div>
     )
 }
