@@ -212,10 +212,7 @@ export const HomePage = () => {
               <ImageBlock className='mb-10 mt-25' src={boomImage} />
               <div className='row mb-10'>
                 <div className='col'>
-                  <ImageBlock
-                    src={icecreamImage}
-            
-                  />
+                  <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>
                   <ImageBlock
@@ -312,9 +309,7 @@ export const HomePage = () => {
             </div>
           </section>
           <section className='home__ad home__ad--3 ip-0'>
-            <ExternalLink href='https://https://yudginstudio.by'>
-              <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-            </ExternalLink>
+            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
           </section>
         </main>
         <Footer />
