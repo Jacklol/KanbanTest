@@ -31,8 +31,7 @@ import { YandexMap } from '@components/yandex-map';
 import { useEffect, useState } from 'react';
 import EventsCards from '../../components/events-cards';
 
-const regex =
-/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -138,15 +137,12 @@ export const HomePage = () => {
   };
 
   const handleChangeEmail = (e) => {
-    console.log('e',e)
+    console.log('e', e);
     setSubscription(e);
-    console.log('reg',regex.test(e))
-    setIsValidEmail(regex.test(e))
-    
-
-
+    console.log('reg', regex.test(e));
+    setIsValidEmail(regex.test(e));
   };
-  
+
   return (
     <>
       <div className='global-container'>
@@ -213,16 +209,12 @@ export const HomePage = () => {
 
           <section>
             <div className='container'>
-              <ImageBlock
-                className='mb-10 mt-25'
-                src={boomImage}
-               
-              />
+              <ImageBlock className='mb-10 mt-25' src={boomImage} />
               <div className='row mb-10'>
                 <div className='col'>
                   <ImageBlock
                     src={icecreamImage}
-               
+            
                   />
                 </div>
                 <div className='col'>
@@ -286,11 +278,10 @@ export const HomePage = () => {
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className={`mt-10 mb-25 ${!isValidEmail&&"error" }`}
+                  className={`mt-10 mb-25 ${!isValidEmail && 'error'}`}
                   placeholder='E-mail'
                   onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
-           
                 />
                 {error && (
                   <p

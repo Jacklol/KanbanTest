@@ -48,7 +48,7 @@ export const LoginPage = () => {
 
   return (
     <>
-    <CustomAlert/>
+{/*     <CustomAlert/> */}
       <div>
         <main>
           <S.StyledContainer>
