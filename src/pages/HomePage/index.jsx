@@ -31,6 +31,9 @@ import { YandexMap } from '@components/yandex-map';
 import { useEffect, useState } from 'react';
 import EventsCards from '../../components/events-cards';
 
+const regex =
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const HomePage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   useEffect(() => {
@@ -272,10 +275,11 @@ export const HomePage = () => {
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className='mt-10 mb-25'
+                  className={`mt-10 mb-25 ${!regex.test(subscription) ? "error" : ""}`}
                   placeholder='E-mail'
                   onChange={(e) => setSubscription(e.target.value)}
                   value={subscription}
+           
                 />
                 {error && (
                   <p
