@@ -1,61 +1,63 @@
-import ad1Image from "@assets/images/ad-1.png"
-import ad2Image from "@assets/images/ad-2.png"
-import ad3Image from "@assets/images/ad-3.png"
-import ad5Image from "@assets/images/ad-5.png"
-import boomImage from "@assets/images/boom.png"
-import cocktailImage from "@assets/images/cocktail.png"
-import icecreamImage from "@assets/images/icecream.png"
+import ad1Image from '@assets/images/ad-1.png';
+import ad2Image from '@assets/images/ad-2.png';
+import ad3Image from '@assets/images/ad-3.png';
+import ad5Image from '@assets/images/ad-5.png';
+import boomImage from '@assets/images/boom.png';
+import cocktailImage from '@assets/images/cocktail.png';
+import icecreamImage from '@assets/images/icecream.png';
 import {
-    default as sliderImage1,
-    default as sliderImage2,
-    default as sliderImage3,
-    default as sliderImage4,
-    default as sliderImage5,
-} from "@assets/images/slider/1.png"
+  default as sliderImage1,
+  default as sliderImage2,
+  default as sliderImage3,
+  default as sliderImage4,
+  default as sliderImage5,
+} from '@assets/images/slider/1.png';
 import {
-    Button,
-    Checkbox,
-    Footer,
-    Header,
-    ImageBlock,
-    Input,
-    Slider,
-} from "@components"
-import ExternalLink from "@components/ExternalLink"
-import DraggableModal from "@components/draggable-modal"
+  Button,
+  Checkbox,
+  Footer,
+  Header,
+  ImageBlock,
+  Input,
+  Slider,
+} from '@components';
+import ExternalLink from '@components/ExternalLink';
+import DraggableModal from '@components/draggable-modal';
 
-import { MapButton } from "@components/map-btn"
-import { ScrollUpToTopArrow } from "@components/scroll-up-to-top"
-import SettingsButton from "@components/settings-button"
-import { YandexMap } from "@components/yandex-map"
-import { useEffect, useState } from "react"
-import EventsCards from "../../components/events-cards"
-const regex= /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { MapButton } from '@components/map-btn';
+import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
+import SettingsButton from '@components/settings-button';
+import { YandexMap } from '@components/yandex-map';
+import { useEffect, useState } from 'react';
+import EventsCards from '../../components/events-cards';
+
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
-    const [showAdPopup, setShowAdPopup] = useState(false)
-    useEffect(() => {
-        if (window.location.hash === "#ad") {
-            setShowAdPopup(true)
-        }
-    }, [])
-    const [showAdd, setShowAdd] = useState(false)
-    const [isChecked, setIsChecked] = useState(false)
-    const [isLocked, setIsLocked] = useState(false)
-    useEffect(() => {
-        if (isLocked) {
-            document.documentElement.classList.add("lock")
-        } else {
-            document.documentElement.classList.remove("lock")
-        }
-        return () => {
-            document.documentElement.classList.remove("lock")
-        }
-    }, [isLocked])
-
-    const toggleLockClass = () => {
-        setIsLocked(!isLocked)
+  const [showAdPopup, setShowAdPopup] = useState(false);
+  useEffect(() => {
+    if (window.location.hash === '#ad') {
+      toggleLockClass();
+      setShowAdPopup(true);
     }
+  }, []);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  useEffect(() => {
+    if (isLocked) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => {
+      document.documentElement.classList.remove('lock');
+    };
+  }, [isLocked]);
+
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -93,16 +95,17 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [subscriptionResponse, setSubscriptionResponse] = useState('');
   const [error, setError] = useState('');
+  const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
 
-    useEffect(() => {
-        if (subscription.trim() === "") {
-            setIsChecked(false)
-        }
-    }, [subscription])
-    const handleSubmit = (e) => {
-        setSubscriptionResponse("")
-        e.preventDefault()
+  useEffect(() => {
+    if (subscription.trim() === '') {
+      setIsChecked(false);
+    }
+  }, [subscription]);
+  const handleSubmit = (e) => {
+    setSubscriptionResponse('');
+    e.preventDefault();
 
     const requestObject = {
       method: 'POST',
@@ -111,7 +114,6 @@ export const HomePage = () => {
       },
       body: JSON.stringify({ email: subscription }),
     };
-
     fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
       .then((response) => {
         if (response.status === 409) {
@@ -133,6 +135,14 @@ export const HomePage = () => {
         );
       });
   };
+
+  const handleChangeEmail = (e) => {
+    console.log('e', e);
+    setSubscription(e);
+    console.log('reg', regex.test(e));
+    setIsValidEmail(regex.test(e));
+  };
+
   return (
     <>
       <div className='global-container'>
@@ -172,42 +182,42 @@ export const HomePage = () => {
               { type: 'image', src: sliderImage5 },
             ]}
             isAuth={isAuth}
-            setShowSearch={setShowSearch}  
+            setShowSearch={setShowSearch}
           />
 
-                    <section>
-                        <div className='container'>
-                            <h1 className='mt-10 home_page_main-title'>
-                                Стань членом
-                                <br />
-                                клуба
-                                <br />
-                                БРОНИРУЙ и
-                                <br />
-                                ИГРАЙ
-                            </h1>
-                            <h2 className='mt-5 home_page_main-subtitle'>
-                                Создай профиль члена клуба и
-                                <br />
-                                получи доступ к лучшим
-                                <br />
-                                услугам, источникам
-                            </h2>
-                        </div>
-                    </section>
+          <section>
+            <div className='container'>
+              <h1 className='mt-10 home_page_main-title'>
+                Стань членом
+                <br />
+                клуба
+                <br />
+                БРОНИРУЙ и
+                <br />
+                ИГРАЙ
+              </h1>
+              <h2 className='mt-5 home_page_main-title'>
+                Создай профиль члена клуба и
+                <br />
+                получи доступ к лучшим
+                <br />
+                услугам, источникам
+              </h2>
+            </div>
+          </section>
 
           <section>
             <div className='container'>
               <ImageBlock
                 className='mb-10 mt-25'
                 src={boomImage}
-                adLink='https://yudginstudio.by/'
+            
               />
               <div className='row mb-10'>
                 <div className='col'>
                   <ImageBlock
                     src={icecreamImage}
-                    adLink='https://yudginstudio.by/'
+                  
                   />
                 </div>
                 <div className='col'>
@@ -271,9 +281,9 @@ export const HomePage = () => {
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className='mt-10 mb-25'
+                  className={`mt-10 mb-25 ${!isValidEmail && 'error'}`}
                   placeholder='E-mail'
-                  onChange={(e) => setSubscription(e.target.value)}
+                  onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
                 />
                 {error && (
@@ -305,9 +315,9 @@ export const HomePage = () => {
             </div>
           </section>
           <section className='home__ad home__ad--3 ip-0'>
-            <ExternalLink href='https://https://yudginstudio.by'>
+         
               <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-            </ExternalLink>
+
           </section>
         </main>
         <Footer />
