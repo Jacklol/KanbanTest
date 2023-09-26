@@ -93,8 +93,6 @@ export const HomePage = () => {
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [subscription, setSubscription] = useState('');
-  const [subscriptionResponse, setSubscriptionResponse] = useState('');
-  const [error, setError] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
 
@@ -104,7 +102,6 @@ export const HomePage = () => {
     }
   }, [subscription]);
   const handleSubmit = (e) => {
-    setSubscriptionResponse('');
     e.preventDefault();
 
     const requestObject = {
@@ -117,22 +114,20 @@ export const HomePage = () => {
     fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
       .then((response) => {
         if (response.status === 409) {
-          setError('Email уже существует');
+          setIsChecked(false);
         } else if (response.status === 421) {
-          setError('Временные неполадки в системе. Повторите попытку позже');
+          setIsChecked(false);
         } else if (response.status === 400) {
-          setError('Введен некорректный адрес электронной почты');
+          setIsChecked(false);
         } else if (response.status === 201) {
-          setSubscriptionResponse('Ваша подписка успешно создана');
+          setIsChecked(false);
         } else {
-          setError('Произошла ошибка: ' + response.statusText);
+          setIsChecked(false);
         }
         return response.json();
       })
       .catch((error) => {
-        setSubscriptionResponse(
-          'При отправке формы произошла ошибка: ' + error.message
-        );
+        setIsChecked(false);
       });
   };
 
@@ -208,17 +203,10 @@ export const HomePage = () => {
 
           <section>
             <div className='container'>
-              <ImageBlock
-                className='mb-10 mt-25'
-                src={boomImage}
-            
-              />
+              <ImageBlock className='mb-10 mt-25' src={boomImage} />
               <div className='row mb-10'>
                 <div className='col'>
-                  <ImageBlock
-                    src={icecreamImage}
-                  
-                  />
+                  <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>
                   <ImageBlock
@@ -256,6 +244,7 @@ export const HomePage = () => {
           </section>
           <section className='home__ad home__ad--2'>
             <div className='container'>
+              F
               <ExternalLink href='https://https://yudginstudio.by'>
                 <img
                   src={ad2Image}
@@ -286,14 +275,7 @@ export const HomePage = () => {
                   onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
                 />
-                {error && (
-                  <p
-                    className='form-response-output text-error'
-                    style={{ marginTop: px(-11) }}
-                  >
-                    {error}
-                  </p>
-                )}
+
                 <Checkbox
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
@@ -303,21 +285,16 @@ export const HomePage = () => {
                 <Button
                   className='home__subscribe-button mt-20'
                   type='submit'
-                  disabled={!isChecked}
+                  disabled={!isChecked || !isValidEmail}
                   mail
                 >
                   Подписаться
                 </Button>
-                {subscriptionResponse && (
-                  <p className='form-response-output'>{subscriptionResponse}</p>
-                )}
               </form>
             </div>
           </section>
           <section className='home__ad home__ad--3 ip-0'>
-         
-              <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-
+            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
           </section>
         </main>
         <Footer />
