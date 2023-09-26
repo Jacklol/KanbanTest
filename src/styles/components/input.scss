@@ -6,9 +6,19 @@
   height: px(40);
   width: 100%;
   border-radius: px(20);
-  border: none;
+
   appearance: none;
   padding: 0 px(15);
+
+  &.error {
+    border:2px solid red !important;
+  }
+
+
+/*   &.error {
+    border:1px solid red !important;
+  } */
+
 
   ::placeholder {
     color: #000000;
