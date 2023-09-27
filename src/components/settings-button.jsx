@@ -4,7 +4,7 @@ import RoundedButton from "./rounded-button"
 export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
     return (
         <RoundedButton
-            bgColor='#39CA1C'
+            bgColor='#FFFFFF'
             bgShadow
             onClick={() => {
                 setShowAdd(true)
@@ -23,7 +23,7 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                         id='Эллипс_116'
                         transform='translate(127 85) rotate(180)'
                         fill='none'
-                        stroke='#fff'
+                        stroke='#000000'
                         strokeWidth='2'
                     >
                         <circle cx='4' cy='4' r='4' stroke='none' />
@@ -33,8 +33,8 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                         id='Прямоугольник_384'
                         data-name='Прямоугольник 384'
                         transform='translate(110 80)'
-                        fill='#fff'
-                        stroke='#fff'
+                        fill='#000000'
+                        stroke='#000000'
                         strokeWidth='1'
                     >
                         <rect width='10' height='2' rx='1' stroke='none' />
@@ -50,8 +50,8 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                     <g
                         id='Прямоугольник_385'
                         transform='translate(126 80)'
-                        fill='#fff'
-                        stroke='#fff'
+                        fill='#000000'
+                        stroke='#000000'
                         strokeWidth='1'
                     >
                         <rect width='4' height='2' rx='1' stroke='none' />
@@ -68,7 +68,7 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                         id='Эллипс_117'
                         transform='translate(113 66)'
                         fill='none'
-                        stroke='#fff'
+                        stroke='#000000'
                         strokeWidth='2'
                     >
                         <circle cx='4' cy='4' r='4' stroke='none' />
@@ -77,8 +77,8 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                     <g
                         id='Прямоугольник_386'
                         transform='translate(130 71) rotate(180)'
-                        fill='#fff'
-                        stroke='#fff'
+                        fill='#000000'
+                        stroke='#000000'
                         strokeWidth='1'
                     >
                         <rect width='10' height='2' rx='1' stroke='none' />
@@ -94,8 +94,8 @@ export const SettingsButton = ({ setShowAdd, setShowSearch }) => {
                     <g
                         id='Прямоугольник_387'
                         transform='translate(114 71) rotate(180)'
-                        fill='#fff'
-                        stroke='#fff'
+                        fill='#000000'
+                        stroke='#000000'
                         strokeWidth='1'
                     >
                         <rect width='4' height='2' rx='1' stroke='none' />
