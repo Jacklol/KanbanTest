@@ -110,13 +110,13 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
             ) : null}
           </SwiperSlide>
         ))}
-        {!screenWidthVertical && !screenWidthHorizontal && (
+       
           <>
             <div className='swiper-button-prev' />
             <div className='swiper-button-next' />
             <HeroSearch setShowSearch={setShowSearch} />
           </>
-        )}
+        
       </Swiper>
 
       {isPopupOpen && (
