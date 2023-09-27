@@ -88,7 +88,7 @@ export const ImageBlock = ({
               </div>
             )}
             {videoActive && (
-              <video autoPlay muted loop>
+              <video controls  muted loop>
                 <source src='/video-example.mp4' type='video/mp4' />
                 Ваш браузер не поддерживает видео данного формата.
               </video>

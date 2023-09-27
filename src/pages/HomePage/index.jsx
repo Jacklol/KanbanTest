@@ -132,9 +132,9 @@ export const HomePage = () => {
   };
 
   const handleChangeEmail = (e) => {
-    console.log('e', e);
+
     setSubscription(e);
-    console.log('reg', regex.test(e));
+
     setIsValidEmail(regex.test(e));
   };
 
@@ -284,7 +284,7 @@ export const HomePage = () => {
                 <Button
                   className='home__subscribe-button mt-20'
                   type='submit'
-                  disabled={!isChecked || !isValidEmail}
+                  disabled={!isChecked || !isValidEmail || !subscription}
                   mail
                 >
                   Подписаться
@@ -340,4 +340,4 @@ export const HomePage = () => {
     </>
   );
 };
-// merge home page
+
