@@ -7,7 +7,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        font-weight: 400;
+       
         padding: px(0) px(15);
         & .dropdown {
             &-container {
@@ -71,6 +71,7 @@
                     li {
                         font-weight: 400;
                         line-height: px(15);
+                        font-size: px(15);
                     }
                 }
             }
