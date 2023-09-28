@@ -9,6 +9,8 @@ import { ReactComponent as backet } from './icons/backet.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as colorBack } from './icons/color-back.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
+import { ReactComponent as flagRussia } from './icons/flag_russia.svg';
+import { ReactComponent as flagBelarus } from './icons/flag_belarus.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -22,6 +24,8 @@ const sprite = {
   [TypesIcon.BIGLOCK]: bigLock,
   [TypesIcon.COLORBACK]: colorBack,
   [TypesIcon.OPENLOCK]: openLock,
+  [TypesIcon.FLAGRUSSIAN]: flagRussia,
+  [TypesIcon.FLAGBELARUS]: flagBelarus,
 };
 
 export const Icon = (props) => {

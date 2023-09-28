@@ -1,4 +1,6 @@
 import React from 'react';
+import { Icon } from './Icon';
+import { px } from '../constants/Px';
 
 export const SearchMenuItem = ({
   svg,
@@ -17,6 +19,7 @@ export const SearchMenuItem = ({
       handleMenuItemClick(index);
     }
   };
+
   return (
     <div
       className={`search-menu-item${border ? ' border-bottom' : ''}`}
@@ -25,7 +28,18 @@ export const SearchMenuItem = ({
       {title ? (
         <img src={`${process.env.REACT_APP_SITE_URL}${svg}`} />
       ) : (
-        <img src={`${selectedPreferences.iconUrl}`} />
+        <>
+          {selectedPreferences?.svgUrl ? (
+            <Icon
+              viewBox='0 0 22 14.66'
+              width={px(22)}
+              height={px(14.66)}
+              type={selectedPreferences.svgUrl}
+            />
+          ) : (
+            <img src={`${selectedPreferences.iconUrl}`} />
+          )}
+        </>
       )}
       <h3 className={`search-menu-item-title ${strong ? 'strong' : ''}`}>
         {title

@@ -96,6 +96,8 @@ export const SearchMenuItemPreferences = ({
                                 country: selectedCountry,
                                 currency: selectedCurrency,
                                 iconUrl: selectedCountryData.iconUrl,
+                                svgUrl:selectedCountryData?.svgUrl,
+
                             })
                             setPreferencesOpen(false)
                         }}
