@@ -12,10 +12,24 @@
     width: 100%;
     object-fit: cover;
     object-position: center;
+    padding: -10px;
 
     &--full {
       height: 100%;
     }
+  }
+  &__time {
+    font-weight: 400;
+    font-size: px(20);
+    color: #000;
+  
+  }
+
+  &__popup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: px(85) px(-25) 0 px(-25);
   }
 
   &__title {

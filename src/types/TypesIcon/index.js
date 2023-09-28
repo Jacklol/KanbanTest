@@ -7,4 +7,5 @@ export const TypesIcon = {
   BASKET: 'BASKET',
   BIGLOCK: 'BIGLOCK',
   COLORBACK: 'COLORBACK',
+  OPENLOCK: 'OPENLOCK',
 };
