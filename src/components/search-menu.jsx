@@ -19,7 +19,7 @@ export const SearchMenu = ({
     }
     return (
         <div className='search-menu-container'>
-            <div className='search-menu'>
+            <div className='search-menu medium'>
                 <SearchMenuItem
                     setPreferencesOpen={setPreferencesOpen}
                     handleMenuItemClick={handleMenuItemClick}
