@@ -3,6 +3,7 @@ export const routes = {
   blocked: '/blocked',
   profile: '/profile',
   registration: '/registration',
+  faceId: '/face-id',
 };
 
 

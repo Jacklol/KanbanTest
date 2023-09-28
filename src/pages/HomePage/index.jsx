@@ -233,12 +233,14 @@ export const HomePage = () => {
                 />
               </div>
               {!showAllEventsCards && (
+                <div  className='mt-10'>
                 <Button
                   className='home__show-all-button mt-20'
                   onClick={() => setShowAllEventsCards(true)}
                 >
                   Показать все
                 </Button>
+                </div>
               )}
             </div>
           </section>

@@ -7,6 +7,7 @@ import { ReactComponent as redClose } from './icons/redClose.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
 import { ReactComponent as backet } from './icons/backet.svg';
 import { ReactComponent as bigLock } from './icons/bigLock.svg';
+import { ReactComponent as colorBack } from './icons/color-back.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -18,6 +19,7 @@ const sprite = {
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
+  [TypesIcon.COLORBACK]: colorBack,
 };
 
 export const Icon = (props) => {
