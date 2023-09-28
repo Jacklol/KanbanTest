@@ -15,7 +15,7 @@ export const SearchMenuItemPreferences = ({
     const [selectedRegion, setSelectedRegion] = useState("")
     const [selectedCurrency, setSelectedCurrency] = useState("")
     const [selectedLanguage, setSelectedLanguage] = useState("")
-    const { position, error } = usePosition()
+
   
     const getCountryData = (selectedCountry) => {
         return countriesDataArray.find(

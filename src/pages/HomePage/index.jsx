@@ -239,7 +239,7 @@ export const HomePage = () => {
                 />
               </div>
               {!showAllEventsCards && (
-                <div className='mt-10'>
+                <div className='mt-6'>
                   <Button
                     className='home__show-all-button mt-20'
                     onClick={() => setShowAllEventsCards(true)}

@@ -29,7 +29,7 @@ export const SearchMenuItem = ({
         <img src={`${process.env.REACT_APP_SITE_URL}${svg}`} />
       ) : (
         <>
-          {selectedPreferences?.svgUrl ? (
+          {selectedPreferences.svgUrl ? (
             <Icon
               viewBox='0 0 22 14.66'
               width={px(22)}
