@@ -12,35 +12,51 @@
     width: 100%;
     object-fit: cover;
     object-position: center;
+    padding: -10px;
 
     &--full {
       height: 100%;
     }
   }
+  &__time {
+    font-weight: 400;
+    font-size: px(20);
+    color: #000;
+  }
+
+  &__popup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: px(85) px(-25) 0 px(-25);
+  }
 
   &__title {
-    font-weight: 600;
-    margin-top: px(20);
-    padding-bottom: px(31);
+    font-weight: 700;
+    padding: px(20) px(10) px(31) px(11);
+    opacity: 1;
+    line-height: px(20);
   }
 
   &__address-wrapper {
-    padding: px(8);
-    padding-bottom: px(10);
-    padding-top: px(14);
+    padding: px(14) px(13) px(8) px(8);
   }
 
   &__address-title {
     font-size: px(15);
     line-height: px(15);
+    opacity: 1;
     margin: 0;
+ 
     font-weight: 400;
   }
 
   &__address {
     margin: 0;
     font-size: px(15);
-    line-height: px(20);
+    line-height: px(15);
+    opacity: 1;
+    font-weight: 300;
   }
 
   &--outlined {
@@ -51,6 +67,7 @@
       padding: px(8);
       padding-bottom: px(10);
       padding-top: px(14);
+      height: 100%;
     }
   }
 }

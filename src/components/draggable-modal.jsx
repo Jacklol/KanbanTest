@@ -16,7 +16,7 @@ export const DraggableModal = ({ children, show, onClose }) => {
         show && controls.start({ y: 0 })
     }, [show])
 
-    console.log("dragging", dragging)
+   
 
     return (
         <AnimatePresence>

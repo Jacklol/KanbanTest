@@ -6,6 +6,7 @@ import { LoginPage } from './LoginPage';
 import { BlockedPage } from './BlockedPage';
 import { routes } from '../constants/Routes';
 import { RegistrationPage } from './RegistrationPage';
+import { FaceIdPage } from './FaceIdPage';
 
 
 export const Router = () => (
@@ -15,5 +16,6 @@ export const Router = () => (
     <Route path={routes.login} element={<LoginPage />} />
     <Route path={routes.blocked} element={<BlockedPage />} />
     <Route path={routes.registration} element={<RegistrationPage />} />
+    <Route path={routes.faceId} element={<FaceIdPage />} />
   </Routes>
 );

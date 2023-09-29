@@ -1,16 +1,9 @@
-import React, { useState } from "react"
-import { ClosePopupLine } from "../assets/svgs/close-popup-line"
+import React, { useEffect, useState } from "react"
+import { ResultsList } from "./results-list"
+import RoundedReturn from "./rounded-return"
 import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
 import SearchMenuItemPreferences from "./search-menu-item-preferences"
-import RoundedReturn from "./rounded-return"
-import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games"
-import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education"
-import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
-import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
-import { useEffect } from "react"
-import { ResultsList } from "./results-list"
-import DraggableModal from "./draggable-modal"
 
 export const Search = () => {
     const [preferencesOpen, setPreferencesOpen] = useState(false)
@@ -22,6 +15,7 @@ export const Search = () => {
     const [selectedPreferences, setSelectedPreferences] = useState({
         country: "Россия",
         currency: "рубль",
+        svgUrl:'FLAGRUSSIAN',
         iconUrl: "/russia.png",
     })
     const clearSearchInput = () => {

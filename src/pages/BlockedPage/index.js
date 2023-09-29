@@ -1,7 +1,8 @@
-import { Icon } from '@/components/Icon';
+
 import { TypesIcon } from '@/types/TypesIcon';
 import * as S from './styled';
 import { Link } from 'react-router-dom';
+import { Icon } from '../../components/Icon';
 
 export const BlockedPage = () => {
   const px = (size) =>

@@ -28,7 +28,7 @@ import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { YandexMap } from '@components/yandex-map';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import EventsCards from '../../components/events-cards';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,12 +65,19 @@ export const HomePage = () => {
       behavior: 'smooth',
     });
   };
+  const prevScrollTop = useRef(0);
   const [scrollActive, setScrollActive] = useState(false);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = document.documentElement.scrollTop;
-      setScrollActive(scrollTop >= 369);
+      if (scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+
       const scrollableHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
@@ -132,7 +139,6 @@ export const HomePage = () => {
   };
 
   const handleChangeEmail = (e) => {
-
     setSubscription(e);
 
     setIsValidEmail(regex.test(e));
@@ -233,12 +239,14 @@ export const HomePage = () => {
                 />
               </div>
               {!showAllEventsCards && (
-                <Button
-                  className='home__show-all-button mt-20'
-                  onClick={() => setShowAllEventsCards(true)}
-                >
-                  Показать все
-                </Button>
+                <div className='mt-6'>
+                  <Button
+                    className='home__show-all-button mt-20'
+                    onClick={() => setShowAllEventsCards(true)}
+                  >
+                    Показать все
+                  </Button>
+                </div>
               )}
             </div>
           </section>
@@ -340,4 +348,3 @@ export const HomePage = () => {
     </>
   );
 };
-

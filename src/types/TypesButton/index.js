@@ -5,4 +5,5 @@ export const  TypesButton = {
   OUTLINE:'outline',
   BLUE: 'blue',
   WHITE: 'white',
+  NOCOLOR:'noColor',
 }

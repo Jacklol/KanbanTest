@@ -70,8 +70,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
     setIsPopupOpen(false);
     setSelectedSlideIndex(null);
   };
-  console.log('screenWidthHorizontal', screenWidthHorizontal);
-  console.log('screenWidthHorizontal', screenWidthVertical);
+
   return (
     <>
       <Swiper
@@ -110,13 +109,12 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
             ) : null}
           </SwiperSlide>
         ))}
-       
-          <>
-            <div className='swiper-button-prev' />
-            <div className='swiper-button-next' />
-            <HeroSearch setShowSearch={setShowSearch} />
-          </>
-        
+
+        <>
+          <div className='swiper-button-prev' />
+          <div className='swiper-button-next' />
+          <HeroSearch setShowSearch={setShowSearch} />
+        </>
       </Swiper>
 
       {isPopupOpen && (
@@ -187,7 +185,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
                   screenWidthHorizontal && 'horizontal'
                 }`}
               >
-                {!screenWidthHorizontal&&<h3>Фото. Видео</h3>}
+                {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
                   spaceBetween={0}
                   modules={[Navigation, Pagination]}

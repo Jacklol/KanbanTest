@@ -62,7 +62,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
         : formattedEventsCards,
     [formattedEventsCards, showAllEventsCards]
   );
-  console.log('cardsToDisplay', cardsToDisplay);
+ 
   return (
     <>
       <div className='col w-1/2'>

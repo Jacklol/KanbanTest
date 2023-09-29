@@ -7,6 +7,7 @@ const borderType = {
   [TypesButton.FILL_DARK]: `1px solid ${colors.brown}`,
   [TypesButton.OUTLINE]: `1px solid ${colors.gray}`,
   [TypesButton.BLUE]: `1px solid ${colors.blue}`,
+  [TypesButton.NOCOLOR]: `none`,
 };
 
 export const applyBorder = ({ typeButton, disabled }) =>

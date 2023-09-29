@@ -10,6 +10,7 @@ const paddingSize = {
     [SizesButton.S]: css`padding: ${px(12)} ${px(40)};`,
     [SizesButton.M]: css`padding: ${px(16)} ${px(64)};`,
     [SizesButton.L]: css`padding: ${px(11)} ${px(80)};`,
+    [SizesButton.M]: css`padding: ${px(0)} ${px(5)};`,
 };
 
 export const applySizePadding = ({ size = SizesButton.S }) => paddingSize[size];

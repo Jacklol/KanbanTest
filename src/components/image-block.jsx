@@ -21,13 +21,15 @@ export const ImageBlock = ({
             onClick={() => setVideoActive(true)}
           >
             {!videoActive && (
-              <img
-                className={`image-block__image video ${
-                  videoActive ? 'videoActive' : ''
-                }`}
-                alt='block'
-                src={src}
-              />
+              <ExternalLink href='https://https://yudginstudio.by'>
+                <img
+                  className={`image-block__image video ${
+                    videoActive ? 'videoActive' : ''
+                  }`}
+                  alt='block'
+                  src={src}
+                />
+              </ExternalLink>
             )}
             {!videoActive && (
               <div
@@ -88,7 +90,7 @@ export const ImageBlock = ({
               </div>
             )}
             {videoActive && (
-              <video controls  muted loop>
+              <video controls muted loop>
                 <source src='/video-example.mp4' type='video/mp4' />
                 Ваш браузер не поддерживает видео данного формата.
               </video>

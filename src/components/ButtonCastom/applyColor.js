@@ -9,6 +9,7 @@ const colorByType= {
     [TypesButton.FILL_YELLOW]: colors.brown,
     [TypesButton.FILL_DARK]: colors.eggWhite,
     [TypesButton.OUTLINE]: colors.brown,
+    [TypesButton.NOCOLOR]: colors.black,
    
 };
 

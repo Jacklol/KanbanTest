@@ -3,10 +3,14 @@ import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as Close } from './icons/close.svg';
 import { ReactComponent as Back } from './icons/back.svg';
-import { ReactComponent as redClose } from './icons/redClose.svg';
+import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
 import { ReactComponent as backet } from './icons/backet.svg';
-import { ReactComponent as bigLock } from './icons/bigLock.svg';
+import { ReactComponent as bigLock } from './icons/big-lock.svg';
+import { ReactComponent as colorBack } from './icons/color-back.svg';
+import { ReactComponent as openLock } from './icons/open-lock.svg';
+import { ReactComponent as flagRussia } from './icons/flag_russia.svg';
+import { ReactComponent as flagBelarus } from './icons/flag_belarus.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -18,6 +22,10 @@ const sprite = {
   [TypesIcon.LOCK]: lock,
   [TypesIcon.BASKET]: backet,
   [TypesIcon.BIGLOCK]: bigLock,
+  [TypesIcon.COLORBACK]: colorBack,
+  [TypesIcon.OPENLOCK]: openLock,
+  [TypesIcon.FLAGRUSSIAN]: flagRussia,
+  [TypesIcon.FLAGBELARUS]: flagBelarus,
 };
 
 export const Icon = (props) => {

@@ -7,6 +7,7 @@ const colorBgByType = {
   [TypesButton.FILL_DARK]: colors.brown,
   [TypesButton.BLUE]: colors.blue,
   [TypesButton.WHITE]: colors.white,
+  [TypesButton.NOCOLOR]: colors.white,
   [TypesButton.OUTLINE]: 'transparent',
 };
 
