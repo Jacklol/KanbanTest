@@ -37,12 +37,14 @@
         }
     }
     &-content {
-        padding: 0 px(15) px(18) px(15);
+        padding: 0 px(12) px(18) px(15);
         & > h2 {
+            opacity: 1;
             font-weight: 400;
             font-size: px(32);
             line-height: px(32);
             text-align: left;
+            word-wrap:  inherit;
             padding: px(20) 0 px(20) 0;
         }
         & .button {
