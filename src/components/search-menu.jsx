@@ -1,52 +1,59 @@
-import React, { useEffect, useState } from "react"
-import SearchMenuItem from "./search-menu-item"
-import { SearchMenuItemFilter } from "./search-menu-item-filter"
-import { filtersDataArray } from "../data/filters"
+import React, { useEffect, useState } from "react";
+import SearchMenuItem from "./search-menu-item";
+import { SearchMenuItemFilter } from "./search-menu-item-filter";
+import { filtersDataArray } from "../data/filters";
 
 export const SearchMenu = ({
-    setPreferencesOpen,
-    selectedPreferences,
-    setResultsListItems,
-    resultsListItems,
-    setResultsListOpen,
+  setPreferencesOpen,
+  selectedPreferences,
+  setResultsListItems,
+  resultsListItems,
+  setResultsListOpen,
 }) => {
-    const [selectedItem, setSelectedItem] = useState(null)
-    const [searchMenuOpen, setSearchMenuOpen] = useState(false)
-    const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray)
-    const handleMenuItemClick = (index) => {
-        setSelectedItem(searchMenuItems[index])
-        setSearchMenuOpen(!searchMenuOpen)
-    }
-    return (
-        <div className='search-menu-container'>
-            <div className='search-menu medium'>
-                <SearchMenuItem
-                    setPreferencesOpen={setPreferencesOpen}
-                    handleMenuItemClick={handleMenuItemClick}
-                    selectedPreferences={selectedPreferences}
-                    strong
-                />
-                {searchMenuItems?.map((searchMenuItem, index) => (
-                    <SearchMenuItem
-                        key={index}
-                        svg={searchMenuItem.iconUrl}
-                        title={searchMenuItem.title}
-                        index={index}
-                        handleMenuItemClick={handleMenuItemClick}
-                    />
-                ))}
-            </div>
-            {searchMenuOpen && selectedItem && (
-                <SearchMenuItemFilter
-                    selectedItem={selectedItem}
-                    setSearchMenuOpen={setSearchMenuOpen}
-                    setResultsListItems={setResultsListItems}
-                    resultsListItems={resultsListItems}
-                    setResultsListOpen={setResultsListOpen}
-                />
-            )}
-        </div>
-    )
-}
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
+  const handleMenuItemClick = (index) => {
+    setSelectedItem(searchMenuItems[index]);
+    setSearchMenuOpen(!searchMenuOpen);
+  };
+  useEffect(() => {
+    searchMenuOpen
+      ? document.body.classList.add("overflow-hidden")
+      : document.body.classList.remove("overflow-hidden");
 
-export default SearchMenu
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [searchMenuOpen]);
+  return (
+    <div className="search-menu-container">
+      <div className="search-menu medium">
+        <SearchMenuItem
+          setPreferencesOpen={setPreferencesOpen}
+          handleMenuItemClick={handleMenuItemClick}
+          selectedPreferences={selectedPreferences}
+          strong
+        />
+        {searchMenuItems?.map((searchMenuItem, index) => (
+          <SearchMenuItem
+            key={index}
+            svg={searchMenuItem.iconUrl}
+            title={searchMenuItem.title}
+            index={index}
+            handleMenuItemClick={handleMenuItemClick}
+          />
+        ))}
+      </div>
+      {searchMenuOpen && selectedItem && (
+        <SearchMenuItemFilter
+          selectedItem={selectedItem}
+          setSearchMenuOpen={setSearchMenuOpen}
+          setResultsListItems={setResultsListItems}
+          resultsListItems={resultsListItems}
+          setResultsListOpen={setResultsListOpen}
+        />
+      )}
+    </div>
+  );
+};
+
+export default SearchMenu;
