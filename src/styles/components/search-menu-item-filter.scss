@@ -1,108 +1,108 @@
 .search-menu-item-filter {
-    &-container {
-        position: fixed;
-        top: 0;
-        left: calc(50% - px(160));
-        background-color: #fff;
-        width: 100%;
-        max-width: 768px;
-        height: 100vh;
-        z-index: 30;
+  &-container {
+    position: fixed;
+    top: 0;
+    left: calc(50% - px(160));
+    background-color: #fff;
+    width: 100%;
+    max-width: 768px;
+    height: 100vh;
+    z-index: 100;
+  }
+  &-close {
+    cursor: pointer;
+    width: 100%;
+    padding: px(15) px(20) px(15) px(20);
+    margin-top: px(10);
+    svg {
+      width: px(11.61);
+      height: px(19.76);
     }
-    &-close {
-        cursor: pointer;
-        width: 100%;
-        padding: px(15) px(20) px(15) px(20);
-        margin-top: px(10);
-        svg {
-            width: px(11.61);
-            height: px(19.76);
-        }
+  }
+  &-overflow {
+    height: calc(100vh - px(65));
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      width: px(3);
     }
-    &-overflow {
-        height: calc(100vh - px(65));
-        overflow-y: auto;
-        &::-webkit-scrollbar {
-            width: px(3);
-        }
-        &::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        &::-webkit-scrollbar-thumb {
-            background: transparent;
-            border-radius: px(2);
-        }
-        &::-webkit-scrollbar-thumb:hover {
-            background: transparent;
-        }
+    &::-webkit-scrollbar-track {
+      background: transparent;
     }
-    &-content {
-        padding: 0 px(12) px(18) px(15);
-        & > h2 {
-            opacity: 1;
-            font-weight: 400;
-            font-size: px(32);
-            line-height: px(32);
-            text-align: left;
-            word-wrap:  inherit;
-            padding: px(20) 0 px(20) 0;
-        }
-        & .button {
-            width: 100%;
-            border-radius: 0;
-            margin-top: px(40);
-            height: px(60);
-        }
+    &::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: px(2);
     }
-    &-items {
-        width: 100%;
+    &::-webkit-scrollbar-thumb:hover {
+      background: transparent;
+    }
+  }
+  &-content {
+    padding: 0 px(12) px(18) px(15);
+    & > h2 {
+      opacity: 1;
+      font-weight: 400;
+      font-size: px(32);
+      line-height: px(32);
+      text-align: left;
+      word-wrap: inherit;
+      padding: px(20) 0 px(20) 0;
+    }
+    & .button {
+      width: 100%;
+      border-radius: 0;
+      margin-top: px(40);
+      height: px(60);
+    }
+  }
+  &-items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    > * {
+      margin-bottom: px(19);
+    }
+
+    > *:not(:first-child) {
+      margin-bottom: px(40);
+    }
+
+    & :last-child {
+      margin-bottom: 0;
+    }
+  }
+  &-horiz-slider {
+    padding: px(20) px(0) px(44) px(0);
+    & .search-menu-item-filter-horiz-slider-data {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding-bottom: px(20);
+      & > div {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-
-        > * {
-            margin-bottom: px(19);
+        align-items: flex-end;
+        p {
+          font-weight: 400;
+          font-size: px(20);
+          line-height: px(26);
         }
-
-        > *:not(:first-child) {
-            margin-bottom: px(40);
+        span {
+          font-weight: 400;
+          font-size: px(20);
+          line-height: px(26);
+          color: rgba(0, 0, 0, 0.5);
+          padding-left: px(5);
         }
-
-        & :last-child {
-            margin-bottom: 0;
-        }
+      }
     }
-    &-horiz-slider {
-        padding: px(20) px(0) px(44) px(0);
-        & .search-menu-item-filter-horiz-slider-data {
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-            padding-bottom: px(20);
-            & > div {
-                display: flex;
-                align-items: flex-end;
-                p {
-                    font-weight: 400;
-                    font-size: px(20);
-                    line-height: px(26);
-                }
-                span {
-                    font-weight: 400;
-                    font-size: px(20);
-                    line-height: px(26);
-                    color: rgba(0, 0, 0, 0.5);
-                    padding-left: px(5);
-                }
-            }
-        }
-    }
-    &-games {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        padding-bottom: px(20);
-    }
+  }
+  &-games {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-bottom: px(20);
+  }
 }

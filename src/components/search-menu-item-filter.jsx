@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Button } from './button';
-import { SearchMenuFilterBlock } from './search-menu-filter-block';
-import RangeSlider from './range-slider';
-import usePosition from '../hooks/usePosition';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { px } from '../constants/Px';
+import React, { useEffect, useState } from "react";
+import { Button } from "./button";
+import { SearchMenuFilterBlock } from "./search-menu-filter-block";
+import RangeSlider from "./range-slider";
+import usePosition from "../hooks/usePosition";
+import { Icon } from "./Icon";
+import { TypesIcon } from "../types/TypesIcon";
+import { px } from "../constants/Px";
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -25,7 +25,7 @@ export const SearchMenuItemFilter = ({
     ball: [],
     price: [],
     service: [],
-    gameType: 'sport',
+    gameType: "sport",
     location: {
       preferredDistance: 200,
       currentLat: position ? position.latitude : 0,
@@ -47,9 +47,9 @@ export const SearchMenuItemFilter = ({
     });
   }, [position]);
   const requestObject = {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ skip: 0, take: 100, where: filterTotalOptions }),
   };
@@ -82,27 +82,26 @@ export const SearchMenuItemFilter = ({
   }, [filterTotalOptions]);
 
   return (
-    <div className='search-menu-item-filter-container'>
+    <div className="search-menu-item-filter-container">
       <div
-        className='search-menu-item-filter-close'
+        className="search-menu-item-filter-close"
         onClick={() => {
           setSearchMenuOpen(false);
         }}
       >
         <Icon
           type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
+          viewBox="0 0 11.6 19.76"
           width={px(11.6)}
           height={px(17)}
-    
         />
       </div>
-      <div className='search-menu-item-filter-overflow'>
-        <div className='search-menu-item-filter-content'>
+      <div className="search-menu-item-filter-overflow">
+        <div className="search-menu-item-filter-content">
           <h2>{selectedItem.title}</h2>
           {position && (
-            <div className='search-menu-item-filter-horiz-slider'>
-              <div className='search-menu-item-filter-horiz-slider-data'>
+            <div className="search-menu-item-filter-horiz-slider">
+              <div className="search-menu-item-filter-horiz-slider-data">
                 <div>
                   <p>{filterTotalOptions?.location?.preferredDistance}</p>
                   <span>км</span>
@@ -129,7 +128,7 @@ export const SearchMenuItemFilter = ({
               />
             </div>
           )}
-          <div className='search-menu-item-filter-items'>
+          <div className="search-menu-item-filter-items">
             {selectedItem?.filters?.map((filter) => {
               return (
                 <SearchMenuFilterBlock
@@ -146,12 +145,14 @@ export const SearchMenuItemFilter = ({
               );
             })}
           </div>
-          <Button
-            onClick={() => setResultsListOpen(true)}
-            disabled={!isFiltersSelected}
-          >
-            Применить
-          </Button>
+          <div style={{ paddingBottom: px(60) }}>
+            <Button
+              onClick={() => setResultsListOpen(true)}
+              disabled={!isFiltersSelected}
+            >
+              Применить
+            </Button>
+          </div>
         </div>
       </div>
     </div>
