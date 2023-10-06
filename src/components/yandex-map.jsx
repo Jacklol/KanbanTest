@@ -141,7 +141,7 @@ export const YandexMap = ({
               className="yandex-map-selected-card"
               style={{
                 position: "relative",
-                top: "50%",
+                top: "60%",
                 left: "50%",
                 transform: "translate(-50%, -50%)",
                 width: "min(141 * 0.3125vw, 141 * 2.4px)",
