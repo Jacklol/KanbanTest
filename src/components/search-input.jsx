@@ -45,7 +45,7 @@ export const SearchInput = ({
                     }}
                 />
             </div>
-            {searchInputOpen && (
+            {searchInputOpen && searchValue&& (
                 <SearchInputResults
                     searchInputResults={searchInputResult}
                     setSearchInputOpen={setSearchInputOpen}
