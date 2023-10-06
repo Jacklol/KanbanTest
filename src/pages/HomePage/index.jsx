@@ -319,7 +319,7 @@ export const HomePage = () => {
             setShowSearch={setShowSearch}
       
           />
-          <MapButton setMapOpen={setMapOpen} />
+          <MapButton setMapOpen={setMapOpen} isMapOpen={isMapOpen} />
         </div>
         {isMapOpen && (
           <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
