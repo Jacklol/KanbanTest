@@ -249,7 +249,11 @@ export const Header = ({
           setShowSearch(false);
         }}
       >
+             <div
+          className={`bottom_overlay-buttons`}
+        >
         <Search setShowSearch={setShowSearch} />
+        </div>
       </DraggableModal>
       {showFilter && <Filters />}
     </header>
