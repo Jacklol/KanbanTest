@@ -315,9 +315,9 @@ export const HomePage = () => {
           }`}
         >
           <SettingsButton
-            setShowAdd={setShowAdd}
+            showSearch={showSearch}
             setShowSearch={setShowSearch}
-            toggleLockClass={toggleLockClass}
+      
           />
           <MapButton setMapOpen={setMapOpen} />
         </div>
