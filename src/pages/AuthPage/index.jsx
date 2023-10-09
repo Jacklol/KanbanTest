@@ -1,0 +1,349 @@
+import ad1Image from "@assets/images/ad-1.png";
+import ad2Image from "@assets/images/ad-2.png";
+import ad3Image from "@assets/images/ad-3.png";
+import ad5Image from "@assets/images/ad-5.png";
+import boomImage from "@assets/images/boom.png";
+import cocktailImage from "@assets/images/cocktail.png";
+import icecreamImage from "@assets/images/icecream.png";
+import {
+  default as sliderImage1,
+  default as sliderImage2,
+  default as sliderImage3,
+  default as sliderImage4,
+  default as sliderImage5,
+} from "@assets/images/slider/1.png";
+import {
+  Button,
+  Checkbox,
+  Footer,
+  Header,
+  ImageBlock,
+  Input,
+  Slider,
+} from "@components";
+import ExternalLink from "@components/ExternalLink";
+import DraggableModal from "@components/draggable-modal";
+
+import { MapButton } from "@components/map-btn";
+import { ScrollUpToTopArrow } from "@components/scroll-up-to-top";
+import SettingsButton from "@components/settings-button";
+import { YandexMap } from "@components/yandex-map";
+import { useEffect, useRef, useState } from "react";
+import EventsCards from "../../components/events-cards";
+
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const AuthPage = () => {
+  const [showAdPopup, setShowAdPopup] = useState(false);
+  useEffect(() => {
+    if (window.location.hash === "#ad") {
+      toggleLockClass();
+      setShowAdPopup(true);
+    }
+  }, []);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  useEffect(() => {
+    if (isLocked) {
+      document.documentElement.classList.add("lock");
+    } else {
+      document.documentElement.classList.remove("lock");
+    }
+    return () => {
+      document.documentElement.classList.remove("lock");
+    };
+  }, [isLocked]);
+
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
+
+  const handleScrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+  const prevScrollTop = useRef(0);
+  const [scrollActive, setScrollActive] = useState(false);
+  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      if (scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  const [isAuth, setIsAuth] = useState(false);
+  useEffect(() => {
+    if (window.location.pathname.includes("/auth")) {
+      setIsAuth(true);
+    }
+  }, []);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [isMapOpen, setIsMapOpen] = useState(false);
+  const setMapOpen = () => {
+    setIsMapOpen(!isMapOpen);
+  };
+  const [showFilter, setShowFilter] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [subscription, setSubscription] = useState("");
+  const [isValidEmail, setIsValidEmail] = useState(true);
+  const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+
+  useEffect(() => {
+    if (subscription.trim() === "") {
+      setIsChecked(false);
+    }
+  }, [subscription]);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const requestObject = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: subscription }),
+    };
+    fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
+      .then((response) => {
+        if (response.status === 409) {
+          setIsChecked(false);
+        } else if (response.status === 421) {
+          setIsChecked(false);
+        } else if (response.status === 400) {
+          setIsChecked(false);
+        } else if (response.status === 201) {
+          setIsChecked(false);
+        } else {
+          setIsChecked(false);
+        }
+        return response.json();
+      })
+      .catch((error) => {
+        setIsChecked(false);
+      });
+  };
+
+  const handleChangeEmail = (e) => {
+    setSubscription(e);
+
+    setIsValidEmail(regex.test(e));
+  };
+
+  return (
+    <>
+      <div className="global-container">
+        {!menuToggleOpen && (
+          <section className="home__ad home__ad--1">
+            <div className="container">
+              <ExternalLink href="https://yudginstudio.by">
+                <img
+                  src={ad1Image}
+                  className="home__ad-image"
+                  alt="home-ad-1"
+                />
+              </ExternalLink>
+            </div>
+          </section>
+        )}
+        <Header
+          isAuth={true}
+          menuToggleOpen={menuToggleOpen}
+          setMenuToggleOpen={setMenuToggleOpen}
+          showFilter={showFilter}
+          setShowFilter={setShowFilter}
+          showSearch={showSearch}
+          setShowSearch={setShowSearch}
+          toggleLockClass={toggleLockClass}
+          showAdd={showAdd}
+          setShowAdd={setShowAdd}
+        />
+        <main>
+          <Slider
+            images={[
+              { type: "image", src: sliderImage1 },
+              { type: "image", src: sliderImage2 },
+              { type: "image", src: sliderImage3 },
+              { type: "image", src: sliderImage4 },
+              { type: "youtube", src: "/video-example.mp4" },
+              { type: "image", src: sliderImage5 },
+            ]}
+            isAuth={isAuth}
+            setShowSearch={setShowSearch}
+          />
+
+          <section>
+            <div className="container">
+              <h1 className="mt-10 home_page_main-title">
+                Стань членом
+                <br />
+                клуба
+                <br />
+                БРОНИРУЙ и
+                <br />
+                ИГРАЙ
+              </h1>
+              <h2 className="mt-5 home_page_main-title">
+                Создай профиль члена клуба и
+                <br />
+                получи доступ к лучшим
+                <br />
+                услугам, источникам
+              </h2>
+            </div>
+          </section>
+
+          <section>
+            <div className="container">
+              <ImageBlock className="mb-10 mt-25" src={boomImage} />
+              <div className="row mb-10">
+                <div className="col">
+                  <ImageBlock src={icecreamImage} />
+                </div>
+                <div className="col">
+                  <ImageBlock
+                    video
+                    videoId="4YxkN_e3MjA"
+                    src={cocktailImage}
+                    adLink="https://yudginstudio.by/"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section className="bg-green pt-10 pb-20">
+            <div className="container">
+              <h2 className="h1 mb-25">Заголовок</h2>
+              <div
+                className={`row events-cards-container ${
+                  showAllEventsCards && "show-all"
+                }`}
+              >
+                <EventsCards
+                  setShowAllEventsCards={setShowAllEventsCards}
+                  showAllEventsCards={showAllEventsCards}
+                />
+              </div>
+              {!showAllEventsCards && (
+                <div className="mt-6">
+                  <Button
+                    className="home__show-all-button mt-20"
+                    onClick={() => setShowAllEventsCards(true)}
+                  >
+                    Показать все
+                  </Button>
+                </div>
+              )}
+            </div>
+          </section>
+          <section className="home__ad home__ad--2">
+            <div className="container">
+              <ExternalLink href="https://https://yudginstudio.by">
+                <img
+                  src={ad2Image}
+                  className="home__ad-image"
+                  alt="home-ad-2"
+                />
+              </ExternalLink>
+            </div>
+          </section>
+          <section className="bg-green pt-15 pb-20">
+            <div className="container">
+              <p className="text-center mb-10">
+                <strong>
+                  Подпишитесь на нашу
+                  <br />
+                  рассылку
+                </strong>
+              </p>
+              <p className="text-center">
+                Следите за последними новостями о компаниях и продуктах из мира
+                гольфа
+                <br />и получите скидку 15%
+              </p>
+              <form onSubmit={handleSubmit}>
+                <Input
+                  className={`mt-10 mb-25 ${!isValidEmail && "error"}`}
+                  placeholder="E-mail"
+                  onChange={(e) => handleChangeEmail(e.target.value)}
+                  value={subscription}
+                />
+
+                <Checkbox
+                  onChange={(e) => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  className="mb-20"
+                  label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
+                />
+                <Button
+                  className="home__subscribe-button mt-20"
+                  type="submit"
+                  disabled={!isChecked || !isValidEmail || !subscription}
+                  mail
+                >
+                  Подписаться
+                </Button>
+              </form>
+            </div>
+          </section>
+          <section className="home__ad home__ad--3 ip-0">
+            <img src={ad3Image} className="home__ad-image" alt="home-ad-3" />
+          </section>
+        </main>
+        <Footer />
+        <ScrollUpToTopArrow
+          scrollActive={scrollActiveBottom}
+          handleScrollToTop={handleScrollToTop}
+        />
+        <div
+          className={`bottom_overlay-buttons ${
+            scrollActive ? "scroll-active" : "scroll-no-active"
+          }`}
+        >
+          <SettingsButton
+            showSearch={showSearch}
+            setShowSearch={setShowSearch}
+      
+          />
+          <MapButton setMapOpen={setMapOpen} isMapOpen={isMapOpen} />
+        </div>
+        {isMapOpen && (
+          <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
+        )}
+        {showAdPopup && (
+          <DraggableModal
+            setShowAdPopup={setShowAdPopup}
+            toggleLockClass={toggleLockClass}
+          >
+            <div className="home__ad-container-overflow">
+              <div className="home__ad home__ad--5">
+                <div className="container">
+                  <ExternalLink href="https://yudginstudio.by">
+                    <img
+                      src={ad5Image}
+                      className="home__ad-image"
+                      alt="home-ad-1"
+                    />
+                  </ExternalLink>
+                </div>
+              </div>
+            </div>
+          </DraggableModal>
+        )}
+      </div>
+    </>
+  );
+};

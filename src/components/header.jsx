@@ -250,6 +250,7 @@ export const Header = ({
         }}
       >
         <Search setShowSearch={setShowSearch} />
+
       </DraggableModal>
       {showFilter && <Filters />}
     </header>

@@ -44,7 +44,8 @@
 }
 @media (max-height: px(400)) {
     .yandex-map-selected-card {
-        top: px(190) !important;
+ 
+        bottom: px(-230) !important;
         &-overflow {
             width: 100%;
             height: calc(100vh - px(20));
