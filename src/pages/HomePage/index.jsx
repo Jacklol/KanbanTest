@@ -96,7 +96,7 @@ export const HomePage = () => {
   const setMapOpen = () => {
     setIsMapOpen(!isMapOpen);
   };
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [subscription, setSubscription] = useState("");
