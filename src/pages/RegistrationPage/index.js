@@ -20,7 +20,7 @@ export const RegistrationPage = () => {
   const [isValid, setIsValid] = useState(false);
   const [isCode, setIsCode] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-console.log('isCode', isCode)
+
   const validateNumber = () => {
     const regex =
       /^(?:\+?(?:7|375))?[\s-]?(?:\(?\d{3}\)?[\s-]?\d{2}[\s-]?\d{2})$/;
@@ -30,13 +30,13 @@ console.log('isCode', isCode)
   const handleReg = () => {
     validateNumber();
     setIsCode((prev) => !prev);
-    console.log('isValid', isValid);
+
     dispatch(singnUp({ phone, name }));
   };
 
   const handleRegCode = () => {
     validateNumber();
-    console.log('isValid', isValid);
+
     dispatch(verify({ phone, code }));
   };
 

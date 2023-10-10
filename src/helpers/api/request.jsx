@@ -22,7 +22,7 @@ export const request = async ({
   responseType,
   onUploadProgress,
 }) => {
-  console.log('');
+
   const cookies = new Cookies();
   const accessToken = cookies.get('access_token') || '';
 

@@ -32,7 +32,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
         }
         fetchData()
     }, [searchValue])
-    console.log('preferencesOpen',preferencesOpen)
+  
     return (
         <>
             <div className='search'>

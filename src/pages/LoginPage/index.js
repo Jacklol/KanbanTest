@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import * as S from './styled';
-import CustomAlert from '../../components/CustomAlert';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -20,7 +19,7 @@ export const LoginPage = () => {
   const validateNumber = () => {
     const regex =
       /^(?:\+375|375|8-375|\+7|7|8-7|\+380|380|8-380)\s?\(?(?:29|33|44|25)\)?\s?\d{3}-?\d{2}-?\d{2}$/;
-    console.log('validateNumber', regex.test(phone));
+
     setIsValid(regex.test(phone));
   };
   const handleClose = () => {
@@ -38,9 +37,7 @@ export const LoginPage = () => {
     /* dispatch(Login({ phone, name })); */
     navigate('/profile');
   };
-  const handleReg= () => {
- 
-   
+  const handleReg = () => {
     navigate('/registration');
   };
 
@@ -48,20 +45,19 @@ export const LoginPage = () => {
 
   return (
     <>
-{/*     <CustomAlert/> */}
+      {/*     <CustomAlert/> */}
       <div>
         <main>
           <S.StyledContainer>
             <div>
-            <S.StyledIconWrap>
-
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleClose}
-              />
+              <S.StyledIconWrap>
+                <Icon
+                  type={TypesIcon.CLOSE}
+                  viewBox='0 0 17 17'
+                  width={px(17)}
+                  height={px(17)}
+                  onClick={handleClose}
+                />
               </S.StyledIconWrap>
               <S.StyledHeaderContainer>
                 <Icon
@@ -70,7 +66,6 @@ export const LoginPage = () => {
                   width={px(40)}
                   height={px(40)}
                   fill={colors.black}
-             
                 />
                 <S.StyledText className='text-center'>Вход</S.StyledText>
               </S.StyledHeaderContainer>
@@ -107,7 +102,11 @@ export const LoginPage = () => {
 
               <S.StyledButtonContainer>
                 <p>Нет аккаунта?</p>
-                <S.StyledButtonReg type='submit'  onClick={handleReg}  disabled={false}>
+                <S.StyledButtonReg
+                  type='submit'
+                  onClick={handleReg}
+                  disabled={false}
+                >
                   Регистрация
                 </S.StyledButtonReg>
               </S.StyledButtonContainer>

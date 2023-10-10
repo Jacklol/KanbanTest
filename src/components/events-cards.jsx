@@ -91,7 +91,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-                  console.log(item);
+                
                   setSelectedCard(item);
                 }}
               >
@@ -134,7 +134,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-                  console.log(item);
+               
                   setSelectedCard(item);
                 }}
               >
