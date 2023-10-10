@@ -7,7 +7,7 @@ import {
     useDragControls,
 } from "framer-motion"
 
-export const DraggableModal = ({ children, show, onClose, isDragControls =true }) => {
+export const DraggableModal = ({ children, show, onClose, isDragControls=true }) => {
     const controls = useAnimation()
     const dragControls = useDragControls()
     const [dragging, setDragging] = useState(false)
@@ -30,7 +30,7 @@ export const DraggableModal = ({ children, show, onClose, isDragControls =true }
                         y: window.innerHeight,
                     }}
                     drag='y'
-                    dragControls={isDragControls&&dragControls}
+                    dragControls={dragControls}
                     dragListener={!isDragControls}
            
                     onDragEnd={(event, info) => {
