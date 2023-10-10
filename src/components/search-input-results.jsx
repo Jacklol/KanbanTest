@@ -6,6 +6,7 @@ import RoundedReturn from './rounded-return';
 export const SearchInputResults = ({
   searchInputResults,
   setSearchInputOpen,
+  clearSearchInput,
 }) => {
   return (
     <div className='search-input-results-container-overflow'>
@@ -28,7 +29,7 @@ export const SearchInputResults = ({
           className={`bottom_overlay-buttons 
         `}
         >
-          <RoundedReturn setSearchInputOpen={setSearchInputOpen} />
+          <RoundedReturn clearSearchInput={clearSearchInput} setSearchInputOpen={setSearchInputOpen} />
         </div>
       </div>
     </div>
