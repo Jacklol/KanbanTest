@@ -286,6 +286,7 @@ export const HomePage = () => {
                 <Checkbox
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
+                  isChecked={isChecked}
                   className="mb-20"
                   label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
                 />

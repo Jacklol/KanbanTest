@@ -5,6 +5,8 @@
     user-select: none;
 }
 
+
+
 .checkbox {
     &-input {
         display: none;
@@ -35,6 +37,12 @@
             font-size: px(15);
             line-height: px(20);
             color: #000;
+            cursor: pointer;
+        }
+        &-checked {
+            font-size: px(15);
+            line-height: px(20);
+            color: #0a84fe;        
             cursor: pointer;
         }
     }
