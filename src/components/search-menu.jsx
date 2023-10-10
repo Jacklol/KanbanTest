@@ -9,9 +9,11 @@ export const SearchMenu = ({
   setResultsListItems,
   resultsListItems,
   setResultsListOpen,
+  searchMenuOpen, 
+  setSearchMenuOpen,
 }) => {
   const [selectedItem, setSelectedItem] = useState(null);
-  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+
   const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
   const handleMenuItemClick = (index) => {
     setSelectedItem(searchMenuItems[index]);

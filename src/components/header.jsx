@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Menu } from './menu';
 import Filters from './filters';
 import Search from './search';
@@ -17,6 +17,7 @@ export const Header = ({
   showAdd,
   setShowAdd,
 }) => {
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
@@ -245,11 +246,12 @@ export const Header = ({
       )}
       <DraggableModal
         show={showSearch}
+        isDragControls={searchMenuOpen}
         onClose={() => {
           setShowSearch(false);
         }}
       >
-        <Search setShowSearch={setShowSearch} />
+        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} setShowSearch={setShowSearch} />
 
       </DraggableModal>
       {showFilter && <Filters />}

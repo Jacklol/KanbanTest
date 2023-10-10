@@ -5,13 +5,14 @@ import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
 import SearchMenuItemPreferences from "./search-menu-item-preferences"
 
-export const Search = () => {
+export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
     const [preferencesOpen, setPreferencesOpen] = useState(false)
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
     const [searchResult, setSearchResult] = useState([])
     const [resultsListOpen, setResultsListOpen] = useState(false)
     const [resultsListItems, setResultsListItems] = useState([])
+    
     const [selectedPreferences, setSelectedPreferences] = useState({
         country: "Россия",
         currency: "рубль",
@@ -31,7 +32,7 @@ export const Search = () => {
         }
         fetchData()
     }, [searchValue])
-
+    console.log('preferencesOpen',preferencesOpen)
     return (
         <>
             <div className='search'>
@@ -49,6 +50,8 @@ export const Search = () => {
                         setResultsListItems={setResultsListItems}
                         resultsListItems={resultsListItems}
                         setResultsListOpen={setResultsListOpen}
+                        searchMenuOpen={searchMenuOpen}
+                        setSearchMenuOpen={setSearchMenuOpen}
                     />
                 </div>
             </div>
@@ -66,7 +69,7 @@ export const Search = () => {
                     clearSearchInput={clearSearchInput}
                 />
             )}
-            {resultsListOpen && (
+      {/*       {resultsListOpen && (
                 <ResultsList
                     resultsListItems={resultsListItems}
                     setResultsListOpen={setResultsListOpen}
@@ -76,7 +79,7 @@ export const Search = () => {
                     searchValue={searchValue}
                     setSearchValue={setSearchValue}
                 />
-            )}
+            )} */}
         </>
     )
 }
