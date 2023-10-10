@@ -286,6 +286,8 @@ export const AuthPage = () => {
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
                   className="mb-20"
+                  styles={isChecked}
+                  isChecked={isChecked}
                   label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
                 />
                 <Button
