@@ -143,11 +143,11 @@ export const YandexMap = ({
                 style={{
                   position: 'relative',
                   marginTop: 'min(40 * 0.3125vw, 40 * 2.4px)',
+                  marginBottom: "min(40 * 0.3125vw, 40 * 2.4px)",
                   display: 'flex',
                   flexDirection: 'column',                  
                   alignItems: 'center',
-                  gap: "min(16 * 0.3125vw, 16 * 2.4px)",
-          
+                  gap: "min(16 * 0.3125vw, 16 * 2.4px)",          
                   width: "min(141 * 0.3125vw, 141 * 2.4px)",
                 }}
               >
