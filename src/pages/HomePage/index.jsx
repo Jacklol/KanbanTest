@@ -30,11 +30,13 @@ import SettingsButton from "@components/settings-button";
 import { YandexMap } from "@components/yandex-map";
 import { useEffect, useRef, useState } from "react";
 import EventsCards from "../../components/events-cards";
+import { useNavigate } from 'react-router-dom';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
+  const navigate = useNavigate();
   useEffect(() => {
     if (window.location.hash === "#ad") {
       toggleLockClass();
@@ -143,6 +145,10 @@ export const HomePage = () => {
 
     setIsValidEmail(regex.test(e));
   };
+
+  const navigatePrivacy= ()=>{
+    isChecked&& navigate('/privacy')
+  }
 
   return (
     <>
@@ -289,6 +295,7 @@ export const HomePage = () => {
                   isChecked={isChecked}
                   className="mb-20"
                   label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
+                  onClick={navigatePrivacy}
                 />
                 <Button
                   className="home__subscribe-button mt-20"

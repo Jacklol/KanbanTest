@@ -1,5 +1,6 @@
 export const routes = {
   login: '/login',
+  privacy: '/privacy',
   auth: '/auth',
   blocked: '/blocked',
   profile: '/profile',
