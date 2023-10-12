@@ -1,14 +1,14 @@
 import React from "react"
 
-export const RoundedButton = ({ className, style, ...props }) => {
+export const RoundedButton = ({ className, style, bgColor, bgShadow, ...props }) => {
     return (
         <div
             {...props}
             className={`rounded-button-container ${
-                props.bgShadow ? "--shadow" : ""
+                bgShadow ? "--shadow" : ""
             } ${className || ""}`}
             style={{
-                backgroundColor: props.bgColor || "#fff",
+                backgroundColor: bgColor || "#fff",
                 ...style,
             }}
         >

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import * as S from './styled';
+import { singnUp } from '../../actions/auth/thunks/singnUp';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ export const LoginPage = () => {
   const handleSendNumber = () => {
     validateNumber();
     setIsSendPhone((prev) => !prev);
-    /* dispatch(singnUp({ phone, name })); */
+     dispatch(singnUp({ phone }));
   };
 
   const handleSendEntrance = () => {

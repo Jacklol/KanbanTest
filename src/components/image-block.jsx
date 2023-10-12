@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import YouTube from 'react-youtube';
 import ExternalLink from './ExternalLink';
 
 export const ImageBlock = ({
@@ -31,7 +30,7 @@ export const ImageBlock = ({
                 />
               </ExternalLink>
             )}
-            {!videoActive && (
+            {!videoActive && video&& (
               <div
                 href={video}
                 className={`image-block__play-button video ${
