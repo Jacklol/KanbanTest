@@ -1,13 +1,7 @@
-import { Icon } from '@/components/Icon';
-import { TypesIcon } from '@/types/TypesIcon';
 
-import { Link } from 'react-router-dom';
-import { ButtonCastom } from '../../components/ButtonCastom';
-import { TypesButton } from '../../types/TypesButton';
 import { SizesButton } from '../../constants/SizeButton';
+import { TypesButton } from '../../types/TypesButton';
 import * as S from './styled';
-import { applyActiveStyle } from './../../components/ButtonCastom/applyActiveStyle';
-import { toast } from 'react-toastify';
 
 export const FaceIdPage = () => {
   const faceIdPageConstant = [

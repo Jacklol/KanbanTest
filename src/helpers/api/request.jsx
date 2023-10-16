@@ -5,7 +5,7 @@ import { ServerRequestError, throwNetworkError } from './errors';
 import { config } from '../../config';
 
 export const axiosInstance = axios.create({
-  withCredentials: false,
+  withCredentials: true,
 });
 
 export const getApiPath = () => {
@@ -25,7 +25,7 @@ export const request = async ({
 
   const cookies = new Cookies();
   const accessToken = cookies.get('access_token') || '';
-
+   console.log('accessToken', accessToken)
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
   }
