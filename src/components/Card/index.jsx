@@ -18,7 +18,7 @@ export const Card = ({
   setShowPopup,
   ...props
 }) => {
-  console.log();
+ 
   const handleClick = () => {
     setShowPopup(true);
   };

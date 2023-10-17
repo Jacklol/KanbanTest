@@ -32,7 +32,7 @@ export const ProfilePage = () => {
 
     const handleLogout = () => {
         /*     validateNumber();
-    console.log('isValid', isValid);
+
     dispatch(singnUp({ phone, name })); */
     }
 

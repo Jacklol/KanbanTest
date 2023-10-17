@@ -16,33 +16,43 @@ export const RegistrationPage = () => {
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
-  const [error, setError] = useState('');
-  const [isValid, setIsValid] = useState(false);
+  const [isValidPhone, setIsValidPhone] = useState(true);
   const [isCode, setIsCode] = useState(false);
+  const [isValidCode, setIsValidCode] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
-console.log('isCode', isCode)
-  const validateNumber = () => {
-    const regex =
-      /^(?:\+?(?:7|375))?[\s-]?(?:\(?\d{3}\)?[\s-]?\d{2}[\s-]?\d{2})$/;
-    setIsValid(regex.test(phone));
-  };
+  
+  const handleChangePhone = (e) => {
+    const regex =     
+      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;       
+    setIsValidPhone(regex.test(phone)); 
+    setPhone(e.target.value)
+};
 
   const handleReg = () => {
-    validateNumber();
+   
     setIsCode((prev) => !prev);
-    console.log('isValid', isValid);
+
     dispatch(singnUp({ phone, name }));
   };
 
-  const handleRegCode = () => {
-    validateNumber();
-    console.log('isValid', isValid);
+    const handleChangeCode = (e) => {
+    let valid =  e.target.value?.length === 4;
+    setIsValidCode(valid); 
+    setCode(e.target.value)
+};
+
+  const handleRegCode = () => {   
+
     dispatch(verify({ phone, code }));
   };
 
   const handleClose = () => {
     navigate('/');
   };
+
+  const navigatePrivacy= ()=>{
+    isChecked&& navigate('/privacy')
+  }
 
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
@@ -65,16 +75,18 @@ console.log('isCode', isCode)
                 <Icon
                   type={TypesIcon.HUMAN}
                   viewBox='0 0 40 40'
-                  width={px(27)}
-                  height={px(35)}
+                  width={px(40)}
+                  height={px(40)}
                   fill={colors.black}
-                />{' '}
+                />
                 <S.StyledText className='text-center'>Регистрация</S.StyledText>
               </S.StyledHeaderContainer>
               <S.StyledInput
+                className={`${!isValidPhone && "error"}`}
                 placeholder='Введите номер телефона...'
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={handleChangePhone}
                 value={phone}
+                disabled={isCode}
               />
               {!isCode && (
                 <S.StyledInput
@@ -86,19 +98,24 @@ console.log('isCode', isCode)
               {isCode && (
                 <S.StyledInput
                   placeholder='Ввести код…'
-                  onChange={(e) => setCode(e.target.value)}
+                  onChange={handleChangeCode}
                   value={code}
                 />
               )}
+              {!isCode && (
               <Checkbox
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
+                  isChecked={isChecked}
                   className='mb-20'
                   label='Согласие  на обработку данных'
+                  onClick={navigatePrivacy}
                 />
+              )}  
               <S.StyledButton
                 type='submit'
                 onClick={!isCode ? handleReg : handleRegCode}
+                disabled={!isCode? (!phone || !name || !isValidPhone ||   !isChecked) : (!code || !isValidCode)}
               >
                 Зарегистрироваться
               </S.StyledButton>

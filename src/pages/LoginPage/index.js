@@ -4,8 +4,8 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { loginStart, verify } from '../../actions/auth/thunks';
 import * as S from './styled';
-import CustomAlert from '../../components/CustomAlert';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -14,33 +14,37 @@ export const LoginPage = () => {
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
   const [isSendPhone, setIsSendPhone] = useState(false);
-  const [error, setError] = useState('');
-  const [isValid, setIsValid] = useState(false);
+  const [isValidPhone, setIsValidPhone] = useState(true);
+  const [isValidCode, setIsValidCode] = useState(true);
 
-  const validateNumber = () => {
-    const regex =
-      /^(?:\+375|375|8-375|\+7|7|8-7|\+380|380|8-380)\s?\(?(?:29|33|44|25)\)?\s?\d{3}-?\d{2}-?\d{2}$/;
-    console.log('validateNumber', regex.test(phone));
-    setIsValid(regex.test(phone));
+  const handleChangePhone = (e) => {
+      const regex =     
+        /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;       
+      setIsValidPhone(regex.test(phone)); 
+      setPhone(e.target.value)
   };
+
+  const handleChangeCode = (e) => {
+    let valid =  e.target.value?.length === 4;
+    setIsValidCode(valid); 
+    setCode(e.target.value)
+};
+
   const handleClose = () => {
     navigate('/');
   };
 
-  const handleSendNumber = () => {
-    validateNumber();
+  const handleSendNumber = () => {  
     setIsSendPhone((prev) => !prev);
-    /* dispatch(singnUp({ phone, name })); */
+     dispatch(loginStart({ phone }));
   };
 
   const handleSendEntrance = () => {
     setIsSendPhone(false);
-    /* dispatch(Login({ phone, name })); */
-    navigate('/profile');
+      dispatch(verify({ phone, code }));
+      navigate('/profile');    
   };
-  const handleReg= () => {
- 
-   
+  const handleReg = () => {
     navigate('/registration');
   };
 
@@ -48,20 +52,19 @@ export const LoginPage = () => {
 
   return (
     <>
-{/*     <CustomAlert/> */}
-      <div>
+      {/*     <CustomAlert/> */}
+     
         <main>
           <S.StyledContainer>
-            <div>
-            <S.StyledIconWrap>
-
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleClose}
-              />
+         
+              <S.StyledIconWrap>
+                <Icon
+                  type={TypesIcon.CLOSE}
+                  viewBox='0 0 17 17'
+                  width={px(17)}
+                  height={px(17)}
+                  onClick={handleClose}
+                />
               </S.StyledIconWrap>
               <S.StyledHeaderContainer>
                 <Icon
@@ -70,26 +73,27 @@ export const LoginPage = () => {
                   width={px(40)}
                   height={px(40)}
                   fill={colors.black}
-             
                 />
                 <S.StyledText className='text-center'>Вход</S.StyledText>
               </S.StyledHeaderContainer>
               <S.StyledInput
+                className={`${!isValidPhone && "error"}`}
                 placeholder='Введите номер телефона...'
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={handleChangePhone}
                 value={phone}
+                disabled={isSendPhone}
               />
               {isSendPhone && (
                 <S.StyledInput
                   placeholder='Ввести код…'
-                  onChange={(e) => setCode(e.target.value)}
+                  onChange={handleChangeCode}
                   value={code}
                 />
               )}
               {!isSendPhone && (
                 <S.StyledButton
                   type='submit'
-                  disabled={!phone}
+                  disabled={!phone || !isValidPhone}
                   onClick={handleSendNumber}
                 >
                   Выслать код
@@ -99,7 +103,7 @@ export const LoginPage = () => {
                 <S.StyledButtonEntrance
                   type='submit'
                   onClick={handleSendEntrance}
-                  disabled={!code}
+                  disabled={!code || !isValidCode}
                 >
                   Вход
                 </S.StyledButtonEntrance>
@@ -107,14 +111,17 @@ export const LoginPage = () => {
 
               <S.StyledButtonContainer>
                 <p>Нет аккаунта?</p>
-                <S.StyledButtonReg type='submit'  onClick={handleReg}  disabled={false}>
+                <S.StyledButtonReg
+                  type='submit'
+                  onClick={handleReg}
+                  disabled={false}
+                >
                   Регистрация
                 </S.StyledButtonReg>
-              </S.StyledButtonContainer>
-            </div>
+              </S.StyledButtonContainer>           
           </S.StyledContainer>
         </main>
-      </div>
+     
     </>
   );
 };

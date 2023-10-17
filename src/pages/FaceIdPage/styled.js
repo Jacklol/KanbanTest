@@ -1,22 +1,20 @@
 import styled from 'styled-components';
-import { Button, Input } from '@components';
 import { ButtonCastom } from '../../components/ButtonCastom';
 import { px } from '../../constants/Px';
-import { Header } from './../../components/header';
 
-export const StyledContainer = styled.div`
-  padding: ${px(20)} ${px(15)} ${px(72)} ${px(15)};
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  height: 100%;
-`;
 export const StyledWrap = styled.div`
   padding: ${px(20)} ${px(15)} ${px(72)} ${px(15)};
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
-  height: 100%;
+  height: 100vh;
+`;
+
+
+export const StyledIconWrap = styled.div`
+  padding: ${px(20)} ${px(15)} ;
+  background-color: #ffffff;
+
 `;
 
 export const StyledDot = styled.div`
@@ -35,28 +33,34 @@ export const StyledKeyBoard = styled.div`
 
 export const StyledRow = styled.div`
   display: flex;
+  flex-direction: row; 
+`;
+
+export const StyledRowDot = styled.div`
+  display: flex;
   flex-direction: row;
-  
+  justify-content: center;
+  gap: ${px(19.2)};
+  padding-top:  ${px(16)};
+  padding-bottom:  ${px(23.5)};
 `;
 
 export const StyledHeader = styled.p`
   font-weight: 300;
   color: #000000;
   font-size: ${px(32)};
-  padding-bottom: ${px(32)};
-  height: 100%;
   text-align: center;
 `;
 
 export const StyledTextBody = styled.p`
   color: #000000;
   font-size: ${px(20)};
+  line-height: ${px(43)};
 `;
 
 export const StyledButtonCastom = styled(ButtonCastom)`
   font-size: ${px(42)};
   height: ${px(55)};
   width: 100%;
-
   font-weight: 400;
 `;

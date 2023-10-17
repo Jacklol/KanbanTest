@@ -5,6 +5,7 @@ const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
   padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
+  height: 100vh;
 `;
 
 export const StyledText = styled.p`
@@ -42,7 +43,7 @@ export const StyledButtonReg = styled(Button)`
   background-color: #ffff !important;
   border-radius: ${px(0)};
   padding: ${px(17)} ${px(12)} ${px(17)} ${px(13)};
-  border: ${px(1)} solid #dddddd;
+  border: ${px(1)} solid #000000;
   color: #000000;
 `;
 
@@ -56,6 +57,7 @@ export const StyledHeaderContainer = styled.div`
   display: flex;
   justify-content: center; 
   align-items: center;
+  margin-top:  ${px(43)}
 `;
 
 

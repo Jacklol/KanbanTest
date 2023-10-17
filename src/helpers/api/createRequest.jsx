@@ -69,8 +69,7 @@ export let createRequest = ({
                                 document.location.reload();
                                 document.cookie = `accessToken =${response.data?.accessToken}; path=/;`;
                             })
-                            .catch(error => {
-                                console.log(error);
+                            .catch(error => {                             
                                 removeSessionFromStorage();
                                 document.location.reload();
                             });

@@ -9,28 +9,9 @@ export const SearchInput = ({
     setSearchInputOpen,
     searchValue,
     setSearchValue,
+    clearSearchInput
 }) => {
     const wrapperRef = useRef(null)
-
-    const useOutsideAlerter = () => {
-        useEffect(() => {
-            function handleClickOutside(event) {
-                if (
-                    wrapperRef.current &&
-                    !wrapperRef.current.contains(event.target)
-                ) {
-                    setSearchInputOpen(false)
-                }
-            }
-
-            document.addEventListener("mousedown", handleClickOutside)
-            return () => {
-                document.removeEventListener("mousedown", handleClickOutside)
-            }
-        }, [])
-    }
-
-    useOutsideAlerter()
 
     return (
         <div className='search-input-container'>
@@ -45,8 +26,9 @@ export const SearchInput = ({
                     }}
                 />
             </div>
-            {searchInputOpen && searchValue&& (
+            {searchInputOpen && searchValue && (
                 <SearchInputResults
+                clearSearchInput={clearSearchInput}
                     searchInputResults={searchInputResult}
                     setSearchInputOpen={setSearchInputOpen}
                 />

@@ -2,7 +2,7 @@ import React from "react"
 
 
 export const Checkbox = ({ className, label, checked, onChange, isChecked, onClick,...props }) => {
-    console.log('isChecked', isChecked)
+
     return (
         <label className={`checkbox-label ${className || ""}`}>
             <input

@@ -32,7 +32,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
         }
         fetchData()
     }, [searchValue])
-    console.log('preferencesOpen',preferencesOpen)
+  
     return (
         <>
             <div className='search'>
@@ -43,6 +43,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
                         setSearchInputOpen={setSearchInputOpen}
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
+                        clearSearchInput={clearSearchInput}
                     />
                     <SearchMenu
                         setPreferencesOpen={setPreferencesOpen}
@@ -69,7 +70,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
                     clearSearchInput={clearSearchInput}
                 />
             )}
-      {/*       {resultsListOpen && (
+            {resultsListOpen && (
                 <ResultsList
                     resultsListItems={resultsListItems}
                     setResultsListOpen={setResultsListOpen}
@@ -79,7 +80,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
                     searchValue={searchValue}
                     setSearchValue={setSearchValue}
                 />
-            )} */}
+            )}
         </>
     )
 }
