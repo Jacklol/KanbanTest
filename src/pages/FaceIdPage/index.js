@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { Icon } from '../../components/Icon';
+import { px } from '../../constants/Px';
 import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
-import * as S from './styled';
-import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
-import { px } from '../../constants/Px';
-import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { getUser } from '../../actions/user/thunks/getUser';
-import { getBiometric } from '../../actions/user/thunks/getBiometric';
+import * as S from './styled';
+
+import { loginBiometric, loginCode } from '../../actions/auth/thunks';
 
 
 
@@ -17,12 +17,28 @@ export const FaceIdPage = () => {
   const [code, setCode] = useState('');
   const navigate = useNavigate();
 
-  const faceIdPageConstant = [
+  const [greeting, setGreeting] = useState("");
+
+  useEffect(() => {
+    const date = new Date();
+    const hour = date.getHours();
+
+    if (hour >= 6 && hour < 12) {
+      setGreeting("Доброе утро!");
+    } else if (hour >= 12 && hour < 18) {
+      setGreeting("Добрый день!");
+    } else {
+      setGreeting("Добрый вечер!");
+    }
+  }, []);
+
+/*   const faceIdPageConstant = [
     { id: '1', buttons: ['1', '2', '3'] },
     { id: '2', buttons: ['4', '5', '6'] },
     { id: '3', buttons: ['7', '8', '9'] },
-    { id: '4', buttons: ['Не могу войти', '0', '9'] },
-  ];
+    { id: '4', buttons: ['5', '0', '9'] },
+  ]; */
+  const faceIdPageConstant = ['1','2','3', '4', '5', '6','7', '8','9', '10', '11', '12']
 
   const handleChangeCode = (value) => {
     if (code) {
@@ -34,9 +50,38 @@ export const FaceIdPage = () => {
     navigate('/login');
   };
 
-  useEffect(() => {
-    dispatch(getBiometric());
-  }, []);
+
+
+  const handleLoginBiometric = async () => {
+    try {
+      dispatch(
+        loginBiometric(),
+      );  
+    } catch (err) {
+      console.log(err);
+    } finally {
+     
+    }
+  };
+
+  const handleLoginCode = async () => {
+    try {
+      dispatch(
+        loginCode({authCode: '', codeToken: ' '}),
+      );  
+    } catch (err) {
+      console.log(err);
+    } finally {
+     
+    }
+  };
+
+  useEffect(() => {  
+
+/*     if (code?.length === 4) {
+      loginCode({authCode: '', codeToken: ' '}),
+    }  */
+  }, [code]);
 
   return (
     <section>
@@ -49,7 +94,7 @@ export const FaceIdPage = () => {
         />
       </S.StyledIconWrap>
       <S.StyledWrap>
-        <S.StyledHeader>Доброе утро!</S.StyledHeader>
+        <S.StyledHeader>{greeting}</S.StyledHeader>
         <S.StyledRowDot>
           <S.StyledDot color='red' />
           <S.StyledDot />
@@ -58,20 +103,19 @@ export const FaceIdPage = () => {
         </S.StyledRowDot>
 
         <S.StyledKeyBoard>
-          {faceIdPageConstant.map((row) => (
-            <S.StyledRow key={row.id}>
-              {row.buttons.map((item, index) => (
+          {faceIdPageConstant.map((item, index) => (           
+       
                 <S.StyledButtonCastom
                   typeButton={TypesButton.NOCOLOR}
                   size={SizesButton.M}
                   type='submit'
                   formId='form-add-address'
                   key={index}
+                  onClick={handleChangeCode(item)}
                 >
                   {item}
-                </S.StyledButtonCastom>
-              ))}
-            </S.StyledRow>
+                </S.StyledButtonCastom>             
+        
           ))}
         </S.StyledKeyBoard>
       </S.StyledWrap>

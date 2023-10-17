@@ -3,7 +3,7 @@ import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { singnUp, verify } from '../../actions/auth/thunks';
+import { signUp, verify } from '../../actions/auth/thunks';
 import * as S from './styled';
 import { useNavigate } from 'react-router-dom';
 import Checkbox from '../../components/checkbox';
@@ -32,7 +32,7 @@ export const RegistrationPage = () => {
    
     setIsCode((prev) => !prev);
 
-    dispatch(singnUp({ phone, name }));
+    dispatch(signUp({ phone, name }));
   };
 
     const handleChangeCode = (e) => {

@@ -11,6 +11,8 @@ import { ReactComponent as colorBack } from './icons/color-back.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
 import { ReactComponent as flagRussia } from './icons/flag_russia.svg';
 import { ReactComponent as flagBelarus } from './icons/flag_belarus.svg';
+import { ReactComponent as touchId } from './icons/touch-id.svg';
+import { ReactComponent as faceId } from './icons/face-id.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -26,6 +28,8 @@ const sprite = {
   [TypesIcon.OPENLOCK]: openLock,
   [TypesIcon.FLAGRUSSIAN]: flagRussia,
   [TypesIcon.FLAGBELARUS]: flagBelarus,
+  [TypesIcon.TOUCHID]: touchId,
+  [TypesIcon.FACEID]: faceId,
 };
 
 export const Icon = (props) => {
