@@ -1,14 +1,18 @@
-import { Button } from '@components';
-import styled from 'styled-components';
-import { Icon } from '../../components/Icon';
-import { Link } from 'react-router-dom';
+import { Button } from "@components";
+import styled from "styled-components";
+import { Icon } from "../../components/Icon";
+import { Link } from "react-router-dom";
 const px = (size) =>
-    size < 0
-      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
-      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  size < 0
+    ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
+    : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
-  padding: ${px(10)} ${px(15)} ${px(33)} ${px(15)};
+  padding:${px(10)} ${px(15)}  ${(props) => props.bottom || `${px(45)}`} ${px(15)};
+`;
+
+export const StyledOptionContainer = styled.div`
+  border: solid black 2px;
 `;
 
 export const StyledText = styled.p`
@@ -18,58 +22,47 @@ export const StyledText = styled.p`
 `;
 
 export const StyledObjectItem = styled.div`
-  position: relative;
-  font-size: ${px(20)};
-  font-weight: 400;
+  display: flex;
+  flex-direction: row;
+  gap: ${px(21.4)};
+  align-items: center;
   width: 100%;
-  padding: ${px(17)} ${px(18)};
+  padding: ${(props) =>
+    props.padding || `${px(19)} ${px(15)} ${px(23)} ${px(15)}`};
   border-radius: ${px(0)};
-  border: ${px(1)} solid #dddddd;
+  border-bottom: ${(props) => props.border || "solid #000 1px"};
+`;
+
+export const StyledUserInfo = styled.div``;
+
+export const StyledAddOfficeInfo = styled.p`
+  font-size: ${px(15)};
+  line-height: ${px(20)};
+  padding-right: ${px(45)};
+  padding-left: ${px(15)};
   margin-bottom: ${px(10)};
 `;
 
-export const StyledIcon = styled(Icon)`
-  position: absolute;
-  top: ${px(-8)};
-  left: ${px(-0.5)};
-`;
-
-export const StyledButton = styled(Button)`
+export const StyledAddOffice = styled.h1`
   font-size: ${px(20)};
-  width: 100%;
-  border-radius: ${px(0)};
+  line-height: ${px(43)};
+  padding-right: ${px(34)};
+  padding-left: ${px(15)};
 `;
 
-export const StyledButtonReg = styled(Button)`
-  font-size: ${px(20)};
-  background-color: #ffff !important;
-  width: 100%;
-
-  border-radius: ${px(0)};
-  padding: ${px(17)} ${px(12)} ${px(17)} ${px(13)};
-  border: ${px(1)} solid #dddddd;
-`;
-
-export const StyledLink = styled(Link)`
-  font-size: ${px(20)};
-  font-weight: 400;
-`;
-
-export const StyledLinkBlack = styled(Link)`
-  font-size: ${px(20)};
-  font-weight: 400;
-  color: #000000;
-`;
-
-export const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  gap: ${px(10)};
+export const StyledImg = styled.img`
+  background: #e8f2ff;
+  padding: ${px(10)} ${px(15)};
   margin-bottom: ${px(20)};
 `;
 
-export const StyledHeaderContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
+export const StyledTitle = styled.div`
+  font-size: ${px(20)};
+  font-weight: 400;
+  width: 85%;
+  line-height: ${px(26)};
+`;
+
+export const StyledIcon = styled(Icon)`
+  width: 15%;
 `;
