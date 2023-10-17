@@ -7,4 +7,5 @@ export { codeRestore, CODE_RESTORE } from './code-restore';
 export { loginBiometric, LOGIN_BIOMETRIC } from './login-biometric';
 export { refresh, REFRESH } from './refresh';
 export { logout, LOGOUT } from './logout';
+export { signupChallenge, SINGUP_CHALLENGE } from './signup-challenge';
 
