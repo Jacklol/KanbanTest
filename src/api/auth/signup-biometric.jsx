@@ -1,8 +1,8 @@
 import { request } from '@/helpers/api/request';
 
-export const singnUp = async (data) => {
+export const signupBiometric = async (data) => {
   await request({
-    url: `auth/signup`,
+    url: `auth/signup/biometric`,
     method: 'POST',
     data,
   });
