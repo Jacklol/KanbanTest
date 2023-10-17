@@ -34,14 +34,16 @@ export const LoginPage = () => {
     navigate('/');
   };
 
-  const handleSendNumber = () => {  
+  const handleSendNumber =  async () => {  
     setIsSendPhone((prev) => !prev);
-     dispatch(loginStart({ phone }));
+    const {payload } =   dispatch(loginStart({ phone }));
+      console.log('payloadPhone', payload)
   };
 
-  const handleSendEntrance = () => {
+  const handleSendEntrance = async () => {
     setIsSendPhone(false);
-      dispatch(verify({ phone, code }));
+     const {payload } =  dispatch(verify({ phone, code }));
+    console.log('payload', payload)
       navigate('/profile');    
   };
   const handleReg = () => {

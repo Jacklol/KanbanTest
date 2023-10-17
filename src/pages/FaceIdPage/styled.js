@@ -27,24 +27,12 @@ export const StyledDot = styled.div`
 `;
 
 export const StyledKeyBoard = styled.div`
- /*  display: flex;
-  flex-direction: column;
-    justify-content: space-between; */
-      display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 10px;
-`;
-
-export const StyledRow = styled.div`
-/*   display: flex;
-  flex-direction: row; 
-  justify-content: space-between; */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  gap: 10px;
+ 
 `;
+
 
 export const StyledRowDot = styled.div`
   display: flex;
@@ -73,4 +61,6 @@ export const StyledButtonCastom = styled(ButtonCastom)`
   height: ${px(55)};
   width: 100%;
   font-weight: 400;
+  padding: 0px;
+ 
 `;
