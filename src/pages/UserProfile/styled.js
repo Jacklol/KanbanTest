@@ -38,6 +38,7 @@ export const StyledUserInfo = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: ${px(29)};
 `;
 
 export const StyledAddOfficeInfo = styled.p`
