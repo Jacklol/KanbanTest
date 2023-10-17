@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
 import * as S from './styled';
@@ -7,21 +7,37 @@ import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router-dom';
-export const FaceIdPage = () => {
+import { Value } from 'sass';
+import { useDispatch } from 'react-redux';
 
+export const FaceIdPage = () => {
+    const dispatch= useDispatch();
    const [code, setCode] = useState('');
    const navigate = useNavigate();
 
   const faceIdPageConstant = [
-    { id: '1', buttons: ['1', '2', '3'] },
+    { id: '1', buttons: [{id:1, value:'1', }, '2', '3'] },
     { id: '2', buttons: ['4', '5', '6'] },
     { id: '3', buttons: ['7', '8', '9'] },
-    { id: '4', buttons: ['7', '0', '9'] },
+    { id: '4', buttons: ['Не могу войти', '0', '9'] },
   ];
+
+  const handleChangeCode = (value)=>{
+    if(code){
+      setCode(code.push(value))
+    }
+
+  }
 
   const handleClose = () => {
     navigate('/login');
   };  
+
+  useEffect(() => {
+/*    dispatch(getB) */
+
+  }, [])
+  
 
   return (
     <section>
@@ -38,7 +54,7 @@ export const FaceIdPage = () => {
       <S.StyledWrap>
         <S.StyledHeader>Доброе утро!</S.StyledHeader>
         <S.StyledRowDot>       
-          <S.StyledDot />
+          <S.StyledDot color='red' />
           <S.StyledDot />
           <S.StyledDot />
           <S.StyledDot />

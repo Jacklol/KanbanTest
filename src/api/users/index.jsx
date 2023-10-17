@@ -1,2 +1,2 @@
 
-export { getUsers } from './User/getUsers';
+export { getBiometric } from './getBiometric';

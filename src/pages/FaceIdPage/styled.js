@@ -20,7 +20,7 @@ export const StyledIconWrap = styled.div`
 export const StyledDot = styled.div`
   width: ${px(12.5)};
   height: ${px(12.5)};
-  background: #00ff11;
+  background: ${props => props.color || '#00ff11'};
   -moz-border-radius: ${px(12.5)};
   -webkit-border-radius: ${px(12.5)};
   border-radius: ${px(12.5)};

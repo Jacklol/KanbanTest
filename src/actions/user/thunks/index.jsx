@@ -1,3 +1,3 @@
 
-export { getUsers, GET_USERS } from './User/getUsers';
+export { getBiometric, GET_BIOMETRIC } from './getBiometric';
 
