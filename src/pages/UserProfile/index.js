@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { Header } from "../../components/header";
 import * as S from "./styled";
 import ad1Image from "../../../src/assets/images/ad-1.png";
+import { StyledAddOfficeContainer } from "./styled";
 
 export const UserProfile = () => {
   const [isAuth, setIsAuth] = useState(true);
@@ -43,13 +44,18 @@ export const UserProfile = () => {
       : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
   return (
     <div>
-      <Header
-        isAuth={true}
-      />
+      <Header isAuth={true} />
       <main>
         <S.StyledUserInfo>
-          <h1>Иван Петров</h1>
-          <h2>ID: 584758</h2>
+          <S.StyledIcon
+            width={px(21.1)}
+            height={px(23.8)}
+            viewBox="0 0 40 40"
+            type={"USERPHOTO"}
+          />
+
+          <S.StyledUserName>Иван Петров</S.StyledUserName>
+          <S.StyledUserID>ID: 584758</S.StyledUserID>
         </S.StyledUserInfo>
 
         <S.StyledContainer>
@@ -69,12 +75,14 @@ export const UserProfile = () => {
         </S.StyledContainer>
         <S.StyledImg src={ad1Image} alt="home-ad-1" />
 
-        <S.StyledAddOffice>Добавить кабинет</S.StyledAddOffice>
-        <S.StyledAddOfficeInfo>
-          Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
-        </S.StyledAddOfficeInfo>
+        <S.StyledAddOfficeContainer>
+          <S.StyledAddOffice>Добавить кабинет</S.StyledAddOffice>
+          <S.StyledAddOfficeInfo>
+            Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
+          </S.StyledAddOfficeInfo>
+        </S.StyledAddOfficeContainer>
 
-        <S.StyledContainer border={`${px(20)}`}>
+        <S.StyledContainer bottom={`${px(20)}`}>
           <S.StyledOptionContainer>
             {options?.map((item) => (
               <S.StyledObjectItem

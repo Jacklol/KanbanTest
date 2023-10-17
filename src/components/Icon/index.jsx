@@ -21,16 +21,17 @@ import {ReactComponent as control} from './icons/control.svg'
 import {ReactComponent as cards} from './icons/cards.svg'
 import {ReactComponent as finance} from './icons/finance.svg'
 import {ReactComponent as analytics} from './icons/analytics.svg'
-import {ReactComponent as subscriptions} from './icons/security.svg'
+import {ReactComponent as subscriptions} from './icons/subscriptions.svg'
 import {ReactComponent as clubCarts} from './icons/clubCarts.svg'
 import {ReactComponent as sertificate} from './icons/sertificate.svg'
 import {ReactComponent as support} from './icons/support.svg'
 import {ReactComponent as appeals} from './icons/appeals.svg'
 import {ReactComponent as call} from './icons/call.svg'
-import {ReactComponent as mobile} from './icons/security.svg'
+import {ReactComponent as mobile} from './icons/mobile.svg'
 import {ReactComponent as block} from './icons/block.svg'
 import {ReactComponent as transfer} from './icons/transfer.svg'
 import {ReactComponent as deleted } from './icons/deleted.svg'
+import {ReactComponent as userPhoto } from './icons/userPhoto.svg'
 
 
 const sprite = {
@@ -62,6 +63,7 @@ const sprite = {
   [TypesIcon.BLOCK]: block,
   [TypesIcon.TRANSFER]: transfer,
   [TypesIcon.DELETE]: deleted,
+  [TypesIcon.USERPHOTO]: userPhoto,
 };
 
 export const Icon = (props) => {

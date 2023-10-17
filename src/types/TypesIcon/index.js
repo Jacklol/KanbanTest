@@ -26,7 +26,8 @@ export const TypesIcon = {
   MOBILE:'MOBILE',
   BLOCK:'BLOCK',
   TRANSFER:'TRANSFER',
-  DELETE:'DELETE'
+  DELETE:'DELETE',
+  USERPHOTO:'USERPHOTO'
 
 
 };

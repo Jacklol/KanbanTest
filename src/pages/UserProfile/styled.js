@@ -8,7 +8,8 @@ const px = (size) =>
     : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
-  padding:${px(10)} ${px(15)}  ${(props) => props.bottom || `${px(45)}`} ${px(15)};
+  padding: ${px(10)} ${px(15)} ${(props) => props.bottom || `${px(30)}`}
+    ${px(15)};
 `;
 
 export const StyledOptionContainer = styled.div`
@@ -33,21 +34,38 @@ export const StyledObjectItem = styled.div`
   border-bottom: ${(props) => props.border || "solid #000 1px"};
 `;
 
-export const StyledUserInfo = styled.div``;
+export const StyledUserInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
 
 export const StyledAddOfficeInfo = styled.p`
   font-size: ${px(15)};
   line-height: ${px(20)};
-  padding-right: ${px(45)};
-  padding-left: ${px(15)};
-  margin-bottom: ${px(10)};
 `;
 
 export const StyledAddOffice = styled.h1`
   font-size: ${px(20)};
   line-height: ${px(43)};
-  padding-right: ${px(34)};
+`;
+
+export const StyledAddOfficeContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: start;
   padding-left: ${px(15)};
+  padding-right: ${px(45)};
+`;
+
+export const StyledUserName = styled.h1`
+  font-size: ${px(32)};
+  line-height: ${px(43)};
+`;
+
+export const StyledUserID = styled.h1`
+  font-size: ${px(20)};
+  line-height: ${px(26)};
 `;
 
 export const StyledImg = styled.img`
