@@ -9,3 +9,4 @@ export { loginBiometric } from './login-biometric';
 export { logout } from './logout';
 export { signupChallenge } from './signup-challenge';
 export { signupBiometric } from './signup-biometric';
+export { loginChallenge } from './login-challenge';

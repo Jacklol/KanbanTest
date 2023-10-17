@@ -9,4 +9,5 @@ export { refresh, REFRESH } from './refresh';
 export { logout, LOGOUT } from './logout';
 export { signupChallenge, SIGNUP_CHALLENGE } from './signup-challenge';
 export { signupBiometric, SIGNUP_BIOMETRIC } from './signup-biometric';
+export { loginChallenge, LOGIN_CHALLENGE } from './login-challenge';
 
