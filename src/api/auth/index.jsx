@@ -1,4 +1,5 @@
-export { loginStart } from './loginStart';
-export { loginEnd } from './loginEnd';
-export { singnUp } from './singnUp';
+export { loginStart } from './login-start';
+export { loginEnd } from './login-end';
+export { singnUp } from './singn-up';
 export { verify } from './verify';
+export { loginCode } from './login-code';

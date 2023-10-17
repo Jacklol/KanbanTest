@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createRequest } from '@/helpers/api/createRequest';
-import * as authApi from '@/api/user';
+import * as authApi from '../../../api/user';
 
 export const GET_BIOMETRIC = 'user/getBiometric';
 

@@ -1,11 +1,11 @@
 import {
-  getUsers
+  getUser
 } from '@/actions/user';
 import { createReducer } from '@reduxjs/toolkit';
 
 export const users = createReducer({}, (builder) => {
 
-  builder.addCase(getUsers.fulfilled, (state, { payload }) => ({
+  builder.addCase(getUser.fulfilled, (state, { payload }) => ({
     ...state,
     users: payload
   }));
