@@ -18,13 +18,12 @@ export const Header = ({
   setShowAdd,
 }) => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-  const [preferencesOpen, setPreferencesOpen] = useState(false)
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           {!menuToggleOpen && (
-            <li className='navbar__item navbar-item search'>
+            <li className='navbar__item navbar-item '>
               <div
                 className='navbar-item__link search'
                 onClick={() => {
@@ -247,12 +246,12 @@ export const Header = ({
       )}
       <DraggableModal
         show={showSearch}
-        isDragControls={searchMenuOpen || preferencesOpen}
+        isDragControls={searchMenuOpen}
         onClose={() => {
           setShowSearch(false);
         }}
       >
-        <Search preferencesOpen={preferencesOpen} setPreferencesOpen={setPreferencesOpen} searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} setShowSearch={setShowSearch} />
+        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} setShowSearch={setShowSearch} />
 
       </DraggableModal>
       {showFilter && <Filters />}
