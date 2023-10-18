@@ -7,6 +7,7 @@ export const routes = {
   registration: '/registration',
   faceId: '/face-id',
   map: '/map',
+  userProfile:'/profile/user-profile'
 };
 
 

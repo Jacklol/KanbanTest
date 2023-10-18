@@ -43,6 +43,7 @@ export const SearchMenuItemPreferences = ({
                     <div className='search-menu-item-preferences-inputs'>
                         <SearchMenuItemPreferencesSelect
                             title='Страна'
+
                             options={countriesDataArray.map(
                                 (country) => country.countryName
                             )}
