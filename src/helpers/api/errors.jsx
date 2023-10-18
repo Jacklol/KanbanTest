@@ -45,7 +45,8 @@ export const throwNetworkError = (error) => {
   const status = error?.statusCode;
   const isNotNetworkError = error?.response?.status;
 
-  if (error?.response?.data?.message === "Profile with given number doesn`t exist") {
+  if (error?.response?.data?.message  ==="Profile with given number doesn`t exist") {
+    
     notifyError('Профиль еще не зарегистрирован');
   }
   if (error?.response?.data?.message === "phone must be a valid phone number") {
@@ -53,10 +54,12 @@ export const throwNetworkError = (error) => {
   }
   if (error?.response?.data?.message === "Verification Codes doesn`t match") {
     notifyError('Проверте правильность введенного  проверочного кода');
+  } 
+  if (error?.response?.data?.message  ==="Profile with given number already exist") {
+    
+    notifyError('Профиль c этим телефонным номером уже зарегистрирован');
   }
-  if (error?.response?.data?.message === "phone must be a valid phone number") {
-    notifyError('Проверте правильность введенного номера телефона');
-  }
+
 
 
 

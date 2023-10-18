@@ -47,11 +47,15 @@ export const RegistrationPage = () => {
     let valid =  e.target.value?.length === 4;
     setIsValidCode(valid); 
     setCode(e.target.value)
-};
+    };
 
-  const handleRegCode = async () => {   
-    const { status } = await verify({phone, code });    
-    status === 201&&navigate('/profile');
+  const handleRegCode = async () => { 
+    try {
+      const { status } = await verify({phone, code });    
+      status === 201 && navigate('/profile');
+    } catch (error) {
+
+    }    
   };
 
   const handleClose = () => {

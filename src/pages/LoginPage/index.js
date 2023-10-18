@@ -4,7 +4,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { loginStart, verify } from '../../api/auth';
+import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
 
 export const LoginPage = () => {
@@ -45,7 +45,7 @@ export const LoginPage = () => {
 
   const handleSendEntrance = async () => {
     try {
-      const { status } = await verify({ phone, code });    
+      const { status } = await loginEnd({ phone, code });    
       status === 201&&navigate('/profile');
       setIsSendPhone(false)
     } catch (error) {}
