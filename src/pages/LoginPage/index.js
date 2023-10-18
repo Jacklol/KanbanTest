@@ -2,14 +2,12 @@ import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import * as S from './styled';
 import { loginStart, verify } from '../../api/auth';
+import * as S from './styled';
 
 export const LoginPage = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState('');

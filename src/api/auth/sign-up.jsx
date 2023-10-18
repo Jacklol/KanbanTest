@@ -1,9 +1,14 @@
 import { request } from '@/helpers/api/request';
 
-export const signUp = async (data) => {
-  await request({
+export const signUp = async ({ phone, name }) => {
+  const response = await request({
     url: `auth/signup`,
     method: 'POST',
-    data,
+    data: {
+      phone,
+      name,
+    },
   });
+
+  return response;
 };

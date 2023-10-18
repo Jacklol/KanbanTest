@@ -1,12 +1,12 @@
 import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { signUp, verify } from '../../actions/auth/thunks';
-import * as S from './styled';
 import { useNavigate } from 'react-router-dom';
+import { verify, signUp } from '../../api/auth';
 import Checkbox from '../../components/checkbox';
+import * as S from './styled';
 
 
 export const RegistrationPage = () => {
@@ -28,11 +28,20 @@ export const RegistrationPage = () => {
     setPhone(e.target.value)
 };
 
-  const handleReg = () => {
-   
-    setIsCode((prev) => !prev);
 
-    dispatch(signUp({ phone, name }));
+
+  const handleReg = async () => {
+   
+    try {
+      const { status } = await signUp({ phone, name });    
+      console.log('status', status);
+      status === 201 &&  setIsCode((prev) => !prev);
+    } catch (error) {
+      
+    }
+ 
+
+ 
   };
 
     const handleChangeCode = (e) => {
