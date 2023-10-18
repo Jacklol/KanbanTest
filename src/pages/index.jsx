@@ -8,6 +8,7 @@ import { routes } from '../constants/Routes';
 import { RegistrationPage } from './RegistrationPage';
 import { FaceIdPage } from './FaceIdPage';
 import { AuthPage } from './AuthPage';
+import { MapPage } from './MapPage';
 
 
 export const Router = () => (
@@ -19,5 +20,6 @@ export const Router = () => (
     <Route path={routes.registration} element={<RegistrationPage />} />
     <Route path={routes.faceId} element={<FaceIdPage />} />
     <Route path={routes.auth} element={<AuthPage />} />
+    <Route path={routes.map} element={<MapPage />} />
   </Routes>
 );

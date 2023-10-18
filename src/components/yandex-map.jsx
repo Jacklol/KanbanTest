@@ -1,33 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ReturnButton } from './return-button';
-import { YMaps, Map, Placemark } from 'react-yandex-maps';
+import { useNavigate } from 'react-router';
+import { Map, Placemark, YMaps } from 'react-yandex-maps';
 import { RoundedButton } from '.';
-import cardImage3 from '../assets/images/cards/3.png';
-import cardImage1 from '../assets/images/cards/1.png';
-import Card from './Card';
-import { HomeAddPopup } from './home-add-popup';
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
-
-const cards = [
-  {
-    title: 'Москоу Кантри Клаб',
-    addressTitle: 'Московская область',
-    address: 'Г.о. Красногорск ,р.п. Нахабино',
-    image: cardImage1,
-    geometry: [55.847973, 37.692542],
-    id: 1,
-  },
-  {
-    title: 'Москоу Кантри Клаб',
-    addressTitle: 'Московская область',
-    address: 'Г.о. Красногорск, р.п. Нахабино',
-    image: cardImage3,
-    geometry: [57.847973, 35.692542],
-    id: 2,
-  },
-];
+import Card from './Card';
+import { Icon } from './Icon';
+import { HomeAddPopup } from './home-add-popup';
+import { ReturnButton } from './return-button';
 
 export const YandexMap = ({
   isMapOpen,
@@ -36,16 +16,10 @@ export const YandexMap = ({
   points,
   ...props
 }) => {
+  const navigate = useNavigate();
+
   const [selectedCard, setSelectedCard] = useState(null);
   const [showPopup, SetShowPopup] = useState(false);
-  useEffect(() => {
-    const bodyClassList = document?.querySelector('body')?.classList;
-    isMapOpen
-      ? bodyClassList?.add('overflow-hidden')
-      : bodyClassList?.remove('overflow-hidden');
-
-    isMapOpen && window.scrollTo(0, 0);
-  }, [isMapOpen]);
   const [yMapsCards, setYMapsCards] = useState([]);
   const requestObject = {
     method: 'POST',
@@ -69,15 +43,16 @@ export const YandexMap = ({
         console.error(error);
       });
   }, []);
+  
+  const handleClose=()=> {
+    navigate('/');
+  } 
 
   return (
     <div className='map-container'>
       <div
         className='return-button-fixed'
-        onClick={() => {
-          setMapOpen(false);
-          document?.querySelector('body')?.classList?.remove('overflow-hidden');
-        }}
+        onClick={handleClose}
       >
         <ReturnButton />
       </div>

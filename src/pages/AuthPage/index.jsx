@@ -94,10 +94,8 @@ export const AuthPage = () => {
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-  const [isMapOpen, setIsMapOpen] = useState(false);
-  const setMapOpen = () => {
-    setIsMapOpen(!isMapOpen);
-  };
+
+
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [subscription, setSubscription] = useState('');
@@ -147,6 +145,10 @@ export const AuthPage = () => {
 
   const navigatePrivacy= ()=>{
     isChecked&& navigate('/privacy')
+  }
+
+  const handleNavigateMap= ()=>{
+    navigate('/map')
   }
 
   return (
@@ -327,11 +329,9 @@ export const AuthPage = () => {
             showSearch={showSearch}
             setShowSearch={setShowSearch}
           />
-          <MapButton setMapOpen={setMapOpen} isMapOpen={isMapOpen} />
+            <MapButton onClick={handleNavigateMap}    />
         </div>
-        {isMapOpen && (
-          <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
-        )}
+
         {showAdPopup && (
           <DraggableModal
             setShowAdPopup={setShowAdPopup}

@@ -94,11 +94,6 @@ export const HomePage = () => {
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-  const [isMapOpen, setIsMapOpen] = useState(false);
-  const setMapOpen = () => {
-    setIsMapOpen(!isMapOpen);
-  };
-
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [subscription, setSubscription] = useState("");
@@ -148,6 +143,10 @@ export const HomePage = () => {
 
   const navigatePrivacy= ()=>{
     isChecked&& navigate('/privacy')
+  }
+
+  const handleNavigateMap= ()=>{
+    navigate('/map')
   }
 
   return (
@@ -329,11 +328,9 @@ export const HomePage = () => {
             setShowSearch={setShowSearch}
       
           />
-          <MapButton setMapOpen={setMapOpen} isMapOpen={isMapOpen} />
+          <MapButton onClick={handleNavigateMap}  />
         </div>
-        {isMapOpen && (
-          <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
-        )}
+      
         {showAdPopup && (
           <DraggableModal
             setShowAdPopup={setShowAdPopup}
