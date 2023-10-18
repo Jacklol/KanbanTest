@@ -3,6 +3,7 @@ import { Cookies } from 'react-cookie';
 import StatusCode from '@types/Errors';
 import { ServerRequestError, throwNetworkError } from './errors';
 import { config } from '../../config';
+import { notifySuccess } from '../../api/helpers/alertNotification';
 
 export const axiosInstance = axios.create({
   withCredentials: true,
@@ -23,19 +24,11 @@ export const request = async ({
   onUploadProgress,
 }) => {
 
-  const cookies = new Cookies();
-  const accessToken = cookies.get('access_token') || '';
-   console.log('accessToken', accessToken)
-  if (accessToken) {
-    headers.Authorization = `Bearer ${accessToken}`;
-  }
 
-  if (typeof window !== 'undefined') {
-    const mindboxDeviceUUID = localStorage.getItem('mindboxDeviceUUID');
-    if (mindboxDeviceUUID) {
-      headers['device-uuid'] = mindboxDeviceUUID;
-    }
-  }
+
+
+
+
 
   const options = {
     headers,
@@ -43,12 +36,12 @@ export const request = async ({
     params,
     responseType,
     data,
-    onUploadProgress,
+    onUploadProgress,  
     url: `${getApiPath()}/${url}`,
   };
 
   try {
-    return await axiosInstance(options);
+    return await axiosInstance(options)
   } catch (error) {
     const typedError = error;
 

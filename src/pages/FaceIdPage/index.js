@@ -6,6 +6,7 @@ import { px } from '../../constants/Px';
 import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
+
 import * as S from './styled';
 
 import { loginBiometric, loginCode } from '../../actions/auth/thunks';
