@@ -34,10 +34,9 @@ export const RegistrationPage = () => {
    
     try {
       const { status } = await signUp({ phone, name });    
-      console.log('status', status);
       status === 201 &&  setIsCode((prev) => !prev);
     } catch (error) {
-      
+
     }
  
 
@@ -50,9 +49,9 @@ export const RegistrationPage = () => {
     setCode(e.target.value)
 };
 
-  const handleRegCode = () => {   
-
-    dispatch(verify({ phone, code }));
+  const handleRegCode = async () => {   
+    const { status } = await verify({phone, code });    
+    status === 201&&navigate('/profile');
   };
 
   const handleClose = () => {

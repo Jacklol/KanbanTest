@@ -54,6 +54,9 @@ export const throwNetworkError = (error) => {
   if (error?.response?.data?.message === "Verification Codes doesn`t match") {
     notifyError('Проверте правильность введенного  проверочного кода');
   }
+  if (error?.response?.data?.message === "phone must be a valid phone number") {
+    notifyError('Проверте правильность введенного номера телефона');
+  }
 
 
 

@@ -5,8 +5,8 @@ import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
 import SearchMenuItemPreferences from "./search-menu-item-preferences"
 
-export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
-    const [preferencesOpen, setPreferencesOpen] = useState(false)
+export const Search = ({searchMenuOpen,setSearchMenuOpen, preferencesOpen, setPreferencesOpen }) => {
+  
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
     const [searchResult, setSearchResult] = useState([])
