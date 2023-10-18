@@ -294,7 +294,9 @@ export const HomePage = () => {
                   checked={isChecked}
                   isChecked={isChecked}
                   className="mb-20"
-                  label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
+                  label="Принимаю условия<br>"
+                  link="политики конфиденциальности"
+                  subLabel=" и даю согласие на обработку персональных данных"
                   onClick={navigatePrivacy}
                 />
                 <Button

@@ -37,14 +37,27 @@
             font-size: px(15);
             line-height: px(20);
             color: #000;
-            cursor: pointer;
+            cursor: pointer;        
         }
         &-checked {
             font-size: px(15);
             line-height: px(20);
-            color: #0a84fe;
-            text-decoration:underline;
+            color: #0a84fe;           
             cursor: pointer;
+        }    
+        &-link {
+            font-size: px(15);
+            line-height: px(20);
+            color: #000;
+            cursor: pointer; 
+            text-decoration: underline;           
+        }
+        &-underline {
+            font-size: px(15);
+            line-height: px(20);
+            color: #0a84fe;  
+            cursor: pointer; 
+            text-decoration: underline;           
         }
     }
 }
