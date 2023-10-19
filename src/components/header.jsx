@@ -20,9 +20,9 @@ export const Header = ({
   setShowAdd,
 }) => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-  const [preferencesOpen, setPreferencesOpen] = useState(false);
+
   const pinDate = useSelector(pinSelector);
-  
+
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
@@ -251,12 +251,12 @@ export const Header = ({
       )}
       <DraggableModal
         show={showSearch}
-        isDragControls={searchMenuOpen||preferencesOpen}
+        isDragControls={searchMenuOpen}
         onClose={() => {
           setShowSearch(false);
         }}
       >
-        <Search preferencesOpen={preferencesOpen} setPreferencesOpen={setPreferencesOpen} searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} setShowSearch={setShowSearch} />
+        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen}  />
 
       </DraggableModal>
       {showFilter && <Filters />}

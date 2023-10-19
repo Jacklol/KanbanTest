@@ -57,7 +57,7 @@ export const LoginPage = () => {
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   return (
-    <>
+    <div className="global-container">
       <main>
         <S.StyledContainer>
           <S.StyledIconWrap>
@@ -124,6 +124,6 @@ export const LoginPage = () => {
           </S.StyledButtonContainer>
         </S.StyledContainer>
       </main>
-    </>
+    </div>
   );
 };

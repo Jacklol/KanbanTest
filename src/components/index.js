@@ -31,3 +31,4 @@ export { SearchMenuFilterBlockGame } from './search-menu-filter-block-game';
 export { SearchMenuItemFilter } from './search-menu-item-filter';
 export { RangeSlider } from './range-slider';
 export { RedirectWithQuery } from './redirect-with-query';
+export { StateProvider } from './state-provider';

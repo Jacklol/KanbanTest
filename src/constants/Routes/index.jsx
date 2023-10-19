@@ -9,8 +9,9 @@ export const routes = {
   map: '/map',
   userProfile:'/user-profile',
   slider:'/slider',
-  userProfile:'/profile/user-profile',
   userAccount:'/user-account',
+  preferences: '/preferences',
+  itemFilter: '/item-filter',
 };
 
 
