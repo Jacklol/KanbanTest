@@ -34,6 +34,7 @@ import {ReactComponent as block} from './icons/block.svg'
 import {ReactComponent as transfer} from './icons/transfer.svg'
 import {ReactComponent as deleted } from './icons/deleted.svg'
 import {ReactComponent as userPhoto } from './icons/userPhoto.svg'
+import {ReactComponent as marker } from './icons/marker.svg'
 
 
 const sprite = {
@@ -68,6 +69,7 @@ const sprite = {
   [TypesIcon.TRANSFER]: transfer,
   [TypesIcon.DELETE]: deleted,
   [TypesIcon.USERPHOTO]: userPhoto,
+  [TypesIcon.MARKER]:marker,
 };
 
 export const Icon = (props) => {
