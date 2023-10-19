@@ -9,7 +9,8 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 import * as S from './styled';
 
-import { loginBiometric, loginCode } from '../../actions/auth/thunks';
+import { loginBiometric, loginCode,  } from '../../actions/auth/thunks';
+import { authCode, profile } from '../../api/auth';
 
 
 
@@ -61,43 +62,61 @@ console.log('code', code)
 
 
 
-  const handleLoginBiometric = async () => {
-    try {
-      dispatch(
-        loginBiometric(),
-      );  
-    } catch (err) {
-      console.log(err);
-    } finally {
-     
-    }
-  };
 
-  const handleLoginCode = async () => {
-
-    const response = await  dispatch(
-        loginCode({authCode: '', codeToken: ' '}),
-      );  
-    console.log('response', response)
-  };
   
-  handleLoginCode()
-  useEffect(() => {  
-    if(code?.length === 4) {
-      try {
-      dispatch(
-          loginCode({authCode: '', codeToken: ' '}),
-        );  
-      } catch (error) {
-        console.log('error', error)
-      }
-    }
-    
 
-/*     if (code?.length === 4) {
-      loginCode({authCode: '', codeToken: ' '}),
-    }  */
-  }, [code]);
+  const handleAddCode = async () =>{
+
+    try {
+      const response = authCode({authCode: '4444'})
+console.log('response', response )
+    } catch (error) {}
+  };
+
+  
+  const handleProfile = async (e) =>{
+
+    try {
+      e.preventDefault()
+      const response = profile()
+console.log('response', response )
+    } catch (error) {}
+  };
+ 
+ /*  handleProfile() */
+/*   handleAddCode() */
+
+
+/* const handleSubmit = (e) => {
+  e.preventDefault();
+
+  const requestObject = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email: ogmprushak@mainStylis.r }),
+  };
+  fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
+    .then((response) => {
+      if (response.status === 409) {
+        setIsChecked(false);
+      } else if (response.status === 421) {
+        setIsChecked(false);
+      } else if (response.status === 400) {
+        setIsChecked(false);
+      } else if (response.status === 201) {
+        setIsChecked(false);
+      } else {
+        setIsChecked(false);
+      }
+      return response.json();
+    })
+    .catch((error) => {
+      setIsChecked(false);
+    });
+};
+  handleSubmit() */
 
   return (
     <section>

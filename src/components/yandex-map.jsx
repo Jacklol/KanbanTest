@@ -45,7 +45,7 @@ export const YandexMap = ({
   }, []);
   
   const handleClose=()=> {
-    navigate('/');
+    navigate(-1);
   } 
 
   return (
