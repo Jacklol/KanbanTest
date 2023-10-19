@@ -70,8 +70,8 @@ export const RegistrationPage = () => {
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   return (
-    <>
-      <div>
+
+      <div  className="global-container">
         <main>
           <S.StyledContainer>
             <div>
@@ -136,6 +136,6 @@ export const RegistrationPage = () => {
           </S.StyledContainer>
         </main>
       </div>
-    </>
+
   );
 };
