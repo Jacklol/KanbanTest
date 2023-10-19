@@ -6,15 +6,17 @@ import usePosition from "../hooks/usePosition";
 import { Icon } from "./Icon";
 import { TypesIcon } from "../types/TypesIcon";
 import { px } from "../constants/Px";
+import { useNavigate } from "react-router";
 
 export const SearchMenuItemFilter = ({
   selectedItem,
-  setSearchMenuOpen,
   setResultsListItems,
   resultsListItems,
   setResultsListOpen,
 }) => {
   const { position, error } = usePosition();
+  const navigate = useNavigate()
+  const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -68,7 +70,8 @@ export const SearchMenuItemFilter = ({
         console.error(error);
       });
   }, [filterTotalOptions]);
-  const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+
+
   useEffect(() => {
     const hasSelectedFilters = Object.values(filterTotalOptions).some(
       (value) => {
@@ -81,13 +84,15 @@ export const SearchMenuItemFilter = ({
     setIsFiltersSelected(hasSelectedFilters);
   }, [filterTotalOptions]);
 
+  const handleNavigate = ()=>{
+    navigate(-1)
+  }
+
   return (
     <div className="search-menu-item-filter-container">
       <div
         className="search-menu-item-filter-close"
-        onClick={() => {
-          setSearchMenuOpen(false);
-        }}
+        onClick={handleNavigate}
       >
         <Icon
           type={TypesIcon.COLORBACK}

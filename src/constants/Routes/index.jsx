@@ -11,6 +11,7 @@ export const routes = {
   slider:'/slider',
   userAccount:'/user-account',
   preferences: '/preferences',
+  itemFilter: '/item-filter',
 };
 
 

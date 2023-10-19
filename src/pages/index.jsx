@@ -1,4 +1,3 @@
-
 import { Route, Routes } from 'react-router-dom';
 import { ProfilePage } from './ProfilePage';
 import { HomePage } from './HomePage';
@@ -9,32 +8,32 @@ import { RegistrationPage } from './RegistrationPage';
 import { FaceIdPage } from './FaceIdPage';
 import { AuthPage } from './AuthPage';
 import { MapPage } from './MapPage';
-import { UserProfile } from "./UserProfile";
+import { UserProfile } from './UserProfile';
 import { SliderPage } from './SliderPage';
-import { PrivacyPage } from "./PrivacyPage";
-import { UserAccount } from "./UserAccount";
+import { PrivacyPage } from './PrivacyPage';
+import { UserAccount } from './UserAccount';
 import { StateProvider } from '../components';
 import { PreferencesPage } from './PreferencesPage';
-
+import { ItemFilterPage } from './ItemFilterPage';
 
 export const Router = () => (
   <StateProvider>
-  <Routes>
-    <Route path='/' element={<HomePage />} />
-    <Route path={routes.profile} element={<ProfilePage />} />
-    <Route path={routes.login} element={<LoginPage />} />
-    <Route path={routes.blocked} element={<BlockedPage />} />
-    <Route path={routes.registration} element={<RegistrationPage />} />
-    <Route path={routes.faceId} element={<FaceIdPage />} />
-    <Route path={routes.auth} element={<AuthPage />} />
-    <Route path={routes.map} element={<MapPage />} />
-    <Route path={routes.userProfile} element={<UserProfile />} />
-    <Route path={routes.slider} element={<SliderPage />} />      
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path={routes.profile} element={<ProfilePage />} />
+      <Route path={routes.login} element={<LoginPage />} />
+      <Route path={routes.blocked} element={<BlockedPage />} />
+      <Route path={routes.registration} element={<RegistrationPage />} />
+      <Route path={routes.faceId} element={<FaceIdPage />} />
+      <Route path={routes.auth} element={<AuthPage />} />
+      <Route path={routes.map} element={<MapPage />} />
+      <Route path={routes.userProfile} element={<UserProfile />} />
+      <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.userProfile} element={<UserProfile />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
       <Route path={routes.userAccount} element={<UserAccount />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
-      
-  </Routes>
+      <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+    </Routes>
   </StateProvider>
 );
