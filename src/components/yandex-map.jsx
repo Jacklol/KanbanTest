@@ -9,6 +9,10 @@ import { Icon } from './Icon';
 import { HomeAddPopup } from './home-add-popup';
 import { ReturnButton } from './return-button';
 
+
+
+
+
 export const YandexMap = ({
   isMapOpen,
   className,
@@ -20,6 +24,24 @@ export const YandexMap = ({
 
   const [selectedCard, setSelectedCard] = useState(null);
   const [showPopup, SetShowPopup] = useState(false);
+  const [size, setSize] = useState({});
+
+
+    const resizeHandler = () => {
+        setSize(window.screen.height)
+    };
+
+    window.addEventListener("resize", resizeHandler);
+
+    useEffect(() => {
+
+        return () => {
+            window.removeEventListener("resize", resizeHandler);
+        };
+    }, [window.screen.height]);
+
+
+
   const [yMapsCards, setYMapsCards] = useState([]);
   const requestObject = {
     method: "POST",
@@ -117,6 +139,7 @@ export const YandexMap = ({
             >
               <div
                 style={{
+                    top: `${size < 500 ? `${px(80)}` : ''}`,
                   position: "relative",
                   marginTop: "min(40 * 0.3125vw, 40 * 2.4px)",
                   marginBottom: "min(40 * 0.3125vw, 40 * 2.4px)",

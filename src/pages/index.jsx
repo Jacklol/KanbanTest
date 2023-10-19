@@ -11,6 +11,8 @@ import { AuthPage } from './AuthPage';
 import { MapPage } from './MapPage';
 import { UserProfile } from "./UserProfile";
 import { SliderPage } from './SliderPage';
+import { PrivacyPage } from "./PrivacyPage";
+import { UserAccount } from "./UserAccount";
 
 
 export const Router = () => (
@@ -25,5 +27,9 @@ export const Router = () => (
     <Route path={routes.map} element={<MapPage />} />
     <Route path={routes.userProfile} element={<UserProfile />} />
     <Route path={routes.slider} element={<SliderPage />} />      
+      <Route path={routes.userProfile} element={<UserProfile />} />
+      <Route path={routes.privacy} element={<PrivacyPage />} />
+      <Route path={routes.userAccount} element={<UserAccount />} />
+      
   </Routes>
 );

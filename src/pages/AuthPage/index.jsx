@@ -27,7 +27,6 @@ import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
-import { YandexMap } from '@components/yandex-map';
 import { useEffect, useRef, useState } from 'react';
 import EventsCards from '../../components/events-cards';
 import { useNavigate } from 'react-router';
