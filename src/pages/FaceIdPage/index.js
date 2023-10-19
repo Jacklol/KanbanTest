@@ -6,19 +6,14 @@ import { px } from '../../constants/Px';
 import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
-
 import * as S from './styled';
-
-import { loginBiometric, loginCode,  } from '../../actions/auth/thunks';
 import { authCode, profile } from '../../api/auth';
-
-
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
   const navigate = useNavigate();
-console.log('code', code)
+
   const [greeting, setGreeting] = useState("");
 
   useEffect(() => {
@@ -36,18 +31,18 @@ console.log('code', code)
 
 
   const faceIdPageConstant = [
-    {id:'1', value: '1', isIcon: false },
-    {id:'2', value: '2', isIcon: false},
-    {id:'3', value: '3', isIcon: false},
-    {id:'4', value: '4', isIcon: false},
-    {id:'5', value: '5', isIcon: false},
-    {id:'6', value: '6', isIcon: false},
-    {id:'7', value: '7', isIcon: false},
-    {id:'8', value: '8', isIcon: false},
-    {id:'9', value: '9', isIcon: false},
-    {id:'10', value: '10', isIcon: true},
-    {id:'11', value: '11', isIcon: false},
-    {id:'12', value: '12', isIcon: false},
+    {id:'1', value: '1', isIcon: false, position:'left' },
+    {id:'2', value: '2', isIcon: false, position:'center' },
+    {id:'3', value: '3', isIcon: false, position:'right'},
+    {id:'4', value: '4', isIcon: false, position:'left'},
+    {id:'5', value: '5', isIcon: false,position:'center'},
+    {id:'6', value: '6', isIcon: false,position:'right'},
+    {id:'7', value: '7', isIcon: false, position:'left'},
+    {id:'8', value: '8', isIcon: false,position:'center'},
+    {id:'9', value: '9', isIcon: false,position:'right'},
+    {id:'10', value: 'Не могу войти', isIcon: false, isText:true,position:'left'},
+    {id:'0', value: '0', isIcon: false,position:'center'},
+    {id:'12', value: 'TOUCHID', isIcon: true,position:'right'},
   ]
 
   const handleChangeCode = (value) => {
@@ -60,16 +55,10 @@ console.log('code', code)
     navigate('/login');
   };
 
-
-
-
-  
-
   const handleAddCode = async () =>{
 
     try {
       const response = authCode({authCode: '4444'})
-console.log('response', response )
     } catch (error) {}
   };
 
@@ -119,7 +108,8 @@ console.log('response', response )
   handleSubmit() */
 
   return (
-    <section>
+    <>
+    <main>
       <S.StyledIconWrap onClick={handleClose}>
         <Icon
           type={TypesIcon.COLORBACK}
@@ -146,14 +136,27 @@ console.log('response', response )
                   type='submit'
                   formId='form-add-address'
                   key={item?.id}
+                  position={item?.position}
+                  id={item?.id==='10'? 30:''}
                   onClick={()=>{handleChangeCode(item?.value)}}
                 >
-                  {item.value}
+                  {item?.isText?<S.StyledButtonWords>{item.value.split(' ').map((item) => {
+                      return (<S.StyledText>{item}</S.StyledText>);
+                    })}</S.StyledButtonWords>:
+
+                    (item?.isIcon?<Icon
+                        type={`${ TypesIcon[item.value] }`}
+                        viewBox='0 0 40 40'
+                        width={px(40)}
+                        height={px(40)}
+                      />:item.value)
+                  }
                 </S.StyledButtonCastom>             
         
           ))}
         </S.StyledKeyBoard>
       </S.StyledWrap>
-    </section>
+    </main>
+    </>
   );
 };

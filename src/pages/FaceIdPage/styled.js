@@ -3,17 +3,25 @@ import { ButtonCastom } from '../../components/ButtonCastom';
 import { px } from '../../constants/Px';
 
 export const StyledWrap = styled.div`
-  padding: ${px(20)} ${px(15)} ${px(72)} ${px(15)};
+  padding: ${px(20)} ${px(25)} ${px(0)} ${px(25)};
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+  
 `;
 
+export const StyledButtonWords = styled.div`
+  display: flex;
+  flex-direction: column;
+  
+  
+`;
 
 export const StyledIconWrap = styled.div`
   padding: ${px(20)} ${px(15)} ;
-  background-color: #ffffff;
+  background: #ffffff;
 
 `;
 
@@ -30,7 +38,7 @@ export const StyledKeyBoard = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
- 
+  justify-items: center;
 `;
 
 
@@ -46,21 +54,33 @@ export const StyledRowDot = styled.div`
 export const StyledHeader = styled.p`
   font-weight: 300;
   color: #000000;
-  font-size: ${px(32)};
+  font-size: ${px(42)};
+  line-height: ${px(55)};
   text-align: center;
+ 
 `;
 
-export const StyledTextBody = styled.p`
+export const StyledText = styled.p`
   color: #000000;
+  opacity: 0.3;
   font-size: ${px(20)};
-  line-height: ${px(43)};
+  line-height: ${px(22)};
+  
 `;
 
 export const StyledButtonCastom = styled(ButtonCastom)`
   font-size: ${px(42)};
-  height: ${px(55)};
-  width: 100%;
+  line-height: ${px(55)};
+  width: 75%;
   font-weight: 400;
-  padding: 0px;
+  display: flex;
+  flex-direction: row;
+   justify-content: ${props => props.position || 'center'};
+   margin-right:${props => `${px(props.id)}` || 0}; 
+  padding: 0;
+
+  
+  
+  
  
 `;
