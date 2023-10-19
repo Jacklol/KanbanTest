@@ -22,11 +22,12 @@ export const Header = ({
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const pinDate = useSelector(pinSelector);
+  
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
-          {!menuToggleOpen && (
+
             <li className='navbar__item navbar-item '>
               <div
                 className='navbar-item__link search'
@@ -65,9 +66,9 @@ export const Header = ({
                 </svg>
               </div>
             </li>
-          )}
+        
           {!isAuth && <p className='navbar__item-text'>бронируй и играй</p>}
-          {isAuth && !menuToggleOpen && (
+          {isAuth && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
@@ -177,7 +178,7 @@ export const Header = ({
               </div>
             </li>
           )}
-          {isAuth && !menuToggleOpen && (
+          {isAuth  && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link notifications' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <span>15</span>
@@ -198,7 +199,7 @@ export const Header = ({
               </Link>
             </li>
           )}
-          {!menuToggleOpen && (
+
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link'to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
@@ -234,10 +235,10 @@ export const Header = ({
                 </svg>
               </Link>
             </li>
-          )}
+       
         </ul>
       </nav>
-      {menuToggleOpen && <Menu />}
+
       {showAdd && (
         <HomeAddPopup showAdd={showAdd} setShowAdd={setShowAdd} search>
           <p>
