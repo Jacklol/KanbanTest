@@ -5,6 +5,8 @@ import Search from './search';
 import { HomeAddPopup } from './home-add-popup';
 import DraggableModal from './draggable-modal';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { pinSelector } from '../selectors/auth';
 
 export const Header = ({
   isAuth,
@@ -19,6 +21,7 @@ export const Header = ({
 }) => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const pinDate = useSelector(pinSelector);
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
@@ -66,7 +69,7 @@ export const Header = ({
           {!isAuth && <p className='navbar__item-text'>бронируй и играй</p>}
           {isAuth && !menuToggleOpen && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to='/login'>
+              <Link className='navbar-item__link' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 25.213 30.251'
@@ -176,7 +179,7 @@ export const Header = ({
           )}
           {isAuth && !menuToggleOpen && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link notifications' to='/login'>
+              <Link className='navbar-item__link notifications' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <span>15</span>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
@@ -197,7 +200,7 @@ export const Header = ({
           )}
           {!menuToggleOpen && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to='/login'>
+              <Link className='navbar-item__link'to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 40 40'

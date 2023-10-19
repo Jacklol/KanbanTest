@@ -1,12 +1,11 @@
-import axios from 'axios';
-import { Cookies } from 'react-cookie';
 import StatusCode from '@types/Errors';
-import { ServerRequestError, throwNetworkError } from './errors';
+import axios from 'axios';
 import { config } from '../../config';
-import { notifySuccess } from '../../api/helpers/alertNotification';
+import { ServerRequestError, throwNetworkError } from './errors';
 
 export const axiosInstance = axios.create({
   withCredentials: true,
+ 
 });
 
 export const getApiPath = () => {
@@ -23,12 +22,6 @@ export const request = async ({
   responseType,
   onUploadProgress,
 }) => {
-
-
-
-
-
-
 
   const options = {
     headers,

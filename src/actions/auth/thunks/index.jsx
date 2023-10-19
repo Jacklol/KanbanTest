@@ -10,5 +10,7 @@ export { loginChallenge, LOGIN_CHALLENGE } from './login-challenge';
 export { loginBiometric, LOGIN_BIOMETRIC } from './login-biometric';
 export { loginCode, LOGIN_CODE } from './login-code';
 export { codeRestore, CODE_RESTORE } from './code-restore';
+export { authCode, AUTH_CODE } from './auth-code';
+export { profile, PROFILE } from './profile';
 
 

@@ -4,7 +4,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { verify, signUp } from '../../api/auth';
+import { verify, signUp} from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
 
@@ -33,8 +33,8 @@ export const RegistrationPage = () => {
   const handleReg = async () => {
    
     try {
-      const { status } = await signUp({ phone, name });    
-      status === 201 &&  setIsCode((prev) => !prev);
+      const { payload } =  await dispatch (signUp({ phone, name }));    
+      payload?.status === 201 &&  setIsCode((prev) => !prev);
     } catch (error) {
 
     }
@@ -51,8 +51,9 @@ export const RegistrationPage = () => {
 
   const handleRegCode = async () => { 
     try {
-      const { status } = await verify({phone, code });    
-      status === 201 && navigate('/profile');
+      const {payload} = await dispatch(verify({phone, code })) 
+   
+       payload?.status === 201 && navigate('/profile')
     } catch (error) {
 
     }    
