@@ -39,6 +39,8 @@ export const StyledH3 = styled.h2`
 
 export const StyledP = styled.p`
   font-weight: 400;
+  font-size: ${px(15)};
+  line-height: ${px(20)};
 `;
 
 export const StyledIconWrap = styled.div`
