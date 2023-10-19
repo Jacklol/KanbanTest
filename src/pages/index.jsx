@@ -13,8 +13,9 @@ import { SliderPage } from './SliderPage';
 import { PrivacyPage } from './PrivacyPage';
 import { UserAccount } from './UserAccount';
 import { StateProvider } from '../components';
-import { PreferencesPage } from './PreferencesPage';
+import {  PreferencesPage } from './PreferencesPage';
 import { ItemFilterPage } from './ItemFilterPage';
+import { OpenSoonPage } from './OpenSoonPage';
 
 export const Router = () => (
   <StateProvider>
@@ -34,6 +35,7 @@ export const Router = () => (
       <Route path={routes.userAccount} element={<UserAccount />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+      <Route path={routes.openSoon} element={<OpenSoonPage />} />
     </Routes>
   </StateProvider>
 );
