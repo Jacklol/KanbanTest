@@ -28,13 +28,15 @@ import { MapButton } from "@components/map-btn";
 import { ScrollUpToTopArrow } from "@components/scroll-up-to-top";
 import SettingsButton from "@components/settings-button";
 import { YandexMap } from "@components/yandex-map";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import EventsCards from "../../components/events-cards";
 import { useNavigate } from 'react-router-dom';
+import { StateContext } from "../../components/state-provider";
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
+  const {  showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
@@ -95,7 +97,7 @@ export const HomePage = () => {
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
+
   const [subscription, setSubscription] = useState("");
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);

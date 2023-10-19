@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Header } from '../../components/header';
 
 import * as S from './styled';
+import { pinSelector, profileSelector } from '../../selectors/auth';
 
 export const ProfilePage = () => {
     const dispatch = useDispatch()
+    const profileDate = useSelector(profileSelector);
+    const pinDate = useSelector(pinSelector);
+
     const [showFilter, setShowFilter] = useState(false)
     const [phone, setPhone] = useState("")
     const [name, setName] = useState("")

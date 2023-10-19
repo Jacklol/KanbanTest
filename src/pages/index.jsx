@@ -13,9 +13,12 @@ import { UserProfile } from "./UserProfile";
 import { SliderPage } from './SliderPage';
 import { PrivacyPage } from "./PrivacyPage";
 import { UserAccount } from "./UserAccount";
+import { StateProvider } from '../components';
+import { PreferencesPage } from './PreferencesPage';
 
 
 export const Router = () => (
+  <StateProvider>
   <Routes>
     <Route path='/' element={<HomePage />} />
     <Route path={routes.profile} element={<ProfilePage />} />
@@ -30,6 +33,8 @@ export const Router = () => (
       <Route path={routes.userProfile} element={<UserProfile />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
       <Route path={routes.userAccount} element={<UserAccount />} />
+      <Route path={routes.preferences} element={<PreferencesPage />} />
       
   </Routes>
+  </StateProvider>
 );

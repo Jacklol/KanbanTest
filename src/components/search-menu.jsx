@@ -4,7 +4,6 @@ import { SearchMenuItemFilter } from "./search-menu-item-filter";
 import { filtersDataArray } from "../data/filters";
 
 export const SearchMenu = ({
-  setPreferencesOpen,
   selectedPreferences,
   setResultsListItems,
   resultsListItems,
@@ -30,7 +29,7 @@ export const SearchMenu = ({
     <div className="search-menu-container">
       <div className="search-menu medium">
         <SearchMenuItem
-          setPreferencesOpen={setPreferencesOpen}
+          isCountry
           handleMenuItemClick={handleMenuItemClick}
           selectedPreferences={selectedPreferences}
           strong
