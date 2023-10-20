@@ -4,7 +4,7 @@ import Filters from './filters';
 import Search from './search';
 import { HomeAddPopup } from './home-add-popup';
 import DraggableModal from './draggable-modal';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { pinSelector } from '../selectors/auth';
 
@@ -22,6 +22,7 @@ export const Header = ({
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   const pinDate = useSelector(pinSelector);
+  const navigate = useNavigate()
 
   return (
     <header className='header'>
@@ -127,7 +128,7 @@ export const Header = ({
           {isAuth && (
             <li
               className='navbar__item navbar-item'
-              onClick={() => setMenuToggleOpen(!menuToggleOpen)}
+              onClick={() =>{navigate('/user-account')}}
             >
               <div className='navbar-item__link'>
                 {!menuToggleOpen && (
