@@ -12,7 +12,7 @@ export const StyledContainer = styled.div`
   display: flex;
   gap: ${px(36)};
   flex-direction: column;
-  padding: ${px(165)} ${px(8)} 0 ${px(15)};
+  padding: ${px(75)} ${px(8)} 0 ${px(15)};
 `;
 
 export const StyledTitle = styled.h1`
