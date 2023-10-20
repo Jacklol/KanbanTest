@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import { HomeAddPopup } from '../../components/home-add-popup';
 
 export const FilterPage = () => {
