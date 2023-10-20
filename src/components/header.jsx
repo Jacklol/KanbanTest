@@ -240,16 +240,7 @@ export const Header = ({
         </ul>
       </nav>
 
-      {showAdd && (
-        <HomeAddPopup showAdd={showAdd} setShowAdd={setShowAdd} search>
-          <p>
-            Выберите раздел с<br />
-            фильтрами или ищите
-            <br />
-            по названиям, региону,…
-          </p>
-        </HomeAddPopup>
-      )}
+
       <DraggableModal
         show={showSearch}
         isDragControls={searchMenuOpen}
