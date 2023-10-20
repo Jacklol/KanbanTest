@@ -243,7 +243,6 @@ export const Header = ({
 
       <DraggableModal
         show={showSearch}
-        isDragControls={searchMenuOpen}
         onClose={() => {
           setShowSearch(false);
         }}
