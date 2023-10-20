@@ -1,22 +1,21 @@
-import React, { useEffect, useState } from "react";
-import SearchMenuItem from "./search-menu-item";
-import { SearchMenuItemFilter } from "./search-menu-item-filter";
+import React, { useContext, useEffect, useState } from "react";
 import { filtersDataArray } from "../data/filters";
+import SearchMenuItem from "./search-menu-item";
+import { StateContext } from "./state-provider";
 
 export const SearchMenu = ({
   selectedPreferences,
-  setResultsListItems,
-  resultsListItems,
-  setResultsListOpen,
   searchMenuOpen, 
   setSearchMenuOpen,
 }) => {
-  const [selectedItem, setSelectedItem] = useState(null);
+
+  const { setSelectedItem } = useContext(StateContext);
 
   const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
   const handleMenuItemClick = (index) => {
     setSelectedItem(searchMenuItems[index]);
     setSearchMenuOpen(!searchMenuOpen);
+ 
   };
   useEffect(() => {
     searchMenuOpen
@@ -43,16 +42,7 @@ export const SearchMenu = ({
             handleMenuItemClick={handleMenuItemClick}
           />
         ))}
-      </div>
-      {searchMenuOpen && selectedItem && (
-        <SearchMenuItemFilter
-          selectedItem={selectedItem}
-          setSearchMenuOpen={setSearchMenuOpen}
-          setResultsListItems={setResultsListItems}
-          resultsListItems={resultsListItems}
-          setResultsListOpen={setResultsListOpen}
-        />
-      )}
+      </div>   
     </div>
   );
 };

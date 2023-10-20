@@ -13,8 +13,9 @@ export const SearchMenuItemFilter = ({
   setResultsListItems,
   resultsListItems,
   setResultsListOpen,
+  setSelectedItem,
 }) => {
-  const { position, error } = usePosition();
+  const { position } = usePosition();
   const navigate = useNavigate()
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const getDefaultStateMapping = () => ({
@@ -30,8 +31,8 @@ export const SearchMenuItemFilter = ({
     gameType: "sport",
     location: {
       preferredDistance: 200,
-      currentLat: position ? position.latitude : 0,
-      currentLon: position ? position.longitude : 0,
+      currentLat: position ? position?.latitude : 0,
+      currentLon: position ? position?.longitude : 0,
     },
   });
   const [filterTotalOptions, setFilterTotalOptions] = useState(
@@ -42,10 +43,10 @@ export const SearchMenuItemFilter = ({
       ...filterTotalOptions,
       location: {
         ...filterTotalOptions?.location,
-        currentLat: position && position.latitude,
-        currentLon: position && position.longitude,
+        currentLat: position && position?.latitude,
+        currentLon: position && position?.longitude,
       },
-      eventType: selectedItem.eventType,
+      eventType: selectedItem?.eventType,
     });
   }, [position]);
   const requestObject = {
@@ -85,7 +86,8 @@ export const SearchMenuItemFilter = ({
   }, [filterTotalOptions]);
 
   const handleNavigate = ()=>{
-    navigate(-1)
+    navigate(-1);
+    setSelectedItem(null);
   }
 
   return (
@@ -103,7 +105,7 @@ export const SearchMenuItemFilter = ({
       </div>
       <div className="search-menu-item-filter-overflow">
         <div className="search-menu-item-filter-content">
-          <h2>{selectedItem.title}</h2>
+          <h2>{selectedItem?.title}</h2>
           {position && (
             <div className="search-menu-item-filter-horiz-slider">
               <div className="search-menu-item-filter-horiz-slider-data">

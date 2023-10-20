@@ -12,6 +12,7 @@ export const routes = {
   userAccount:'/user-account',
   preferences: '/preferences',
   itemFilter: '/item-filter',
+  openSoon: '/open-soon',
 };
 
 

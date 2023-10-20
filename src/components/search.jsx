@@ -8,12 +8,11 @@ import { useContext } from "react"
 import { StateContext } from "./state-provider"
 
 export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => { 
-    const {  selectedPreferences, setSelectedPreferences } = useContext(StateContext);
+    const {  selectedPreferences, setSelectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
 
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
     const [searchResult, setSearchResult] = useState([])
-    const [resultsListOpen, setResultsListOpen] = useState(false)
     const [resultsListItems, setResultsListItems] = useState([])
     
 

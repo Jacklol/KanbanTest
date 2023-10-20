@@ -3,15 +3,21 @@ import ad4Image from '../assets/images/ad-4.png';
 import RoundedButton from './rounded-button';
 import CloseArrowSvg from '../assets/svgs/close-arrow';
 import ExternalLink from './ExternalLink';
+import { useNavigate } from 'react-router';
 
 export const HomeAddPopup = ({ setShowAdd, showAdd, children, search }) => {
+  const navigate = useNavigate()
+
+  const handleNavigate = ()=> {
+    navigate(-1)
+  }
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
         <div className='home-add-popup-content'>
           <div
             className='search-menu-item-preferences-close'
-            onClick={() => setShowAdd(!showAdd)}
+            onClick={handleNavigate}
           >
             <CloseArrowSvg />
           </div>
