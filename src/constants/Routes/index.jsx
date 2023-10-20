@@ -14,6 +14,7 @@ export const routes = {
   itemFilter: '/item-filter',
   openSoon: '/open-soon',
   filter: '/filter',
+  sms:'/sms',
 };
 
 
