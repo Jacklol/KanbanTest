@@ -51,17 +51,49 @@ export const StyledButtonContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: ${px(19)};
 `;
 
 export const StyledHeaderContainer = styled.div`
   display: flex;
   justify-content: center; 
   align-items: center;
-  margin-top:  ${px(43)}
+  margin-top:  ${px(43)};
 `;
 
 
 export const StyledIconWrap = styled.div`
   display: flex;
   justify-content: end;
+`;
+
+export const StyledTextButton = styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #0a84fe;
+  line-height: ${px(20)};
+`;
+
+export const StyledWrap = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const StyledTextLink = styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #ff0a0a;
+  line-height: ${px(20)};
+`;
+
+export const StyledTimer = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const StyledTextTimer = styled.div`
+  font-weight: 300;
+  color: #000000;
+  font-size: ${px(15)};
+  line-height: ${px(20)};
 `;

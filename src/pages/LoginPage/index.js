@@ -1,7 +1,7 @@
 import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { loginEnd, loginStart } from '../../api/auth';
@@ -15,6 +15,7 @@ export const LoginPage = () => {
   const [isSendPhone, setIsSendPhone] = useState(false);
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [isValidCode, setIsValidCode] = useState(true);
+  const [time, setTime] = useState(0);
 
   const handleChangePhone = (e) => {
     const regex =
@@ -46,7 +47,7 @@ export const LoginPage = () => {
   const handleSendEntrance = async () => {
     try {
       const { status } = await loginEnd({ phone, code });    
-      status === 201&&navigate('/profile');
+      status === 201? navigate('/profile'):setTime(120);
       setIsSendPhone(false)
     } catch (error) {}
   };
@@ -54,7 +55,26 @@ export const LoginPage = () => {
     navigate('/registration');
   };
 
+  const navigateSms = () => {
+    navigate('/sms');
+  };
+
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime((prevTime) => prevTime - 1);
+    }, 1000);
+
+    if (time === 0) {
+      clearInterval(interval);
+    }
+
+    return () => clearInterval(interval);
+  }, [time]);
+
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
 
   return (
     <div className="global-container">
@@ -122,6 +142,17 @@ export const LoginPage = () => {
               Регистрация
             </S.StyledButtonReg>
           </S.StyledButtonContainer>
+          {time > 0 ? (
+                <S.StyledTimer>
+                  <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
+                  <S.StyledTextTimer>{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</S.StyledTextTimer>
+                </S.StyledTimer>
+              ) : (
+                <S.StyledWrap>
+                  <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
+                  <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
+                </S.StyledWrap>
+              )}
         </S.StyledContainer>
       </main>
     </div>
