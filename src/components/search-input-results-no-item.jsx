@@ -1,5 +1,5 @@
 import React from "react"
-import ExternalLink from "./ExternalLink"
+import { Link } from "react-router-dom"
 import ad2Image from "./../assets/images/ad-2.png"
 const SearchInputResultsNoItem = () => {
     return (
@@ -7,13 +7,13 @@ const SearchInputResultsNoItem = () => {
             <p className='no-items'>Ничего не найдено</p>
             <section className='home__ad home__ad--2'>
                 <div className='container'>
-                    <ExternalLink href='https://https://yudginstudio.by'>
+                    <Link to='https://https://yudginstudio.by'>
                         <img
                             src={ad2Image}
                             className='home__ad-image'
                             alt='home-ad-2'
                         />
-                    </ExternalLink>
+                    </Link>
                 </div>
             </section>
         </div>

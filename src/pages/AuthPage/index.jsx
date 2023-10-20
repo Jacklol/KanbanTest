@@ -21,15 +21,15 @@ import {
   Input,
   Slider,
 } from '@components';
-import ExternalLink from '@components/ExternalLink';
 import DraggableModal from '@components/draggable-modal';
 
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useEffect, useRef, useState } from 'react';
-import EventsCards from '../../components/events-cards';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+import EventsCards from '../../components/events-cards';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -156,13 +156,13 @@ export const AuthPage = () => {
         {!menuToggleOpen && (
           <section className='home__ad home__ad--1'>
             <div className='container'>
-              <ExternalLink href='https://yudginstudio.by'>
+              <Link to='https://yudginstudio.by'>
                 <img
                   src={ad1Image}
                   className='home__ad-image'
                   alt='home-ad-1'
                 />
-              </ExternalLink>
+              </Link>
             </div>
           </section>
         )}
@@ -258,13 +258,13 @@ export const AuthPage = () => {
           </section>
           <section className='home__ad home__ad--2'>
             <div className='container'>
-              <ExternalLink href='https://https://yudginstudio.by'>
+              <Link href='https://https://yudginstudio.by'>
                 <img
                   src={ad2Image}
                   className='home__ad-image'
                   alt='home-ad-2'
                 />
-              </ExternalLink>
+              </Link>
             </div>
           </section>
           <section className='bg-green pt-15 pb-20'>
@@ -338,13 +338,13 @@ export const AuthPage = () => {
             <div className='home__ad-container-overflow'>
               <div className='home__ad home__ad--5'>
                 <div className='container'>
-                  <ExternalLink href='https://yudginstudio.by'>
+                  <Link to='https://yudginstudio.by'>
                     <img
                       src={ad5Image}
                       className='home__ad-image'
                       alt='home-ad-1'
                     />
-                  </ExternalLink>
+                  </Link>
                 </div>
               </div>
             </div>
