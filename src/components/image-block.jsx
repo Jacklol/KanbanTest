@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import ExternalLink from './ExternalLink';
+import { Link } from 'react-router-dom';
 
 export const ImageBlock = ({
   className,
@@ -20,7 +20,7 @@ export const ImageBlock = ({
             onClick={() => setVideoActive(true)}
           >
             {!videoActive && (
-              <ExternalLink href='https://https://yudginstudio.by'>
+              <Link to='https://https://yudginstudio.by'>
                 <img
                   className={`image-block__image video ${
                     videoActive ? 'videoActive' : ''
@@ -28,7 +28,7 @@ export const ImageBlock = ({
                   alt='block'
                   src={src}
                 />
-              </ExternalLink>
+              </Link>
             )}
             {!videoActive && video&& (
               <div

@@ -33,8 +33,9 @@ import {ReactComponent as mobile} from './icons/mobile.svg'
 import {ReactComponent as block} from './icons/block.svg'
 import {ReactComponent as transfer} from './icons/transfer.svg'
 import {ReactComponent as deleted } from './icons/deleted.svg'
-import {ReactComponent as userPhoto } from './icons/userPhoto.svg'
+import {ReactComponent as userPhoto } from './icons/user-photo.svg'
 import {ReactComponent as marker } from './icons/marker.svg'
+import {ReactComponent as deleteCode } from './icons/delete-code.svg'
 
 
 const sprite = {
@@ -70,6 +71,7 @@ const sprite = {
   [TypesIcon.DELETE]: deleted,
   [TypesIcon.USERPHOTO]: userPhoto,
   [TypesIcon.MARKER]:marker,
+  [TypesIcon.DELETECODE]:deleteCode,
 };
 
 export const Icon = (props) => {

@@ -12,71 +12,68 @@ import { authCode, profile } from '../../api/auth';
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
+  console.log('code', code);
   const navigate = useNavigate();
 
-  const [greeting, setGreeting] = useState("");
+  const [greeting, setGreeting] = useState('');
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const date = new Date();
     const hour = date.getHours();
 
     if (hour >= 6 && hour < 12) {
-      setGreeting("Доброе утро!");
+      setGreeting('Доброе утро!');
     } else if (hour >= 12 && hour < 18) {
-      setGreeting("Добрый день!");
+      setGreeting('Добрый день!');
     } else {
-      setGreeting("Добрый вечер!");
+      setGreeting('Добрый вечер!');
     }
   }, []);
 
-
   const faceIdPageConstant = [
-    {id:'1', value: '1', isIcon: false, position:'left' },
-    {id:'2', value: '2', isIcon: false, position:'center' },
-    {id:'3', value: '3', isIcon: false, position:'right'},
-    {id:'4', value: '4', isIcon: false, position:'left'},
-    {id:'5', value: '5', isIcon: false,position:'center'},
-    {id:'6', value: '6', isIcon: false,position:'right'},
-    {id:'7', value: '7', isIcon: false, position:'left'},
-    {id:'8', value: '8', isIcon: false,position:'center'},
-    {id:'9', value: '9', isIcon: false,position:'right'},
-    {id:'10', value: 'Не могу войти', isIcon: false, isText:true,position:'left'},
-    {id:'0', value: '0', isIcon: false,position:'center'},
-    {id:'12', value: 'TOUCHID', isIcon: true,position:'right'},
-  ]
+    { id: '1', value: '1', isIcon: false, position: 'left' },
+    { id: '2', value: '2', isIcon: false, position: 'center' },
+    { id: '3', value: '3', isIcon: false, position: 'right' },
+    { id: '4', value: '4', isIcon: false, position: 'left' },
+    { id: '5', value: '5', isIcon: false, position: 'center' },
+    { id: '6', value: '6', isIcon: false, position: 'right' },
+    { id: '7', value: '7', isIcon: false, position: 'left' },
+    { id: '8', value: '8', isIcon: false, position: 'center' },
+    { id: '9', value: '9', isIcon: false, position: 'right' },
+    { id: '10', value: 'Не могу войти', isIcon: false, isText: true, position: 'left' },
+    { id: '0', value: '0', isIcon: false, position: 'center' },
+    { id: '12', value: 'TOUCHID', isIcon: true, position: 'right' },
+  ];
 
   const handleChangeCode = (value) => {
-   
-      setCode(code+value);
-    
+    if (code?.length < 4) {
+      setCode(code + value);
+    }
   };
 
   const handleClose = () => {
     navigate('/login');
   };
 
-  const handleAddCode = async () =>{
-
+  const handleAddCode = async () => {
     try {
-      const response = authCode({authCode: '4444'})
+      const response = authCode({ authCode: '4444' });
     } catch (error) {}
   };
 
-  
-  const handleProfile = async (e) =>{
-
+  const handleProfile = async (e) => {
     try {
-      e.preventDefault()
-      const response = profile()
-
+      e.preventDefault();
+      const response = profile();
+      console.log('response', response);
     } catch (error) {}
   };
- 
- /*  handleProfile() */
-/*   handleAddCode() */
 
+  /*  handleProfile() */
+  /*   handleAddCode() */
 
-/* const handleSubmit = (e) => {
+  /* const handleSubmit = (e) => {
   e.preventDefault();
 
   const requestObject = {
@@ -106,57 +103,119 @@ export const FaceIdPage = () => {
     });
 };
   handleSubmit() */
-
+  console.log(code[code.length-1])
   return (
     <>
-    <main>
-      <S.StyledIconWrap onClick={handleClose}>
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(17)}
-        />
-      </S.StyledIconWrap>
-      <S.StyledWrap>
-        <S.StyledHeader>{greeting}</S.StyledHeader>
-        <S.StyledRowDot>
-          <S.StyledDot color='red' />
-          <S.StyledDot  />
-          <S.StyledDot />
-          <S.StyledDot />
-        </S.StyledRowDot>
+      <main>
+        <S.StyledIconWrap onClick={handleClose}>
+          <Icon
+            type={TypesIcon.COLORBACK}
+            viewBox="0 0 11.6 19.76"
+            width={px(11.6)}
+            height={px(17)}
+          />
+        </S.StyledIconWrap>
+        <S.StyledWrap>
+          <S.StyledHeader>{greeting}</S.StyledHeader>
+          <S.StyledRowDot>
+            <S.StyledDot
+              border={code?.length !== 4 && '1px solid #030303'}
+              opacity={code?.length === 4 ? 1 : 0.3}
+              color={
+                error
+                  ? '#FF0000'
+                  : code?.length === 4
+                  ? '#00FF11'
+                  : code?.length > 0
+                  ? '#030303'
+                  : null
+              }
+            />
+            <S.StyledDot
+              border={code?.length !== 4 && '1px solid #030303'}
+              opacity={code?.length === 4 ? 1 : 0.3}
+              color={
+                error
+                  ? '#FF0000'
+                  : code?.length === 4
+                  ? '#00FF11'
+                  : code?.length > 1
+                  ? '#030303'
+                  : null
+              }
+            />
+            <S.StyledDot
+              border={code?.length !== 4 && '1px solid #030303'}
+              opacity={code?.length === 4 ? 1 : 0.3}
+              color={
+                error
+                  ? '#FF0000'
+                  : code?.length === 4
+                  ? '#00FF11'
+                  : code?.length > 2
+                  ? '#030303'
+                  : null
+              }
+            />
+            <S.StyledDot
+              border={code?.length !== 4 && '1px solid #030303'}
+              opacity={code?.length === 4 ? 1 : 0.3}
+              color={
+                error
+                  ? '#FF0000'
+                  : code?.length === 4
+                  ? '#00FF11'
+                  : code?.length > 3
+                  ? '#030303'
+                  : null
+              }
+            />
+          </S.StyledRowDot>
 
-        <S.StyledKeyBoard>
-          {faceIdPageConstant.map((item) => (           
-       
-                <S.StyledButtonCastom
-                  typeButton={TypesButton.NOCOLOR}
-                  size={SizesButton.M}
-                  type='submit'
-                  formId='form-add-address'
-                  key={item?.id}
-                  position={item?.position}
-                  id={item?.id==='10'? 30:''}
-                  onClick={()=>{handleChangeCode(item?.value)}}
-                >
-                  {item?.isText?<S.StyledButtonWords>{item.value.split(' ').map((item) => {
-                      return (<S.StyledText>{item}</S.StyledText>);
-                    })}</S.StyledButtonWords>:
-
-                    (item?.isIcon?<Icon
-                        type={`${ TypesIcon[item.value] }`}
-                        viewBox='0 0 40 40'
-                        width={px(40)}
-                        height={px(40)}
-                      />:item.value)
-                  }
-                </S.StyledButtonCastom>             
-        
-          ))}
-        </S.StyledKeyBoard>
-      </S.StyledWrap>
-    </main>
+          <S.StyledKeyBoard>
+            {faceIdPageConstant.map((item) => (
+              <S.StyledButtonCastom
+                typeButton={TypesButton.NOCOLOR}
+                size={SizesButton.M}
+                type="submit"
+                formId="form-add-address"
+                key={item?.id}
+                position={item?.position}
+                id={item?.id === '10' ? 30 : ''}
+                onClick={() => {
+                  !item?.isText&&!item?.isIcon&& handleChangeCode(item?.value);
+                }}
+              >
+                {item?.isText ? (
+                  <S.StyledButtonWords>
+                    {item.value.split(' ').map((item) => {
+                      return <S.StyledText>{item}</S.StyledText>;
+                    })}
+                  </S.StyledButtonWords>
+                ) : item?.isIcon && code?.length === 0 ? (
+                  <Icon
+                    type={`${TypesIcon[item.value]}`}
+                    viewBox="0 0 40 40"
+                    width={px(40)}
+                    height={px(40)}
+                    onClick={()=>{navigate('/face-id')}}
+                  />
+                ) : item?.isIcon && code?.length !== 0 ? (
+                  <Icon
+                    type={TypesIcon.DELETECODE}
+                    viewBox="0 0 40 40"
+                    width={px(40)}
+                    height={px(40)}
+                    onClick={()=>{setCode(code.slice(0, -1))}}
+                  />
+                ) : (
+                  item.value
+                )}
+              </S.StyledButtonCastom>
+            ))}
+          </S.StyledKeyBoard>
+        </S.StyledWrap>
+      </main>
     </>
   );
 };
