@@ -5,41 +5,44 @@ import { Header } from '../../components/header';
 
 import * as S from './styled';
 import { pinSelector, profileSelector } from '../../selectors/auth';
+import CustomAlert from '../../components/CustomAlert';
+import { useNavigate } from 'react-router';
 
 export const ProfilePage = () => {
-    const dispatch = useDispatch()
-    const profileDate = useSelector(profileSelector);
-    const pinDate = useSelector(pinSelector);
 
-    const [showFilter, setShowFilter] = useState(false)
-    const [phone, setPhone] = useState("")
-    const [name, setName] = useState("")
-    const [error, setError] = useState("")
-    const [isValid, setIsValid] = useState(false)
-    const [isAuth, setIsAuth] = useState(false)
-    const [menuToggleOpen, setMenuToggleOpen] = useState(false)
-    const [isLocked, setIsLocked] = useState(false)
-    const [showSearch, setShowSearch] = useState(false)
-    const [showAdd, setShowAdd] = useState(false)
+  const [showFilter, setShowFilter] = useState(false);
+  const [isAuth, setIsAuth] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
 
-    useEffect(() => {
-        if (window.location.pathname.includes("/auth")) {
-            setIsAuth(true)
-        }
-    }, [])
+  const [showAlert, setShowAlert] = useState(false);
 
-    const toggleLockClass = () => {
-        setIsLocked(!isLocked)
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (window.location.pathname.includes('/auth')) {
+      setIsAuth(true);
     }
+  }, []);
 
-    const handleLogin = () => {}
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
 
-    const handleLogout = () => {
-        /*     validateNumber();
+  const handleLogin = () => {};
 
-    dispatch(singnUp({ phone, name })); */
-    }
+  const handleLogout = () => {
+    setShowAlert(true);
+  };
+  function onClickButtonClose() {
+    setShowAlert(false);
+  }
 
+  function onClickButtonSubmit() {
+    navigate('/');
+  }
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
@@ -51,7 +54,7 @@ export const ProfilePage = () => {
       ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
       : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
   return (
-    <div  className="global-container">
+    <div className='global-container'>
       <Header
         isAuth={isAuth}
         menuToggleOpen={menuToggleOpen}
@@ -82,22 +85,23 @@ export const ProfilePage = () => {
           ))}
 
           <S.StyledButtonContainer>
-            <S.StyledButton
-              type='submit'
-              onClick={handleLogin}
-              disabled={false}
-            >
+            <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
               <S.StyledLink to='/login'>Войти</S.StyledLink>
             </S.StyledButton>
 
-            <S.StyledButtonReg
-              type='submit'
-              onClick={handleLogout}
-              disabled={false}
-            >
-              <S.StyledLinkBlack to='/'>Выйти</S.StyledLinkBlack>
+            <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
+              <S.StyledLinkBlack >Выйти</S.StyledLinkBlack>
             </S.StyledButtonReg>
           </S.StyledButtonContainer>
+          {showAlert && (
+            <CustomAlert
+              onClickButtonSubmit={onClickButtonSubmit}
+              onClickButtonClose={onClickButtonClose}
+              title={'Вы действительно хотите выйти?'}
+              buttonLeftText={'Отмена'}
+            buttonRightText={'Выйти'}
+            />
+          )}
           <Link to='/'>
             <S.StyledText>Регистрация нового Объекта или Услуги</S.StyledText>
           </Link>

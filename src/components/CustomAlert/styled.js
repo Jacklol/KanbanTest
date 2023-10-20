@@ -15,18 +15,18 @@ export const StyledAlertOverlay = styled.div`
   justify-content: center;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1;
+  z-index: 100;
 `;
 
 export const StyledAlertContent = styled.div`
   background-color: white;
-
+height: ${px(184)};
   max-width: ${px(280)};
 `;
 
 export const StyledContentWrap = styled.div`
   background-color: white;
-  padding: ${px(16)} ${px(8)} ${px(18)} ${px(8)};
+  // padding: ${px(16)} ${px(8)} ${px(18)} ${px(8)};
 `;
 
 export const StyledText = styled.p`
@@ -37,8 +37,10 @@ export const StyledText = styled.p`
 
 export const StyledTitle = styled.p`
   text-align: center;
-  font-weight: 600;
+  font-weight: 400;
   font-size: ${px(20)};
+  line-height:${px(26)} ;
+  padding: ${px(42)} ${px(31)} ${px(42)} ${px(32)};
 `;
 
 export const StyledButtonWrapper = styled.div`
