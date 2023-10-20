@@ -9,26 +9,24 @@ export const StyledWrap = styled.div`
   background-color: #ffffff;
   min-height: 100vh;
   height: auto;
-  
 `;
 
 export const StyledButtonWords = styled.div`
   display: flex;
   flex-direction: column;
-  
-  
 `;
 
 export const StyledIconWrap = styled.div`
-  padding: ${px(20)} ${px(15)} ;
+  padding: ${px(20)} ${px(15)};
   background: #ffffff;
-
 `;
 
 export const StyledDot = styled.div`
   width: ${px(12.5)};
   height: ${px(12.5)};
-  background: ${props => props.color || '#00ff11'};
+  background: ${(props) => props.color };
+  border: ${(props) => props.border };
+  opacity:  ${(props) => props.opacity };
   -moz-border-radius: ${px(12.5)};
   -webkit-border-radius: ${px(12.5)};
   border-radius: ${px(12.5)};
@@ -41,14 +39,13 @@ export const StyledKeyBoard = styled.div`
   justify-items: center;
 `;
 
-
 export const StyledRowDot = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: center;
   gap: ${px(19.2)};
-  padding-top:  ${px(16)};
-  padding-bottom:  ${px(23.5)};
+  padding-top: ${px(16)};
+  padding-bottom: ${px(23.5)};
 `;
 
 export const StyledHeader = styled.p`
@@ -57,7 +54,6 @@ export const StyledHeader = styled.p`
   font-size: ${px(42)};
   line-height: ${px(55)};
   text-align: center;
- 
 `;
 
 export const StyledText = styled.p`
@@ -65,7 +61,6 @@ export const StyledText = styled.p`
   opacity: 0.3;
   font-size: ${px(20)};
   line-height: ${px(22)};
-  
 `;
 
 export const StyledButtonCastom = styled(ButtonCastom)`
@@ -75,12 +70,7 @@ export const StyledButtonCastom = styled(ButtonCastom)`
   font-weight: 400;
   display: flex;
   flex-direction: row;
-   justify-content: ${props => props.position || 'center'};
-   margin-right:${props => `${px(props.id)}` || 0}; 
+  justify-content: ${(props) => props.position || 'center'};
+  margin-right: ${(props) => `${px(props.id)}` || 0};
   padding: 0;
-
-  
-  
-  
- 
 `;
