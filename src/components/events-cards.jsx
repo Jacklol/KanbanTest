@@ -1,10 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import cardImage6 from "../assets/images/cards/6.png";
-import { px } from "../constants/Px";
-import { TypesIcon } from "../types/TypesIcon";
 import Card from "./Card";
-import { Icon } from "./Icon";
-import { HomeAddPopup } from "./home-add-popup";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [

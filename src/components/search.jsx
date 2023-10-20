@@ -1,14 +1,12 @@
-import React, { useEffect, useState } from "react"
+import React, { useContext, useEffect, useState } from "react"
 import { ResultsList } from "./results-list"
 import RoundedReturn from "./rounded-return"
 import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
-import SearchMenuItemPreferences from "./search-menu-item-preferences"
-import { useContext } from "react"
 import { StateContext } from "./state-provider"
 
 export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => { 
-    const {  selectedPreferences, setSelectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
+    const {  selectedPreferences , resultsListOpen, setResultsListOpen } = useContext(StateContext);
 
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
