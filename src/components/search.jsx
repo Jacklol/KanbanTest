@@ -31,7 +31,8 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => {
     return (
         <>
             <div className='search'>
-                <div className='search-container-overflow'>
+                <div className='search-container-overflow'   >
+                
                     <SearchInput
                         searchInputOpen={searchInputOpen}
                         searchInputResult={searchResult}
@@ -40,6 +41,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => {
                         setSearchValue={setSearchValue}
                         clearSearchInput={clearSearchInput}
                     />
+     
                     <SearchMenu                   
                         selectedPreferences={selectedPreferences}
                         setResultsListItems={setResultsListItems}

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react"
-import Input from "./input"
+import React, { useContext } from "react"
 import SearchSvg from "../assets/svgs/search"
+import Input from "./input"
 import { SearchInputResults } from "./search-input-results"
+import { StateContext } from "./state-provider"
 
 export const SearchInput = ({
     searchInputOpen,
@@ -11,11 +12,14 @@ export const SearchInput = ({
     setSearchValue,
     clearSearchInput
 }) => {
-    const wrapperRef = useRef(null)
+    const {  dragControls } = useContext(StateContext);
 
     return (
         <div className='search-input-container'>
-            <div className='search-input' ref={wrapperRef}>
+             <div onPointerDown={(e) => {
+                            dragControls.start(e)
+                        }}>
+            <div className='search-input' >
                 <SearchSvg />
                 <Input
                     placeholder='Искать...'
@@ -25,6 +29,7 @@ export const SearchInput = ({
                         setSearchInputOpen(true)
                     }}
                 />
+            </div>
             </div>
             {searchInputOpen && searchValue && (
                 <SearchInputResults

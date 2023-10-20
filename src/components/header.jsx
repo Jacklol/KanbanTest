@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { Menu } from './menu';
+import { useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { pinSelector } from '../selectors/auth';
+import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
-import { HomeAddPopup } from './home-add-popup';
-import DraggableModal from './draggable-modal';
-import { Link, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { pinSelector } from '../selectors/auth';
 
 export const Header = ({
   isAuth,
@@ -242,7 +240,7 @@ export const Header = ({
 
 
       <DraggableModal
-        show={showSearch}
+        show={showSearch}    
         onClose={() => {
           setShowSearch(false);
         }}
