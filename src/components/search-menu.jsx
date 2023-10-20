@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import SearchMenuItem from "./search-menu-item";
 import { SearchMenuItemFilter } from "./search-menu-item-filter";
 import { filtersDataArray } from "../data/filters";
+import { StateContext } from "./state-provider";
+import { useNavigate } from "react-router";
 
 export const SearchMenu = ({
   selectedPreferences,
@@ -11,12 +13,14 @@ export const SearchMenu = ({
   searchMenuOpen, 
   setSearchMenuOpen,
 }) => {
-  const [selectedItem, setSelectedItem] = useState(null);
+  const navigate = useNavigate();
+  const { selectedItem, setSelectedItem } = useContext(StateContext);
 
   const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
   const handleMenuItemClick = (index) => {
     setSelectedItem(searchMenuItems[index]);
     setSearchMenuOpen(!searchMenuOpen);
+ 
   };
   useEffect(() => {
     searchMenuOpen
@@ -43,16 +47,7 @@ export const SearchMenu = ({
             handleMenuItemClick={handleMenuItemClick}
           />
         ))}
-      </div>
-      {searchMenuOpen && selectedItem && (
-        <SearchMenuItemFilter
-          selectedItem={selectedItem}
-          setSearchMenuOpen={setSearchMenuOpen}
-          setResultsListItems={setResultsListItems}
-          resultsListItems={resultsListItems}
-          setResultsListOpen={setResultsListOpen}
-        />
-      )}
+      </div>   
     </div>
   );
 };

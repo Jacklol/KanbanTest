@@ -1,17 +1,20 @@
-import { YandexMap } from '@components/yandex-map';
+import { useContext } from 'react';
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
+import { StateContext } from '../../components/state-provider';
 
 export const ItemFilterPage = () => {
+  const {  selectedItem, setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen} = useContext(StateContext);
+
   return (
     <div className="global-container">
       <main>
-     {/*  <SearchMenuItemFilter
+      <SearchMenuItemFilter
           selectedItem={selectedItem}
-          setSearchMenuOpen={setSearchMenuOpen}
+          setSelectedItem={setSelectedItem}          
           setResultsListItems={setResultsListItems}
           resultsListItems={resultsListItems}
           setResultsListOpen={setResultsListOpen}
-        /> */}
+        />
       </main>
     </div>
   );
