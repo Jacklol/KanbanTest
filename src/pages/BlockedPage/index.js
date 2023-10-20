@@ -1,4 +1,3 @@
-
 import { TypesIcon } from '@/types/TypesIcon';
 import * as S from './styled';
 import { Link } from 'react-router-dom';
@@ -12,37 +11,40 @@ export const BlockedPage = () => {
 
   return (
     <main>
-      <S.StyledContainer>
-        <Link to='/login'>
-          <Icon
-            viewBox='0 0 11.6 19.8'
-            width={px(11.6)}
-            height={px(19.8)}
-            type={TypesIcon.BACK}
-          />
-        </Link>
+      <div className='global-container'>
+        <S.StyledContainer>
+          <S.StyledArrowWrapper>
+            <Link to='/login'>
+              <Icon
+                viewBox='0 0 11.6 19.8'
+                width={px(11.6)}
+                height={px(19.8)}
+                type={TypesIcon.BACK}
+              />
+            </Link>
+          </S.StyledArrowWrapper>
 
-        <S.StyledWrapper>
-          <Icon
-            viewBox='0 0 59.3 59.3'
-            width={px(59.3)}
-            height={px(59.3)}
-            type={TypesIcon.REDCLOSE}
-          />
-        </S.StyledWrapper>
-        <S.StyledText className='text-center'>
-          Вход временно
-          <br /> заблокирован
-        </S.StyledText>
-        <S.StyledTextBody className='text-center'>
-          Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз <br />{' '}
-          через 5 минут.
-        </S.StyledTextBody>
+          <S.StyledWrapper>
+            <Icon
+              viewBox='0 0 59.3 59.3'
+              width={px(59.3)}
+              height={px(59.3)}
+              type={TypesIcon.REDCLOSE}
+            />
+          </S.StyledWrapper>
+          <S.StyledText className='text-center'>
+            Вход временно
+            <br /> заблокирован
+          </S.StyledText>
+          <S.StyledTextBody className='text-center'>
+            Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз <br /> через 5 минут.
+          </S.StyledTextBody>
 
-        <S.StyledButtonReg type='submit' disabled={false}>
-          ОК
-        </S.StyledButtonReg>
-      </S.StyledContainer>
+          <S.StyledButtonReg type='submit' disabled={false}>
+            ОК
+          </S.StyledButtonReg>
+        </S.StyledContainer>
+      </div>
     </main>
   );
 };
