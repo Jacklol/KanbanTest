@@ -13,6 +13,7 @@ export const routes = {
   preferences: '/preferences',
   itemFilter: '/item-filter',
   openSoon: '/open-soon',
+  filter: '/filter',
 };
 
 

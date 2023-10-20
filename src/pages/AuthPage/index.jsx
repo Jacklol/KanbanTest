@@ -325,8 +325,7 @@ export const AuthPage = () => {
           }`}
         >
           <SettingsButton
-            showSearch={showSearch}
-            setShowSearch={setShowSearch}
+
           />
             <MapButton onClick={handleNavigateMap}    />
         </div>

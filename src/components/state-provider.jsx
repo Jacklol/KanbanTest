@@ -14,7 +14,7 @@ export const StateProvider = ({ children }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false)
-  console.log('selectedItem222', selectedItem)
+
   return (
     <StateContext.Provider
       value={{

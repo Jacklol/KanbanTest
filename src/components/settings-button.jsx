@@ -1,15 +1,18 @@
-import React from "react";
-import RoundedButton from "./rounded-button";
+import React, { useState } from 'react';
+import RoundedButton from './rounded-button';
+import { useNavigate } from 'react-router';
 
-export const SettingsButton = ({showSearch,  setShowSearch }) => {
+export const SettingsButton = () => {
+  const [active, setActive] = useState(false);
+  const navigate = useNavigate();
+  
+  const handleNavigate = () => {
+    setActive(true);
+    navigate('/filter');
+  };
+
   return (
-    <RoundedButton
-      bgColor={showSearch?  '#39CA1C': '#FFFFFF'}
-      bgShadow
-      onClick={() => {
-        setShowSearch(true);
-      }}
-    >
+    <RoundedButton bgColor={active ? '#39CA1C' : '#FFFFFF'} bgShadow onClick={handleNavigate}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="20"
@@ -22,8 +25,7 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
             id="Эллипс_116"
             transform="translate(127 85) rotate(180)"
             fill="none"
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
-           
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="2"
           >
             <circle cx="4" cy="4" r="4" stroke="none" />
@@ -33,8 +35,8 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
             id="Прямоугольник_384"
             data-name="Прямоугольник 384"
             transform="translate(110 80)"
-            fill= {showSearch?  '#FFFFFF': '#0a84fe'}
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
+            fill={active ? '#FFFFFF' : '#0a84fe'}
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="1"
           >
             <rect width="10" height="2" rx="1" stroke="none" />
@@ -43,8 +45,8 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
           <g
             id="Прямоугольник_385"
             transform="translate(126 80)"
-            fill= {showSearch?  '#FFFFFF': '#0a84fe'}
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
+            fill={active ? '#FFFFFF' : '#0a84fe'}
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="1"
           >
             <rect width="4" height="2" rx="1" stroke="none" />
@@ -54,7 +56,7 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
             id="Эллипс_117"
             transform="translate(113 66)"
             fill="none"
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="2"
           >
             <circle cx="4" cy="4" r="4" stroke="none" />
@@ -63,8 +65,8 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
           <g
             id="Прямоугольник_386"
             transform="translate(130 71) rotate(180)"
-            fill= {showSearch?  '#FFFFFF': '#0a84fe'}
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
+            fill={active ? '#FFFFFF' : '#0a84fe'}
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="1"
           >
             <rect width="10" height="2" rx="1" stroke="none" />
@@ -73,8 +75,8 @@ export const SettingsButton = ({showSearch,  setShowSearch }) => {
           <g
             id="Прямоугольник_387"
             transform="translate(114 71) rotate(180)"
-            fill= {showSearch?  '#FFFFFF': '#0a84fe'}
-            stroke= {showSearch?  '#FFFFFF': '#0a84fe'}
+            fill={active ? '#FFFFFF' : '#0a84fe'}
+            stroke={active ? '#FFFFFF' : '#0a84fe'}
             strokeWidth="1"
           >
             <rect width="4" height="2" rx="1" stroke="none" />

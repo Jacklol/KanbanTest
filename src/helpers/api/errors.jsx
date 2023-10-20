@@ -41,7 +41,7 @@ export class NetworkError extends RequestError {
 // Получает на вход ошибку от axios и в случае, если это сетевая ошибка,
 // бросает NetworkError
 export const throwNetworkError = (error) => {
-    console.log('error777',error);
+
   const status = error?.statusCode;
   const isNotNetworkError = error?.response?.status;
 

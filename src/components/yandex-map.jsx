@@ -3,10 +3,7 @@ import { useNavigate } from 'react-router';
 import { Map, Placemark, YMaps } from 'react-yandex-maps';
 import { RoundedButton } from '.';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 import Card from './Card';
-import { Icon } from './Icon';
-import { HomeAddPopup } from './home-add-popup';
 import { ReturnButton } from './return-button';
 
 

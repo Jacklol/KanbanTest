@@ -68,7 +68,7 @@ export const FaceIdPage = () => {
     try {
       e.preventDefault()
       const response = profile()
-console.log('response', response )
+
     } catch (error) {}
   };
  

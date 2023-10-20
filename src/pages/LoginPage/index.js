@@ -39,7 +39,7 @@ export const LoginPage = () => {
 
       status === 201 && setIsSendPhone((prev) => !prev);
     } catch (error) {
-      console.log(error);
+     
     }
   };
 

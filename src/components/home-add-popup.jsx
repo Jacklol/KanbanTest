@@ -1,15 +1,21 @@
-import React from 'react';
-import ad4Image from '../assets/images/ad-4.png';
-import RoundedButton from './rounded-button';
-import CloseArrowSvg from '../assets/svgs/close-arrow';
-import ExternalLink from './ExternalLink';
+import React, { useContext } from 'react';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+import ad4Image from '../assets/images/ad-4.png';
+import CloseArrowSvg from '../assets/svgs/close-arrow';
+import RoundedButton from './rounded-button';
+import { StateContext } from './state-provider';
 
-export const HomeAddPopup = ({ setShowAdd, showAdd, children, search }) => {
+export const HomeAddPopup = ({ children, search }) => {
   const navigate = useNavigate()
+  const { setShowSearch } = useContext(StateContext);
 
   const handleNavigate = ()=> {
     navigate(-1)
+  }
+  const handleNavigateSearch = ()=> {
+    navigate(-1)
+    setShowSearch(true)
   }
   return (
     <div className='home-add-popup-container'>
@@ -22,9 +28,9 @@ export const HomeAddPopup = ({ setShowAdd, showAdd, children, search }) => {
             <CloseArrowSvg />
           </div>
           <div className='home__ad home__ad--4'>
-            <ExternalLink href='https://https://yudginstudio.by'>
+            <Link to='https://https://yudginstudio.by'>
               <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
-            </ExternalLink>
+            </Link>
           </div>
           <div className='home-add-popup-content-desc'>
             {children}
@@ -32,7 +38,7 @@ export const HomeAddPopup = ({ setShowAdd, showAdd, children, search }) => {
                 <div className='home-add-popup-search-btn-container'>
               <div
                 className='home-add-popup-search-btn'
-                onClick={() => setShowAdd(!showAdd)}
+                onClick={handleNavigateSearch}
               >
                 <RoundedButton bgShadow>
                   <svg

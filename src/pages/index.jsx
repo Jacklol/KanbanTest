@@ -16,6 +16,7 @@ import { StateProvider } from '../components';
 import {  PreferencesPage } from './PreferencesPage';
 import { ItemFilterPage } from './ItemFilterPage';
 import { OpenSoonPage } from './OpenSoonPage';
+import { FilterPage } from './FilterPage';
 
 export const Router = () => (
   <StateProvider>
@@ -36,6 +37,7 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
       <Route path={routes.openSoon} element={<OpenSoonPage />} />
+      <Route path={routes.filter} element={<FilterPage />} />
     </Routes>
   </StateProvider>
 );
