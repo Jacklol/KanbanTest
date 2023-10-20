@@ -56,6 +56,7 @@
     &-container {
       cursor: pointer;
       padding-bottom: px(20);
+      align-self: center;
     }
     & .rounded-button-container {
       svg {
@@ -70,7 +71,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
   position: absolute;
   bottom: 0;
   width: 100%;
