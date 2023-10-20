@@ -15,7 +15,7 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
-  const { position, error } = usePosition();
+  const { position } = usePosition();
   const navigate = useNavigate()
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const getDefaultStateMapping = () => ({

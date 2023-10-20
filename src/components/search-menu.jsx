@@ -1,20 +1,15 @@
 import React, { useContext, useEffect, useState } from "react";
-import SearchMenuItem from "./search-menu-item";
-import { SearchMenuItemFilter } from "./search-menu-item-filter";
 import { filtersDataArray } from "../data/filters";
+import SearchMenuItem from "./search-menu-item";
 import { StateContext } from "./state-provider";
-import { useNavigate } from "react-router";
 
 export const SearchMenu = ({
   selectedPreferences,
-  setResultsListItems,
-  resultsListItems,
-  setResultsListOpen,
   searchMenuOpen, 
   setSearchMenuOpen,
 }) => {
-  const navigate = useNavigate();
-  const { selectedItem, setSelectedItem } = useContext(StateContext);
+
+  const { setSelectedItem } = useContext(StateContext);
 
   const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
   const handleMenuItemClick = (index) => {
