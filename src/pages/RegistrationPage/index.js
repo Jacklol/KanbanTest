@@ -3,7 +3,7 @@ import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { verify, signUp} from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
@@ -65,6 +65,10 @@ export const RegistrationPage = () => {
 
   const navigatePrivacy= ()=>{
     isChecked&& navigate('/privacy')
+  }
+
+  const navigateSms= ()=>{
+    navigate('/sms')
   }
 
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
@@ -132,6 +136,10 @@ export const RegistrationPage = () => {
               >
                 Зарегистрироваться
               </S.StyledButton>
+              <S.StyledWrap>
+                 <S.StyledTextButton onClick={()=>{}}>Отправить повторно</S.StyledTextButton>
+                 <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>                 
+              </S.StyledWrap>
             </div>
           </S.StyledContainer>
         </main>

@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Button, Input } from '@components';
+import { Link } from 'react-router-dom';
 
 const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
@@ -27,7 +28,7 @@ export const StyledButton = styled(Button)`
   width: 100%;
   border-radius: ${px(0)};
   border: ${px(1)} solid #dddddd;
-  margin-bottom: ${px(80)};
+  margin-bottom: ${px(89)};
 `;
 
 export const StyledHeaderContainer = styled.div`
@@ -41,4 +42,25 @@ export const StyledHeaderContainer = styled.div`
 export const StyledIconWrap = styled.div`
   display: flex;
   justify-content: end;
+`;
+
+
+export const StyledWrap = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+
+export const StyledTextButton =styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #0A84FE;
+  line-height: ${px(20)};
+`;
+
+export const StyledTextLink =styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #FF0A0A;
+  line-height: ${px(20)};
 `;
