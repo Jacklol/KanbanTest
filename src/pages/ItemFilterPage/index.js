@@ -5,7 +5,7 @@ export const ItemFilterPage = () => {
   return (
     <div className="global-container">
       <main>
-      {/* <SearchMenuItemFilter
+     {/*  <SearchMenuItemFilter
           selectedItem={selectedItem}
           setSearchMenuOpen={setSearchMenuOpen}
           setResultsListItems={setResultsListItems}
