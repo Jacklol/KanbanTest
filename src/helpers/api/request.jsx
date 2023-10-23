@@ -38,7 +38,7 @@ export const request = async ({
   } catch (error) {
     const typedError = error;
 
-    throwNetworkError(typedError);
+/*     throwNetworkError(typedError); */
 
     const {
       message,
