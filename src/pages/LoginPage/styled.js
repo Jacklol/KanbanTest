@@ -5,6 +5,7 @@ const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
 export const StyledContainer = styled.div`
   padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
+  height: 100vh;
 `;
 
 export const StyledText = styled.p`
@@ -42,7 +43,7 @@ export const StyledButtonReg = styled(Button)`
   background-color: #ffff !important;
   border-radius: ${px(0)};
   padding: ${px(17)} ${px(12)} ${px(17)} ${px(13)};
-  border: ${px(1)} solid #dddddd;
+  border: ${px(1)} solid #000000;
   color: #000000;
 `;
 
@@ -50,16 +51,49 @@ export const StyledButtonContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: ${px(19)};
 `;
 
 export const StyledHeaderContainer = styled.div`
   display: flex;
   justify-content: center; 
   align-items: center;
+  margin-top:  ${px(43)};
 `;
 
 
 export const StyledIconWrap = styled.div`
   display: flex;
   justify-content: end;
+`;
+
+export const StyledTextButton = styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #0a84fe;
+  line-height: ${px(20)};
+`;
+
+export const StyledWrap = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const StyledTextLink = styled.div`
+  font-size: ${px(15)};
+  font-weight: 400;
+  color: #ff0a0a;
+  line-height: ${px(20)};
+`;
+
+export const StyledTimer = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const StyledTextTimer = styled.div`
+  font-weight: 300;
+  color: #000000;
+  font-size: ${px(15)};
+  line-height: ${px(20)};
 `;

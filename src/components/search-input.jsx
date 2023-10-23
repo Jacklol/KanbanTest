@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react"
-import Input from "./input"
+import React, { useContext } from "react"
 import SearchSvg from "../assets/svgs/search"
+import Input from "./input"
 import { SearchInputResults } from "./search-input-results"
+import { StateContext } from "./state-provider"
 
 export const SearchInput = ({
     searchInputOpen,
@@ -9,32 +10,16 @@ export const SearchInput = ({
     setSearchInputOpen,
     searchValue,
     setSearchValue,
+    clearSearchInput
 }) => {
-    const wrapperRef = useRef(null)
-
-    const useOutsideAlerter = () => {
-        useEffect(() => {
-            function handleClickOutside(event) {
-                if (
-                    wrapperRef.current &&
-                    !wrapperRef.current.contains(event.target)
-                ) {
-                    setSearchInputOpen(false)
-                }
-            }
-
-            document.addEventListener("mousedown", handleClickOutside)
-            return () => {
-                document.removeEventListener("mousedown", handleClickOutside)
-            }
-        }, [])
-    }
-
-    useOutsideAlerter()
+    const {  dragControls } = useContext(StateContext);
 
     return (
         <div className='search-input-container'>
-            <div className='search-input' ref={wrapperRef}>
+             <div onPointerDown={(e) => {
+                            dragControls.start(e)
+                        }}>
+            <div className='search-input' >
                 <SearchSvg />
                 <Input
                     placeholder='Искать...'
@@ -45,8 +30,10 @@ export const SearchInput = ({
                     }}
                 />
             </div>
-            {searchInputOpen && searchValue&& (
+            </div>
+            {searchInputOpen && searchValue && (
                 <SearchInputResults
+                clearSearchInput={clearSearchInput}
                     searchInputResults={searchInputResult}
                     setSearchInputOpen={setSearchInputOpen}
                 />

@@ -1,8 +1,8 @@
 import { request } from '@/helpers/api/request';
 
-export const loginStart = async (data) => {
+export const loginChallenge = async (data) => {
   await request({
-    url: `auth/login/start`,
+    url: `auth/login/challenge`,
     method: 'POST',
     data,
   });

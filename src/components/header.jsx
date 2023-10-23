@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Menu } from './menu';
+import { useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { pinSelector } from '../selectors/auth';
+import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
-import { HomeAddPopup } from './home-add-popup';
-import DraggableModal from './draggable-modal';
-import { Link } from 'react-router-dom';
 
 export const Header = ({
   isAuth,
@@ -18,12 +18,16 @@ export const Header = ({
   setShowAdd,
 }) => {
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+
+  const pinDate = useSelector(pinSelector);
+  const navigate = useNavigate()
+
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
-          {!menuToggleOpen && (
-            <li className='navbar__item navbar-item search'>
+
+            <li className='navbar__item navbar-item '>
               <div
                 className='navbar-item__link search'
                 onClick={() => {
@@ -61,11 +65,11 @@ export const Header = ({
                 </svg>
               </div>
             </li>
-          )}
+        
           {!isAuth && <p className='navbar__item-text'>бронируй и играй</p>}
-          {isAuth && !menuToggleOpen && (
+          {isAuth && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to='/login'>
+              <Link className='navbar-item__link' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 25.213 30.251'
@@ -122,7 +126,7 @@ export const Header = ({
           {isAuth && (
             <li
               className='navbar__item navbar-item'
-              onClick={() => setMenuToggleOpen(!menuToggleOpen)}
+              onClick={() =>{navigate('/user-account')}}
             >
               <div className='navbar-item__link'>
                 {!menuToggleOpen && (
@@ -173,9 +177,9 @@ export const Header = ({
               </div>
             </li>
           )}
-          {isAuth && !menuToggleOpen && (
+          {isAuth  && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link notifications' to='/login'>
+              <Link className='navbar-item__link notifications' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <span>15</span>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
@@ -194,9 +198,9 @@ export const Header = ({
               </Link>
             </li>
           )}
-          {!menuToggleOpen && (
+
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to='/login'>
+              <Link className='navbar-item__link'to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 40 40'
@@ -230,28 +234,18 @@ export const Header = ({
                 </svg>
               </Link>
             </li>
-          )}
+       
         </ul>
       </nav>
-      {menuToggleOpen && <Menu />}
-      {showAdd && (
-        <HomeAddPopup showAdd={showAdd} setShowAdd={setShowAdd} search>
-          <p>
-            Выберите раздел с<br />
-            фильтрами или ищите
-            <br />
-            по названиям, региону,…
-          </p>
-        </HomeAddPopup>
-      )}
+
+
       <DraggableModal
-        show={showSearch}
-        isDragControls={searchMenuOpen}
+        show={showSearch}    
         onClose={() => {
           setShowSearch(false);
         }}
       >
-        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} setShowSearch={setShowSearch} />
+        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen}  />
 
       </DraggableModal>
       {showFilter && <Filters />}

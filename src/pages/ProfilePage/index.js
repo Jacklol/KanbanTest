@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Header } from '../../components/header';
 
 import * as S from './styled';
+import { pinSelector, profileSelector } from '../../selectors/auth';
 
 export const ProfilePage = () => {
     const dispatch = useDispatch()
+    const profileDate = useSelector(profileSelector);
+    const pinDate = useSelector(pinSelector);
+
     const [showFilter, setShowFilter] = useState(false)
     const [phone, setPhone] = useState("")
     const [name, setName] = useState("")
@@ -32,7 +36,7 @@ export const ProfilePage = () => {
 
     const handleLogout = () => {
         /*     validateNumber();
-    console.log('isValid', isValid);
+
     dispatch(singnUp({ phone, name })); */
     }
 
@@ -47,7 +51,7 @@ export const ProfilePage = () => {
       ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
       : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
   return (
-    <div>
+    <div  className="global-container">
       <Header
         isAuth={isAuth}
         menuToggleOpen={menuToggleOpen}

@@ -41,12 +41,27 @@ export class NetworkError extends RequestError {
 // Получает на вход ошибку от axios и в случае, если это сетевая ошибка,
 // бросает NetworkError
 export const throwNetworkError = (error) => {
-  const status = error?.statusCode;
-  const isNotNetworkError = error.response?.status;
 
-  if (error.message === 'Network Error') {
-    notifyError('Потеряна связь с сервером');
+  const status = error?.statusCode;
+  const isNotNetworkError = error?.response?.status;
+
+  if (error?.response?.data?.message  ==="Profile with given number doesn`t exist") {
+    
+    notifyError('Профиль еще не зарегистрирован');
   }
+  if (error?.response?.data?.message === "phone must be a valid phone number") {
+    notifyError('Проверте правильность введенного номера телефона');
+  }
+  if (error?.response?.data?.message === "Verification Codes doesn`t match") {
+    notifyError('Проверте правильность введенного  проверочного кода');
+  } 
+  if (error?.response?.data?.message  ==="Profile with given number already exist") {
+    
+    notifyError('Профиль c этим телефонным номером уже зарегистрирован');
+  }
+
+
+
 
   if (!isNotNetworkError && !status) {
     throw new NetworkError();

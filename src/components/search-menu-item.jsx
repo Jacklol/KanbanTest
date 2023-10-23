@@ -1,22 +1,25 @@
 import React from 'react';
 import { Icon } from './Icon';
 import { px } from '../constants/Px';
+import { useNavigate } from 'react-router';
 
 export const SearchMenuItem = ({
   svg,
   title,
   border,
   strong,
-  setPreferencesOpen,
+  isCountry,
   handleMenuItemClick,
   index,
   selectedPreferences,
 }) => {
+  const navigate = useNavigate()
   const handleSearchMenuItemClick = () => {
-    if (setPreferencesOpen) {
-      setPreferencesOpen(true);
+    if (isCountry) {
+        navigate('/preferences')
     } else if (handleMenuItemClick) {
       handleMenuItemClick(index);
+      navigate('/item-filter')
     }
   };
 

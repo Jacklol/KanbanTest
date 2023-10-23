@@ -6,6 +6,15 @@ export const routes = {
   profile: '/profile',
   registration: '/registration',
   faceId: '/face-id',
+  map: '/map',
+  userProfile:'/user-profile',
+  slider:'/slider',
+  userAccount:'/user-account',
+  preferences: '/preferences',
+  itemFilter: '/item-filter',
+  openSoon: '/open-soon',
+  filter: '/filter',
+  sms:'/sms',
 };
 
 

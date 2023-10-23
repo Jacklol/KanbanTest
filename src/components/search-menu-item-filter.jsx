@@ -6,15 +6,18 @@ import usePosition from "../hooks/usePosition";
 import { Icon } from "./Icon";
 import { TypesIcon } from "../types/TypesIcon";
 import { px } from "../constants/Px";
+import { useNavigate } from "react-router";
 
 export const SearchMenuItemFilter = ({
   selectedItem,
-  setSearchMenuOpen,
   setResultsListItems,
   resultsListItems,
   setResultsListOpen,
+  setSelectedItem,
 }) => {
-  const { position, error } = usePosition();
+  const { position } = usePosition();
+  const navigate = useNavigate()
+  const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -28,8 +31,8 @@ export const SearchMenuItemFilter = ({
     gameType: "sport",
     location: {
       preferredDistance: 200,
-      currentLat: position ? position.latitude : 0,
-      currentLon: position ? position.longitude : 0,
+      currentLat: position ? position?.latitude : 0,
+      currentLon: position ? position?.longitude : 0,
     },
   });
   const [filterTotalOptions, setFilterTotalOptions] = useState(
@@ -40,10 +43,10 @@ export const SearchMenuItemFilter = ({
       ...filterTotalOptions,
       location: {
         ...filterTotalOptions?.location,
-        currentLat: position && position.latitude,
-        currentLon: position && position.longitude,
+        currentLat: position && position?.latitude,
+        currentLon: position && position?.longitude,
       },
-      eventType: selectedItem.eventType,
+      eventType: selectedItem?.eventType,
     });
   }, [position]);
   const requestObject = {
@@ -68,7 +71,8 @@ export const SearchMenuItemFilter = ({
         console.error(error);
       });
   }, [filterTotalOptions]);
-  const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+
+
   useEffect(() => {
     const hasSelectedFilters = Object.values(filterTotalOptions).some(
       (value) => {
@@ -81,13 +85,16 @@ export const SearchMenuItemFilter = ({
     setIsFiltersSelected(hasSelectedFilters);
   }, [filterTotalOptions]);
 
+  const handleNavigate = ()=>{
+    navigate(-1);
+    setSelectedItem(null);
+  }
+
   return (
     <div className="search-menu-item-filter-container">
       <div
         className="search-menu-item-filter-close"
-        onClick={() => {
-          setSearchMenuOpen(false);
-        }}
+        onClick={handleNavigate}
       >
         <Icon
           type={TypesIcon.COLORBACK}
@@ -98,7 +105,7 @@ export const SearchMenuItemFilter = ({
       </div>
       <div className="search-menu-item-filter-overflow">
         <div className="search-menu-item-filter-content">
-          <h2>{selectedItem.title}</h2>
+          <h2>{selectedItem?.title}</h2>
           {position && (
             <div className="search-menu-item-filter-horiz-slider">
               <div className="search-menu-item-filter-horiz-slider-data">

@@ -21,20 +21,19 @@ import {
   Input,
   Slider,
 } from "@components";
-import ExternalLink from "@components/ExternalLink";
 import DraggableModal from "@components/draggable-modal";
-
 import { MapButton } from "@components/map-btn";
 import { ScrollUpToTopArrow } from "@components/scroll-up-to-top";
 import SettingsButton from "@components/settings-button";
-import { YandexMap } from "@components/yandex-map";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from 'react-router-dom';
 import EventsCards from "../../components/events-cards";
-import { useNavigate } from 'react-router-dom';
+import { StateContext } from "../../components/state-provider";
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
+  const {  showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
@@ -94,13 +93,8 @@ export const HomePage = () => {
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-  const [isMapOpen, setIsMapOpen] = useState(false);
-  const setMapOpen = () => {
-    setIsMapOpen(!isMapOpen);
-  };
-
   const [showFilter, setShowFilter] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
+
   const [subscription, setSubscription] = useState("");
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
@@ -150,19 +144,23 @@ export const HomePage = () => {
     isChecked&& navigate('/privacy')
   }
 
+  const handleNavigateMap= ()=>{
+    navigate('/map')
+  }
+
   return (
     <>
       <div className="global-container">
         {!menuToggleOpen && (
           <section className="home__ad home__ad--1">
             <div className="container">
-              <ExternalLink href="https://yudginstudio.by">
+              <Link to="https://yudginstudio.by">
                 <img
                   src={ad1Image}
                   className="home__ad-image"
                   alt="home-ad-1"
                 />
-              </ExternalLink>
+              </Link>
             </div>
           </section>
         )}
@@ -258,13 +256,13 @@ export const HomePage = () => {
           </section>
           <section className="home__ad home__ad--2">
             <div className="container">
-              <ExternalLink href="https://https://yudginstudio.by">
+              <Link to="https://https://yudginstudio.by">
                 <img
                   src={ad2Image}
                   className="home__ad-image"
                   alt="home-ad-2"
                 />
-              </ExternalLink>
+              </Link>
             </div>
           </section>
           <section className="bg-green pt-15 pb-20">
@@ -294,7 +292,9 @@ export const HomePage = () => {
                   checked={isChecked}
                   isChecked={isChecked}
                   className="mb-20"
-                  label="Принимаю условия<br>политики конфиденциальности и<br>даю согласие на обработку<br>персональных данных"
+                  label="Принимаю условия<br>"
+                  link="политики конфиденциальности"
+                  subLabel=" и даю согласие на обработку персональных данных"
                   onClick={navigatePrivacy}
                 />
                 <Button
@@ -327,11 +327,9 @@ export const HomePage = () => {
             setShowSearch={setShowSearch}
       
           />
-          <MapButton setMapOpen={setMapOpen} isMapOpen={isMapOpen} />
+          <MapButton onClick={handleNavigateMap}  />
         </div>
-        {isMapOpen && (
-          <YandexMap isMapOpen={isMapOpen} setMapOpen={setMapOpen} />
-        )}
+      
         {showAdPopup && (
           <DraggableModal
             setShowAdPopup={setShowAdPopup}
@@ -340,13 +338,13 @@ export const HomePage = () => {
             <div className="home__ad-container-overflow">
               <div className="home__ad home__ad--5">
                 <div className="container">
-                  <ExternalLink href="https://yudginstudio.by">
+                  <Link to="https://yudginstudio.by">
                     <img
                       src={ad5Image}
                       className="home__ad-image"
                       alt="home-ad-1"
                     />
-                  </ExternalLink>
+                  </Link>
                 </div>
               </div>
             </div>

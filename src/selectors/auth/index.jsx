@@ -1,11 +1,9 @@
 
 import { createSelector } from '@reduxjs/toolkit';
-/* import { CONFIRM_PHONE } from '@/actions/auth'; */
 
-/* const selectRootLoader = ({ loaders }) => loaders; */
+export const selectRoot = ({ auth }) => auth;
 
-/* export const selectConfirmLoaders = createSelector(
-    selectRootLoader,
-   /*  loaders => loaders[CONFIRM_PHONE], 
-);
- */
+export const profileSelector = createSelector(selectRoot, (auth) => auth.profile);
+
+export const pinSelector = createSelector(selectRoot, (auth) => auth.pin);
+

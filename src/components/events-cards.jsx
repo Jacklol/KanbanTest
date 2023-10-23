@@ -1,17 +1,6 @@
-import React, { useEffect, useState, useMemo } from "react";
-import cardImage1 from "../assets/images/cards/1.png";
-import cardImage2 from "../assets/images/cards/2.png";
-import cardImage3 from "../assets/images/cards/3.png";
-import cardImage4 from "../assets/images/cards/4.png";
-import cardImage5 from "../assets/images/cards/5.png";
+import React, { useEffect, useMemo, useState } from "react";
 import cardImage6 from "../assets/images/cards/6.png";
-import cardImage7 from "../assets/images/cards/7.png";
-import cardImage8 from "../assets/images/cards/8.png";
-import { px } from "../constants/Px";
-import { TypesIcon } from "../types/TypesIcon";
 import Card from "./Card";
-import { HomeAddPopup } from "./home-add-popup";
-import { Icon } from "./Icon";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
@@ -77,6 +66,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             return item.type === "ad" ? (
               <div onClick={(e) => setSelectedCard(item)}>
                 <Card
+                  key={ item?.id || key}
                   blocked={item.status}
                   image={item?.image}
                   addressTitle={item?.region}
@@ -91,7 +81,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-                  console.log(item);
+                
                   setSelectedCard(item);
                 }}
               >
@@ -120,6 +110,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 }}
               >
                 <Card
+                  key={item?.id || key}
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.region}
@@ -134,7 +125,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-                  console.log(item);
+               
                   setSelectedCard(item);
                 }}
               >
@@ -151,20 +142,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             );
           })}
-        {showPopup && selectedCard?.status === "BLOCKED" && (
-          <HomeAddPopup showAdd={showPopup} setShowAdd={SetShowPopup}>
-            <p>Скоро открытие</p>
-            <div className={`card__popup`}>
-              <Icon
-                viewBox="0 0 21 28"
-                width={px(21)}
-                height={px(28)}
-                type={TypesIcon.OPENLOCK}
-              />
-              <p className="card__time">06:00 26.07.22 </p>
-            </div>
-          </HomeAddPopup>
-        )}
+       
       </div>
     </>
   );

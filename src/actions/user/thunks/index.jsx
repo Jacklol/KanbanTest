@@ -1,3 +1,1 @@
-
-export { getUsers, GET_USERS } from './User/getUsers';
-
+export { getUser, GET_USER } from './getUser';

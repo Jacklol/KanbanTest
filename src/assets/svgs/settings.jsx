@@ -1,12 +1,19 @@
 import React from "react"
+import { useNavigate } from 'react-router';
 
 export default function SettingsSvg() {
+    const navigate = useNavigate();
+    function navigateToProfile (){
+        navigate('/profile')
+    }
+
     return (
         <svg
             xmlns='http://www.w3.org/2000/svg'
             width='28.214'
             height='28.214'
             viewBox='0 0 28.214 28.214'
+            onClick={navigateToProfile}
         >
             <g id='Сгруппировать_3107' transform='translate(-156.999 -203.999)'>
                 <g id='settings_3_' transform='translate(156.999 203.999)'>

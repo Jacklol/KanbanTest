@@ -11,8 +11,32 @@ import { ReactComponent as colorBack } from './icons/color-back.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
 import { ReactComponent as flagRussia } from './icons/flag_russia.svg';
 import { ReactComponent as flagBelarus } from './icons/flag_belarus.svg';
+import { ReactComponent as touchId } from './icons/touch-id.svg';
+import { ReactComponent as faceId } from './icons/face-id.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
+import {ReactComponent as personalInfo } from './icons/personalInfo.svg'
+
+import {ReactComponent as security} from './icons/security.svg'
+import {ReactComponent as notification} from './icons/notification.svg'
+import {ReactComponent as control} from './icons/control.svg'
+import {ReactComponent as cards} from './icons/cards.svg'
+import {ReactComponent as finance} from './icons/finance.svg'
+import {ReactComponent as analytics} from './icons/analytics.svg'
+import {ReactComponent as subscriptions} from './icons/subscriptions.svg'
+import {ReactComponent as clubCarts} from './icons/clubCarts.svg'
+import {ReactComponent as sertificate} from './icons/sertificate.svg'
+import {ReactComponent as support} from './icons/support.svg'
+import {ReactComponent as appeals} from './icons/appeals.svg'
+import {ReactComponent as call} from './icons/call.svg'
+import {ReactComponent as mobile} from './icons/mobile.svg'
+import {ReactComponent as block} from './icons/block.svg'
+import {ReactComponent as transfer} from './icons/transfer.svg'
+import {ReactComponent as deleted } from './icons/deleted.svg'
+import {ReactComponent as userPhoto } from './icons/user-photo.svg'
+import {ReactComponent as marker } from './icons/marker.svg'
+import {ReactComponent as deleteCode } from './icons/delete-code.svg'
+
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -26,6 +50,28 @@ const sprite = {
   [TypesIcon.OPENLOCK]: openLock,
   [TypesIcon.FLAGRUSSIAN]: flagRussia,
   [TypesIcon.FLAGBELARUS]: flagBelarus,
+  [TypesIcon.TOUCHID]: touchId,
+  [TypesIcon.FACEID]: faceId,
+  [TypesIcon.PERSONALINFO]:personalInfo,
+  [TypesIcon.SECURITY]: security,
+  [TypesIcon.NOTIFICATION]: notification,
+  [TypesIcon.CONTROL]: control,
+  [TypesIcon.CARDS]: cards,
+  [TypesIcon.FINANCE]: finance,
+  [TypesIcon.ANALYTICS]: analytics,
+  [TypesIcon.SYBSCRIPTIONS]: subscriptions,
+  [TypesIcon.CLUBCARTS]: clubCarts,
+  [TypesIcon.SERTIFICATE]: sertificate,
+  [TypesIcon.SUPPORT]: support,
+  [TypesIcon.APPEALS]: appeals,
+  [TypesIcon.CALL]: call,
+  [TypesIcon.MOBILE]: mobile,
+  [TypesIcon.BLOCK]: block,
+  [TypesIcon.TRANSFER]: transfer,
+  [TypesIcon.DELETE]: deleted,
+  [TypesIcon.USERPHOTO]: userPhoto,
+  [TypesIcon.MARKER]:marker,
+  [TypesIcon.DELETECODE]:deleteCode,
 };
 
 export const Icon = (props) => {

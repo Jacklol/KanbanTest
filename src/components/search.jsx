@@ -1,24 +1,19 @@
-import React, { useEffect, useState } from "react"
+import React, { useContext, useEffect, useState } from "react"
 import { ResultsList } from "./results-list"
 import RoundedReturn from "./rounded-return"
 import SearchInput from "./search-input"
 import { SearchMenu } from "./search-menu"
-import SearchMenuItemPreferences from "./search-menu-item-preferences"
+import { StateContext } from "./state-provider"
 
-export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
-    const [preferencesOpen, setPreferencesOpen] = useState(false)
+export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => { 
+    const {  selectedPreferences , resultsListOpen, setResultsListOpen } = useContext(StateContext);
+
     const [searchInputOpen, setSearchInputOpen] = useState(false)
     const [searchValue, setSearchValue] = useState("")
     const [searchResult, setSearchResult] = useState([])
-    const [resultsListOpen, setResultsListOpen] = useState(false)
     const [resultsListItems, setResultsListItems] = useState([])
     
-    const [selectedPreferences, setSelectedPreferences] = useState({
-        country: "Россия",
-        currency: "рубль",
-        svgUrl:'FLAGRUSSIAN',
-        iconUrl: "/russia.png",
-    })
+
     const clearSearchInput = () => {
         setSearchValue("")
     }
@@ -32,20 +27,22 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
         }
         fetchData()
     }, [searchValue])
-    console.log('preferencesOpen',preferencesOpen)
+  
     return (
         <>
             <div className='search'>
-                <div className='search-container-overflow'>
+                <div className='search-container-overflow'   >
+                
                     <SearchInput
                         searchInputOpen={searchInputOpen}
                         searchInputResult={searchResult}
                         setSearchInputOpen={setSearchInputOpen}
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
+                        clearSearchInput={clearSearchInput}
                     />
-                    <SearchMenu
-                        setPreferencesOpen={setPreferencesOpen}
+     
+                    <SearchMenu                   
                         selectedPreferences={selectedPreferences}
                         setResultsListItems={setResultsListItems}
                         resultsListItems={resultsListItems}
@@ -55,21 +52,14 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
                     />
                 </div>
             </div>
-            {preferencesOpen && (
-                <>
-                    <SearchMenuItemPreferences
-                        setPreferencesOpen={setPreferencesOpen}
-                        setSelectedPreferences={setSelectedPreferences}
-                    />
-                </>
-            )}
+   
             {searchInputOpen && (
                 <RoundedReturn
                     setSearchInputOpen={setSearchInputOpen}
                     clearSearchInput={clearSearchInput}
                 />
             )}
-      {/*       {resultsListOpen && (
+            {resultsListOpen && (
                 <ResultsList
                     resultsListItems={resultsListItems}
                     setResultsListOpen={setResultsListOpen}
@@ -79,7 +69,7 @@ export const Search = ({searchMenuOpen,setSearchMenuOpen }) => {
                     searchValue={searchValue}
                     setSearchValue={setSearchValue}
                 />
-            )} */}
+            )}
         </>
     )
 }

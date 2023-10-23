@@ -1,5 +1,5 @@
 import { toast } from 'react-toastify';
-
+import 'react-toastify/dist/ReactToastify.css';
 export const notify = (text) => {
   toast(text, {
     position: 'bottom-center',
@@ -15,7 +15,7 @@ export const notify = (text) => {
 export const notifySuccess = (text) => {
   toast.success(text, {
     position: 'bottom-center',
-    autoClose: 3000,
+    autoClose: 1000,
     hideProgressBar: false,
     closeOnClick: true,
     pauseOnHover: true,

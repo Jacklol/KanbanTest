@@ -45,28 +45,18 @@
         color: rgba(0, 0, 0, 0.5);
         text-align: center;
       }
-      & .home-add-popup-search-btn-container {
-        padding-top: px(3);
-        padding-bottom: px(10);
-        position: static;
-        transform: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        & .home-add-popup-search-btn {
-          width: px(50);
-          height: px(50);
-        }
+
+      & .home-add-popup-search-btn {
+        width: px(50);
+        height: px(50);
       }
     }
   }
   &-search-btn {
     &-container {
       cursor: pointer;
-      position: absolute;
-      bottom: px(34);
-      left: 50%;
-      transform: translateX(-50%);
+      padding-bottom: px(50);
+      align-self: center;
     }
     & .rounded-button-container {
       svg {
@@ -75,4 +65,14 @@
       }
     }
   }
+}
+
+.home-add-popup-content-photo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  top: px(60);
 }

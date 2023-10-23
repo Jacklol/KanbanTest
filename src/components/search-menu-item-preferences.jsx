@@ -1,39 +1,46 @@
-import React, { useEffect, useState } from "react"
+import React, { useContext, useEffect, useState } from "react"
+import { useNavigate } from "react-router"
 import CloseArrowSvg from "../assets/svgs/close-arrow"
-import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
-import Button from "./button"
 import { countriesDataArray } from "../data/countries"
-import usePosition from './../hooks/usePosition';
+import Button from "./button"
+import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
+import { StateContext } from "./state-provider"
 
-export const SearchMenuItemPreferences = ({
-    setPreferencesOpen,
-    setSelectedPreferences,
-}) => {
+export const SearchMenuItemPreferences = () => {
+    const navigate = useNavigate()
+
+    const {  setSelectedPreferences } = useContext(StateContext);
     const [selectedCountry, setSelectedCountry] = useState(
         countriesDataArray[0].countryName
     )
     const [selectedRegion, setSelectedRegion] = useState("")
     const [selectedCurrency, setSelectedCurrency] = useState("")
     const [selectedLanguage, setSelectedLanguage] = useState("")
-
+    const [showSelect, setShowSelect] = useState(false)
   
     const getCountryData = (selectedCountry) => {
         return countriesDataArray.find(
             (country) => country.countryName === selectedCountry
         )
     }
+
     const selectedCountryData = getCountryData(selectedCountry)
+
     useEffect(() => {
         setSelectedRegion(selectedCountryData.regions[0].name)
         setSelectedLanguage(selectedCountryData.languages[0].name)
         setSelectedCurrency(selectedCountryData.currencies[0].name)
     }, [selectedCountry, selectedCountryData])
-    const [showSelect, setShowSelect] = useState(false)
+    
+    const handleNavigate =()=> {
+        navigate(-1)
+    }
+
     return (
         <div className='search-menu-item-preferences'>
             <div
                 className='search-menu-item-preferences-close'
-                onClick={() => setPreferencesOpen(false)}
+                onClick={handleNavigate}
             >
                 <CloseArrowSvg />
             </div>
@@ -43,6 +50,7 @@ export const SearchMenuItemPreferences = ({
                     <div className='search-menu-item-preferences-inputs'>
                         <SearchMenuItemPreferencesSelect
                             title='Страна'
+
                             options={countriesDataArray.map(
                                 (country) => country.countryName
                             )}
@@ -99,7 +107,7 @@ export const SearchMenuItemPreferences = ({
                                 svgUrl:selectedCountryData?.svgUrl,
 
                             })
-                            setPreferencesOpen(false)
+                            navigate(-1)
                         }}
                     >
                         Применить

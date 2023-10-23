@@ -185,7 +185,11 @@ footer {
         }
         &:hover {
           transition: all 0.3s;
-          color: #087bef;
+          color: #ffffff;
+        }
+        &:active {
+          transition: all 0.3s;
+          color: #ffffff;
         }
       }
     }

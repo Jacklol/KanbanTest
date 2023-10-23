@@ -2,12 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createRequest } from '@/helpers/api/createRequest';
 import * as authApi from '@/api/auth';
 
-export const SINGUP = 'auth/singnUp';
+export const SIGNUP = 'auth/signUp';
 
-export const singnUp = createAsyncThunk(
-    SINGUP,
+export const signUp = createAsyncThunk(
+    SIGNUP,
     createRequest({
-        type: SINGUP,
-        loader: (data) => authApi.singnUp(data),
+        type: SIGNUP,
+        loader: (data) => authApi.signUp(data),
     }),
 );

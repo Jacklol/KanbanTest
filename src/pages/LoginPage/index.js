@@ -1,120 +1,160 @@
 import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
-import CustomAlert from '../../components/CustomAlert';
 
 export const LoginPage = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
   const [isSendPhone, setIsSendPhone] = useState(false);
-  const [error, setError] = useState('');
-  const [isValid, setIsValid] = useState(false);
+  const [isValidPhone, setIsValidPhone] = useState(true);
+  const [isValidCode, setIsValidCode] = useState(true);
+  const [time, setTime] = useState(0);
 
-  const validateNumber = () => {
+  const handleChangePhone = (e) => {
     const regex =
-      /^(?:\+375|375|8-375|\+7|7|8-7|\+380|380|8-380)\s?\(?(?:29|33|44|25)\)?\s?\d{3}-?\d{2}-?\d{2}$/;
-    console.log('validateNumber', regex.test(phone));
-    setIsValid(regex.test(phone));
+      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
+    setIsValidPhone(regex.test(phone));
+    setPhone(e.target.value);
   };
+
+  const handleChangeCode = (e) => {
+    let valid = e.target.value?.length === 4;
+    setIsValidCode(valid);
+    setCode(e.target.value);
+  };
+
   const handleClose = () => {
     navigate('/');
   };
 
-  const handleSendNumber = () => {
-    validateNumber();
-    setIsSendPhone((prev) => !prev);
-    /* dispatch(singnUp({ phone, name })); */
+  const handleSendNumber = async () => {
+    try {
+      const { status } = await loginStart({ phone });
+
+      status === 201 && setIsSendPhone((prev) => !prev);
+    } catch (error) {
+     
+    }
   };
 
-  const handleSendEntrance = () => {
-    setIsSendPhone(false);
-    /* dispatch(Login({ phone, name })); */
-    navigate('/profile');
+  const handleSendEntrance = async () => {
+    try {
+      const { status } = await loginEnd({ phone, code });    
+      status === 201? navigate('/profile'):setTime(120);
+      setIsSendPhone(false)
+    } catch (error) {}
   };
-  const handleReg= () => {
- 
-   
+  const handleReg = () => {
     navigate('/registration');
+  };
+
+  const navigateSms = () => {
+    navigate('/sms');
   };
 
   const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime((prevTime) => prevTime - 1);
+    }, 1000);
+
+    if (time === 0) {
+      clearInterval(interval);
+    }
+
+    return () => clearInterval(interval);
+  }, [time]);
+
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+
   return (
-    <>
-{/*     <CustomAlert/> */}
-      <div>
-        <main>
-          <S.StyledContainer>
-            <div>
-            <S.StyledIconWrap>
+    <div className="global-container">
+      <main>
+        <S.StyledContainer>
+          <S.StyledIconWrap>
+            <Icon
+              type={TypesIcon.CLOSE}
+              viewBox='0 0 17 17'
+              width={px(17)}
+              height={px(17)}
+              onClick={handleClose}
+            />
+          </S.StyledIconWrap>
+          <S.StyledHeaderContainer>
+            <Icon
+              type={TypesIcon.HUMAN}
+              viewBox='0 0 40 40'
+              width={px(40)}
+              height={px(40)}
+              fill={colors.black}
+            />
+            <S.StyledText className='text-center'>Вход</S.StyledText>
+          </S.StyledHeaderContainer>
+          <S.StyledInput
+            className={`${!isValidPhone && 'error'}`}
+            placeholder='Введите номер телефона...'
+            onChange={handleChangePhone}
+            value={phone}
+            disabled={isSendPhone}
+          />
+          {isSendPhone && (
+            <S.StyledInput
+              placeholder='Ввести код…'
+              onChange={handleChangeCode}
+              value={code}
+            />
+          )}
+          {!isSendPhone && (
+            <S.StyledButton
+              type='submit'
+              disabled={!phone || !isValidPhone}
+              onClick={handleSendNumber}
+            >
+              Выслать код
+            </S.StyledButton>
+          )}
+          {isSendPhone && (
+            <S.StyledButtonEntrance
+              type='submit'
+              onClick={handleSendEntrance}
+              disabled={!code || !isValidCode}
+            >
+              Вход
+            </S.StyledButtonEntrance>
+          )}
 
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleClose}
-              />
-              </S.StyledIconWrap>
-              <S.StyledHeaderContainer>
-                <Icon
-                  type={TypesIcon.HUMAN}
-                  viewBox='0 0 40 40'
-                  width={px(40)}
-                  height={px(40)}
-                  fill={colors.black}
-             
-                />
-                <S.StyledText className='text-center'>Вход</S.StyledText>
-              </S.StyledHeaderContainer>
-              <S.StyledInput
-                placeholder='Введите номер телефона...'
-                onChange={(e) => setPhone(e.target.value)}
-                value={phone}
-              />
-              {isSendPhone && (
-                <S.StyledInput
-                  placeholder='Ввести код…'
-                  onChange={(e) => setCode(e.target.value)}
-                  value={code}
-                />
+          <S.StyledButtonContainer>
+            <p>Нет аккаунта?</p>
+            <S.StyledButtonReg
+              type='submit'
+              onClick={handleReg}
+              disabled={false}
+            >
+              Регистрация
+            </S.StyledButtonReg>
+          </S.StyledButtonContainer>
+          {time > 0 ? (
+                <S.StyledTimer>
+                  <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
+                  <S.StyledTextTimer>{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</S.StyledTextTimer>
+                </S.StyledTimer>
+              ) : (
+                <S.StyledWrap>
+                  <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
+                  <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
+                </S.StyledWrap>
               )}
-              {!isSendPhone && (
-                <S.StyledButton
-                  type='submit'
-                  disabled={!phone}
-                  onClick={handleSendNumber}
-                >
-                  Выслать код
-                </S.StyledButton>
-              )}
-              {isSendPhone && (
-                <S.StyledButtonEntrance
-                  type='submit'
-                  onClick={handleSendEntrance}
-                  disabled={!code}
-                >
-                  Вход
-                </S.StyledButtonEntrance>
-              )}
-
-              <S.StyledButtonContainer>
-                <p>Нет аккаунта?</p>
-                <S.StyledButtonReg type='submit'  onClick={handleReg}  disabled={false}>
-                  Регистрация
-                </S.StyledButtonReg>
-              </S.StyledButtonContainer>
-            </div>
-          </S.StyledContainer>
-        </main>
-      </div>
-    </>
+        </S.StyledContainer>
+      </main>
+    </div>
   );
 };

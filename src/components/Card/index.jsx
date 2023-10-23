@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
+import { useNavigate } from "react-router";
+import { Link } from "react-router-dom";
 import cardImage from "../../assets/images/cards/1.png";
-import ExternalLink from "../ExternalLink";
 import { TypesIcon } from "./../../types/TypesIcon/index";
-import { Icon } from "../Icon";
 import * as S from "./styled";
-import { HomeAddPopup } from "../home-add-popup";
+
 export const Card = ({
   className,
   image,
@@ -18,9 +18,9 @@ export const Card = ({
   setShowPopup,
   ...props
 }) => {
-  console.log();
+ const navigate= useNavigate()
   const handleClick = () => {
-    setShowPopup(true);
+    blocked === 'BLOCKED'&&navigate('/open-soon');
   };
   const px = (size) =>
     size < 0
@@ -29,8 +29,8 @@ export const Card = ({
   return (
     <>
       {link ? (
-        <ExternalLink
-          href={link}
+        <Link
+          to={link}
           {...props}
           className={`card ${outlined ? "card--outlined" : ""} ${
             className || ""
@@ -41,7 +41,7 @@ export const Card = ({
             className={`card__image ${fullSize ? "card__image--full" : ""}`}
             alt="card-pic"
           />
-        </ExternalLink>
+        </Link>
       ) : (
         <div
           {...props}
