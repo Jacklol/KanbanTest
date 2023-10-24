@@ -67,6 +67,9 @@ export const YandexMap = ({
     navigate(-1);
   } 
 
+  const handleNavigateLogin=()=> {
+    navigate('/login');
+  } 
   return (
     <div className="map-container">
       <div
@@ -194,7 +197,7 @@ export const YandexMap = ({
                   outlined
                   setShowPopup={SetShowPopup}
                 />
-                <RoundedButton bgColor="white" bgShadow>
+                <RoundedButton bgColor="white" bgShadow onClick={handleNavigateLogin}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="27.5"
