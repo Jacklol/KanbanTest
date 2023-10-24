@@ -22,7 +22,7 @@ export const Card = ({
   const handleClick = () => {
     blocked === 'BLOCKED'&&navigate('/open-soon');
   };
-   console.log('test', `${px(39)}`)
+
   return (
     <>
       {link ? (

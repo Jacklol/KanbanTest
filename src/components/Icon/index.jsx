@@ -36,6 +36,7 @@ import {ReactComponent as deleted } from './icons/deleted.svg'
 import {ReactComponent as userPhoto } from './icons/user-photo.svg'
 import {ReactComponent as marker } from './icons/marker.svg'
 import {ReactComponent as deleteCode } from './icons/delete-code.svg'
+import {ReactComponent as video } from './icons/video.svg'
 
 
 const sprite = {
@@ -72,6 +73,7 @@ const sprite = {
   [TypesIcon.USERPHOTO]: userPhoto,
   [TypesIcon.MARKER]:marker,
   [TypesIcon.DELETECODE]:deleteCode,
+  [TypesIcon.VIDEO]:video,
 };
 
 export const Icon = (props) => {

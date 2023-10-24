@@ -223,7 +223,7 @@ export const HomePage = () => {
                     video
                     videoId="4YxkN_e3MjA"
                     src={cocktailImage}
-                    adLink="https://yudginstudio.by/"
+                    adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
                   />
                 </div>
               </div>

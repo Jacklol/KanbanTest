@@ -32,4 +32,5 @@ export const TypesIcon = {
   USERPHOTO:'USERPHOTO',
   MARKER:'MARKER',
   DELETECODE:'DELETECODE',
+  VIDEO:'VIDEO',
 };

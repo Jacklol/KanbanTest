@@ -169,7 +169,7 @@ export const filtersDataArray = [
       },
     ],
   },
-  {
+/*   {
     title: "Туры. Гиды.",
     value: "guides_education",
     eventType: "guides_education",
@@ -295,7 +295,7 @@ export const filtersDataArray = [
         ],
       },
     ],
-  },
+  }, */
   {
     title: "Турниры. Соревнования",
     value: "tournaments",
