@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import cardImage from "../../assets/images/cards/1.png";
 import { TypesIcon } from "./../../types/TypesIcon/index";
 import * as S from "./styled";
-
+import { px } from '../../constants/Px';
 export const Card = ({
   className,
   image,
@@ -22,10 +22,7 @@ export const Card = ({
   const handleClick = () => {
     blocked === 'BLOCKED'&&navigate('/open-soon');
   };
-  const px = (size) =>
-    size < 0
-      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
-      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+   console.log('test', `${px(39)}`)
   return (
     <>
       {link ? (
@@ -50,7 +47,10 @@ export const Card = ({
           } home-events-card`}
           onClick={handleClick}
         >
-          {title && <h2 className="card__title">{title}</h2>}
+          {title && <p style={{
+            padding: `${px(20)} ${(px(8))} ${px(31)} ${px(9)}`,    
+           lineHeight: `${px(20)}`
+          }} className={`font-bold opacity-100 line-clamp-2`}>{title}</p>}
           <S.StyledIconWrap>
             {blocked !== "ACTIVE" ? (
               <S.StyledIcon
@@ -69,12 +69,12 @@ export const Card = ({
               alt="card-pic"
             />
           </S.StyledIconWrap>
-          {addressTitle && address && (
+     
             <div className="card__address-wrapper">
-              {<p className="card__address-title">{addressTitle}</p>}
-              {<p className="card__address">{address}</p>}
+              {<p className="card__address-title line-clamp-2">{addressTitle}</p>}
+              {<p className="card__address line-clamp-2">{address}</p>}
             </div>
-          )}
+          
         </div>
       )}
     </>

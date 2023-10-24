@@ -9,8 +9,7 @@ const px = (size) =>
 export const StyledContainer = styled.div`
   padding: ${px(20)} ${px(12)} ${px(0)} ${px(15)};
   background: white;
-  min-height: 100vh;
-  height: auto;
+
 `;
 
 

@@ -151,6 +151,11 @@ export const SearchMenuItemFilter = ({
                 />
               );
             })}
+            <div styles={{
+              position: "fixed",
+         
+
+            }}>2222</div>
           </div>
           <div style={{ paddingBottom: px(60) }}>
             <Button
