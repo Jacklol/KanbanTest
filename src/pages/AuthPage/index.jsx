@@ -150,6 +150,7 @@ export const AuthPage = () => {
     navigate('/map')
   }
 
+
   return (
     <>
       <div className='global-container'>

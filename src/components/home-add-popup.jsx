@@ -29,14 +29,12 @@ export const HomeAddPopup = ({ children, search }) => {
           </div>
 
           <div className='home-add-popup-content-photo-text'>
-            <div>
-              <div className='home__ad home__ad--4'>
-                <Link to='https://https://yudginstudio.by'>
-                  <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
-                </Link>
-              </div>
-              <div className='home-add-popup-content-desc'>{children}</div>
+            <div className='home__ad home__ad--4'>
+              <Link to='https://https://yudginstudio.by'>
+                <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
+              </Link>
             </div>
+            <div className='home-add-popup-content-desc line-clamp-3'>{children}</div>
 
             <div className='home-add-popup-search-btn-container'>
               {search && (
