@@ -132,9 +132,7 @@ export const HomePage = () => {
     setIsValidEmail(regex.test(e));
   };
 
-  const navigatePrivacy = () => {
-    isChecked && navigate('/privacy');
-  };
+
 
   const handleNavigateMap= ()=>{
     navigate('/map')

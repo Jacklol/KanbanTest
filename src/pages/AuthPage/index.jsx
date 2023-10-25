@@ -13,14 +13,13 @@ import {
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
-import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { px } from '../../constants/Px';
@@ -73,7 +72,6 @@ export const AuthPage = () => {
       }
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
@@ -138,13 +136,16 @@ export const AuthPage = () => {
   const navigatePrivacy = () => {
     isChecked && navigate('/privacy');
   };
-  const navigatePrivacy = () => {
-    isChecked && navigate('/privacy');
-  };
 
   const handleNavigateMap = () => {
     navigate('/map');
   };
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
@@ -153,7 +154,6 @@ export const AuthPage = () => {
           <section className='home__ad home__ad--1'>
             <div className='container'>
               <Link to='https://yudginstudio.by'>
-                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
                 <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
               </Link>
             </div>
@@ -290,7 +290,6 @@ export const AuthPage = () => {
             <div className='container'>
               <Link href='https://https://yudginstudio.by'>
                 <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
-                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
             </div>
           </section>
@@ -315,7 +314,6 @@ export const AuthPage = () => {
                 </strong>
               </p>
               <p className='text-center'>
-                Следите за последними новостями о компаниях и продуктах из мира гольфа
                 Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
@@ -373,18 +371,14 @@ export const AuthPage = () => {
         >
           <SettingsButton />
           <MapButton onClick={handleNavigateMap} />
-          <SettingsButton />
-          <MapButton onClick={handleNavigateMap} />
         </div>
 
         {showAdPopup && (
-          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
             <div className='home__ad-container-overflow'>
               <div className='home__ad home__ad--5'>
                 <div className='container'>
                   <Link to='https://yudginstudio.by'>
-                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                     <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                   </Link>
                 </div>
