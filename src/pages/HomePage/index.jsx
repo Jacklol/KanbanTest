@@ -1,43 +1,36 @@
-import ad1Image from "@assets/images/ad-1.png";
-import ad2Image from "@assets/images/ad-2.png";
-import ad3Image from "@assets/images/ad-3.png";
-import ad5Image from "@assets/images/ad-5.png";
-import boomImage from "@assets/images/boom.png";
-import cocktailImage from "@assets/images/cocktail.png";
-import icecreamImage from "@assets/images/icecream.png";
+import ad1Image from '@assets/images/ad-1.png';
+import ad2Image from '@assets/images/ad-2.png';
+import ad3Image from '@assets/images/ad-3.png';
+import ad5Image from '@assets/images/ad-5.png';
+import boomImage from '@assets/images/boom.png';
+import cocktailImage from '@assets/images/cocktail.png';
+import icecreamImage from '@assets/images/icecream.png';
 import {
   default as sliderImage1,
   default as sliderImage2,
   default as sliderImage3,
   default as sliderImage4,
   default as sliderImage5,
-} from "@assets/images/slider/1.png";
-import {
-  Button,
-  Checkbox,
-  Footer,
-  Header,
-  ImageBlock,
-  Input,
-  Slider,
-} from "@components";
-import DraggableModal from "@components/draggable-modal";
-import { MapButton } from "@components/map-btn";
-import { ScrollUpToTopArrow } from "@components/scroll-up-to-top";
-import SettingsButton from "@components/settings-button";
-import { useContext, useEffect, useRef, useState } from "react";
+} from '@assets/images/slider/1.png';
+import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
+import DraggableModal from '@components/draggable-modal';
+import { MapButton } from '@components/map-btn';
+import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
+import SettingsButton from '@components/settings-button';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import EventsCards from "../../components/events-cards";
-import { StateContext } from "../../components/state-provider";
+import EventsCards from '../../components/events-cards';
+import { StateContext } from '../../components/state-provider';
+import { px } from '../../constants/Px';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
-  const {  showSearch, setShowSearch } = useContext(StateContext);
+  const { showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
-    if (window.location.hash === "#ad") {
+    if (window.location.hash === '#ad') {
       toggleLockClass();
       setShowAdPopup(true);
     }
@@ -47,12 +40,12 @@ export const HomePage = () => {
   const [isChecked, setIsChecked] = useState(false);
   useEffect(() => {
     if (isLocked) {
-      document.documentElement.classList.add("lock");
+      document.documentElement.classList.add('lock');
     } else {
-      document.documentElement.classList.remove("lock");
+      document.documentElement.classList.remove('lock');
     }
     return () => {
-      document.documentElement.classList.remove("lock");
+      document.documentElement.classList.remove('lock');
     };
   }, [isLocked]);
 
@@ -63,7 +56,7 @@ export const HomePage = () => {
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: 'smooth',
     });
   };
   const prevScrollTop = useRef(0);
@@ -79,28 +72,27 @@ export const HomePage = () => {
       }
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   const [isAuth, setIsAuth] = useState(false);
   useEffect(() => {
-    if (window.location.pathname.includes("/auth")) {
+    if (window.location.pathname.includes('/auth')) {
       setIsAuth(true);
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
 
-  const [subscription, setSubscription] = useState("");
+  const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
 
   useEffect(() => {
-    if (subscription.trim() === "") {
+    if (subscription.trim() === '') {
       setIsChecked(false);
     }
   }, [subscription]);
@@ -108,9 +100,9 @@ export const HomePage = () => {
     e.preventDefault();
 
     const requestObject = {
-      method: "POST",
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({ email: subscription }),
     };
@@ -140,26 +132,22 @@ export const HomePage = () => {
     setIsValidEmail(regex.test(e));
   };
 
-  const navigatePrivacy= ()=>{
-    isChecked&& navigate('/privacy')
-  }
+  const navigatePrivacy = () => {
+    isChecked && navigate('/privacy');
+  };
 
-  const handleNavigateMap= ()=>{
-    navigate('/map')
-  }
+  const handleNavigateMap = () => {
+    navigate('/map');
+  };
 
   return (
     <>
-      <div className="global-container">
+      <div className='global-container'>
         {!menuToggleOpen && (
-          <section className="home__ad home__ad--1">
-            <div className="container">
-              <Link to="https://yudginstudio.by">
-                <img
-                  src={ad1Image}
-                  className="home__ad-image"
-                  alt="home-ad-1"
-                />
+          <section className='home__ad home__ad--1'>
+            <div className='container'>
+              <Link to='https://yudginstudio.by'>
+                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
               </Link>
             </div>
           </section>
@@ -179,20 +167,25 @@ export const HomePage = () => {
         <main>
           <Slider
             images={[
-              { type: "image", src: sliderImage1 },
-              { type: "image", src: sliderImage2 },
-              { type: "image", src: sliderImage3 },
-              { type: "image", src: sliderImage4 },
-              { type: "youtube", src: "/video-example.mp4" },
-              { type: "image", src: sliderImage5 },
+              { type: 'image', src: sliderImage1 },
+              { type: 'image', src: sliderImage2 },
+              { type: 'image', src: sliderImage3 },
+              { type: 'image', src: sliderImage4 },
+              { type: 'youtube', src: '/video-example.mp4' },
+              { type: 'image', src: sliderImage5 },
             ]}
             isAuth={isAuth}
             setShowSearch={setShowSearch}
           />
 
           <section>
-            <div className="container">
-              <h1 className="mt-10 home_page_main-title">
+            <div className='container'>
+              <h1
+                style={{
+                  marginTop: px(10),
+                }}
+                className='home_page_main-title'
+              >
                 Стань членом
                 <br />
                 клуба
@@ -201,7 +194,12 @@ export const HomePage = () => {
                 <br />
                 ИГРАЙ
               </h1>
-              <h2 className="mt-5 home_page_main-title">
+              <h2
+                style={{
+                  marginTop: px(5),
+                }}
+                className='home_page_main-title'
+              >
                 Создай профиль члена клуба и
                 <br />
                 получи доступ к лучшим
@@ -212,40 +210,62 @@ export const HomePage = () => {
           </section>
 
           <section>
-            <div className="container">
-              <ImageBlock className="mb-10 mt-25" src={boomImage} />
-              <div className="row mb-10">
-                <div className="col">
+            <div className='container'>
+              <ImageBlock
+                style={{
+                  marginTop: px(25),
+                  marginBottom: px(10),
+                }}
+                src={boomImage}
+              />
+              <div
+                style={{
+                  marginBottom: px(10),
+                }}
+                className='row'
+              >
+                <div className='col'>
                   <ImageBlock src={icecreamImage} />
                 </div>
-                <div className="col">
+                <div className='col'>
                   <ImageBlock
                     video
-                    videoId="4YxkN_e3MjA"
+                    videoId='4YxkN_e3MjA'
                     src={cocktailImage}
-                    adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
+                    adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
                   />
                 </div>
               </div>
             </div>
           </section>
-          <section className="bg-green pt-10 pb-20">
-            <div className="container">
-              <h2 className="h1 mb-25">Заголовок</h2>
-              <div
-                className={`row events-cards-container ${
-                  showAllEventsCards && "show-all"
-                }`}
-              >
+          <section
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(20),
+            }}
+            className='bg-green'
+          >
+            <div className='container'>
+              <h2    style={{                 
+                    marginBottom: px(25),
+                  }} className='h1'>Заголовок</h2>
+              <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
                 <EventsCards
                   setShowAllEventsCards={setShowAllEventsCards}
                   showAllEventsCards={showAllEventsCards}
                 />
               </div>
               {!showAllEventsCards && (
-                <div className="mt-6">
+                <div
+                  style={{
+                    marginTop: px(6),
+                  }}
+                >
                   <Button
-                    className="home__show-all-button mt-20"
+                    style={{
+                      marginTop: px(20),
+                    }}
+                    className='home__show-all-button'
                     onClick={() => setShowAllEventsCards(true)}
                   >
                     Показать все
@@ -254,35 +274,42 @@ export const HomePage = () => {
               )}
             </div>
           </section>
-          <section className="home__ad home__ad--2">
-            <div className="container">
-              <Link to="https://https://yudginstudio.by">
-                <img
-                  src={ad2Image}
-                  className="home__ad-image"
-                  alt="home-ad-2"
-                />
+          <section className='home__ad home__ad--2'>
+            <div className='container'>
+              <Link to='https://https://yudginstudio.by'>
+                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
             </div>
           </section>
-          <section className="bg-green pt-15 pb-20">
-            <div className="container">
-              <p className="text-center mb-10">
+          <section
+            style={{
+              paddingTop: px(15),
+              paddingBottom: px(20),
+            }}
+            className='bg-green'
+          >
+            <div className='container'>
+              <p    style={{                 
+                    marginBottom: px(10),
+                  }} className='text-center'>
                 <strong>
                   Подпишитесь на нашу
                   <br />
                   рассылку
                 </strong>
               </p>
-              <p className="text-center">
-                Следите за последними новостями о компаниях и продуктах из мира
-                гольфа
+              <p className='text-center'>
+                Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className={`mt-10 mb-25 ${!isValidEmail && "error"}`}
-                  placeholder="E-mail"
+                  style={{
+                    marginTop: px(10),
+                    marginBottom: px(25),
+                  }}
+                  className={`${!isValidEmail && 'error'}`}
+                  placeholder='E-mail'
                   onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
                 />
@@ -291,15 +318,19 @@ export const HomePage = () => {
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
                   isChecked={isChecked}
-                  className="mb-20"
-                  label="Принимаю условия<br>"
-                  link="политики конфиденциальности"
-                  subLabel=" и даю согласие на обработку персональных данных"
-                  onClick={navigatePrivacy}
+                  style={{                 
+                    marginBottom: px(20),
+                  }}
+                  label='Принимаю условия<br>'
+                  link='политики конфиденциальности'
+                  subLabel=' и даю согласие на обработку персональных данных'
                 />
                 <Button
-                  className="home__subscribe-button mt-20"
-                  type="submit"
+                  style={{
+                    marginTop: px(20),
+                  }}
+                  className='home__subscribe-button'
+                  type='submit'
                   disabled={!isChecked || !isValidEmail || !subscription}
                   mail
                 >
@@ -308,8 +339,8 @@ export const HomePage = () => {
               </form>
             </div>
           </section>
-          <section className="home__ad home__ad--3 ip-0">
-            <img src={ad3Image} className="home__ad-image" alt="home-ad-3" />
+          <section className='home__ad home__ad--3 ip-0'>
+            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
           </section>
         </main>
         <Footer />
@@ -319,31 +350,20 @@ export const HomePage = () => {
         />
         <div
           className={`bottom_overlay-buttons ${
-            scrollActive ? "scroll-active" : "scroll-no-active"
+            scrollActive ? 'scroll-active' : 'scroll-no-active'
           }`}
         >
-          <SettingsButton
-            showSearch={showSearch}
-            setShowSearch={setShowSearch}
-      
-          />
-          <MapButton onClick={handleNavigateMap}  />
+          <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
+          <MapButton onClick={handleNavigateMap} />
         </div>
-      
+
         {showAdPopup && (
-          <DraggableModal
-            setShowAdPopup={setShowAdPopup}
-            toggleLockClass={toggleLockClass}
-          >
-            <div className="home__ad-container-overflow">
-              <div className="home__ad home__ad--5">
-                <div className="container">
-                  <Link to="https://yudginstudio.by">
-                    <img
-                      src={ad5Image}
-                      className="home__ad-image"
-                      alt="home-ad-1"
-                    />
+          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
+            <div className='home__ad-container-overflow'>
+              <div className='home__ad home__ad--5'>
+                <div className='container'>
+                  <Link to='https://yudginstudio.by'>
+                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                   </Link>
                 </div>
               </div>

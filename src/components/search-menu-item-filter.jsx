@@ -154,7 +154,7 @@ export const SearchMenuItemFilter = ({
               style={{
                 gap: `${px(10)}`,
               }}
-              className='fixed left-1/2 top-[47.4%] z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center '
+              className='fixed left-1/2 top-[47.4%] z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
             >
               <RoundedButton onClick={handleClear} bgShadow>
               <Icon
