@@ -3,7 +3,7 @@ import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
@@ -20,6 +20,13 @@ export const RegistrationPage = () => {
   const [isValidCode, setIsValidCode] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
   const [time, setTime] = useState(0);
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   const handleChangePhone = (e) => {
     const regex =
       /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;

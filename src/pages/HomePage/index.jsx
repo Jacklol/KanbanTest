@@ -26,7 +26,7 @@ import { MapButton } from "@components/map-btn";
 import { ScrollUpToTopArrow } from "@components/scroll-up-to-top";
 import SettingsButton from "@components/settings-button";
 import { useContext, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EventsCards from "../../components/events-cards";
 import { StateContext } from "../../components/state-provider";
 
@@ -147,6 +147,12 @@ export const HomePage = () => {
   const handleNavigateMap= ()=>{
     navigate('/map')
   }
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
