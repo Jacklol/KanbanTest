@@ -3,9 +3,11 @@ import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import 'react-phone-input-2/lib/style.css'
 
 import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
+import PhoneInput from 'react-phone-input-2';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -99,13 +101,23 @@ export const LoginPage = () => {
             />
             <S.StyledText className='text-center'>Вход</S.StyledText>
           </S.StyledHeaderContainer>
-          <S.StyledInput
-            className={`${!isValidPhone && 'error'}`}
+
+          <PhoneInput
+            country={'by'}
+            onlyCountries={['by','ru','kz']}
             placeholder='Введите номер телефона...'
-            onChange={handleChangePhone}
+            onChange={(e)=>setPhone(e)}
             value={phone}
-            disabled={isSendPhone}
+
+
           />
+          {/*<S.StyledInput*/}
+          {/*  className={`${!isValidPhone && 'error'}`}*/}
+          {/*  placeholder='Введите номер телефона...'*/}
+          {/*  onChange={handleChangePhone}*/}
+          {/*  value={phone}*/}
+          {/*  disabled={isSendPhone}*/}
+          {/*/>*/}
           {isSendPhone && (
             <S.StyledInput
               placeholder='Ввести код…'
