@@ -1,21 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import * as S from './styled';
 import CloseArrowSvg from '../../assets/svgs/close-arrow';
 import { useNavigate } from 'react-router';
+import { useLocation } from 'react-router-dom';
 
 export const SMSPage = () => {
-  const navigate = useNavigate()
-  const handleNavigate =()=> {
-    navigate(-1)
-  }
+  const navigate = useNavigate();
+  const handleNavigate = () => {
+    navigate(-1);
+  };
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className='global-container'>
       <main>
         <S.StyledContainer>
-          <div
-            className='search-menu-item-preferences-close'
-            onClick={handleNavigate}
-          >
+          <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
             <CloseArrowSvg />
           </div>
           <div>
