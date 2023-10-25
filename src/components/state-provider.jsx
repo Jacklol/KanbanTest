@@ -10,6 +10,7 @@ export const StateProvider = ({ children }) => {
     svgUrl: 'FLAGRUSSIAN',
     iconUrl: '/russia.png',
   });
+  const [selectedOptions, setSelectedOptions] = useState([])
   const [showSearch, setShowSearch] = useState(false);
   const dragControls = useDragControls()
   const [selectedItem, setSelectedItem] = useState(null);
@@ -30,6 +31,8 @@ export const StateProvider = ({ children }) => {
         resultsListOpen,
         setResultsListOpen,
         dragControls,
+        setSelectedOptions,
+        selectedOptions
       }}
     >
       {children}

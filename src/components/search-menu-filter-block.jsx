@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from "react"
+import React, { useContext, useEffect, useState } from "react"
 import { SearchMenuFilterBlockItem } from "./search-menu-filter-block-item"
 import Checkbox from "./checkbox"
 import { SearchMenuFilterGameSvg } from "./../assets/svgs/games"
+import { StateContext } from "./state-provider"
 
 export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
-    const [selectedOptions, setSelectedOptions] = useState([])
+    const { selectedOptions, setSelectedOptions } = useContext(StateContext);
+
     const [selectedOption, setSelectedOption] = useState(null)
 
     useEffect(() => {

@@ -9,14 +9,13 @@ import { ReactComponent as backet } from './icons/backet.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as colorBack } from './icons/color-back.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
-import { ReactComponent as flagRussia } from './icons/flag_russia.svg';
-import { ReactComponent as flagBelarus } from './icons/flag_belarus.svg';
+import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
+import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as touchId } from './icons/touch-id.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 import {ReactComponent as personalInfo } from './icons/personalInfo.svg'
-
 import {ReactComponent as security} from './icons/security.svg'
 import {ReactComponent as notification} from './icons/notification.svg'
 import {ReactComponent as control} from './icons/control.svg'
@@ -37,6 +36,8 @@ import {ReactComponent as userPhoto } from './icons/user-photo.svg'
 import {ReactComponent as marker } from './icons/marker.svg'
 import {ReactComponent as deleteCode } from './icons/delete-code.svg'
 import {ReactComponent as video } from './icons/video.svg'
+import {ReactComponent as search } from './icons/search.svg'
+import {ReactComponent as roundedReturn } from './icons/rounded-return.svg'
 
 
 const sprite = {
@@ -74,6 +75,8 @@ const sprite = {
   [TypesIcon.MARKER]:marker,
   [TypesIcon.DELETECODE]:deleteCode,
   [TypesIcon.VIDEO]:video,
+  [TypesIcon.SEARCH]:search,
+  [TypesIcon.ROUNDEDRETURN]:roundedReturn,
 };
 
 export const Icon = (props) => {

@@ -300,8 +300,8 @@ export const AuthPage = () => {
                   onClick={navigatePrivacy}
                 />
                 <Button
-                  className='home__subscribe-button mt-20'
-                  type='submit'
+                  className='home__subscribe-button mt-20 transition-all duration-300 ease-in-out hover:bg-[#AB0E61] active:bg-secondary'
+                  type='submit'                  
                   disabled={!isChecked || !isValidEmail || !subscription}
                   mail
                 >

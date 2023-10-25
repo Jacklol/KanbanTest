@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { Button } from "./button";
-import { SearchMenuFilterBlock } from "./search-menu-filter-block";
-import RangeSlider from "./range-slider";
-import usePosition from "../hooks/usePosition";
-import { Icon } from "./Icon";
-import { TypesIcon } from "../types/TypesIcon";
-import { px } from "../constants/Px";
-import { useNavigate } from "react-router";
+import React, { useContext, useEffect, useState } from 'react';
+import { Button } from './button';
+import { SearchMenuFilterBlock } from './search-menu-filter-block';
+import RangeSlider from './range-slider';
+import usePosition from '../hooks/usePosition';
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
+import { useNavigate } from 'react-router';
+import { RoundedReturnSvg } from '../assets/svgs/rounded-return-svg';
+import RoundedButton from './rounded-button';
+import { StateContext } from './state-provider';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -15,8 +18,9 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
+  const {  setSelectedOptions } = useContext(StateContext);
   const { position } = usePosition();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const getDefaultStateMapping = () => ({
     discount: [],
@@ -28,16 +32,14 @@ export const SearchMenuItemFilter = ({
     ball: [],
     price: [],
     service: [],
-    gameType: "sport",
+    gameType: 'sport',
     location: {
       preferredDistance: 200,
       currentLat: position ? position?.latitude : 0,
       currentLon: position ? position?.longitude : 0,
     },
   });
-  const [filterTotalOptions, setFilterTotalOptions] = useState(
-    getDefaultStateMapping
-  );
+  const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   useEffect(() => {
     setFilterTotalOptions({
       ...filterTotalOptions,
@@ -50,9 +52,9 @@ export const SearchMenuItemFilter = ({
     });
   }, [position]);
   const requestObject = {
-    method: "POST",
+    method: 'POST',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({ skip: 0, take: 100, where: filterTotalOptions }),
   };
@@ -72,43 +74,40 @@ export const SearchMenuItemFilter = ({
       });
   }, [filterTotalOptions]);
 
-
   useEffect(() => {
-    const hasSelectedFilters = Object.values(filterTotalOptions).some(
-      (value) => {
-        if (Array.isArray(value)) {
-          return value?.length > 0;
-        }
-        return false;
+    const hasSelectedFilters = Object.values(filterTotalOptions).some((value) => {
+      if (Array.isArray(value)) {
+        return value?.length > 0;
       }
-    );
+      return false;
+    });
     setIsFiltersSelected(hasSelectedFilters);
   }, [filterTotalOptions]);
 
-  const handleNavigate = ()=>{
+  const handleNavigate = () => {
     navigate(-1);
     setSelectedItem(null);
+  };
+  const handleClear = ()=>{
+    setSelectedOptions([])
   }
 
   return (
-    <div className="search-menu-item-filter-container">
-      <div
-        className="search-menu-item-filter-close"
-        onClick={handleNavigate}
-      >
+    <div className='search-menu-item-filter-container'>
+      <div className='search-menu-item-filter-close' onClick={handleNavigate}>
         <Icon
           type={TypesIcon.COLORBACK}
-          viewBox="0 0 11.6 19.76"
+          viewBox='0 0 11.6 19.76'
           width={px(11.6)}
           height={px(17)}
         />
       </div>
-      <div className="search-menu-item-filter-overflow">
-        <div className="search-menu-item-filter-content">
+      <div className='search-menu-item-filter-overflow'>
+        <div className='search-menu-item-filter-content'>
           <h2>{selectedItem?.title}</h2>
           {position && (
-            <div className="search-menu-item-filter-horiz-slider">
-              <div className="search-menu-item-filter-horiz-slider-data">
+            <div className='search-menu-item-filter-horiz-slider'>
+              <div className='search-menu-item-filter-horiz-slider-data'>
                 <div>
                   <p>{filterTotalOptions?.location?.preferredDistance}</p>
                   <span>км</span>
@@ -135,7 +134,7 @@ export const SearchMenuItemFilter = ({
               />
             </div>
           )}
-          <div className="search-menu-item-filter-items">
+          <div className='search-menu-item-filter-items'>
             {selectedItem?.filters?.map((filter) => {
               return (
                 <SearchMenuFilterBlock
@@ -151,17 +150,32 @@ export const SearchMenuItemFilter = ({
                 />
               );
             })}
-            <div styles={{
-              position: "fixed",
-         
-
-            }}>2222</div>
+            <div
+              style={{
+                gap: `${px(10)}`,
+              }}
+              className='fixed left-1/2 top-[47.4%] z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center '
+            >
+              <RoundedButton onClick={handleClear} bgShadow>
+              <Icon
+                      type={TypesIcon.ROUNDEDRETURN}
+                      viewBox='0 0 28.451 26.164'
+                      width={px(28.451)}
+                      height={px(26.164)}
+                    />
+              </RoundedButton>
+              <RoundedButton onClick={handleNavigate} bgShadow>                
+                <Icon
+                      type={TypesIcon.SEARCH}
+                      viewBox='0 0 22.357 22.357'
+                      width={px(22.357)}
+                      height={px(22.357)}
+                    />
+              </RoundedButton>
+            </div>
           </div>
           <div style={{ paddingBottom: px(60) }}>
-            <Button
-              onClick={() => setResultsListOpen(true)}
-              disabled={!isFiltersSelected}
-            >
+            <Button onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
               Применить
             </Button>
           </div>
