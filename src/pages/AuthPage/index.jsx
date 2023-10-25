@@ -12,15 +12,7 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
-import {
-  Button,
-  Checkbox,
-  Footer,
-  Header,
-  ImageBlock,
-  Input,
-  Slider,
-} from '@components';
+import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 
 import { MapButton } from '@components/map-btn';
@@ -79,8 +71,7 @@ export const AuthPage = () => {
       }
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
     window.addEventListener('scroll', handleScroll);
@@ -93,7 +84,6 @@ export const AuthPage = () => {
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-
 
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -142,14 +132,13 @@ export const AuthPage = () => {
     setIsValidEmail(regex.test(e));
   };
 
-  const navigatePrivacy= ()=>{
-    isChecked&& navigate('/privacy')
-  }
+  const navigatePrivacy = () => {
+    isChecked && navigate('/privacy');
+  };
 
-  const handleNavigateMap= ()=>{
-    navigate('/map')
-  }
-
+  const handleNavigateMap = () => {
+    navigate('/map');
+  };
 
   return (
     <>
@@ -158,11 +147,7 @@ export const AuthPage = () => {
           <section className='home__ad home__ad--1'>
             <div className='container'>
               <Link to='https://yudginstudio.by'>
-                <img
-                  src={ad1Image}
-                  className='home__ad-image'
-                  alt='home-ad-1'
-                />
+                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
               </Link>
             </div>
           </section>
@@ -235,11 +220,7 @@ export const AuthPage = () => {
           <section className='bg-green pt-10 pb-20'>
             <div className='container'>
               <h2 className='h1 mb-25'>Заголовок</h2>
-              <div
-                className={`row events-cards-container ${
-                  showAllEventsCards && 'show-all'
-                }`}
-              >
+              <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
                 <EventsCards
                   setShowAllEventsCards={setShowAllEventsCards}
                   showAllEventsCards={showAllEventsCards}
@@ -260,11 +241,7 @@ export const AuthPage = () => {
           <section className='home__ad home__ad--2'>
             <div className='container'>
               <Link href='https://https://yudginstudio.by'>
-                <img
-                  src={ad2Image}
-                  className='home__ad-image'
-                  alt='home-ad-2'
-                />
+                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
             </div>
           </section>
@@ -278,8 +255,7 @@ export const AuthPage = () => {
                 </strong>
               </p>
               <p className='text-center'>
-                Следите за последними новостями о компаниях и продуктах из мира
-                гольфа
+                Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
               <form onSubmit={handleSubmit}>
@@ -325,26 +301,17 @@ export const AuthPage = () => {
             scrollActive ? 'scroll-active' : 'scroll-no-active'
           }`}
         >
-          <SettingsButton
-
-          />
-            <MapButton onClick={handleNavigateMap}    />
+          <SettingsButton />
+          <MapButton onClick={handleNavigateMap} />
         </div>
 
         {showAdPopup && (
-          <DraggableModal
-            setShowAdPopup={setShowAdPopup}
-            toggleLockClass={toggleLockClass}
-          >
+          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
             <div className='home__ad-container-overflow'>
               <div className='home__ad home__ad--5'>
                 <div className='container'>
                   <Link to='https://yudginstudio.by'>
-                    <img
-                      src={ad5Image}
-                      className='home__ad-image'
-                      alt='home-ad-1'
-                    />
+                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                   </Link>
                 </div>
               </div>

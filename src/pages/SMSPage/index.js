@@ -4,18 +4,15 @@ import CloseArrowSvg from '../../assets/svgs/close-arrow';
 import { useNavigate } from 'react-router';
 
 export const SMSPage = () => {
-  const navigate = useNavigate()
-  const handleNavigate =()=> {
-    navigate(-1)
-  }
+  const navigate = useNavigate();
+  const handleNavigate = () => {
+    navigate(-1);
+  };
   return (
     <div className='global-container'>
       <main>
         <S.StyledContainer>
-          <div
-            className='search-menu-item-preferences-close'
-            onClick={handleNavigate}
-          >
+          <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
             <CloseArrowSvg />
           </div>
           <div>
