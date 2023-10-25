@@ -123,7 +123,9 @@ export const RegistrationPage = () => {
                 onChange={(e) => setIsChecked(e.target.checked)}
                 checked={isChecked}
                 isChecked={isChecked}
-                className='mb-20'
+                style={{
+                  marginBottom: px(20),
+                }}
                 label='Согласие  на обработку данных'
                 onClick={navigatePrivacy}
               />
@@ -132,24 +134,27 @@ export const RegistrationPage = () => {
               type='submit'
               onClick={!isCode ? handleReg : handleRegCode}
               disabled={
-                !isCode ? (!phone || !name || !isValidPhone || !isChecked || !!time) : (!code || !isValidCode )
+                !isCode
+                  ? !phone || !name || !isValidPhone || !isChecked || !!time
+                  : !code || !isValidCode
               }
             >
               Зарегистрироваться
             </S.StyledButton>
-          
-              {time > 0 ? (
-                <S.StyledTimer>
-                  <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
-                  <S.StyledTextTimer>{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</S.StyledTextTimer>
-                </S.StyledTimer>
-              ) : (
-                <S.StyledWrap>
-                  <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
-                  <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
-                </S.StyledWrap>
-              )}
-          
+
+            {time > 0 ? (
+              <S.StyledTimer>
+                <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
+                <S.StyledTextTimer>{` ${minutes}:${
+                  seconds < 10 ? '0' + `${seconds}` : seconds
+                }`}</S.StyledTextTimer>
+              </S.StyledTimer>
+            ) : (
+              <S.StyledWrap>
+                <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
+                <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
+              </S.StyledWrap>
+            )}
           </div>
         </S.StyledContainer>
       </main>
