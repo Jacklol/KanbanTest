@@ -91,9 +91,11 @@ export const RegistrationPage = () => {
       <main>
         <div
           style={{
-            padding: `${px(19)} ${px(15)} ${px(0)} ${px(15)}`,
+            padding: `${px(19)} ${px(15)} ${px(72)} ${px(15)}`,
+            maxWidth:px(768),
+            minHeight:'100vh',
           }}
-          className='home-add-popup-container'
+          className='w-full h-auto '
         >
           <div>
             <div className='flex justify-end'>

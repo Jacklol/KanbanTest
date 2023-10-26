@@ -29,6 +29,11 @@ const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const AuthPage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -142,7 +147,7 @@ export const AuthPage = () => {
     navigate('/map');
   };
 
-  const { pathname } = useLocation();
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
