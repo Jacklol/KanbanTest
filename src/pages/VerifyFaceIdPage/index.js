@@ -1,11 +1,10 @@
 import { Icon } from '@/components/Icon';
-import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { signUp, verify } from '../../actions/auth';
+import { signUp } from '../../actions/auth';
+import { Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
-import { Switch } from '../../components';
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
@@ -31,10 +30,6 @@ export const VerifyFaceIdPage = () => {
 
   const handleNavigate = (value) => {
     navigate(`/${value}`);
-  };
-
-  const handleNavigateBack = () => {
-    navigate(-1);
   };
 
   const arrayLinks = [
@@ -77,100 +72,71 @@ export const VerifyFaceIdPage = () => {
   ];
 
   return (
-    <div className='global-container'>
-      <main>
-        <div className='min-h-screen h-auto'>
-          <div className='search-menu-item-filter-close' onClick={handleNavigateBack}>
-            <Icon
-              type={TypesIcon.COLORBACK}
-              viewBox='0 0 11.6 19.76'
-              width={px(11.6)}
-              height={px(17)}
-            />
-          </div>
-
-          <div
+    <Main title='Вход и Надежность'>
+      <div
+        style={{
+          marginTop: px(15),
+          marginBottom: px(23),
+          gap: px(21),
+        }}
+        className='flex  items-center'
+      >
+        <div
+          style={{
+            width: px(218),
+          }}
+          className='flex flex-col'
+        >
+          <p
             style={{
-              padding: `${px(20)} ${px(16)} ${px(18)} ${px(15)}`,
+              fontSize: px(20),
+              lineHeight: px(26),
             }}
           >
-            <p
-              style={{
-                fontSize: px(32),
-                lineHeight: px(32),
-              }}
-              className=' text-[#000000]  font-light'
-            >
-              Вход и Надежность
-            </p>
-
-            <div
-              style={{
-                marginTop: px(15),
-                marginBottom: px(23),
-                gap: px(21),
-              }}
-              className='flex  items-center'
-            >
-              <div
-                style={{
-                  width: px(218),
-                }}
-                className='flex flex-col'
-              >
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                >
-                  Использовать Touch ID
-                </p>
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                  className='opacity-80'
-                >
-                  Для входа и подтверждения операций
-                </p>
-              </div>
-              <div>
-                <Switch toggle={toggle} setToggle={setToggle} />
-              </div>
-            </div>
-
-            <div
-              style={{
-                gap: px(41),
-              }}
-              className='flex flex-col'
-            >
-              {arrayLinks.map((item) => (
-                <div key={item.id} className='flex items-center'>
-                  <div
-                    style={{
-                      width: px(48),
-                    }}
-                    onClick={() => {
-                      handleNavigate(item.navigatePatch);
-                    }}
-                  >
-                    <Icon
-                      type={item.iconType}
-                      viewBox={item.viewBox}
-                      width={item.width}
-                      height={item.height}
-                    />
-                  </div>
-                  <p>{item.title}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+            Использовать Touch ID
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className='opacity-80'
+          >
+            Для входа и подтверждения операций
+          </p>
         </div>
-      </main>
-    </div>
+        <div>
+          <Switch toggle={toggle} setToggle={setToggle} />
+        </div>
+      </div>
+
+      <div
+        style={{
+          gap: px(41),
+        }}
+        className='flex flex-col'
+      >
+        {arrayLinks.map((item) => (
+          <div key={item.id} className='flex items-center'>
+            <div
+              style={{
+                width: px(48),
+              }}
+              onClick={() => {
+                handleNavigate(item.navigatePatch);
+              }}
+            >
+              <Icon
+                type={item.iconType}
+                viewBox={item.viewBox}
+                width={item.width}
+                height={item.height}
+              />
+            </div>
+            <p>{item.title}</p>
+          </div>
+        ))}
+      </div>
+    </Main>
   );
 };
