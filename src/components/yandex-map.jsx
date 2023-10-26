@@ -137,10 +137,15 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 addressTitle={selectedCard?.region}
                 address={selectedCard?.address}
                 image={selectedCard?.image}
-                fullSize
+                className="w-full"
+                  outlined
                 setShowPopup={SetShowPopup}
               />
-              <RoundedButton bgColor='white' bgShadow onClick={handleNavigateLogin}>
+              <RoundedButton style={{
+                position: 'relative',
+                margin: 'auto',
+                marginTop: px(16),
+              }} bgColor='white' bgShadow onClick={handleNavigateLogin}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   width='27.5'

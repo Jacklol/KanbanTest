@@ -7,19 +7,20 @@ export const StyledContainer = styled.div`
   padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
   min-height: 100vh;
   height: auto;
+
 `;
 
 export const StyledText = styled.p`
   color: #000000;
   font-size: ${px(32)};
-  font-weight: 400;
+  font-weight: 300;
 `;
 
 export const StyledInput = styled(Input)`
   border: ${px(1)} solid #dddddd;
   border-radius: ${px(0)};
   padding: ${px(17)} ${px(20)} ${px(17)} ${px(18)};
-  margin: ${px(18)} ${px(0)} ${px(10)} ${px(0)};
+  margin: ${px(0)} ${px(0)} ${px(10)} ${px(0)};
   font-size: ${px(20)};
 `;
 
@@ -29,6 +30,7 @@ export const StyledButton = styled(Button)`
   border-radius: ${px(0)};
   border: ${px(1)} solid #dddddd;
   margin-bottom: ${px(80)};
+  height: ${px(60)};
 `;
 
 export const StyledButtonEntrance = styled(Button)`
@@ -37,6 +39,7 @@ export const StyledButtonEntrance = styled(Button)`
   border-radius: ${px(0)};
   border: ${px(1)} solid #dddddd;
   margin-bottom: ${px(10)};
+  height: ${px(60)};
 `;
 
 export const StyledButtonReg = styled(Button)`
@@ -46,6 +49,7 @@ export const StyledButtonReg = styled(Button)`
   padding: ${px(17)} ${px(12)} ${px(17)} ${px(13)};
   border: ${px(1)} solid #000000;
   color: #000000;
+  height: ${px(60)};
 `;
 
 export const StyledButtonContainer = styled.div`
@@ -53,6 +57,7 @@ export const StyledButtonContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: ${px(19)};
+/*   height: ${px(60)}, */
 `;
 
 export const StyledHeaderContainer = styled.div`

@@ -101,7 +101,7 @@ export const Footer = () => {
           </p>
         </div>
         <div className='footer__bottom-links'>
-          <a href='/'>Privacy</a>
+          <a href='/privacy'>Privacy</a>
           <a href='/'>Cookies</a>
           <a href='/'>Terms and conditions</a>
           <a href='/'>RSS News</a>

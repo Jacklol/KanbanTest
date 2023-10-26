@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
+import { Input } from '../../components';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
@@ -87,9 +88,14 @@ export const RegistrationPage = () => {
   return (
     <div className='global-container'>
       <main>
-        <S.StyledContainer>
+        <div
+          style={{
+            padding: `${px(19)} ${px(15)} ${px(0)} ${px(15)}`,
+          }}
+          className='home-add-popup-container'
+        >
           <div>
-            <S.StyledIconWrap>
+            <div className='flex justify-end'>
               <Icon
                 type={TypesIcon.CLOSE}
                 viewBox='0 0 17 17'
@@ -97,8 +103,13 @@ export const RegistrationPage = () => {
                 height={px(17)}
                 onClick={handleClose}
               />
-            </S.StyledIconWrap>
-            <S.StyledHeaderContainer>
+            </div>
+            <div
+              style={{
+                margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
+              }}
+              className='flex justify-center items-center'
+            >
               <Icon
                 type={TypesIcon.HUMAN}
                 viewBox='0 0 40 40'
@@ -106,36 +117,52 @@ export const RegistrationPage = () => {
                 height={px(40)}
                 fill={colors.black}
               />
-              <S.StyledText className='text-center'>Регистрация</S.StyledText>
-            </S.StyledHeaderContainer>
-            <S.StyledInput
-              className={`${!isValidPhone && 'error'}`}
+              <p
+                style={{
+                  fontSize: px(32),
+                }}
+                className='text-center text-[#000000]  font-light'
+              >
+                Регистрация
+              </p>
+            </div>
+            <div className='reg'>
+            <Input             
+              className={`${!isValidPhone && 'error'} `}
               placeholder='Введите номер телефона...'
               onChange={handleChangePhone}
+              
               value={phone}
               disabled={isCode}
             />
             {!isCode && (
-              <S.StyledInput
+              <Input
                 placeholder='Введите имя, название...'
                 onChange={(e) => setName(e.target.value)}
                 value={name}
+             
               />
             )}
             {isCode && (
               <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
             )}
+            </div>
             {!isCode && (
+            <div style={{
+              marginBottom: px(24),
+              marginTop: px(15),
+            }}>
+
               <Checkbox
                 onChange={(e) => setIsChecked(e.target.checked)}
                 checked={isChecked}
                 isChecked={isChecked}
-                style={{
-                  marginBottom: px(20),
-                }}
+       
                 label='Согласие  на обработку данных'
-                onClick={navigatePrivacy}
+         
               />
+        
+            </div>
             )}
             <S.StyledButton
               type='submit'
@@ -163,7 +190,7 @@ export const RegistrationPage = () => {
               </S.StyledWrap>
             )}
           </div>
-        </S.StyledContainer>
+        </div>
       </main>
     </div>
   );

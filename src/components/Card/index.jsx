@@ -57,7 +57,7 @@ export const Card = ({
               </p>
             )}
           </div>
-          <div>
+          <S.StyledIconWrap >
             {blocked !== 'ACTIVE' ? (
               <S.StyledIcon
                 viewBox='0 0 68 68'
@@ -74,7 +74,7 @@ export const Card = ({
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt='card-pic'
             />
-          </div>
+          </S.StyledIconWrap>
 
           <div
             style={{
