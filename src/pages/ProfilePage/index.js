@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../../components/header';
-
 import { useNavigate } from 'react-router';
 import CustomAlert from '../../components/CustomAlert';
 import * as S from './styled';
@@ -63,7 +61,7 @@ export const ProfilePage = () => {
   return (
     <div className='global-container'>
       <Header
-        isAuth={isAuth}
+        isAuth={true}
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
         showFilter={showFilter}

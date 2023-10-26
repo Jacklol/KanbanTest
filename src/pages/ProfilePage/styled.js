@@ -21,6 +21,8 @@ export const StyledText = styled.p`
 export const StyledObjectItem = styled.div`
   position: relative;
   font-size: ${px(20)};
+  line-height: ${px(26)};
+  height: ${px(60)};
   font-weight: 400;
   width: 100%;
   padding: ${px(17)} ${px(18)};
