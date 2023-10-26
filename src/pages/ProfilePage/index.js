@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Header } from '../../components/header';
 
-import * as S from './styled';
-import { pinSelector, profileSelector } from '../../selectors/auth';
-import CustomAlert from '../../components/CustomAlert';
 import { useNavigate } from 'react-router';
+import CustomAlert from '../../components/CustomAlert';
+import * as S from './styled';
 
 export const ProfilePage = () => {
 
@@ -88,7 +86,7 @@ export const ProfilePage = () => {
 
           <S.StyledButtonContainer>
             <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
-              <S.StyledLink to='/login'>Войти</S.StyledLink>
+              <S.StyledLink to='/face-id'>Войти</S.StyledLink>
             </S.StyledButton>
 
             <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
