@@ -20,7 +20,7 @@ import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,6 +28,13 @@ const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const AuthPage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();

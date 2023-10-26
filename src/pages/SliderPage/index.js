@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import {
   default as sliderImage1,
@@ -73,6 +73,11 @@ export const SliderPage = () => {
     };
   }, [screenWidth, screenHeight, isVideoPlaying]);
 
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className='global-container'>

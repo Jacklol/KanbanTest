@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../../components/header';
 
 import * as S from './styled';
@@ -26,6 +26,12 @@ export const ProfilePage = () => {
       setIsAuth(true);
     }
   }, []);
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
