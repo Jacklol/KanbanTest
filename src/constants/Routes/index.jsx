@@ -15,6 +15,7 @@ export const routes = {
   openSoon: '/open-soon',
   filter: '/filter',
   sms:'/sms',
+  verifyFaceId:'verify-face-id',
 };
 
 

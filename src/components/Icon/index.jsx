@@ -37,7 +37,11 @@ import {ReactComponent as marker } from './icons/marker.svg'
 import {ReactComponent as deleteCode } from './icons/delete-code.svg'
 import {ReactComponent as video } from './icons/video.svg'
 import {ReactComponent as search } from './icons/search.svg'
+import {ReactComponent as changeKey } from './icons/change-key.svg'
+import {ReactComponent as key } from './icons/key.svg'
 import {ReactComponent as roundedReturn } from './icons/rounded-return.svg'
+import {ReactComponent as clock } from './icons/clock.svg'
+import {ReactComponent as bigBasket } from './icons/big-basket.svg'
 
 
 const sprite = {
@@ -77,6 +81,10 @@ const sprite = {
   [TypesIcon.VIDEO]:video,
   [TypesIcon.SEARCH]:search,
   [TypesIcon.ROUNDEDRETURN]:roundedReturn,
+  [TypesIcon.CHANGEKEY]:changeKey,
+  [TypesIcon.KEY]:key,
+  [TypesIcon.CLOCK]:clock,
+  [TypesIcon.BIGBASKET]:bigBasket,
 };
 
 export const Icon = (props) => {
