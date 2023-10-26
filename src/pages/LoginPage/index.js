@@ -38,8 +38,8 @@ export const LoginPage = () => {
 
   const handleSendNumber = async () => {
     try {
-      const { status } = await loginStart({ phone });
-
+      const { status, data } = await loginStart({ phone });
+      data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
       status === 201 && setIsSendPhone((prev) => !prev);
     } catch (error) {}
   };

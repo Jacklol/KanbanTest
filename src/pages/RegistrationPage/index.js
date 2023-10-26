@@ -38,6 +38,7 @@ export const RegistrationPage = () => {
   const handleReg = async () => {
     try {
       const { payload } = await dispatch(signUp({ phone, name }));
+      payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`);
       payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
     } catch (error) {}
   };

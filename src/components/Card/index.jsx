@@ -43,13 +43,14 @@ export const Card = ({
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
           onClick={handleClick}
         >
-          <div>
+          <div className='text-center'>
             {title && (
               <p
                 style={{
                   padding: `${px(20)} ${px(8)} ${px(31)} ${px(9)}`,
                   height: px(97),
                   lineHeight: px(20),
+                  textAlign: 'center'
                 }}
                 className={`font-bold opacity-100 line-clamp-2`}
               >
