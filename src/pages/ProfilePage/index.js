@@ -20,13 +20,15 @@ export const ProfilePage = () => {
 
   const navigate = useNavigate();
 
+  const { pathname } = useLocation();
+
   useEffect(() => {
     if (window.location.pathname.includes('/auth')) {
       setIsAuth(true);
     }
   }, []);
 
-  const { pathname } = useLocation();
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
