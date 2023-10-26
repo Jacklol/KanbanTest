@@ -1,9 +1,15 @@
 import { TypesIcon } from '@/types/TypesIcon';
 import * as S from './styled';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
+import { useEffect } from 'react';
 
 export const BlockedPage = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   const px = (size) =>
     size < 0
       ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`

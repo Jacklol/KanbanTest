@@ -4,6 +4,7 @@ import { Header } from "../../components/header";
 import * as S from "./styled";
 import ad1Image from "../../../src/assets/images/ad-1.png";
 import { StyledAddOfficeContainer } from "./styled";
+import { useLocation } from 'react-router-dom';
 
 export const UserProfile = () => {
   const [isAuth, setIsAuth] = useState(true);
@@ -11,6 +12,12 @@ export const UserProfile = () => {
   useEffect(() => {
     setIsAuth(window?.location?.pathname?.includes("/auth"));
   }, []);
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const MenuOptions = [
     { id: 1, name: "Личная информация", iconName: "PERSONALINFO" },

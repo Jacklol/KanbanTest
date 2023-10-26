@@ -2,8 +2,8 @@ import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import 'react-phone-input-2/lib/style.css';
+import { useLocation, useNavigate } from 'react-router-dom';
+import 'react-phone-input-2/lib/style.css'
 
 import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
@@ -75,6 +75,12 @@ export const LoginPage = () => {
 
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className='global-container'>

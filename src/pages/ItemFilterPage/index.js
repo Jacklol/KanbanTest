@@ -1,10 +1,15 @@
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
+import { useLocation } from 'react-router-dom';
 
 export const ItemFilterPage = () => {
   const {  selectedItem, setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen} = useContext(StateContext);
+  const { pathname } = useLocation();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <div className="global-container">
       <main>

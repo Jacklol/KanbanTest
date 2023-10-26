@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { SizesButton } from '../../constants/SizeButton';
@@ -104,6 +104,13 @@ export const FaceIdPage = () => {
 };
   handleSubmit() */
   console.log(code[code.length-1])
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <>
       <main>

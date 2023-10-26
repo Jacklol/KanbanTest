@@ -19,8 +19,8 @@ import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router';
+import { Link, useLocation } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { px } from '../../constants/Px';
 
@@ -29,6 +29,13 @@ const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const AuthPage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
