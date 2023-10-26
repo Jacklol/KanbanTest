@@ -203,16 +203,16 @@ export const FaceIdPage = () => {
                   <Icon
                     type={`${TypesIcon[item.value]}`}
                     viewBox="0 0 40 40"
-                    width={px(40)}
-                    height={px(40)}
+                    width={px(43)}
+                    height={px(43)}
                     onClick={()=>{navigate('/face-id')}}
                   />
                 ) : item?.isIcon && code?.length !== 0 ? (
                   <Icon
                     type={TypesIcon.DELETECODE}
                     viewBox="0 0 40 40"
-                    width={px(40)}
-                    height={px(40)}
+                    width={px(41)}
+                    height={px(41)}
                     onClick={()=>{setCode(code.slice(0, -1))}}
                   />
                 ) : (

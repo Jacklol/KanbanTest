@@ -52,7 +52,7 @@ export const StyledHeader = styled.p`
   font-weight: 300;
   color: #000000;
   font-size: ${px(42)};
-  line-height: ${px(55)};
+  line-height: ${px(32)};
   text-align: center;
 `;
 

@@ -19,6 +19,7 @@ import { OpenSoonPage } from './OpenSoonPage';
 import { FilterPage } from './FilterPage';
 import { SMSPage } from './SMSPage';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { DeleteAccountPage } from './deleteAccount';
 
 export const Router = () => (
   <StateProvider>
@@ -42,6 +43,7 @@ export const Router = () => (
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.sms} element={<SMSPage />} />
       <Route path={routes.verifyFaceId} element={<VerifyFaceIdPage />} />
+      <Route path={routes.deleteAccountPage} element={<DeleteAccountPage />} />
 
     </Routes>
   </StateProvider>

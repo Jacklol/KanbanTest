@@ -104,8 +104,8 @@ export const LoginPage = () => {
               <Icon
                 type={TypesIcon.HUMAN}
                 viewBox='0 0 40 40'
-                width={px(40)}
-                height={px(40)}
+                width={px(44.98)}
+                height={px(44.98)}
                 fill={colors.black}
               />
               <p
