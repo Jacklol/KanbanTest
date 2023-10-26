@@ -30,8 +30,6 @@ export const AuthPage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
 
-  const { pathname } = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
