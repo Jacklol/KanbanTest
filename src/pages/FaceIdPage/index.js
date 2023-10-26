@@ -187,7 +187,7 @@ export const FaceIdPage = () => {
                 }}
               >
                 {item?.isText ? (
-                  <S.StyledButtonWords>
+                  <S.StyledButtonWords    onClick={()=>{navigate('/login')}}>
                     {item.value.split(' ').map((item) => {
                       return <S.StyledText>{item}</S.StyledText>;
                     })}
