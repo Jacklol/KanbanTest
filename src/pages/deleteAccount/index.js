@@ -1,9 +1,22 @@
+import { useState } from 'react';
 import { Main } from '../../components';
+import CustomAlert from '../../components/CustomAlert';
 import { px } from '../../constants/Px';
 import { Button } from '@components';
+
 export const DeleteAccountPage = () => {
+   const [showAlert, setShowAlert] = useState(false)
+
+   const handleOpen=()=>{
+    setShowAlert(true)
+   }
+
+   const handleClose=()=>{
+    setShowAlert(!showAlert)
+   }
   return (
     <Main title='Удалить личный кабинет'>
+
       <p
         style={{
           fontSize: px(15),
@@ -26,9 +39,20 @@ export const DeleteAccountPage = () => {
         fontSize: px(20),
         lineHeight: px(26),
       }}
+      onClick={handleOpen}
        className='bg-[#FD0303] text-white   focus:outline-none focus:shadow-outline'>
         Удалить
       </button>
+
+      {showAlert && (
+            <CustomAlert
+              onClickButtonSubmit={handleClose}
+              onClickButtonClose={handleClose}
+              title={'Ваша страница удалена.Вы можете отменить операцию до: 06:00 26.07.22'}
+              buttonLeftText={'Отмена'}
+              buttonRightText={'Ок'}
+            />
+          )}
     </Main>
   );
 };

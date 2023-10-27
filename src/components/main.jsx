@@ -26,7 +26,7 @@ export const Main = ({ title, children, navigatePatch }) => {
           </div>
           <div
             style={{
-              padding: `${px(20)} ${px(16)} ${px(18)} ${px(15)}`,
+              padding: `${px(20)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             <p
