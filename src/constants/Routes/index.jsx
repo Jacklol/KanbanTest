@@ -16,7 +16,8 @@ export const routes = {
   filter: '/filter',
   sms:'/sms',
   verifyFaceId:'verify-face-id',
-  deleteAccountPage:'delete-account'
+  deleteAccountPage:'delete-account',
+  history:'history',
 };
 
 
