@@ -51,8 +51,8 @@ export const StyledRowDot = styled.div`
 export const StyledHeader = styled.p`
   font-weight: 300;
   color: #000000;
-  font-size: ${px(42)};
-  line-height: ${px(32)};
+  font-size: ${px(32)};
+  line-height: ${px(43)};
   text-align: center;
 `;
 

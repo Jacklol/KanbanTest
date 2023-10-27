@@ -16,6 +16,7 @@ export const StyledContainer = styled.div`
 `;
 
 export const StyledTitle = styled.h1`
+  font-weight: 300;
   margin-bottom: ${px(22)};
 `;
 
