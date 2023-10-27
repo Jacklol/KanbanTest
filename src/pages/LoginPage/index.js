@@ -2,12 +2,11 @@ import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
+import 'react-phone-input-2/lib/style.css';
 import { useLocation, useNavigate } from 'react-router-dom';
-import 'react-phone-input-2/lib/style.css'
 
 import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
-import PhoneInput from 'react-phone-input-2';
 
 export const LoginPage = () => {
   const navigate = useNavigate();

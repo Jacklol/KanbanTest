@@ -22,10 +22,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
+import { useDispatch } from 'react-redux';
+import { getProfile } from '../../actions/user/thunks';
+import { profile } from '../../api/auth/profile';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
+  const dispatch = useDispatch();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
@@ -139,10 +143,21 @@ export const HomePage = () => {
   }
 
   const { pathname } = useLocation();
-
+ 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const handleReg = async () => {
+    try {
+      const data = await profile()
+      console.log('payload', data)
+/*       payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`); */
+
+    } catch (error) {}
+  };
+
+  handleReg()
 
   return (
     <>

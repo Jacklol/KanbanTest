@@ -21,6 +21,7 @@ import { SMSPage } from './SMSPage';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DeleteAccountPage } from './DeleteAccount';
 import { History } from './History';
+import { Notification } from './Notification';
 
 
 export const Router = () => (
@@ -47,6 +48,7 @@ export const Router = () => (
       <Route path={routes.verifyFaceId} element={<VerifyFaceIdPage />} />
       <Route path={routes.deleteAccountPage} element={<DeleteAccountPage />} />
       <Route path={routes.history} element={<History />} />
+      <Route path={routes.notification} element={<Notification />} />
     </Routes>
   </StateProvider>
 );

@@ -6,7 +6,7 @@ export const profile = async () => {
     url: `profile`,
     method: 'GET',
   });
-
+  console.log('response', response)
   return response;
 };
 
