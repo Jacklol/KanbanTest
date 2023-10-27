@@ -20,46 +20,52 @@ const CustomAlert = ({
         <div
           className='bg-[white] flex justify-between flex-column h-auto'
           style={{
-            width: px(280),
+            width: px(290),
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <p
-            className='text-center font-[400]'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
-            }}
-          >
-            {title}
-          </p>
+          {title && (
+            <p
+              className='text-center font-[400]'
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
+              }}
+            >
+              {title}
+            </p>
+          )}
 
           <div className='flex'>
-            <button
-              className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                padding: ` 0 ${px(15)}`,
-                height: px(50),
-              }}
-              onClick={onClickButtonClose}
-            >
-              {buttonLeftText}
-            </button>
-            <button
-              className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                padding: ` 0 ${px(15)}`,
-                height: px(50),
-              }}
-              onClick={onClickButtonSubmit}
-            >
-              {buttonRightText}
-            </button>
+            {buttonLeftText && (
+              <button
+                className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  padding: ` 0 ${px(15)}`,
+                  height: px(50),
+                }}
+                onClick={onClickButtonClose}
+              >
+                {buttonLeftText}
+              </button>
+            )}
+            {buttonRightText && (
+              <button
+                className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  padding: ` 0 ${px(15)}`,
+                  height: px(50),
+                }}
+                onClick={onClickButtonSubmit}
+              >
+                {buttonRightText}
+              </button>
+            )}
           </div>
         </div>
       </div>
