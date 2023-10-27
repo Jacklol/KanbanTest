@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Main } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
 import { px } from '../../constants/Px';
-import { Button } from '@components';
 
 export const DeleteAccountPage = () => {
    const [showAlert, setShowAlert] = useState(false)

@@ -19,7 +19,8 @@ import { OpenSoonPage } from './OpenSoonPage';
 import { FilterPage } from './FilterPage';
 import { SMSPage } from './SMSPage';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { DeleteAccountPage } from './deleteAccount';
+import { DeleteAccountPage } from './DeleteAccount';
+
 
 export const Router = () => (
   <StateProvider>
