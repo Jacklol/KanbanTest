@@ -23,6 +23,7 @@ import { DeleteAccountPage } from './DeleteAccount';
 import { History } from './History';
 import { Notification } from './Notification';
 
+import ConfidentialInfoPage from './ConfigentialInfoPage';
 
 export const Router = () => (
   <StateProvider>
@@ -49,6 +50,8 @@ export const Router = () => (
       <Route path={routes.deleteAccountPage} element={<DeleteAccountPage />} />
       <Route path={routes.history} element={<History />} />
       <Route path={routes.notification} element={<Notification />} />
+      <Route path={routes.confidentialInfo} element={<ConfidentialInfoPage />} />
+
     </Routes>
   </StateProvider>
 );

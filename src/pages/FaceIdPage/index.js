@@ -117,7 +117,7 @@ export const FaceIdPage = () => {
         <S.StyledIconWrap onClick={handleClose}>
           <Icon
             type={TypesIcon.COLORBACK}
-            viewBox="0 0 11.6 19.76"
+            viewBox='0 0 11.6 19.76'
             width={px(11.6)}
             height={px(17)}
           />
@@ -180,46 +180,70 @@ export const FaceIdPage = () => {
           </S.StyledRowDot>
 
           <S.StyledKeyBoard>
-            {faceIdPageConstant.map((item) => (
-              <S.StyledButtonCastom
-                typeButton={TypesButton.NOCOLOR}
-                size={SizesButton.M}
-                type="submit"
-                formId="form-add-address"
-                key={item?.id}
-                position={item?.position}
-                id={item?.id === '10' ? 30 : ''}
-                onClick={() => {
-                  !item?.isText&&!item?.isIcon&& handleChangeCode(item?.value);
-                }}
-              >
-                {item?.isText ? (
-                  <S.StyledButtonWords    onClick={()=>{navigate('/login')}}>
-                    {item.value.split(' ').map((item) => {
-                      return <S.StyledText>{item}</S.StyledText>;
-                    })}
-                  </S.StyledButtonWords>
-                ) : item?.isIcon && code?.length === 0 ? (
-                  <Icon
-                    type={`${TypesIcon[item.value]}`}
-                    viewBox="0 0 40 40"
-                    width={px(43)}
-                    height={px(43)}
-                    onClick={()=>{navigate('/face-id')}}
-                  />
-                ) : item?.isIcon && code?.length !== 0 ? (
-                  <Icon
-                    type={TypesIcon.DELETECODE}
-                    viewBox="0 0 40 40"
-                    width={px(41)}
-                    height={px(41)}
-                    onClick={()=>{setCode(code.slice(0, -1))}}
-                  />
-                ) : (
-                  item.value
-                )}
-              </S.StyledButtonCastom>
-            ))}
+            {faceIdPageConstant.map((item) =>
+              10 > item.id && item.id !== '0' ? (
+                <S.StyledButtonCastom
+                  typeButton={TypesButton.NOCOLOR}
+                  type='submit'
+                  formId='form-add-address'
+                  key={item?.id}
+                  onClick={() => {
+                    !item?.isText && !item?.isIcon && handleChangeCode(item?.value);
+                  }}
+                >
+                  {item.value}
+                </S.StyledButtonCastom>
+              ) : (
+                <div >
+                  {item?.isText ? (
+                    <S.StyledButtonWords
+                      onClick={() => {
+                        navigate('/login');
+                      }}
+                    >
+                      {item.value.split(' ').map((item) => {
+                        return <S.StyledText>{item}</S.StyledText>;
+                      })}
+                    </S.StyledButtonWords>
+                  ) : item?.isIcon && code?.length === 0 ? (
+                    <Icon
+                      type={`${TypesIcon[item.value]}`}
+                      viewBox='0 0 40 40'
+                      width={px(43)}
+                      height={px(43)}
+                      style={{
+                        marginTop: `${px(16)}`,
+                      }}
+                      onClick={() => {
+                        navigate('/face-id');
+                      }}
+                    />
+                  ) : item?.isIcon && code?.length !== 0 ? (
+                    <Icon
+                      type={TypesIcon.DELETECODE}
+                      viewBox='0 0 40 40'
+                      width={px(41)}
+                      height={px(41)}
+                      style={{
+                        marginTop: `${px(17)}`,
+                      }}
+                      onClick={() => {
+                        setCode(code.slice(0, -1));
+                      }}
+                    />
+                  ) : (
+                    <div  style={{
+                      fontSize: `${px(42)}`,
+                      lineHeight: `${px(55)}`,
+                      paddingTop:`${px(8.5)}`,
+                      paddingLeft:`${px(50)}`,
+                      paddingRight:`${px(50)}`,
+                      fontWeight: 400,
+                    }}>{item.value}</div>
+                  )}
+                </div>
+              ),
+            )}
           </S.StyledKeyBoard>
         </S.StyledWrap>
       </main>
