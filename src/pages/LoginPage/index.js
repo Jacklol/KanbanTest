@@ -148,12 +148,19 @@ export const LoginPage = () => {
             </S.StyledButtonEntrance>
           )}
 
-          <S.StyledButtonContainer>
+
+
+          <div style={{
+            marginBottom:px(19),
+          }}
+          className='flex justify-between items-center'
+          
+          >
             <p>Нет аккаунта?</p>
             <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
               Регистрация
             </S.StyledButtonReg>
-          </S.StyledButtonContainer>
+          </div>
           {time > 0 ? (
             <S.StyledTimer>
               <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
@@ -162,11 +169,12 @@ export const LoginPage = () => {
               }`}</S.StyledTextTimer>
             </S.StyledTimer>
           ) : (
-            <S.StyledWrap>
+            <div className='flex justify-between'>
               <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
               <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
-            </S.StyledWrap>
+            </div>
           )}
+
         </S.StyledContainer>
       </main>
     </div>
