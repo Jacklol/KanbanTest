@@ -1,18 +1,7 @@
-import { useState } from 'react';
 import { Main } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
 import { px } from '../../constants/Px';
 
 export const History = () => {
-  const [showAlert, setShowAlert] = useState(false);
-
-  const handleOpen = () => {
-    setShowAlert(true);
-  };
-
-  const handleClose = () => {
-    setShowAlert(!showAlert);
-  };
   return (
     <Main title='История посещений'>
       <p
@@ -43,12 +32,12 @@ export const History = () => {
           <p
             style={{
               fontSize: px(15),
-              lineHeight: px(20),           
+              lineHeight: px(20),
             }}
             className='font-normal'
           >
-           {' 09.06.2021 17:16 | ID: 7579086'}
-          </p>          
+            {' 09.06.2021 17:16 | ID: 7579086'}
+          </p>
         </div>
       </div>
       <div
@@ -68,12 +57,12 @@ export const History = () => {
           <p
             style={{
               fontSize: px(15),
-              lineHeight: px(20),           
+              lineHeight: px(20),
             }}
             className='font-normal'
           >
-           {' 09.06.2021 17:16 | ID: 757944'}
-          </p>          
+            {' 09.06.2021 17:16 | ID: 757944'}
+          </p>
         </div>
       </div>
     </Main>

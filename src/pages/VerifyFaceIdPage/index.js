@@ -10,8 +10,8 @@ export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [phone, setPhone] = useState('');
-  const [name, setName] = useState('');
+  const [modal, setModal] = useState(false);
+
 
   const [toggle, setToggle] = useState(false);
 
@@ -23,8 +23,8 @@ export const VerifyFaceIdPage = () => {
 
   const handleReg = async () => {
     try {
-      const { payload } = await dispatch(signUp({ phone, name }));
-      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+/*       const { payload } = await dispatch(signUp({ phone, name }));
+      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
     } catch (error) {}
   };
 
@@ -49,7 +49,7 @@ export const VerifyFaceIdPage = () => {
       width: px(31.658),
       height: px(29.215),
       viewBox: '0 0 31.658 29.215',
-      navigatePatch: '/sms',
+      navigatePatch: 'sms',
     },
     {
       id: 3,
@@ -58,7 +58,7 @@ export const VerifyFaceIdPage = () => {
       width: px(20.761),
       height: px(27.868),
       viewBox: '0 0 20.761 27.868',
-      navigatePatch: '/sms',
+      navigatePatch: 'sms',
     },
     {
       id: 4,
@@ -67,7 +67,7 @@ export const VerifyFaceIdPage = () => {
       width: px(29.504),
       height: px(25.816),
       viewBox: '0 0 29.504 25.816',
-      navigatePatch: '/sms',
+      navigatePatch: 'history',
     },
   ];
 
@@ -117,13 +117,16 @@ export const VerifyFaceIdPage = () => {
         className='flex flex-col'
       >
         {arrayLinks.map((item) => (
-          <div key={item.id} className='flex items-center'>
+          <div
+            key={item.id}
+            className='flex items-center'
+            onClick={() => {
+              handleNavigate(item.navigatePatch);
+            }}
+          >
             <div
               style={{
                 width: px(48),
-              }}
-              onClick={() => {
-                handleNavigate(item.navigatePatch);
               }}
             >
               <Icon

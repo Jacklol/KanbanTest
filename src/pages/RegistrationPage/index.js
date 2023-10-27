@@ -53,7 +53,7 @@ export const RegistrationPage = () => {
     try {
       const { payload } = await dispatch(verify({ phone, code }));
 
-      payload?.status === 201 && navigate('/profile');
+      payload?.status === 201 && navigate('/user-profile');
     } catch (error) {}
   };
 

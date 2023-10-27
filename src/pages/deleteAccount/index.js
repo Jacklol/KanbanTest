@@ -2,9 +2,12 @@ import { useState } from 'react';
 import { Main } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
 import { px } from '../../constants/Px';
+import { useNavigate } from 'react-router';
 
 export const DeleteAccountPage = () => {
+  const navigate = useNavigate()
    const [showAlert, setShowAlert] = useState(false)
+   
 
    const handleOpen=()=>{
     setShowAlert(true)
@@ -12,6 +15,10 @@ export const DeleteAccountPage = () => {
 
    const handleClose=()=>{
     setShowAlert(!showAlert)
+   }
+
+   const handleNavigate = ()=>{
+    navigate('/')
    }
   return (
     <Main title='Удалить личный кабинет'>
@@ -45,7 +52,7 @@ export const DeleteAccountPage = () => {
 
       {showAlert && (
             <CustomAlert
-              onClickButtonSubmit={handleClose}
+              onClickButtonSubmit={handleNavigate}
               onClickButtonClose={handleClose}
               title={'Ваша страница удалена.Вы можете отменить операцию до: 06:00 26.07.22'}
               buttonLeftText={'Отмена'}
