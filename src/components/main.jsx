@@ -3,15 +3,13 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 
-
-
 export const Main = ({ title, children, navigatePatch }) => {
   const navigete = useNavigate();
 
   const handleNavigateBack = () => {
     navigete(navigatePatch || -1);
   };
-  
+
   return (
     <div className='global-container'>
       <main>
@@ -29,15 +27,17 @@ export const Main = ({ title, children, navigatePatch }) => {
               padding: `${px(20)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
-            <p
-              style={{
-                fontSize: px(32),
-                lineHeight: px(32),
-              }}
-              className=' text-[#000000]  font-light'
-            >
-              {title}
-            </p>
+            {title && (
+              <p
+                style={{
+                  fontSize: px(32),
+                  lineHeight: px(32),
+                }}
+                className=' text-[#000000]  font-light'
+              >
+                {title}
+              </p>
+            )}
 
             {children}
           </div>
