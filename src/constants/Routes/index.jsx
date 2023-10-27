@@ -15,6 +15,7 @@ export const routes = {
   openSoon: '/open-soon',
   filter: '/filter',
   sms:'/sms',
+  confidentialInfo:'confidential-info'
 };
 
 
