@@ -8,6 +8,7 @@ import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import * as S from './styled';
 import { authCode, profile } from '../../api/auth';
+import { faceIdPageConstant } from '../../constants/Component';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -31,20 +32,6 @@ export const FaceIdPage = () => {
     }
   }, []);
 
-  const faceIdPageConstant = [
-    { id: '1', value: '1', isIcon: false, position: 'left' },
-    { id: '2', value: '2', isIcon: false, position: 'center' },
-    { id: '3', value: '3', isIcon: false, position: 'right' },
-    { id: '4', value: '4', isIcon: false, position: 'left' },
-    { id: '5', value: '5', isIcon: false, position: 'center' },
-    { id: '6', value: '6', isIcon: false, position: 'right' },
-    { id: '7', value: '7', isIcon: false, position: 'left' },
-    { id: '8', value: '8', isIcon: false, position: 'center' },
-    { id: '9', value: '9', isIcon: false, position: 'right' },
-    { id: '10', value: 'Не могу войти', isIcon: false, isText: true, position: 'left' },
-    { id: '0', value: '0', isIcon: false, position: 'center' },
-    { id: '12', value: 'TOUCHID', isIcon: true, position: 'right' },
-  ];
 
   const handleChangeCode = (value) => {
     if (code?.length < 4) {

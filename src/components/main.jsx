@@ -33,7 +33,7 @@ export const Main = ({ title, children, navigatePatch }) => {
                   fontSize: px(32),
                   lineHeight: px(32),
                 }}
-                className='line-clamp-1 text-[#000000]  font-light'
+                className='line-clamp-2 text-[#000000]  font-light'
               >
                 {title}
               </p>
