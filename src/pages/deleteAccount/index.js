@@ -20,6 +20,7 @@ export const DeleteAccountPage = () => {
    const handleNavigate = ()=>{
     navigate('/')
    }
+   console.log('')
   return (
     <Main title='Удалить личный кабинет'>
 
