@@ -4,7 +4,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { signUp, verify } from '../../actions/auth';
+import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
 import { Input } from '../../components';
@@ -38,8 +38,15 @@ export const RegistrationPage = () => {
   const handleReg = async () => {
     try {
       const { payload } = await dispatch(signUp({ phone, name }));
-      payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`);
-      payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
+      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+
+      if (payload?.statusCode === 403) {
+        const { payload } = await dispatch(signUpCodeRefresh({ phone }));
+        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+        payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
+      } else {
+        payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
+      }
     } catch (error) {}
   };
 
@@ -92,8 +99,8 @@ export const RegistrationPage = () => {
         <div
           style={{
             padding: `${px(19)} ${px(15)} ${px(72)} ${px(15)}`,
-            maxWidth:px(768),
-            minHeight:'100vh',
+            maxWidth: px(768),
+            minHeight: '100vh',
           }}
           className='w-full h-auto '
         >
@@ -130,42 +137,38 @@ export const RegistrationPage = () => {
               </p>
             </div>
             <div className='reg'>
-            <Input             
-              className={`${!isValidPhone && 'error'} `}
-              placeholder='Введите номер телефона...'
-              onChange={handleChangePhone}
-              
-              value={phone}
-              disabled={isCode}
-            />
-            {!isCode && (
               <Input
-                placeholder='Введите имя, название...'
-                onChange={(e) => setName(e.target.value)}
-                value={name}
-             
+                className={`${!isValidPhone && 'error'} `}
+                placeholder='Введите номер телефона...'
+                onChange={handleChangePhone}
+                value={phone}
+                disabled={isCode}
               />
-            )}
-            {isCode && (
-              <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
-            )}
+              {!isCode && (
+                <Input
+                  placeholder='Введите имя, название...'
+                  onChange={(e) => setName(e.target.value)}
+                  value={name}
+                />
+              )}
+              {isCode && (
+                <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+              )}
             </div>
             {!isCode && (
-            <div style={{
-              marginBottom: px(24),
-              marginTop: px(15),
-            }}>
-
-              <Checkbox
-                onChange={(e) => setIsChecked(e.target.checked)}
-                checked={isChecked}
-                isChecked={isChecked}
-       
-                label='Согласие  на обработку данных'
-         
-              />
-        
-            </div>
+              <div
+                style={{
+                  marginBottom: px(24),
+                  marginTop: px(15),
+                }}
+              >
+                <Checkbox
+                  onChange={(e) => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  isChecked={isChecked}
+                  label='Согласие  на обработку данных'
+                />
+              </div>
             )}
             <S.StyledButton
               type='submit'

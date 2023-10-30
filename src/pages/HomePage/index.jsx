@@ -151,7 +151,7 @@ export const HomePage = () => {
   const handleReg = async () => {
     try {
       const data = await profile()
-      console.log('payload', data)
+
 /*       payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`); */
 
     } catch (error) {}
