@@ -10,8 +10,6 @@ export const ConfidentialInfoPage = () => {
         <div className='max-w-[768px] relative w-full flex flex-column bg-white'>
         <StyledInput />
           <StyledInput />
-
-
         </div>
       </main>
     </>
