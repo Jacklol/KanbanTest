@@ -22,4 +22,5 @@ export const routes = {
   notification: '/notification',
   changeCode: '/change-code',
   settingsProfile: '/settings-profile',
+  changePhone: '/change-phone',
 };

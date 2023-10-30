@@ -40,7 +40,7 @@ export const VerifyFaceIdPage = () => {
       width: px(28.492),
       height: px(28.492),
       viewBox: '0 0 28.492 28.492',
-      navigatePatch: '/sms',
+      navigatePatch: 'change-phone',
     },
     {
       id: 2,
