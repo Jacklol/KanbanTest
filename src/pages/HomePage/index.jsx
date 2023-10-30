@@ -23,7 +23,7 @@ import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { profile } from '../../actions/auth';
+import { getProfile } from '../../actions/profile';
 
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -149,7 +149,7 @@ export const HomePage = () => {
   }, [pathname]);
 
   useEffect(() => {
-   dispatch(profile())
+   dispatch(getProfile())
   }, []);
 
   return (

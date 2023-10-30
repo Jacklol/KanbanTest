@@ -1,8 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createRequest } from '@/helpers/api/createRequest';
-import * as authApi from '@/api/auth';
+import * as authApi from '@/api/profile';
 
-export const EMAIL_END = 'auth/loginEnd';
+export const EMAIL_END = 'profile/loginEnd';
 
 export const emailEnd = createAsyncThunk(
     EMAIL_END,

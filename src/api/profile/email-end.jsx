@@ -1,6 +1,6 @@
 import { request } from '@/helpers/api/request';
 
-export const emailStart = async ({
+export const emailEnd = async ({
   email,
   code
 }) => {

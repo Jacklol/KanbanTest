@@ -1,6 +1,6 @@
 import { request } from '@/helpers/api/request';
 
-export const profile = async () => {
+export const getProfile = async () => {
 
   const response =   await request({
     url: `profile`,

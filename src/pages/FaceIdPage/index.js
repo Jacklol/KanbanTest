@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { authCode } from '../../api/auth';
 import { Icon } from '../../components/Icon';
+import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import * as S from './styled';
-import { authCode, profile } from '../../api/auth';
-import { faceIdPageConstant } from '../../constants/Component';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -52,7 +51,7 @@ export const FaceIdPage = () => {
   const handleProfile = async (e) => {
     try {
       e.preventDefault();
-      const response = profile();
+    
   
     } catch (error) {}
   };

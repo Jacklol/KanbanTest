@@ -1,4 +1,5 @@
 
-export { profile } from './profile';
+export { getProfile } from './get-profile';
 export { emailStart } from './email-start';
+export { emailEnd } from './email-end';
 
