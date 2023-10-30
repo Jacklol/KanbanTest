@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { Header } from '../../components/header';
-import * as S from './styled';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ad1Image from '../../../src/assets/images/ad-1.png';
-import { StyledAddOfficeContainer } from './styled';
-import { useLocation } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
+import { Header } from '../../components/header';
+import { px } from '../../constants/Px';
 
 export const UserProfile = () => {
-  const [isAuth, setIsAuth] = useState(true);
-
-  useEffect(() => {
-    setIsAuth(window?.location?.pathname?.includes('/auth'));
-  }, []);
+  const navigate = useNavigate()
 
   const { pathname } = useLocation();
 
@@ -28,7 +22,7 @@ export const UserProfile = () => {
       width: 22.47,
       height: 25.56,
       viewBox: '0 0 22.466 25.561',
-      link: '', 
+      link: 'settings-profile', 
     },
     {
       id: 2,
@@ -37,7 +31,7 @@ export const UserProfile = () => {
       width: 26.13,
       height: 30.07,
       viewBox: '0 0 26.128 30.074',
-      
+      link: 'verify-face-id', 
     },
     {
       id: 3,
@@ -46,6 +40,7 @@ export const UserProfile = () => {
       width: 22.97,
       height: 27.56,
       viewBox: "0 0 22.968 27.562",
+      link: 'user-profile', 
     },
     {
       id: 4,
@@ -54,6 +49,7 @@ export const UserProfile = () => {
       width: 28.47,
       height: 28.47,
       viewBox: '0 0 28.474 28.474',
+      link: 'settings-profile', 
     },
     {
       id: 5,
@@ -62,6 +58,7 @@ export const UserProfile = () => {
       width: 29.12,
       height: 23.08,
       viewBox: '0 0 29.117 23.077',
+      link: 'user-profile', 
     },
     {
       id: 6,
@@ -70,6 +67,7 @@ export const UserProfile = () => {
       width: 26.58,
       height: 28.74,
       viewBox: '0 0 27.58 29.737',
+      link: 'user-profile', 
     },
     {
       id: 7,
@@ -78,6 +76,7 @@ export const UserProfile = () => {
       width: 27.15,
       height: 27.15,
       viewBox: '0 0 27.145 27.145',
+      link: 'user-profile', 
     },
     {
       id: 8,
@@ -86,6 +85,7 @@ export const UserProfile = () => {
       width: 25.83,
       height: 25.83,
       viewBox: '0 0 25.827 25.827',
+      link: 'user-profile', 
     },
     {
       id: 9,
@@ -94,6 +94,7 @@ export const UserProfile = () => {
       width: 27.41,
       height: 19.17,
       viewBox: '0 0 27.41 19.172',
+      link: 'user-profile', 
     },
     {
       id: 10,
@@ -102,6 +103,7 @@ export const UserProfile = () => {
       width: 23.19,
       height: 23.19,
       viewBox: '0 0 23.188 23.188',
+      link: 'user-profile', 
     },
     {
       id: 11,
@@ -110,6 +112,7 @@ export const UserProfile = () => {
       width: 24.96,
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
+      link: 'user-profile', 
     },
     {
       id: 12,
@@ -118,6 +121,7 @@ export const UserProfile = () => {
       width: 24.96,
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
+      link: 'user-profile', 
     },
     {
       id: 13,
@@ -126,6 +130,7 @@ export const UserProfile = () => {
       width: 27.27,
       height: 27.37,
       viewBox: '0 0 27.269 27.372',
+      link: 'user-profile', 
     },
     {
       id: 14,
@@ -134,6 +139,7 @@ export const UserProfile = () => {
       width: 25.68,
       height: 23.53,
       viewBox: "0 0 25.683 23.53",
+      link: 'user-profile', 
     },
     {
       id: 15,
@@ -142,6 +148,7 @@ export const UserProfile = () => {
       width: 21,
       height: 28,
       viewBox: '0 0 21 28',
+      link: 'user-profile', 
     },
     {
       id: 16,
@@ -150,6 +157,7 @@ export const UserProfile = () => {
       width: 28.98,
       height: 26.08,
       viewBox: '0 0 30.48 27.582',
+      link: 'user-profile', 
     },
     {
       id: 17,
@@ -158,6 +166,7 @@ export const UserProfile = () => {
       width: 20.5,
       height: 25.23,
       viewBox: '0 0 20.5 25.231',
+      link: 'delete-account', 
     },
   ];
 
@@ -167,10 +176,12 @@ export const UserProfile = () => {
     { id: 3, name: 'Туры. Гиды', isPadding: true },
     { id: 4, name: 'Соревнования. Турниры', isPadding: false },
   ];
-  const px = (size) =>
-    size < 0
-      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
-      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
+  const navigeRoute = (link)=>{
+    navigate(`/${link}`)
+  }
+
+
   return (
     <div className='h-[100vh]'>
       <Header isAuth={true} />
@@ -193,14 +204,14 @@ export const UserProfile = () => {
                 paddingBottom: `${px(25)}`,
               }}
               key={item.id}
+              onClick={()=>navigeRoute(item?.link)}
             >
               {item?.iconName && (
                 <div
                   style={{
                     width: `${px(48)}`,
                   }}
-                >
-                  {' '}
+                >              
                   <Icon
                     width={px(item.width)}
                     height={px(item.height)}
@@ -210,7 +221,7 @@ export const UserProfile = () => {
                 </div>
               )}
               <h1
-                className='font-[400] '
+                className='font-normal'
                 style={{
                   fontSize: `${px(20)}`,
                   lineHeight: `${px(26)}`,
