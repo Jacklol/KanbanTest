@@ -24,6 +24,7 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
 import { getProfile } from '../../actions/profile';
+import { loginBiometric, loginChallenge, signupBiometric } from '../../actions/auth/thunks';
 
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -150,6 +151,7 @@ export const HomePage = () => {
 
   useEffect(() => {
    dispatch(getProfile())
+
   }, []);
 
   return (
