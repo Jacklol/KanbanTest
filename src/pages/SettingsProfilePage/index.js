@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Main } from '../../components';
 import StyledInput from '../../components/styled-input';
 import { px } from '../../constants/Px';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const SettingsProfilePage = () => {
   const values = {
@@ -12,10 +14,21 @@ export const SettingsProfilePage = () => {
     country: ' Беларусь',
     city: 'Минск',
   };
+  const valuesPassport = {
+    name: '',
+    surname: 'Прушак',
+    phone: '+375292222273',
+    email: 'ogmprushak@mail.ru',
+    country: ' Беларусь',
+    city: 'Минск',
+  };
+  
   const [inputs, setInputs] = useState(values);
+  const [inputsPassport, setiInputsPassport] = useState(valuesPassport);
 
-  const arrayTitles = ['Имя', 'Фамилия', 'Телефон (логин)', 'Почта электронная', 'Страна', 'Город'];
-  const arrayPlacegolders = [
+  const titlesPerson = ['Имя', 'Фамилия', 'Телефон (логин)', 'Почта электронная', 'Страна', 'Город'];
+  const titlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Почта электронная', 'Страна', 'Город'];
+  const placeholdersPerson = [
     'Введите имя…',
     'Введите фамилию…',
     'Введите телефон…',
@@ -30,7 +43,7 @@ export const SettingsProfilePage = () => {
       [key]: value,
     }));
   };
-  const valuePairs = Object.entries(values); // [['login', '2222'], ['pass', '2111'], ['name', '3323']]
+  const valuesPerson = Object.entries(values);
   return (
     <Main title='Личная информация'>
       <p
@@ -48,48 +61,82 @@ export const SettingsProfilePage = () => {
         style={{
           marginTop: px(27),
         }}
-        className='flex col'
+        className='flex col '
       >
-        <div
-          style={{
-            gap: px(10),
-          }}
+        <div 
           className='min-w-full'
         >
-          {valuePairs.map(([key, value], index) => (
+          {valuesPerson.map(([key, value], index) => (
             <StyledInput
               key={key}
-              title={arrayTitles[index]}
-              placeholder={arrayPlacegolders[index]}
+              title={titlesPerson[index]}
+              placeholder={placeholdersPerson[index]}
               value={inputs[key] || ''}
               onChange={(e) => handleInputChange(key, e.target.value)}
               isMarginBottom
             />
           ))}
         </div>
-    
       </div>
       <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            paddingTop: px(21),
-          }}
-        >
-          Документы. Паспорт
-        </p>
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          paddingTop: px(21),
+        }}
+      >
+        Документы. Паспорт
+      </p>
+      <p
+        style={{
+          fontSize: px(15),
+          lineHeight: px(20),
+          paddingBottom: px(29),
+        }}
+      >
+        Для сложных бронирований и аренды
+      </p>
+      <div
+        className='flex min-w-full items-center'
+        style={{
+          gap: px(21),
+          paddingBottom: px(23),
+        }}
+      >
+        <Icon
+          type={TypesIcon.PASSPORT}
+          viewBox='0 0 26.116 34.821'
+          width={px(26.116)}
+          height={px(34.821)}
+        />
         <p
           style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-            paddingBottom: px(29),
+            fontSize: px(20),
+            lineHeight: px(26),         
           }}
         >
-          Для сложных бронирований и аренды
+          Паспорт
         </p>
-        <div className='flex min-w-full' style={{
-          gap: px(10)
-        }}></div>
+      </div>
+      <div      
+        className='flex col '
+      >
+        <div 
+          className='min-w-full'
+        >
+          {valuesPerson.map(([key, value], index) => (
+            <StyledInput
+              key={key}
+              title={titlesPerson[index]}
+              placeholder={placeholdersPerson[index]}
+              value={inputs[key] || ''}
+              onChange={(e) => handleInputChange(key, e.target.value)}
+              isMarginBottom
+            />
+          ))}
+        </div>
+      </div>
+      
     </Main>
   );
 };
