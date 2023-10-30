@@ -15,19 +15,18 @@ export const SettingsProfilePage = () => {
     city: 'Минск',
   };
   const valuesPassport = {
-    name: '',
-    surname: 'Прушак',
-    phone: '+375292222273',
-    email: 'ogmprushak@mail.ru',
-    country: ' Беларусь',
-    city: 'Минск',
+    number: '',
+    issued: '',
+    data: '',
+    code: '',
+    
   };
   
   const [inputs, setInputs] = useState(values);
   const [inputsPassport, setiInputsPassport] = useState(valuesPassport);
 
   const titlesPerson = ['Имя', 'Фамилия', 'Телефон (логин)', 'Почта электронная', 'Страна', 'Город'];
-  const titlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Почта электронная', 'Страна', 'Город'];
+  const titlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Код подразделения'];
   const placeholdersPerson = [
     'Введите имя…',
     'Введите фамилию…',
@@ -43,7 +42,15 @@ export const SettingsProfilePage = () => {
       [key]: value,
     }));
   };
+
+  const handleInputPassportChange = (key, value) => {
+    setiInputsPassport((prevInputs) => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+  };
   const valuesPerson = Object.entries(values);
+  const valuesPassportEntries = Object.entries(valuesPassport);
   return (
     <Main title='Личная информация'>
       <p
@@ -61,7 +68,7 @@ export const SettingsProfilePage = () => {
         style={{
           marginTop: px(27),
         }}
-        className='flex col '
+        className='flex flex-col'
       >
         <div 
           className='min-w-full'
@@ -119,23 +126,56 @@ export const SettingsProfilePage = () => {
         </p>
       </div>
       <div      
-        className='flex col '
+        className='flex flex-col'
       >
         <div 
           className='min-w-full'
         >
-          {valuesPerson.map(([key, value], index) => (
+          {valuesPassportEntries.map(([key, value], index) => (
             <StyledInput
               key={key}
-              title={titlesPerson[index]}
+              title={titlesPassport[index]}
               placeholder={placeholdersPerson[index]}
-              value={inputs[key] || ''}
-              onChange={(e) => handleInputChange(key, e.target.value)}
+              value={inputsPassport[key] || ''}
+              onChange={(e) => handleInputPassportChange(key, e.target.value)}
               isMarginBottom
             />
           ))}
         </div>
       </div>
+      <p style={{
+            fontSize: px(20),
+            lineHeight: px(26),         
+          }} className='opacity-50 text-center'>Копия первого разворота</p>
+
+      <div
+        className='flex min-w-full items-center'
+        style={{
+          gap: px(27),
+          paddingBottom: px(30),
+          paddingTop: px(27),
+        }}
+      >
+        <Icon
+          type={TypesIcon.DOCUMENT}
+          viewBox='0 0 20.819 27.331'
+          width={px(20.819)}
+          height={px(27.331)}
+        />
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),   
+      
+          }}
+        >
+         Документы
+        </p>
+      </div>
+      <p style={{
+            fontSize: px(20),
+            lineHeight: px(26),         
+          }} className='opacity-50 text-center'>Лицензии. Права. Прочее…</p>
       
     </Main>
   );

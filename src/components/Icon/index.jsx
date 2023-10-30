@@ -43,6 +43,7 @@ import {ReactComponent as roundedReturn } from './icons/rounded-return.svg'
 import {ReactComponent as clock } from './icons/clock.svg'
 import {ReactComponent as bigBasket } from './icons/big-basket.svg'
 import {ReactComponent as passport } from './icons/passport.svg'
+import {ReactComponent as document } from './icons/document.svg'
 
 
 const sprite = {
@@ -87,6 +88,7 @@ const sprite = {
   [TypesIcon.CLOCK]:clock,
   [TypesIcon.BIGBASKET]:bigBasket,
   [TypesIcon.PASSPORT]:passport,
+  [TypesIcon.DOCUMENT]:document,
 };
 
 export const Icon = (props) => {
