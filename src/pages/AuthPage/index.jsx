@@ -281,7 +281,7 @@ export const AuthPage = () => {
                 >
                   <Button
                     style={{
-                      marginTop: px(20),                    
+                      marginTop: px(10),                    
                     }}
                     className='home__show-all-button'
                     onClick={() => setShowAllEventsCards(true)}
