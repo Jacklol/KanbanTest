@@ -18,7 +18,7 @@ export const ChangeCodePage = () => {
     }
   };
 
-  console.log(code[code.length - 1]);
+
 
   const { pathname } = useLocation();
 

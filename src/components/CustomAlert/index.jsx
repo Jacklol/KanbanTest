@@ -7,6 +7,7 @@ const CustomAlert = ({
   onClickButtonClose,
   buttonLeftText,
   buttonRightText,
+  single
 }) => {
   return (
     <>
@@ -54,7 +55,7 @@ const CustomAlert = ({
             )}
             {buttonRightText && (
               <button
-                className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
+                className={`w-full ${single && 'text-[#0A84FE]'}  border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer`}
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),

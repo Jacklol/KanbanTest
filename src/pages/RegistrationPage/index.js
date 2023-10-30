@@ -8,12 +8,14 @@ import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
 import * as S from './styled';
 import { Input } from '../../components';
+import CustomAlert from '../../components/CustomAlert';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState('');
+  const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
@@ -60,7 +62,7 @@ export const RegistrationPage = () => {
     try {
       const { payload } = await dispatch(verify({ phone, code }));
 
-      payload?.status === 201 && navigate('/user-profile');
+      payload?.status === 201 && setShowAlert(true);
     } catch (error) {}
   };
 
@@ -68,9 +70,6 @@ export const RegistrationPage = () => {
     navigate('/');
   };
 
-  const navigatePrivacy = () => {
-    isChecked && navigate('/privacy');
-  };
 
   const navigateSms = () => {
     navigate('/sms');
@@ -92,6 +91,19 @@ export const RegistrationPage = () => {
 
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
+
+  const onClickButtonSubmit = ()=> {
+    setShowAlert(false);
+    navigate('/user-profile');
+  }
+
+  useEffect(() => {
+    showAlert
+      ? document.body.classList.add("overflow-hidden")
+      : document.body.classList.remove("overflow-hidden");
+
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [showAlert]);
 
   return (
     <div className='global-container'>
@@ -196,6 +208,15 @@ export const RegistrationPage = () => {
               </S.StyledWrap>
             )}
           </div>
+          {showAlert && (
+            <CustomAlert
+              onClickButtonSubmit={onClickButtonSubmit}
+              single
+              title={'Регистрация прошла успешно.'}
+   
+            buttonRightText={'Ок'}
+            />
+          )}
         </div>
       </main>
     </div>

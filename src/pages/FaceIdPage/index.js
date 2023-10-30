@@ -13,7 +13,7 @@ import { faceIdPageConstant } from '../../constants/Component';
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
-  console.log('code', code);
+
   const navigate = useNavigate();
 
   const [greeting, setGreeting] = useState('');
@@ -53,7 +53,7 @@ export const FaceIdPage = () => {
     try {
       e.preventDefault();
       const response = profile();
-      console.log('response', response);
+  
     } catch (error) {}
   };
 
@@ -90,7 +90,7 @@ export const FaceIdPage = () => {
     });
 };
   handleSubmit() */
-  console.log(code[code.length-1])
+
 
   const { pathname } = useLocation();
 
