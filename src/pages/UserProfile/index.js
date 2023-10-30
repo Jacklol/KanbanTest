@@ -28,6 +28,7 @@ export const UserProfile = () => {
       width: 22.47,
       height: 25.56,
       viewBox: '0 0 22.466 25.561',
+      link: '', 
     },
     {
       id: 2,
@@ -36,6 +37,7 @@ export const UserProfile = () => {
       width: 26.13,
       height: 30.07,
       viewBox: '0 0 26.128 30.074',
+      
     },
     {
       id: 3,

@@ -23,8 +23,8 @@ import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { getProfile } from '../../actions/user/thunks';
-import { profile } from '../../api/auth/profile';
+import { profile } from '../../actions/auth';
+
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -148,16 +148,9 @@ export const HomePage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const handleReg = async () => {
-    try {
-      const data = await profile()
-
-/*       payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`); */
-
-    } catch (error) {}
-  };
-
-  handleReg()
+  useEffect(() => {
+   dispatch(profile())
+  }, []);
 
   return (
     <>
