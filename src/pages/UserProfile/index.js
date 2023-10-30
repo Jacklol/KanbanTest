@@ -45,7 +45,7 @@ export const UserProfile = () => {
       iconName: 'NOTIFICATION',
       width: 22.97,
       height: 27.56,
-      viewBox: '"0 0 22.968 27.562"',
+      viewBox: "0 0 22.968 27.562",
     },
     {
       id: 4,
@@ -133,7 +133,7 @@ export const UserProfile = () => {
       iconName: 'MOBILE',
       width: 25.68,
       height: 23.53,
-      viewBox: '"0 0 25.683 23.53"',
+      viewBox: "0 0 25.683 23.53",
     },
     {
       id: 15,

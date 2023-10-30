@@ -23,6 +23,7 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
 
         setSelectedOptions(newOptions)
     }
+    console.log('selectedOptions',selectedOptions)
 
     return (
         <>
