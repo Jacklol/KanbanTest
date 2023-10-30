@@ -13,16 +13,24 @@ import { SliderPage } from './SliderPage';
 import { PrivacyPage } from './PrivacyPage';
 import { UserAccount } from './UserAccount';
 import { StateProvider } from '../components';
-import {  PreferencesPage } from './PreferencesPage';
+import { PreferencesPage } from './PreferencesPage';
 import { ItemFilterPage } from './ItemFilterPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { FilterPage } from './FilterPage';
 import { SMSPage } from './SMSPage';
+import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { DeleteAccountPage } from './DeleteAccount';
+import { History } from './History';
+import { Notification } from './Notification';
+import ConfidentialInfoPage from './ConfigentialInfoPage';
+import { ChangeCodePage } from './ChangeCodePage';
+import { SettingsProfilePage } from './SettingsProfilePage';
+
 
 export const Router = () => (
   <StateProvider>
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path='/' element={<HomePage />} />
       <Route path={routes.profile} element={<ProfilePage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.blocked} element={<BlockedPage />} />
@@ -40,7 +48,13 @@ export const Router = () => (
       <Route path={routes.openSoon} element={<OpenSoonPage />} />
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.sms} element={<SMSPage />} />
-
+      <Route path={routes.verifyFaceId} element={<VerifyFaceIdPage />} />
+      <Route path={routes.deleteAccountPage} element={<DeleteAccountPage />} />
+      <Route path={routes.history} element={<History />} />
+      <Route path={routes.notification} element={<Notification />} />
+      <Route path={routes.confidentialInfo} element={<ConfidentialInfoPage />} />
+      <Route path={routes.changeCode} element={<ChangeCodePage />} />
+      <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
     </Routes>
   </StateProvider>
 );

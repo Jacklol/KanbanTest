@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { SizesButton } from '../../constants/SizeButton';
@@ -8,11 +8,12 @@ import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import * as S from './styled';
 import { authCode, profile } from '../../api/auth';
+import { faceIdPageConstant } from '../../constants/Component';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
-  console.log('code', code);
+
   const navigate = useNavigate();
 
   const [greeting, setGreeting] = useState('');
@@ -31,20 +32,6 @@ export const FaceIdPage = () => {
     }
   }, []);
 
-  const faceIdPageConstant = [
-    { id: '1', value: '1', isIcon: false, position: 'left' },
-    { id: '2', value: '2', isIcon: false, position: 'center' },
-    { id: '3', value: '3', isIcon: false, position: 'right' },
-    { id: '4', value: '4', isIcon: false, position: 'left' },
-    { id: '5', value: '5', isIcon: false, position: 'center' },
-    { id: '6', value: '6', isIcon: false, position: 'right' },
-    { id: '7', value: '7', isIcon: false, position: 'left' },
-    { id: '8', value: '8', isIcon: false, position: 'center' },
-    { id: '9', value: '9', isIcon: false, position: 'right' },
-    { id: '10', value: 'Не могу войти', isIcon: false, isText: true, position: 'left' },
-    { id: '0', value: '0', isIcon: false, position: 'center' },
-    { id: '12', value: 'TOUCHID', isIcon: true, position: 'right' },
-  ];
 
   const handleChangeCode = (value) => {
     if (code?.length < 4) {
@@ -66,7 +53,7 @@ export const FaceIdPage = () => {
     try {
       e.preventDefault();
       const response = profile();
-      console.log('response', response);
+  
     } catch (error) {}
   };
 
@@ -103,14 +90,21 @@ export const FaceIdPage = () => {
     });
 };
   handleSubmit() */
-  console.log(code[code.length-1])
+
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <>
       <main>
         <S.StyledIconWrap onClick={handleClose}>
           <Icon
             type={TypesIcon.COLORBACK}
-            viewBox="0 0 11.6 19.76"
+            viewBox='0 0 11.6 19.76'
             width={px(11.6)}
             height={px(17)}
           />
@@ -173,46 +167,70 @@ export const FaceIdPage = () => {
           </S.StyledRowDot>
 
           <S.StyledKeyBoard>
-            {faceIdPageConstant.map((item) => (
-              <S.StyledButtonCastom
-                typeButton={TypesButton.NOCOLOR}
-                size={SizesButton.M}
-                type="submit"
-                formId="form-add-address"
-                key={item?.id}
-                position={item?.position}
-                id={item?.id === '10' ? 30 : ''}
-                onClick={() => {
-                  !item?.isText&&!item?.isIcon&& handleChangeCode(item?.value);
-                }}
-              >
-                {item?.isText ? (
-                  <S.StyledButtonWords>
-                    {item.value.split(' ').map((item) => {
-                      return <S.StyledText>{item}</S.StyledText>;
-                    })}
-                  </S.StyledButtonWords>
-                ) : item?.isIcon && code?.length === 0 ? (
-                  <Icon
-                    type={`${TypesIcon[item.value]}`}
-                    viewBox="0 0 40 40"
-                    width={px(40)}
-                    height={px(40)}
-                    onClick={()=>{navigate('/face-id')}}
-                  />
-                ) : item?.isIcon && code?.length !== 0 ? (
-                  <Icon
-                    type={TypesIcon.DELETECODE}
-                    viewBox="0 0 40 40"
-                    width={px(40)}
-                    height={px(40)}
-                    onClick={()=>{setCode(code.slice(0, -1))}}
-                  />
-                ) : (
-                  item.value
-                )}
-              </S.StyledButtonCastom>
-            ))}
+            {faceIdPageConstant.map((item) =>
+              10 > item.id && item.id !== '0' ? (
+                <S.StyledButtonCastom
+                  typeButton={TypesButton.NOCOLOR}
+                  type='submit'
+                  formId='form-add-address'
+                  key={item?.id}
+                  onClick={() => {
+                    !item?.isText && !item?.isIcon && handleChangeCode(item?.value);
+                  }}
+                >
+                  {item.value}
+                </S.StyledButtonCastom>
+              ) : (
+                <div >
+                  {item?.isText ? (
+                    <S.StyledButtonWords
+                      onClick={() => {
+                        navigate('/login');
+                      }}
+                    >
+                      {item.value.split(' ').map((item) => {
+                        return <S.StyledText>{item}</S.StyledText>;
+                      })}
+                    </S.StyledButtonWords>
+                  ) : item?.isIcon && code?.length === 0 ? (
+                    <Icon
+                      type={`${TypesIcon[item.value]}`}
+                      viewBox='0 0 40 40'
+                      width={px(43)}
+                      height={px(43)}
+                      style={{
+                        marginTop: `${px(16)}`,
+                      }}
+                      onClick={() => {
+                        navigate('/face-id');
+                      }}
+                    />
+                  ) : item?.isIcon && code?.length !== 0 ? (
+                    <Icon
+                      type={TypesIcon.DELETECODE}
+                      viewBox='0 0 40 40'
+                      width={px(41)}
+                      height={px(41)}
+                      style={{
+                        marginTop: `${px(17)}`,
+                      }}
+                      onClick={() => {
+                        setCode(code.slice(0, -1));
+                      }}
+                    />
+                  ) : (
+                    <div  style={{
+                      fontSize: `${px(42)}`,
+                      lineHeight: `${px(55)}`,
+                      paddingTop:`${px(8.5)}`,
+                      paddingLeft:`${px(50)}`,
+                      paddingRight:`${px(50)}`,
+                      fontWeight: 400,
+                    }}>{item.value}</div>
+                  )}
+                </div>
+              ),
+            )}
           </S.StyledKeyBoard>
         </S.StyledWrap>
       </main>

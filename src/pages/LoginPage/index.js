@@ -2,7 +2,8 @@ import { Icon } from '@/components/Icon';
 import { colors } from '@/constants/Colors';
 import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import 'react-phone-input-2/lib/style.css';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { loginEnd, loginStart } from '../../api/auth';
 import * as S from './styled';
@@ -36,19 +37,17 @@ export const LoginPage = () => {
 
   const handleSendNumber = async () => {
     try {
-      const { status } = await loginStart({ phone });
-
+      const { status, data } = await loginStart({ phone });
+      data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
       status === 201 && setIsSendPhone((prev) => !prev);
-    } catch (error) {
-     
-    }
+    } catch (error) {}
   };
 
   const handleSendEntrance = async () => {
     try {
-      const { status } = await loginEnd({ phone, code });    
-      status === 201? navigate('/profile'):setTime(120);
-      setIsSendPhone(false)
+      const { status } = await loginEnd({ phone, code });
+      status === 201 ? navigate('/user-profile') : setTime(120);
+      setIsSendPhone(false);
     } catch (error) {}
   };
   const handleReg = () => {
@@ -76,43 +75,60 @@ export const LoginPage = () => {
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
 
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <div className="global-container">
+    <div className='global-container'>
       <main>
         <S.StyledContainer>
-          <S.StyledIconWrap>
-            <Icon
-              type={TypesIcon.CLOSE}
-              viewBox='0 0 17 17'
-              width={px(17)}
-              height={px(17)}
-              onClick={handleClose}
-            />
-          </S.StyledIconWrap>
-          <S.StyledHeaderContainer>
-            <Icon
-              type={TypesIcon.HUMAN}
-              viewBox='0 0 40 40'
-              width={px(40)}
-              height={px(40)}
-              fill={colors.black}
-            />
-            <S.StyledText className='text-center'>Вход</S.StyledText>
-          </S.StyledHeaderContainer>
-          <S.StyledInput
-            className={`${!isValidPhone && 'error'}`}
-            placeholder='Введите номер телефона...'
-            onChange={handleChangePhone}
-            value={phone}
-            disabled={isSendPhone}
-          />
-          {isSendPhone && (
+        <div className='flex justify-end'>
+              <Icon
+                type={TypesIcon.CLOSE}
+                viewBox='0 0 17 17'
+                width={px(17)}
+                height={px(17)}
+                onClick={handleClose}
+              />
+            </div>
+            <div
+              style={{
+                margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
+              }}
+              className='flex justify-center items-center'
+            >
+              <Icon
+                type={TypesIcon.HUMAN}
+                viewBox='0 0 40 40'
+                width={px(44.98)}
+                height={px(44.98)}
+                fill={colors.black}
+              />
+              <p
+                style={{
+                  fontSize: px(32),
+                }}
+                className='text-center text-[#000000]  font-light'
+              >
+                Вход
+              </p>
+            </div>
+          <div className='reg'>
             <S.StyledInput
-              placeholder='Ввести код…'
-              onChange={handleChangeCode}
-              value={code}
+              className={`${!isValidPhone && 'error'}`}
+              placeholder='Введите номер телефона...'
+              onChange={handleChangePhone}
+              value={phone}
+              disabled={isSendPhone}
             />
-          )}
+            {isSendPhone && (
+              <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+            )}
+          </div>
+
           {!isSendPhone && (
             <S.StyledButton
               type='submit'
@@ -132,27 +148,33 @@ export const LoginPage = () => {
             </S.StyledButtonEntrance>
           )}
 
-          <S.StyledButtonContainer>
+
+
+          <div style={{
+            marginBottom:px(19),
+          }}
+          className='flex justify-between items-center'
+          
+          >
             <p>Нет аккаунта?</p>
-            <S.StyledButtonReg
-              type='submit'
-              onClick={handleReg}
-              disabled={false}
-            >
+            <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
               Регистрация
             </S.StyledButtonReg>
-          </S.StyledButtonContainer>
+          </div>
           {time > 0 ? (
-                <S.StyledTimer>
-                  <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
-                  <S.StyledTextTimer>{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</S.StyledTextTimer>
-                </S.StyledTimer>
-              ) : (
-                <S.StyledWrap>
-                  <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
-                  <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
-                </S.StyledWrap>
-              )}
+            <S.StyledTimer>
+              <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
+              <S.StyledTextTimer>{` ${minutes}:${
+                seconds < 10 ? '0' + `${seconds}` : seconds
+              }`}</S.StyledTextTimer>
+            </S.StyledTimer>
+          ) : (
+            <div className='flex justify-between'>
+              <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
+              <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
+            </div>
+          )}
+
         </S.StyledContainer>
       </main>
     </div>

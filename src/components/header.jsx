@@ -66,7 +66,7 @@ export const Header = ({
               </div>
             </li>
         
-          {!isAuth && <p className='navbar__item-text'>бронируй и играй</p>}
+          {!isAuth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
           {isAuth && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>

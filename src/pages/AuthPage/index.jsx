@@ -12,15 +12,7 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
-import {
-  Button,
-  Checkbox,
-  Footer,
-  Header,
-  ImageBlock,
-  Input,
-  Slider,
-} from '@components';
+import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 
 import { MapButton } from '@components/map-btn';
@@ -28,14 +20,21 @@ import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
+import { px } from '../../constants/Px';
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const AuthPage = () => {
   const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -79,8 +78,7 @@ export const AuthPage = () => {
       }
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
     window.addEventListener('scroll', handleScroll);
@@ -93,7 +91,6 @@ export const AuthPage = () => {
     }
   }, []);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-
 
   const [showFilter, setShowFilter] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -142,13 +139,19 @@ export const AuthPage = () => {
     setIsValidEmail(regex.test(e));
   };
 
-  const navigatePrivacy= ()=>{
-    isChecked&& navigate('/privacy')
-  }
+  const navigatePrivacy = () => {
+    isChecked && navigate('/privacy');
+  };
 
-  const handleNavigateMap= ()=>{
-    navigate('/map')
-  }
+  const handleNavigateMap = () => {
+    navigate('/map');
+  };
+
+
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
@@ -157,11 +160,7 @@ export const AuthPage = () => {
           <section className='home__ad home__ad--1'>
             <div className='container'>
               <Link to='https://yudginstudio.by'>
-                <img
-                  src={ad1Image}
-                  className='home__ad-image'
-                  alt='home-ad-1'
-                />
+                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
               </Link>
             </div>
           </section>
@@ -194,7 +193,12 @@ export const AuthPage = () => {
 
           <section>
             <div className='container'>
-              <h1 className='mt-10 home_page_main-title'>
+              <h1
+                style={{
+                  marginTop: px(10),
+                }}
+                className='home_page_main-title'
+              >
                 Стань членом
                 <br />
                 клуба
@@ -203,7 +207,12 @@ export const AuthPage = () => {
                 <br />
                 ИГРАЙ
               </h1>
-              <h2 className='mt-5 home_page_main-title'>
+              <h2
+                style={{
+                  marginTop: px(5),
+                }}
+                className='home_page_main-title'
+              >
                 Создай профиль члена клуба и
                 <br />
                 получи доступ к лучшим
@@ -215,8 +224,19 @@ export const AuthPage = () => {
 
           <section>
             <div className='container'>
-              <ImageBlock className='mb-10 mt-25' src={boomImage} />
-              <div className='row mb-10'>
+              <ImageBlock
+                style={{
+                  marginTop: px(25),
+                  marginBottom: px(10),
+                }}
+                src={boomImage}
+              />
+              <div
+                style={{
+                  marginBottom: px(10),
+                }}
+                className='row'
+              >
                 <div className='col'>
                   <ImageBlock src={icecreamImage} />
                 </div>
@@ -231,23 +251,39 @@ export const AuthPage = () => {
               </div>
             </div>
           </section>
-          <section className='bg-green pt-10 pb-20'>
+          <section
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(20),
+            }}
+            className='bg-green'
+          >
             <div className='container'>
-              <h2 className='h1 mb-25'>Заголовок</h2>
-              <div
-                className={`row events-cards-container ${
-                  showAllEventsCards && 'show-all'
-                }`}
+              <h2
+                style={{
+                  marginBottom: px(25),
+                }}
+                className='h1 '
               >
+                Заголовок
+              </h2>
+              <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
                 <EventsCards
                   setShowAllEventsCards={setShowAllEventsCards}
                   showAllEventsCards={showAllEventsCards}
                 />
               </div>
               {!showAllEventsCards && (
-                <div className='mt-6'>
+                <div
+                  style={{
+                    marginTop: px(6),
+                  }}
+                >
                   <Button
-                    className='home__show-all-button mt-20'
+                    style={{
+                      marginTop: px(20),                    
+                    }}
+                    className='home__show-all-button'
                     onClick={() => setShowAllEventsCards(true)}
                   >
                     Показать все
@@ -259,17 +295,24 @@ export const AuthPage = () => {
           <section className='home__ad home__ad--2'>
             <div className='container'>
               <Link href='https://https://yudginstudio.by'>
-                <img
-                  src={ad2Image}
-                  className='home__ad-image'
-                  alt='home-ad-2'
-                />
+                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
             </div>
           </section>
-          <section className='bg-green pt-15 pb-20'>
+          <section
+            style={{
+              paddingTop: px(15),
+              paddingBottom: px(20),
+            }}
+            className='bg-green'
+          >
             <div className='container'>
-              <p className='text-center mb-10'>
+              <p
+                style={{
+                  marginBottom: px(10),
+                }}
+                className='text-center'
+              >
                 <strong>
                   Подпишитесь на нашу
                   <br />
@@ -277,13 +320,16 @@ export const AuthPage = () => {
                 </strong>
               </p>
               <p className='text-center'>
-                Следите за последними новостями о компаниях и продуктах из мира
-                гольфа
+                Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
-                  className={`mt-10 mb-25 ${!isValidEmail && 'error'}`}
+                  style={{
+                    marginTop: px(10),
+                    marginBottom: px(25),
+                  }}
+                  className={` ${!isValidEmail && 'error'}`}
                   placeholder='E-mail'
                   onChange={(e) => handleChangeEmail(e.target.value)}
                   value={subscription}
@@ -293,14 +339,19 @@ export const AuthPage = () => {
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
                   isChecked={isChecked}
-                  className='mb-20'
+                  style={{
+                    marginBottom: px(20),
+                  }}
                   label='Принимаю условия<br>'
                   link='политики конфиденциальности'
                   subLabel='и даю согласие на обработку персональных данных'
                   onClick={navigatePrivacy}
                 />
                 <Button
-                  className='home__subscribe-button mt-20'
+                  style={{
+                    marginTop: px(20),
+                  }}
+                  className='home__subscribe-button  transition-all duration-300 ease-in-out hover:bg-[#AB0E61] active:bg-secondary'
                   type='submit'
                   disabled={!isChecked || !isValidEmail || !subscription}
                   mail
@@ -324,26 +375,17 @@ export const AuthPage = () => {
             scrollActive ? 'scroll-active' : 'scroll-no-active'
           }`}
         >
-          <SettingsButton
-
-          />
-            <MapButton onClick={handleNavigateMap}    />
+          <SettingsButton />
+          <MapButton onClick={handleNavigateMap} />
         </div>
 
         {showAdPopup && (
-          <DraggableModal
-            setShowAdPopup={setShowAdPopup}
-            toggleLockClass={toggleLockClass}
-          >
+          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
             <div className='home__ad-container-overflow'>
               <div className='home__ad home__ad--5'>
                 <div className='container'>
                   <Link to='https://yudginstudio.by'>
-                    <img
-                      src={ad5Image}
-                      className='home__ad-image'
-                      alt='home-ad-1'
-                    />
+                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                   </Link>
                 </div>
               </div>

@@ -1,14 +1,20 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 import * as S from './styled';
+import { useEffect } from 'react';
 
 export const PrivacyPage = () => {
   const navigate = useNavigate();
   const handleClose = () => {
     navigate(-1);
   };
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="global-container">

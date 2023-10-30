@@ -30,8 +30,8 @@ export default function SearchInputResultsItem({
                 {mapSvg(eventType)}
             </div>
             <div className='search-input-results-item-content'>
-                <h3>{title}</h3>
-                <p>{location}</p>
+                <h3 className="line-clamp-1">{title}</h3>
+                <p  className="line-clamp-1">{location}</p>
             </div>
         </div>
     )

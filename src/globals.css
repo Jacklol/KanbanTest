@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-black: 0, 0, 0;
+    --color-white: 255, 255, 255;
+    --color-primary: 199, 11, 111;
+    --color-secondary: 161, 32, 139;
+    --color-dark: 161, 32, 139;
+    --color-gray: 102, 107, 110;
+    --color-gray-white: 210, 1, 86;
+    --color-green: 89, 167, 52;
+    --color-error: 218, 38, 38;
+  }
+}

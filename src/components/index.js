@@ -32,3 +32,5 @@ export { SearchMenuItemFilter } from './search-menu-item-filter';
 export { RangeSlider } from './range-slider';
 export { RedirectWithQuery } from './redirect-with-query';
 export { StateProvider } from './state-provider';
+export { Switch } from './switch';
+export { Main } from './main';

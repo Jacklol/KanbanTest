@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import cardImage6 from "../assets/images/cards/6.png";
 import Card from "./Card";
+import { px } from "../constants/Px";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
@@ -74,7 +75,9 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   link={item?.link}
                   fullSize
-                  className="mb-10"
+                  style={{                 
+                    marginBottom: px(10),
+                  }}        
                   setShowPopup={SetShowPopup}
                 />
               </div>
@@ -92,14 +95,20 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  className="mb-10"
+                  style={{                 
+                    marginBottom: px(10),
+                  }}
                   setShowPopup={SetShowPopup}
                 />
               </div>
             );
           })}
       </div>
-      <div className="col w-1/2 pt-20">
+      <div
+        style={{
+              paddingTop: px(20),              
+            }}
+       className="col w-1/2">
         {cardsToDisplay
           ?.filter((_, index) => index % 2 === 0)
           .map((item, key) => {
@@ -118,7 +127,9 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   blocked={item.status}
                   fullSize
-                  className="mb-10"
+                  style={{                 
+                    marginBottom: px(10),
+                  }}
                   setShowPopup={SetShowPopup}
                 />
               </div>
@@ -136,7 +147,9 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  className="mb-10"
+                  style={{                 
+                    marginBottom: px(10),
+                  }}
                   setShowPopup={SetShowPopup}
                 />
               </div>

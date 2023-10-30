@@ -16,12 +16,12 @@ export const Checkbox = ({
     <label className={`checkbox-label ${className || ''}`}>
       <input
         {...props}
-        type="checkbox"
-        className="checkbox-input"
+        type='checkbox'
+        className='checkbox-input'
         checked={checked}
         onChange={onChange}
       />
-      <span className="checkbox-custom"></span>
+      <span className='checkbox-custom'></span>
       {label && (
         <div>
           {label && (
@@ -31,11 +31,9 @@ export const Checkbox = ({
             />
           )}
           {link && (
-            <Link
-              to="/privacy"
-             
-              className={`checkbox-label-${isChecked ? 'underline' : 'link'}`}
-            >{link}</Link>
+            <Link to='/privacy' className={`checkbox-label-${isChecked ? 'underline' : 'link'}`}>
+              {link}
+            </Link>
           )}
           {subLabel && (
             <span

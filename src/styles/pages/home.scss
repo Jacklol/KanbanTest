@@ -16,6 +16,9 @@
 .home__subscribe-button {
   width: px(183);
   margin: 0 auto;
+  &:hover {
+    background-color: red;
+  }
   &:disabled {
     pointer-events: none;
     user-select: none;

@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { px } from '../constants/Px';
+
+export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom }) => {
+  const [isFocus, setIsFocus] = useState(false);
+
+  const onFocus = () => setIsFocus(true);
+  const onBlur = () => setIsFocus(false);
+
+  return (
+    <div
+      className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
+        isFocus || value ? 'border-0' : 'border-[1px]'
+      }`}
+      style={{
+        height: `${px(60)}`,
+        padding: `${px(4)} 0 ${px(4)} ${px(18)} `,
+        marginBottom: isMarginBottom&& px(10),
+      }}  
+    >
+      <p
+        className='text-black opacity-30'
+        style={{
+          lineHeight: `${px(26)}`,
+          fontSize: `${px(20)}`,
+        }}
+      >
+        {title}
+      </p>
+      <input
+        value={value}
+        onChange={onChange}
+        style={{
+          lineHeight: `${px(26)}`,
+          fontSize: `${px(20)}`,      
+          height: `${px(26)}`,
+        }}
+        className='focus:outline-0 placeholder:text-black placeholder:opacity-30 min-w-full'
+        placeholder={placeholder}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      />
+    </div>
+  );
+};
+
+export default StyledInput;

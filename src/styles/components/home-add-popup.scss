@@ -9,6 +9,7 @@
     left: 50%;
     transform: translateX(-50%);
     height: 100vh;
+
     &-overflow {
       width: 100%;
       height: calc(100vh - px(20));
@@ -37,7 +38,7 @@
       margin-bottom: px(10);
     }
     &-desc {
-      padding: 0 px(42);
+      padding: 0 px(42) px(5) px(42);
       p {
         font-size: px(20);
         font-weight: 400;
@@ -55,7 +56,6 @@
   &-search-btn {
     &-container {
       cursor: pointer;
-      padding-bottom: px(50);
       align-self: center;
     }
     & .rounded-button-container {
@@ -70,9 +70,6 @@
 .home-add-popup-content-photo-text {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  position: absolute;
-  bottom: 0;
   width: 100%;
-  top: px(60);
+  padding-bottom: px(10);
 }

@@ -1,44 +1,75 @@
-import React, { useState } from 'react';
-import * as S from './styled';
-import { ButtonCastom } from '../ButtonCastom';
-import { SizesButton } from '../../constants/SizeButton';
-import { TypesButton } from '../../types/TypesButton';
-
-
+import React from 'react';
+import { px } from '../../constants/Px';
 
 const CustomAlert = ({
   title,
-  body,
   onClickButtonSubmit,
   onClickButtonClose,
   buttonLeftText,
   buttonRightText,
+  single
 }) => {
-  const [showAlert, setShowAlert] = useState(true);
-
   return (
     <>
-      {showAlert && (
-        <S.StyledAlertOverlay>
-          <S.StyledAlertContent>
-            <S.StyledContentWrap>
-              <S.StyledTitle>{title}</S.StyledTitle>
-              <S.StyledText>{body}</S.StyledText>
- 
-              <ButtonCastom  size={SizesButton.L} typeButton={TypesButton.WHITE}>Test</ButtonCastom>
-            </S.StyledContentWrap>
-            <S.StyledButtonWrapper>
-          {/*     <S.StyledButton onClick={onClickButtonClose}>
+      <div
+        className='fixed top-0 left-0 right-0 bottom-0 flex justify-center items-center z-[100]'
+        onClick={onClickButtonClose}
+        style={{
+          background: 'rgba(0, 0, 0, 0.5)',
+        }}
+      >
+        <div
+          className='bg-[white] flex justify-between flex-column h-auto'
+          style={{
+            width: px(290),
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {title && (
+            <p
+              className='text-center font-[400]'
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
+              }}
+            >
+              {title}
+            </p>
+          )}
+
+          <div className='flex'>
+            {buttonLeftText && (
+              <button
+                className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  padding: ` 0 ${px(15)}`,
+                  height: px(50),
+                }}
+                onClick={onClickButtonClose}
+              >
                 {buttonLeftText}
-              </S.StyledButton>
-              <S.StyledButton onClick={onClickButtonSubmit}>
+              </button>
+            )}
+            {buttonRightText && (
+              <button
+                className={`w-full ${single && 'text-[#0A84FE]'}  border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer`}
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  padding: ` 0 ${px(15)}`,
+                  height: px(50),
+                }}
+                onClick={onClickButtonSubmit}
+              >
                 {buttonRightText}
-              </S.StyledButton> */}
-          
-            </S.StyledButtonWrapper>
-          </S.StyledAlertContent>
-        </S.StyledAlertOverlay>
-      )}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
     </>
   );
 };

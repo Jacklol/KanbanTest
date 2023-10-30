@@ -1,45 +1,53 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../../components/header';
-
+import { useNavigate } from 'react-router';
+import CustomAlert from '../../components/CustomAlert';
 import * as S from './styled';
-import { pinSelector, profileSelector } from '../../selectors/auth';
 
 export const ProfilePage = () => {
-    const dispatch = useDispatch()
-    const profileDate = useSelector(profileSelector);
-    const pinDate = useSelector(pinSelector);
 
-    const [showFilter, setShowFilter] = useState(false)
-    const [phone, setPhone] = useState("")
-    const [name, setName] = useState("")
-    const [error, setError] = useState("")
-    const [isValid, setIsValid] = useState(false)
-    const [isAuth, setIsAuth] = useState(false)
-    const [menuToggleOpen, setMenuToggleOpen] = useState(false)
-    const [isLocked, setIsLocked] = useState(false)
-    const [showSearch, setShowSearch] = useState(false)
-    const [showAdd, setShowAdd] = useState(false)
+  const [showFilter, setShowFilter] = useState(false);
+  const [isAuth, setIsAuth] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
 
-    useEffect(() => {
-        if (window.location.pathname.includes("/auth")) {
-            setIsAuth(true)
-        }
-    }, [])
+  const [showAlert, setShowAlert] = useState(false);
 
-    const toggleLockClass = () => {
-        setIsLocked(!isLocked)
+  const navigate = useNavigate();
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (window.location.pathname.includes('/auth')) {
+      setIsAuth(true);
     }
+  }, []);
 
-    const handleLogin = () => {}
 
-    const handleLogout = () => {
-        /*     validateNumber();
 
-    dispatch(singnUp({ phone, name })); */
-    }
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
+
+  const handleLogin = () => {};
+
+  const handleLogout = () => {
+    setShowAlert(true);
+  };
+  function onClickButtonClose() {
+    setShowAlert(false);
+  }
+
+  function onClickButtonSubmit() {
+    navigate('/');
+  }
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
@@ -50,10 +58,12 @@ export const ProfilePage = () => {
     size < 0
       ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
       : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
+
   return (
-    <div  className="global-container">
+    <div className='global-container'>
       <Header
-        isAuth={isAuth}
+        isAuth={true}
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
         showFilter={showFilter}
@@ -82,22 +92,23 @@ export const ProfilePage = () => {
           ))}
 
           <S.StyledButtonContainer>
-            <S.StyledButton
-              type='submit'
-              onClick={handleLogin}
-              disabled={false}
-            >
-              <S.StyledLink to='/login'>Войти</S.StyledLink>
+            <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
+              <S.StyledLink to='/face-id'>Войти</S.StyledLink>
             </S.StyledButton>
 
-            <S.StyledButtonReg
-              type='submit'
-              onClick={handleLogout}
-              disabled={false}
-            >
-              <S.StyledLinkBlack to='/'>Выйти</S.StyledLinkBlack>
+            <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
+              <S.StyledLinkBlack >Выйти</S.StyledLinkBlack>
             </S.StyledButtonReg>
           </S.StyledButtonContainer>
+          {showAlert && (
+            <CustomAlert
+              onClickButtonSubmit={onClickButtonSubmit}
+              onClickButtonClose={onClickButtonClose}
+              title={'Вы действительно хотите выйти?'}
+              buttonLeftText={'Отмена'}
+            buttonRightText={'Выйти'}
+            />
+          )}
           <Link to='/'>
             <S.StyledText>Регистрация нового Объекта или Услуги</S.StyledText>
           </Link>

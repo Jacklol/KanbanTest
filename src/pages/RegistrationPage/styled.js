@@ -3,16 +3,8 @@ import styled from 'styled-components';
 
 const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
-export const StyledContainer = styled.div`
-  padding: ${px(19)} ${px(15)} ${px(72)} ${px(15)};
-  height: 100vh;
-`;
 
-export const StyledText = styled.p`
-  color: #000000;
-  font-size: ${px(32)};
-  font-weight: 400;
-`;
+
 
 export const StyledInput = styled(Input)`
   border: ${px(1)} solid #dddddd;
@@ -28,6 +20,7 @@ export const StyledButton = styled(Button)`
   border-radius: ${px(0)};
   border: ${px(1)} solid #dddddd;
   margin-bottom: ${px(89)};
+  height: ${px(60)};
 `;
 
 export const StyledHeaderContainer = styled.div`

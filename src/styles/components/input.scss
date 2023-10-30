@@ -11,11 +11,57 @@
   padding: 0 px(15);
 
   &.error {
-    border:2px solid red !important ;
+    border: 2px solid red !important ;
+    outline:none;
   }
   
-  ::placeholder {
+::placeholder {
     color: #000000;
     opacity: 0.5;
+  } 
+}
+.form-control{
+  font-size: px(25) !important;
+  line-height: px(33) !important;
+  font-weight: 400 ;
+  color: #000 ;
+  height: px(60) !important;
+  width: 100% !important;
+
+
+
+}
+.react-tel-input{
+  border-radius: 0;
+  height: px(60) ;
+  width: 100% !important;
+  
+
+}
+
+
+
+.flag-dropdown{
+  padding-left: px(10) !important;
+
+}
+.reg{
+  input {
+    font-size: px(25);
+    line-height: px(33);  
+    color: #000;
+    height: px(60);
+    width: 100%;
+    border: 1px solid #DDDDDD;
+    border-radius: 0;
+    padding: px(17) px(18);
+    margin-bottom: px(10);
+
   }
+  input::placeholder {
+    color: #000000;
+    opacity: 0.5;
+    font-size: px(20);
+    line-height: px(26);  
+  } 
 }
