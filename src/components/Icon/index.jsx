@@ -44,6 +44,10 @@ import {ReactComponent as clock } from './icons/clock.svg'
 import {ReactComponent as bigBasket } from './icons/big-basket.svg'
 import {ReactComponent as passport } from './icons/passport.svg'
 import {ReactComponent as document } from './icons/document.svg'
+import {ReactComponent as gallery } from './icons/gallery.svg'
+import {ReactComponent as camera } from './icons/camera.svg'
+import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
+import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
 
 
 const sprite = {
@@ -89,6 +93,10 @@ const sprite = {
   [TypesIcon.BIGBASKET]:bigBasket,
   [TypesIcon.PASSPORT]:passport,
   [TypesIcon.DOCUMENT]:document,
+  [TypesIcon.GALLERY]:gallery,
+  [TypesIcon.CAMERA]:camera,
+  [TypesIcon.ARROWLEFT]:arrowLeft,
+  [TypesIcon.ARROWRIGHT]:arrowRight
 };
 
 export const Icon = (props) => {
@@ -99,7 +107,7 @@ export const Icon = (props) => {
     viewBox = '0 0 24 24',
     width = '24px',
     height = '24px',
-    fill = colors.brown,
+    fill = colors.black,
     color = '',
     onClick,
     onMouseDown,

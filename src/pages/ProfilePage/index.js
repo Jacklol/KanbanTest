@@ -4,6 +4,8 @@ import { Header } from '../../components/header';
 import { useNavigate } from 'react-router';
 import CustomAlert from '../../components/CustomAlert';
 import * as S from './styled';
+import DraggableModal from '../../components/draggable-modal';
+import { Avatar } from '../../components/Avatar';
 
 export const ProfilePage = () => {
 
@@ -61,19 +63,25 @@ export const ProfilePage = () => {
 
 
   return (
-    <div className='global-container'>
-      <Header
-        isAuth={true}
-        menuToggleOpen={menuToggleOpen}
-        setMenuToggleOpen={setMenuToggleOpen}
-        showFilter={showFilter}
-        setShowFilter={setShowFilter}
-        showSearch={showSearch}
-        setShowSearch={setShowSearch}
-        toggleLockClass={toggleLockClass}
-        showAdd={showAdd}
-        setShowAdd={setShowAdd}
-      />
+    <div className='global-container '>
+      <div >
+        <DraggableModal children={<Avatar/>} show={true} />
+
+      </div>
+
+      {/*<Header*/}
+      {/*  isAuth={true}*/}
+      {/*  menuToggleOpen={menuToggleOpen}*/}
+      {/*  setMenuToggleOpen={setMenuToggleOpen}*/}
+      {/*  showFilter={showFilter}*/}
+      {/*  setShowFilter={setShowFilter}*/}
+      {/*  showSearch={showSearch}*/}
+      {/*  setShowSearch={setShowSearch}*/}
+      {/*  toggleLockClass={toggleLockClass}*/}
+      {/*  showAdd={showAdd}*/}
+      {/*  setShowAdd={setShowAdd}*/}
+
+      {/*/>*/}
       <main>
         <S.StyledContainer>
           {PROFILE.map((item) => (

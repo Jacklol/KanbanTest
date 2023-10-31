@@ -33,6 +33,7 @@ import { NotificationSendingTime } from './NotificationSendingTime';
 
 
 
+
 export const Router = () => (
   <StateProvider>
     <Routes>
@@ -66,6 +67,7 @@ export const Router = () => (
       <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
       <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
+
     </Routes>
   </StateProvider>
 );
