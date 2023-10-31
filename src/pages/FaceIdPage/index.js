@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCode } from '../../api/auth';
+import { ButtonCastom } from '../../components/ButtonCastom';
 import { Icon } from '../../components/Icon';
+import FaceIdDot from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
-import * as S from './styled';
-import { authCode, profile } from '../../api/auth';
-import FaceIdDot from '../../components/face-id-dot';
-import { ButtonCastom } from '../../components/ButtonCastom';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -47,7 +44,7 @@ export const FaceIdPage = () => {
 
   const handleAddCode = async () => {
     try {
-      const response = authCode({ authCode: '4444' });
+  /*     const response = authCode({ authCode: '4444' }); */
     } catch (error) {}
   };
 
