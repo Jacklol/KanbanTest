@@ -4,8 +4,12 @@ import { Header } from '../../components/header';
 import { useNavigate } from 'react-router';
 import CustomAlert from '../../components/CustomAlert';
 import * as S from './styled';
+import { px } from '../../constants/Px';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../actions/auth/thunks/logout';
 
 export const ProfilePage = () => {
+  const dispatch = useDispatch()
 
   const [showFilter, setShowFilter] = useState(false);
   const [isAuth, setIsAuth] = useState(false);
@@ -19,13 +23,6 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
 
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    if (window.location.pathname.includes('/auth')) {
-      setIsAuth(true);
-    }
-  }, []);
-
 
 
   useEffect(() => {
@@ -41,23 +38,24 @@ export const ProfilePage = () => {
   const handleLogout = () => {
     setShowAlert(true);
   };
+
   function onClickButtonClose() {
     setShowAlert(false);
   }
 
-  function onClickButtonSubmit() {
-    navigate('/');
-  }
+
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
-  const px = (size) =>
-    size < 0
-      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
-      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
+  const onClickButtonSubmit = ()=> {
+    dispatch(logout())
+    navigate('/');
+  }
+
 
 
   return (

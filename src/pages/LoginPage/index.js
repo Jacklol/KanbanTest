@@ -46,7 +46,7 @@ export const LoginPage = () => {
   const handleSendEntrance = async () => {
     try {
       const { status } = await loginEnd({ phone, code });
-      status === 201 ? navigate('/user-profile') : setTime(120);
+      status === 201 ? navigate('/profile') : setTime(120);
       setIsSendPhone(false);
     } catch (error) {}
   };
