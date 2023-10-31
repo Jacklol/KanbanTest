@@ -44,6 +44,8 @@ import {ReactComponent as clock } from './icons/clock.svg'
 import {ReactComponent as bigBasket } from './icons/big-basket.svg'
 import {ReactComponent as passport } from './icons/passport.svg'
 import {ReactComponent as document } from './icons/document.svg'
+import {ReactComponent as home } from './icons/home.svg'
+import {ReactComponent as stats } from './icons/stats.svg'
 
 
 const sprite = {
@@ -89,6 +91,8 @@ const sprite = {
   [TypesIcon.BIGBASKET]:bigBasket,
   [TypesIcon.PASSPORT]:passport,
   [TypesIcon.DOCUMENT]:document,
+  [TypesIcon.HOME]:home,
+  [TypesIcon.STATS]:stats,
 };
 
 export const Icon = (props) => {

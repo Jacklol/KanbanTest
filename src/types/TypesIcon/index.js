@@ -41,4 +41,6 @@ export const TypesIcon = {
   BIGBASKET: 'BIGBASKET',
   PASSPORT: 'PASSPORT',
   DOCUMENT: 'DOCUMENT',
+  HOME: 'HOME',
+  STATS: 'STATS',
 };
