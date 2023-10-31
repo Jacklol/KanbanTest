@@ -6,4 +6,5 @@ export { deleteProfile } from './delete-profile';
 export { updateProfile } from './update-profile';
 export { profileSocials } from './profile-socials';
 export { profilePassport } from './profile-passport';
+export { profileAvatar } from './profile-avatar';
 
