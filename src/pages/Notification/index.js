@@ -24,7 +24,7 @@ const arrayLinks = [
   {
     id: 3,
     title: 'Удалить код доступа',
-    iconType: 'BIGBASKET',
+    iconType: 'STATS',
     width: px(20.761),
     height: px(27.868),
     viewBox: '0 0 20.761 27.868',
@@ -41,6 +41,7 @@ const arrayLinks = [
   },
 ];
 // games
+
 
 
 

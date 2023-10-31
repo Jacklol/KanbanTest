@@ -1,26 +1,36 @@
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { pinSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
+import { getProfile } from '../actions/profile';
+import { profileSelector } from '../selectors/profile';
 
 export const Header = ({
-  isAuth,
   menuToggleOpen,
-  setMenuToggleOpen,
   showFilter,
-  setShowFilter,
   showSearch,
   setShowSearch,
-  showAdd,
-  setShowAdd,
 }) => {
+  const dispatch =useDispatch();
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [isAuth, setIsAuth] = useState(false);
 
   const pinDate = useSelector(pinSelector);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const profile = useSelector(profileSelector);
+
+  useEffect(() => {
+    if (profile?.id) {
+      setIsAuth(true);
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
+    dispatch(getProfile());
+  }, [])
 
   return (
     <header className='header'>
@@ -200,7 +210,7 @@ export const Header = ({
           )}
 
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link'to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
+              <Link className='navbar-item__link' to={`${(isAuth)?  '/profile': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 40 40'

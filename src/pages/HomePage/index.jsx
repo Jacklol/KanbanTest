@@ -22,37 +22,27 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-import { useDispatch } from 'react-redux';
-import { getProfile } from '../../actions/profile';
-import { loginBiometric, loginChallenge, signupBiometric } from '../../actions/auth/thunks';
-
 
 const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
-  const dispatch = useDispatch();
-  const { showSearch, setShowSearch } = useContext(StateContext);
-  const [showAdPopup, setShowAdPopup] = useState(false);
   const navigate = useNavigate();
-  useEffect(() => {
-    if (window.location.hash === '#ad') {
-      toggleLockClass();
-      setShowAdPopup(true);
-    }
-  }, []);
+  const { pathname } = useLocation();
+  const { showSearch, setShowSearch } = useContext(StateContext);
+  const prevScrollTop = useRef(0);
+  
+  const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  useEffect(() => {
-    if (isLocked) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-    return () => {
-      document.documentElement.classList.remove('lock');
-    };
-  }, [isLocked]);
+  const [scrollActive, setScrollActive] = useState(false);
+  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
+  const [subscription, setSubscription] = useState('');
+  const [isValidEmail, setIsValidEmail] = useState(true);
+  const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -64,43 +54,7 @@ export const HomePage = () => {
       behavior: 'smooth',
     });
   };
-  const prevScrollTop = useRef(0);
-  const [scrollActive, setScrollActive] = useState(false);
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
-      if (scrollTop > prevScrollTop.current) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  const [isAuth, setIsAuth] = useState(false);
-  useEffect(() => {
-    if (window.location.pathname.includes('/auth')) {
-      setIsAuth(true);
-    }
-  }, []);
-  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
-  const [showFilter, setShowFilter] = useState(false);
-
-  const [subscription, setSubscription] = useState('');
-  const [isValidEmail, setIsValidEmail] = useState(true);
-  const [showAllEventsCards, setShowAllEventsCards] = useState(false);
-
-  useEffect(() => {
-    if (subscription.trim() === '') {
-      setIsChecked(false);
-    }
-  }, [subscription]);
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -137,22 +91,59 @@ export const HomePage = () => {
     setIsValidEmail(regex.test(e));
   };
 
+  const handleNavigateMap = () => {
+    navigate('/map');
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      if (scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
 
-  const handleNavigateMap= ()=>{
-    navigate('/map')
-  }
+  useEffect(() => {
+    if (window.location.hash === '#ad') {
+      toggleLockClass();
+      setShowAdPopup(true);
+    }
+  }, []);
 
-  const { pathname } = useLocation();
- 
+  useEffect(() => {
+    if (subscription.trim() === '') {
+      setIsChecked(false);
+    }
+  }, [subscription]);
+
+  useEffect(() => {
+    if (isLocked) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => {
+      document.documentElement.classList.remove('lock');
+    };
+  }, [isLocked]);
+
+
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-   dispatch(getProfile())
-
-  }, []);
+;
 
   return (
     <>
@@ -166,8 +157,7 @@ export const HomePage = () => {
             </div>
           </section>
         )}
-        <Header
-          isAuth={isAuth}
+        <Header     
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
           showFilter={showFilter}
@@ -188,7 +178,6 @@ export const HomePage = () => {
               { type: 'youtube', src: '/video-example.mp4' },
               { type: 'image', src: sliderImage5 },
             ]}
-            isAuth={isAuth}
             setShowSearch={setShowSearch}
           />
 
@@ -260,9 +249,14 @@ export const HomePage = () => {
             className='bg-green'
           >
             <div className='container'>
-              <h2    style={{                 
-                    marginBottom: px(25),
-                  }} className='h1'>Заголовок</h2>
+              <h2
+                style={{
+                  marginBottom: px(25),
+                }}
+                className='h1'
+              >
+                Заголовок
+              </h2>
               <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
                 <EventsCards
                   setShowAllEventsCards={setShowAllEventsCards}
@@ -303,9 +297,12 @@ export const HomePage = () => {
             className='bg-green'
           >
             <div className='container'>
-              <p    style={{                 
-                    marginBottom: px(10),
-                  }} className='text-center'>
+              <p
+                style={{
+                  marginBottom: px(10),
+                }}
+                className='text-center'
+              >
                 <strong>
                   Подпишитесь на нашу
                   <br />
@@ -332,7 +329,7 @@ export const HomePage = () => {
                   onChange={(e) => setIsChecked(e.target.checked)}
                   checked={isChecked}
                   isChecked={isChecked}
-                  style={{                 
+                  style={{
                     marginBottom: px(20),
                   }}
                   label='Принимаю условия<br>'
