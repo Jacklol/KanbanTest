@@ -40,6 +40,9 @@ const arrayLinks = [
     navigatePatch: '/sms',
   },
 ];
+// games
+
+
 
 export const Notification = () => {
   const [showAlert, setShowAlert] = useState(false);
@@ -57,56 +60,7 @@ export const Notification = () => {
         Заметили, что кто-то посещает систему без Вашего согласия? Измените код доступа в настройках
         личного кабинета
       </p>
-      <div
-        style={{
-          marginTop: px(27),
-        }}
-      >
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          Мобильная версия
-        </p>
-        <div className='flex flex-row'>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className='font-normal'
-          >
-            {' 09.06.2021 17:16 | ID: 7579086'}
-          </p>
-        </div>
-      </div>
-      <div
-        style={{
-          marginTop: px(27),
-        }}
-      >
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          Мобильная версия
-        </p>
-        <div className='flex flex-row'>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className='font-normal'
-          >
-            {' 09.06.2021 17:16 | ID: 757944'}
-          </p>
-        </div>
-      </div>
+
     </Main>
   );
 };

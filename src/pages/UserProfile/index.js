@@ -40,7 +40,7 @@ export const UserProfile = () => {
       width: 22.97,
       height: 27.56,
       viewBox: "0 0 22.968 27.562",
-      link: 'user-profile', 
+      link: 'notification', 
     },
     {
       id: 4,
