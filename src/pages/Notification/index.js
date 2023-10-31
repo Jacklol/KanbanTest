@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
+import ItemWithIcon from '../../components/item-with-icon';
 
 const arrayLinks = [
   {
@@ -14,7 +15,7 @@ const arrayLinks = [
     viewBox: '0 0 28.492 28.492',
     navigatePatch: '/sms',
   },
-    {
+  {
     id: 2,
     title: 'Бронирования',
     subTitle: 'После события',
@@ -45,46 +46,94 @@ const arrayLinks = [
     navigatePatch: '/sms',
   },
 ];
-// games
 
 export const Notification = () => {
   const [showAlert, setShowAlert] = useState(false);
 
   return (
     <Main title='Уведомления'>
+      <div
+        style={{
+          marginTop: px(9),
+        }}
+        key={arrayLinks[0].id}
+        className='flex  items-center'
+      >
+        <div
+          style={{
+            width: px(48),
+          }}
+        >
+          <Icon
+            type={arrayLinks[0]?.iconType}
+            viewBox={arrayLinks[0]?.viewBox}
+            width={arrayLinks[0]?.width}
+            height={arrayLinks[0]?.height}
+          />
+        </div>
+        <div
+          style={{
+            width: px(181),
+          }}
+          className='flex flex-col'
+        >
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+          >
+            {arrayLinks[0].title}
+          </p>
+
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            {arrayLinks[0].subTitle}
+          </p>
+        </div>
+      </div>
+      <ItemWithIcon title='Рассылка копий'/>
       <p
         style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          marginBottom: px(10),
+          fontSize: px(32),
+          lineHeight: px(32),
+          paddingTop: px(20),
+          paddingBottom: px(25),
         }}
-        className='font-normal'
+        className='line-clamp-2 text-[#000000]  font-light'
       >
-        Заметили, что кто-то посещает систему без Вашего согласия? Измените код доступа в настройках
-        личного кабинета
+        Рассылка копий
       </p>
-      <div>
+      <div
+        style={{
+          gap: px(24),
+        }}
+        className='flex flex-col'
+      >
         {arrayLinks.map((item) => (
-          <div key={item.id}   className='w-full h-full flex  items-center'>
+          <div key={item.id} className='flex  items-center'>
             <div
               style={{
-                width: px(48),              
-              
+                width: px(48),
               }}
             >
-             
-                <Icon
-                f
-                  type={item?.iconType}
-                  viewBox={item?.viewBox}
-                  width={item?.width}
-                  height={item?.height}
-                />
-          
+              <Icon
+                type={item?.iconType}
+                viewBox={item?.viewBox}
+                width={item?.width}
+                height={item?.height}
+              />
             </div>
-            <div     style={{
+            <div
+              style={{
                 width: px(181),
-              }} className='flex flex-col '>
+              }}
+              className='flex flex-col'
+            >
               {item.title && (
                 <p
                   style={{
@@ -109,6 +158,17 @@ export const Notification = () => {
           </div>
         ))}
       </div>
+      <p
+        style={{
+          fontSize: px(32),
+          lineHeight: px(32),
+          paddingTop: px(20),
+          paddingBottom: px(25),
+        }}
+        className='line-clamp-2 text-[#000000]  font-light'
+      >
+        Выписки
+      </p>
     </Main>
   );
 };
