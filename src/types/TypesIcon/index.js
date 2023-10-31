@@ -43,4 +43,5 @@ export const TypesIcon = {
   DOCUMENT: 'DOCUMENT',
   HOME: 'HOME',
   STATS: 'STATS',
+  GAMES: 'GAMES',
 };

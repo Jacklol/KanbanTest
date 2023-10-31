@@ -46,6 +46,7 @@ import {ReactComponent as passport } from './icons/passport.svg'
 import {ReactComponent as document } from './icons/document.svg'
 import {ReactComponent as home } from './icons/home.svg'
 import {ReactComponent as stats } from './icons/stats.svg'
+import {ReactComponent as games } from './icons/games.svg'
 
 
 const sprite = {
@@ -93,6 +94,7 @@ const sprite = {
   [TypesIcon.DOCUMENT]:document,
   [TypesIcon.HOME]:home,
   [TypesIcon.STATS]:stats,
+  [TypesIcon.GAMES]:games,
 };
 
 export const Icon = (props) => {
@@ -103,7 +105,7 @@ export const Icon = (props) => {
     viewBox = '0 0 24 24',
     width = '24px',
     height = '24px',
-    fill = colors.brown,
+    fill = colors.black,
     color = '',
     onClick,
     onMouseDown,

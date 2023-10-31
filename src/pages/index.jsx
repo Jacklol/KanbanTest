@@ -6,7 +6,6 @@ import { BlockedPage } from './BlockedPage';
 import { routes } from '../constants/Routes';
 import { RegistrationPage } from './RegistrationPage';
 import { FaceIdPage } from './FaceIdPage';
-import { AuthPage } from './AuthPage';
 import { MapPage } from './MapPage';
 import { UserProfile } from './UserProfile';
 import { SliderPage } from './SliderPage';
@@ -27,8 +26,6 @@ import { ChangeCodePage } from './ChangeCodePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { ChangePhonePage } from './ChangePhonePage';
 
-
-
 export const Router = () => (
   <StateProvider>
     <Routes>
@@ -38,7 +35,6 @@ export const Router = () => (
       <Route path={routes.blocked} element={<BlockedPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
-      <Route path={routes.auth} element={<AuthPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.userProfile} element={<UserProfile />} />
       <Route path={routes.slider} element={<SliderPage />} />

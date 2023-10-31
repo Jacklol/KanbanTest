@@ -4,10 +4,14 @@ import ad1Image from '../../../src/assets/images/ad-1.png';
 import { Icon } from '../../components/Icon';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
+import { useSelector } from 'react-redux';
+import { profileSelector } from '../../selectors/profile';
 
 export const UserProfile = () => {
   const navigate = useNavigate()
 
+  const profile = useSelector(profileSelector);
+  console.log('profile', profile)
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -182,6 +186,7 @@ export const UserProfile = () => {
   }
 
 
+
   return (
     <div className='h-[100vh]'>
       <Header isAuth={true} />
@@ -189,8 +194,8 @@ export const UserProfile = () => {
         <div className='  flex flex-col items-center ' style={{ paddingTop: `${px(29)}` }}>
           <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>Иван Петров</h1>
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>ID: 584758</h1>
+          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
+          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${profile?.id}`}</h1>
         </div>
 
         <div
