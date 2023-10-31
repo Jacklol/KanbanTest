@@ -89,7 +89,7 @@ export const FaceIdPage = () => {
     });
 };
   handleSubmit() */
-  console.log(code[code.length - 1]);
+
 
   const { pathname } = useLocation();
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { px } from '../constants/Px';
 
 export const FaceIdDot = ({ error, code,index }) => {
-  console.log(code);
+
   const dotsColor = () => {
     if (error) {
       return 'bg-[#FF0000]';
