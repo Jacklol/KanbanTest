@@ -14,7 +14,7 @@ export const UserAccount = () => {
     <div  className="global-container">
       <main>
         <StyledContainer>
-          <Header isAuth={true} />
+          <Header />
           <Menu />
         </StyledContainer>
       </main>
