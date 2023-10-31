@@ -102,7 +102,7 @@ export const SearchMenuItemFilter = ({
           height={px(17)}
         />
       </div>
-      <div className='search-menu-item-filter-overflow'>
+      <div className='search-menu-item-filter-overflow '>
         <div className='search-menu-item-filter-content'>
           <h2>{selectedItem?.title}</h2>
           {position && (
@@ -153,8 +153,9 @@ export const SearchMenuItemFilter = ({
             <div
               style={{
                 gap: `${px(10)}`,
+                bottom:px(-8),
               }}
-              className='fixed left-1/2 top-[62%] z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
+              className='fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
             >
               <RoundedButton onClick={handleClear} bgShadow>
               <Icon

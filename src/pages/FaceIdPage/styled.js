@@ -35,6 +35,8 @@ export const StyledDot = styled.div`
   border-radius: ${px(12.5)};
 `;
 
+
+
 export const StyledKeyBoard = styled.div`
   display: grid;
   grid-template-columns: ${px(24)} ${px(24)} ${px(24)};
