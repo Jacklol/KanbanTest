@@ -25,6 +25,7 @@ import ConfidentialInfoPage from './ConfigentialInfoPage';
 import { ChangeCodePage } from './ChangeCodePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { ChangePhonePage } from './ChangePhonePage';
+import { AddCodePage } from './AddCodePage';
 
 export const Router = () => (
   <StateProvider>
@@ -54,6 +55,7 @@ export const Router = () => (
       <Route path={routes.changeCode} element={<ChangeCodePage />} />
       <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
       <Route path={routes.changePhone} element={<ChangePhonePage />} />
+      <Route path={routes.addCode} element={<AddCodePage />} />
     </Routes>
   </StateProvider>
 );

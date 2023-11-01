@@ -18,10 +18,11 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
-  const {  setSelectedOptions } = useContext(StateContext);
+  const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { position } = usePosition();
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+  const [scrollActive, setScrollActive] = useState(false);
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -88,9 +89,29 @@ export const SearchMenuItemFilter = ({
     navigate(-1);
     setSelectedItem(null);
   };
-  const handleClear = ()=>{
-    setSelectedOptions([])
-  }
+
+  const handleClear = () => {
+    setSelectedOptions([]);
+  };
+
+/*   useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      if (scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []); */
+
+
 
   return (
     <div className='search-menu-item-filter-container'>
@@ -153,25 +174,27 @@ export const SearchMenuItemFilter = ({
             <div
               style={{
                 gap: `${px(10)}`,
-                bottom:px(-8),
+                bottom: px(-8),
               }}
               className='fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
             >
-              <RoundedButton onClick={handleClear} bgShadow>
-              <Icon
-                      type={TypesIcon.ROUNDEDRETURN}
-                      viewBox='0 0 28.451 26.164'
-                      width={px(28.451)}
-                      height={px(26.164)}
-                    />
-              </RoundedButton>
-              <RoundedButton onClick={handleNavigate} bgShadow>                
+              {!!selectedOptions?.length && (
+                <RoundedButton onClick={handleClear} bgShadow>
+                  <Icon
+                    type={TypesIcon.ROUNDEDRETURN}
+                    viewBox='0 0 28.451 26.164'
+                    width={px(28.451)}
+                    height={px(26.164)}
+                  />
+                </RoundedButton>
+              )}
+              <RoundedButton onClick={handleNavigate} bgShadow>
                 <Icon
-                      type={TypesIcon.SEARCH}
-                      viewBox='0 0 22.357 22.357'
-                      width={px(22.357)}
-                      height={px(22.357)}
-                    />
+                  type={TypesIcon.SEARCH}
+                  viewBox='0 0 22.357 22.357'
+                  width={px(22.357)}
+                  height={px(22.357)}
+                />
               </RoundedButton>
             </div>
           </div>

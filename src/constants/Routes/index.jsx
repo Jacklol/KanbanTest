@@ -23,4 +23,5 @@ export const routes = {
   changeCode: '/change-code',
   settingsProfile: '/settings-profile',
   changePhone: '/change-phone',
+  addCode: '/add-code',
 };

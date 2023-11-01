@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202.876" height="247" viewBox="0 0 202.876 247">
+  <g id="Цифры" transform="translate(-61 -260)">
+    <text id="_1" data-name="1" transform="translate(61 304)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">1</tspan></text>
+    <text id="_4" data-name="4" transform="translate(61 368)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">4</tspan></text>
+    <text id="_7" data-name="7" transform="translate(61 432)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">7</tspan></text>
+    <text id="_2" data-name="2" transform="translate(150 304)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">2</tspan></text>
+    <text id="_5" data-name="5" transform="translate(150 368)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">5</tspan></text>
+    <text id="_8" data-name="8" transform="translate(150 432)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">8</tspan></text>
+    <text id="_0" data-name="0" transform="translate(150 496)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">0</tspan></text>
+    <text id="_3" data-name="3" transform="translate(238 304)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">3</tspan></text>
+    <text id="_6" data-name="6" transform="translate(238 368)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">6</tspan></text>
+    <text id="_9" data-name="9" transform="translate(238 432)" font-size="42" font-family="Roboto-Regular, Roboto"><tspan x="0" y="0">9</tspan></text>
+    <g id="delete" transform="translate(229 464)" opacity="0.495">
+      <g id="Group_160" data-name="Group 160" transform="translate(0 4)" opacity="0.801">
+        <path id="Path_101" data-name="Path 101" d="M31.243,27.251H10.9a.725.725,0,0,1-.53-.231L.2,16.121a.726.726,0,0,1,0-.993L10.368,4.23A.729.729,0,0,1,10.9,4H31.243a3.637,3.637,0,0,1,3.633,3.633V23.618A3.637,3.637,0,0,1,31.243,27.251ZM11.214,25.8H31.243a2.182,2.182,0,0,0,2.18-2.18V7.633a2.182,2.182,0,0,0-2.18-2.18H11.214L1.721,15.625Z" transform="translate(0 -4)"/>
+      </g>
+      <g id="Group_161" data-name="Group 161" transform="translate(16.711 9.814)" opacity="0.801">
+        <path id="Path_102" data-name="Path 102" d="M22.4,19.625a.73.73,0,0,1-.514-.212L11.712,9.241A.726.726,0,0,1,12.74,8.213L22.912,18.386a.726.726,0,0,1-.513,1.24Z" transform="translate(-11.5 -8.001)"/>
+      </g>
+      <g id="Group_162" data-name="Group 162" transform="translate(16.711 9.814)" opacity="0.705">
+        <path id="Path_103" data-name="Path 103" d="M12.227,19.625a.726.726,0,0,1-.514-1.24L21.885,8.213a.726.726,0,1,1,1.027,1.027L12.74,19.413a.724.724,0,0,1-.513.212Z" transform="translate(-11.5 -8.001)"/>
+      </g>
+    </g>
+  </g>
+</svg>

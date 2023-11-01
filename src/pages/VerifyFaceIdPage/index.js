@@ -49,7 +49,7 @@ export const VerifyFaceIdPage = () => {
       width: px(31.658),
       height: px(29.215),
       viewBox: '0 0 31.658 29.215',
-      navigatePatch: 'sms',
+      navigatePatch: 'add-code',
     },
     {
       id: 3,

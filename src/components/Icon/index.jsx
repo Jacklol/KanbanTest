@@ -35,6 +35,7 @@ import {ReactComponent as deleted } from './icons/deleted.svg'
 import {ReactComponent as userPhoto } from './icons/user-photo.svg'
 import {ReactComponent as marker } from './icons/marker.svg'
 import {ReactComponent as deleteCode } from './icons/delete-code.svg'
+import {ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg'
 import {ReactComponent as video } from './icons/video.svg'
 import {ReactComponent as search } from './icons/search.svg'
 import {ReactComponent as changeKey } from './icons/change-key.svg'
@@ -83,6 +84,7 @@ const sprite = {
   [TypesIcon.USERPHOTO]: userPhoto,
   [TypesIcon.MARKER]:marker,
   [TypesIcon.DELETECODE]:deleteCode,
+  [TypesIcon.DELETECODESMALL]:deleteCodeSmall,
   [TypesIcon.VIDEO]:video,
   [TypesIcon.SEARCH]:search,
   [TypesIcon.ROUNDEDRETURN]:roundedReturn,
