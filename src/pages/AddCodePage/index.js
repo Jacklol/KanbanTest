@@ -14,15 +14,11 @@ import { profileAuthCode, updateProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
 
 export const AddCodePage = () => {
-  const profile = useSelector(profileSelector);
-
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
   const [confirm, setСonfirm] = useState('');
 
   const navigate = useNavigate();
-
-  const [error, setError] = useState(null);
 
   const handleChangeCode = (value) => {
     if (code?.length < 4) {
@@ -38,12 +34,12 @@ export const AddCodePage = () => {
   const onClickButtonSubmit = async () => {
     if (code === confirm) {
       try {
-        const { status, data } = await dispatch(
+        dispatch(
           profileAuthCode({
-            authCode: 'code',
+            authCode: confirm,
           }),
         );
-        data?.verificationCode && alert(`Ваш код ${data?.verificationCode}`);
+
         navigate('/verify-face-id');
       } catch (error) {}
     }
@@ -80,7 +76,7 @@ export const AddCodePage = () => {
         }}
       >
         {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot isChangeCode error={error} code={code} index={index} />;
+          return <FaceIdDot isChangeCode error={false} code={code} index={index} />;
         })}
       </div>
       <div className='flex justify-center'>
