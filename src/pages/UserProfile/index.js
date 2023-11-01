@@ -30,7 +30,7 @@ export const UserProfile = () => {
     },
     {
       id: 2,
-      name: 'Вход и безопасность',
+      name: 'Вход и Надежность',
       iconName: 'SECURITY',
       width: 26.13,
       height: 30.07,
