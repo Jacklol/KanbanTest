@@ -31,9 +31,12 @@ export const AddCodePage = () => {
     setCode('');
   };
   const onClickButtonSubmit = () => {
+    if (code === confirm) {
+      navigate('/verify-face-id');
+    }
+
     setСonfirm('');
     setCode('');
-    navigate('/verify-face-id');
   };
 
   const { pathname } = useLocation();
@@ -44,6 +47,16 @@ export const AddCodePage = () => {
 
   return (
     <Main>
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          paddingTop: px(10),
+          paddingBottom: px(8),
+          
+        }}
+        className='text-center font-normal'
+      >{!!confirm?'Повторите код доступа': 'Придумайте код доступа'}</p>
       <div
         className='flex flex-row justify-center'
         style={{
@@ -144,11 +157,15 @@ export const AddCodePage = () => {
         </div>
       </div>
 
-      {code.length === 4 && confirm === code && (
+      {code.length === 4 && !!confirm && (
         <CustomAlert
           onClickButtonSubmit={onClickButtonSubmit}
           single
-          title={`Код доступа изменен на ${confirm}`}
+          title={
+            confirm === code
+              ? `Код доступа изменен на ${confirm}`
+              : 'Код доступа  и потверждение не совпадают'
+          }
           buttonRightText={'Ок'}
         />
       )}
