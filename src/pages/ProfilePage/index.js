@@ -14,7 +14,6 @@ export const ProfilePage = () => {
   const dispatch = useDispatch()
 
   const [showFilter, setShowFilter] = useState(false);
-  const [isAuth, setIsAuth] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
