@@ -13,7 +13,6 @@ import CustomAlert from '../../components/CustomAlert';
 import { profileAuthCode, updateProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
 
-
 export const AddCodePage = () => {
   const profile = useSelector(profileSelector);
 
@@ -36,24 +35,17 @@ export const AddCodePage = () => {
     setCode('');
   };
 
-  const onClickButtonSubmit =  async () => {
+  const onClickButtonSubmit = async () => {
     if (code === confirm) {
       try {
-       
-  
-              const { status, data } = await  dispatch(
-                profileAuthCode({
-                  authCode: 'code',
-
-          
-                }),
-              );
-              data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
-                navigate('/verify-face-id');
-            } catch (error) {
-
-        }
-
+        const { status, data } = await dispatch(
+          profileAuthCode({
+            authCode: 'code',
+          }),
+        );
+        data?.verificationCode && alert(`Ваш код ${data?.verificationCode}`);
+        navigate('/verify-face-id');
+      } catch (error) {}
     }
 
     setСonfirm('');
@@ -74,10 +66,11 @@ export const AddCodePage = () => {
           lineHeight: px(26),
           paddingTop: px(10),
           paddingBottom: px(8),
-          
         }}
         className='text-center font-normal'
-      >{!!confirm?'Повторите код доступа': 'Придумайте код доступа'}</p>
+      >
+        {!!confirm ? 'Повторите код доступа' : 'Придумайте код доступа'}
+      </p>
       <div
         className='flex flex-row justify-center'
         style={{
