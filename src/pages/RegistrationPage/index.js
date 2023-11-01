@@ -6,8 +6,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
-import * as S from './styled';
-import { Input } from '../../components';
+import { Button, Input } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
 
 export const RegistrationPage = () => {
@@ -70,7 +69,6 @@ export const RegistrationPage = () => {
     navigate('/');
   };
 
-
   const navigateSms = () => {
     navigate('/sms');
   };
@@ -92,17 +90,17 @@ export const RegistrationPage = () => {
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
 
-  const onClickButtonSubmit = ()=> {
+  const onClickButtonSubmit = () => {
     setShowAlert(false);
     navigate('/profile');
-  }
+  };
 
   useEffect(() => {
     showAlert
-      ? document.body.classList.add("overflow-hidden")
-      : document.body.classList.remove("overflow-hidden");
+      ? document.body.classList.add('overflow-hidden')
+      : document.body.classList.remove('overflow-hidden');
 
-    return () => document.body.classList.remove("overflow-hidden");
+    return () => document.body.classList.remove('overflow-hidden');
   }, [showAlert]);
 
   return (
@@ -112,9 +110,8 @@ export const RegistrationPage = () => {
           style={{
             padding: `${px(19)} ${px(15)} ${px(72)} ${px(15)}`,
             maxWidth: px(768),
-            minHeight: '100vh',
           }}
-          className='w-full h-auto '
+          className='w-full h-auto min-h-screen'
         >
           <div>
             <div className='flex justify-end'>
@@ -164,7 +161,17 @@ export const RegistrationPage = () => {
                 />
               )}
               {isCode && (
-                <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+                <Input
+                  placeholder='Ввести код…'
+                  onChange={handleChangeCode}
+                  className='border-solid border-[#dddddd] border-[1px]'
+                  value={code}
+                  style={{
+                    padding: `${px(17)} ${px(20)} ${px(17)} ${px(18)}`,
+                    marginBottom: `${px(10)}`,
+                    fontSize: `${px(20)}`,
+                  }}
+                />
               )}
             </div>
             {!isCode && (
@@ -182,7 +189,7 @@ export const RegistrationPage = () => {
                 />
               </div>
             )}
-            <S.StyledButton
+            <Button
               type='submit'
               onClick={!isCode ? handleReg : handleRegCode}
               disabled={
@@ -190,22 +197,53 @@ export const RegistrationPage = () => {
                   ? !phone || !name || !isValidPhone || !isChecked || !!time
                   : !code || !isValidCode
               }
+              className='border-solid border-[#dddddd] border-[1px] w-full '
+              style={{
+                fontSize: `${px(20)}`,
+                marginBottom: ` ${px(89)}`,
+                height: `${px(60)}`,
+                borderRadius: 0,
+              }}
             >
               Зарегистрироваться
-            </S.StyledButton>
+            </Button>
 
             {time > 0 ? (
-              <S.StyledTimer>
-                <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
-                <S.StyledTextTimer>{` ${minutes}:${
-                  seconds < 10 ? '0' + `${seconds}` : seconds
-                }`}</S.StyledTextTimer>
-              </S.StyledTimer>
+              <div className='flex justify-between'>
+                <p
+                  className='text-[#000000] font-light'
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                >
+                  Повторный запрос кода через
+                </p>
+                <p>{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
+              </div>
             ) : (
-              <S.StyledWrap>
-                <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
-                <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
-              </S.StyledWrap>
+              <div className='flex justify-between'>
+                <button
+                  className='text-[#0a84fe]'
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                  onClick={handleReg}
+                >
+                  Отправить повторно
+                </button>
+                <div
+                  className='text-[#ff0a0a]'
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                  onClick={navigateSms}
+                >
+                  Не приходит SMS
+                </div>
+              </div>
             )}
           </div>
           {showAlert && (
@@ -213,8 +251,7 @@ export const RegistrationPage = () => {
               onClickButtonSubmit={onClickButtonSubmit}
               single
               title={'Регистрация прошла успешно.'}
-   
-            buttonRightText={'Ок'}
+              buttonRightText={'Ок'}
             />
           )}
         </div>
