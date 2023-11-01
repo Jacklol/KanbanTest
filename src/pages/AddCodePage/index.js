@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ButtonCastom } from '../../components/ButtonCastom';
 import { Icon } from '../../components/Icon';
@@ -10,8 +10,13 @@ import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Main } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
+import { profileAuthCode, updateProfile } from '../../actions/profile';
+import { profileSelector } from '../../selectors/profile';
+
 
 export const AddCodePage = () => {
+  const profile = useSelector(profileSelector);
+
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
   const [confirm, setСonfirm] = useState('');
@@ -30,9 +35,25 @@ export const AddCodePage = () => {
     setСonfirm(code);
     setCode('');
   };
-  const onClickButtonSubmit = () => {
+
+  const onClickButtonSubmit =  async () => {
     if (code === confirm) {
-      navigate('/verify-face-id');
+      try {
+       
+  
+              const { status, data } = await  dispatch(
+                profileAuthCode({
+                  authCode: 'code',
+
+          
+                }),
+              );
+              data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
+                navigate('/verify-face-id');
+            } catch (error) {
+
+        }
+
     }
 
     setСonfirm('');
