@@ -25,5 +25,5 @@ export const faceIdPageConstant = [
     { id: '9', value: '9', isIcon: false, position: 'right' },
     { id: '10', value: 'Продолжить', isIcon: false, isText: true, position: 'left' },
     { id: '0', value: '0', isIcon: false, position: 'center' },
-    { id: '12', value: 'TOUCHID', isIcon: true, position: 'right' },
+    { id: '12', value: '', isIcon: true, position: 'right' },
   ];

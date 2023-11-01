@@ -35,6 +35,7 @@ import {ReactComponent as deleted } from './icons/deleted.svg'
 import {ReactComponent as userPhoto } from './icons/user-photo.svg'
 import {ReactComponent as marker } from './icons/marker.svg'
 import {ReactComponent as deleteCode } from './icons/delete-code.svg'
+import {ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg'
 import {ReactComponent as video } from './icons/video.svg'
 import {ReactComponent as search } from './icons/search.svg'
 import {ReactComponent as changeKey } from './icons/change-key.svg'
@@ -44,6 +45,13 @@ import {ReactComponent as clock } from './icons/clock.svg'
 import {ReactComponent as bigBasket } from './icons/big-basket.svg'
 import {ReactComponent as passport } from './icons/passport.svg'
 import {ReactComponent as document } from './icons/document.svg'
+import {ReactComponent as home } from './icons/home.svg'
+import {ReactComponent as stats } from './icons/stats.svg'
+import {ReactComponent as games } from './icons/games.svg'
+import {ReactComponent as gallery } from './icons/gallery.svg'
+import {ReactComponent as camera } from './icons/camera.svg'
+import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
+import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
 
 
 const sprite = {
@@ -80,6 +88,7 @@ const sprite = {
   [TypesIcon.USERPHOTO]: userPhoto,
   [TypesIcon.MARKER]:marker,
   [TypesIcon.DELETECODE]:deleteCode,
+  [TypesIcon.DELETECODESMALL]:deleteCodeSmall,
   [TypesIcon.VIDEO]:video,
   [TypesIcon.SEARCH]:search,
   [TypesIcon.ROUNDEDRETURN]:roundedReturn,
@@ -89,6 +98,13 @@ const sprite = {
   [TypesIcon.BIGBASKET]:bigBasket,
   [TypesIcon.PASSPORT]:passport,
   [TypesIcon.DOCUMENT]:document,
+  [TypesIcon.HOME]:home,
+  [TypesIcon.STATS]:stats,
+  [TypesIcon.GAMES]:games,
+  [TypesIcon.GALLERY]:gallery,
+  [TypesIcon.CAMERA]:camera,
+  [TypesIcon.ARROWLEFT]:arrowLeft,
+  [TypesIcon.ARROWRIGHT]:arrowRight
 };
 
 export const Icon = (props) => {
@@ -99,7 +115,7 @@ export const Icon = (props) => {
     viewBox = '0 0 24 24',
     width = '24px',
     height = '24px',
-    fill = colors.brown,
+    fill = colors.black,
     color = '',
     onClick,
     onMouseDown,

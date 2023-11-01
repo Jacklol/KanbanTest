@@ -10,6 +10,7 @@ const px = (size) =>
 export const StyledContainer = styled.div`
   padding: ${px(10)} ${px(15)} ${(props) => props.bottom || `${px(30)}`}
     ${px(15)};
+    
 `;
 
 export const StyledOptionContainer = styled.div`
@@ -25,11 +26,9 @@ export const StyledText = styled.p`
 export const StyledObjectItem = styled.div`
   display: flex;
   flex-direction: row;
-  gap: ${px(21.4)};
   align-items: center;
-  width: 100%;
   padding: ${(props) =>
-    props.padding || `${px(19)} ${px(15)} ${px(23)} ${px(15)}`};
+    props.padding || `${px(19)} ${px(15)} ${px(25)} ${px(15)}`};
   border-radius: ${px(0)};
   border-bottom: ${(props) => props.border || "solid #000 1px"};
 `;
@@ -78,10 +77,14 @@ export const StyledImg = styled.img`
 export const StyledTitle = styled.div`
   font-size: ${px(20)};
   font-weight: 400;
-  width: 85%;
   line-height: ${px(26)};
+    margin-left: ${(props) =>
+      props.padding || 0};
+    width: 100%;
 `;
 
 export const StyledIcon = styled(Icon)`
-  width: 15%;
+  
+    
+    width: 15%;
 `;

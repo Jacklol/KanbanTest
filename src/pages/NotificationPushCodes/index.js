@@ -1,0 +1,79 @@
+import { Main } from '../../components';
+import { px } from '../../constants/Px';
+import Switch from '../../components/switch';
+import { Link } from 'react-router-dom';
+
+export const NotificationPushCodes = () => {
+  return (
+    <Main title='Push-коды '>
+      <div className='flex flex-column '>
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+            paddingBottom: px(65),
+          }}
+        >
+          Уведомления о бронировании, платежах и других операций
+        </p>
+        <div>
+          <div className='flex flex-column '>
+            <div
+              className='flex flex-row items-center justify-between'
+              style={{
+                paddingBottom: px(36),
+              }}
+            >
+              <h1
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingRight: px(111),
+                }}
+              >
+                Устройства
+              </h1>
+              <Link to={'#'}>
+                <p
+                  className='text-[#0A84FE]'
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Изменить
+                </p>
+              </Link>
+            </div>
+            <div className='flex flex-row  justify-between items-center'>
+              <div className='flex flex-column'>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  Iphone
+                </p>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Текущее
+                </p>
+              </div>
+              <div style={{
+                width:px(51),
+                height:px(31)
+              }}>
+                <Switch />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Main>
+  );
+};

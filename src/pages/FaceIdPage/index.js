@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { ButtonCastom } from '../../components/ButtonCastom';
 import { Icon } from '../../components/Icon';
+import FaceIdDot from '../../components/face-id-dot';
+import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { SizesButton } from '../../constants/SizeButton';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
-import * as S from './styled';
-import { authCode, profile } from '../../api/auth';
-import { faceIdPageConstant } from '../../constants/Component';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -45,14 +44,14 @@ export const FaceIdPage = () => {
 
   const handleAddCode = async () => {
     try {
-      const response = authCode({ authCode: '4444' });
+  /*     const response = authCode({ authCode: '4444' }); */
     } catch (error) {}
   };
 
   const handleProfile = async (e) => {
     try {
       e.preventDefault();
-      const response = profile();
+    
   
     } catch (error) {}
   };
@@ -101,97 +100,103 @@ export const FaceIdPage = () => {
   return (
     <>
       <main>
-        <S.StyledIconWrap onClick={handleClose}>
+        <div
+          onClick={handleClose}
+          className='bg-[#ffffff]'
+          style={{
+            padding: `${px(20)} ${px(15)}`,
+          }}
+        >
           <Icon
             type={TypesIcon.COLORBACK}
             viewBox='0 0 11.6 19.76'
             width={px(11.6)}
             height={px(17)}
           />
-        </S.StyledIconWrap>
-        <S.StyledWrap>
-          <S.StyledHeader>{greeting}</S.StyledHeader>
-          <S.StyledRowDot>
-            <S.StyledDot
-              border={code?.length !== 4 && '1px solid #030303'}
-              opacity={code?.length === 4 ? 1 : 0.3}
-              color={
-                error
-                  ? '#FF0000'
-                  : code?.length === 4
-                  ? '#00FF11'
-                  : code?.length > 0
-                  ? '#030303'
-                  : null
-              }
-            />
-            <S.StyledDot
-              border={code?.length !== 4 && '1px solid #030303'}
-              opacity={code?.length === 4 ? 1 : 0.3}
-              color={
-                error
-                  ? '#FF0000'
-                  : code?.length === 4
-                  ? '#00FF11'
-                  : code?.length > 1
-                  ? '#030303'
-                  : null
-              }
-            />
-            <S.StyledDot
-              border={code?.length !== 4 && '1px solid #030303'}
-              opacity={code?.length === 4 ? 1 : 0.3}
-              color={
-                error
-                  ? '#FF0000'
-                  : code?.length === 4
-                  ? '#00FF11'
-                  : code?.length > 2
-                  ? '#030303'
-                  : null
-              }
-            />
-            <S.StyledDot
-              border={code?.length !== 4 && '1px solid #030303'}
-              opacity={code?.length === 4 ? 1 : 0.3}
-              color={
-                error
-                  ? '#FF0000'
-                  : code?.length === 4
-                  ? '#00FF11'
-                  : code?.length > 3
-                  ? '#030303'
-                  : null
-              }
-            />
-          </S.StyledRowDot>
+        </div>
 
-          <S.StyledKeyBoard>
+        <div className='flex flex-column bg-[#ffffff] min-h-screen h-auto' s>
+          <p
+            style={{
+              fontSize: `${px(32)}`,
+              lineHeight: ` ${px(43)}`,
+              paddingTop: `${px(20)}`,
+            }}
+            className='font-normal text-[#000000] text-center'
+          >
+            {greeting}
+          </p>
+
+          <div
+            className='flex flex-row justify-center'
+            style={{
+              gap: `${px(19.2)}`,
+              paddingTop: `${px(16)}`,
+              paddingBottom: `${px(23.5)}`,
+            }}
+          >
+            {[0, 1, 2, 3].map((index) => {
+              return <FaceIdDot error={error} code={code} index={index} />;
+            })}
+          </div>
+
+          <div
+            className='grid justify-items-center'
+            style={{
+              gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
+              gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
+
+              padding: `0 ${px(58)} 0 ${px(61)}`,
+              rowGap: `${px(9)}`,
+              columnGap: ` ${px(64)}`,
+            }}
+          >
             {faceIdPageConstant.map((item) =>
               10 > item.id && item.id !== '0' ? (
-                <S.StyledButtonCastom
+                <ButtonCastom
                   typeButton={TypesButton.NOCOLOR}
                   type='submit'
                   formId='form-add-address'
+                  className='font-normal flex flex-row justify-stretch '
+                  style={{
+                    fontSize: `${px(42)}`,
+                    lineHeight: `${px(55)}`,
+                    padding: 0,
+                  }}
                   key={item?.id}
                   onClick={() => {
                     !item?.isText && !item?.isIcon && handleChangeCode(item?.value);
                   }}
                 >
                   {item.value}
-                </S.StyledButtonCastom>
+                </ButtonCastom>
               ) : (
-                <div >
+                <div>
                   {item?.isText ? (
-                    <S.StyledButtonWords
+                    <div
                       onClick={() => {
                         navigate('/login');
                       }}
+                      className='flex flex-column'
+                      style={{
+                        height: `${px(70)}`,
+                        width: `${px(56)}`,
+                      }}
                     >
                       {item.value.split(' ').map((item) => {
-                        return <S.StyledText>{item}</S.StyledText>;
+                        return (
+                          <p
+                            className='text-[#000000] opacity-30 text-center'
+                            style={{
+                              fontSize: `${px(20)}`,
+                              lineHeight: `${px(22)}`,
+                            }}
+                          >
+                            {item}
+                          </p>
+                        );
                       })}
-                    </S.StyledButtonWords>
+                    </div>
                   ) : item?.isIcon && code?.length === 0 ? (
                     <Icon
                       type={`${TypesIcon[item.value]}`}
@@ -219,20 +224,24 @@ export const FaceIdPage = () => {
                       }}
                     />
                   ) : (
-                    <div  style={{
-                      fontSize: `${px(42)}`,
-                      lineHeight: `${px(55)}`,
-                      paddingTop:`${px(8.5)}`,
-                      paddingLeft:`${px(50)}`,
-                      paddingRight:`${px(50)}`,
-                      fontWeight: 400,
-                    }}>{item.value}</div>
+                    <div
+                      style={{
+                        fontSize: `${px(42)}`,
+                        lineHeight: `${px(55)}`,
+                        paddingTop: `${px(8.5)}`,
+                        paddingLeft: `${px(50)}`,
+                        paddingRight: `${px(50)}`,
+                        fontWeight: 400,
+                      }}
+                    >
+                      {item.value}
+                    </div>
                   )}
                 </div>
               ),
             )}
-          </S.StyledKeyBoard>
-        </S.StyledWrap>
+          </div>
+        </div>
       </main>
     </>
   );

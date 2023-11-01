@@ -24,6 +24,7 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
         setSelectedOptions(newOptions)
     }
 
+
     return (
         <>
             {filter.type === "checkbox" ? (

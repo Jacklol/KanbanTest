@@ -4,11 +4,16 @@ import { Header } from '../../components/header';
 import { useNavigate } from 'react-router';
 import CustomAlert from '../../components/CustomAlert';
 import * as S from './styled';
+import { px } from '../../constants/Px';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../actions/auth/thunks/logout';
+import DraggableModal from '../../components/draggable-modal';
+import { Avatar } from '../../components/Avatar';
 
 export const ProfilePage = () => {
+  const dispatch = useDispatch()
 
   const [showFilter, setShowFilter] = useState(false);
-  const [isAuth, setIsAuth] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -19,13 +24,6 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
 
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    if (window.location.pathname.includes('/auth')) {
-      setIsAuth(true);
-    }
-  }, []);
-
 
 
   useEffect(() => {
@@ -41,38 +39,44 @@ export const ProfilePage = () => {
   const handleLogout = () => {
     setShowAlert(true);
   };
+
   function onClickButtonClose() {
     setShowAlert(false);
   }
 
-  function onClickButtonSubmit() {
-    navigate('/');
-  }
+
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
-  const px = (size) =>
-    size < 0
-      ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
-      : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+
+  const onClickButtonSubmit = ()=> {
+    dispatch(logout())
+    navigate('/');
+  }
+
 
 
   return (
-    <div className='global-container'>
+    <div className='global-container '>
+    {/*   <div >
+        <DraggableModal children={<Avatar/>} show={true} />
+
+      </div> */}
+
       <Header
-        isAuth={true}
-        menuToggleOpen={menuToggleOpen}
-        setMenuToggleOpen={setMenuToggleOpen}
-        showFilter={showFilter}
-        setShowFilter={setShowFilter}
-        showSearch={showSearch}
-        setShowSearch={setShowSearch}
-        toggleLockClass={toggleLockClass}
-        showAdd={showAdd}
-        setShowAdd={setShowAdd}
+       menuToggleOpen={menuToggleOpen}
+       setMenuToggleOpen={setMenuToggleOpen}
+       showFilter={showFilter}
+       setShowFilter={setShowFilter}
+       showSearch={showSearch}
+       setShowSearch={setShowSearch}
+       toggleLockClass={toggleLockClass}
+       showAdd={showAdd}
+       setShowAdd={setShowAdd}
+
       />
       <main>
         <S.StyledContainer>

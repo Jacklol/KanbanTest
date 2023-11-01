@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Button } from './button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import RangeSlider from './range-slider';
@@ -18,10 +18,16 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
-  const {  setSelectedOptions } = useContext(StateContext);
+  const prevScrollTop = useRef(0);
+  const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { position } = usePosition();
+
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+  const [scrollActive, setScrollActive] = useState(false);
+
+
+  console.log('scrollActive' , scrollActive)
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -88,9 +94,34 @@ export const SearchMenuItemFilter = ({
     navigate(-1);
     setSelectedItem(null);
   };
-  const handleClear = ()=>{
-    setSelectedOptions([])
-  }
+
+  const handleClear = () => {
+    setSelectedOptions([]);
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const element = document.getElementById("scroll");
+      const scrollTop = element.scrollTop;
+      const height = element.scrollHeight - element.clientHeight - 110;
+
+      if (scrollTop >height || scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;     
+    };
+    
+    const element = document.getElementById("scroll");
+    element.addEventListener('scroll', handleScroll);
+    return () => element.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
+
+
+
 
   return (
     <div className='search-menu-item-filter-container'>
@@ -102,7 +133,7 @@ export const SearchMenuItemFilter = ({
           height={px(17)}
         />
       </div>
-      <div className='search-menu-item-filter-overflow'>
+      <div      id="scroll" className='search-menu-item-filter-overflow '>
         <div className='search-menu-item-filter-content'>
           <h2>{selectedItem?.title}</h2>
           {position && (
@@ -151,30 +182,35 @@ export const SearchMenuItemFilter = ({
               );
             })}
             <div
+       
               style={{
                 gap: `${px(10)}`,
+                bottom: px(-8),
+            
               }}
-              className='fixed left-1/2 top-[62%] z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
+              className={`${ !scrollActive&&  'opacity-0 overflow-hidden'} fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center`}
             >
-              <RoundedButton onClick={handleClear} bgShadow>
-              <Icon
-                      type={TypesIcon.ROUNDEDRETURN}
-                      viewBox='0 0 28.451 26.164'
-                      width={px(28.451)}
-                      height={px(26.164)}
-                    />
-              </RoundedButton>
-              <RoundedButton onClick={handleNavigate} bgShadow>                
+              {!!selectedOptions?.length && (
+                <RoundedButton onClick={handleClear} bgShadow>
+                  <Icon
+                    type={TypesIcon.ROUNDEDRETURN}
+                    viewBox='0 0 28.451 26.164'
+                    width={px(28.451)}
+                    height={px(26.164)}
+                  />
+                </RoundedButton>
+              )}
+              <RoundedButton onClick={handleNavigate} bgShadow>
                 <Icon
-                      type={TypesIcon.SEARCH}
-                      viewBox='0 0 22.357 22.357'
-                      width={px(22.357)}
-                      height={px(22.357)}
-                    />
+                  type={TypesIcon.SEARCH}
+                  viewBox='0 0 22.357 22.357'
+                  width={px(22.357)}
+                  height={px(22.357)}
+                />
               </RoundedButton>
             </div>
           </div>
-          <div style={{ paddingBottom: px(60) }}>
+          <div >
             <Button onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
               Применить
             </Button>

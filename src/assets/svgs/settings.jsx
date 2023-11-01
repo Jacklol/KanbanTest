@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 export default function SettingsSvg() {
     const navigate = useNavigate();
     function navigateToProfile (){
-        navigate('/profile')
+        navigate('/user-profile')
     }
 
     return (

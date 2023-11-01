@@ -22,4 +22,10 @@ export const routes = {
   notification: '/notification',
   changeCode: '/change-code',
   settingsProfile: '/settings-profile',
+  changePhone: '/change-phone',
+  addCode: '/add-code',
+  notificationDevices: '/notification-devices',
+  notificationDevicesList: '/notification-devices-list',
+  notificationPushCodes: '/notification-push-codes',
+  notificationSendingTime: '/notification-sending-time',
 };

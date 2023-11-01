@@ -40,7 +40,7 @@ export const VerifyFaceIdPage = () => {
       width: px(28.492),
       height: px(28.492),
       viewBox: '0 0 28.492 28.492',
-      navigatePatch: '/sms',
+      navigatePatch: 'change-phone',
     },
     {
       id: 2,
@@ -49,7 +49,7 @@ export const VerifyFaceIdPage = () => {
       width: px(31.658),
       height: px(29.215),
       viewBox: '0 0 31.658 29.215',
-      navigatePatch: 'sms',
+      navigatePatch: 'add-code',
     },
     {
       id: 3,
@@ -72,7 +72,7 @@ export const VerifyFaceIdPage = () => {
   ];
 
   return (
-    <Main title='Вход и Надежность'>
+    <Main navigatePatch='/user-profile' title='Вход и Надежность'>
       <div
         style={{
           marginTop: px(15),

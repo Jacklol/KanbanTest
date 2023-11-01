@@ -6,7 +6,6 @@ import { BlockedPage } from './BlockedPage';
 import { routes } from '../constants/Routes';
 import { RegistrationPage } from './RegistrationPage';
 import { FaceIdPage } from './FaceIdPage';
-import { AuthPage } from './AuthPage';
 import { MapPage } from './MapPage';
 import { UserProfile } from './UserProfile';
 import { SliderPage } from './SliderPage';
@@ -25,6 +24,14 @@ import { Notification } from './Notification';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
 import { ChangeCodePage } from './ChangeCodePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
+import { ChangePhonePage } from './ChangePhonePage';
+import { AddCodePage } from './AddCodePage';
+import { NotificationDevices } from './Notification-devices';
+import { NotificationDevicesList } from './NotificationDevicesList';
+import { NotificationPushCodes } from './NotificationPushCodes';
+import { NotificationSendingTime } from './NotificationSendingTime';
+
+
 
 
 export const Router = () => (
@@ -36,7 +43,6 @@ export const Router = () => (
       <Route path={routes.blocked} element={<BlockedPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
-      <Route path={routes.auth} element={<AuthPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.userProfile} element={<UserProfile />} />
       <Route path={routes.slider} element={<SliderPage />} />
@@ -55,6 +61,13 @@ export const Router = () => (
       <Route path={routes.confidentialInfo} element={<ConfidentialInfoPage />} />
       <Route path={routes.changeCode} element={<ChangeCodePage />} />
       <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
+      <Route path={routes.changePhone} element={<ChangePhonePage />} />
+      <Route path={routes.addCode} element={<AddCodePage />} />
+      <Route path={routes.notificationDevices} element={<NotificationDevices />} />
+      <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
+      <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
+      <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
+
     </Routes>
   </StateProvider>
 );

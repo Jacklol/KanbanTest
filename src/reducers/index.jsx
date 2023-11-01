@@ -1,6 +1,6 @@
 import { combineReducers } from '@reduxjs/toolkit';
 import { pick } from 'lodash';
-import { users } from './users';
+import { profile } from './profile';
 import { loaders } from './loaders/index';
 import { auth } from './auth';
 
@@ -10,7 +10,7 @@ const getClearState = (state, notClearSystemData) =>
 
 export const createRootReducer = () => {
   const reducers = combineReducers({
-    users,
+    profile,
     loaders,
     auth,
   });

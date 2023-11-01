@@ -1,10 +1,10 @@
 import { request } from '@/helpers/api/request';
 
-export const profile = async () => {
+export const profileAvatar = async () => {
 
   const response =   await request({
-    url: `profile`,
-    method: 'GET',
+    url: `profile/avatar`,
+    method: 'PATCH',
   });
 
   return response;

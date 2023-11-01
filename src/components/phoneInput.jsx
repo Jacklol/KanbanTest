@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import * as S from '../pages/LoginPage/styled';
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 
 export const PhoneInput = () => {
   const [country, setCountry] = useState({
