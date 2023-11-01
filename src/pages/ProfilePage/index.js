@@ -7,6 +7,8 @@ import * as S from './styled';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
 import { logout } from '../../actions/auth/thunks/logout';
+import DraggableModal from '../../components/draggable-modal';
+import { Avatar } from '../../components/Avatar';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch()
@@ -59,19 +61,25 @@ export const ProfilePage = () => {
 
 
   return (
-    <div className='global-container'>
-      <Header
-        isAuth={true}
-        menuToggleOpen={menuToggleOpen}
-        setMenuToggleOpen={setMenuToggleOpen}
-        showFilter={showFilter}
-        setShowFilter={setShowFilter}
-        showSearch={showSearch}
-        setShowSearch={setShowSearch}
-        toggleLockClass={toggleLockClass}
-        showAdd={showAdd}
-        setShowAdd={setShowAdd}
-      />
+    <div className='global-container '>
+      <div >
+        <DraggableModal children={<Avatar/>} show={true} />
+
+      </div>
+
+      {/*<Header*/}
+      {/*  isAuth={true}*/}
+      {/*  menuToggleOpen={menuToggleOpen}*/}
+      {/*  setMenuToggleOpen={setMenuToggleOpen}*/}
+      {/*  showFilter={showFilter}*/}
+      {/*  setShowFilter={setShowFilter}*/}
+      {/*  showSearch={showSearch}*/}
+      {/*  setShowSearch={setShowSearch}*/}
+      {/*  toggleLockClass={toggleLockClass}*/}
+      {/*  showAdd={showAdd}*/}
+      {/*  setShowAdd={setShowAdd}*/}
+
+      {/*/>*/}
       <main>
         <S.StyledContainer>
           {PROFILE.map((item) => (

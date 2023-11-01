@@ -48,6 +48,10 @@ import {ReactComponent as document } from './icons/document.svg'
 import {ReactComponent as home } from './icons/home.svg'
 import {ReactComponent as stats } from './icons/stats.svg'
 import {ReactComponent as games } from './icons/games.svg'
+import {ReactComponent as gallery } from './icons/gallery.svg'
+import {ReactComponent as camera } from './icons/camera.svg'
+import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
+import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
 
 
 const sprite = {
@@ -97,6 +101,10 @@ const sprite = {
   [TypesIcon.HOME]:home,
   [TypesIcon.STATS]:stats,
   [TypesIcon.GAMES]:games,
+  [TypesIcon.GALLERY]:gallery,
+  [TypesIcon.CAMERA]:camera,
+  [TypesIcon.ARROWLEFT]:arrowLeft,
+  [TypesIcon.ARROWRIGHT]:arrowRight
 };
 
 export const Icon = (props) => {

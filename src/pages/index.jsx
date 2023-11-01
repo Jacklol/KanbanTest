@@ -26,6 +26,13 @@ import { ChangeCodePage } from './ChangeCodePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { AddCodePage } from './AddCodePage';
+import { NotificationDevices } from './Notification-devices';
+import { NotificationDevicesList } from './NotificationDevicesList';
+import { NotificationPushCodes } from './NotificationPushCodes';
+import { NotificationSendingTime } from './NotificationSendingTime';
+
+
+
 
 export const Router = () => (
   <StateProvider>
@@ -56,6 +63,11 @@ export const Router = () => (
       <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
       <Route path={routes.changePhone} element={<ChangePhonePage />} />
       <Route path={routes.addCode} element={<AddCodePage />} />
+      <Route path={routes.notificationDevices} element={<NotificationDevices />} />
+      <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
+      <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
+      <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
+
     </Routes>
   </StateProvider>
 );
