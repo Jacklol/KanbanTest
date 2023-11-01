@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Button } from './button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import RangeSlider from './range-slider';
@@ -18,11 +18,16 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
+  const prevScrollTop = useRef(0);
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { position } = usePosition();
+
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [scrollActive, setScrollActive] = useState(false);
+
+
+  console.log('scrollActive' , scrollActive)
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -94,22 +99,27 @@ export const SearchMenuItemFilter = ({
     setSelectedOptions([]);
   };
 
-/*   useEffect(() => {
+  useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
-      if (scrollTop > prevScrollTop.current) {
+      const element = document.getElementById("scroll");
+      const scrollTop = element.scrollTop;
+      const height = element.scrollHeight - element.clientHeight - 110;
+
+      if (scrollTop >height || scrollTop > prevScrollTop.current) {
         setScrollActive(false);
       } else if (scrollTop < prevScrollTop.current) {
         setScrollActive(true);
       }
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+      prevScrollTop.current = scrollTop;     
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []); */
+    
+    const element = document.getElementById("scroll");
+    element.addEventListener('scroll', handleScroll);
+    return () => element.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
+
 
 
 
@@ -123,7 +133,7 @@ export const SearchMenuItemFilter = ({
           height={px(17)}
         />
       </div>
-      <div className='search-menu-item-filter-overflow '>
+      <div      id="scroll" className='search-menu-item-filter-overflow '>
         <div className='search-menu-item-filter-content'>
           <h2>{selectedItem?.title}</h2>
           {position && (
@@ -172,11 +182,13 @@ export const SearchMenuItemFilter = ({
               );
             })}
             <div
+       
               style={{
                 gap: `${px(10)}`,
                 bottom: px(-8),
+            
               }}
-              className='fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center'
+              className={`${ !scrollActive&&  'opacity-0 overflow-hidden'} fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center`}
             >
               {!!selectedOptions?.length && (
                 <RoundedButton onClick={handleClear} bgShadow>
@@ -198,7 +210,7 @@ export const SearchMenuItemFilter = ({
               </RoundedButton>
             </div>
           </div>
-          <div style={{ paddingBottom: px(60) }}>
+          <div >
             <Button onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
               Применить
             </Button>
