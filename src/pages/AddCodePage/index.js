@@ -9,10 +9,12 @@ import { px } from '../../constants/Px';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Main } from '../../components';
+import CustomAlert from '../../components/CustomAlert';
 
 export const AddCodePage = () => {
   const dispatch = useDispatch();
   const [code, setCode] = useState('');
+  const [confirm, setСonfirm] = useState('');
 
   const navigate = useNavigate();
 
@@ -22,6 +24,16 @@ export const AddCodePage = () => {
     if (code?.length < 4) {
       setCode(code + value);
     }
+  };
+
+  const handleConfirm = () => {
+    setСonfirm(code);
+    setCode('');
+  };
+  const onClickButtonSubmit = () => {
+    setСonfirm('');
+    setCode('');
+    navigate('/verify-face-id');
   };
 
   const { pathname } = useLocation();
@@ -41,7 +53,7 @@ export const AddCodePage = () => {
         }}
       >
         {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot error={error} code={code} index={index} />;
+          return <FaceIdDot isChangeCode error={error} code={code} index={index} />;
         })}
       </div>
       <div className='flex justify-center'>
@@ -50,7 +62,7 @@ export const AddCodePage = () => {
           style={{
             gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
             gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
-
+            padding: `${px(0)} ${px(41.1)} ${px(0)} ${px(46)}`,
             rowGap: `${px(9)}`,
             columnGap: ` ${px(64)}`,
           }}
@@ -77,19 +89,16 @@ export const AddCodePage = () => {
             ) : (
               <div className='flex items-center'>
                 {item?.isText ? (
-                  <div
-                    onClick={() => {
-                      navigate('/login');
-                    }}
-                    className='flex flex-column items-center justify-center'
-                    style={{
-                      height: `${px(55)}`,
-                      width: `${px(56)}`,
-                    
-                    }}
-                  >
-                    {item.value.split(' ').map((item) => (
-                      
+                  code?.length === 4 && (
+                    <div
+                      className='flex flex-column items-center justify-center'
+                      style={{
+                        height: `${px(55)}`,
+                        width: `${px(56)}`,
+                      }}
+                      onClick={handleConfirm}
+                    >
+                      {item.value.split(' ').map((item) => (
                         <p
                           className='text-[#0A84FE] font-normal'
                           style={{
@@ -99,25 +108,30 @@ export const AddCodePage = () => {
                         >
                           {item}
                         </p>
-                      
-                ))}
-                  </div>
+                      ))}
+                    </div>
+                  )
                 ) : item?.isIcon ? (
-                  <Icon
-                    type={TypesIcon.DELETECODE}
-                    viewBox='0 0 40 40'
-                    width={px(41)}
-                    height={px(41)}
-            
-                    onClick={() => {
-                      setCode(code.slice(0, -1));
+                  <div
+                    style={{
+                      paddingRight: px(9),
                     }}
-                  />
+                  >
+                    <Icon
+                      type={TypesIcon.DELETECODESMALL}
+                      viewBox='0 0 34.876 23.251'
+                      width={px(34.876)}
+                      height={px(23.251)}
+                      onClick={() => {
+                        setCode(code.slice(0, -1));
+                      }}
+                    />
+                  </div>
                 ) : (
                   <div
                     style={{
                       fontSize: `${px(42)}`,
-                      lineHeight: `${px(55)}`,          
+                      lineHeight: `${px(55)}`,
                       fontWeight: 400,
                     }}
                   >
@@ -129,6 +143,15 @@ export const AddCodePage = () => {
           )}
         </div>
       </div>
+
+      {code.length === 4 && confirm === code && (
+        <CustomAlert
+          onClickButtonSubmit={onClickButtonSubmit}
+          single
+          title={`Код доступа изменен на ${confirm}`}
+          buttonRightText={'Ок'}
+        />
+      )}
     </Main>
   );
 };
