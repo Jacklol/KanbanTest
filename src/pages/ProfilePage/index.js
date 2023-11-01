@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Header } from '../../components/header';
-import { useNavigate } from 'react-router';
-import CustomAlert from '../../components/CustomAlert';
-import * as S from './styled';
-import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { logout } from '../../actions/auth/thunks/logout';
-import DraggableModal from '../../components/draggable-modal';
-import { Avatar } from '../../components/Avatar';
+import { useNavigate } from 'react-router';
+import { Link, useLocation } from 'react-router-dom';
+import CustomAlert from '../../components/CustomAlert';
+import { Header } from '../../components/header';
+import { px } from '../../constants/Px';
+import * as S from './styled';
+import { logout } from '../../actions/profile';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch()
@@ -52,9 +50,15 @@ export const ProfilePage = () => {
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
 
-  const onClickButtonSubmit = ()=> {
-    dispatch(logout())
-    navigate('/');
+  const onClickButtonSubmit = async ()=> {
+    try {
+      await dispatch(logout())
+      navigate('/');
+    } catch (error) {
+      
+    }
+
+
   }
 
 

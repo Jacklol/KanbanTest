@@ -8,4 +8,5 @@ export { profileSocials, PROFILE_SOCIALS } from './profile-socials';
 export { profilePassport, PROFILE_PASSPORT } from './profile-passport';
 export { profileAvatar, PROFILE_AVATAR } from './profile-avatar';
 export { profileAuthCode, PROFILE_AUTHCODE } from './profile-auth-code';
+export { logout, LOGOUT } from './logout';
 
