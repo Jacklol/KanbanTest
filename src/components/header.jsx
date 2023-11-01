@@ -29,7 +29,10 @@ export const Header = ({
   }, [profile?.id]);
 
   useEffect(() => {
-    dispatch(getProfile());
+    if(!profile?.id){
+      dispatch(getProfile());
+    }
+  
   }, [])
 
   return (

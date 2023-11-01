@@ -3,7 +3,6 @@ export { verify, VERIFY } from './verify';
 export { loginStart, LOGIN_START } from './login-start';
 export { loginEnd, LOGIN_END } from './login-end';
 export { refresh, REFRESH } from './refresh';
-export { logout, LOGOUT } from './logout';
 export { signupChallenge, SIGNUP_CHALLENGE } from './signup-challenge';
 export { signupBiometric, SIGNUP_BIOMETRIC } from './signup-biometric';
 export { loginChallenge, LOGIN_CHALLENGE } from './login-challenge';
