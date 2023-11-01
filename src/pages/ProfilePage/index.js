@@ -62,24 +62,23 @@ export const ProfilePage = () => {
 
   return (
     <div className='global-container '>
-      <div >
+    {/*   <div >
         <DraggableModal children={<Avatar/>} show={true} />
 
-      </div>
+      </div> */}
 
-      {/*<Header*/}
-      {/*  isAuth={true}*/}
-      {/*  menuToggleOpen={menuToggleOpen}*/}
-      {/*  setMenuToggleOpen={setMenuToggleOpen}*/}
-      {/*  showFilter={showFilter}*/}
-      {/*  setShowFilter={setShowFilter}*/}
-      {/*  showSearch={showSearch}*/}
-      {/*  setShowSearch={setShowSearch}*/}
-      {/*  toggleLockClass={toggleLockClass}*/}
-      {/*  showAdd={showAdd}*/}
-      {/*  setShowAdd={setShowAdd}*/}
+      <Header
+       menuToggleOpen={menuToggleOpen}
+       setMenuToggleOpen={setMenuToggleOpen}
+       showFilter={showFilter}
+       setShowFilter={setShowFilter}
+       showSearch={showSearch}
+       setShowSearch={setShowSearch}
+       toggleLockClass={toggleLockClass}
+       showAdd={showAdd}
+       setShowAdd={setShowAdd}
 
-      {/*/>*/}
+      />
       <main>
         <S.StyledContainer>
           {PROFILE.map((item) => (
