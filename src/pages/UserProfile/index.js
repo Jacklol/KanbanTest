@@ -6,6 +6,8 @@ import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import { useSelector } from 'react-redux';
 import { profileSelector } from '../../selectors/profile';
+import { Avatar } from '../../components';
+import DraggableModal from '../../components/draggable-modal';
 
 export const UserProfile = () => {
   const navigate = useNavigate()
@@ -127,6 +129,7 @@ export const UserProfile = () => {
       viewBox: '0 0 24.964 25.423',
       link: 'user-profile', 
     },
+    
     {
       id: 13,
       name: 'Позвонить нам',
@@ -189,7 +192,13 @@ export const UserProfile = () => {
 
   return (
     <div className='h-[100vh]'>
-      <Header isAuth={true} />
+  {/*     <Header /> */}
+      <div >
+        <DraggableModal  show={true}>
+          <Avatar/>
+        </DraggableModal>
+
+      </div>
       <main>
         <div className='  flex flex-col items-center ' style={{ paddingTop: `${px(29)}` }}>
           <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
