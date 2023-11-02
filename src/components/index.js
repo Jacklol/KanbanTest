@@ -35,3 +35,4 @@ export { StateProvider } from './state-provider';
 export { Switch } from './switch';
 export { Main } from './main';
 export { StyledButton } from './styled-button';
+export { Registration } from './registration';

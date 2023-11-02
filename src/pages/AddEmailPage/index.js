@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Input, Main, StyledButton } from '../../components';
 import { px } from '../../constants/Px';
 
-export const ChangePhonePage = () => {
+export const AddEmailPage = () => {
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [phone, setPhone] = useState('');
 
