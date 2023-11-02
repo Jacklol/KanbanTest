@@ -10,6 +10,7 @@ export const Registration = ({ title, children, navigatePatch }) => {
   const handleNavigateBack = () => {
     navigete(navigatePatch || -1);
   };
+  
 
   return (
     <div className='global-container'>

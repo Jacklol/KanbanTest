@@ -15,6 +15,7 @@ export const AddEmailPage = () => {
 
 
   return (
+    
     <Main
       title='Единый Аккаунт 
     для любой среды'
