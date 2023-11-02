@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
 
-export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom }) => {
+export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom, navigate }) => {
   const [isFocus, setIsFocus] = useState(false);
 
   const onFocus = () => setIsFocus(true);
@@ -11,12 +11,13 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
     <div
       className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
         isFocus || value ? 'border-0' : 'border-[1px]'
-      }`}
+      }` }
       style={{
         height: `${px(60)}`,
         padding: `${px(4)} 0 ${px(4)} ${px(18)} `,
         marginBottom: isMarginBottom&& px(10),
       }}  
+      onClick={navigate}
     >
       <p
         className='text-black opacity-30'
@@ -39,6 +40,7 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
         placeholder={placeholder}
         onFocus={onFocus}
         onBlur={onBlur}
+        disabled={navigate? true : false}
       />
     </div>
   );

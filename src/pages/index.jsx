@@ -30,6 +30,7 @@ import { NotificationDevices } from './Notification-devices';
 import { NotificationDevicesList } from './NotificationDevicesList';
 import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
+import { AddEmailPage } from './AddEmailPage';
 
 
 
@@ -67,6 +68,7 @@ export const Router = () => (
       <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
       <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
+      <Route path={routes.addEmail} element={<AddEmailPage />} />
 
     </Routes>
   </StateProvider>

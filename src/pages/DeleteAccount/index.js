@@ -1,12 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Main } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
 import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { deleteProfile } from '../../actions/profile';
 
 export const DeleteAccountPage = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showAlert, setShowAlert] = useState(false);
+  const [futureDate, setFutureDate] = useState(new Date());
 
   const handleOpen = () => {
     setShowAlert(true);
@@ -16,9 +20,18 @@ export const DeleteAccountPage = () => {
     setShowAlert(!showAlert);
   };
 
-  const handleNavigate = () => {
-    navigate('/');
+  const Submit = async () => {
+    try {
+      await dispatch(deleteProfile());
+      navigate('/');
+    } catch (error) {}
   };
+
+  useEffect(() => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 30);
+    setFutureDate(futureDate);
+  }, []);
 
   return (
     <Main title='Удалить личный кабинет'>
@@ -51,10 +64,16 @@ export const DeleteAccountPage = () => {
 
       {showAlert && (
         <CustomAlert
-      
-          onClickButtonSubmit={handleNavigate}
+          onClickButtonSubmit={Submit}
           onClickButtonClose={handleClose}
-          title={'Ваша страница удалена.Вы можете отменить операцию до: 06:00 26.07.22'}
+          title={`Ваша страница удалена.Вы можете отменить операцию до: ${futureDate.toLocaleString(
+            'ru',
+            { hour: 'numeric', minute: 'numeric' },
+          )} ${futureDate.toLocaleString('ru', {
+            day: 'numeric',
+            month: 'numeric',
+            year: 'numeric',
+          })}`}
           buttonLeftText={'Отмена'}
           buttonRightText={'Ок'}
         />

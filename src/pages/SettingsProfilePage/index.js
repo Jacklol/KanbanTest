@@ -4,8 +4,10 @@ import StyledInput from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
+import { useNavigate } from 'react-router';
 
 export const SettingsProfilePage = () => {
+  const navigate = useNavigate();
   const values = {
     name: '',
     surname: 'Прушак',
@@ -19,13 +21,19 @@ export const SettingsProfilePage = () => {
     issued: '',
     data: '',
     code: '',
-    
   };
-  
+
   const [inputs, setInputs] = useState(values);
   const [inputsPassport, setiInputsPassport] = useState(valuesPassport);
 
-  const titlesPerson = ['Имя', 'Фамилия', 'Телефон (логин)', 'Почта электронная', 'Страна', 'Город'];
+  const titlesPerson = [
+    'Имя',
+    'Фамилия',
+    'Телефон (логин)',
+    'Почта электронная',
+    'Страна',
+    'Город',
+  ];
   const titlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Код подразделения'];
   const placeholdersPerson = [
     'Введите имя…',
@@ -51,6 +59,10 @@ export const SettingsProfilePage = () => {
   };
   const valuesPerson = Object.entries(values);
   const valuesPassportEntries = Object.entries(valuesPassport);
+
+  const navigateChangeEmail = () => {
+    navigate('/add-email');
+  };
   return (
     <Main title='Личная информация'>
       <p
@@ -70,19 +82,20 @@ export const SettingsProfilePage = () => {
         }}
         className='flex flex-col'
       >
-        <div 
-          className='min-w-full'
-        >
-          {valuesPerson.map(([key, value], index) => (
-            <StyledInput
-              key={key}
-              title={titlesPerson[index]}
-              placeholder={placeholdersPerson[index]}
-              value={inputs[key] || ''}
-              onChange={(e) => handleInputChange(key, e.target.value)}
-              isMarginBottom
-            />
-          ))}
+        <div className='min-w-full'>
+          {valuesPerson.map(([key, value], index) => {
+            return (
+              <StyledInput
+                key={key}
+                title={titlesPerson[index]}
+                navigate={index === 3 ? navigateChangeEmail : null}
+                placeholder={placeholdersPerson[index]}
+                value={inputs[key] || ''}
+                onChange={(e) => handleInputChange(key, e.target.value)}
+                isMarginBottom
+              />
+            );
+          })}
         </div>
       </div>
       <p
@@ -119,18 +132,14 @@ export const SettingsProfilePage = () => {
         <p
           style={{
             fontSize: px(20),
-            lineHeight: px(26),         
+            lineHeight: px(26),
           }}
         >
           Паспорт
         </p>
       </div>
-      <div      
-        className='flex flex-col'
-      >
-        <div 
-          className='min-w-full'
-        >
+      <div className='flex flex-col'>
+        <div className='min-w-full'>
           {valuesPassportEntries.map(([key, value], index) => (
             <StyledInput
               key={key}
@@ -143,10 +152,15 @@ export const SettingsProfilePage = () => {
           ))}
         </div>
       </div>
-      <p style={{
-            fontSize: px(20),
-            lineHeight: px(26),         
-          }} className='opacity-50 text-center'>Копия первого разворота</p>
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className='opacity-50 text-center'
+      >
+        Копия первого разворота
+      </p>
 
       <div
         className='flex min-w-full items-center'
@@ -165,18 +179,21 @@ export const SettingsProfilePage = () => {
         <p
           style={{
             fontSize: px(20),
-            lineHeight: px(26),   
-      
+            lineHeight: px(26),
           }}
         >
-         Документы
+          Документы
         </p>
       </div>
-      <p style={{
-            fontSize: px(20),
-            lineHeight: px(26),         
-          }} className='opacity-50 text-center'>Лицензии. Права. Прочее…</p>
-      
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className='opacity-50 text-center'
+      >
+        Лицензии. Права. Прочее…
+      </p>
     </Main>
   );
 };
