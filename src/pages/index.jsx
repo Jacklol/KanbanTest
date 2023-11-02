@@ -32,6 +32,7 @@ import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
 import { AddEmailPage } from './AddEmailPage';
 import { Appeals } from './Appeals';
+import { AddCard } from './AddCard';
 
 
 
@@ -71,6 +72,7 @@ export const Router = () => (
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<Appeals />} />
+      <Route path={routes.addCard} element={<AddCard />} />
 
 
     </Routes>

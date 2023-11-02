@@ -30,7 +30,7 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
       </p>
       <input
         value={value}
-        onChange={onChange}
+        onChange={(e)=>onChange(e,title)}
         style={{
           lineHeight: `${px(26)}`,
           fontSize: `${px(20)}`,      
