@@ -6,7 +6,7 @@ import Video from './Video';
 import { HeroSearch } from './hero-search';
 import { useNavigate } from 'react-router';
 
-export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
+export const Slider = ({ images, setShowSearch, youtubeSrc,sliderInRegistrationCard }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -76,9 +76,12 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
                 nextEl: '.popup-arrow-next',
               }
         }
-        className={`home_page-hero  ${
-          (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
-        }`}
+        // className={`home_page-hero  ${
+        //   (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
+        // }`}
+
+        className={`${sliderInRegistrationCard?'slider-for-registration-card':`home_page-hero ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`}`}
+
         ref={sliderRef}
       >
         {images.map((img, i) => (
@@ -88,7 +91,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
                 src={img.src}
                 className='slider__image'
                 alt={`slider-${i}`}
-                onClick={() => openPopup(i)}
+                onClick={!sliderInRegistrationCard?(() => openPopup(i)):null}
               />
             ) : img.type === 'youtube' ? (
               <div className='swiper-youtube'>
@@ -101,7 +104,8 @@ export const Slider = ({ images, setShowSearch, youtubeSrc }) => {
         <>
           <div className='swiper-button-prev' />
           <div className='swiper-button-next' />
-          <HeroSearch setShowSearch={setShowSearch} />
+          {!sliderInRegistrationCard && <HeroSearch setShowSearch={setShowSearch} /> }
+
         </>
       </Swiper>
 

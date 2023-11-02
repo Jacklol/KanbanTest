@@ -6,6 +6,32 @@
     object-position: center;
   }
 }
+.slider-for-registration-card{
+  height: px(320);
+  & .swiper-pagination-bullets {
+    position: absolute;
+    bottom: px(10);
+    gap: px(5);
+    display: flex;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
+    & .swiper-pagination-bullet {
+      cursor: pointer;
+      display: flex;
+      width: px(6);
+      height: px(6);
+      border-radius: 100%;
+      background-color: lightgrey;
+      transition: all 0.3s;
+      &-active {
+        transition: all 0.3s;
+        background-color: #39ca1c;
+      }
+    }
+  }
+
+}
 .home_page-hero {
   position: relative;
   max-height: px(290);

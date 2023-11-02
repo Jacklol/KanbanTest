@@ -30,6 +30,7 @@ export const routes = {
   notificationSendingTime: '/notification-sending-time',
   addEmail: '/add-email',
   appeals:'/appeals',
-  addCard:'/add-card'
+  addCard:'/add-card',
+  test:'/test'
 
 };
