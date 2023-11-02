@@ -251,7 +251,7 @@ export const HomePage = () => {
             <div className='container'>
               <h2
                 style={{
-                  marginBottom: px(25),
+                  marginBottom: px(20),
                 }}
                 className='h1'
               >
@@ -266,13 +266,10 @@ export const HomePage = () => {
               {!showAllEventsCards && (
                 <div
                   style={{
-                    marginTop: px(6),
+                    marginTop: px(2),
                   }}
                 >
                   <Button
-                    style={{
-                      marginTop: px(20),
-                    }}
                     className='home__show-all-button'
                     onClick={() => setShowAllEventsCards(true)}
                   >
