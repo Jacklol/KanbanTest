@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
+import { logout } from '../../actions/profile';
 import CustomAlert from '../../components/CustomAlert';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import * as S from './styled';
-import { logout } from '../../actions/profile';
 
 export const ProfilePage = () => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -22,7 +22,6 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
 
   const { pathname } = useLocation();
-
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -42,7 +41,6 @@ export const ProfilePage = () => {
     setShowAlert(false);
   }
 
-
   const PROFILE = [
     { id: 1, name: 'Константин Тимофеевич', iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
@@ -50,37 +48,25 @@ export const ProfilePage = () => {
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
 
-  const onClickButtonSubmit = async ()=> {
+  const onClickButtonSubmit = async () => {
     try {
-      await dispatch(logout())
+      await dispatch(logout());
       navigate('/');
-    } catch (error) {
-      
-    }
-
-
-  }
-
-
+    } catch (error) {}
+  };
 
   return (
     <div className='global-container '>
-    {/*   <div >
-        <DraggableModal children={<Avatar/>} show={true} />
-
-      </div> */}
-
       <Header
-       menuToggleOpen={menuToggleOpen}
-       setMenuToggleOpen={setMenuToggleOpen}
-       showFilter={showFilter}
-       setShowFilter={setShowFilter}
-       showSearch={showSearch}
-       setShowSearch={setShowSearch}
-       toggleLockClass={toggleLockClass}
-       showAdd={showAdd}
-       setShowAdd={setShowAdd}
-
+        menuToggleOpen={menuToggleOpen}
+        setMenuToggleOpen={setMenuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        toggleLockClass={toggleLockClass}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
       />
       <main>
         <S.StyledContainer>
@@ -105,7 +91,7 @@ export const ProfilePage = () => {
             </S.StyledButton>
 
             <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
-              <S.StyledLinkBlack >Выйти</S.StyledLinkBlack>
+              <S.StyledLinkBlack>Выйти</S.StyledLinkBlack>
             </S.StyledButtonReg>
           </S.StyledButtonContainer>
           {showAlert && (
@@ -114,7 +100,7 @@ export const ProfilePage = () => {
               onClickButtonClose={onClickButtonClose}
               title={'Вы действительно хотите выйти?'}
               buttonLeftText={'Отмена'}
-            buttonRightText={'Выйти'}
+              buttonRightText={'Выйти'}
             />
           )}
           <Link to='/'>
