@@ -22,15 +22,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-
-const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { regexEmail } from './../../constants/Component/index';
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
-  
+
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -42,7 +41,6 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
-
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -88,7 +86,7 @@ export const HomePage = () => {
   const handleChangeEmail = (e) => {
     setSubscription(e);
 
-    setIsValidEmail(regex.test(e));
+    setIsValidEmail(regexEmail.test(e));
   };
 
   const handleNavigateMap = () => {
@@ -111,7 +109,6 @@ export const HomePage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -137,13 +134,9 @@ export const HomePage = () => {
     };
   }, [isLocked]);
 
-
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-;
 
   return (
     <>
@@ -157,7 +150,7 @@ export const HomePage = () => {
             </div>
           </section>
         )}
-        <Header     
+        <Header
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
           showFilter={showFilter}

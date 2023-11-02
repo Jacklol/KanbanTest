@@ -27,3 +27,5 @@ export const faceIdPageConstant = [
     { id: '0', value: '0', isIcon: false, position: 'center' },
     { id: '12', value: '', isIcon: true, position: 'right' },
   ];
+
+  export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

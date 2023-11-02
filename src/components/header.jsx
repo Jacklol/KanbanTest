@@ -21,7 +21,7 @@ export const Header = ({
   const pinDate = useSelector(pinSelector);
   const navigate = useNavigate();
   const profile = useSelector(profileSelector);
-
+  console.log('profile', profile )
   useEffect(() => {
     if (profile?.id) {
       setIsAuth(true);

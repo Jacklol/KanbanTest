@@ -13,7 +13,6 @@ export { RoundedButton } from './rounded-button';
 export { ScrollUpToTopArrow } from './scroll-up-to-top';
 export { SettingsButton } from './settings-button';
 export { Slider } from './slider';
-
 export { Button } from './button';
 export { Checkbox } from './checkbox';
 export { FavoriteButton } from './favorite-button';

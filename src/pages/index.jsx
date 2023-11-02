@@ -71,8 +71,6 @@ export const Router = () => (
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<Appeals />} />
-
-
     </Routes>
   </StateProvider>
 );

@@ -1,47 +1,78 @@
 import { useState } from 'react';
-import { Input, Main, StyledButton } from '../../components';
+import { Input, Registration, StyledButton } from '../../components';
+import { regexEmail } from './../../constants/Component/index';
+import { useDispatch } from 'react-redux';
+import { emailStart } from '../../api/profile';
 import { px } from '../../constants/Px';
 
 export const AddEmailPage = () => {
-  const [isValidPhone, setIsValidPhone] = useState(true);
-  const [phone, setPhone] = useState('');
+  const dispatch = useDispatch();
+  const [isValidEmail, setIsValidEmail] = useState(true);
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [isValidCode, setIsValidCode] = useState(true);
 
-  const handleChangePhone = (e) => {
-    const regex =
-      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
-    setIsValidPhone(regex.test(phone));
-    setPhone(e.target.value);
+  const [isSend, setiSend] = useState(false);
+
+  const handleChangeEmail = (e) => {
+    setEmail(e);
+
+    setIsValidEmail(regexEmail.test(e));
   };
 
+  const handleChangeCode = (e) => {
+    /*     let valid = e.target.value?.length === 4; */
+    /*    setIsValidCode(valid); */
+    setCode(e);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      /*   const { payload } = await dispatch(emailStart({ email, code: '' })); */
+
+      /*       payload?.status === 201 && */
+      setiSend(true);
+    } catch (error) {}
+  };
 
   return (
-    
-    <Main
-      title='Единый Аккаунт 
-    для любой среды'
-    >
-      <p
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          marginBottom: px(16),
-        }}
-      >
-        Работа с сервисом будет еще удобнее, если Вы заполните все формы
-      </p>
-     
-        <form className='reg'>
+    <Registration title='Регистрация' navigatePatch='/settings-profile'>
+      <form className='reg'>
+        <Input
+          type='email'
+          className={`${!isValidEmail && 'error'}`}
+          placeholder='Введите email...'
+          onChange={(e) => handleChangeEmail(e.target.value)}
+          value={email}
+        />
+        {isSend && (
           <Input
-            type='phone'
-            className={`${!isValidPhone && 'error'}`}
-            placeholder='Введите номер телефона...'
-            onChange={handleChangePhone}
-            value={phone}
+            type='text'
+            className={`${!isValidCode && 'error'}`}
+            placeholder='Введите код'
+            onChange={(e) => handleChangeCode(e.target.value)}
+            value={code}
           />
+        )}
+        {isSend && (
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              padding: `${px(10)} ${px(0)} ${px(20)} ${px(18)}`,
+              
+            }}
+            className='opacity-100 font-normal'
+          >
+            Введите код из 4-х цифр, отправленный вам на почту
+          </p>
+        )}
 
-      <StyledButton onClick={()=>{}} bgColor='bg-[#0A84FE]'> Сохранить</StyledButton>
-        </form>
-    
-    </Main>
+        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
+          {!isSend ? 'Отправить' : 'Сохранить'}
+        </StyledButton>
+      </form>
+    </Registration>
   );
 };
