@@ -33,7 +33,7 @@ export const AddCard = () => {
   };
 
   return (
-    <Main title='Кредитные карты'>
+    <Main title={`${isOpen?'Добавить карту':'Кредитные карты'}`}>
       <div
         style={{
           paddingTop: px(18),
