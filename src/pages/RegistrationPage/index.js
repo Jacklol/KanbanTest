@@ -92,7 +92,7 @@ export const RegistrationPage = () => {
 
   const onClickButtonSubmit = () => {
     setShowAlert(false);
-    navigate('/profile');
+    navigate('/settings-profile');
   };
 
   useEffect(() => {

@@ -5,11 +5,17 @@ import { useEffect, useState } from 'react';
 import 'react-phone-input-2/lib/style.css';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { loginEnd, loginStart } from '../../api/auth';
+import { loginStart, loginEnd } from '../../actions/auth';
 import * as S from './styled';
+import { useDispatch, useSelector } from 'react-redux';
+import { px } from '../../constants/Px';
+import { getProfile } from './../../actions/profile';
+import { profileSelector } from '../../selectors/profile';
+
 
 export const LoginPage = () => {
   const navigate = useNavigate();
+  const dispatch  =useDispatch()
 
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -17,6 +23,8 @@ export const LoginPage = () => {
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [isValidCode, setIsValidCode] = useState(true);
   const [time, setTime] = useState(0);
+
+
 
   const handleChangePhone = (e) => {
     const regex =
@@ -37,16 +45,17 @@ export const LoginPage = () => {
 
   const handleSendNumber = async () => {
     try {
-      const { status, data } = await loginStart({ phone });
-      data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
-      status === 201 && setIsSendPhone((prev) => !prev);
+      const {payload} = await  dispatch(loginStart({ phone }));
+   
+      payload?.data?.verificationCode&&alert(`Ваш код ${payload?.data?.verificationCode}`);
+      payload?.status === 201 && setIsSendPhone((prev) => !prev);
     } catch (error) {}
   };
 
   const handleSendEntrance = async () => {
     try {
-      const { status } = await loginEnd({ phone, code });
-      status === 201 ? navigate('/profile') : setTime(120);
+      const { payload } = await  dispatch(loginEnd({ phone, code }));
+      payload?.status === 201 ? navigate('/profile') : setTime(120);
       setIsSendPhone(false);
     } catch (error) {}
   };
@@ -57,8 +66,6 @@ export const LoginPage = () => {
   const navigateSms = () => {
     navigate('/sms');
   };
-
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -80,6 +87,8 @@ export const LoginPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+
 
   return (
     <div className='global-container'>

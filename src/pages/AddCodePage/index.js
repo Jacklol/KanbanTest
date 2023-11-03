@@ -173,7 +173,7 @@ export const AddCodePage = () => {
           single
           title={
             confirm === code
-              ? `Код доступа изменен на ${confirm}`
+              ? `Код доступа изменен`
               : 'Код доступа  и потверждение не совпадают'
           }
           buttonRightText={'Ок'}

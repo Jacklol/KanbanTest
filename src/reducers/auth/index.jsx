@@ -1,16 +1,21 @@
-
 import { createReducer } from '@reduxjs/toolkit';
-import { loginEnd, verify } from '../../actions/auth/thunks';
+import { loginEnd, logout, verify } from '../../actions/auth/thunks';
 
 export const auth = createReducer({}, (builder) => {
-
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
     ...state,
-    profile: payload
+    auth: payload?.status === 201 ? true : false,
+    isBiometric: payload?.data?.isBiometric,
+    isCode:  payload?.data?.isCode,
   }));
   builder.addCase(verify.fulfilled, (state, { payload }) => ({
     ...state,
-    pin: payload?.data
+    auth: payload?.status === 201 ? true : false,
+
   }));
- 
+    builder.addCase(logout.fulfilled, (state, { payload }) => ({
+    ...state,
+    auth: false,
+  }));
 });
+

@@ -1,11 +1,10 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { pinSelector } from '../selectors/auth';
+import { authSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
-import { StateContext } from './state-provider';
 
 export const Header = ({
   menuToggleOpen,
@@ -13,11 +12,11 @@ export const Header = ({
   showSearch,
   setShowSearch,
 }) => {
-
-  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-  const { isAuth, profile } = useContext(StateContext);
-  const pinDate = useSelector(pinSelector);
   const navigate = useNavigate();
+  const auth = useSelector(authSelector);
+  
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+
 
   return (
     <header className='header'>
@@ -63,10 +62,10 @@ export const Header = ({
               </div>
             </li>
         
-          {!isAuth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
-          {isAuth && (
+          {!auth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
+          {auth && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
+              <Link className='navbar-item__link' to={` '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 25.213 30.251'
@@ -120,7 +119,7 @@ export const Header = ({
               </Link>
             </li>
           )}
-          {isAuth && (
+          {auth && (
             <li
               className='navbar__item navbar-item'
               onClick={() =>{navigate('/user-account')}}
@@ -174,9 +173,9 @@ export const Header = ({
               </div>
             </li>
           )}
-          {isAuth  && (
+          {auth  && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link notifications' to={`${(pinDate?.isCode || pinDate?.isBiometric)?  '/face-id': '/login' }`}>
+              <Link className='navbar-item__link notifications' to={ '/login' }>
                 <span>15</span>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
@@ -197,7 +196,7 @@ export const Header = ({
           )}
 
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to={`${(isAuth)?  '/profile': '/login' }`}>
+              <Link className='navbar-item__link' to={`${(auth)?  '/profile': '/login' }`}>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 40 40'

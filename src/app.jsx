@@ -5,15 +5,19 @@ import { Router } from '@pages';
 import { Provider } from 'react-redux';
 import { store } from "@store"
 import { ToastContainer } from 'react-toastify';
+import { PersistGate } from 'redux-persist/integration/react';
+import { persistStore } from 'redux-persist';
 
 export const App = () => {
+  const persistor = persistStore(store);
   return (
     <Provider store={store}>
+    <PersistGate loading={null} persistor={persistor}>
       <BrowserRouter>
-        <Router />
-      
+        <Router />      
       </BrowserRouter>
       <ToastContainer />
+      </PersistGate>
     </Provider>
   );
 };

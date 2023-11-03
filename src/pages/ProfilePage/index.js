@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
@@ -7,13 +7,14 @@ import CustomAlert from '../../components/CustomAlert';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import * as S from './styled';
+
+import { logout } from '../../actions/auth';
+import { getProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
-import { StateContext } from '../../components/state-provider';
-import { logout } from '../../api/auth/logout';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
-  const { profile } = useContext(StateContext);
+  const profile =useSelector(profileSelector)
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -54,13 +55,17 @@ export const ProfilePage = () => {
 
   const onClickButtonSubmit = async () => {
     try {
-      await logout()
-    
-    } catch (error) {
-      
-    }
+      await dispatch(logout());
+    } catch (error) {}
     navigate('/');
   };
+
+  useEffect(() => {
+    if(!profile?.id){
+      dispatch(getProfile())
+    }
+  
+  }, []);
 
   return (
     <div className='global-container '>

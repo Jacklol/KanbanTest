@@ -1,7 +1,19 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { createRootReducer } from '../reducers';
-import logger from 'redux-logger';
+import storage from 'redux-persist/lib/storage';
+import {
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from 'redux-persist'
+
+
+
+
 
 const makeStore = () =>
   configureStore({
@@ -14,6 +26,7 @@ const makeStore = () =>
           ignoredActionPaths: ['payload.onSuccessAction'],
           // Ignore these paths in the state
           ignoredPaths: ['modals'],
+          ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
       })
     

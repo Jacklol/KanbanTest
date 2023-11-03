@@ -1,15 +1,13 @@
 import { useDragControls } from 'framer-motion';
-import { createContext, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { profileSelector } from '../selectors/profile';
-import { getProfile } from '../actions/profile';
+import { createContext, useState } from 'react';
 
 export const StateContext = createContext();
 
 export const StateProvider = ({ children }) => {
-  const dispatch =useDispatch();
-  const profile = useSelector(profileSelector);
-  console.log('profile', profile)
+
+
+
+
   const [selectedPreferences, setSelectedPreferences] = useState({
     country: 'Россия',
     currency: 'рубль',
@@ -22,20 +20,10 @@ export const StateProvider = ({ children }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false)
-  const [isAuth, setIsAuth] = useState(false);
 
-  useEffect(() => {
-    if(!profile?.id){
-      dispatch(getProfile());
-    }
-  
-  }, [profile?.id])
 
-  useEffect(() => {
-    if (profile?.id) {
-      setIsAuth(true);
-    }
-  }, [profile?.id]);
+
+
 
   return (
     <StateContext.Provider
@@ -53,8 +41,8 @@ export const StateProvider = ({ children }) => {
         dragControls,
         setSelectedOptions,
         selectedOptions,
-        isAuth,
-        profile
+
+   
       }}
     >
       {children}
