@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useContext, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 import { logout } from '../../actions/profile';
@@ -7,9 +7,12 @@ import CustomAlert from '../../components/CustomAlert';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import * as S from './styled';
+import { profileSelector } from '../../selectors/profile';
+import { StateContext } from '../../components/state-provider';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
+  const { profile } = useContext(StateContext);
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -42,7 +45,7 @@ export const ProfilePage = () => {
   }
 
   const PROFILE = [
-    { id: 1, name: 'Константин Тимофеевич', iconName: '' },
+    { id: 1, name: profile?.name, iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },

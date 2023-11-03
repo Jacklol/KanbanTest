@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ad1Image from '../../../src/assets/images/ad-1.png';
-import { Icon } from '../../components/Icon';
-import { Header } from '../../components/header';
-import { px } from '../../constants/Px';
-import { useSelector } from 'react-redux';
-import { profileSelector } from '../../selectors/profile';
 import { Avatar } from '../../components';
+import { Icon } from '../../components/Icon';
 import DraggableModal from '../../components/draggable-modal';
+import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
+import { StateContext } from '../../components/state-provider';
 
 export const UserProfile = () => {
   const navigate = useNavigate()
 
-  const profile = useSelector(profileSelector);
-  console.log('profile', profile)
+  const { profile } = useContext(StateContext);
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -195,7 +195,7 @@ export const UserProfile = () => {
   {/*     <Header /> */}
       <div >
         <DraggableModal  show={true}>
-          <Avatar/>
+          <Avatar profile={profile}/>
         </DraggableModal>
 
       </div>

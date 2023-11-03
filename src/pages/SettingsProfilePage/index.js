@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
+
   const values = {
     name: '',
     surname: 'Прушак',
@@ -138,6 +139,7 @@ export const SettingsProfilePage = () => {
           Паспорт
         </p>
       </div>
+
       <div className='flex flex-col'>
         <div className='min-w-full'>
           {valuesPassportEntries.map(([key, value], index) => (

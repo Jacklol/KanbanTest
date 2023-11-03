@@ -67,14 +67,13 @@ export const UploadPhotoWithMiniature = ({ name, title, titleElement, className,
     };
     manageEffect();
   }, [value]);
-  
   return (
-    <S.StyledWrapper className={parentClassName}>
-      {title ? <S.StyledTitle>{title}</S.StyledTitle> : titleElement}
+    <div className={parentClassName}>
+      {title ? <p>{title}</p> : titleElement}
       {isLoading ? (
         <Preloader title="" style={{ padding: '50px 0' }} />
       ) : (
-        <S.StyledChooseFileWrapper className={className}>
+        <div className={className}>
           {imgSrc ? (
             <S.StyledImageWrapper onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onClick={() => setImgSrc('')}>
               <ImageCard viewImageUrl={imgSrc} imageUrl={imgSrc} width={140} height={88} />
@@ -86,18 +85,19 @@ export const UploadPhotoWithMiniature = ({ name, title, titleElement, className,
             </S.StyledImageWrapper>
           ) : (
             <div>
-              <S.StyledLabel htmlFor="upload">
+              <label htmlFor="upload">
                 <S.StyledIconWrapper />
-                <S.DownloadSpan>Нажмите чтобы загрузить</S.DownloadSpan>
-                <S.DragAndDropSpan>либо перетащите сюда</S.DragAndDropSpan>
-              </S.StyledLabel>
+                <>Нажмите чтобы загрузить</>
+                <div>либо перетащите сюда</div>
+              </label>
               <S.StyledInput id="upload" type="file" onChange={onChangeHandler} accept={acceptFileType} />
             </div>
           )}
-        </S.StyledChooseFileWrapper>
+        </div>
       )}
       {error && <S.StyledInfoText>(Не больше 32MB)</S.StyledInfoText>}
       <S.StyledErrorMessage>{error}</S.StyledErrorMessage>
-    </S.StyledWrapper>
+    </div>
+
   );
 };

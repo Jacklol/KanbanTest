@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useContext, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { pinSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
-import { getProfile } from '../actions/profile';
-import { profileSelector } from '../selectors/profile';
+import { StateContext } from './state-provider';
 
 export const Header = ({
   menuToggleOpen,
@@ -14,26 +13,11 @@ export const Header = ({
   showSearch,
   setShowSearch,
 }) => {
-  const dispatch =useDispatch();
-  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-  const [isAuth, setIsAuth] = useState(false);
 
+  const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const { isAuth, profile } = useContext(StateContext);
   const pinDate = useSelector(pinSelector);
   const navigate = useNavigate();
-  const profile = useSelector(profileSelector);
-  console.log('profile', profile )
-  useEffect(() => {
-    if (profile?.id) {
-      setIsAuth(true);
-    }
-  }, [profile?.id]);
-
-  useEffect(() => {
-    if(!profile?.id){
-      dispatch(getProfile());
-    }
-  
-  }, [])
 
   return (
     <header className='header'>
