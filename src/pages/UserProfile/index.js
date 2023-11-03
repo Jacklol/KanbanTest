@@ -13,7 +13,6 @@ export const UserProfile = () => {
   const navigate = useNavigate();
 
   const profile = useSelector(profileSelector);
-  console.log('profile', profile);
   const { pathname } = useLocation();
 
   useEffect(() => {

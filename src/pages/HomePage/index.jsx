@@ -1,4 +1,3 @@
-import ad1Image from '@assets/images/ad-1.png';
 import ad2Image from '@assets/images/ad-2.png';
 import ad3Image from '@assets/images/ad-3.png';
 import ad5Image from '@assets/images/ad-5.png';
@@ -19,10 +18,10 @@ import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Banner from '../../components/Banner';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-import Banner from '../../components/Banner';
 import { regexEmail } from './../../constants/Component/index';
 
 
