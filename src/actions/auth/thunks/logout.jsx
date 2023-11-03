@@ -1,8 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createRequest } from '@/helpers/api/createRequest';
-import * as authApi from '@/api/profile';
+import * as authApi from '@/api/auth';
 
-export const LOGOUT = 'profile/logout';
+export const LOGOUT = 'auth/logout';
 
 export const logout = createAsyncThunk(
     LOGOUT,

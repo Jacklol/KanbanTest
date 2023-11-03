@@ -2,13 +2,14 @@ import { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
-import { logout } from '../../actions/profile';
+
 import CustomAlert from '../../components/CustomAlert';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import * as S from './styled';
 import { profileSelector } from '../../selectors/profile';
 import { StateContext } from '../../components/state-provider';
+import { logout } from '../../api/auth/logout';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
@@ -53,9 +54,12 @@ export const ProfilePage = () => {
 
   const onClickButtonSubmit = async () => {
     try {
-      await dispatch(logout());
-      navigate('/');
-    } catch (error) {}
+      await logout()
+    
+    } catch (error) {
+      
+    }
+    navigate('/');
   };
 
   return (
