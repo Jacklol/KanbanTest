@@ -22,7 +22,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
+import Banner from '../../components/Banner';
 import { regexEmail } from './../../constants/Component/index';
+
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -141,15 +143,7 @@ export const HomePage = () => {
   return (
     <>
       <div className='global-container'>
-        {!menuToggleOpen && (
-          <section className='home__ad home__ad--1'>
-            <div className='container'>
-              <Link to='https://yudginstudio.by'>
-                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
-              </Link>
-            </div>
-          </section>
-        )}
+        {!menuToggleOpen && <Banner />}
         <Header
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
