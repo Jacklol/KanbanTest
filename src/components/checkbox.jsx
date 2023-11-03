@@ -10,8 +10,11 @@ export const Checkbox = ({
   onChange,
   isChecked,
   onClick,
+  selectCard,
   ...props
 }) => {
+
+
   return (
     <label className={`checkbox-label ${className || ''}`}>
       <input
@@ -21,7 +24,7 @@ export const Checkbox = ({
         checked={checked}
         onChange={onChange}
       />
-      <span className='checkbox-custom'></span>
+      <span className={`${selectCard?'checkbox-select-card':'checkbox-custom'}`}></span>
       {label && (
         <div>
           {label && (

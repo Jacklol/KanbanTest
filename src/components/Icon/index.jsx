@@ -52,6 +52,8 @@ import {ReactComponent as gallery } from './icons/gallery.svg'
 import {ReactComponent as camera } from './icons/camera.svg'
 import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
 import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
+import {ReactComponent as mir } from './icons/mir.svg'
+
 
 
 const sprite = {
@@ -104,7 +106,8 @@ const sprite = {
   [TypesIcon.GALLERY]:gallery,
   [TypesIcon.CAMERA]:camera,
   [TypesIcon.ARROWLEFT]:arrowLeft,
-  [TypesIcon.ARROWRIGHT]:arrowRight
+  [TypesIcon.ARROWRIGHT]:arrowRight,
+  [TypesIcon.MIR]:mir
 };
 
 export const Icon = (props) => {

@@ -1,16 +1,13 @@
 import { useContext, useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ad1Image from '../../../src/assets/images/ad-1.png';
 import { Avatar } from '../../components';
 import { Icon } from '../../components/Icon';
 import DraggableModal from '../../components/draggable-modal';
-import { px } from '../../constants/Px';
-import { profileSelector } from '../../selectors/profile';
 import { StateContext } from '../../components/state-provider';
+import { px } from '../../constants/Px';
 
 export const UserProfile = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const { profile } = useContext(StateContext);
 
@@ -28,7 +25,7 @@ export const UserProfile = () => {
       width: 22.47,
       height: 25.56,
       viewBox: '0 0 22.466 25.561',
-      link: 'settings-profile', 
+      link: 'settings-profile',
     },
     {
       id: 2,
@@ -37,7 +34,7 @@ export const UserProfile = () => {
       width: 26.13,
       height: 30.07,
       viewBox: '0 0 26.128 30.074',
-      link: 'verify-face-id', 
+      link: 'verify-face-id',
     },
     {
       id: 3,
@@ -45,8 +42,8 @@ export const UserProfile = () => {
       iconName: 'NOTIFICATION',
       width: 22.97,
       height: 27.56,
-      viewBox: "0 0 22.968 27.562",
-      link: 'notification', 
+      viewBox: '0 0 22.968 27.562',
+      link: 'notification',
     },
     {
       id: 4,
@@ -55,7 +52,7 @@ export const UserProfile = () => {
       width: 28.47,
       height: 28.47,
       viewBox: '0 0 28.474 28.474',
-      link: 'settings-profile', 
+      link: 'settings-profile',
     },
     {
       id: 5,
@@ -64,7 +61,7 @@ export const UserProfile = () => {
       width: 29.12,
       height: 23.08,
       viewBox: '0 0 29.117 23.077',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 6,
@@ -73,7 +70,7 @@ export const UserProfile = () => {
       width: 26.58,
       height: 28.74,
       viewBox: '0 0 27.58 29.737',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 7,
@@ -82,7 +79,7 @@ export const UserProfile = () => {
       width: 27.15,
       height: 27.15,
       viewBox: '0 0 27.145 27.145',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 8,
@@ -91,7 +88,7 @@ export const UserProfile = () => {
       width: 25.83,
       height: 25.83,
       viewBox: '0 0 25.827 25.827',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 9,
@@ -100,7 +97,7 @@ export const UserProfile = () => {
       width: 27.41,
       height: 19.17,
       viewBox: '0 0 27.41 19.172',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 10,
@@ -109,7 +106,7 @@ export const UserProfile = () => {
       width: 23.19,
       height: 23.19,
       viewBox: '0 0 23.188 23.188',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 11,
@@ -118,7 +115,7 @@ export const UserProfile = () => {
       width: 24.96,
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 12,
@@ -127,7 +124,7 @@ export const UserProfile = () => {
       width: 24.96,
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     
     {
@@ -137,7 +134,7 @@ export const UserProfile = () => {
       width: 27.27,
       height: 27.37,
       viewBox: '0 0 27.269 27.372',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 14,
@@ -145,8 +142,8 @@ export const UserProfile = () => {
       iconName: 'MOBILE',
       width: 25.68,
       height: 23.53,
-      viewBox: "0 0 25.683 23.53",
-      link: 'user-profile', 
+      viewBox: '0 0 25.683 23.53',
+      link: 'user-profile',
     },
     {
       id: 15,
@@ -155,7 +152,7 @@ export const UserProfile = () => {
       width: 21,
       height: 28,
       viewBox: '0 0 21 28',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 16,
@@ -164,7 +161,7 @@ export const UserProfile = () => {
       width: 28.98,
       height: 26.08,
       viewBox: '0 0 30.48 27.582',
-      link: 'user-profile', 
+      link: 'user-profile',
     },
     {
       id: 17,
@@ -173,7 +170,7 @@ export const UserProfile = () => {
       width: 20.5,
       height: 25.23,
       viewBox: '0 0 20.5 25.231',
-      link: 'delete-account', 
+      link: 'delete-account',
     },
   ];
 
@@ -184,11 +181,9 @@ export const UserProfile = () => {
     { id: 4, name: 'Соревнования. Турниры', isPadding: false },
   ];
 
-  const navigeRoute = (link)=>{
-    navigate(`/${link}`)
-  }
-
-
+  const navigeRoute = (link) => {
+    navigate(`/${link}`);
+  };
 
   return (
     <div className='h-[100vh]'>
@@ -208,7 +203,12 @@ export const UserProfile = () => {
         </div>
 
         <div
-          style={{ paddingTop: `${px(10)}`, paddingLeft: `${px(17)}`, paddingRight: `${px(13)}` }}
+          style={{
+            paddingTop: `${px(10)}`,
+            paddingLeft: `${px(17)}`,
+            paddingRight: `${px(13)}`,
+            paddingBottom: px(35),
+          }}
         >
           {MenuOptions?.map((item) => (
             <div
@@ -218,14 +218,14 @@ export const UserProfile = () => {
                 paddingBottom: `${px(25)}`,
               }}
               key={item.id}
-              onClick={()=>navigeRoute(item?.link)}
+              onClick={() => navigeRoute(item?.link)}
             >
               {item?.iconName && (
                 <div
                   style={{
                     width: `${px(48)}`,
                   }}
-                >              
+                >
                   <Icon
                     width={px(item.width)}
                     height={px(item.height)}
@@ -247,17 +247,7 @@ export const UserProfile = () => {
             </div>
           ))}
         </div>
-        <img
-          className='bg-[#e8f2ff]'
-          style={{
-            marginTop: `${px(35)}`,
-            padding: `${px(10)} ${px(15)}`,
-            paddingBottom: `${px(10)}`,
-          }}
-          src={ad1Image}
-          alt='home-ad-1'
-        />
-
+   {/*      <Banner /> */}
         <div
           className=' flex flex-col items-start'
           style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
@@ -279,49 +269,49 @@ export const UserProfile = () => {
 
         <div
           style={{
-            paddingTop: ` ${px(10)}`,
-            marginBottom: `${px(20)}`,
-            paddingRight: `${px(15)}`,
-            paddingLeft: `${px(15)}`,
+            paddingBottom: px(16),
           }}
         >
-          <div className='border-solid border-black border-[2px] border-opacity-30'>
-            {options?.map((item) => (
-              <div
-                key={item.id}
-                className={`flex  
+          <div
+            style={{
+              paddingTop: ` ${px(10)}`,
+              marginBottom: `${px(20)}`,
+              paddingRight: `${px(15)}`,
+              paddingLeft: `${px(15)}`,
+            }}
+          >
+            <div className='border-solid border-black border-[2px] border-opacity-30'>
+              {options?.map((item) => (
+                <div
+                  key={item.id}
+                  className={`flex  
                 flex-row items-center border-opacity-30 ${
                   item.id == 4 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
                 }`}
-              >
-                <h1
-                  className='
-                    font-[400] '
-                  style={{
-                    fontSize: `${px(20)}`,
-                    lineHeight: `${px(26)}`,
-                    paddingTop: `${item.isPadding ? px(17) : px(22)}`,
-                    paddingBottom: `${item.isPadding ? px(17) : px(22)}`,
-                    paddingLeft: `${px(18)}`,
-                  }}
                 >
-                  {' '}
-                  {item.name}
-                </h1>
-              </div>
-            ))}
+                  <h1
+                    className='
+                    font-[400] '
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                      paddingTop: `${item.isPadding ? px(17) : px(22)}`,
+                      paddingBottom: `${item.isPadding ? px(17) : px(22)}`,
+                      paddingLeft: `${px(18)}`,
+                    }}
+                  >
+                    {' '}
+                    {item.name}
+                  </h1>
+                </div>
+              ))}
+            </div>
           </div>
+{/* 
+          <Banner /> */}
         </div>
 
-        <img
-          className='bg-[#e8f2ff]'
-          style={{
-            padding: `${px(10)} ${px(15)}`,
-            marginBottom: `${px(26)}`,
-          }}
-          src={ad1Image}
-          alt='home-ad-1'
-        />
+  {/*       <Footer /> */}
       </main>
     </div>
   );

@@ -6,20 +6,11 @@ import {
   default as sliderImage3,
   default as sliderImage4,
   default as sliderImage5,
-} from "@assets/images/slider/1.png";
+} from '@assets/images/slider/1.png';
 import { useEffect, useRef, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Video from '../../components/Video';
-
-const images=[
-  { type: 'image', src: sliderImage1 },
-  { type: 'image', src: sliderImage2 },
-  { type: 'image', src: sliderImage3 },
-  { type: 'image', src: sliderImage4 },
-  { type: 'youtube', src: '/video-example.mp4' },
-  { type: 'image', src: sliderImage5 },
-];
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -29,6 +20,7 @@ export const SliderPage = () => {
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
+  const { state } = useLocation();
 
   const closePopup = () => {
     navigate(-1);
@@ -57,11 +49,7 @@ export const SliderPage = () => {
     checkScreenConditions();
 
     const handleOutsideClick = (e) => {
-      if (
-        sliderRef.current &&
-        !sliderRef.current.contains(e.target) &&
-        isVideoPlaying
-      ) {
+      if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
         setIsVideoPlaying(false);
       }
     };
@@ -81,24 +69,12 @@ export const SliderPage = () => {
 
   return (
     <div className='global-container'>
-      <main>     
-        <div
-          className={`home_page-hero-popup  ${
-            screenWidthHorizontal && 'horizontal'
-          }`}
-        >
+      <main>
+        <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className='home_page-hero-popup-overflow'>
-            <div
-              className='search-menu-item-preferences-close'
-              onClick={closePopup}
-            >
+            <div className='search-menu-item-preferences-close' onClick={closePopup}>
               {screenWidthVertical ? (
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  width='17'
-                  height='17'
-                  viewBox='0 0 17 17'
-                >
+                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
                   <g id='cancel' transform='translate(-2209 1344.999)'>
                     <g
                       id='Сгруппировать_39'
@@ -115,12 +91,7 @@ export const SliderPage = () => {
                   </g>
                 </svg>
               ) : (
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  width='17'
-                  height='17'
-                  viewBox='0 0 17 17'
-                >
+                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
                   <g id='cancel' transform='translate(-2209 1344.999)'>
                     <g
                       id='Сгруппировать_39'
@@ -139,15 +110,9 @@ export const SliderPage = () => {
               )}
             </div>
 
-            <div
-              className={` ${
-                screenWidthHorizontal && 'home_page-hero-popup horizontal'
-              }`}
-            >
+            <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
               <div
-                className={`home_page-hero-popup-content ${
-                  screenWidthHorizontal && 'horizontal'
-                }`}
+                className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
               >
                 {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
@@ -161,14 +126,10 @@ export const SliderPage = () => {
                   className='home_page-hero horizontal'
                   ref={sliderRef}
                 >
-                  {images.map((img, i) => (
+                  {state.map((img, i) => (
                     <SwiperSlide key={i}>
                       {img.type === 'image' ? (
-                        <img
-                          src={img.src}
-                          className='slider__image'
-                          alt={`slider-${i}`}
-                        />
+                        <img src={img.src} className='slider__image' alt={`slider-${i}`} />
                       ) : img.type === 'youtube' ? (
                         <div className='swiper-youtube'>
                           <Video src={img.src} />
@@ -182,8 +143,8 @@ export const SliderPage = () => {
               </div>
             </div>
           </div>
-        </div>    
+        </div>
       </main>
-      </div>
+    </div>
   );
 };
