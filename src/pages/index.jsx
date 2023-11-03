@@ -33,7 +33,7 @@ import { NotificationSendingTime } from './NotificationSendingTime';
 import { AddEmailPage } from './AddEmailPage';
 import { Appeals } from './Appeals';
 import { AddCard } from './AddCard';
-import { Test } from './test/test';
+import { RegistrationCardModal } from './test/test';
 
 
 
@@ -75,7 +75,6 @@ export const Router = () => (
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<Appeals />} />
       <Route path={routes.addCard} element={<AddCard />} />
-      <Route path={routes.test} element={<Test />} />
 
 
     </Routes>

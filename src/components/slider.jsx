@@ -6,7 +6,7 @@ import Video from './Video';
 import { HeroSearch } from './hero-search';
 import { useNavigate } from 'react-router';
 
-export const Slider = ({ images, setShowSearch, youtubeSrc,sliderInRegistrationCard }) => {
+export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistrationCard }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -15,7 +15,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc,sliderInRegistrationC
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [screenHeight, setScreenHeight] = useState(window.innerHeight);
 
- const sliderRef = useRef(null);
+  const sliderRef = useRef(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -38,11 +38,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc,sliderInRegistrationC
     checkScreenConditions();
 
     const handleOutsideClick = (e) => {
-      if (
-        sliderRef.current &&
-        !sliderRef.current.contains(e.target) &&
-        isVideoPlaying
-      ) {
+      if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
         setIsVideoPlaying(false);
       }
     };
@@ -56,60 +52,53 @@ export const Slider = ({ images, setShowSearch, youtubeSrc,sliderInRegistrationC
 
   const openPopup = (index) => {
     setSelectedSlideIndex(index);
-    navigate('/slider')
+    navigate('/slider', { state: images });
   };
 
   return (
+    <Swiper
+      spaceBetween={0}
+      modules={[Navigation, Pagination]}
+      pagination={{ clickable: true }}
+      navigation={
+        !screenWidthHorizontal
+          ? {
+              prevEl: '.swiper-button-prev',
+              nextEl: '.swiper-button-next',
+            }
+          : {
+              prevEl: '.popup-arrow-prev',
+              nextEl: '.popup-arrow-next',
+            }
+      }
+      className={`home_page-hero  ${
+        (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
+      }`}
+      ref={sliderRef}
+    >
+      {images.map((img, i) => (
+        <SwiperSlide key={i}>
+          {img.type === 'image' ? (
+            <img
+              src={img.src}
+              className='slider__image'
+              alt={`slider-${i}`}
+              onClick={() => openPopup(i)}
+            />
+          ) : img.type === 'youtube' ? (
+            <div className='swiper-youtube'>
+              <Video src={img.src} />
+            </div>
+          ) : null}
+        </SwiperSlide>
+      ))}
 
-      <Swiper
-        spaceBetween={0}
-        modules={[Navigation, Pagination]}
-        pagination={{ clickable: true }}
-        navigation={
-          !screenWidthHorizontal
-            ? {
-                prevEl: '.swiper-button-prev',
-                nextEl: '.swiper-button-next',
-              }
-            : {
-                prevEl: '.popup-arrow-prev',
-                nextEl: '.popup-arrow-next',
-              }
-        }
-        // className={`home_page-hero  ${
-        //   (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
-        // }`}
-
-        className={`${sliderInRegistrationCard?'slider-for-registration-card':`home_page-hero ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`}`}
-
-        ref={sliderRef}
-      >
-        {images.map((img, i) => (
-          <SwiperSlide key={i}>
-            {img.type === 'image' ? (
-              <img
-                src={img.src}
-                className='slider__image'
-                alt={`slider-${i}`}
-                onClick={!sliderInRegistrationCard?(() => openPopup(i)):null}
-              />
-            ) : img.type === 'youtube' ? (
-              <div className='swiper-youtube'>
-                <Video src={img.src} />
-              </div>
-            ) : null}
-          </SwiperSlide>
-        ))}
-
-        <>
-          <div className='swiper-button-prev' />
-          <div className='swiper-button-next' />
-          {!sliderInRegistrationCard && <HeroSearch setShowSearch={setShowSearch} /> }
-
-        </>
-      </Swiper>
-
-
+      <>
+        <div className='swiper-button-prev' />
+        <div className='swiper-button-next' />
+        {!sliderInRegistrationCard && <HeroSearch setShowSearch={setShowSearch} />}
+      </>
+    </Swiper>
   );
 };
 
