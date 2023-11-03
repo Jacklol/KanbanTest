@@ -1,15 +1,11 @@
-import { Checkbox, Main, StyledButton, Switch } from '../../components';
-import { px } from '../../constants/Px';
 import React, { useState } from 'react';
-import StyledInput from '../../components/styled-input';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
-import { addCardPageOptions } from '../../constants/Component';
+import { Main, StyledButton, Switch } from '../../components';
+import { px } from '../../constants/Px';
 
 export const FinancePage = () => {
   const [toggle, setToggle] = useState(false);
   const [toggleOrganization, setToggleOrganization] = useState(true);
-  const finance = [''];
+
   return (
     <Main title={`Финансы`}>
       <p

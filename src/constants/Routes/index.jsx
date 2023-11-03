@@ -32,4 +32,5 @@ export const routes = {
   appeals:'/appeals',
   addCard:'/add-card',
   finance: '/finance',
+  mobile: '/mobile',
 };

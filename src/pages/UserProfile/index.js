@@ -144,7 +144,7 @@ export const UserProfile = () => {
       width: 25.68,
       height: 23.53,
       viewBox: '0 0 25.683 23.53',
-      link: 'user-profile',
+      link: 'mobile',
     },
     {
       id: 15,
