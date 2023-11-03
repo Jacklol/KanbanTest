@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, Footer } from '../../components';
+import { Footer } from '../../components';
 import Banner from '../../components/Banner';
 import { Icon } from '../../components/Icon';
-import DraggableModal from '../../components/draggable-modal';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
@@ -288,7 +287,7 @@ export const UserProfile = () => {
                   key={item.id}
                   className={`flex  
                 flex-row items-center border-opacity-30 ${
-                  item.id == 4 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
+                  item.id === 4 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
                 }`}
                 >
                   <h1

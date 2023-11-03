@@ -9,7 +9,7 @@ export const AppealsPage = () => {
 
   function select(e) {
     appealsPage.map((elem) => {
-      if (e == elem?.id) setSelectedOption(elem?.title);
+      if (e === elem?.id) setSelectedOption(elem?.title);
     });
     setIsOpen(false);
   }
@@ -65,13 +65,13 @@ export const AppealsPage = () => {
       {isOpen &&
         appealsPage?.map(
           (item) =>
-            item?.id != 1 && (
+            item?.id !== 1 && (
               <div>
                 <div
                   className=' flex flex-row justify-start items-center border-solid border-[1px] border-black border-opacity-30'
                   onClick={() => select(item?.id)}
                   style={{
-                    height: item?.id != appealsPage?.length ? px(70) : px(65),
+                    height: item?.id !== appealsPage?.length ? px(70) : px(65),
                     paddingLeft: px(18),
                     paddingRight: px(18),
                   }}

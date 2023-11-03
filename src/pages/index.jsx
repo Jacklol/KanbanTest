@@ -34,6 +34,7 @@ import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { AddCardPage } from './AddCardPage';
+import { FinancePage } from './FinancePage';
 
 
 export const Router = () => (
@@ -72,6 +73,7 @@ export const Router = () => (
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCardPage />} />
+      <Route path={routes.finance} element={<FinancePage />} />
     </Routes>
   </StateProvider>
 );
