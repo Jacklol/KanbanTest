@@ -4,7 +4,7 @@ import { routes } from '../constants/Routes';
 import { AddCard } from './AddCard';
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
-import { Appeals } from './Appeals';
+import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
 import { ChangeCodePage } from './ChangeCodePage';
 import { ChangePhonePage } from './ChangePhonePage';
@@ -72,7 +72,7 @@ export const Router = () => (
       <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
       <Route path={routes.addEmail} element={<AddEmailPage />} />
-      <Route path={routes.appeals} element={<Appeals />} />
+      <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCard />} />
 
 

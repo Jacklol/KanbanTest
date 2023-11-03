@@ -14,7 +14,7 @@ import { profileSelector } from '../../selectors/profile';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
-  const profile =useSelector(profileSelector)
+  const profile = useSelector(profileSelector);
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -61,10 +61,9 @@ export const ProfilePage = () => {
   };
 
   useEffect(() => {
-    if(!profile?.id){
-      dispatch(getProfile())
+    if (!profile?.id) {
+      dispatch(getProfile());
     }
-  
   }, []);
 
   return (

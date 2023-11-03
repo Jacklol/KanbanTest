@@ -1,13 +1,8 @@
-import { Main, Select } from '../../components';
-import { px } from '../../constants/Px';
-import Switch from '../../components/switch';
 import React, { useState } from 'react';
-import { SearchMenuItemPreferencesSelect } from '../../components/search-menu-item-preferences-select';
-import DraggableModal from '../../components/draggable-modal';
-import { SearchMenuItemPreferencesOption } from '../../components/search-menu-item-preferences-option';
-import Option from '../../components/option';
+import { Main } from '../../components';
+import { px } from '../../constants/Px';
 
-export const Appeals = () => {
+export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   const options = [

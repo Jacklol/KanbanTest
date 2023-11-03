@@ -13,6 +13,7 @@ export const UserProfile = () => {
   const navigate = useNavigate();
 
   const profile = useSelector(profileSelector);
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -189,12 +190,12 @@ export const UserProfile = () => {
   return (
     <div className='h-[100vh]'>
       <Header/>
-      <div >
+ {/*      <div >
         <DraggableModal  show={true}>
           <Avatar profile={profile}/>
         </DraggableModal>
 
-      </div>
+      </div> */}
       <main>
         <div className='  flex flex-col items-center ' style={{ paddingTop: `${px(29)}` }}>
           <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
