@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
-import { AddCard } from './AddCard';
+
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
 import { AppealsPage } from './AppealsPage';
@@ -33,9 +33,7 @@ import { SliderPage } from './SliderPage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-
-
-
+import { AddCardPage } from './AddCardPage';
 
 
 export const Router = () => (
@@ -73,9 +71,7 @@ export const Router = () => (
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<AppealsPage />} />
-      <Route path={routes.addCard} element={<AddCard />} />
-
-
+      <Route path={routes.addCard} element={<AddCardPage />} />
     </Routes>
   </StateProvider>
 );

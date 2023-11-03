@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { profileAuthCode } from '../../actions/profile';
+import { Main } from '../../components';
 import { ButtonCastom } from '../../components/ButtonCastom';
+import CustomAlert from '../../components/CustomAlert';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
-import { changeCodePageConstant, faceIdPageConstant } from '../../constants/Component';
+import { changeCodePageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Main } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
-import { profileAuthCode, updateProfile } from '../../actions/profile';
-import { profileSelector } from '../../selectors/profile';
 
 export const AddCodePage = () => {
   const dispatch = useDispatch();
@@ -76,7 +75,7 @@ export const AddCodePage = () => {
         }}
       >
         {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot isChangeCode error={false} code={code} index={index} />;
+          return <FaceIdDot key={index} isChangeCode error={false} code={code} index={index} />;
         })}
       </div>
       <div className='flex justify-center'>
@@ -110,7 +109,7 @@ export const AddCodePage = () => {
                 {item.value}
               </ButtonCastom>
             ) : (
-              <div className='flex items-center'>
+              <div key={item?.id} className='flex items-center'>
                 {item?.isText ? (
                   code?.length === 4 && (
                     <div
@@ -136,6 +135,7 @@ export const AddCodePage = () => {
                   )
                 ) : item?.isIcon ? (
                   <div
+                    key={item?.id}
                     style={{
                       paddingRight: px(9),
                     }}
@@ -152,6 +152,7 @@ export const AddCodePage = () => {
                   </div>
                 ) : (
                   <div
+                    key={item?.id}
                     style={{
                       fontSize: `${px(42)}`,
                       lineHeight: `${px(55)}`,
@@ -172,9 +173,7 @@ export const AddCodePage = () => {
           onClickButtonSubmit={onClickButtonSubmit}
           single
           title={
-            confirm === code
-              ? `Код доступа изменен`
-              : 'Код доступа  и потверждение не совпадают'
+            confirm === code ? `Код доступа изменен` : 'Код доступа  и потверждение не совпадают'
           }
           buttonRightText={'Ок'}
         />

@@ -4,20 +4,11 @@ import React, { useState } from 'react';
 import StyledInput from '../../components/styled-input';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
+import { addCardPageOptions } from '../../constants/Component';
 
-export const AddCard = () => {
+export const AddCardPage = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const options = [
-    { id: 1, title: 'Номер карты', placeholder: 'XXXX XXXX XXXX XXXX', valueTitle: 'cardNumber' },
-    {
-      id: 2,
-      title: 'Имя владельца как на карте',
-      placeholder: 'Марина Мнишек',
-      valueTitle: 'cardsOwnerName',
-    },
-    { id: 3, title: 'Дата окончания действия', placeholder: 'XX/XX', valueTitle: 'dataOfEnd' },
-    { id: 4, title: 'Код безопасности в CVC', placeholder: 'XXX', valueTitle: 'safeCode' },
-  ];
+
   const [card, setCard] = useState({
     cardNumber: '',
     cardsOwnerName: '',
@@ -33,7 +24,7 @@ export const AddCard = () => {
   };
 
   return (
-    <Main title={`${isOpen?'Добавить карту':'Кредитные карты'}`}>
+    <Main title={`${isOpen ? 'Добавить карту' : 'Кредитные карты'}`}>
       <div
         style={{
           paddingTop: px(18),
@@ -108,31 +99,33 @@ export const AddCard = () => {
             style={{
               marginBottom: px(10),
             }}
+            key={addCardPageOptions[0]?.id}
           >
             <StyledInput
-              onChange={(e) => addCard(e, options[0].valueTitle)}
-              value={card.cardNumber}
-              title={options[0].title}
-              placeholder={options[0].placeholder}
+              onChange={(e) => addCard(e, addCardPageOptions[0]?.valueTitle)}
+              value={card?.cardNumber}
+              title={addCardPageOptions[0]?.title}
+              placeholder={addCardPageOptions[0]?.placeholder}
             />
           </div>
         )}
       </div>
 
       {isOpen &&
-        options.map(
+        addCardPageOptions.map(
           (item) =>
-            item.id != 1 && (
+            item?.id != 1 && (
               <div
                 style={{
                   marginBottom: px(10),
                 }}
+                key={item?.id}
               >
                 <StyledInput
                   onChange={(e) => addCard(e, item.valueTitle)}
-                  value={card[item.valueTitle]}
-                  title={item.title}
-                  placeholder={item.placeholder}
+                  value={card[item?.valueTitle]}
+                  title={item?.title}
+                  placeholder={item?.placeholder}
                 />
               </div>
             ),

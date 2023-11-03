@@ -36,3 +36,16 @@ export const faceIdPageConstant = [
     { id: 3, title: 'Отдел претензий' },
     { id: 4, title: 'Как улучшить' },
   ];
+
+
+  export const addCardPageOptions = [
+    { id: 1, title: 'Номер карты', placeholder: 'XXXX XXXX XXXX XXXX', valueTitle: 'cardNumber' },
+    {
+      id: 2,
+      title: 'Имя владельца как на карте',
+      placeholder: 'Марина Мнишек',
+      valueTitle: 'cardsOwnerName',
+    },
+    { id: 3, title: 'Дата окончания действия', placeholder: 'XX/XX', valueTitle: 'dataOfEnd' },
+    { id: 4, title: 'Код безопасности в CVC', placeholder: 'XXX', valueTitle: 'safeCode' },
+  ];
