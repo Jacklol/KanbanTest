@@ -1,26 +1,21 @@
 import React, { useState } from 'react';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
+import { appealsPage } from '../../constants/Component';
 
 export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
-  const options = [
-    { id: 1, title: 'Финансовый отдел' },
-    { id: 2, title: 'Отдел бронирования' },
-    { id: 3, title: 'Отдел претензий' },
-    { id: 4, title: 'Как улучшить' },
-  ];
 
   function select(e) {
-    options.map((elem) => {
-      if (e == elem.id) setSelectedOption(elem.title);
+    appealsPage.map((elem) => {
+      if (e == elem?.id) setSelectedOption(elem?.title);
     });
     setIsOpen(false);
   }
   function mainSelect() {
     if (isOpen) {
-      setSelectedOption(options[0].title);
+      setSelectedOption(appealsPage[0]?.title);
     }
     setIsOpen(!isOpen);
   }
@@ -48,7 +43,7 @@ export const AppealsPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen ? options[0].title : selectedOption ? selectedOption : 'Создать обращение'}
+            {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Создать обращение'}
           </p>
           {!isOpen && (
             <svg
@@ -68,15 +63,15 @@ export const AppealsPage = () => {
         </div>
       </div>
       {isOpen &&
-        options.map(
+        appealsPage?.map(
           (item) =>
-            item.id != 1 && (
+            item?.id != 1 && (
               <div>
                 <div
                   className=' flex flex-row justify-start items-center border-solid border-[1px] border-black border-opacity-30'
-                  onClick={() => select(item.id)}
+                  onClick={() => select(item?.id)}
                   style={{
-                    height: item.id != options.length ? px(70) : px(65),
+                    height: item?.id != appealsPage?.length ? px(70) : px(65),
                     paddingLeft: px(18),
                     paddingRight: px(18),
                   }}

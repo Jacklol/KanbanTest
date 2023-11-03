@@ -29,3 +29,10 @@ export const faceIdPageConstant = [
   ];
 
   export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  export const appealsPage = [
+    { id: 1, title: 'Финансовый отдел' },
+    { id: 2, title: 'Отдел бронирования' },
+    { id: 3, title: 'Отдел претензий' },
+    { id: 4, title: 'Как улучшить' },
+  ];
