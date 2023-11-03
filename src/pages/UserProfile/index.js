@@ -72,7 +72,7 @@ export const UserProfile = () => {
       width: 26.58,
       height: 28.74,
       viewBox: '0 0 27.58 29.737',
-      link: 'user-profile',
+      link: 'finance',
     },
     {
       id: 7,
