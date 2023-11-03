@@ -1,16 +1,19 @@
-import { useContext, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Avatar } from '../../components';
+import { Avatar, Footer } from '../../components';
+import Banner from '../../components/Banner';
 import { Icon } from '../../components/Icon';
 import DraggableModal from '../../components/draggable-modal';
-import { StateContext } from '../../components/state-provider';
+import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
 
 export const UserProfile = () => {
   const navigate = useNavigate();
 
-  const { profile } = useContext(StateContext);
-
+  const profile = useSelector(profileSelector);
+  console.log('profile', profile);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -126,7 +129,6 @@ export const UserProfile = () => {
       viewBox: '0 0 24.964 25.423',
       link: 'user-profile',
     },
-    
     {
       id: 13,
       name: 'Позвонить нам',
@@ -187,7 +189,7 @@ export const UserProfile = () => {
 
   return (
     <div className='h-[100vh]'>
-  {/*     <Header /> */}
+      <Header/>
       <div >
         <DraggableModal  show={true}>
           <Avatar profile={profile}/>
@@ -247,7 +249,7 @@ export const UserProfile = () => {
             </div>
           ))}
         </div>
-   {/*      <Banner /> */}
+        <Banner />
         <div
           className=' flex flex-col items-start'
           style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
@@ -307,11 +309,11 @@ export const UserProfile = () => {
               ))}
             </div>
           </div>
-{/* 
-          <Banner /> */}
+
+          <Banner />
         </div>
 
-  {/*       <Footer /> */}
+        <Footer />
       </main>
     </div>
   );
