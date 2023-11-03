@@ -31,5 +31,6 @@ export const routes = {
   addEmail: '/add-email',
   appeals:'/appeals',
   addCard:'/add-card',
+  test:'/test'
 
 };

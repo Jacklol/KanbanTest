@@ -1,95 +1,134 @@
 import React, { useState } from 'react';
-import * as S from '../pages/LoginPage/styled';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
-export const PhoneInput = () => {
+export const PhoneInput = ({ handleChangePhone, phone, setPhone }) => {
+
   const [country, setCountry] = useState({
     code: 'ru',
     phoneCode: '+7',
     svg: TypesIcon.FLAGRUSSIAN,
   });
   const [isSelectOpen, setIsSelectOpen] = useState(false);
+  const [isFocus, setIsFocus] =  useState(false);
 
   const countryData = [
     { id: 1, name: 'Россия', phoneCode: '+7', svg: TypesIcon.FLAGRUSSIAN },
     { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
+    { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
   ];
+
+  function setSelectedCountry(item){
+    setCountry(item);
+    setPhone(item.phoneCode)
+    setIsSelectOpen(false)
+  }
+
   return (
     <>
       <div
-        className='w-full  relative border-[1px] border-solid border-[#DDDDDD]   box-content'
+        className={`w-full  relative box-content ${isSelectOpen?'border-none':isFocus ?'border-[2px] rounded border-solid border-black':'border-[1px] border-solid border-[#DDDDDD]'}`}
         style={{
           height: px(60),
-          fontSize: px(25),
-          lineHeight: px(33),
           marginBottom: px(10),
         }}
       >
         <div
-          className='absolute flex flex-row justify-between items-center top-0 left-0 w-full '
-          style={{
-            paddingLeft: px(18),
-          }}
-        >
-          <Icon
-            type={country.svg}
-            viewBox='0 0 17 17'
-            width={px(17)}
-            height={px(17)}
-            onClick={() => setIsSelectOpen(!isSelectOpen)}
-          />
+          className={`absolute   flex flex-row justify-between items-center top-0 left-0 w-full `}
 
+        >
+          <div className=' flex flex-row items-center' style={{
+            paddingLeft:px(10),
+            columnGap:px(10),
+            paddingRight:px(10)
+          }}>
+            <Icon
+              type={country.svg}
+              viewBox='0 0 22 14.667'
+              width={px(30)}
+              height={px(24)}
+              onClick={() => setIsSelectOpen(!isSelectOpen)}
+            />
+            <svg
+              xmlns='http://www.w3.org/2000/svg'
+              width={px(8)}
+              height={px(5.17)}
+              viewBox='0 0 8 6'
+              className={`arrow-down`}
+            >
+              <g id='down-arrow' transform='translate(-2.247 -55.333)'>
+                <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
+                  <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
+                </g>
+              </g>
+            </svg>
+          </div>
           <input
-            className='w-[90%] border-l-[1px] border-solid border-l-[#DDDDDD]  '
+            className='w-[90%] outline-none font-normal  '
             style={{
-              fontSize: px(20),
+              fontSize: px(22),
+              lineHeight:px(29),
               height: px(60),
-              top: 0,
-              right: 0,
-              left: px(45),
             }}
             placeholder='Введите номер телефона...'
-            onChange={handleChangePhone}
+            onChange={(e)=>handleChangePhone(e)}
             value={phone}
-            disabled={isSendPhone}
+            onFocus={()=>setIsFocus(true)}
+            onBlur={()=>setIsFocus(false)}
           />
         </div>
 
-        {/*{isSendPhone && (*/}
-        {/*  <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />*/}
-        {/*)}*/}
-
       </div>
-      <div className='relative h-[1px] w-full  '>
-        <div
-          className=' flex flex-column gap-2 w-full z-50 h-auto rounded-b-sm absolute top-0   bg-[white] '
-          style={{
-            boxShadow: `${px(1)} ${px(2)} ${px(10)} rgba(0,0,0,0.35)`,
-            marginBottom: px(7),
-          }}
-        >
-          {isSelectOpen &&
-            countryData.map((item) => {
-              return (
-                <div
-                  className=' '
-                  onClick={() => setCountry(item)}
-                  style={{
-                    padding: `${px(7)} ${px(9)}`,
-                  }}
-                >
-                  {item.name}
-                </div>
-              );
-            })}
-        </div>
-      </div>
+<div className='relative bg-[green]  z-[1000] h-[0px]'
+     >
+  <div
+    className=' flex flex-column  overflow-y-scroll absolute w-full ' style={{
+      height:px(210)
+  }}
+  >
+    {isSelectOpen &&
+      countryData.map((item) =>
+        (
+          <div
+            className=' bg-white  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex items-center justify-between'
+            onClick={()=>setSelectedCountry(item)}
+            style={{
+              height:px(70)
+            }}
+          >
 
-      {/*<PhoneInput*/}
-      {/*  country={'us'}*/}
-      {/*  value={'kjkjkj'}*/}
-      {/*/>*/}
+            <p className={`${country.name==item.name?'font-bold':'font-normal'}`} style={{
+              fontSize:px(20),
+              lineHeight:px(26),
+            }}>{item.name}</p>
+            <div className='flex flex-row' style={{
+              columnGap:px(8)
+            }}>
+              <p  style={{
+                fontSize:px(20),
+                lineHeight:px(26),
+              }}>{item.phoneCode}</p>
+              <Icon
+                type={item.svg}
+                viewBox='0 0 22 14.667'
+                width={px(30)}
+                height={px(24)}
+                onClick={() => setIsSelectOpen(!isSelectOpen)}
+              />
+            </div>
+          </div>
+
+        )
+      )}
+  </div>
+</div>
     </>
   );
 };
