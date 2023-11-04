@@ -1,19 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
-import { createRootReducer } from '../reducers';
-import storage from 'redux-persist/lib/storage';
 import {
   FLUSH,
-  REHYDRATE,
   PAUSE,
   PERSIST,
   PURGE,
   REGISTER,
-} from 'redux-persist'
-
-
-
-
+  REHYDRATE,
+} from 'redux-persist';
+import { createRootReducer } from '../reducers';
 
 const makeStore = () =>
   configureStore({
