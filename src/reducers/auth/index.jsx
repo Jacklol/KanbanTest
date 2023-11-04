@@ -1,5 +1,6 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { loginEnd, logout, verify } from '../../actions/auth/thunks';
+import { clearAuth } from '../../actions/auth/clear-auth';
 
 export const auth = createReducer({}, (builder) => {
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
@@ -15,6 +16,9 @@ export const auth = createReducer({}, (builder) => {
   }));
     builder.addCase(logout.fulfilled, (state, { payload }) => ({
     ...state,
+    auth: false,
+  }));
+  builder.addCase(clearAuth, () => ({
     auth: false,
   }));
 });
