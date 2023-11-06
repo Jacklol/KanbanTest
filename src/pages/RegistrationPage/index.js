@@ -1,17 +1,17 @@
-import { Icon } from '@/components/Icon';
-import { colors } from '@/constants/Colors';
-import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
-import Checkbox from '../../components/checkbox';
 import { Button, Input, Registration } from '../../components';
 import CustomAlert from '../../components/CustomAlert';
+import Checkbox from '../../components/checkbox';
+import { px } from '../../constants/Px';
+import { regexPhone } from '../../constants/Component';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [phone, setPhone] = useState('');
   const [showAlert, setShowAlert] = useState(false);
@@ -23,16 +23,12 @@ export const RegistrationPage = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [time, setTime] = useState(0);
 
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
 
   const handleChangePhone = (e) => {
-    const regex =
-      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
-    setIsValidPhone(regex.test(phone));
+    
+    setIsValidPhone(regexPhone.test(phone));
     setPhone(e.target.value);
   };
 
@@ -81,7 +77,10 @@ export const RegistrationPage = () => {
     navigate('/sms');
   };
 
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  const onClickButtonSubmit = () => {
+    setShowAlert(false);
+    navigate('/settings-profile');
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -95,13 +94,9 @@ export const RegistrationPage = () => {
     return () => clearInterval(interval);
   }, [time]);
 
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
-
-  const onClickButtonSubmit = () => {
-    setShowAlert(false);
-    navigate('/settings-profile');
-  };
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     showAlert
@@ -142,8 +137,8 @@ export const RegistrationPage = () => {
             required
             style={{
               padding: `${px(17)} ${px(20)} ${px(17)} ${px(18)}`,
-              marginBottom: `${px(10)}`,
-              fontSize: `${px(20)}`,
+              marginBottom: px(10),
+              fontSize: px(20),
             }}
           />
         )}
@@ -171,9 +166,9 @@ export const RegistrationPage = () => {
           }
           className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
-            fontSize: `${px(20)}`,
-            marginBottom: ` ${px(89)}`,
-            height: `${px(60)}`,
+            fontSize: px(20),
+            marginBottom: px(89),
+            height: px(60),
             borderRadius: 0,
           }}
         >
@@ -184,15 +179,15 @@ export const RegistrationPage = () => {
             <div className='flex justify-between item-center'>
               <p
                 style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
+                  fontSize: px(15),
+                  lineHeight: px(20),
                 }}
               >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div
                 className='text-[#ff0a0a]'
                 style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
+                  fontSize: px(15),
+                  lineHeight: px(20),
                 }}
                 onClick={navigateSms}
               >
