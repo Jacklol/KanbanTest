@@ -98,7 +98,7 @@ export const ProfilePage = () => {
 
           <S.StyledButtonContainer>
             <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
-              <S.StyledLink to='/face-id'>Войти</S.StyledLink>
+              <S.StyledLink to='#'>Войти</S.StyledLink>
             </S.StyledButton>
 
             <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
