@@ -25,9 +25,9 @@ export const createRootReducer = () => {
   });
 
   return (state, action) => {
-/*     const realState = 'auth/logout'
+    const realState = 'auth/logout'
       ? getClearState(state, action.payload)
-      : state; */
+      : state;
 
     return reducers(state, action);
   };

@@ -1,17 +1,23 @@
 import StatusCode from '@types/Errors';
 import axios from 'axios';
 import { config } from '../../config';
-import { ServerRequestError, throwNetworkError } from './errors';
+import { ServerRequestError } from './errors';
+
+import { authRefresh } from '../../api/auth';
+
+let refreshing = false;
 
 export const axiosInstance = axios.create({
   withCredentials: true,
  
 });
 
+
 export const getApiPath = () => {
   const { baseUrl } = config;
   return `${baseUrl}`;
 };
+
 
 export const request = async ({
   headers = {},
@@ -22,7 +28,7 @@ export const request = async ({
   responseType,
   onUploadProgress,
 }) => {
-
+ 
   const options = {
     headers,
     method,
@@ -37,6 +43,21 @@ export const request = async ({
     return await axiosInstance(options)
   } catch (error) {
     const typedError = error;
+
+    if (error?.response?.status === 401) {
+
+      if (!refreshing) {
+        refreshing = true;
+        try {
+         await authRefresh()
+
+        } catch (error) {
+          console.log('что-то пошло не так')
+        } 
+       
+       
+      }
+  }
 
 /*     throwNetworkError(typedError); */
 
