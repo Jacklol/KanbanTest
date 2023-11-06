@@ -12,3 +12,4 @@ export { codeRestore } from './code-restore';
 export { authCode } from './auth-code';
 export { signUpCodeRefresh } from './sign-up-code-refresh';
 export { logout } from './logout';
+export { authRefresh } from './auth-refresh';
