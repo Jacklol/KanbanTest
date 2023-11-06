@@ -30,7 +30,6 @@ export const updateProfile = async ({
       additionalInformation,
     },
   });
-  console.log('response', response)
 
   return response;
 };

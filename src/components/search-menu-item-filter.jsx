@@ -25,9 +25,7 @@ export const SearchMenuItemFilter = ({
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [scrollActive, setScrollActive] = useState(false);
-
-
-  console.log('scrollActive' , scrollActive)
+  
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
