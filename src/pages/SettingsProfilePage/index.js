@@ -5,7 +5,8 @@ import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
-
+import AvatarEditor from 'react-avatar-editor';
+import ad2Image from '@assets/images/ad-2.png';
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
 
@@ -66,6 +67,15 @@ export const SettingsProfilePage = () => {
   };
   return (
     <Main title='Личная информация' navigatePatch='/user-profile' >
+     <AvatarEditor
+      image={ad2Image}
+      width={250}
+      height={250}
+      border={50}
+      color={[255, 255, 255, 0.6]} // RGBA
+      scale={1.2}
+      rotate={0}
+    />
       <p
         style={{
           fontSize: px(15),
