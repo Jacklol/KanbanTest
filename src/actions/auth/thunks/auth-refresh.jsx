@@ -7,20 +7,21 @@ import { clearAuth } from '../clear-auth';
 export const AUTH_REFRESH = 'auth/authRefresh';
 
 
-const onFail = async (error) =>  dispatch => {
-  console.log('error', error);
-  if (error?.data?.status === 401) {
+const onFail = () => async dispatch => {
+  console.log('error');
+/*   if (error?.data?.status === 401) { */
        dispatch(clearProfile());
        dispatch(clearAuth());
-  }
+/*   } */
 };
+
 
 
 export const authRefresh = createAsyncThunk(
   AUTH_REFRESH,
   createRequest({
-    type: AUTH_REFRESH,
-    onFail,
+    type: AUTH_REFRESH,    
     loader: (data) => authApi.authRefresh(data),
+    onFail,
   }),
 );

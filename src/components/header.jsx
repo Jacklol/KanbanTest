@@ -1,67 +1,67 @@
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { authSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
 import Filters from './filters';
 import Search from './search';
+import { refresh } from '../actions/auth/thunks/refresh';
 
-export const Header = ({
-  menuToggleOpen,
-  showFilter,
-  showSearch,
-  setShowSearch,
-}) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
-  
+
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
+  useEffect(() => {
+   dispatch(refresh())
+
+  }, []);
 
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
-
-            <li className='navbar__item navbar-item '>
-              <div
-                className='navbar-item__link search'
-                onClick={() => {
-                  setShowSearch(true);
-                }}
+          <li className='navbar__item navbar-item '>
+            <div
+              className='navbar-item__link search'
+              onClick={() => {
+                setShowSearch(true);
+              }}
+            >
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                viewBox='0 0 21.357 21.358'
+                className='navbar-item__icon navbar-item__icon--search'
               >
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  viewBox='0 0 21.357 21.358'
-                  className='navbar-item__icon navbar-item__icon--search'
+                <g
+                  id='Сгруппировать_40'
+                  data-name='Сгруппировать 40'
+                  transform='translate(-5.51 2.6)'
                 >
                   <g
-                    id='Сгруппировать_40'
-                    data-name='Сгруппировать 40'
-                    transform='translate(-5.51 2.6)'
+                    id='search-interface-symbol_2_'
+                    data-name='search-interface-symbol (2)'
+                    transform='translate(5.51 -2.6)'
                   >
-                    <g
-                      id='search-interface-symbol_2_'
-                      data-name='search-interface-symbol (2)'
-                      transform='translate(5.51 -2.6)'
-                    >
-                      <g id='_x34__4_'>
-                        <g id='Сгруппировать_36' data-name='Сгруппировать 36'>
-                          <path
-                            id='Контур_27'
-                            data-name='Контур 27'
-                            d='M21.161,20.2,15.647,14.77a8.722,8.722,0,0,0,2.331-5.927A8.916,8.916,0,0,0,8.992,0,8.915,8.915,0,0,0,.006,8.843a8.915,8.915,0,0,0,8.986,8.843,9.037,9.037,0,0,0,5.656-1.975l5.536,5.447a.7.7,0,0,0,.977,0A.673.673,0,0,0,21.161,20.2ZM8.992,16.325a7.543,7.543,0,0,1-7.6-7.482,7.543,7.543,0,0,1,7.6-7.482,7.543,7.543,0,0,1,7.6,7.482A7.543,7.543,0,0,1,8.992,16.325Z'
-                            transform='translate(-0.006)'
-                            fill='#303030'
-                          />
-                        </g>
+                    <g id='_x34__4_'>
+                      <g id='Сгруппировать_36' data-name='Сгруппировать 36'>
+                        <path
+                          id='Контур_27'
+                          data-name='Контур 27'
+                          d='M21.161,20.2,15.647,14.77a8.722,8.722,0,0,0,2.331-5.927A8.916,8.916,0,0,0,8.992,0,8.915,8.915,0,0,0,.006,8.843a8.915,8.915,0,0,0,8.986,8.843,9.037,9.037,0,0,0,5.656-1.975l5.536,5.447a.7.7,0,0,0,.977,0A.673.673,0,0,0,21.161,20.2ZM8.992,16.325a7.543,7.543,0,0,1-7.6-7.482,7.543,7.543,0,0,1,7.6-7.482,7.543,7.543,0,0,1,7.6,7.482A7.543,7.543,0,0,1,8.992,16.325Z'
+                          transform='translate(-0.006)'
+                          fill='#303030'
+                        />
                       </g>
                     </g>
                   </g>
-                </svg>
-              </div>
-            </li>
-        
+                </g>
+              </svg>
+            </div>
+          </li>
+
           {!auth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
           {auth && (
             <li className='navbar__item navbar-item'>
@@ -122,7 +122,9 @@ export const Header = ({
           {auth && (
             <li
               className='navbar__item navbar-item'
-              onClick={() =>{navigate('/user-account')}}
+              onClick={() => {
+                navigate('/user-account');
+              }}
             >
               <div className='navbar-item__link'>
                 {!menuToggleOpen && (
@@ -173,9 +175,9 @@ export const Header = ({
               </div>
             </li>
           )}
-          {auth  && (
+          {auth && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link notifications' to={ '/login' }>
+              <Link className='navbar-item__link notifications' to={'/login'}>
                 <span>15</span>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
@@ -195,54 +197,47 @@ export const Header = ({
             </li>
           )}
 
-            <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to={`${(auth)?  '/profile': '/login' }`}>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  viewBox='0 0 40 40'
-                  className='navbar-item__icon navbar-item__icon--profile'
+          <li className='navbar__item navbar-item'>
+            <Link className='navbar-item__link' to={`${auth ? '/profile' : '/login'}`}>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                viewBox='0 0 40 40'
+                className='navbar-item__icon navbar-item__icon--profile'
+              >
+                <g
+                  id='Эллипс_3'
+                  data-name='Эллипс 3'
+                  fill='#fff'
+                  stroke='rgba(0,0,0,0.3)'
+                  strokeWidth='1'
+                  opacity='0.5'
                 >
-                  <g
-                    id='Эллипс_3'
-                    data-name='Эллипс 3'
-                    fill='#fff'
-                    stroke='rgba(0,0,0,0.3)'
-                    strokeWidth='1'
-                    opacity='0.5'
-                  >
-                    <circle cx='20' cy='20' r='20' stroke='none' />
-                    <circle cx='20' cy='20' r='19.5' fill='none' />
+                  <circle cx='20' cy='20' r='20' stroke='none' />
+                  <circle cx='20' cy='20' r='19.5' fill='none' />
+                </g>
+                <g id='user_2_' data-name='user (2)' transform='translate(9 9)'>
+                  <g id='Сгруппировать_41' data-name='Сгруппировать 41'>
+                    <path
+                      id='Контур_36'
+                      data-name='Контур 36'
+                      d='M18.49,14a10.79,10.79,0,0,0-4.116-2.582,6.262,6.262,0,1,0-7.086,0A10.848,10.848,0,0,0,0,21.663H1.692a9.139,9.139,0,0,1,18.278,0h1.692A10.761,10.761,0,0,0,18.49,14Zm-7.659-3.172A4.569,4.569,0,1,1,15.4,6.262,4.575,4.575,0,0,1,10.831,10.831Z'
+                      transform='translate(0)'
+                    />
                   </g>
-                  <g
-                    id='user_2_'
-                    data-name='user (2)'
-                    transform='translate(9 9)'
-                  >
-                    <g id='Сгруппировать_41' data-name='Сгруппировать 41'>
-                      <path
-                        id='Контур_36'
-                        data-name='Контур 36'
-                        d='M18.49,14a10.79,10.79,0,0,0-4.116-2.582,6.262,6.262,0,1,0-7.086,0A10.848,10.848,0,0,0,0,21.663H1.692a9.139,9.139,0,0,1,18.278,0h1.692A10.761,10.761,0,0,0,18.49,14Zm-7.659-3.172A4.569,4.569,0,1,1,15.4,6.262,4.575,4.575,0,0,1,10.831,10.831Z'
-                        transform='translate(0)'
-                      />
-                    </g>
-                  </g>
-                </svg>
-              </Link>
-            </li>
-       
+                </g>
+              </svg>
+            </Link>
+          </li>
         </ul>
       </nav>
 
-
       <DraggableModal
-        show={showSearch}    
+        show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
       >
-        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen}  />
-
+        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
       </DraggableModal>
       {showFilter && <Filters />}
     </header>

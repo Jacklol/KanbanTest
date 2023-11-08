@@ -139,6 +139,8 @@ export const HomePage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+ 
+
   return (
     <>
       <div className='global-container'>
