@@ -1,4 +1,3 @@
-import ad1Image from '@assets/images/ad-1.png';
 import ad2Image from '@assets/images/ad-2.png';
 import ad3Image from '@assets/images/ad-3.png';
 import ad5Image from '@assets/images/ad-5.png';
@@ -19,18 +18,19 @@ import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Banner from '../../components/banner';
 import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
+import { regexEmail } from './../../constants/Component/index';
 
-const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
-  
+
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -42,7 +42,6 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
-
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -88,7 +87,7 @@ export const HomePage = () => {
   const handleChangeEmail = (e) => {
     setSubscription(e);
 
-    setIsValidEmail(regex.test(e));
+    setIsValidEmail(regexEmail.test(e));
   };
 
   const handleNavigateMap = () => {
@@ -111,7 +110,6 @@ export const HomePage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -137,27 +135,17 @@ export const HomePage = () => {
     };
   }, [isLocked]);
 
-
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-;
+ 
 
   return (
     <>
       <div className='global-container'>
-        {!menuToggleOpen && (
-          <section className='home__ad home__ad--1'>
-            <div className='container'>
-              <Link to='https://yudginstudio.by'>
-                <img src={ad1Image} className='home__ad-image' alt='home-ad-1' />
-              </Link>
-            </div>
-          </section>
-        )}
-        <Header     
+        {!menuToggleOpen && <Banner />}
+        <Header
           menuToggleOpen={menuToggleOpen}
           setMenuToggleOpen={setMenuToggleOpen}
           showFilter={showFilter}
@@ -251,7 +239,7 @@ export const HomePage = () => {
             <div className='container'>
               <h2
                 style={{
-                  marginBottom: px(25),
+                  marginBottom: px(20),
                 }}
                 className='h1'
               >
@@ -266,13 +254,10 @@ export const HomePage = () => {
               {!showAllEventsCards && (
                 <div
                   style={{
-                    marginTop: px(6),
+                    marginTop: px(2),
                   }}
                 >
                   <Button
-                    style={{
-                      marginTop: px(20),
-                    }}
                     className='home__show-all-button'
                     onClick={() => setShowAllEventsCards(true)}
                   >

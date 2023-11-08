@@ -4,6 +4,10 @@ import { createContext, useState } from 'react';
 export const StateContext = createContext();
 
 export const StateProvider = ({ children }) => {
+
+
+
+
   const [selectedPreferences, setSelectedPreferences] = useState({
     country: 'Россия',
     currency: 'рубль',
@@ -16,6 +20,10 @@ export const StateProvider = ({ children }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false)
+
+
+
+
 
   return (
     <StateContext.Provider
@@ -32,7 +40,9 @@ export const StateProvider = ({ children }) => {
         setResultsListOpen,
         dragControls,
         setSelectedOptions,
-        selectedOptions
+        selectedOptions,
+
+   
       }}
     >
       {children}

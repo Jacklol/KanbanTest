@@ -1,15 +1,17 @@
-import { Icon } from '@/components/Icon';
-import { colors } from '@/constants/Colors';
-import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import 'react-phone-input-2/lib/style.css';
 import { useLocation, useNavigate } from 'react-router-dom';
-
-import { loginEnd, loginStart } from '../../api/auth';
+import { useDispatch } from 'react-redux';
+import { loginEnd, loginStart } from '../../actions/auth';
+import { Registration } from '../../components';
+import { px } from '../../constants/Px';
 import * as S from './styled';
 
 export const LoginPage = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
 
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -17,6 +19,9 @@ export const LoginPage = () => {
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [isValidCode, setIsValidCode] = useState(true);
   const [time, setTime] = useState(0);
+  
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
 
   const handleChangePhone = (e) => {
     const regex =
@@ -31,25 +36,25 @@ export const LoginPage = () => {
     setCode(e.target.value);
   };
 
-  const handleClose = () => {
-    navigate('/');
-  };
-
-  const handleSendNumber = async () => {
+  const handleSendNumber = async (e) => {
+    e.preventDefault();
     try {
-      const { status, data } = await loginStart({ phone });
-      data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
-      status === 201 && setIsSendPhone((prev) => !prev);
+      const { payload } = await dispatch(loginStart({ phone }));
+
+      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+      payload?.status === 201 && setIsSendPhone(true);
     } catch (error) {}
   };
 
-  const handleSendEntrance = async () => {
+  const handleSendEntrance = async (e) => {
+    e.preventDefault();
     try {
-      const { status } = await loginEnd({ phone, code });
-      status === 201 ? navigate('/profile') : setTime(120);
+      const { payload } = await dispatch(loginEnd({ phone, code }));
+      payload?.status === 201 && navigate('/profile');
       setIsSendPhone(false);
     } catch (error) {}
   };
+
   const handleReg = () => {
     navigate('/registration');
   };
@@ -57,8 +62,6 @@ export const LoginPage = () => {
   const navigateSms = () => {
     navigate('/sms');
   };
-
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -72,111 +75,100 @@ export const LoginPage = () => {
     return () => clearInterval(interval);
   }, [time]);
 
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
-
-  const { pathname } = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <div className='global-container'>
-      <main>
-        <S.StyledContainer>
-        <div className='flex justify-end'>
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleClose}
-              />
-            </div>
-            <div
-              style={{
-                margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
-              }}
-              className='flex justify-center items-center'
-            >
-              <Icon
-                type={TypesIcon.HUMAN}
-                viewBox='0 0 40 40'
-                width={px(44.98)}
-                height={px(44.98)}
-                fill={colors.black}
-              />
+    <Registration title='Вход' navigatePatch='/'>
+      <form className='reg'>
+        <S.StyledInput
+          className={`${!isValidPhone && 'error'}`}
+          placeholder='Введите номер телефона...'
+          onChange={handleChangePhone}
+          value={phone}
+          disabled={isSendPhone}
+        />
+        {isSendPhone && (
+          <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+        )}
+        {!isSendPhone && (
+        <S.StyledButton type='submit' disabled={!phone || !isValidPhone} onClick={handleSendNumber}>
+          Выслать код
+        </S.StyledButton>
+      )}
+      {isSendPhone && (
+        <S.StyledButtonEntrance
+          type='submit'
+          onClick={handleSendEntrance}
+          disabled={!code || !isValidCode}
+        >
+          Вход
+        </S.StyledButtonEntrance>
+      )}
+      <div
+        style={{
+          marginBottom: px(19),
+        }}
+        className='flex justify-between items-center'
+      >
+        <p>Нет аккаунта?</p>
+        <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
+          Регистрация
+        </S.StyledButtonReg>
+      </div>
+      {isSendPhone &&
+          (time > 0 ? (
+            <div className='flex justify-between item-center'>
               <p
                 style={{
-                  fontSize: px(32),
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
                 }}
-                className='text-center text-[#000000]  font-light'
+              >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
+              <div
+                className='text-[#ff0a0a]'
+                style={{
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
+                }}
+                onClick={navigateSms}
               >
-                Вход
-              </p>
+                Не приходит SMS
+              </div>
             </div>
-          <div className='reg'>
-            <S.StyledInput
-              className={`${!isValidPhone && 'error'}`}
-              placeholder='Введите номер телефона...'
-              onChange={handleChangePhone}
-              value={phone}
-              disabled={isSendPhone}
-            />
-            {isSendPhone && (
-              <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
-            )}
-          </div>
-
-          {!isSendPhone && (
-            <S.StyledButton
-              type='submit'
-              disabled={!phone || !isValidPhone}
-              onClick={handleSendNumber}
-            >
-              Выслать код
-            </S.StyledButton>
-          )}
-          {isSendPhone && (
-            <S.StyledButtonEntrance
-              type='submit'
-              onClick={handleSendEntrance}
-              disabled={!code || !isValidCode}
-            >
-              Вход
-            </S.StyledButtonEntrance>
-          )}
-
-
-
-          <div style={{
-            marginBottom:px(19),
-          }}
-          className='flex justify-between items-center'
-          
-          >
-            <p>Нет аккаунта?</p>
-            <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
-              Регистрация
-            </S.StyledButtonReg>
-          </div>
-          {time > 0 ? (
-            <S.StyledTimer>
-              <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
-              <S.StyledTextTimer>{` ${minutes}:${
-                seconds < 10 ? '0' + `${seconds}` : seconds
-              }`}</S.StyledTextTimer>
-            </S.StyledTimer>
           ) : (
             <div className='flex justify-between'>
-              <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
-              <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
+              <button
+                className='text-[#0a84fe]'
+                style={{
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
+                }}
+                onClick={(e) => {
+                  handleSendNumber(e);
+                  setTime(120);
+                }}
+              >
+                Отправить повторно
+              </button>
+              <div
+                className='text-[#ff0a0a]'
+                style={{
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
+                }}
+                onClick={navigateSms}
+              >
+                Не приходит SMS
+              </div>
             </div>
-          )}
+          ))}
+      </form>
 
-        </S.StyledContainer>
-      </main>
-    </div>
+ 
+
+
+    </Registration>
   );
 };

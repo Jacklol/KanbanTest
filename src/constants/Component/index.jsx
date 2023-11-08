@@ -27,3 +27,29 @@ export const faceIdPageConstant = [
     { id: '0', value: '0', isIcon: false, position: 'center' },
     { id: '12', value: '', isIcon: true, position: 'right' },
   ];
+
+  export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  export const appealsPage = [
+    { id: 1, title: 'Финансовый отдел' },
+    { id: 2, title: 'Отдел бронирования' },
+    { id: 3, title: 'Отдел претензий' },
+    { id: 4, title: 'Как улучшить' },
+  ];
+
+  export const addCardPageOptions = [
+    { id: 1, title: 'Номер карты', placeholder: 'XXXX XXXX XXXX XXXX', valueTitle: 'cardNumber' },
+    {
+      id: 2,
+      title: 'Имя владельца как на карте',
+      placeholder: 'Марина Мнишек',
+      valueTitle: 'cardsOwnerName',
+    },
+    { id: 3, title: 'Дата окончания действия', placeholder: 'XX/XX', valueTitle: 'dataOfEnd' },
+    { id: 4, title: 'Код безопасности в CVC', placeholder: 'XXX', valueTitle: 'safeCode' },
+  ];
+
+
+
+  export const regexPhone =
+      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Video = ({ src }) => {
+export const StyledVideo = ({ src }) => {
   return (
     <>
       {src && (
@@ -12,4 +12,4 @@ const Video = ({ src }) => {
   );
 };
 
-export default Video;
+export default StyledVideo;

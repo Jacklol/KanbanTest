@@ -1,9 +1,11 @@
 import { request } from '@/helpers/api/request';
 
-export const logout = async (data) => {
-  await request({
+export const logout = async (
+) => {
+  const response =   await request({
     url: `auth/logout`,
     method: 'POST',
-    data,
+   
   });
+  return response;
 };

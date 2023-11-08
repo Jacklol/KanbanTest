@@ -1,14 +1,13 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Button } from './button';
-import { SearchMenuFilterBlock } from './search-menu-filter-block';
-import RangeSlider from './range-slider';
-import usePosition from '../hooks/usePosition';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { px } from '../constants/Px';
 import { useNavigate } from 'react-router';
-import { RoundedReturnSvg } from '../assets/svgs/rounded-return-svg';
+import { px } from '../constants/Px';
+import usePosition from '../hooks/usePosition';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
+import { Button } from './button';
+import RangeSlider from './range-slider';
 import RoundedButton from './rounded-button';
+import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
 
 export const SearchMenuItemFilter = ({
@@ -25,9 +24,7 @@ export const SearchMenuItemFilter = ({
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [scrollActive, setScrollActive] = useState(false);
-
-
-  console.log('scrollActive' , scrollActive)
+  
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],

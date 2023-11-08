@@ -14,8 +14,8 @@ export const Switch = ({ className, toggle, setToggle }) => (
       padding: px(2),
       paddingRight: px(2.5),
     }}
-    className={`flex  cursor-pointer items-center rounded-full bg-[#39CA1C]  transition-colors ${
-      toggle ? 'justify-end bg-[#39CA1C]' : 'justify-start '
+    className={`flex  cursor-pointer items-center rounded-full   transition-colors ${
+      toggle ? 'justify-end bg-[#39CA1C]' : 'justify-start bg-[lightgray] '
     } ${className || ''}`}
     onClick={() => {
       setToggle(!toggle);

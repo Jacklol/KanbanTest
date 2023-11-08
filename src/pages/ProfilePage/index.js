@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../../components/header';
-import { useNavigate } from 'react-router';
-import CustomAlert from '../../components/CustomAlert';
-import * as S from './styled';
 import { px } from '../../constants/Px';
-import { useDispatch } from 'react-redux';
-import { logout } from '../../actions/auth/thunks/logout';
-import DraggableModal from '../../components/draggable-modal';
-import { Avatar } from '../../components/Avatar';
+import * as S from './styled';
+
+import { logout } from '../../actions/auth';
+import { getProfile } from '../../actions/profile';
+import { profileSelector } from '../../selectors/profile';
+import { CustomAlert } from '../../components';
 
 export const ProfilePage = () => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const profile = useSelector(profileSelector);
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -24,7 +26,6 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
 
   const { pathname } = useLocation();
-
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,39 +45,38 @@ export const ProfilePage = () => {
     setShowAlert(false);
   }
 
-
   const PROFILE = [
-    { id: 1, name: 'Константин Тимофеевич', iconName: '' },
+    { id: 1, name: profile?.name, iconName: '' },
     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
 
-  const onClickButtonSubmit = ()=> {
-    dispatch(logout())
+  const onClickButtonSubmit = async () => {
+    try {
+      await dispatch(logout());
+    } catch (error) {}
     navigate('/');
-  }
+  };
 
-
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, []);
 
   return (
     <div className='global-container '>
-    {/*   <div >
-        <DraggableModal children={<Avatar/>} show={true} />
-
-      </div> */}
-
       <Header
-       menuToggleOpen={menuToggleOpen}
-       setMenuToggleOpen={setMenuToggleOpen}
-       showFilter={showFilter}
-       setShowFilter={setShowFilter}
-       showSearch={showSearch}
-       setShowSearch={setShowSearch}
-       toggleLockClass={toggleLockClass}
-       showAdd={showAdd}
-       setShowAdd={setShowAdd}
-
+        menuToggleOpen={menuToggleOpen}
+        setMenuToggleOpen={setMenuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        toggleLockClass={toggleLockClass}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
       />
       <main>
         <S.StyledContainer>
@@ -97,11 +97,11 @@ export const ProfilePage = () => {
 
           <S.StyledButtonContainer>
             <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
-              <S.StyledLink to='/face-id'>Войти</S.StyledLink>
+              <S.StyledLink to='#'>Войти</S.StyledLink>
             </S.StyledButton>
 
             <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
-              <S.StyledLinkBlack >Выйти</S.StyledLinkBlack>
+              <S.StyledLinkBlack>Выйти</S.StyledLinkBlack>
             </S.StyledButtonReg>
           </S.StyledButtonContainer>
           {showAlert && (
@@ -110,7 +110,7 @@ export const ProfilePage = () => {
               onClickButtonClose={onClickButtonClose}
               title={'Вы действительно хотите выйти?'}
               buttonLeftText={'Отмена'}
-            buttonRightText={'Выйти'}
+              buttonRightText={'Выйти'}
             />
           )}
           <Link to='/'>

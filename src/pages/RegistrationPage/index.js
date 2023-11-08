@@ -1,18 +1,16 @@
-import { Icon } from '@/components/Icon';
-import { colors } from '@/constants/Colors';
-import { TypesIcon } from '@/types/TypesIcon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
+import { Button, CustomAlert, Input, Registration } from '../../components';
 import Checkbox from '../../components/checkbox';
-import * as S from './styled';
-import { Input } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
+import { px } from '../../constants/Px';
+import { regexPhone } from '../../constants/Component';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [phone, setPhone] = useState('');
   const [showAlert, setShowAlert] = useState(false);
@@ -24,20 +22,39 @@ export const RegistrationPage = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [time, setTime] = useState(0);
 
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
 
   const handleChangePhone = (e) => {
-    const regex =
-      /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
-    setIsValidPhone(regex.test(phone));
+    
+    setIsValidPhone(regexPhone.test(phone));
     setPhone(e.target.value);
   };
 
-  const handleReg = async () => {
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      if (!isCode) {
+        const { payload } = await dispatch(signUp({ phone, name }));
+        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+
+        if (payload?.statusCode === 403) {
+          const { payload } = await dispatch(signUpCodeRefresh({ phone }));
+          payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+          payload?.status === 201 && setIsCode(true);
+        } else {
+          payload?.status === 201 && setIsCode(true);
+        }
+      } else {
+        const { payload } = await dispatch(verify({ phone, code }));
+
+        payload?.status === 201 && setShowAlert(true);
+      }
+    } catch (error) {}
+  };
+
+  const handleReSend = async (e) => {
+    e.preventDefault();
     try {
       const { payload } = await dispatch(signUp({ phone, name }));
       payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
@@ -45,9 +62,6 @@ export const RegistrationPage = () => {
       if (payload?.statusCode === 403) {
         const { payload } = await dispatch(signUpCodeRefresh({ phone }));
         payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
-        payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
-      } else {
-        payload?.status === 201 ? setIsCode((prev) => !prev) : setTime(120);
       }
     } catch (error) {}
   };
@@ -58,24 +72,14 @@ export const RegistrationPage = () => {
     setCode(e.target.value);
   };
 
-  const handleRegCode = async () => {
-    try {
-      const { payload } = await dispatch(verify({ phone, code }));
-
-      payload?.status === 201 && setShowAlert(true);
-    } catch (error) {}
-  };
-
-  const handleClose = () => {
-    navigate('/');
-  };
-
-
   const navigateSms = () => {
     navigate('/sms');
   };
 
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  const onClickButtonSubmit = () => {
+    setShowAlert(false);
+    navigate('/settings-profile');
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -89,136 +93,143 @@ export const RegistrationPage = () => {
     return () => clearInterval(interval);
   }, [time]);
 
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
-
-  const onClickButtonSubmit = ()=> {
-    setShowAlert(false);
-    navigate('/profile');
-  }
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     showAlert
-      ? document.body.classList.add("overflow-hidden")
-      : document.body.classList.remove("overflow-hidden");
+      ? document.body.classList.add('overflow-hidden')
+      : document.body.classList.remove('overflow-hidden');
 
-    return () => document.body.classList.remove("overflow-hidden");
+    return () => document.body.classList.remove('overflow-hidden');
   }, [showAlert]);
 
   return (
-    <div className='global-container'>
-      <main>
-        <div
+    <Registration title='Регистрация' navigatePatch='/'>
+      <form className='reg' onSubmit={onSubmit}>
+        {!isCode && (
+          <Input
+            placeholder='Введите имя, название...'
+            onChange={(e) => setName(e.target.value)}
+            value={name}
+          />
+        )}
+        <Input
+          className={`${!isValidPhone && 'error'} `}
+          placeholder='Введите номер телефона...'
+          onChange={handleChangePhone}
+          value={phone}
+          disabled={isCode}
+        />
+
+        {isCode && (
+          <Input
+            type='text'
+            inputmode='numeric'
+            autocomplete='one-time-code'
+            placeholder='Ввести код…'
+            onChange={handleChangeCode}
+            className='border-solid border-[#dddddd] border-[1px]'
+            value={code}
+            pattern='\d{4}'
+            required
+            style={{
+              padding: `${px(17)} ${px(20)} ${px(17)} ${px(18)}`,
+              marginBottom: px(10),
+              fontSize: px(20),
+            }}
+          />
+        )}
+        {!isCode && (
+          <div
+            style={{
+              marginBottom: px(24),
+              marginTop: px(15),
+            }}
+          >
+            <Checkbox
+              onChange={(e) => setIsChecked(e.target.checked)}
+              checked={isChecked}
+              isChecked={isChecked}
+              label='Согласие  на обработку данных'
+            />
+          </div>
+        )}
+        <Button
+          type='submit'
+          disabled={
+            !isCode
+              ? !phone || !name || !isValidPhone || !isChecked || !!time
+              : !code || !isValidCode
+          }
+          className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
-            padding: `${px(19)} ${px(15)} ${px(72)} ${px(15)}`,
-            maxWidth: px(768),
-            minHeight: '100vh',
+            fontSize: px(20),
+            marginBottom: px(89),
+            height: px(60),
+            borderRadius: 0,
           }}
-          className='w-full h-auto '
         >
-          <div>
-            <div className='flex justify-end'>
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleClose}
-              />
-            </div>
-            <div
-              style={{
-                margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
-              }}
-              className='flex justify-center items-center'
-            >
-              <Icon
-                type={TypesIcon.HUMAN}
-                viewBox='0 0 40 40'
-                width={px(44.98)}
-                height={px(44.98)}
-                fill={colors.black}
-              />
+          Зарегистрироваться
+        </Button>
+        {isCode &&
+          (time > 0 ? (
+            <div className='flex justify-between item-center'>
               <p
                 style={{
-                  fontSize: px(32),
+                  fontSize: px(15),
+                  lineHeight: px(20),
                 }}
-                className='text-center text-[#000000]  font-light'
-              >
-                Регистрация
-              </p>
-            </div>
-            <div className='reg'>
-              <Input
-                className={`${!isValidPhone && 'error'} `}
-                placeholder='Введите номер телефона...'
-                onChange={handleChangePhone}
-                value={phone}
-                disabled={isCode}
-              />
-              {!isCode && (
-                <Input
-                  placeholder='Введите имя, название...'
-                  onChange={(e) => setName(e.target.value)}
-                  value={name}
-                />
-              )}
-              {isCode && (
-                <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
-              )}
-            </div>
-            {!isCode && (
+              >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div
+                className='text-[#ff0a0a]'
                 style={{
-                  marginBottom: px(24),
-                  marginTop: px(15),
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                onClick={navigateSms}
+              >
+                Не приходит SMS
+              </div>
+            </div>
+          ) : (
+            <div className='flex justify-between'>
+              <button
+                className='text-[#0a84fe]'
+                style={{
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
+                }}
+                onClick={(e) => {
+                  handleReSend(e);
+                  setTime(120);
                 }}
               >
-                <Checkbox
-                  onChange={(e) => setIsChecked(e.target.checked)}
-                  checked={isChecked}
-                  isChecked={isChecked}
-                  label='Согласие  на обработку данных'
-                />
+                Отправить повторно
+              </button>
+              <div
+                className='text-[#ff0a0a]'
+                style={{
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
+                }}
+                onClick={navigateSms}
+              >
+                Не приходит SMS
               </div>
-            )}
-            <S.StyledButton
-              type='submit'
-              onClick={!isCode ? handleReg : handleRegCode}
-              disabled={
-                !isCode
-                  ? !phone || !name || !isValidPhone || !isChecked || !!time
-                  : !code || !isValidCode
-              }
-            >
-              Зарегистрироваться
-            </S.StyledButton>
+            </div>
+          ))}
 
-            {time > 0 ? (
-              <S.StyledTimer>
-                <S.StyledTextTimer>Повторный запрос кода через</S.StyledTextTimer>
-                <S.StyledTextTimer>{` ${minutes}:${
-                  seconds < 10 ? '0' + `${seconds}` : seconds
-                }`}</S.StyledTextTimer>
-              </S.StyledTimer>
-            ) : (
-              <S.StyledWrap>
-                <S.StyledTextButton onClick={handleReg}>Отправить повторно</S.StyledTextButton>
-                <S.StyledTextLink onClick={navigateSms}>Не приходит SMS</S.StyledTextLink>
-              </S.StyledWrap>
-            )}
-          </div>
-          {showAlert && (
-            <CustomAlert
-              onClickButtonSubmit={onClickButtonSubmit}
-              single
-              title={'Регистрация прошла успешно.'}
-   
+        {showAlert && (
+          <CustomAlert
+            onClickButtonSubmit={onClickButtonSubmit}
+            single
+            title={'Регистрация прошла успешно.'}
             buttonRightText={'Ок'}
-            />
-          )}
-        </div>
-      </main>
-    </div>
+          />
+        )}
+      </form>
+    </Registration>
   );
 };

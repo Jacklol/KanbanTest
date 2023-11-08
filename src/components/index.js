@@ -13,7 +13,6 @@ export { RoundedButton } from './rounded-button';
 export { ScrollUpToTopArrow } from './scroll-up-to-top';
 export { SettingsButton } from './settings-button';
 export { Slider } from './slider';
-
 export { Button } from './button';
 export { Checkbox } from './checkbox';
 export { FavoriteButton } from './favorite-button';
@@ -35,3 +34,9 @@ export { StateProvider } from './state-provider';
 export { Switch } from './switch';
 export { Main } from './main';
 export { StyledButton } from './styled-button';
+export { Registration } from './registration';
+export { Avatar } from './avatar';
+export { Banner } from './banner';
+export { CustomAlert } from './custom-alert';
+export { StyledVideo } from './styled-video';
+export { Card } from './card';

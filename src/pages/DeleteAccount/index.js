@@ -1,34 +1,43 @@
-import { useState } from 'react';
-import { Main } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
+import { useEffect, useState } from 'react';
+import { CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { deleteProfile } from '../../actions/profile';
 
 export const DeleteAccountPage = () => {
-  const navigate = useNavigate()
-   const [showAlert, setShowAlert] = useState(false)
-   
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [showAlert, setShowAlert] = useState(false);
+  const [futureDate, setFutureDate] = useState(new Date());
 
-   const handleOpen=()=>{
-    setShowAlert(true)
-   }
+  const handleOpen = () => {
+    setShowAlert(true);
+  };
 
-   const handleClose=()=>{
-    setShowAlert(!showAlert)
-   }
+  const handleClose = () => {
+    setShowAlert(!showAlert);
+  };
 
-   const handleNavigate = ()=>{
-    navigate('/')
-   }
+  const Submit = async () => {
+    try {
+      await dispatch(deleteProfile());
+      navigate('/');
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 30);
+    setFutureDate(futureDate);
+  }, []);
 
   return (
     <Main title='Удалить личный кабинет'>
-
       <p
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-        
         }}
         className='font-normal'
       >
@@ -38,28 +47,36 @@ export const DeleteAccountPage = () => {
       </p>
 
       <button
-      style={{
-        height: px(60),
-        marginTop:px(36),
-        width: '100%',
-        padding: `0 ${px(17)}`,
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      onClick={handleOpen}
-       className='bg-[#FD0303] text-white   focus:outline-none focus:shadow-outline'>
+        style={{
+          height: px(60),
+          marginTop: px(36),
+          width: '100%',
+          padding: `0 ${px(17)}`,
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        onClick={handleOpen}
+        className='bg-[#FD0303] text-white   focus:outline-none focus:shadow-outline'
+      >
         Удалить
       </button>
 
       {showAlert && (
-            <CustomAlert
-              onClickButtonSubmit={handleNavigate}
-              onClickButtonClose={handleClose}
-              title={'Ваша страница удалена.Вы можете отменить операцию до: 06:00 26.07.22'}
-              buttonLeftText={'Отмена'}
-              buttonRightText={'Ок'}
-            />
-          )}
+        <CustomAlert
+          onClickButtonSubmit={Submit}
+          onClickButtonClose={handleClose}
+          title={`Ваша страница удалена.Вы можете отменить операцию до: ${futureDate.toLocaleString(
+            'ru',
+            { hour: 'numeric', minute: 'numeric' },
+          )} ${futureDate.toLocaleString('ru', {
+            day: 'numeric',
+            month: 'numeric',
+            year: 'numeric',
+          })}`}
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Ок'}
+        />
+      )}
     </Main>
   );
 };

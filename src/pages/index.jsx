@@ -1,38 +1,43 @@
 import { Route, Routes } from 'react-router-dom';
-import { ProfilePage } from './ProfilePage';
-import { HomePage } from './HomePage';
-import { LoginPage } from './LoginPage';
-import { BlockedPage } from './BlockedPage';
-import { routes } from '../constants/Routes';
-import { RegistrationPage } from './RegistrationPage';
-import { FaceIdPage } from './FaceIdPage';
-import { MapPage } from './MapPage';
-import { UserProfile } from './UserProfile';
-import { SliderPage } from './SliderPage';
-import { PrivacyPage } from './PrivacyPage';
-import { UserAccount } from './UserAccount';
 import { StateProvider } from '../components';
-import { PreferencesPage } from './PreferencesPage';
-import { ItemFilterPage } from './ItemFilterPage';
-import { OpenSoonPage } from './OpenSoonPage';
-import { FilterPage } from './FilterPage';
-import { SMSPage } from './SMSPage';
-import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { DeleteAccountPage } from './DeleteAccount';
-import { History } from './History';
-import { Notification } from './Notification';
-import ConfidentialInfoPage from './ConfigentialInfoPage';
-import { ChangeCodePage } from './ChangeCodePage';
-import { SettingsProfilePage } from './SettingsProfilePage';
-import { ChangePhonePage } from './ChangePhonePage';
+import { routes } from '../constants/Routes';
+
 import { AddCodePage } from './AddCodePage';
+import { AddEmailPage } from './AddEmailPage';
+import { AppealsPage } from './AppealsPage';
+import { BlockedPage } from './BlockedPage';
+import { ChangeCodePage } from './ChangeCodePage';
+import { ChangePhonePage } from './ChangePhonePage';
+import ConfidentialInfoPage from './ConfigentialInfoPage';
+import { DeleteAccountPage } from './DeleteAccount';
+import { FaceIdPage } from './FaceIdPage';
+import { FilterPage } from './FilterPage';
+import { History } from './History';
+import { HomePage } from './HomePage';
+import { ItemFilterPage } from './ItemFilterPage';
+import { LoginPage } from './LoginPage';
+import { MapPage } from './MapPage';
+import { Notification } from './Notification';
 import { NotificationDevices } from './Notification-devices';
 import { NotificationDevicesList } from './NotificationDevicesList';
 import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
+import { OpenSoonPage } from './OpenSoonPage';
+import { PreferencesPage } from './PreferencesPage';
+import { PrivacyPage } from './PrivacyPage';
+import { ProfilePage } from './ProfilePage';
+import { RegistrationPage } from './RegistrationPage';
+import { SMSPage } from './SMSPage';
+import { SettingsProfilePage } from './SettingsProfilePage';
+import { SliderPage } from './SliderPage';
+import { UserAccount } from './UserAccount';
+import { UserProfile } from './UserProfile';
+import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { AddCardPage } from './AddCardPage';
+import { FinancePage } from './FinancePage';
+import { MobilePage } from './MobilePage';
 
-
-
+import { Test } from './Test';
 
 export const Router = () => (
   <StateProvider>
@@ -67,6 +72,15 @@ export const Router = () => (
       <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
       <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
       <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
+      <Route path={routes.addEmail} element={<AddEmailPage />} />
+      <Route path={routes.appeals} element={<AppealsPage />} />
+      <Route path={routes.addCard} element={<AddCardPage />} />
+      <Route path={routes.finance} element={<FinancePage />} />
+      <Route path={routes.mobile} element={<MobilePage />} /> 
+
+      <Route path={routes.test} element={<Test />} />
+
+
 
     </Routes>
   </StateProvider>

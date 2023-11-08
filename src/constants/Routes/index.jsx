@@ -28,4 +28,11 @@ export const routes = {
   notificationDevicesList: '/notification-devices-list',
   notificationPushCodes: '/notification-push-codes',
   notificationSendingTime: '/notification-sending-time',
+  addEmail: '/add-email',
+  appeals:'/appeals',
+  addCard:'/add-card',
+  finance: '/finance',
+  mobile: '/mobile',
+  test:'/test'
+
 };

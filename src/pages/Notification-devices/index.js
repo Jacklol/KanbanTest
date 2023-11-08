@@ -5,8 +5,7 @@ import Switch from '../../components/switch';
 export const NotificationDevices = () => {
 
   return (
-    <div
-    >
+
       <Main title='Уведомления' >
         <div
           className='flex flex-column '
@@ -153,6 +152,6 @@ export const NotificationDevices = () => {
           </div>
         </div>
       </Main>
-    </div>
+
   );
 };

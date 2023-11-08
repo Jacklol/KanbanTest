@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import cardImage6 from "../assets/images/cards/6.png";
-import Card from "./Card";
+
 import { px } from "../constants/Px";
+import Card from "./card";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
@@ -76,7 +77,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   link={item?.link}
                   fullSize
                   style={{                 
-                    marginBottom: px(10),
+                    marginBottom: px(8),
                   }}        
                   setShowPopup={SetShowPopup}
                 />
@@ -96,7 +97,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   address={item?.address}
                   image={item?.image}
                   style={{                 
-                    marginBottom: px(10),
+                    marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
                 />
@@ -128,7 +129,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   blocked={item.status}
                   fullSize
                   style={{                 
-                    marginBottom: px(10),
+                    marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
                 />
@@ -148,7 +149,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   address={item?.address}
                   image={item?.image}
                   style={{                 
-                    marginBottom: px(10),
+                    marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
                 />

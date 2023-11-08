@@ -12,9 +12,9 @@ import Mir from '../assets/svgs/mir';
 
 export const Footer = () => {
   const projectXOptions = [
-    { value: 'option1', label: 'Option 1', link: 'link' },
-    { value: 'option2', label: 'Option 2', link: 'link' },
-    { value: 'option3', label: 'Option 3', link: 'link' },
+    { id: 1, value: 'option1', label: 'Option 1', link: 'link' },
+    { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
+    { id: 3, value: 'option3', label: 'Option 3', link: 'link' },
   ];
   const advertOptions = [
     {
@@ -71,10 +71,7 @@ export const Footer = () => {
             <FooterProtection />
             <p>Безопасные покупки</p>
           </div>
-          <div
-            className='footer__payment-methods-images'
-            ref={paymentMethodsRef}
-          >
+          <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
             <div className='footer__payment-methods-images-img jcb'>
               <JCB />
             </div>
