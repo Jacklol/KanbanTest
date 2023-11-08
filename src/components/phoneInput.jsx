@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import InputMask from 'react-input-mask';
 
-export const PhoneInput = ({ handleChangePhone, phone, setPhone, error }) => {
+export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled }) => {
   const [country, setCountry] = useState({
     name: 'Россия',
     code: 'ru',
@@ -17,7 +18,6 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error }) => {
     { id: 1, name: 'Россия', phoneCode: '+7', svg: TypesIcon.FLAGRUSSIAN },
     { id: 2, name: 'Беларусь', phoneCode: '+375', svg: TypesIcon.FLAGBELARUS },
     { id: 3, name: 'Казахстан', phoneCode: '+7', svg: TypesIcon.KAZAKHSTAN },
-
   ];
 
   function setSelectedCountry(item) {
@@ -59,11 +59,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error }) => {
             }}
             onClick={() => setIsSelectOpen(!isSelectOpen)}
           >
-            <Icon type={country.svg}
-                  viewBox='0 0 22 14.667'
-                  width={px(30)}
-                  height={px(24)}
-            />
+            <Icon type={country.svg} viewBox='0 0 22 14.667' width={px(30)} height={px(24)} />
             <svg
               xmlns='http://www.w3.org/2000/svg'
               width={px(8)}
@@ -78,14 +74,15 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error }) => {
               </g>
             </svg>
           </div>
-          <input
+          <InputMask
+            mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
             className='w-[90%] outline-none font-normal  '
             style={{
               fontSize: px(22),
               lineHeight: px(29),
               height: px(60),
             }}
-            placeholder='Введите номер телефона...'
+            disabled={disabled}
             onChange={(e) => handleChangePhone(e)}
             value={phone}
             onFocus={() => setIsFocus(true)}
