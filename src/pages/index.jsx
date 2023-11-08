@@ -36,8 +36,7 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { AddCardPage } from './AddCardPage';
 import { FinancePage } from './FinancePage';
 import { MobilePage } from './MobilePage';
-import { Appeals } from './Appeals';
-import { AddCard } from './AddCard';
+
 import { Test } from './Test';
 
 export const Router = () => (
@@ -77,9 +76,8 @@ export const Router = () => (
       <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCardPage />} />
       <Route path={routes.finance} element={<FinancePage />} />
-      <Route path={routes.mobile} element={<MobilePage />} />
-      <Route path={routes.appeals} element={<Appeals />} />
-      <Route path={routes.addCard} element={<AddCard />} />
+      <Route path={routes.mobile} element={<MobilePage />} /> 
+
       <Route path={routes.test} element={<Test />} />
 
 
