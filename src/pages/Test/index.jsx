@@ -149,6 +149,7 @@ export const Test = () => {
               handleChangePhone={(e) => handleChangePhone(e)}
               phone={phone}
               setPhone={setPhone}
+              error
             />
             <div className='reg'>
               {!isCode && (

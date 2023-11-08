@@ -93,8 +93,98 @@ export const faceIdPageConstant = [
       deleteCode: false,
     },
   ];
+ export const notificationPageLinks = [
+  {
+    id: 1,
+    title: 'Настройка СМС и    push-уведомлений     от сервиса',
+    subTitle: '',
+    iconType: 'NOTIFICATION',
+    width: px(22.97),
+    height: px(27.56),
+    viewBox: '0 0 22.968 27.562',
+    navigatePatch: '/sms',
+  },
+  {
+    id: 2,
+    title: 'Бронирования',
+    subTitle: 'После события',
+    iconType: 'GAMES',
+    width: px(24.128),
+    height: px(26.848),
+    viewBox: '0 0 24.128 26.848',
+    navigatePatch: '/sms',
+  },
+  {
+    id: 3,
+    title: 'Статистика',
+    subTitle: 'Еженедельно',
+    iconType: 'STATS',
+    width: px(24.324),
+    height: px(26.848),
+    viewBox: '0 0 24.324 26.848',
+    navigatePatch: '/sms',
+  },
+  {
+    id: 4,
+    title: 'Предложения',
+    subTitle: 'Еженедельно',
+    iconType: 'HOME',
+    width: px(26.596),
+    height: px(29.892),
+    viewBox: '0 0 26.596 29.892',
+    navigatePatch: '/sms',
+  },
+];
+
+export const notificationPageBlockTitles = [
+  { id: 1, title: 'Рассылка' },
+  { id: 2, title: 'Выписки' },
+];
 
 
 
   export const regexPhone =
       /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
+
+  export const mobilePageLinks = [
+    {
+      id: 1,
+      name: 'Политика      конфиденциальности',
+      iconName: 'SECURITY',
+      width: 24.78,
+      height: 29.05,
+      viewBox: '0 0 26.128 30.074',
+      link: 'settings-profile',
+      paddingBottom: px(18),
+    },
+    {
+      id: 2,
+      name: 'Сбор статистики',
+      iconName: 'ANALYTICS',
+      width: 27.15,
+      height: 27.15,
+      viewBox: '0 0 27.145 27.145',
+      link: 'verify-face-id',
+      paddingBottom: px(42.4),
+    },
+    {
+      id: 3,
+      name: 'Кэширование данных',
+      iconName: 'CASH',
+      width: 27.19,
+      height: 28.08,
+      viewBox: '0 0 27.194 28.078',
+      link: 'notification',
+      paddingBottom: px(41.9),
+    },
+    {
+      id: 4,
+      name: 'О приложении',
+      iconName: 'CHAT',
+      width: 25.84,
+      height: 23.22,
+      viewBox: '0 0 25.843 23.218',
+      link: 'settings-profile',
+      paddingBottom: px(0),
+    },
+  ];
