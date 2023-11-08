@@ -21,6 +21,15 @@ export const UserProfile = () => {
 
   const MenuOptions = [
     {
+      id:100,
+      name: 'Вход по  паролю',
+      iconName: 'PERSONALINFO',
+      width: 22.47,
+      height: 25.56,
+      viewBox: '0 0 22.466 25.561',
+      link: 'face-id',
+    },
+    {
       id: 1,
       name: 'Личная информация',
       iconName: 'PERSONALINFO',

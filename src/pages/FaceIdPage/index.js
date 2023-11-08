@@ -39,7 +39,7 @@ export const FaceIdPage = () => {
   };
 
   const handleClose = () => {
-    navigate('/login');
+    navigate('/user-profile');
   };
 
   const handleAddCode = async () => {
