@@ -2,12 +2,9 @@ import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import cardImage from '../assets/images/cards/1.png';
-
-
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
-
 
 export const Card = ({
   className,
