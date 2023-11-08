@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { profileAuthCode } from '../../actions/profile';
-import { Main } from '../../components';
+import { CustomAlert, Main } from '../../components';
 import { ButtonCastom } from '../../components/ButtonCastom';
-import CustomAlert from '../../components/CustomAlert';
+
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { changeCodePageConstant } from '../../constants/Component';

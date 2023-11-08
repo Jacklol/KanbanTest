@@ -37,3 +37,4 @@ export { StyledButton } from './styled-button';
 export { Registration } from './registration';
 export { Avatar } from './avatar';
 export { Banner } from './banner';
+export { CustomAlert } from './custom-alert';

@@ -6,8 +6,8 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import Checkbox from '../../components/checkbox';
-import { Button, Input } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
+import { Button, CustomAlert, Input } from '../../components';
+
 import PhoneInput from '../../components/phoneInput';
 
 export const Test = () => {

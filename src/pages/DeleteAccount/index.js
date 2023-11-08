@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Main } from '../../components';
-import CustomAlert from '../../components/CustomAlert';
+import { CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';

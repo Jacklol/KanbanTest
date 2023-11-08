@@ -1,7 +1,8 @@
 import React from 'react';
-import { px } from '../../constants/Px';
+import { px } from '../constants/Px';
 
-const CustomAlert = ({
+
+export const CustomAlert = ({
   title,
   onClickButtonSubmit,
   onClickButtonClose,

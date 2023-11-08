@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
-
-import CustomAlert from '../../components/CustomAlert';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import * as S from './styled';
@@ -11,6 +9,7 @@ import * as S from './styled';
 import { logout } from '../../actions/auth';
 import { getProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
+import { CustomAlert } from '../../components';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
