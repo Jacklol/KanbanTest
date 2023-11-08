@@ -1,10 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import cardImage from '../../assets/images/cards/1.png';
-import { TypesIcon } from './../../types/TypesIcon/index';
-import * as S from './styled';
-import { px } from '../../constants/Px';
+import cardImage from '../assets/images/cards/1.png';
+
+
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
+
+
 export const Card = ({
   className,
   image,
@@ -54,9 +58,10 @@ export const Card = ({
           >
             {title && <p className={`font-bold opacity-100 line-clamp-2`}>{title}</p>}
           </div>
-          <S.StyledIconWrap>
+          <div  className="relative mx-auto">
             {blocked !== 'ACTIVE' ? (
-              <S.StyledIcon
+              <Icon
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
                 viewBox='0 0 68 68'
                 width={px(68)}
                 height={px(68)}
@@ -71,7 +76,7 @@ export const Card = ({
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt='card-pic'
             />
-          </S.StyledIconWrap>
+          </div>
 
           <div
             style={{

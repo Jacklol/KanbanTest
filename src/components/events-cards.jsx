@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import cardImage6 from "../assets/images/cards/6.png";
-import Card from "./Card";
+
 import { px } from "../constants/Px";
+import Card from "./card";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [

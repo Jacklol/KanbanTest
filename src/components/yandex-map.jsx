@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Map, Placemark, YMaps } from 'react-yandex-maps';
-import { RoundedButton } from '.';
+import { Card, RoundedButton } from '.';
 import { px } from '../constants/Px';
-import Card from './Card';
+
 import { ReturnButton } from './return-button';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
