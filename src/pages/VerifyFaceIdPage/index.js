@@ -2,74 +2,41 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { signUp } from '../../actions/auth';
-import { Main, Switch } from '../../components';
+import { profileAuthCode } from '../../actions/profile';
+import { CustomAlert, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
+import { verifyFaceId } from '../../constants/Component';
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [modal, setModal] = useState(false);
-
-
   const [toggle, setToggle] = useState(false);
-
   const { pathname } = useLocation();
+
+  const handleNavigate = async ({ patch, deleteCode }) => {
+    if (!deleteCode) {
+      navigate(`/${patch}`);
+    } else {
+      try {
+        dispatch(
+          profileAuthCode({
+            authCode: '',
+          }),
+        );
+        setModal(true);
+      } catch (error) {}
+    }
+  };
+
+  const onClickButtonSubmit = () => {
+    setModal(false);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  const handleReg = async () => {
-    try {
-/*       const { payload } = await dispatch(signUp({ phone, name }));
-      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
-    } catch (error) {}
-  };
-
-  const handleNavigate = (value) => {
-    navigate(`/${value}`);
-  };
-
-  const arrayLinks = [
-    {
-      id: 1,
-      title: 'Логин (номер телефона)',
-      iconType: 'KEY',
-      width: px(28.492),
-      height: px(28.492),
-      viewBox: '0 0 28.492 28.492',
-      navigatePatch: 'change-phone',
-    },
-    {
-      id: 2,
-      title: 'Изменить код доступа',
-      iconType: 'CHANGEKEY',
-      width: px(31.658),
-      height: px(29.215),
-      viewBox: '0 0 31.658 29.215',
-      navigatePatch: 'add-code',
-    },
-    {
-      id: 3,
-      title: 'Удалить код доступа',
-      iconType: 'BIGBASKET',
-      width: px(20.761),
-      height: px(27.868),
-      viewBox: '0 0 20.761 27.868',
-      navigatePatch: 'sms',
-    },
-    {
-      id: 4,
-      title: 'История авторизаций',
-      iconType: 'CLOCK',
-      width: px(29.504),
-      height: px(25.816),
-      viewBox: '0 0 29.504 25.816',
-      navigatePatch: 'history',
-    },
-  ];
 
   return (
     <Main navigatePatch='/user-profile' title='Вход и Надежность'>
@@ -116,12 +83,12 @@ export const VerifyFaceIdPage = () => {
         }}
         className='flex flex-col'
       >
-        {arrayLinks.map((item) => (
+        {verifyFaceId.map((item) => (
           <div
             key={item.id}
             className='flex items-center'
             onClick={() => {
-              handleNavigate(item.navigatePatch);
+              handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
             }}
           >
             <div
@@ -140,6 +107,14 @@ export const VerifyFaceIdPage = () => {
           </div>
         ))}
       </div>
+      {modal && (
+        <CustomAlert
+          onClickButtonSubmit={onClickButtonSubmit}
+          single
+          title={`Код доступа удален`}
+          buttonRightText={'Ок'}
+        />
+      )}
     </Main>
   );
 };

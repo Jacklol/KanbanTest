@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Main } from '../../components';
+import { Main, StyledAvatar } from '../../components';
 import StyledInput from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
@@ -66,16 +66,9 @@ export const SettingsProfilePage = () => {
     navigate('/add-email');
   };
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile' >
-     <AvatarEditor
-      image={ad2Image}
-      width={250}
-      height={250}
-      border={50}
-      color={[255, 255, 255, 0.6]} // RGBA
-      scale={1.2}
-      rotate={0}
-    />
+    <Main title='Личная информация' navigatePatch='/user-profile'>
+      <StyledAvatar />
+
       <p
         style={{
           fontSize: px(15),
