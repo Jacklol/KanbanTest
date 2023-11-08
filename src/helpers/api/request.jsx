@@ -52,7 +52,7 @@ export const request = async ({
          await authRefresh()
 
         } catch (error) {
-          console.log('что-то пошло не так')
+   
         } 
        
        
