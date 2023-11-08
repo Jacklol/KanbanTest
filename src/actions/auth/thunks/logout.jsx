@@ -7,6 +7,7 @@ import { clearAuth } from '../clear-auth';
 
 export const LOGOUT = 'auth/logout';
 
+
 const onSuccess =  () =>async  dispatch => {
     dispatch(clearProfile());
     dispatch(clearAuth());
@@ -15,6 +16,7 @@ const onSuccess =  () =>async  dispatch => {
 const onFail = () => async (dispatch) => {
     dispatch(clearProfile());
     dispatch(clearAuth());
+ 
   };
 
 export const logout = createAsyncThunk(
