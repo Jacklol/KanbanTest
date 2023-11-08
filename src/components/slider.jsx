@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/scss';
-import Video from './Video';
 import { HeroSearch } from './hero-search';
-import { useNavigate } from 'react-router';
+import StyledVideo from './styled-video';
 
 export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistrationCard }) => {
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
             />
           ) : img.type === 'youtube' ? (
             <div className='swiper-youtube'>
-              <Video src={img.src} />
+              <StyledVideo src={img.src} />
             </div>
           ) : null}
         </SwiperSlide>

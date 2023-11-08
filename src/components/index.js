@@ -38,3 +38,4 @@ export { Registration } from './registration';
 export { Avatar } from './avatar';
 export { Banner } from './banner';
 export { CustomAlert } from './custom-alert';
+export { StyledVideo } from './styled-video';

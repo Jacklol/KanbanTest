@@ -1,16 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
 import { useEffect, useRef, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import Video from '../../components/Video';
+import { StyledVideo } from '../../components';
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -132,7 +124,7 @@ export const SliderPage = () => {
                         <img src={img.src} className='slider__image' alt={`slider-${i}`} />
                       ) : img.type === 'youtube' ? (
                         <div className='swiper-youtube'>
-                          <Video src={img.src} />
+                          <StyledVideo src={img.src} />
                         </div>
                       ) : null}
                     </SwiperSlide>
