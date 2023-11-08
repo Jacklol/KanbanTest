@@ -5,6 +5,7 @@ import { loaders } from './loaders/index';
 import { auth } from './auth';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage'
+import { image } from './image';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -21,6 +22,7 @@ export const createRootReducer = () => {
   const reducers = combineReducers({
     profile,
     loaders,
+    image,
     auth: persistReducer(persistConfig, auth)
   });
 
