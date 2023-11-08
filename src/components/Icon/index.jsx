@@ -54,6 +54,8 @@ import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
 import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
 import {ReactComponent as mir } from './icons/mir.svg'
 import {ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg'
+import {ReactComponent as chat } from './icons/chat.svg'
+import {ReactComponent as cash } from './icons/cash.svg'
 
 
 
@@ -110,6 +112,8 @@ const sprite = {
   [TypesIcon.ARROWRIGHT]:arrowRight,
   [TypesIcon.MIR]:mir,
   [TypesIcon.KAZAKHSTAN]:kazakhstan,
+  [TypesIcon.CHAT]: chat,
+  [TypesIcon.CASH]:cash
 };
 
 export const Icon = (props) => {

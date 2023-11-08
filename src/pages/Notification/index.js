@@ -47,7 +47,7 @@ export const Notification = () => {
           </p>
         </div>
       </div>
-      {notificationData.map((element) => (
+      {notificationData?.map((element) => (
         <>
           <ItemWithIcon title={element.title} />
           <div
@@ -57,7 +57,7 @@ export const Notification = () => {
             }}
             className='flex flex-col'
           >
-            {arrayLinks.map(
+            {arrayLinks?.map(
               (item) =>
                 item.id !== 1 && (
                   <div key={item.id} className='flex  items-center'>
