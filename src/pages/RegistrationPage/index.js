@@ -113,7 +113,7 @@ export const RegistrationPage = () => {
         {!isCode && (
           <div className='reg'>
           <Input
-            placeholder='Введите имя, название...'
+            placeholder='Введите имя'
             onChange={(e) => setName(e.target.value)}
             value={name}
           />
@@ -127,22 +127,16 @@ export const RegistrationPage = () => {
           disabled={isCode}
         />
         {isCode && (
-          <div className='reg'>
+          <div className='number'>
           <Input
             type='text'
             inputmode='numeric'
             autocomplete='one-time-code'
             placeholder='Ввести код…'
-            onChange={handleChangeCode}
-            className='border-solid border-[#dddddd] border-[1px]'
+            onChange={handleChangeCode} 
             value={code}
             pattern='\d{4}'
-            required
-            style={{
-              padding: `${px(17)} ${px(20)} ${px(17)} ${px(18)}`,
-              marginBottom: px(10),
-              fontSize: px(20),
-            }}
+            required           
           />
           </div>
         )}
@@ -150,7 +144,7 @@ export const RegistrationPage = () => {
           <div
             style={{
               marginBottom: px(24),
-              marginTop: px(15),
+              marginTop: px(25),
             }}
           >
             <Checkbox
@@ -171,7 +165,7 @@ export const RegistrationPage = () => {
           className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
             fontSize: px(20),
-            marginBottom: px(89),
+      
             height: px(60),
             borderRadius: 0,
           }}
@@ -184,7 +178,7 @@ export const RegistrationPage = () => {
               <p
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(20),
+                  lineHeight: px(20), 
                 }}
               >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div
