@@ -186,3 +186,13 @@ export const mobilePageLinks = [
     paddingBottom: px(0),
   },
 ];
+
+export const accountControlPageIcons = [
+  { id: 1, type: 'PERSON', wight: 23.32, height: 20.01, viewBox: '0 0 20.226 23.012' },
+  { id: 2, type: 'PLUS', wight: 19.78, height: 19.78, viewBox: '0 0 19.785 19.785' },
+  { id: 3, type: 'PEOPLES', wight: 39.58, height: 25.13, viewBox: '0 0 39.58 25.131' },
+];
+export const blockTheAccountPageTimeData = [
+  {id:1, title:'Начало периода', timeTitle:'Время', dataTitle :'Дата', time:'06:00',data:'10.03.22' },
+  {id:2, title:'Конец периода', timeTitle:'Время', dataTitle :'Дата', time:'06:00',data:'26.07.22' },
+]

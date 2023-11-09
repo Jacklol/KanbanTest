@@ -33,6 +33,8 @@ export const routes = {
   addCard:'/add-card',
   finance: '/finance',
   mobile: '/mobile',
-  test:'/test'
+  test:'/test',
+  accountControl:'/account-control',
+  blockTheAccount:'/block-account'
 
 };

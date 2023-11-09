@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
 
-export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom, navigate }) => {
+export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom, navigate,opacityBlockAccountPage }) => {
   const [isFocus, setIsFocus] = useState(false);
 
   const onFocus = () => setIsFocus(true);
@@ -20,7 +20,7 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
       onClick={navigate}
     >
       <p
-        className='text-black opacity-30'
+        className={`text-black ${opacityBlockAccountPage?'opacity-50' :'opacity-30'}`}
         style={{
           lineHeight: `${px(26)}`,
           fontSize: `${px(20)}`,
@@ -36,7 +36,7 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
           fontSize: `${px(20)}`,      
           height: `${px(26)}`,
         }}
-        className='focus:outline-0 placeholder:text-black placeholder:opacity-30 min-w-full'
+        className={`focus:outline-0 placeholder:text-black ${opacityBlockAccountPage?'placeholder:opacity-50':'placeholder:opacity-30'} min-w-full`}
         placeholder={placeholder}
         onFocus={onFocus}
         onBlur={onBlur}
