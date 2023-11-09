@@ -47,6 +47,7 @@ export let createRequest = ({
                     return thunkAPI.fulfillWithValue(result);
                 } catch (e) {
                     if (onFail) {
+       
                         thunkAPI.dispatch(onFail(typedError));
                     }
 
@@ -80,6 +81,7 @@ export let createRequest = ({
             }
 
             if (onFail) {
+                console.log('onFail2')
                 thunkAPI.dispatch(onFail(err));
             }
 
