@@ -6,6 +6,7 @@ import { auth } from './auth';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage'
 import { image } from './image';
+import { modals } from './modal';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -23,6 +24,7 @@ export const createRootReducer = () => {
     profile,
     loaders,
     image,
+    modals,
     auth: persistReducer(persistConfig, auth)
   });
 

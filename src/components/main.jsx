@@ -13,7 +13,7 @@ export const Main = ({ title, children, navigatePatch }) => {
   return (
     <div className='global-container'>
       <main>
-        <div className='min-h-screen h-auto'>
+        <div className='w-full'>
           <div className='search-menu-item-filter-close' onClick={handleNavigateBack}>
             <Icon
               type={TypesIcon.COLORBACK}

@@ -8,11 +8,11 @@ export const AUTH_REFRESH = 'auth/authRefresh';
 
 
 const onFail = () => async dispatch => {
-  console.log('error');
-/*   if (error?.data?.status === 401) { */
+
+
        dispatch(clearProfile());
        dispatch(clearAuth());
-/*   } */
+
 };
 
 

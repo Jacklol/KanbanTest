@@ -52,5 +52,8 @@ export const TypesIcon = {
   MIR:'MIR',
   KAZAKHSTAN:'KAZAKHSTAN',
   CHAT:'CHAT',
-  CASH:'CASH'
+  CASH:'CASH',
+  PERSON:'PERSON',
+  PLUS:'PLUS',
+  PEOPLES:'PEOPLES'
 };

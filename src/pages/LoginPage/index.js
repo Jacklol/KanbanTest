@@ -53,6 +53,7 @@ export const LoginPage = () => {
       const { payload } = await dispatch(loginEnd({ phone: `+${phone.replace(/\D/g, '')}`, code }));
       payload?.status === 201 && navigate('/profile');
       setIsSendPhone(false);
+      setCode('');
     } catch (error) {}
   };
 

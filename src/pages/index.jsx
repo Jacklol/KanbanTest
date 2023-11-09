@@ -38,6 +38,9 @@ import { FinancePage } from './FinancePage';
 import { MobilePage } from './MobilePage';
 
 import { Test } from './Test';
+import { AccountControl } from './AccountControlPage';
+import { BlockTheAccountPage } from './BlockTheAccountPage';
+import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 
 export const Router = () => (
   <StateProvider>
@@ -77,6 +80,10 @@ export const Router = () => (
       <Route path={routes.addCard} element={<AddCardPage />} />
       <Route path={routes.finance} element={<FinancePage />} />
       <Route path={routes.mobile} element={<MobilePage />} />
+      <Route path={routes.accountControl} element={<AccountControl />} />
+      <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
+      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
+
       <Route path={routes.test} element={<Test />} />
     </Routes>
   </StateProvider>
