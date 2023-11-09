@@ -165,7 +165,7 @@ export const RegistrationPage = () => {
           className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
             fontSize: px(20),
-      
+            marginBottom: px(75),
             height: px(60),
             borderRadius: 0,
           }}
@@ -182,7 +182,7 @@ export const RegistrationPage = () => {
                 }}
               >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div
-                className='text-[#ff0a0a]'
+                className='text-[#ff0a0a] font-normal'
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
@@ -195,7 +195,7 @@ export const RegistrationPage = () => {
           ) : (
             <div className='flex justify-between'>
               <button
-                className='text-[#0a84fe]'
+                className='text-[#0a84fe] font-normal'
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
@@ -208,7 +208,7 @@ export const RegistrationPage = () => {
                 Отправить повторно
               </button>
               <div
-                className='text-[#ff0a0a]'
+                className='text-[#ff0a0a]  font-normal'
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
