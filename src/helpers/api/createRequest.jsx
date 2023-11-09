@@ -81,7 +81,7 @@ export let createRequest = ({
             }
 
             if (onFail) {
-                console.log('onFail2')
+      
                 thunkAPI.dispatch(onFail(err));
             }
 
