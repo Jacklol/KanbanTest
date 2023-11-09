@@ -34,6 +34,7 @@ export const routes = {
   finance: '/finance',
   mobile: '/mobile',
   test:'/test',
-  accountControl:'/account-control'
+  accountControl:'/account-control',
+  blockTheAccount:'/block-account'
 
 };
