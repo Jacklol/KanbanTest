@@ -80,10 +80,7 @@ export const StyledAvatar = () => {
       />
       </div>
        <div
-            style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
+          
           >
             <div
               className='flex flex-row justify-center items-center'
@@ -188,7 +185,7 @@ export const StyledAvatar = () => {
             </button>
           </div>
 
-      <button
+{/*       <button
         size='small'
         sx={{ marginRight: '10px', color: 'white', borderColor: 'white' }}
         variant='outlined'
@@ -198,9 +195,9 @@ export const StyledAvatar = () => {
       </button>
       <button sx={{ background: '#5596e6' }} size='small' variant='contained' onClick={handleSave}>
         Save
-      </button>
+      </button> */}
 
-      <small>Click to select image</small>
+  
      
     </>
   );

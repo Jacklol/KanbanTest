@@ -24,7 +24,10 @@ export const Registration = ({ title, children, navigatePatch }) => {
           className='w-full h-auto '
         >
           <div>
-            <div className='flex justify-end'>
+            <div   style={{
+            paddingRight: px(13),
+           
+          }} className='flex justify-end'>
               <Icon
                 type={TypesIcon.CLOSE}
                 viewBox='0 0 17 17'
@@ -37,19 +40,21 @@ export const Registration = ({ title, children, navigatePatch }) => {
               <div
                 style={{
                   margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
+                  gap: px(10),
                 }}
                 className='flex justify-center items-center'
               >
                 <Icon
                   type={TypesIcon.HUMAN}
-                  viewBox='0 0 40 40'
-                  width={px(44.98)}
-                  height={px(44.98)}
+                  viewBox='0 0 24.98 24.98'
+                  width={px(24.98)}
+                  height={px(24.98)}
                   fill={colors.black}
                 />
                 <p
                   style={{
                     fontSize: px(32),
+                    lineHeight: px(43),
                   }}
                   className='text-center text-[#000000]  font-light'
                 >

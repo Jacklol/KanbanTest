@@ -24,7 +24,7 @@ export const LoginPage = () => {
   const seconds = time % 60;
 
   const handleChangePhone = (e) => {
-    let input = e.target.value.replace(/\D/g, '')
+    let input = e.target.value.replace(/\D/g, '');
     const regex =
       /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
     setIsValidPhone(regex.test(input));
@@ -40,7 +40,7 @@ export const LoginPage = () => {
   const handleSendNumber = async (e) => {
     e.preventDefault();
     try {
-      const { payload } = await dispatch(loginStart({ phone: `+${phone.replace(/\D/g, "")}` }));
+      const { payload } = await dispatch(loginStart({ phone: `+${phone.replace(/\D/g, '')}` }));
 
       payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
       payload?.status === 201 && setIsSendPhone(true);
@@ -50,7 +50,7 @@ export const LoginPage = () => {
   const handleSendEntrance = async (e) => {
     e.preventDefault();
     try {
-      const { payload } = await dispatch(loginEnd({ phone: `+${phone.replace(/\D/g, "")}`, code }));
+      const { payload } = await dispatch(loginEnd({ phone: `+${phone.replace(/\D/g, '')}`, code }));
       payload?.status === 201 && navigate('/profile');
       setIsSendPhone(false);
     } catch (error) {}
@@ -91,7 +91,7 @@ export const LoginPage = () => {
           disabled={isSendPhone}
         />
         {isSendPhone && (
-          <div className='reg'>
+          <div className='number'>
             <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
           </div>
         )}
@@ -110,16 +110,24 @@ export const LoginPage = () => {
             onClick={handleSendEntrance}
             disabled={!code || !isValidCode}
           >
-            Вход
+            Войти
           </S.StyledButtonEntrance>
         )}
         <div
           style={{
-            marginBottom: px(19),
+            marginBottom: px(5),
           }}
           className='flex justify-between items-center'
         >
-          <p>Нет аккаунта?</p>
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className=' text-[#000000]  font-normal'
+          >
+            Нет аккаунта?
+          </p>
           <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
             Регистрация
           </S.StyledButtonReg>
@@ -134,11 +142,11 @@ export const LoginPage = () => {
                 }}
               >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div
-                className='text-[#ff0a0a]'
+                className='text-[#ff0a0a] font-normal'
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
-                }}
+                }}      
                 onClick={navigateSms}
               >
                 Не приходит SMS
@@ -147,7 +155,7 @@ export const LoginPage = () => {
           ) : (
             <div className='flex justify-between'>
               <button
-                className='text-[#0a84fe]'
+                className='text-[#0a84fe] font-normal'
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
@@ -160,7 +168,7 @@ export const LoginPage = () => {
                 Отправить повторно
               </button>
               <div
-                className='text-[#ff0a0a]'
+                className='text-[#ff0a0a] font-normal'
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
