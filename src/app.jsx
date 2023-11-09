@@ -7,6 +7,7 @@ import { store } from "@store"
 import { ToastContainer } from 'react-toastify';
 import { PersistGate } from 'redux-persist/integration/react';
 import { persistStore } from 'redux-persist';
+import Modals from './components/modals';
 
 export const App = () => {
   const persistor = persistStore(store);
@@ -17,6 +18,7 @@ export const App = () => {
         <Router />      
       </BrowserRouter>
       <ToastContainer />
+      <Modals/>
       </PersistGate>
     </Provider>
   );
