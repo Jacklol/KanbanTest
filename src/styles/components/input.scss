@@ -65,3 +65,24 @@
     line-height: px(26);  
   } 
 }
+
+.number{
+  input {
+    font-size: px(32);
+    line-height: px(43);  
+    color: #000;
+    height: px(60);
+    width: 100%;
+    border: 1px solid #DDDDDD;
+    border-radius: 0;
+    padding: px(8.5) px(18);
+    margin-bottom: px(10);
+
+  }
+  input::placeholder {
+    color: #000000;
+    opacity: 0.5;
+    font-size: px(20);
+    line-height: px(26);  
+  } 
+}
