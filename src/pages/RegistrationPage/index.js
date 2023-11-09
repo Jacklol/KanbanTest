@@ -150,10 +150,11 @@ export const RegistrationPage = () => {
             }}
           >
             <Checkbox
+              checkboxRegistrationPage
               onChange={(e) => setIsChecked(e.target.checked)}
               checked={isChecked}
               isChecked={isChecked}
-              label='Согласие  на обработку данных'
+              link='Согласие  на обработку данных'
             />
           </div>
         )}

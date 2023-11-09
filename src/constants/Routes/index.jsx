@@ -35,6 +35,7 @@ export const routes = {
   mobile: '/mobile',
   test:'/test',
   accountControl:'/account-control',
-  blockTheAccount:'/block-account'
+  blockTheAccount:'/block-account',
+  rulesAndConditions:'/rules-conditions'
 
 };

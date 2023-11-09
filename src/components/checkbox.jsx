@@ -11,10 +11,9 @@ export const Checkbox = ({
   isChecked,
   onClick,
   selectCard,
+  checkboxRegistrationPage,
   ...props
 }) => {
-
-
   return (
     <label className={`checkbox-label ${className || ''}`}>
       <input
@@ -24,17 +23,24 @@ export const Checkbox = ({
         checked={checked}
         onChange={onChange}
       />
-      <span className={`${selectCard?'checkbox-select-card':'checkbox-custom'}`}></span>
-      {label && (
+      <span className={`${selectCard ? 'checkbox-select-card' : 'checkbox-custom'}`}></span>
+      {(label || checkboxRegistrationPage) && (
         <div>
-          {label && (
+          {(label || checkboxRegistrationPage) && (
             <span
-              className={`checkbox-label-${isChecked ? 'checked' : 'text'}`}
+              className={`checkbox-label-${
+                checkboxRegistrationPage ? 'checked' : isChecked ? 'checked' : 'text'
+              }`}
               dangerouslySetInnerHTML={{ __html: label }}
             />
           )}
           {link && (
-            <Link to='/privacy' className={`checkbox-label-${isChecked ? 'underline' : 'link'}`}>
+            <Link
+              to={checkboxRegistrationPage?'/rules-conditions':'/privacy'}
+              className={`checkbox-label-${
+                checkboxRegistrationPage ? 'checked' : isChecked ? 'underline' : 'link'
+              }`}
+            >
               {link}
             </Link>
           )}
