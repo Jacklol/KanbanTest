@@ -131,7 +131,7 @@ export const RegistrationPage = () => {
             autocomplete='one-time-code'
             placeholder='Ввести код…'
             onChange={handleChangeCode}
-            className='border-solid border-[#dddddd] border-[1px]'
+            className='border-solid border-[#dddddd] border-[1px] bg-[red] '
             value={code}
             pattern='\d{4}'
             required
