@@ -1,14 +1,5 @@
-import { Icon } from '@/components/Icon';
-import { colors } from '@/constants/Colors';
-import { TypesIcon } from '@/types/TypesIcon';
-import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
-import Checkbox from '../../components/checkbox';
-import { Button, CustomAlert, Input } from '../../components';
+import { useEffect, useRef } from 'react';
 
-import PhoneInput from '../../components/phoneInput';
 
 export const Test = () => {
 
