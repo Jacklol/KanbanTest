@@ -132,7 +132,12 @@ export const SearchMenuItemFilter = ({
       </div>
       <div      id="scroll" className='search-menu-item-filter-overflow '>
         <div className='search-menu-item-filter-content'>
-          <h2>{selectedItem?.title}</h2>
+          <p     style={{
+              paddingTop: px(20),
+              width: px(210),
+              fontSize: px(32),
+              lineHeight: px(32),
+            }} className='font-light'>{selectedItem?.title}</p>
           {position && (
             <div className='search-menu-item-filter-horiz-slider'>
               <div className='search-menu-item-filter-horiz-slider-data'>
