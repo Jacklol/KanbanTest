@@ -47,9 +47,9 @@ export const ProfilePage = () => {
 
   const PROFILE = [
     { id: 1, name: profile?.name, iconName: '' },
-    { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+/*     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-    { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+    { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' }, */
   ];
 
   const onClickButtonSubmit = async () => {

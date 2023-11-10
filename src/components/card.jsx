@@ -77,7 +77,7 @@ export const Card = ({
 
           <div
             style={{
-              padding: `${px(10)} ${px(8)} ${px(14)} ${px(9)}`,
+              padding: `${px(14)} ${px(8)} ${px(8)} ${px(9)}`,
             }}
             className='h-full'
           >

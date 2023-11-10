@@ -39,9 +39,7 @@ export const Modal = ({ id, onClose, data, path }) => {
     dispatch(removeModal(id));
   }, [dispatch, id, onClose]);
 
-  const redirect = (path) => {
-    navigate(path);
-  };
+
 
   return (
     <div
@@ -87,7 +85,7 @@ export const Modal = ({ id, onClose, data, path }) => {
               }}
               onClick={() => {
                 handleClose();
-                path && redirect(path);
+     
               }}
             >
               {data?.buttonLeftText}
