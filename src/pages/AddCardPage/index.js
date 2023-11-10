@@ -24,10 +24,10 @@ export const AddCardPage = () => {
   };
 
   return (
-    <Main title={`${isOpen ? 'Добавить карту' : 'Кредитные карты'}`}>
+    <Main title={`${isOpen ? 'Добавить карту' : 'Кредитные карты'}`} light>
       <div
         style={{
-          paddingTop: px(18),
+          paddingTop: `${px(isOpen ? 18 : 22)}`,
         }}
       >
         {!isOpen ? (

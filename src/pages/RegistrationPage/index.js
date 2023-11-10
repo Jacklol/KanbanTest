@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
-import { Button, CustomAlert, Input, Registration } from '../../components';
+import { Button, CustomAlert, Input, Main } from '../../components';
 import Checkbox from '../../components/checkbox';
-import { px } from '../../constants/Px';
-import { regexPhone } from '../../constants/Component';
 import PhoneInput from '../../components/phoneInput';
+import { regexPhone } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
@@ -108,7 +108,7 @@ export const RegistrationPage = () => {
   }, [showAlert]);
 
   return (
-    <Registration title='Регистрация' navigatePatch='/'>
+    <Main light registration  title='Регистрация' navigatePatch='/'>
       <form onSubmit={onSubmit}>
         {!isCode && (
           <div className='reg'>
@@ -231,6 +231,6 @@ export const RegistrationPage = () => {
           />
         )}
       </form>
-    </Registration>
+    </Main>
   );
 };

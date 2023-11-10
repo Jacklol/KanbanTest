@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import 'react-phone-input-2/lib/style.css';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { loginEnd, loginStart } from '../../actions/auth';
-import { Registration } from '../../components';
+import { Main } from '../../components';
+import PhoneInput from '../../components/phoneInput';
 import { px } from '../../constants/Px';
 import * as S from './styled';
-import PhoneInput from '../../components/phoneInput';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -82,7 +82,7 @@ export const LoginPage = () => {
   }, [pathname]);
 
   return (
-    <Registration title='Вход' navigatePatch='/'>
+    <Main light registration  title='Вход' navigatePatch='/'>
       <form>
         <PhoneInput
           error={!isValidPhone}
@@ -181,6 +181,6 @@ export const LoginPage = () => {
             </div>
           ))}
       </form>
-    </Registration>
+    </Main>
   );
 };

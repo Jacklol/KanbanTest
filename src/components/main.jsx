@@ -3,7 +3,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 
-export const Main = ({ title, children, navigatePatch, light }) => {
+export const Main = ({ registration, title, children, navigatePatch, light, center }) => {
   const navigete = useNavigate();
 
   const handleNavigateBack = () => {
@@ -11,17 +11,26 @@ export const Main = ({ title, children, navigatePatch, light }) => {
   };
 
   return (
-
-      <div className='home-add-popup-container'>
-        <div className='home-add-popup-container-overflow'>
-          <div className='home-add-popup-content'>
-            <div
-              style={{
-                top: px(20),
-                left: px(15),
-              }}
-              className='absolute'
-            >
+    <div className='home-add-popup-container'>
+      <div className='home-add-popup-container-overflow'>
+        <div className='home-add-popup-content'>
+          <div
+            style={{
+              top: px(20),
+              left: `${!registration && px(15)}`,
+              right: `${registration && px(28)}`,
+            }}
+            className='absolute bg-[#fff] cursor-pointer'
+          >
+            {registration ? (
+              <Icon
+                type={TypesIcon.CLOSE}
+                viewBox='0 0 17 17'
+                width={px(17)}
+                height={px(17)}
+                onClick={handleNavigateBack}
+              />
+            ) : (
               <Icon
                 type={TypesIcon.COLORBACK}
                 viewBox='0 0 11.6 19.76'
@@ -29,31 +38,57 @@ export const Main = ({ title, children, navigatePatch, light }) => {
                 height={px(19.76)}
                 onClick={handleNavigateBack}
               />
-            </div>
-            <div
-              style={{
-                padding: `${px(0)}  ${px(15)}`,
-              }}
-            >
-              {title && (
+            )}
+          </div>
+          <div
+            style={{
+              padding: `${px(19)}  ${px(15)}  ${px(0)} ${px(15)} `,
+            }}
+          >
+            {title &&
+              (!registration ? (
                 <p
                   style={{
                     fontSize: `${px(32)}`,
                     lineHeight: ` ${px(43)}`,
-                    paddingTop: `${px(19)}`,
                   }}
-                  className={`${
-                        light? 'font-light': 'font-normal'
-                      } text-[#000000] text-center`}
+                  className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
+                    center && 'text-center'
+                  } `}
                 >
                   {title}
                 </p>
-              )}
-              {children}
-            </div>
+              ) : (
+                <div
+                  style={{
+                    paddingBottom: px(18),
+                    gap: px(10),
+                  }}
+                  className='flex justify-center items-center'
+                >
+                  <Icon
+                    type={TypesIcon.HUMAN}
+                    viewBox='0 0 24.98 24.98'
+                    width={px(24.98)}
+                    height={px(24.98)}
+                  />
+                  <p
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(43),
+                    }}
+                    className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
+                      center && 'text-center'
+                    } `}
+                  >
+                    {title}
+                  </p>
+                </div>
+              ))}
+            {children}
           </div>
         </div>
       </div>
-
+    </div>
   );
 };
