@@ -12,11 +12,18 @@ export const AddEmailPage = () => {
   const [isValidEmail, setIsValidEmail] = useState(false);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-
+  const [isValidCode, setIsValidCode] = useState(false);
+  console.log('isCode', isCode)
   const handleChangeEmail = (e) => {
     setEmail(e);
 
     setIsValidEmail(regexEmail.test(e));
+  };
+
+  const handleChangeCode = (e) => {
+    let valid = e.target.value?.length === 4;
+    setIsValidCode(valid);
+    setCode(e.target.value);
   };
 
   const onSubmit = async (e) => {
@@ -24,8 +31,9 @@ export const AddEmailPage = () => {
     try {
       if (!isCode) {
         const { payload } = await dispatch(emailStart({ email: email }));
-        payload?.status === 201 && setIsCode(true);
-        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+  /*       payload?.status === 201 && setIsCode(true); */
+      setIsCode(true);
+   /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       } else {
         const { payload } = await dispatch(emailEnd({ email: email, code: code }));
       }
@@ -35,7 +43,7 @@ export const AddEmailPage = () => {
   return (
     <Registration title='Регистрация' navigatePatch='/settings-profile'>
       <form onSubmit={onSubmit}>
-        {!isCode && (
+
           <div className='reg'>
             <Input
               placeholder='Введите e-mail'
@@ -44,23 +52,15 @@ export const AddEmailPage = () => {
               value={email}
             />
           </div>
-        )}
-       {/*  <PhoneInput
-          error={!isValidPhone}
-          setPhone={setPhone}
-          handleChangePhone={(e) => handleChangePhone(e)}
-          phone={phone}
-          disabled={isCode}
-        /> */}
-                
-       {/*  {isCode && (
+       
+        {isCode && (
           <div className='number'>
             <Input
               type='text'
               inputmode='numeric'
               autocomplete='one-time-code'
               placeholder='Ввести код…'
-              onChange={handleChangeCode}
+              onChange={e=>handleChangeCode(e)}
               value={code}
               pattern='\d{4}'
               required
@@ -70,11 +70,7 @@ export const AddEmailPage = () => {
 
         <Button
           type='submit'
-          disabled={
-            !isCode
-              ? !phone || !name || !isValidPhone || !isChecked || !!time
-              : !code || !isValidCode
-          }
+    
           className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
             fontSize: px(20),
@@ -84,7 +80,7 @@ export const AddEmailPage = () => {
           }}
         >
           Зарегистрироваться
-        </Button> */}
+        </Button>
       </form>
     </Registration>
   );

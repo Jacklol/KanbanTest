@@ -163,7 +163,7 @@ export const RegistrationPage = () => {
               ? !phone || !name || !isValidPhone || !isChecked || !!time
               : !code || !isValidCode
           }
-          className='border-solid border-[#dddddd] border-[1px] w-full '
+          className='border-solid border-[#dddddd] border-[1px] w-full bg-[red]'
           style={{
             fontSize: px(20),
      
