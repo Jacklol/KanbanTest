@@ -1,13 +1,15 @@
 import { removeModal } from '@/actions/modal';
-import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
-import { useOutSideClick } from '@/hooks/useOutSideClick';
-import { selectModals } from '@/selectors/modals';
 import { useAppDispatch } from '@/store';
 import React, { useCallback, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import { selectModals } from '@/selectors/modals';
+import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { useOutSideClick } from '@/hooks/useOutSideClick';
 import { px } from '../../constants/Px';
 
-export const Modal = ({ id, onClose, data, path }) => {
+
+
+export const Modal = ({ id, onClose, data }) => {
   const modals = useSelector(selectModals);
 
   const ref = useRef(null);
@@ -37,8 +39,6 @@ export const Modal = ({ id, onClose, data, path }) => {
 
     dispatch(removeModal(id));
   }, [dispatch, id, onClose]);
-
-
 
   return (
     <div
@@ -82,10 +82,7 @@ export const Modal = ({ id, onClose, data, path }) => {
                 padding: ` 0 ${px(15)}`,
                 height: px(50),
               }}
-              onClick={() => {
-                handleClose();
-     
-              }}
+              onClick={handleClose}
             >
               {data?.buttonLeftText}
             </button>
