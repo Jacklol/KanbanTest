@@ -3,7 +3,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 
-export const Main = ({ title, children, navigatePatch }) => {
+export const Main = ({ title, children, navigatePatch, light }) => {
   const navigete = useNavigate();
 
   const handleNavigateBack = () => {
@@ -39,10 +39,12 @@ export const Main = ({ title, children, navigatePatch }) => {
                 <p
                   style={{
                     fontSize: `${px(32)}`,
-                    lineHeight: ` ${px(32)}`,
+                    lineHeight: ` ${px(43)}`,
                     paddingTop: `${px(19)}`,
                   }}
-                  className='font-normal text-[#000000] text-center'
+                  className={`${
+                        light? 'font-light': 'font-normal'
+                      } text-[#000000] text-center`}
                 >
                   {title}
                 </p>
