@@ -9,7 +9,7 @@ import { emailEnd, emailStart } from '../../actions/profile';
 export const AddEmailPage = () => {
   const dispatch = useDispatch();
   const [isCode, setIsCode] = useState(false);
-  const [isValidEmail, setIsValidEmail] = useState(false);
+  const [isValidEmail, setIsValidEmail] = useState(true);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [isValidCode, setIsValidCode] = useState(false);
@@ -49,6 +49,7 @@ export const AddEmailPage = () => {
             className={`${!isValidEmail && 'error'}`}
             onChange={(e) => handleChangeEmail(e.target.value)}
             value={email}
+            disabled={isCode}
           />
         </div>
 
@@ -59,6 +60,7 @@ export const AddEmailPage = () => {
               inputmode='numeric'
               autocomplete='one-time-code'
               placeholder='Ввести код…'
+              className={`${!isValidCode && 'error'}`}
               onChange={(e) => handleChangeCode(e)}
               value={code}
               pattern='\d{4}'
@@ -75,6 +77,7 @@ export const AddEmailPage = () => {
             height: px(60),
             borderRadius: 0,
           }}
+          disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
         >
           Зарегистрироваться
         </Button>
