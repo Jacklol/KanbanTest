@@ -2,8 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import cardImage from '../assets/images/cards/1.png';
-import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
 export const Card = ({
@@ -53,12 +53,12 @@ export const Card = ({
             }}
             className='text-center '
           >
-            {title && <p className={`font-bold opacity-100 line-clamp-2`}>{title}</p>}
+            {title && <p className={`font-bold opacity-100 line-clamp-2`}>{ title?.length > 18 ? `${title.substring(0, 16)}...` : title}</p>}
           </div>
-          <div  className="relative mx-auto">
+          <div className='relative mx-auto'>
             {blocked !== 'ACTIVE' ? (
               <Icon
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10'
                 viewBox='0 0 68 68'
                 width={px(68)}
                 height={px(68)}
@@ -81,8 +81,23 @@ export const Card = ({
             }}
             className='h-full'
           >
-            {<p className='card__address-title line-clamp-2'>{addressTitle}</p>}
-            {<p className='card__address line-clamp-2'>{address}</p>}
+            {
+              <p
+                style={{
+                  width: px(124),
+                }}
+                className='card__address-title   line-clamp-2'
+              >
+                {addressTitle?.length > 31 ? `${addressTitle.substring(0, 31)}...` : addressTitle}
+              </p>
+            }
+
+            {
+              <p className='card__address  line-clamp-2'>
+
+                {address?.length > 35 ? `${address.substring(0, 35)}...` : address}
+              </p>
+            }
           </div>
         </div>
       )}
