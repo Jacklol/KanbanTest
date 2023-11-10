@@ -39,7 +39,7 @@ export const VerifyFaceIdPage = () => {
   }, [pathname]);
 
   return (
-    <Main navigatePatch='/user-profile' title='Вход и Надежность'>
+    <Main navigatePatch='/user-profile' title='Вход и Надежность' light>
       <div
         style={{
           marginTop: px(15),
