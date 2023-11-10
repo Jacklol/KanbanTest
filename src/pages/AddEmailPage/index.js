@@ -13,7 +13,7 @@ export const AddEmailPage = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [isValidCode, setIsValidCode] = useState(false);
-  console.log('isCode', isCode)
+  console.log('isCode', isCode);
   const handleChangeEmail = (e) => {
     setEmail(e);
 
@@ -31,9 +31,9 @@ export const AddEmailPage = () => {
     try {
       if (!isCode) {
         const { payload } = await dispatch(emailStart({ email: email }));
-  /*       payload?.status === 201 && setIsCode(true); */
-      setIsCode(true);
-   /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
+        /*       payload?.status === 201 && setIsCode(true); */
+        setIsCode(true);
+        /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       } else {
         const { payload } = await dispatch(emailEnd({ email: email, code: code }));
       }
@@ -43,16 +43,15 @@ export const AddEmailPage = () => {
   return (
     <Registration title='Регистрация' navigatePatch='/settings-profile'>
       <form onSubmit={onSubmit}>
+        <div className='reg'>
+          <Input
+            placeholder='Введите e-mail'
+            className={`${!isValidEmail && 'error'}`}
+            onChange={(e) => handleChangeEmail(e.target.value)}
+            value={email}
+          />
+        </div>
 
-          <div className='reg'>
-            <Input
-              placeholder='Введите e-mail'
-              className={`${!isValidEmail && 'error'}`}
-              onChange={(e) => handleChangeEmail(e.target.value)}
-              value={email}
-            />
-          </div>
-       
         {isCode && (
           <div className='number'>
             <Input
@@ -60,7 +59,7 @@ export const AddEmailPage = () => {
               inputmode='numeric'
               autocomplete='one-time-code'
               placeholder='Ввести код…'
-              onChange={e=>handleChangeCode(e)}
+              onChange={(e) => handleChangeCode(e)}
               value={code}
               pattern='\d{4}'
               required
@@ -70,11 +69,9 @@ export const AddEmailPage = () => {
 
         <Button
           type='submit'
-    
           className='border-solid border-[#dddddd] border-[1px] w-full '
           style={{
             fontSize: px(20),
-
             height: px(60),
             borderRadius: 0,
           }}
