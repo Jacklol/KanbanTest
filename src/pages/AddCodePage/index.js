@@ -59,7 +59,7 @@ export const AddCodePage = () => {
         style={{
           fontSize: px(20),
           lineHeight: px(26),
-          paddingTop: px(10),
+          paddingTop: px(28),
           paddingBottom: px(8),
         }}
         className='text-center font-normal'
