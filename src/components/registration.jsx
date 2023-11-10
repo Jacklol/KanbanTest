@@ -12,56 +12,54 @@ export const Registration = ({ title, children, navigatePatch }) => {
   };
 
   return (
-    <>
-      <div className='home-add-popup-container'>
-        <div className='home-add-popup-container-overflow'>
-          <div className='home-add-popup-content'>
-            <div className='search-menu-item-preferences-close'>
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleNavigateBack}
-              />
-            </div>
-            <div
-              style={{
-                padding: `${px(0)}  ${px(15)}`,
-              }}
-            >
-              {title && (
-                <div
+    <div className='home-add-popup-container'>
+      <div className='home-add-popup-container-overflow'>
+        <div className='home-add-popup-content'>
+          <div className='search-menu-item-preferences-close'>
+            <Icon
+              type={TypesIcon.CLOSE}
+              viewBox='0 0 17 17'
+              width={px(17)}
+              height={px(17)}
+              onClick={handleNavigateBack}
+            />
+          </div>
+          <div
+            style={{
+              padding: `${px(0)}  ${px(15)}`,
+            }}
+          >
+            {title && (
+              <div
+                style={{
+                  margin: `${px(19)} ${px(0)} ${px(18)} ${px(0)}`,
+                  gap: px(10),
+                }}
+                className='flex justify-center items-center'
+              >
+                <Icon
+                  type={TypesIcon.HUMAN}
+                  viewBox='0 0 24.98 24.98'
+                  width={px(24.98)}
+                  height={px(24.98)}
+                  fill={colors.black}
+                />
+                <p
                   style={{
-                    margin: `${px(19)} ${px(0)} ${px(18)} ${px(0)}`,
-                    gap: px(10),
+                    fontSize: px(32),
+                    lineHeight: px(43),
                   }}
-                  className='flex justify-center items-center'
+                  className='text-center text-[#000000]  font-light'
                 >
-                  <Icon
-                    type={TypesIcon.HUMAN}
-                    viewBox='0 0 24.98 24.98'
-                    width={px(24.98)}
-                    height={px(24.98)}
-                    fill={colors.black}
-                  />
-                  <p
-                    style={{
-                      fontSize: px(32),
-                      lineHeight: px(43),
-                    }}
-                    className='text-center text-[#000000]  font-light'
-                  >
-                    {title}
-                  </p>
-                </div>
-              )}
+                  {title}
+                </p>
+              </div>
+            )}
 
-              {children}
-            </div>
+            {children}
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
