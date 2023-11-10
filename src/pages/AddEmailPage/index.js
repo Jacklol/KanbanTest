@@ -13,7 +13,7 @@ export const AddEmailPage = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [isValidCode, setIsValidCode] = useState(false);
-  console.log('isCode', isCode);
+
   const handleChangeEmail = (e) => {
     setEmail(e);
 
@@ -36,8 +36,11 @@ export const AddEmailPage = () => {
         /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       } else {
         const { payload } = await dispatch(emailEnd({ email: email, code: code }));
+        
       }
-    } catch (error) {}
+    } catch (error) {
+      
+    }
   };
 
   return (
