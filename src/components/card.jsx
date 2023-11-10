@@ -83,9 +83,7 @@ export const Card = ({
           >
             {
               <p
-                style={{
-                  width: px(124),
-                }}
+            
                 className='card__address-title   line-clamp-2'
               >
                 {addressTitle?.length > 31 ? `${addressTitle.substring(0, 31)}...` : addressTitle}
