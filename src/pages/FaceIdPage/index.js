@@ -94,7 +94,7 @@ export const FaceIdPage = () => {
   }, [pathname]);
 
   return (
-    <>
+
       <div className='home-add-popup-container'>
         <div className='home-add-popup-container-overflow'>
           <div className='home-add-popup-content'>
@@ -248,35 +248,6 @@ export const FaceIdPage = () => {
         </div>
       </div>
 
-      <main>
-        <div
-          onClick={handleClose}
-          className='bg-[#ffffff]'
-          style={{
-            padding: `${px(20)} ${px(15)}`,
-          }}
-        >
-          <Icon
-            type={TypesIcon.COLORBACK}
-            viewBox='0 0 11.6 19.76'
-            width={px(11.6)}
-            height={px(17)}
-          />
-        </div>
 
-        <div className='flex flex-column bg-[#ffffff] min-h-screen h-auto' s>
-          <p
-            style={{
-              fontSize: `${px(32)}`,
-              lineHeight: ` ${px(43)}`,
-              paddingTop: `${px(20)}`,
-            }}
-            className='font-normal text-[#000000] text-center'
-          >
-            {greeting}
-          </p>
-        </div>
-      </main>
-    </>
   );
 };

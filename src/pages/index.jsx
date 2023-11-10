@@ -83,7 +83,6 @@ export const Router = () => (
       <Route path={routes.accountControl} element={<AccountControl />} />
       <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
-
       <Route path={routes.test} element={<Test />} />
     </Routes>
   </StateProvider>

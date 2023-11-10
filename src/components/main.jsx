@@ -11,38 +11,47 @@ export const Main = ({ title, children, navigatePatch }) => {
   };
 
   return (
-    <div className='global-container'>
-      <main>
-        <div className='w-full'>
-          <div className='search-menu-item-filter-close' onClick={handleNavigateBack}>
-            <Icon
-              type={TypesIcon.COLORBACK}
-              viewBox='0 0 11.6 19.76'
-              width={px(11.6)}
-              height={px(17)}
-            />
-          </div>
-          <div
-            style={{
-              padding: `${px(19)} ${px(15)} ${px(18)} ${px(15)}`,
-            }}
-          >
-            {title && (
-              <p
-                style={{
-                  fontSize: px(32),
-                  lineHeight: px(32),
-                }}
-                className='line-clamp-2 text-[#000000]  font-light'
-              >
-                {title}
-              </p>
-            )}
 
-            {children}
+      <div className='home-add-popup-container'>
+        <div className='home-add-popup-container-overflow'>
+          <div className='home-add-popup-content'>
+            <div
+              style={{
+                top: px(20),
+                left: px(15),
+              }}
+              className='absolute'
+            >
+              <Icon
+                type={TypesIcon.COLORBACK}
+                viewBox='0 0 11.6 19.76'
+                width={px(11.6)}
+                height={px(19.76)}
+                onClick={handleNavigateBack}
+              />
+            </div>
+            <div
+              style={{
+                padding: `${px(0)}  ${px(15)}`,
+              }}
+            >
+              {title && (
+                <p
+                  style={{
+                    fontSize: `${px(32)}`,
+                    lineHeight: ` ${px(32)}`,
+                    paddingTop: `${px(19)}`,
+                  }}
+                  className='font-normal text-[#000000] text-center'
+                >
+                  {title}
+                </p>
+              )}
+              {children}
+            </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+
   );
 };

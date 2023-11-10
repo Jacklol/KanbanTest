@@ -166,7 +166,7 @@ export const RegistrationPage = () => {
           className='border-solid border-[#dddddd] border-[1px] w-full bg-[red]'
           style={{
             fontSize: px(20),
-     
+            marginBottom: px(75),
             height: px(60),
             borderRadius: 0,
           }}
@@ -175,9 +175,8 @@ export const RegistrationPage = () => {
         </Button>
         {isCode &&
           (time > 0 ? (
-            <div style={{
-                    marginTop: px(75),
-            }} className='flex justify-between item-center'>
+            <div  className='flex justify-between item-center'
+           >
               <p
                 style={{
                   fontSize: px(15),
