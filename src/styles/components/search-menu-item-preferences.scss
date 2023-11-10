@@ -73,8 +73,8 @@
             }
         }
         &-overflow {
-            height: calc(100vh - px(87));
-            padding: px(15);
+            height: calc(100vh - px(87));       
+            padding: px(0)  px(15)  px(15)  px(15);
             padding-bottom: px(20);
             overflow-y: auto;
             &::-webkit-scrollbar {
