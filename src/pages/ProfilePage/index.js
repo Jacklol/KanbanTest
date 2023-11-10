@@ -20,6 +20,7 @@ export const ProfilePage = () => {
   const [isLocked, setIsLocked] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
+  const [active, setActive] = useState(false);
 
   const [showAlert, setShowAlert] = useState(false);
 
@@ -47,7 +48,7 @@ export const ProfilePage = () => {
 
   const PROFILE = [
     { id: 1, name: profile?.name, iconName: '' },
-/*     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+    /*     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
     { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
     { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' }, */
   ];
@@ -78,10 +79,19 @@ export const ProfilePage = () => {
         showAdd={showAdd}
         setShowAdd={setShowAdd}
       />
+
       <main>
         <S.StyledContainer>
           {PROFILE.map((item) => (
-            <S.StyledObjectItem key={item.id}>
+            <S.StyledObjectItem
+              key={item.id}
+              onClick={() => setActive(item?.id)}
+              className={`${
+                !item?.id === active
+                  ? 'border-solid border-[1px] border-[#dddddd]'
+                  : 'border-solid border-[2px] border-[#04B810]'
+              }`}
+            >
               {item.iconName && (
                 <S.StyledIcon
                   width={px(21.1)}
@@ -94,16 +104,50 @@ export const ProfilePage = () => {
               {item.name}
             </S.StyledObjectItem>
           ))}
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className='flex flex-row'
+          >
+            <button
+              className='w-full font-normal  bg-[#0A84FE] flex items-center justify-center cursor-pointer text-[#ffff]'
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                height: px(60),
+              }}
+              onClick={onClickButtonClose}
+            >
+              Войти
+            </button>
 
-          <S.StyledButtonContainer>
-            <S.StyledButton type='submit' onClick={handleLogin} disabled={false}>
-              <S.StyledLink to='#'>Войти</S.StyledLink>
-            </S.StyledButton>
+            <button
+              disabled={!active}
+              className={`w-full text-[#030303]   border-solid border-[#dddddd] border-[1px] font-normal bg-[#ffff] flex items-center justify-center cursor-pointer`}
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                height: px(60),
+              }}
+              onClick={onClickButtonSubmit}
+            >
+              Выйти
+            </button>
+          </div>
+          <Link to='/'>
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                paddingTop: px(20),
+              }}
+              className='font-normal  text-[#0A84FE]'
+            >
+              Регистрация нового Объекта или Услуги
+            </p>
+          </Link>
 
-            <S.StyledButtonReg type='submit' onClick={handleLogout} disabled={false}>
-              <S.StyledLinkBlack>Выйти</S.StyledLinkBlack>
-            </S.StyledButtonReg>
-          </S.StyledButtonContainer>
           {showAlert && (
             <CustomAlert
               onClickButtonSubmit={onClickButtonSubmit}
@@ -113,9 +157,6 @@ export const ProfilePage = () => {
               buttonRightText={'Выйти'}
             />
           )}
-          <Link to='/'>
-            <S.StyledText>Регистрация нового Объекта или Услуги</S.StyledText>
-          </Link>
         </S.StyledContainer>
       </main>
     </div>

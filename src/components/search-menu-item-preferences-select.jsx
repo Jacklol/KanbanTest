@@ -95,7 +95,42 @@ export const SearchMenuItemPreferencesSelect = ({
           <div className='search-menu-item-preferences-options-overflow'>
  
 
+          {options.map((option, index) => (
+              <SearchMenuItemPreferencesOption
+                key={index}
+                option={option}
+                setSelectedOption={setSelectedOption}
+                onSelect={() => {
+                  onSelect(option);
+                  setSelectedOption(option);
+                  setIsOpen(false);
+                }}
+              />
+            ))}
             {options.map((option, index) => (
+              <SearchMenuItemPreferencesOption
+                key={index}
+                option={option}
+                setSelectedOption={setSelectedOption}
+                onSelect={() => {
+                  onSelect(option);
+                  setSelectedOption(option);
+                  setIsOpen(false);
+                }}
+              />
+            ))}
+            {options.map((option, index) => (
+              <SearchMenuItemPreferencesOption
+                key={index}
+                option={option}
+                setSelectedOption={setSelectedOption}
+                onSelect={() => {
+                  onSelect(option);
+                  setSelectedOption(option);
+                  setIsOpen(false);
+                }}
+              />
+            ))}          {options.map((option, index) => (
               <SearchMenuItemPreferencesOption
                 key={index}
                 option={option}

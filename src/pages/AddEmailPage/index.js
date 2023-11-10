@@ -1,18 +1,17 @@
 import { useState } from 'react';
-import { Input, Registration, StyledButton } from '../../components';
+import { Button, Input, Registration, StyledButton } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
-import { emailStart } from '../../api/profile';
+
 import { px } from '../../constants/Px';
+import { emailEnd, emailStart } from '../../actions/profile';
 
 export const AddEmailPage = () => {
   const dispatch = useDispatch();
-  const [isValidEmail, setIsValidEmail] = useState(true);
+  const [isCode, setIsCode] = useState(false);
+  const [isValidEmail, setIsValidEmail] = useState(false);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [isValidCode, setIsValidCode] = useState(true);
-
-  const [isSend, setiSend] = useState(false);
 
   const handleChangeEmail = (e) => {
     setEmail(e);
@@ -20,58 +19,72 @@ export const AddEmailPage = () => {
     setIsValidEmail(regexEmail.test(e));
   };
 
-  const handleChangeCode = (e) => {
-    /*     let valid = e.target.value?.length === 4; */
-    /*    setIsValidCode(valid); */
-    setCode(e);
-  };
-
-  const handleSubmit = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     try {
-      /*   const { payload } = await dispatch(emailStart({ email, code: '' })); */
-
-      /*       payload?.status === 201 && */
-      setiSend(true);
+      if (!isCode) {
+        const { payload } = await dispatch(emailStart({ email: email }));
+        payload?.status === 201 && setIsCode(true);
+        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+      } else {
+        const { payload } = await dispatch(emailEnd({ email: email, code: code }));
+      }
     } catch (error) {}
   };
 
   return (
     <Registration title='Регистрация' navigatePatch='/settings-profile'>
-      <form className='reg'>
-        <Input
-          type='email'
-          className={`${!isValidEmail && 'error'}`}
-          placeholder='Введите email...'
-          onChange={(e) => handleChangeEmail(e.target.value)}
-          value={email}
-        />
-        {isSend && (
-          <Input
-            type='text'
-            className={`${!isValidCode && 'error'}`}
-            placeholder='Введите код'
-            onChange={(e) => handleChangeCode(e.target.value)}
-            value={code}
-          />
+      <form onSubmit={onSubmit}>
+        {!isCode && (
+          <div className='reg'>
+            <Input
+              placeholder='Введите e-mail'
+              className={`${!isValidEmail && 'error'}`}
+              onChange={(e) => handleChangeEmail(e.target.value)}
+              value={email}
+            />
+          </div>
         )}
-        {isSend && (
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              padding: `${px(10)} ${px(0)} ${px(20)} ${px(18)}`,
-              
-            }}
-            className='opacity-100 font-normal'
-          >
-            Введите код из 4-х цифр, отправленный вам на почту
-          </p>
+       {/*  <PhoneInput
+          error={!isValidPhone}
+          setPhone={setPhone}
+          handleChangePhone={(e) => handleChangePhone(e)}
+          phone={phone}
+          disabled={isCode}
+        /> */}
+                
+       {/*  {isCode && (
+          <div className='number'>
+            <Input
+              type='text'
+              inputmode='numeric'
+              autocomplete='one-time-code'
+              placeholder='Ввести код…'
+              onChange={handleChangeCode}
+              value={code}
+              pattern='\d{4}'
+              required
+            />
+          </div>
         )}
 
-        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
-          {!isSend ? 'Отправить' : 'Сохранить'}
-        </StyledButton>
+        <Button
+          type='submit'
+          disabled={
+            !isCode
+              ? !phone || !name || !isValidPhone || !isChecked || !!time
+              : !code || !isValidCode
+          }
+          className='border-solid border-[#dddddd] border-[1px] w-full '
+          style={{
+            fontSize: px(20),
+
+            height: px(60),
+            borderRadius: 0,
+          }}
+        >
+          Зарегистрироваться
+        </Button> */}
       </form>
     </Registration>
   );

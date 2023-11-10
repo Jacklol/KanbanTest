@@ -27,7 +27,7 @@ export const StyledObjectItem = styled.div`
   width: 100%;
   padding: ${px(17)} ${px(18)};
   border-radius: ${px(0)};
-  border: ${px(1)} solid #dddddd;
+
   margin-bottom: ${px(10)};
 `;
 
