@@ -67,7 +67,7 @@ export const SettingsProfilePage = () => {
   };
   return (
     <Main title='Личная информация' navigatePatch='/user-profile'>
-      <StyledAvatar />
+{/*       <StyledAvatar /> */}
 
       <p
         style={{

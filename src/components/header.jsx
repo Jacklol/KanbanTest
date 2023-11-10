@@ -65,7 +65,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {!auth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
           {auth && (
             <li className='navbar__item navbar-item'>
-              <Link className='navbar-item__link' to={` '/login' }`}>
+              <Link className='navbar-item__link' to='/'>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 25.213 30.251'

@@ -6,12 +6,11 @@ import { selectModals } from '@/selectors/modals';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
 import { px } from '../../constants/Px';
+import { useNavigate } from 'react-router';
 
-
-
-export const Modal = ({ id, onClose, data }) => {
+export const Modal = ({ id, onClose, data, path }) => {
   const modals = useSelector(selectModals);
-
+  const navigate = useNavigate();
   const ref = useRef(null);
 
   const dispatch = useAppDispatch();
@@ -39,6 +38,10 @@ export const Modal = ({ id, onClose, data }) => {
 
     dispatch(removeModal(id));
   }, [dispatch, id, onClose]);
+
+  const redirect = (path) => {
+    navigate(path);
+  };
 
   return (
     <div
@@ -82,7 +85,10 @@ export const Modal = ({ id, onClose, data }) => {
                 padding: ` 0 ${px(15)}`,
                 height: px(50),
               }}
-              onClick={handleClose}
+              onClick={() => {
+                handleClose();
+                path && redirect(path);
+              }}
             >
               {data?.buttonLeftText}
             </button>
