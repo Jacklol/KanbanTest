@@ -3,7 +3,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 
-export const Main = ({ registration, title, children, navigatePatch, light, center }) => {
+export const Main = ({ registration, title, children, navigatePatch, light, center, lineHeight, fontSize }) => {
   const navigete = useNavigate();
 
   const handleNavigateBack = () => {
@@ -49,8 +49,8 @@ export const Main = ({ registration, title, children, navigatePatch, light, cent
               (!registration ? (
                 <p
                   style={{
-                    fontSize: `${px(32)}`,
-                    lineHeight: ` ${px(43)}`,
+                    fontSize: `${px(fontSize|| 32)}`,
+                    lineHeight: ` ${px(lineHeight || 43)}`,
                   }}
                   className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
                     center && 'text-center'
@@ -74,8 +74,8 @@ export const Main = ({ registration, title, children, navigatePatch, light, cent
                   />
                   <p
                     style={{
-                      fontSize: px(32),
-                      lineHeight: px(43),
+                      fontSize: px(fontSize|| 32),
+                      lineHeight: px(lineHeight || 43 ),
                     }}
                     className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
                       center && 'text-center'
