@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
-
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
 import { AppealsPage } from './AppealsPage';
@@ -9,7 +8,6 @@ import { BlockedPage } from './BlockedPage';
 import { ChangeCodePage } from './ChangeCodePage';
 import { ChangePhonePage } from './ChangePhonePage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
-
 import { FaceIdPage } from './FaceIdPage';
 import { FilterPage } from './FilterPage';
 import { History } from './History';
@@ -41,6 +39,7 @@ import { AccountControl } from './AccountControlPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
+import { TranslationOfficePage } from './TranslationOfficePage';
 
 export const Router = () => (
   <StateProvider>
@@ -83,6 +82,7 @@ export const Router = () => (
       <Route path={routes.accountControl} element={<AccountControl />} />
       <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
+      <Route path={routes.translationOffice} element={<TranslationOfficePage />} />
       <Route path={routes.test} element={<Test />} />
     </Routes>
   </StateProvider>

@@ -171,7 +171,7 @@ export const UserProfile = () => {
       width: 28.98,
       height: 26.08,
       viewBox: '0 0 30.48 27.582',
-      link: 'user-profile',
+      link: 'translation-office',
     },
     {
       id: 17,

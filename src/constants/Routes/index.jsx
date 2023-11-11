@@ -36,6 +36,6 @@ export const routes = {
   test:'/test',
   accountControl:'/account-control',
   blockTheAccount:'/block-account',
-  rulesAndConditions:'/rules-conditions'
-
+  rulesAndConditions:'/rules-conditions',
+  translationOffice: 'translation-office',
 };
