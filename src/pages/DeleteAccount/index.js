@@ -33,7 +33,7 @@ export const DeleteAccountPage = () => {
   }, []);
 
   return (
-    <Main title='Удалить личный кабинет'>
+    <Main title='Удалить личный кабинет' light lineHeight={32}>
       <p
         style={{
           fontSize: px(15),
