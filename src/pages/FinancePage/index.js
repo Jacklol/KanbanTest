@@ -7,7 +7,7 @@ export const FinancePage = () => {
   const [toggleOrganization, setToggleOrganization] = useState(true);
 
   return (
-    <Main title={`Финансы`}>
+    <Main title={`Финансы`} light lineHeight={32}>
       <p
         className='font-normal'
         style={{

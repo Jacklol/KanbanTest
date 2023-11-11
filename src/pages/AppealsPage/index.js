@@ -21,7 +21,7 @@ export const AppealsPage = () => {
   }
 
   return (
-    <Main title='Обращения'>
+    <Main title='Обращения' light>
       <div
         style={{
           paddingTop: px(18),
