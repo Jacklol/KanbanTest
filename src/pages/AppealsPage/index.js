@@ -6,6 +6,8 @@ import { appealsPage } from '../../constants/Component';
 export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
+  const [text, setText] = useState('');
+
 
   function select(e) {
     appealsPage.map((elem) => {
@@ -19,6 +21,15 @@ export const AppealsPage = () => {
     }
     setIsOpen(!isOpen);
   }
+
+  const handleChange = (e) => {
+
+    setText(e.target.value);
+  };
+  const onSubmit = () => {
+
+  
+  };
 
   return (
     <Main title='Обращения' light>
@@ -90,7 +101,7 @@ export const AppealsPage = () => {
             ),
         )}
       {selectedOption && !isOpen && (
-        <div
+        <form onSubmit={onSubmit}
           style={{
             paddingTop: px(10),
           }}
@@ -104,8 +115,10 @@ export const AppealsPage = () => {
               paddingLeft: px(10),
             }}
             placeholder='Ваше сообщение...'
+            value={text} onChange={handleChange}
           />
           <button
+            type='submit'
             style={{
               marginTop: px(10),
               fontSize: px(24),
@@ -116,7 +129,7 @@ export const AppealsPage = () => {
           >
             Отправить
           </button>
-        </div>
+        </form>
       )}
     </Main>
   );
