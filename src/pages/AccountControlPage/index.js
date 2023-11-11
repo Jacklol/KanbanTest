@@ -2,12 +2,11 @@ import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import user from '../../assets/images/jonnyDeph.jpg';
-import { accountControlPageIcons as icons} from '../../constants/Component'
+import { accountControlPageIcons as icons } from '../../constants/Component';
+
 export const AccountControl = () => {
-
-
   return (
-    <Main title='Управление кабинетом'>
+    <Main title='Управление кабинетом' light lineHeight={32}>
       <p
         className='font-normal'
         style={{
