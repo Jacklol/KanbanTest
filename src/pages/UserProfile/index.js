@@ -162,7 +162,7 @@ export const UserProfile = () => {
       width: 21,
       height: 28,
       viewBox: '0 0 21 28',
-      link: 'user-profile',
+      link: 'block-account',
     },
     {
       id: 16,

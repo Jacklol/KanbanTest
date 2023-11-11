@@ -15,7 +15,7 @@ export const BlockTheAccountPage = () => {
   };
 
   return (
-    <Main title='Заблокировать кабинет'>
+    <Main title='Заблокировать кабинет' light lineHeight={32}>
       <p
         className='font-normal'
         style={{
