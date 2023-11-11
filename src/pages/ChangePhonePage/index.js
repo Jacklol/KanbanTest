@@ -26,20 +26,21 @@ export const ChangePhonePage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+
     try {
-/*       e.preventDefault();
+      /*       e.preventDefault();
       const { status, data } = await loginStart({ phone });
       data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
       status === 201 && setIsSendPhone((prev) => !prev); */
     } catch (error) {}
-
   };
 
   return (
     <Main
       title='Единый Аккаунт 
-    для любой среды'
+     для любой среды'
+     light
+     lineHeight={32}
     >
       <p
         style={{
@@ -47,6 +48,7 @@ export const ChangePhonePage = () => {
           lineHeight: px(20),
           marginBottom: px(14),
         }}
+        className='font-normal'
       >
         Работа с сервисом будет еще удобнее, если Вы заполните все формы
       </p>
@@ -59,9 +61,9 @@ export const ChangePhonePage = () => {
           onChange={handleChangePhone}
           value={phone}
         />
-         {isSendPhone && (
-              <Input placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
-            )}
+        {isSendPhone && (
+          <Input placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+        )}
 
         <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
           Сохранить
