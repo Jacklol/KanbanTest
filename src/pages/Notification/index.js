@@ -12,7 +12,7 @@ export const Notification = () => {
   const [showAlert, setShowAlert] = useState(false);
 
   return (
-    <Main title='Уведомления'>
+    <Main title='Уведомления' light lineHeight={32}>
       <div
         style={{
           marginTop: px(9),
