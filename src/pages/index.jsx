@@ -9,7 +9,7 @@ import { BlockedPage } from './BlockedPage';
 import { ChangeCodePage } from './ChangeCodePage';
 import { ChangePhonePage } from './ChangePhonePage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
-import { DeleteAccountPage } from './DeleteAccount';
+
 import { FaceIdPage } from './FaceIdPage';
 import { FilterPage } from './FilterPage';
 import { History } from './History';
@@ -36,11 +36,11 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { AddCardPage } from './AddCardPage';
 import { FinancePage } from './FinancePage';
 import { MobilePage } from './MobilePage';
-
 import { Test } from './Test';
 import { AccountControl } from './AccountControlPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
+import { DeleteAccountPage } from './DeleteAccountPage';
 
 export const Router = () => (
   <StateProvider>
