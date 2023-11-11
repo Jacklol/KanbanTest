@@ -3,7 +3,7 @@ import { px } from '../../constants/Px';
 
 export const History = () => {
   return (
-    <Main title='История посещений'>
+    <Main title='История посещен...' light lineHeight={32}>
       <p
         style={{
           fontSize: px(15),
