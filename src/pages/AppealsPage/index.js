@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Main } from '../../components';
+import { Button, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';
+import { useDispatch } from 'react-redux';
+import { addAppeal } from '../../actions/appeal/thunks/add-appeal';
 
 export const AppealsPage = () => {
+  const dispatch= useDispatch()
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   const [text, setText] = useState('');
-
 
   function select(e) {
     appealsPage.map((elem) => {
@@ -15,6 +17,7 @@ export const AppealsPage = () => {
     });
     setIsOpen(false);
   }
+
   function mainSelect() {
     if (isOpen) {
       setSelectedOption(appealsPage[0]?.title);
@@ -26,8 +29,14 @@ export const AppealsPage = () => {
 
     setText(e.target.value);
   };
+
   const onSubmit = () => {
 
+    try {
+      dispatch(addAppeal({text}))
+    } catch (error) {
+      
+    }
   
   };
 
@@ -117,7 +126,7 @@ export const AppealsPage = () => {
             placeholder='Ваше сообщение...'
             value={text} onChange={handleChange}
           />
-          <button
+          <Button
             type='submit'
             style={{
               marginTop: px(10),
@@ -125,10 +134,11 @@ export const AppealsPage = () => {
               lineHeight: px(32),
               height: px(60),
             }}
+            disabled={!text?.length}
             className='w-full bg-[#0A84FE] text-white font-normal'
           >
             Отправить
-          </button>
+          </Button>
         </form>
       )}
     </Main>

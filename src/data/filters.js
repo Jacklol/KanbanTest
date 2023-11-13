@@ -44,7 +44,7 @@ export const filtersDataArray = [
     ],
   },
   {
-    title: "Обучение. Тренеры",
+    title: "Гиды.\nОбучение.Туры",
     value: "guides_education",
     iconUrl: "/guide.svg",
     filters: [

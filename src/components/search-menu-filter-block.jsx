@@ -3,6 +3,7 @@ import { SearchMenuFilterBlockItem } from "./search-menu-filter-block-item"
 import Checkbox from "./checkbox"
 import { SearchMenuFilterGameSvg } from "./../assets/svgs/games"
 import { StateContext } from "./state-provider"
+import { px } from "../constants/Px"
 
 export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     const { selectedOptions, setSelectedOptions } = useContext(StateContext);
@@ -54,7 +55,9 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
                     </div>
                 </div>
             ) : (
-                <div className='search-menu-filter-block-game'>
+                <div style={{
+                    marginBottom: px(19),
+                }} className='search-menu-filter-block-game'>
                     {filter.options.map((option, index) => {
                         const isChecked =
                             selectedOption == null
