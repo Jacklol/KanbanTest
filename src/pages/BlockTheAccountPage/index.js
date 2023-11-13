@@ -1,21 +1,82 @@
-import { Main } from '../../components';
-import StyledInput from '../../components/styled-input';
-import Checkbox from '../../components/checkbox';
-import Switch from '../../components/switch';
-import { px } from '../../constants/Px';
 import { useState } from 'react';
-import { blockTheAccountPageTimeData as timeData } from '../../constants/Component';
+import Picker from 'react-mobile-picker';
+import { Main } from '../../components';
+import Checkbox from '../../components/checkbox';
+import DraggableModal from '../../components/draggable-modal';
+import StyledInput from '../../components/styled-input';
+import Switch from '../../components/switch';
+import { selectionsDate, blockTheAccountPageTimeData as timeData } from '../../constants/Component';
+import { numberPx, px } from '../../constants/Px';
 
 export const BlockTheAccountPage = () => {
   const [value, setValue] = useState();
+  const [show, setShow] = useState(true);
   const [toggle, setToggle] = useState(false);
+
+  const [pickerValue, setPickerValue] = useState({
+    day: '1',
+    month: 'Январь',
+    year: '2023',
+  });
 
   const changeHandler = (e) => {
     setValue(e.target.value);
   };
 
+  const openDate = () => {
+    setShow(true);
+  };
+
+  console.log('parseInt(px(43))', parseInt(px(43)));
+  console.log('parseInt(px(43))', numberPx(43));
   return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>
+      <DraggableModal
+        show={show}
+        onClose={() => {
+          setShow(false);
+        }}
+      >
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(12),
+          }}
+          className='font-light text-center'
+        >
+          Календарь
+        </p>
+        <div>
+          <Picker
+            style={{
+              height: px(215),
+            }}
+          
+            value={pickerValue}
+            onChange={setPickerValue}
+          >
+            {Object.keys(selectionsDate).map((name) => (
+              <Picker.Column key={name} name={name}>
+                {selectionsDate[name].map((option) => (
+                  <Picker.Item
+                    key={option}
+                    value={option}
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(20),
+                      height: px(43),
+                    }}
+                  >
+                    {option}
+                  </Picker.Item>
+                ))}
+              </Picker.Column>
+            ))}
+          </Picker>
+        </div>
+      </DraggableModal>
+
       <p
         className='font-normal'
         style={{
@@ -76,6 +137,7 @@ export const BlockTheAccountPage = () => {
         </div>
       </div>
       <div
+        onclick={openDate}
         className='flex flex-row  '
         style={{
           gap: px(36),

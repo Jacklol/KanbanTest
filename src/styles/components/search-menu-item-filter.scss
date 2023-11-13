@@ -37,6 +37,8 @@
     }
   }
   &-content {
+    display:  flex;
+    flex-direction: column;
     padding: 0 px(12) px(18) px(15);
     & > h2 {
       opacity: 1;

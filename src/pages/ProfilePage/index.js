@@ -36,7 +36,7 @@ export const ProfilePage = () => {
     setIsLocked(!isLocked);
   };
 
-  const handleLogin = () => {};
+
 
   const handleLogout = () => {
     setShowAlert(true);
@@ -130,7 +130,7 @@ export const ProfilePage = () => {
                 lineHeight: px(26),
                 height: px(60),
               }}
-              onClick={onClickButtonSubmit}
+              onClick={handleLogout}
             >
               Выйти
             </button>
