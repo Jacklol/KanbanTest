@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
 
-export const StyledInput = ({ title, value, onChange, placeholder, isMarginBottom, navigate,opacityBlockAccountPage }) => {
+export const StyledInput = ({ isBigMarginBottom,title, value, onChange, placeholder, isMarginBottom, navigate,opacityBlockAccountPage,isSettingsProfilePage }) => {
   const [isFocus, setIsFocus] = useState(false);
 
   const onFocus = () => setIsFocus(true);
@@ -14,20 +14,21 @@ export const StyledInput = ({ title, value, onChange, placeholder, isMarginBotto
       }` }
       style={{
         height: `${px(60)}`,
-        padding: `${px(4)} 0 ${px(4)} ${px(18)} `,
-        marginBottom: isMarginBottom&& px(10),
+        padding:  isSettingsProfilePage?`${px(17)} 0 ${px(17)} ${px(18)} `:`${px(4)} 0 ${px(4)} ${px(18)} `,
+        marginBottom: isBigMarginBottom?px(23):isMarginBottom?px(10):null,
       }}  
       onClick={navigate}
     >
-      <p
-        className={`text-black font-normal ${opacityBlockAccountPage?'opacity-50' :'opacity-30'}`}
-        style={{
-          lineHeight: `${px(26)}`,
-          fontSize: `${px(20)}`,
-        }}
-      >
-        {title}
-      </p>
+      { !isSettingsProfilePage && <p
+      className={`text-black font-normal ${opacityBlockAccountPage?'opacity-50' :'opacity-30'}`}
+      style={{
+        lineHeight: `${px(26)}`,
+        fontSize: `${px(20)}`,
+      }}
+    >
+      {title}
+    </p>}
+
       <input
         value={value}
         onChange={(e)=>onChange(e,title)}

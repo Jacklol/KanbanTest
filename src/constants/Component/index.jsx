@@ -196,3 +196,63 @@ export const blockTheAccountPageTimeData = [
   {id:1, title:'Начало периода', timeTitle:'Время', dataTitle :'Дата', time:'06:00',data:'10.03.22' },
   {id:2, title:'Конец периода', timeTitle:'Время', dataTitle :'Дата', time:'06:00',data:'26.07.22' },
 ]
+export const settingsProfilePageValuesPersonalInfo = {
+  name: '',
+  surname: 'Прушак',
+  phone: '+7(996)*******',
+  email: 'ogmprushak@mail.ru',
+  country: 'Беларусь',
+  city: 'Минск',
+};
+
+export const settingsProfilePageValuesPassport = {
+  number: '',
+  issued: '',
+  data: '',
+  code: '',
+};
+
+export const settingsProfilePageValusRecomendation = {
+  ID1: '',
+  ID2: '',
+};
+
+export const settingsProfilePageValuesSport = {
+  team: '',
+  club: '',
+};
+export const settingsProfilePageValuesOthers = {
+  other1: '',
+  other2: '',
+  data: '',
+  number: '',
+};
+
+export const settingsProfilePageTitlesPersonalInfo = [
+  'Имя',
+  'Фамилия',
+  'Телефон (логин)',
+  'Почта электронная',
+  'Страна',
+  'Город',
+];
+export const settingsProfilePageTitlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Код подразделения'];
+
+export const settingsProfilePageTitlesSport = ['Спортивная команда', 'Спортивный клуб'];
+
+export const settingsProfilePageTitleOthers = [
+  'Что-то другое',
+  'Что-то другое',
+  'Дата регистрации',
+  'Номер личного кабинета',
+];
+export const settingsProfilePagePlaceholderPassport = ['XX XX XXXXXX', 'Подразделение...', '00.00.0000', 'XXX-XXX'];
+export const settingsProfilePagePlaceholdersPersonalInfo = [
+  'Введите имя…',
+  'Введите фамилию…',
+  'Введите телефон…',
+  'Введите адрес электр…',
+  'Страна проживания',
+  'Город проживания',
+];
+export const settingsProfilePagePlaceholderOthers = ['XX XX XXXXXX', 'OOOOOOO...', '04.06.2021', 'ID 87548475'];

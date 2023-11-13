@@ -29,7 +29,7 @@ export const Avatar = ({ profile }) => {
   ];
 
   const acceptFileType =
-    'image/*,.png,.jpeg,.ico,.gif,.webp,.svg,.psd,.cdr,.raw,.mp4,.mov,.avi,.wmv,.webm,.mkv,.mpeg-2,.pdf,.edoc';
+    'image/*,.png,.jpeg,.ico,.gif,.webp,telegram.svg,.psd,.cdr,.raw,.mp4,.mov,.avi,.wmv,.webm,.mkv,.mpeg-2,.pdf,.edoc';
   const ref = null;
   const maxFileSize = 250 * 1024 * 1024;
   const [isClick, setIsClick] = useState('');
