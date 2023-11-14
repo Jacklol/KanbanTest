@@ -45,8 +45,8 @@ export const ChangePhonePage = () => {
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-          marginBottom: px(14),
-        }}
+          marginBottom: px(16),
+        }} className='font-normal'
       >
         Работа с сервисом будет еще удобнее, если Вы заполните все формы
       </p>

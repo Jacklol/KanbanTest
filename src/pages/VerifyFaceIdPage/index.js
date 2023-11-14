@@ -43,7 +43,7 @@ export const VerifyFaceIdPage = () => {
       <div
         style={{
           marginTop: px(15),
-          marginBottom: px(23),
+          marginBottom: px(22),
           gap: px(21),
         }}
         className='flex  items-center'
@@ -59,6 +59,7 @@ export const VerifyFaceIdPage = () => {
               fontSize: px(20),
               lineHeight: px(26),
             }}
+            className='font-normal'
           >
             Использовать Touch ID
           </p>
@@ -67,7 +68,7 @@ export const VerifyFaceIdPage = () => {
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className='opacity-80'
+            className='opacity-80 font-normal'
           >
             Для входа и подтверждения операций
           </p>
@@ -103,7 +104,7 @@ export const VerifyFaceIdPage = () => {
                 height={item.height}
               />
             </div>
-            <p>{item.title}</p>
+            <p className='font-normal'>{item.title}</p>
           </div>
         ))}
       </div>

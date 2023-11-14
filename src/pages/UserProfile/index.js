@@ -251,7 +251,6 @@ export const UserProfile = () => {
                   lineHeight: `${px(26)}`,
                 }}
               >
-                {' '}
                 {item.name}
               </h1>
             </div>
@@ -267,7 +266,7 @@ export const UserProfile = () => {
             style={{
               fontSize: `${px(32)}`,
               lineHeight: `${px(43)}`,
-              paddingTop: `${px(20)}`,
+              paddingTop: `${px(22)}`,
             }}
           >
             Добавить кабинет
@@ -276,7 +275,6 @@ export const UserProfile = () => {
             Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
           </p>
         </div>
-
         <div
           style={{
             paddingBottom: px(16),
@@ -284,7 +282,7 @@ export const UserProfile = () => {
         >
           <div
             style={{
-              paddingTop: ` ${px(10)}`,
+              paddingTop: ` ${px(11)}`,
               marginBottom: `${px(20)}`,
               paddingRight: `${px(15)}`,
               paddingLeft: `${px(15)}`,
@@ -310,7 +308,6 @@ export const UserProfile = () => {
                       paddingLeft: `${px(18)}`,
                     }}
                   >
-                    {' '}
                     {item.name}
                   </h1>
                 </div>
@@ -320,7 +317,6 @@ export const UserProfile = () => {
 
           <Banner />
         </div>
-
         <Footer />
       </main>
     </div>

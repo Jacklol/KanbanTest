@@ -9,6 +9,7 @@ export const History = () => {
           fontSize: px(15),
           lineHeight: px(20),
           marginBottom: px(10),
+
         }}
         className='font-normal'
       >
@@ -25,6 +26,7 @@ export const History = () => {
             fontSize: px(20),
             lineHeight: px(26),
           }}
+          className='font-normal'
         >
           Мобильная версия
         </p>
@@ -45,7 +47,7 @@ export const History = () => {
           marginTop: px(27),
         }}
       >
-        <p
+        <p className='font-normal'
           style={{
             fontSize: px(20),
             lineHeight: px(26),

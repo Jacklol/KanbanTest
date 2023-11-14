@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Input, Registration, StyledButton } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
-import { emailStart } from '../../api/profile';
 import { px } from '../../constants/Px';
 
 export const AddEmailPage = () => {
@@ -69,8 +68,8 @@ export const AddEmailPage = () => {
           </p>
         )}
 
-        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
-          {!isSend ? 'Отправить' : 'Сохранить'}
+        <StyledButton fontSize={24} onClick={handleSubmit} bgColor='bg-[#0A84FE] font-normal'>
+          {!isSend ? 'Отправить' : 'Подтвердить'}
         </StyledButton>
       </form>
     </Registration>
