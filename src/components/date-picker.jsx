@@ -12,6 +12,7 @@ export const DatePicker = ({
   data,
   title,
   buttonTitle,
+  singleItem,
 }) => {
   return (
     <DraggableModal
@@ -54,7 +55,8 @@ export const DatePicker = ({
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems: index === 0 ? 'start' : index === 2 ? 'end' : 'center',
+                  alignItems:
+                    singleItem || index === 1 ? 'center' : index === 0 ? 'start' : index === 2,
                 }}
                 key={name}
                 name={name}
@@ -93,14 +95,16 @@ export const DatePicker = ({
         </Picker>
         {buttonTitle && (
           <Button
-            className='border-solid border-[#dddddd] border-[1px] w-full '
-            disabled={pickerValue}
+            className='border-solid border-[#dddddd] border-[1px] w-full'
             style={{
               marginTop: px(69),
               fontSize: px(20),
               lineHeight: px(26),
               height: px(60),
               borderRadius: 0,
+            }}
+            onClick={() => {
+              setShow(false);
             }}
           >
             Применить

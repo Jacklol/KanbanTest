@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { CustomAlert, DatePicker, Main } from '../../components';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { DatePicker, Main } from '../../components';
 import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
-import { selectionsDate, blockTheAccountPageTimeData as timeData } from '../../constants/Component';
+import { selectionsDate, blockTheAccountPageTimeData as timeData, timeDate } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { useNavigate } from 'react-router-dom';
 
 export const BlockTheAccountPage = () => {
   const navigate = useNavigate();
@@ -13,42 +13,43 @@ export const BlockTheAccountPage = () => {
   const hour = date?.getHours();
   const minutes = date?.getMinutes();
   const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth() + 1; // Месяцы начинаются с 0, поэтому добавляем 1
+  const currentMonth = date.getMonth(); // Месяцы начинаются с 0, поэтому добавляем 1
   const currentDay = date.getDate();
   const [value, setValue] = useState();
-  const [show, setShow] = useState(true);
-  const [showEndPicker, setShowEndPicker] = useState(false);
+  const [show, setShow] = useState(false);
   const [isChecked, setIsChecked] = useState(true);
   const [toggle, setToggle] = useState(false);
-  const [id, setid] = useState(1);
+  const [id, setId] = useState(null);
+  console.log('id', id);
 
+
+  const [time, setTime] = useState({
+    hour: hour || '1',
+    minute: minutes || '1',
+  });
   const [startDate, setStartDate] = useState({
     day: currentDay || '1',
-    month: 'Январь',
+    month:   selectionsDate?.month[currentMonth] || 'Январь',
     year: currentYear || '2023',
   });
-
+  console.log('startDate', startDate)
+  const [endTime, setEndTime] = useState({
+    hour: hour || '1',
+    minute: minutes || '1',
+  });
   const [endDate, setEndDate] = useState({
     day: currentDay || '1',
     month: 'Январь',
     year: currentYear || '2023',
   });
 
-  const [time, setTime] = useState({
-    hour: hour || '1',
-    minute: minutes || '1',
-  });
-
-  const [endTime, setEndTime] = useState({
-    hour: hour || '1',
-    minute: minutes || '1',
-  });
 
   const changeHandler = (e) => {
     setValue(e.target.value);
   };
 
-  const openDate = () => {
+  const openPicker = (value) => {
+    setId(value);
     setShow(true);
   };
 
@@ -56,17 +57,17 @@ export const BlockTheAccountPage = () => {
     navigate(`/${value}`);
   };
 
-
-
   return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>
       <DatePicker
         title='Календарь'
         setShow={setShow}
         show={show}
-        data={selectionsDate}
-        setPickerValue={setStartDate}
-        pickerValue={startDate}
+        data={id ===2|| id ===4 ? selectionsDate: timeDate}
+        setPickerValue={
+          id === 1 ? setTime : id === 2 ? setStartDate : id === 3 ? setEndTime : id === 4 ? setEndDate : ()=>{}
+        }
+        pickerValue={id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime :  id === 4 ? endDate: ''}
         buttonTitle='Применить'
       />
       <p
@@ -185,7 +186,7 @@ export const BlockTheAccountPage = () => {
               gap: px(14),
             }}
           >
-            {timeData.map((item) => (
+            {timeData.map((item, index) => (
               <>
                 <div
                   className='flex flex-row'
@@ -200,7 +201,9 @@ export const BlockTheAccountPage = () => {
                         fontSize: px(20),
                         lineHeight: px(26),
                       }}
-                      onClick={()=>{}}
+                      onClick={() => {
+                        openPicker(index === 0 ? 1 : 3);
+                      }}
                     >
                       {item.time}
                     </p>
@@ -216,10 +219,13 @@ export const BlockTheAccountPage = () => {
                       className='font-normal'
                       style={{
                         fontSize: px(20),
-                        lineHeight: px(26), 
+                        lineHeight: px(26),
+                      }}
+                      onClick={() => {
+                        openPicker(index === 0 ? 2 : 4);
                       }}
                     >
-                      {item.data}
+                       {`${startDate?.day}.${ selectionsDate?.month?.indexOf(startDate?.month)}.${ String(startDate?.year).slice(2,4) }`}
                     </p>
                     <hr
                       className='text-black opacity-30'
