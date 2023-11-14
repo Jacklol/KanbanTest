@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { CustomAlert, DatePicker, Main } from '../../components';
 import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
@@ -13,6 +13,7 @@ import { px } from '../../constants/Px';
 
 export const BlockTheAccountPage = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -59,8 +60,13 @@ export const BlockTheAccountPage = () => {
       startDate,
       endTime,
       endDate,
+      text: value,
     } });
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
  return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>

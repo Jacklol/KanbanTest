@@ -1,5 +1,5 @@
-import React, { useContext } from 'react';
-import { useNavigate } from 'react-router';
+import React, { useContext, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import ad4Image from '../assets/images/ad-4.png';
 import CloseArrowSvg from '../assets/svgs/close-arrow';
@@ -9,17 +9,24 @@ import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 
-export const HomeAddPopup = ({ children, search }) => {
+export const HomeAddPopup = ({ children, search, path }) => {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const { setShowSearch } = useContext(StateContext);
 
   const handleNavigate = () => {
-    navigate(-1);
+    navigate(path || -1);
   };
+
   const handleNavigateSearch = () => {
     navigate(-1);
     setShowSearch(true);
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
