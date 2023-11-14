@@ -116,10 +116,6 @@ export const SearchMenuItemFilter = ({
   }, []);
 
 
-
-
-
-
   return (
     <div className='search-menu-item-filter-container'>
       <div className='search-menu-item-filter-close' onClick={handleNavigate}>
