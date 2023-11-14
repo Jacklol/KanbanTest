@@ -40,6 +40,7 @@ import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
+import { HolidayPage } from './HolidayPage';
 
 export const Router = () => (
   <StateProvider>
@@ -83,6 +84,7 @@ export const Router = () => (
       <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
       <Route path={routes.translationOffice} element={<TranslationOfficePage />} />
+      <Route path={routes.holiday} element={<HolidayPage />} />
       <Route path={routes.test} element={<Test />} />
     </Routes>
   </StateProvider>

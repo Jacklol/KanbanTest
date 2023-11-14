@@ -1,22 +1,47 @@
-import { useState } from 'react';
-import Picker from 'react-mobile-picker';
-import { Main } from '../../components';
+import { useEffect, useState } from 'react';
+import { CustomAlert, DatePicker, Main } from '../../components';
 import Checkbox from '../../components/checkbox';
-import DraggableModal from '../../components/draggable-modal';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
 import { selectionsDate, blockTheAccountPageTimeData as timeData } from '../../constants/Component';
-import { numberPx, px } from '../../constants/Px';
+import { px } from '../../constants/Px';
+import { useNavigate } from 'react-router-dom';
 
 export const BlockTheAccountPage = () => {
+  const navigate=  useNavigate()
+  const date = new Date();
+  const hour = date?.getHours();
+  const minutes = date?.getMinutes();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth() + 1; // Месяцы начинаются с 0, поэтому добавляем 1
+  const currentDay = date.getDate();
   const [value, setValue] = useState();
   const [show, setShow] = useState(true);
+  const [showEndPicker, setShowEndPicker] = useState(false);
+  const [isChecked, setIsChecked] = useState(true);
   const [toggle, setToggle] = useState(false);
+  const [id, setid] = useState(1);
 
-  const [pickerValue, setPickerValue] = useState({
-    day: '1',
+  const [startDate, setStartDate] = useState({
+    day: currentDay || '1',
     month: 'Январь',
-    year: '2023',
+    year: currentYear || '2023',
+  });
+
+  const [endDate, setEndDate] = useState({
+    day: currentDay || '1',
+    month: 'Январь',
+    year: currentYear || '2023',
+  });
+
+  const [time, setTime] = useState({
+    hour: hour || '1',
+    minute: minutes || '1',
+  });
+
+  const [endTime, setEndTime] = useState({
+    hour: hour || '1',
+    minute: minutes || '1',
   });
 
   const changeHandler = (e) => {
@@ -27,55 +52,19 @@ export const BlockTheAccountPage = () => {
     setShow(true);
   };
 
-  console.log('parseInt(px(43))', parseInt(px(43)));
-  console.log('parseInt(px(43))', numberPx(43));
+  const patch = (value)=>{
+    navigate(`/${value}`)
+  }
+
   return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>
-      <DraggableModal
+      <DatePicker
+        setShow={setShow}
         show={show}
-        onClose={() => {
-          setShow(false);
-        }}
-      >
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            paddingBottom: px(12),
-          }}
-          className='font-light text-center'
-        >
-          Календарь
-        </p>
-        <div>
-          <Picker
-            style={{
-              height: px(215),
-            }}
-          
-            value={pickerValue}
-            onChange={setPickerValue}
-          >
-            {Object.keys(selectionsDate).map((name) => (
-              <Picker.Column key={name} name={name}>
-                {selectionsDate[name].map((option) => (
-                  <Picker.Item
-                    key={option}
-                    value={option}
-                    style={{
-                      fontSize: px(32),
-                      lineHeight: px(20),
-                      height: px(43),
-                    }}
-                  >
-                    {option}
-                  </Picker.Item>
-                ))}
-              </Picker.Column>
-            ))}
-          </Picker>
-        </div>
-      </DraggableModal>
+        data={selectionsDate}
+        setPickerValue={setStartDate}
+        pickerValue={startDate}
+      />
 
       <p
         className='font-normal'
@@ -127,7 +116,7 @@ export const BlockTheAccountPage = () => {
             Указать период
           </p>
         </div>
-        <Checkbox />
+        <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
         <div
           style={{
             paddingLeft: px(36),
@@ -136,108 +125,121 @@ export const BlockTheAccountPage = () => {
           <Switch toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
-      <div
-        onclick={openDate}
-        className='flex flex-row  '
-        style={{
-          gap: px(36),
-          marginBottom: px(13),
-        }}
-      >
-        {timeData.map((item) => (
-          <>
-            <div>
-              <p
-                className='font-normal opacity-50'
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }}
-              >
-                {item.title}
-              </p>
-              <div
-                className='flex flex-row'
-                style={{
-                  gap: px(15),
-                }}
-              >
-                <p
-                  className='font-normal opacity-50'
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                >
-                  {item.timeTitle}
-                </p>
-                <p
-                  className='font-normal opacity-50'
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                >
-                  {item.dataTitle}
-                </p>
-              </div>
-            </div>
-          </>
-        ))}
-      </div>
+      {isChecked && (
+        <>
+          <div
+            className='flex flex-row  '
+            style={{
+              gap: px(36),
+              marginBottom: px(13),
+            }}
+          >
+            {timeData.map((item) => (
+              <>
+                <div>
+                  <p
+                    className='font-normal opacity-50'
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                  >
+                    {item.title}
+                  </p>
+                  <div
+                    className='flex flex-row'
+                    style={{
+                      gap: px(15),
+                    }}
+                  >
+                    <p
+                      className='font-normal opacity-50'
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                    >
+                      {item.timeTitle}
+                    </p>
+                    <p
+                      className='font-normal opacity-50'
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                    >
+                      {item.dataTitle}
+                    </p>
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
 
-      <div
-        className='flex flex-row'
-        style={{
-          gap: px(14),
-        }}
-      >
-        {timeData.map((item) => (
-          <>
-            <div
-              className='flex flex-row'
-              style={{
-                gap: px(10),
-              }}
-            >
-              <div>
-                <p
-                  className='font-normal'
+          <div
+            className='flex flex-row'
+            style={{
+              gap: px(14),
+            }}
+          >
+            {timeData.map((item) => (
+              <>
+                <div
+                  className='flex flex-row'
                   style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
+                    gap: px(10),
                   }}
                 >
-                  {item.time}
-                </p>
-                <hr
-                  className='text-black opacity-30'
-                  style={{
-                    marginTop: px(5),
-                  }}
-                />
-              </div>
-              <div>
-                <p
-                  className='font-normal'
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                >
-                  {item.data}
-                </p>
-                <hr
-                  className='text-black opacity-30'
-                  style={{
-                    marginTop: px(5),
-                  }}
-                />
-              </div>
-            </div>
-          </>
-        ))}
-      </div>
+                  <div>
+                    <p
+                      className='font-normal'
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                    >
+                      {item.time}
+                    </p>
+                    <hr
+                      className='text-black opacity-30'
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <p
+                      className='font-normal'
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                    >
+                      {item.data}
+                    </p>
+                    <hr
+                      className='text-black opacity-30'
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
+ 
+ {/*        <CustomAlert
+          onClickButtonSubmit={()=>{}}
+          single
+          title={
+           'Временно заблокировать кабинет?'
+          }
+          buttonRightText={'Ок'}
+        /> */}
+
+        </>
+      )}
     </Main>
   );
 };
