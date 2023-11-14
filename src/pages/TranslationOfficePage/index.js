@@ -7,12 +7,7 @@ export const TranslationOfficePage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
 
-  function select(e) {
-    appealsPage.map((elem) => {
-      if (e === elem?.id) setSelectedOption(elem?.title);
-    });
-    setIsOpen(false);
-  }
+
   function mainSelect() {
     if (isOpen) {
       setSelectedOption(appealsPage[0]?.title);

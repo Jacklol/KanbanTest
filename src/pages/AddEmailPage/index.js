@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Input, Registration, StyledButton } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
@@ -40,7 +40,7 @@ export const AddEmailPage = () => {
     } catch (error) {
       
     }
-  };
+  }; 
 
   return (
     <Registration title='Регистрация' navigatePatch='/settings-profile'>
