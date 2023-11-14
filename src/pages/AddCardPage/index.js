@@ -114,7 +114,7 @@ export const AddCardPage = () => {
       {isOpen &&
         addCardPageOptions.map(
           (item) =>
-            item?.id != 1 && (
+            item?.id !== 1 && (
               <div
                 style={{
                   marginBottom: px(10),

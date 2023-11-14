@@ -1,22 +1,22 @@
-import React, { useEffect, useMemo, useState } from "react";
-import cardImage6 from "../assets/images/cards/6.png";
-import { px } from "../constants/Px";
-import Card from "./card";
+import React, { useEffect, useMemo, useState } from 'react';
+import cardImage6 from '../assets/images/cards/6.png';
+import { px } from '../constants/Px';
+import Card from './card';
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
   ];
   const [eventsCards, setEventsCards] = useState([]);
 
   const [selectedCard, setSelectedCard] = useState({});
   const requestObject = {
-    method: "POST",
+    method: 'POST',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({ skip: 0, take: 8 }),
   };
@@ -51,23 +51,20 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   }, [formattedEventsCards]);
 
   const cardsToDisplay = useMemo(
-    () =>
-      !showAllEventsCards
-        ? formattedEventsCards.slice(0, 8)
-        : formattedEventsCards,
-    [formattedEventsCards, showAllEventsCards]
+    () => (!showAllEventsCards ? formattedEventsCards.slice(0, 8) : formattedEventsCards),
+    [formattedEventsCards, showAllEventsCards],
   );
 
   return (
     <>
-      <div className="col w-1/2">
+      <div className='col w-1/2'>
         {cardsToDisplay
           ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) => {
-            return item.type === "ad" ? (
-              <div onClick={(e) => setSelectedCard(item)}>
+            return item.type === 'ad' ? (
+              <div               key={item?.id || key} onClick={(e) => setSelectedCard(item)}>
                 <Card
-                  key={ item?.id || key}
+    
                   blocked={item.status}
                   image={item?.image}
                   addressTitle={item?.region}
@@ -75,27 +72,27 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   link={item?.link}
                   fullSize
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
-                  }}        
+                  }}
                   setShowPopup={SetShowPopup}
                 />
               </div>
             ) : (
               <div
+                     key={item?.id || key}
                 onClick={(e) => {
-                
                   setSelectedCard(item);
                 }}
               >
                 <Card
-                  key={item?.id || key}
+           
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -106,20 +103,22 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
       </div>
       <div
         style={{
-              paddingTop: px(20),              
-            }}
-       className="col w-1/2">
+          paddingTop: px(20),
+        }}
+        className='col w-1/2'
+      >
         {cardsToDisplay
           ?.filter((_, index) => index % 2 === 0)
           .map((item, key) => {
-            return item.type === "ad" ? (
+            return item.type === 'ad' ? (
               <div
+                   key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
-                  key={item?.id || key}
+             
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.region}
@@ -127,7 +126,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   blocked={item.status}
                   fullSize
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -136,18 +135,18 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-               
                   setSelectedCard(item);
                 }}
+                key={item?.id || key}
               >
                 <Card
-                  key={item?.id || key}
+      
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -155,7 +154,6 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             );
           })}
-       
       </div>
     </>
   );
