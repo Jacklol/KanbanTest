@@ -303,7 +303,7 @@ export const selectionsDate = {
 };
 
 export const timeDate = {
-  day: [
+  hour: [
     '1:00',
     '2:00',
     '3:00',
