@@ -1,14 +1,20 @@
 import { Icon } from '@/components/Icon';
 import { TypesIcon } from '@/types/TypesIcon';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
+import { useEffect } from 'react';
 
 export const Main = ({ registration, title, children, navigatePatch, light, center, lineHeight, fontSize }) => {
   const navigete = useNavigate();
+  const { pathname } = useLocation();
 
   const handleNavigateBack = () => {
     navigete(navigatePatch || -1);
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className='home-add-popup-container'>
