@@ -8,7 +8,7 @@ import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router-dom';
 
 export const BlockTheAccountPage = () => {
-  const navigate=  useNavigate()
+  const navigate = useNavigate();
   const date = new Date();
   const hour = date?.getHours();
   const minutes = date?.getMinutes();
@@ -52,20 +52,23 @@ export const BlockTheAccountPage = () => {
     setShow(true);
   };
 
-  const patch = (value)=>{
-    navigate(`/${value}`)
-  }
+  const patch = (value) => {
+    navigate(`/${value}`);
+  };
+
+
 
   return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>
       <DatePicker
+        title='Календарь'
         setShow={setShow}
         show={show}
         data={selectionsDate}
         setPickerValue={setStartDate}
         pickerValue={startDate}
+        buttonTitle='Применить'
       />
-
       <p
         className='font-normal'
         style={{
@@ -197,6 +200,7 @@ export const BlockTheAccountPage = () => {
                         fontSize: px(20),
                         lineHeight: px(26),
                       }}
+                      onClick={()=>{}}
                     >
                       {item.time}
                     </p>
@@ -212,7 +216,7 @@ export const BlockTheAccountPage = () => {
                       className='font-normal'
                       style={{
                         fontSize: px(20),
-                        lineHeight: px(26),
+                        lineHeight: px(26), 
                       }}
                     >
                       {item.data}
@@ -228,8 +232,8 @@ export const BlockTheAccountPage = () => {
               </>
             ))}
           </div>
- 
- {/*        <CustomAlert
+
+          {/*        <CustomAlert
           onClickButtonSubmit={()=>{}}
           single
           title={
@@ -237,7 +241,6 @@ export const BlockTheAccountPage = () => {
           }
           buttonRightText={'Ок'}
         /> */}
-
         </>
       )}
     </Main>

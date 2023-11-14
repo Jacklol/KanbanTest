@@ -9,7 +9,7 @@ import * as S from './styled';
 import { logout } from '../../actions/auth';
 import { getProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
-import { CustomAlert } from '../../components';
+import { Button, CustomAlert } from '../../components';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
@@ -87,8 +87,8 @@ export const ProfilePage = () => {
               key={item.id}
               onClick={() => setActive(item?.id)}
               className={`${
-                !item?.id === active
-                  ? 'border-solid border-[1px] border-[#dddddd]'
+                item?.id === active
+                  ? 'border-solid border-[2px] border-[#0A84FE]'
                   : 'border-solid border-[2px] border-[#04B810]'
               }`}
             >
@@ -110,17 +110,22 @@ export const ProfilePage = () => {
             }}
             className='flex flex-row'
           >
-            <button
-              className='w-full font-normal  bg-[#0A84FE] flex items-center justify-center cursor-pointer text-[#ffff]'
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                height: px(60),
-              }}
-              onClick={onClickButtonClose}
-            >
-              Войти
-            </button>
+
+          
+        <Button
+          type='submit'
+          className='border-solid border-[#dddddd] border-[1px] w-full '
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            height: px(60),
+            borderRadius: 0,
+          }}
+          disabled={!active}
+        >
+          Войти
+        </Button>
+     
 
             <button
               disabled={!active}

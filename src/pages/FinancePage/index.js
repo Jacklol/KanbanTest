@@ -54,7 +54,7 @@ export const FinancePage = () => {
         <Switch toggle={toggleOrganization} setToggle={setToggleOrganization} />
       </div>
       <StyledButton onClick={()=>{}} bgColor='bg-[#0A84FE]'>
-          {'Продолжить' }
+          'Продолжить' 
         </StyledButton>
     </Main>
   );
