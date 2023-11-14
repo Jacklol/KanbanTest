@@ -42,4 +42,9 @@ export { StyledVideo } from './styled-video';
 export { Card } from './card';
 export { StyledAvatar } from './styled-avatar';
 export { DatePicker } from './date-picker';
+export {SettingProfileTitles} from './setting-profile-titles';
+export {SettingProfileAddPhoto} from './setting-profile-add-photo';
+export {SettingProfileBlackArrowSquare} from './setting-profile-black-arrow-square';
+export {SettingProfileWhiteArrowSquare} from './setting-profile-white-arrow-square';
+
 

@@ -16,3 +16,9 @@
   }
 }
 
+@layer components{
+   .bgImg {
+     background-image: url('./assets/images/slider/1.png');
+  }
+}
+

@@ -59,6 +59,21 @@ import {ReactComponent as cash } from './icons/cash.svg'
 import {ReactComponent as person } from './icons/person.svg'
 import {ReactComponent as plus } from './icons/plus.svg'
 import {ReactComponent as peoples } from './icons/peoples.svg'
+import {ReactComponent as check } from './icons/check.svg'
+import {ReactComponent as numberOne } from './icons/number-one.svg'
+import {ReactComponent as blackSearch } from './icons/black-seach.svg'
+import {ReactComponent as profile } from './icons/profile.svg'
+import  {ReactComponent as smallBasket } from './icons/small-basket.svg'
+import  {ReactComponent as mail } from './icons/mail.svg'
+import  {ReactComponent as reward } from './icons/reward.svg'
+import  {ReactComponent as whiteSearch } from './icons/white-seach.svg'
+import  {ReactComponent as whiteArrowLeft } from './icons/arrow-left-white.svg'
+import  {ReactComponent as whiteArrowRight } from './icons/arrow-right-white.svg'
+import  {ReactComponent as telegram } from './icons/telegram.svg'
+import  {ReactComponent as viber } from './icons/viber.svg'
+import  {ReactComponent as personInCircle } from './icons/person-in-circle.svg'
+import  {ReactComponent as whatsup } from './icons/whatsUp.svg'
+
 
 
 
@@ -119,7 +134,22 @@ const sprite = {
   [TypesIcon.CASH]:cash,
   [TypesIcon.PERSON]:person,
   [TypesIcon.PLUS]:plus,
-  [TypesIcon.PEOPLES]:peoples
+  [TypesIcon.PEOPLES]:peoples,
+  [TypesIcon.CHECK]: check,
+  [TypesIcon.NUMBERONE]: numberOne,
+  [TypesIcon.BLACKSEARCH]:blackSearch,
+  [TypesIcon.PROFILE]:profile,
+  [TypesIcon.SMALLBASKET]:smallBasket,
+  [TypesIcon.MAIL]:mail,
+  [TypesIcon.REWARD]:reward,
+[TypesIcon.WHITESEARCH]:whiteSearch,
+  [TypesIcon.ARROWLEFTWHITE]:whiteArrowLeft,
+  [TypesIcon.ARROWRIGHTWHITE]:whiteArrowRight,
+  [TypesIcon.TELEGRAM]: telegram,
+  [TypesIcon.VIBER]:viber,
+  [TypesIcon.PERSONINCIRCLE]:personInCircle,
+  [TypesIcon.WHATSUP]:whatsup
+
 };
 
 export const Icon = (props) => {
