@@ -1,7 +1,7 @@
 import React from 'react';
 import { px } from '../constants/Px';
 
-export const StyledButton = ({ className, onClick, children,textColor, bgColor, disabled, ...props }) => {
+export const StyledButton = ({ className, onClick, children,textColor, bgColor, disabled,fontSize, ...props }) => {
   return (
     <button
       {...props}
@@ -10,7 +10,7 @@ export const StyledButton = ({ className, onClick, children,textColor, bgColor, 
 
         width: '100%',
         padding: `0 ${px(17)}`,
-        fontSize: px(20),
+        fontSize: px(fontSize || 20),
         lineHeight: px(26),
       }}
       className={`${bgColor ||'bg-[#FD0303]'} ${ textColor || 'text-[white]'}   focus:outline-none focus:shadow-outline ${className || ''}`}

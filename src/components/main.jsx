@@ -42,7 +42,7 @@ export const Main = ({ registration, title, children, navigatePatch, light, cent
           </div>
           <div
             style={{
-              padding: `${px(19)}  ${px(15)}  ${px(0)} ${px(15)} `,
+              padding: `${px( 19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&

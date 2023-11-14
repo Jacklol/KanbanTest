@@ -57,7 +57,7 @@ export const SettingsProfilePage = () => {
     navigate('/add-email');
   };
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile'>
+    <Main title='Личная информация' navigatePatch='/user-profile' >
       <p
         style={{
           fontSize: px(15),
@@ -83,7 +83,7 @@ export const SettingsProfilePage = () => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingTop: px(17),
+            paddingTop: px(16),
           }}
         >
           Документы. Паспорт
@@ -93,7 +93,7 @@ export const SettingsProfilePage = () => {
           style={{
             fontSize: px(15),
             lineHeight: px(20),
-            paddingBottom: px(34),
+            paddingBottom: px(30),
           }}
         >
           Для сложных бронирований и аренды
@@ -121,9 +121,9 @@ export const SettingsProfilePage = () => {
             lineHeight: px(26),
             marginTop: px(4),
             marginLeft: px(17),
-            marginBottom: px(10),
+            marginBottom: px(15),
           }}
-          className='opacity-50 font-normal '
+          className='opacity-50 font-normal text-[black] '
         >
           Копия первого разворота
         </p>

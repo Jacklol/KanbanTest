@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Button, Input, Registration, StyledButton } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
-
 import { px } from '../../constants/Px';
 import { emailEnd, emailStart } from '../../actions/profile';
 
