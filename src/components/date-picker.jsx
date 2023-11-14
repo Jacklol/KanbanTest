@@ -2,6 +2,7 @@ import React from 'react';
 import Picker from 'react-mobile-picker';
 import DraggableModal from './draggable-modal';
 import { px } from '../constants/Px';
+import Button from './button';
 
 export const DatePicker = ({
   show,
@@ -91,20 +92,19 @@ export const DatePicker = ({
           })}
         </Picker>
         {buttonTitle && (
-          <button
-            className='w-full font-normal  bg-[#0A84FE] flex items-center justify-center cursor-pointer text-[#ffff]'
+          <Button
+            className='border-solid border-[#dddddd] border-[1px] w-full '
+            disabled={pickerValue}
             style={{
               marginTop: px(69),
               fontSize: px(20),
               lineHeight: px(26),
               height: px(60),
-            }}
-            onClick={() => {
-              setShow(false);
+              borderRadius: 0,
             }}
           >
-            {buttonTitle}
-          </button>
+            Применить
+          </Button>
         )}
       </div>
     </DraggableModal>
