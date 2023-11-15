@@ -100,6 +100,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           >
             {countryData.map((item) => (
               <div
+              key={item?.id}
                 className=' bg-white  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
                 onClick={() => setSelectedCountry(item)}
                 style={{

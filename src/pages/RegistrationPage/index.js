@@ -14,6 +14,7 @@ export const RegistrationPage = () => {
   const { pathname } = useLocation();
 
   const [phone, setPhone] = useState('');
+  console.log('phone', phone);
   const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
@@ -27,7 +28,7 @@ export const RegistrationPage = () => {
   const seconds = time % 60;
 
   const handleChangePhone = (e) => {
-   let input = e.target.value.replace(/\D/g, '')
+    let input = e.target.value.replace(/\D/g, '');
     setIsValidPhone(regexPhone.test(input));
 
     setPhone(e.target.value);
@@ -37,18 +38,20 @@ export const RegistrationPage = () => {
     e.preventDefault();
     try {
       if (!isCode) {
-        const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, "")}`, name }));
+        const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, '')}`, name }));
         payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
 
         if (payload?.statusCode === 403) {
-          const { payload } = await dispatch(signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, "")}` }));
+          const { payload } = await dispatch(
+            signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, '')}` }),
+          );
           payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
           payload?.status === 201 && setIsCode(true);
         } else {
           payload?.status === 201 && setIsCode(true);
         }
       } else {
-        const { payload } = await dispatch(verify({ phone: `+${phone.replace(/\D/g, "")}`, code }));
+        const { payload } = await dispatch(verify({ phone: `+${phone.replace(/\D/g, '')}`, code }));
 
         payload?.status === 201 && setShowAlert(true);
       }
@@ -58,11 +61,13 @@ export const RegistrationPage = () => {
   const handleReSend = async (e) => {
     e.preventDefault();
     try {
-      const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, "")}`, name }));
+      const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, '')}`, name }));
       payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
 
       if (payload?.statusCode === 403) {
-        const { payload } = await dispatch(signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, "")}` }));
+        const { payload } = await dispatch(
+          signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, '')}` }),
+        );
         payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
       }
     } catch (error) {}
@@ -108,36 +113,36 @@ export const RegistrationPage = () => {
   }, [showAlert]);
 
   return (
-    <Main light registration  title='Регистрация' navigatePatch='/'>
+    <Main light registration title='Регистрация' navigatePatch='/'>
       <form onSubmit={onSubmit}>
         {!isCode && (
           <div className='reg'>
-          <Input
-            placeholder='Введите имя'
-            onChange={(e) => setName(e.target.value)}
-            value={name}
-          />
+            <Input
+              placeholder='Введите имя'
+              onChange={(e) => setName(e.target.value)}
+              value={name}
+            />
           </div>
         )}
         <PhoneInput
           error={!isValidPhone}
-          setPhone={setPhone}     
+          setPhone={setPhone}
           handleChangePhone={(e) => handleChangePhone(e)}
           phone={phone}
           disabled={isCode}
         />
         {isCode && (
           <div className='number'>
-          <Input
-            type='text'
-            inputmode='numeric'
-            autocomplete='one-time-code'
-            placeholder='Ввести код…'
-            onChange={handleChangeCode} 
-            value={code}
-            pattern='\d{4}'
-            required           
-          />
+            <Input
+              type='text'
+              inputmode='numeric'
+              autocomplete='one-time-code'
+              placeholder='Ввести код…'
+              onChange={handleChangeCode}
+              value={code}
+              pattern='\d{4}'
+              required
+            />
           </div>
         )}
         {!isCode && (
@@ -160,7 +165,7 @@ export const RegistrationPage = () => {
           type='submit'
           disabled={
             !isCode
-              ? !phone || !name || !isValidPhone || !isChecked || !!time
+              ? !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
               : !code || !isValidCode
           }
           className='border-solid border-[#dddddd] border-[1px] w-full bg-[red]'
@@ -175,12 +180,11 @@ export const RegistrationPage = () => {
         </Button>
         {isCode &&
           (time > 0 ? (
-            <div  className='flex justify-between item-center'
-           >
+            <div className='flex justify-between item-center'>
               <p
                 style={{
                   fontSize: px(15),
-                  lineHeight: px(20), 
+                  lineHeight: px(20),
                 }}
               >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
               <div

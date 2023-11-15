@@ -3,7 +3,7 @@ import 'react-phone-input-2/lib/style.css';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginEnd, loginStart } from '../../actions/auth';
-import { Main } from '../../components';
+import { Button, Main } from '../../components';
 import PhoneInput from '../../components/phoneInput';
 import { px } from '../../constants/Px';
 import * as S from './styled';
@@ -82,7 +82,7 @@ export const LoginPage = () => {
   }, [pathname]);
 
   return (
-    <Main light registration  title='Вход' navigatePatch='/'>
+    <Main light registration title='Вход' navigatePatch='/'>
       <form>
         <PhoneInput
           error={!isValidPhone}
@@ -97,22 +97,38 @@ export const LoginPage = () => {
           </div>
         )}
         {!isSendPhone && (
-          <S.StyledButton
+          <Button
             type='submit'
-            disabled={!phone || !isValidPhone}
+            className='border-solid border-[#dddddd] border-[1px] w-full'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              height: px(60),
+              borderRadius: 0,
+              marginBottom: px(80),
+            }}
+            disabled={!phone || !isValidPhone || phone.length < 5}
             onClick={handleSendNumber}
           >
             Выслать код
-          </S.StyledButton>
+          </Button>
         )}
         {isSendPhone && (
-          <S.StyledButtonEntrance
+          <Button
             type='submit'
-            onClick={handleSendEntrance}
+            className='border-solid border-[#dddddd] border-[1px] w-full'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              height: px(60),
+              borderRadius: 0,
+              marginBottom: px(10),
+            }}
             disabled={!code || !isValidCode}
+            onClick={handleSendEntrance}
           >
-            Войти
-          </S.StyledButtonEntrance>
+            Выслать код
+          </Button>
         )}
         <div
           style={{
@@ -131,7 +147,8 @@ export const LoginPage = () => {
           </p>
           <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
             Регистрация
-          </S.StyledButtonReg>
+          </S.StyledButtonReg> 
+      
         </div>
         {isSendPhone &&
           (time > 0 ? (
@@ -147,7 +164,7 @@ export const LoginPage = () => {
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
-                }}      
+                }}
                 onClick={navigateSms}
               >
                 Не приходит SMS
