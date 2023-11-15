@@ -253,13 +253,16 @@ export const HomePage = () => {
               </div>
               {!showAllEventsCards && (
                 <div
+                  className='m-auto whitespace-nowrap'
                   style={{
                     marginTop: px(2),
+                    width:px(156),
                   }}
                 >
                   <Button
-                    className='home__show-all-button'
+
                     onClick={() => setShowAllEventsCards(true)}
+
                   >
                     Показать все
                   </Button>
@@ -321,17 +324,21 @@ export const HomePage = () => {
                   link='политики конфиденциальности'
                   subLabel=' и даю согласие на обработку персональных данных'
                 />
-                <Button
-                  style={{
-                    marginTop: px(20),
-                  }}
-                  className='home__subscribe-button'
-                  type='submit'
-                  disabled={!isChecked || !isValidEmail || !subscription}
-                  mail
-                >
-                  Подписаться
-                </Button>
+                <div className='m-auto' style={{
+                  width:px(183),
+                }}>
+                  <Button
+                    marginTop={20}
+                    bgColorHover={'#0a84fe'}
+                    bgOpacityDisabled={'50'}
+                    type='submit'
+                    disabled={!isChecked || !isValidEmail || !subscription}
+                    mail
+                  >
+                    Подписаться
+                  </Button>
+                </div>
+
               </form>
             </div>
           </section>

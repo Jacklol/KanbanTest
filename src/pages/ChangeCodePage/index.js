@@ -6,7 +6,7 @@ import { px } from '../../constants/Px';
 import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
 import * as S from './styled';
-import { changeCodePageConstant, faceIdPageConstant } from '../../constants/Component';
+import { changeCodePageConstant } from '../../constants/Component';
 
 export const ChangeCodePage = () => {
   const navigate = useNavigate();

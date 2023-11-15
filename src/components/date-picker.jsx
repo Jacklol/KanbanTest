@@ -96,13 +96,11 @@ export const DatePicker = ({
         {buttonTitle && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
-            style={{
-              marginTop: px(69),
-              fontSize: px(20),
-              lineHeight: px(26),
-              height: px(60),
-              borderRadius: 0,
-            }}
+            marginTop={69}
+            fontSize={20}
+            lineHeight={26}
+            height={60}
+            borderRadius={0}
             onClick={() => {
               setShow(false);
             }}
