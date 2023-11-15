@@ -1,4 +1,5 @@
 import React from "react"
+import { px } from '../constants/Px/index'
 
 export const Button = ({
     className,
@@ -7,15 +8,36 @@ export const Button = ({
     mail,
     children,
     disabled,
+  color,
+  bgColor,
+  fontSize,
+  lineHeight,
+  fontWeight,
+  height,
+                         bgColorHover,
+                         bgColorActive,
+  bgColorDisabled,
+                         bgOpacityDisabled,
+  bgDisabledHover,
+                         bgDisabledActive,
     ...props
 }) => {
     return (
         <button
             {...props}
-            className={`button ${className || ""}`}
-            style={style}
+            className={`button ${className || ""} font-${fontWeight || 'normal'} text-${color || '#fff'} bg-${bgColor || '#0a84fe'}
+            hover:bg-${bgColorHover || '#087bef'} active:bg-${bgColorActive || '#087bef'} disabled:bg-${bgColorDisabled || '#0a84fe'} disabled:opacity-${bgOpacityDisabled || '50'} disabled:hover:bg-${ bgDisabledHover || '#0a84fe'}
+            disabled:active:bg-${ bgDisabledActive || '#0a84fe'}`}
+            style={{
+              fontSize:px(fontSize || 20),
+              lineHeight:px(lineHeight || 26),
+              height:px(height || 50)
+
+            }
+        }
             onClick={onClick}
             disabled={disabled}
+
         >
             {mail && (
                 <svg

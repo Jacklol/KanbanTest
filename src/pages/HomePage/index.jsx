@@ -215,7 +215,7 @@ export const HomePage = () => {
                 }}
                 className='row'
               >
-                <div className='col'>
+                <div className='col '>
                   <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>

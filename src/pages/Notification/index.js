@@ -37,7 +37,7 @@ export const Notification = () => {
           }}
           className='flex flex-col '
         >
-          <p className='font-normal'
+          <p className='font-normal '
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -49,13 +49,13 @@ export const Notification = () => {
       </div>
       {notificationData?.map((element) => (
         <>
-          <ItemWithIcon title={element.title} />
+          <ItemWithIcon title={element.title} marginTop={element.id==1?17:19}/>
           <div
             key={element.id}
             style={{
               gap: px(24),
             }}
-            className='flex flex-col'
+            className='flex flex-col '
           >
             {arrayLinks?.map(
               (item) =>
@@ -77,10 +77,10 @@ export const Notification = () => {
                       style={{
                         width: px(181),
                       }}
-                      className='flex flex-col'
+                      className='flex flex-col '
                     >
                       {item.title && (
-                        <p className='font-normal'
+                        <p className='font-normal '
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),

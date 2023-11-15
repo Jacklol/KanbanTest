@@ -1,11 +1,11 @@
 .button {
-  font-size: px(20);
-  line-height: px(26);
-  font-weight: 400;
-  color: #fff;
+  //font-size: px(20);
+  //line-height: px(26);
+  //font-weight: 400;
+  //color: #fff;
   padding: 0 px(15);
-  background-color: #0a84fe;
-  height: px(50);
+  //background-color: #0a84fe;
+  //height: px(50);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,22 +17,22 @@
     height: px(12.93);
     margin-right: px(10);
   }
-  &:hover {
-    background-color: #087bef;
-  }
-  &:active {
-    background-color: #0873de;
-  }
-  &:disabled {
-    background-color: #0a84fe;
-    opacity: 0.5;
-    &:hover {
-      background-color: #0a84fe;
-    }
-    &:active {
-      background-color: #0a84fe;
-    }
-  }
+  //&:hover {
+  //  background-color: #087bef;
+  //}
+  //&:active {
+  //  background-color: #0873de;
+  //}
+  //&:disabled {
+  //  background-color: #0a84fe;
+  //  opacity: 0.5;
+  //  &:hover {
+  //    background-color: #0a84fe;
+  //  }
+  //  &:active {
+  //    background-color: #0a84fe;
+  //  }
+  //}
 }
 .rounded-button-container {
   cursor: pointer;
