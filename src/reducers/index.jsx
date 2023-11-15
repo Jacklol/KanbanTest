@@ -16,8 +16,8 @@ const persistConfig = {
 };
 
 // тут any потому-что не знаем какой еще стор и не ломаем динамическую типизацию
-const getClearState = (state, notClearSystemData) =>
-  pick(state, notClearSystemData ? ['router', 'systems'] : ['router']);
+/* const getClearState = (state, notClearSystemData) =>
+  pick(state, notClearSystemData ? ['router', 'systems'] : ['router']); */
 
 export const createRootReducer = () => {
   const reducers = combineReducers({

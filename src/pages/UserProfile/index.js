@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, Footer } from '../../components';
-import Banner from '../../components/banner';
+import { Footer } from '../../components';
 import { Icon } from '../../components/Icon';
+import Banner from '../../components/banner';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
-import DraggableModal from '../../components/draggable-modal';
 
 export const UserProfile = () => {
   const navigate = useNavigate();

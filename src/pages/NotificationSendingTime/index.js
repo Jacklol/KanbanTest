@@ -1,7 +1,6 @@
 import { Main } from '../../components';
-import { px } from '../../constants/Px';
 import Switch from '../../components/switch';
-import { Link } from 'react-router-dom';
+import { px } from '../../constants/Px';
 
 export const NotificationSendingTime = () => {
 
