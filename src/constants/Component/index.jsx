@@ -336,14 +336,16 @@ export const settingsProfilePageValuesPersonalInfo = {
   phone: '+7(996)*******',
   email: 'ogmprushak@mail.ru',
   country: 'Беларусь',
-  city: 'Минск',
+  town: 'Минск',
 };
 
+
+
 export const settingsProfilePageValuesPassport = {
-  number: '',
-  issued: '',
-  data: '',
-  code: '',
+  passportNumber: '',
+  issuedBy: '',
+  issueDate: '',
+  divisionCode: '',
 };
 
 export const settingsProfilePageValusRecomendation = {

@@ -25,9 +25,12 @@ import { settingsProfilePageTitleOthers as titleOthers } from '../../constants/C
 import { settingsProfilePagePlaceholderPassport as placeholderPassport } from '../../constants/Component/index';
 import { settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo } from '../../constants/Component/index';
 import { settingsProfilePagePlaceholderOthers as placeholderOthers } from '../../constants/Component/index';
+import { useDispatch } from 'react-redux';
+import { profilePassport, profileSocials, updateProfile } from '../../actions/profile';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [inputsPersonalInfo, setInputsPersonalInfo] = useState(valuesPersonalInfo);
   const [inputsPassport, setInputsPassport] = useState(valuesPassport);
@@ -53,11 +56,43 @@ export const SettingsProfilePage = () => {
     },
   ];
 
+  const onSubmitProfile = async () => {
+    try {
+      await dispatch(
+        updateProfile({
+          name: inputsPersonalInfo?.name,
+          surname: inputsPersonalInfo?.surname,
+          phone: inputsPersonalInfo?.phone,
+          email: inputsPersonalInfo?.email,
+          country: inputsPersonalInfo?.country,
+          town: inputsPersonalInfo?.town,
+        }),
+      );
+      await dispatch(
+        profilePassport({
+          passportNumber: inputsPassport?.passportNumber,
+          issuedBy: inputsPassport?.issuedBy,
+          issueDate: inputsPassport?.issueDate,
+          divisionCode: inputsPassport?.divisionCode,
+        }),
+      );
+      await dispatch(
+        profileSocials({
+          telegramLink: inputsPassport?.passportNumber,
+          whatsappLink: inputsPassport?.issuedBy,
+          viberLink: inputsPassport?.issueDate,      
+        }),
+      );
+    } catch (error) {}
+  };
+
+  onSubmitProfile();
+
   const navigateChangeEmail = () => {
     navigate('/add-email');
   };
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile'   light>
+    <Main title='Личная информация' navigatePatch='/user-profile' light>
       <p
         style={{
           fontSize: px(15),
