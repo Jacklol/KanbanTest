@@ -28,7 +28,7 @@ export const DeleteAccountPage = () => {
 
   useEffect(() => {
     const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 30);
+    futureDate.setDate(futureDate.getDate() + 365*3);
     setFutureDate(futureDate);
   }, []);
 
