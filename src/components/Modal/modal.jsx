@@ -6,8 +6,7 @@ import { selectModals } from '@/selectors/modals';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
 import { px } from '../../constants/Px';
-
-
+import Button from '../button';
 
 export const Modal = ({ id, onClose, data }) => {
   const modals = useSelector(selectModals);
@@ -72,36 +71,28 @@ export const Modal = ({ id, onClose, data }) => {
 
         <div className='flex flex-row'>
           {data?.buttonLeftText && (
-            <button
-              className={`w-full  ${
-                data?.single && 'text-[#0A84FE]'
-              }    border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer`}
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                padding: ` 0 ${px(15)}`,
-                height: px(50),
-              }}
+            <Button
+              bgColor={'#fff'}
+              className={`w-full border-solid border-[#dddddd] border-[1px]  flex items-center justify-center cursor-pointer`}
+              color={data?.single ? '#0A84FE' : '#000'}
+              style={{ padding: ` 0 ${px(15)}` }}
+              borderRadius={0}
               onClick={handleClose}
             >
               {data?.buttonLeftText}
-            </button>
+            </Button>
           )}
           {data?.buttonRightText && (
-            <button
-              className={`w-full ${
-                data?.single && 'text-[#0A84FE]'
-              }  border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer`}
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                padding: ` 0 ${px(15)}`,
-                height: px(50),
-              }}
+            <Button
+              bgColor={'#fff'}
+              color={data?.single ? '#0A84FE' : '#000'}
+              className={`w-full border-solid border-[#dddddd] border-[1px]  flex items-center justify-center cursor-pointer`}
+              style={{ padding: ` 0 ${px(15)}` }}
+              borderRadius={0}
               onClick={data?.onClickButtonSubmit}
             >
               {data?.buttonRightText}
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input, Main, StyledButton } from '../../components';
+import { Button, Input, Main} from '../../components';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
 
@@ -64,9 +64,12 @@ export const ChangePhonePage = () => {
           <Input placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
         )}
 
-        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
+        <Button style={{
+          padding: `0 ${px(17)}`
+        }} className='w-full  focus:outline-none focus:shadow-outline' onClick={handleSubmit} borderRadius={0} height={60}>
           Сохранить
-        </StyledButton>
+        </Button>
+
       </form>
     </Main>
   );

@@ -99,7 +99,7 @@ export const SearchMenuItemPreferences = () => {
                     </div>
 
                     <Button
-                        className='search-menu-item-submit'
+                        className='w-full'
                         borderRadius={0}
                         marginTop={10}
                         height={60}

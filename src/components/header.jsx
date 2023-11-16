@@ -3,7 +3,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { authSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
-import Filters from './filters';
 import Search from './search';
 import { refresh } from '../actions/auth/thunks/refresh';
 
@@ -239,7 +238,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
       </DraggableModal>
-
+      {showFilter}
     </header>
   );
 };

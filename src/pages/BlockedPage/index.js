@@ -3,6 +3,7 @@ import * as S from './styled';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { useEffect } from 'react';
+import { Button } from '../../components';
 
 export const BlockedPage = () => {
   const { pathname } = useLocation();
@@ -46,9 +47,11 @@ export const BlockedPage = () => {
             Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз <br /> через 5 минут.
           </S.StyledTextBody>
 
-          <S.StyledButtonReg type='submit' disabled={false}>
+          <Button style={{
+            padding: `${px(17)} ${px(12)} ${px(17)} ${px(13)}`
+          }} type='submit' className='border-[1px] border-solid border-[#dddddd]' disabled={false}  borderRadius={0} marginTop={20} >
             ОК
-          </S.StyledButtonReg>
+          </Button>
         </S.StyledContainer>
       </div>
     </main>

@@ -330,7 +330,6 @@ export const HomePage = () => {
                   <Button
                     marginTop={20}
                     bgColorHover={'#0a84fe'}
-                    bgOpacityDisabled={'50'}
                     type='submit'
                     disabled={!isChecked || !isValidEmail || !subscription}
                     mail

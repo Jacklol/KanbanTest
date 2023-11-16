@@ -99,35 +99,27 @@ export const LoginPage = () => {
         {!isSendPhone && (
           <Button
             type='submit'
-            className='border-solid border-[#dddddd] border-[1px] w-full'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              height: px(60),
-              borderRadius: 0,
-              marginBottom: px(80),
-            }}
-            disabled={!phone || !isValidPhone || phone.length < 5}
+            disabled={!phone || !isValidPhone}
             onClick={handleSendNumber}
+            className='border-solid border-[#dddddd] border-[1px] w-full'
+            height={60}
+            borderRadius={0}
+            marginBottom={75}
           >
             Выслать код
           </Button>
         )}
         {isSendPhone && (
           <Button
+            className='border-[1px] border-solid border-[#dddddd] w-full '
             type='submit'
-            className='border-solid border-[#dddddd] border-[1px] w-full'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              height: px(60),
-              borderRadius: 0,
-              marginBottom: px(10),
-            }}
-            disabled={!code || !isValidCode}
             onClick={handleSendEntrance}
+            disabled={!code || !isValidCode}
+            borderRadius={0}
+            marginBottom={10}
+            height={60}
           >
-            Выслать код
+            Войти
           </Button>
         )}
         <div
@@ -145,10 +137,22 @@ export const LoginPage = () => {
           >
             Нет аккаунта?
           </p>
-          <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
+
+          <Button
+            className='border-[1px] border-solid border-[#000000]'
+            type='submit'
+            onClick={handleReg}
+            disabled={false}
+            bgColor={'#fff'}
+            borderRadius={0}
+            color={'#000000'}
+            height={60}
+            style={{
+              padding: ` ${px(17)} ${px(12)} ${px(17)} ${px(13)}`,
+            }}
+          >
             Регистрация
-          </S.StyledButtonReg> 
-      
+          </Button>
         </div>
         {isSendPhone &&
           (time > 0 ? (
@@ -172,11 +176,13 @@ export const LoginPage = () => {
             </div>
           ) : (
             <div className='flex justify-between'>
-              <button
-                className='text-[#0a84fe] font-normal'
+              <div
+                className='whitespace-nowrap text-[#0a84fe] font-normal'
                 style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
+                  padding:px(0),
+                  fontSize:px(15),
+                  height:px(20),
+                  lineHeight:px(20)
                 }}
                 onClick={(e) => {
                   handleSendNumber(e);
@@ -184,7 +190,8 @@ export const LoginPage = () => {
                 }}
               >
                 Отправить повторно
-              </button>
+              </div>
+
               <div
                 className='text-[#ff0a0a] font-normal'
                 style={{

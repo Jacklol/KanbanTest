@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Main, StyledButton, Switch } from '../../components';
+import { Button, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 
 export const FinancePage = () => {
@@ -53,9 +53,9 @@ export const FinancePage = () => {
         </p>
         <Switch toggle={toggleOrganization} setToggle={setToggleOrganization} />
       </div>
-      <StyledButton onClick={()=>{}} bgColor='bg-[#0A84FE]'>
-          'Продолжить' 
-        </StyledButton>
+      <Button onClick={()=>{}} borderRadius={0} height={60} className='w-full focus:outline-none focus:shadow-outline'  style={{
+        padding: `0 ${px(17)}`
+      }}>Продолжить</Button>
     </Main>
   );
 };

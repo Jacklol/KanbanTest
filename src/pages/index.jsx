@@ -5,7 +5,6 @@ import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
 import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
-import { ChangeCodePage } from './ChangeCodePage';
 import { ChangePhonePage } from './ChangePhonePage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
 import { FaceIdPage } from './FaceIdPage';
@@ -67,7 +66,6 @@ export const Router = () => (
       <Route path={routes.history} element={<History />} />
       <Route path={routes.notification} element={<Notification />} />
       <Route path={routes.confidentialInfo} element={<ConfidentialInfoPage />} />
-      <Route path={routes.changeCode} element={<ChangeCodePage />} />
       <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
       <Route path={routes.changePhone} element={<ChangePhonePage />} />
       <Route path={routes.addCode} element={<AddCodePage />} />

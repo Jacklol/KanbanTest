@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CustomAlert, Main } from '../../components';
+import { Button, CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
@@ -46,20 +46,11 @@ export const DeleteAccountPage = () => {
         только после закрытия или смены управляющего в кабинетах объектов или услуг при наличии
       </p>
 
-      <button
-        style={{
-          height: px(60),
-          marginTop: px(36),
-          width: '100%',
-          padding: `0 ${px(17)}`,
-          fontSize: px(20),
-          lineHeight: px(26),
-        }}
-        onClick={handleOpen}
-        className='bg-[#FD0303] text-white   focus:outline-none focus:shadow-outline'
-      >
+      <Button style={{
+        padding: `0 ${px(17)}`,
+      }} className='focus:outline-none focus:shadow-outline w-full' bgColor={'#FD0303'} height={60} marginTop={36}  borderRadius={0}>
         Удалить
-      </button>
+      </Button>
 
       {showAlert && (
         <CustomAlert

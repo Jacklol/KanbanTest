@@ -119,18 +119,20 @@ export const ProfilePage = () => {
             >
               Войти
             </Button>
-            <button
+            <Button
               disabled={!active}
-              className={`w-full text-[#030303]   border-solid border-[#dddddd] border-[1px] font-normal bg-[#ffff] flex items-center justify-center cursor-pointer`}
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                height: px(60),
-              }}
+              className='w-full  border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer'
+              bgColor={'#fff'}
+              color={'#030303'}
+              fontSize={20}
+              lineHeight={26}
+              height={60}
+              borderRadius={0}
               onClick={handleLogout}
+
             >
-              Выйти
-            </button>
+Выйти
+            </Button>
           </div>
           <Link to='/'>
             <p
