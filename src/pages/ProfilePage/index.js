@@ -110,13 +110,11 @@ export const ProfilePage = () => {
           >
             <Button
               type='submit'
-              className='border-solid border-[#dddddd] border-[1px] w-full'
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-                height: px(60),
-                borderRadius: 0,
-              }}
+              className='border-solid border-[#dddddd] border-[1px] w-full '
+              fontSize={20}
+              lineHeight={26}
+              height={60}
+              borderRadius={0}
               disabled={!active}
             >
               Войти

@@ -2,7 +2,7 @@ import React from 'react';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 
-export const ItemWithIcon = ({ arrayLinks, title, ...props }) => {
+export const ItemWithIcon = ({ arrayLinks, title,marginTop, ...props }) => {
   return (
     <>
       {title && (
@@ -10,7 +10,7 @@ export const ItemWithIcon = ({ arrayLinks, title, ...props }) => {
           style={{
             fontSize: px(32),
             lineHeight: px(32),
-            paddingTop: px(20),
+            paddingTop: px(marginTop || 17),
             paddingBottom: px(25),
           }}
           className='line-clamp-2 text-[#000000]  font-light'

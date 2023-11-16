@@ -2,10 +2,9 @@ import { useRef, useState } from 'react';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { px } from '../constants/Px';
-import Input from './input';
 import { useDispatch } from 'react-redux';
 import { profileAvatar } from '../actions/profile';
-import ImageBlock from './image-block';
+
 
 export const Avatar = ({ profile }) => {
   const dispatch = useDispatch();

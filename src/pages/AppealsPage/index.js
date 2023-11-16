@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import { addAppeal } from '../../actions/appeal/thunks/add-appeal';
 
 export const AppealsPage = () => {
-  const dispatch= useDispatch()
+  const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   const [text, setText] = useState('');
@@ -26,18 +26,13 @@ export const AppealsPage = () => {
   }
 
   const handleChange = (e) => {
-
     setText(e.target.value);
   };
 
   const onSubmit = () => {
-
     try {
-      dispatch(addAppeal({text}))
-    } catch (error) {
-      
-    }
-  
+      dispatch(addAppeal({ text }));
+    } catch (error) {}
   };
 
   return (
@@ -110,7 +105,8 @@ export const AppealsPage = () => {
             ),
         )}
       {selectedOption && !isOpen && (
-        <form onSubmit={onSubmit}
+        <form
+          onSubmit={onSubmit}
           style={{
             paddingTop: px(10),
           }}
@@ -124,18 +120,17 @@ export const AppealsPage = () => {
               paddingLeft: px(10),
             }}
             placeholder='Ваше сообщение...'
-            value={text} onChange={handleChange}
+            value={text}
+            onChange={handleChange}
           />
           <Button
             type='submit'
-            style={{
-              marginTop: px(10),
-              fontSize: px(24),
-              lineHeight: px(32),
-              height: px(60),
-            }}
+            fontSize={24}
+            lineHeight={32}
+            height={60}
+            marginTop={10}
             disabled={!text?.length}
-            className='w-full bg-[#0A84FE] text-white font-normal'
+            className='w-full'
           >
             Отправить
           </Button>

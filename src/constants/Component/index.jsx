@@ -137,7 +137,7 @@ export const notificationPageLinks = [
 ];
 
 export const notificationPageBlockTitles = [
-  { id: 1, title: 'Рассылка' },
+  { id: 1, title: 'Рассылка копий' },
   { id: 2, title: 'Выписки' },
 ];
 

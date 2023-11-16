@@ -97,8 +97,12 @@ export const SearchMenuItemPreferences = () => {
                             setShowSelect={setShowSelect}
                         />
                     </div>
+
                     <Button
                         className='search-menu-item-submit'
+                        borderRadius={0}
+                        marginTop={10}
+                        height={60}
                         onClick={() => {
                             setSelectedPreferences({
                                 country: selectedCountry,

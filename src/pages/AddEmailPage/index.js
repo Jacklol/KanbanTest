@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Button, Input, Registration, StyledButton } from '../../components';
+import { useState } from 'react';
+import { Button, Input, Registration } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
 import { px } from '../../constants/Px';
@@ -74,11 +74,9 @@ export const AddEmailPage = () => {
         <Button
           type='submit'
           className='border-solid border-[#dddddd] border-[1px] w-full '
-          style={{
-            fontSize: px(20),
-            height: px(60),
-            borderRadius: 0,
-          }}
+          borderRadius={0}
+          fontSize={20}
+          height={60}
           disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
         >
           Зарегистрироваться

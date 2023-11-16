@@ -185,10 +185,9 @@ export const UserProfile = () => {
   ];
 
   const options = [
-    { id: 1, name: 'Игра. Отдых. Услуги', isPadding: false },
-    { id: 2, name: 'Обучение. Тренеры', isPadding: true },
-    { id: 3, name: 'Туры. Гиды', isPadding: true },
-    { id: 4, name: 'Соревнования. Турниры', isPadding: false },
+    { id: 1, name: 'Игра. Отдых. Услуги', },
+    { id: 2, name: 'Гиды. Обучение. Туры', },
+    { id: 3, name: 'Турниры. Соревнования',  },
   ];
 
   const navigeRoute = (link) => {
@@ -282,8 +281,8 @@ export const UserProfile = () => {
         >
           <div
             style={{
-              paddingTop: ` ${px(11)}`,
-              marginBottom: `${px(20)}`,
+              paddingTop: ` ${px(10)}`,
+              marginBottom: `${px(10)}`,
               paddingRight: `${px(15)}`,
               paddingLeft: `${px(15)}`,
             }}
@@ -294,17 +293,17 @@ export const UserProfile = () => {
                   key={item.id}
                   className={`flex  
                 flex-row items-center border-opacity-30 ${
-                  item.id === 4 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
+                  item.id === 3? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
                 }`}
                 >
                   <h1
                     className='
-                    font-[400] '
+                    font-normal '
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop: `${item.isPadding ? px(17) : px(22)}`,
-                      paddingBottom: `${item.isPadding ? px(17) : px(22)}`,
+                      paddingTop: `${item.id==1 ? px(17) : px(22)}`,
+                      paddingBottom:px(22),
                       paddingLeft: `${px(18)}`,
                     }}
                   >

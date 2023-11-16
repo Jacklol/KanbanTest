@@ -168,13 +168,11 @@ export const RegistrationPage = () => {
               ? !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
               : !code || !isValidCode
           }
-          className='border-solid border-[#dddddd] border-[1px] w-full bg-[red]'
-          style={{
-            fontSize: px(20),
-            marginBottom: px(75),
-            height: px(60),
-            borderRadius: 0,
-          }}
+          className='border-solid border-[#dddddd] border-[1px] w-full'
+          fontSize={20}
+          height={60}
+          borderRadius={0}
+          marginBottom={75}
         >
           Зарегистрироваться
         </Button>
