@@ -20,7 +20,6 @@ export const routes = {
   deleteAccountPage: '/delete-account',
   history: '/history',
   notification: '/notification',
-  changeCode: '/change-code',
   settingsProfile: '/settings-profile',
   changePhone: '/change-phone',
   addCode: '/add-code',

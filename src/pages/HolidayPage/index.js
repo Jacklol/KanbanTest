@@ -6,8 +6,7 @@ import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import {
   selectionsDate,
-  blockTheAccountPageTimeData as timeData,
-  timeDate,
+
 } from '../../constants/Component';
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();

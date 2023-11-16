@@ -1,4 +1,3 @@
-export { Filters } from './filters';
 export { Footer } from './footer';
 export { FooterDropdown } from './footer-dropdown';
 export { Header } from './header';
@@ -33,7 +32,6 @@ export { RedirectWithQuery } from './redirect-with-query';
 export { StateProvider } from './state-provider';
 export { Switch } from './switch';
 export { Main } from './main';
-export { StyledButton } from './styled-button';
 export { Registration } from './registration';
 export { Avatar } from './avatar';
 export { Banner } from './banner';

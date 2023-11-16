@@ -209,7 +209,7 @@ export const SearchMenuItemFilter = ({
             </div>
           </div>
           <div >
-            <Button onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
+            <Button marginTop={0} borderRadius={0} height={60} onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
               Применить
             </Button>
           </div>

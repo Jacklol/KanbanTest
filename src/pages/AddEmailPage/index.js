@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Button, Input, Registration } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
-import { px } from '../../constants/Px';
 import { emailEnd, emailStart } from '../../actions/profile';
 
 export const AddEmailPage = () => {
@@ -75,7 +74,6 @@ export const AddEmailPage = () => {
           type='submit'
           className='border-solid border-[#dddddd] border-[1px] w-full '
           borderRadius={0}
-          fontSize={20}
           height={60}
           disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
         >

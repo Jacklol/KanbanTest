@@ -1,4 +1,4 @@
-import { Checkbox, Main } from '../../components';
+import { Button, Checkbox, Main } from '../../components';
 import { px } from '../../constants/Px';
 import React, { useState } from 'react';
 import StyledInput from '../../components/styled-input';
@@ -131,17 +131,14 @@ export const AddCardPage = () => {
             ),
         )}
       {isOpen && (
-        <button
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            height: px(60),
-          }}
-          className='w-full bg-[#0A84FE] text-white font-normal'
+        <Button
+          height={60}
+          borderRadius={0}
+          className='w-full '
           onClick={() => setIsOpen(!isOpen)}
         >
           Добавить карту
-        </button>
+        </Button>
       )}
     </Main>
   );

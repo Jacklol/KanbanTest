@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ButtonCastom } from '../../components/ButtonCastom';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { TypesButton } from '../../types/TypesButton';
 import { TypesIcon } from '../../types/TypesIcon';
+
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -155,15 +154,14 @@ export const FaceIdPage = () => {
               >
                 {faceIdPageConstant.map((item) =>
                   10 > item.id && item.id !== '0' ? (
-                    <ButtonCastom
-                      typeButton={TypesButton.NOCOLOR}
-                      type='submit'
-                      formId='form-add-address'
+
+                    <div
                       className='font-normal flex flex-row justify-stretch '
                       style={{
                         fontSize: `${px(42)}`,
                         lineHeight: `${px(55)}`,
                         padding: 0,
+
                       }}
                       key={item?.id}
                       onClick={() => {
@@ -171,7 +169,7 @@ export const FaceIdPage = () => {
                       }}
                     >
                       {item.value}
-                    </ButtonCastom>
+                    </div>
                   ) : (
                     <div>
                       {item?.isText ? (

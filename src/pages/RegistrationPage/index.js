@@ -164,7 +164,6 @@ export const RegistrationPage = () => {
               : !code || !isValidCode
           }
           className='border-solid border-[#dddddd] border-[1px] w-full'
-          fontSize={20}
           height={60}
           borderRadius={0}
           marginBottom={75}
@@ -194,7 +193,8 @@ export const RegistrationPage = () => {
             </div>
           ) : (
             <div className='flex justify-between'>
-              <button
+
+              <div
                 className='text-[#0a84fe] font-normal'
                 style={{
                   fontSize: `${px(15)}`,
@@ -206,7 +206,7 @@ export const RegistrationPage = () => {
                 }}
               >
                 Отправить повторно
-              </button>
+              </div>
               <div
                 className='text-[#ff0a0a]  font-normal'
                 style={{

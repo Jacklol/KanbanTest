@@ -1,4 +1,4 @@
-import { Main } from '../../components';
+import { Main, RoundedButton } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import user from '../../assets/images/jonnyDeph.jpg';
@@ -80,29 +80,24 @@ export const AccountControl = () => {
           gap: px(10),
         }}
       >
-        <button>
-          <div
-            className='flex flex-row  rounded-[50%] justify-center items-center shadow-md'
-            style={{
-              width: px(60),
-              height: px(60),
-            }}
-          >
+        <RoundedButton bgShadow style={{
+          height:px(60),
+          width: px(60)
+        }}>
             <Icon
               type={icons[2].type}
               width={px(icons[2].width)}
               height={px(icons[2].height)}
               viewBox={icons[2].viewBox}
             />
-          </div>
-        </button>
-        <button>
+        </RoundedButton>
+        <RoundedButton bgShadow style={{
+          height:px(60),
+          width: px(60)
+        }}>
           <div
-            className='  rounded-[50%] relative  shadow-md '
-            style={{
-              width: px(60),
-              height: px(60),
-            }}
+            className=' w-full relative   '
+
           >
             <div
               className=' absolute flex justify-center items-center'
@@ -135,7 +130,7 @@ export const AccountControl = () => {
               />
             </div>
           </div>
-        </button>
+        </RoundedButton>
       </div>
     </Main>
   );

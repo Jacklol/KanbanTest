@@ -3,7 +3,7 @@ import 'react-phone-input-2/lib/style.css';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginEnd, loginStart } from '../../actions/auth';
-import { Main } from '../../components';
+import { Button, Main } from '../../components';
 import PhoneInput from '../../components/phoneInput';
 import { px } from '../../constants/Px';
 import * as S from './styled';
@@ -82,7 +82,7 @@ export const LoginPage = () => {
   }, [pathname]);
 
   return (
-    <Main light registration  title='Вход' navigatePatch='/'>
+    <Main light registration title='Вход' navigatePatch='/'>
       <form>
         <PhoneInput
           error={!isValidPhone}
@@ -97,22 +97,30 @@ export const LoginPage = () => {
           </div>
         )}
         {!isSendPhone && (
-          <S.StyledButton
+          <Button
             type='submit'
             disabled={!phone || !isValidPhone}
             onClick={handleSendNumber}
+            className='border-solid border-[#dddddd] border-[1px] w-full'
+            height={60}
+            borderRadius={0}
+            marginBottom={75}
           >
             Выслать код
-          </S.StyledButton>
+          </Button>
         )}
         {isSendPhone && (
-          <S.StyledButtonEntrance
+          <Button
+            className='border-[1px] border-solid border-[#dddddd] w-full '
             type='submit'
             onClick={handleSendEntrance}
             disabled={!code || !isValidCode}
+            borderRadius={0}
+            marginBottom={10}
+            height={60}
           >
             Войти
-          </S.StyledButtonEntrance>
+          </Button>
         )}
         <div
           style={{
@@ -129,9 +137,22 @@ export const LoginPage = () => {
           >
             Нет аккаунта?
           </p>
-          <S.StyledButtonReg type='submit' onClick={handleReg} disabled={false}>
+
+          <Button
+            className='border-[1px] border-solid border-[#000000]'
+            type='submit'
+            onClick={handleReg}
+            disabled={false}
+            bgColor={'#fff'}
+            borderRadius={0}
+            color={'#000000'}
+            height={60}
+            style={{
+              padding: ` ${px(17)} ${px(12)} ${px(17)} ${px(13)}`,
+            }}
+          >
             Регистрация
-          </S.StyledButtonReg>
+          </Button>
         </div>
         {isSendPhone &&
           (time > 0 ? (
@@ -147,7 +168,7 @@ export const LoginPage = () => {
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
-                }}      
+                }}
                 onClick={navigateSms}
               >
                 Не приходит SMS
@@ -155,11 +176,13 @@ export const LoginPage = () => {
             </div>
           ) : (
             <div className='flex justify-between'>
-              <button
-                className='text-[#0a84fe] font-normal'
+              <div
+                className='whitespace-nowrap text-[#0a84fe] font-normal'
                 style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
+                  padding:px(0),
+                  fontSize:px(15),
+                  height:px(20),
+                  lineHeight:px(20)
                 }}
                 onClick={(e) => {
                   handleSendNumber(e);
@@ -167,7 +190,8 @@ export const LoginPage = () => {
                 }}
               >
                 Отправить повторно
-              </button>
+              </div>
+
               <div
                 className='text-[#ff0a0a] font-normal'
                 style={{
