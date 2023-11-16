@@ -239,7 +239,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
       </DraggableModal>
-      {showFilter && <Filters />}
+
     </header>
   );
 };

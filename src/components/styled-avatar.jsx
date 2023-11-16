@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import AvatarEditor from 'react-avatar-editor';
-import { px } from '../constants/Px';
+import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 const data = [
@@ -24,7 +24,6 @@ const data = [
 
 // Container
 export const StyledAvatar = () => {
-
   const [isClick, setIsClick] = useState('');
   // image src
   const [src, setSrc] = useState(null);
@@ -49,7 +48,8 @@ export const StyledAvatar = () => {
     setModalOpen(true);
   };
 
-  const [slideValue, setSlideValue] = useState(10);
+  const [slideValue, setSlideValue] = useState(1);
+
   const cropRef = useRef(null);
 
   //handle save
@@ -62,128 +62,198 @@ export const StyledAvatar = () => {
       setModalOpen(false);
     }
   };
+  const [isImage, setIsImage] = useState(false);
+
+  const handleSize = () => {
+
+    setSlideValue(slideValue+0.1)
+  };
+
+  const handleReSize = () => {
+    if(slideValue>0.1)
+    setSlideValue(slideValue-0.1)
+  };
+
+    
+  const handleAvatar = () => {
+    setIsImage(true)
+  };
+  
 
   return (
     <>
-    <div className={`mr-[${px(-15)}] ml-[${px(-15)}]]`} >
-      <AvatarEditor
-        ref={cropRef}
-        image={src}
-        style={{ width: '100%', height: px(224) }}
-        border={50}
-        borderRadius={200}
-        color={[0, 0, 0, 0.72]}
-        scale={slideValue / 10}
-        rotate={0}
-      />
-      </div>
-       <div
-          
+      <div className='flex flex-column justify-center items-center w-full'>
+        <p
+          className='text-center font-light border-b-[1px]  border-solid border-[#030303]  w-full border-opacity-30'
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingTop: px(2),
+            paddingBottom: px(13),
+          }}
+        >
+          Аватар
+        </p>
+        <div className='relative '>
+          {src && !isImage && (
+            <div
+              className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'
+              style={{
+                position: 'absolute',
+                width: px(204),
+                height: px(204),
+                borderRadius: px(204),
+                backgroundColor: '#000000',
+                opacity: '0.3',
+              }}
+            />
+          )}
+          <div
+          style={{
+            marginTop: isImage&& px(10),
+            marginBottom:  isImage&& px(10),
+       
+          }}
           >
-            <div
-              className='flex flex-row justify-center items-center'
+            <AvatarEditor
+              ref={cropRef}
+              image={src}
               style={{
-                gap: px(28),
+                width: px(!isImage ? 320 : 204),
+                height: px(!isImage ? 224 : 204),
+                borderRadius: isImage&& px(204),
+                border: px(204)
               }}
-            >
-              <Icon type={TypesIcon.ARROWLEFT} viewBox='0 0 21 14' width={px(21)} height={px(14)} />
-              <Icon
-                type={TypesIcon.ARROWRIGHT}
-                viewBox='0 0 21 14'
-                width={px(21)}
-                height={px(14)}
-              />
-            </div>
-            <div
-              className=' flex flex-row justify-between items-center'
-              style={{
-                marginTop: px(14),
-              }}
-            >
-              {data.map((item) =>
-                item.id == 2 ? (
-                  <label
-                    className='flex flex-column justify-center items-center'
-                    onClick={() => {
-                      setIsClick(item.id);
-                    }}
-                  >
-                    <Icon
-                      fill={item.id == isClick ? '#39CA1C' : 'black'}
-                      type={TypesIcon[item.icon]}
-                      viewBox={item.viewBow}
-                      width={px(item.iconWidth)}
-                      height={px(item.iconHeight)}
-                    />
-                    <p
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(15),
-                        paddingTop: px(2),
-                      }}
-                      className={`font-normal ${
-                        item.id == isClick ? 'text-[#39CA1C]' : 'text-[black]'
-                      }`}
-                    >
-                      {item.title}
-                    </p>
+      
+              color={[0, 0, 0, 0]}
+              border={0}
+              scale={slideValue}
+              rotate={0}
+              borderRadius={300}
+              disableBoundaryChecks
+            />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div
+          className='flex flex-row justify-center items-center'
+          style={{
+            gap: px(28),
+            paddingTop: px(13),
+            paddingBottom: px(10),
+          }}
+        >
+          <Icon
+            onClick={handleReSize}
+            type={TypesIcon.ARROWLEFT}
+            viewBox='0 0 21 14'
+            width={px(21)}
+            height={px(14)}
+          />
+          <Icon
+            type={TypesIcon.ARROWRIGHT}
+            onClick={handleSize}
+            viewBox='0 0 21 14'
+            width={px(21)}
+            height={px(14)}
+          />
+        </div>
+        <div
+          className=' flex flex-row justify-between items-center'
+          style={{
+            padding: `${px(0)} ${px(15)}`,
+          }}
+        >
+          {data.map((item) =>
+            item.id == 2 ? (
+              <label
+                className='flex flex-column justify-center items-center'
+                onClick={() => {
+                  setIsClick(item.id);
+                }}
+              >
+                <Icon
+                  fill={item.id == isClick ? '#39CA1C' : 'black'}
+                  type={TypesIcon[item.icon]}
+                  viewBox={item.viewBow}
+                  width={px(item.iconWidth)}
+                  height={px(item.iconHeight)}
+                />
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(15),
+                    paddingTop: px(2),
+                  }}
+                  className={`font-normal ${
+                    item.id == isClick ? 'text-[#39CA1C]' : 'text-[black]'
+                  }`}
+                >
+                  {item.title}
+                </p>
 
-                    <input
-                      className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0'
-                      ref={inputRef}
-                      id='upload-photo'
-                      type='file'
-                      accept='image/*'
-                      multiple
-                      onChange={handleImgChange}
-                    />
-                  {/*    <input type='file' accept='image/*' ref={inputRef} onChange={handleImgChange} /> */}
-                  </label>
-                ) : (
-                  <button
-                    className='flex flex-column justify-center items-center'
-                    onClick={() => {
-                      setIsClick(item.id);
-                    }}
-                  >
-                    <Icon
-                      fill={item.id == isClick ? '#39CA1C' : 'black'}
-                      type={TypesIcon[item.icon]}
-                      viewBox={item.viewBow}
-                      width={px(item.iconWidth)}
-                      height={px(item.iconHeight)}
-                    />
-                    <p
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(15),
-                        paddingTop: px(2),
-                      }}
-                      className={`font-normal ${
-                        item.id == isClick ? 'text-[#39CA1C]' : 'text-[black]'
-                      }`}
-                    >
-                      {item.title}
-                    </p>
-                  </button>
-                ),
-              )}
-            </div>
+                <input
+                  className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0'
+                  ref={inputRef}
+                  id='upload-photo'
+                  type='file'
+                  accept='image/*'
+                  multiple
+                  onChange={handleImgChange}
+                />
+                {/*    <input type='file' accept='image/*' ref={inputRef} onChange={handleImgChange} /> */}
+              </label>
+            ) : (
+              <button
+                className='flex flex-column justify-center items-center'
+                onClick={() => {
+                  setIsClick(item.id);
+                }}
+              >
+                <Icon
+                  fill={item.id == isClick ? '#39CA1C' : 'black'}
+                  type={TypesIcon[item.icon]}
+                  viewBox={item.viewBow}
+                  width={px(item.iconWidth)}
+                  height={px(item.iconHeight)}
+                />
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(15),
+                    paddingTop: px(2),
+                  }}
+                  className={`font-normal ${
+                    item.id == isClick ? 'text-[#39CA1C]' : 'text-[black]'
+                  }`}
+                >
+                  {item.title}
+                </p>
+              </button>
+            ),
+          )}
+        </div>
+        <div
+          style={{
+            padding: ` ${px(10)} ${px(15)} ${px(0)} ${px(15)}`,
+          }}
+        >
+          <button
+            className='w-full text-white bg-[#0A84FE]'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              height: px(60),
+            }}
+            onClick={handleAvatar}
+          >
+            Ok
+          </button>
+        </div>
+      </div>
 
             <button
-              className='w-full text-white bg-[#0A84FE]'
-              style={{
-                marginTop: px(10),
-                fontSize: px(20),
-                lineHeight: px(26),
-                height: px(60),
-              }}
-            >
-              Ok
-            </button>
-          </div>
-
-{/*       <button
         size='small'
         sx={{ marginRight: '10px', color: 'white', borderColor: 'white' }}
         variant='outlined'
@@ -193,10 +263,7 @@ export const StyledAvatar = () => {
       </button>
       <button sx={{ background: '#5596e6' }} size='small' variant='contained' onClick={handleSave}>
         Save
-      </button> */}
-
-  
-     
+      </button>
     </>
   );
 };

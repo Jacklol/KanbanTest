@@ -83,6 +83,7 @@ export const Avatar = ({ profile }) => {
             paddingTop: px(2),
           }}
         >
+        
           <p
             className='text-center font-light'
             style={{
