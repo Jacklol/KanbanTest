@@ -46,12 +46,12 @@ export const CustomAlert = ({
           <div className='flex flex-row'>
             {buttonLeftText && (
 
-              <Button  color={'#000'} onClick={onClickButtonClose}  style={{padding: ` 0 ${px(15)}`,}} borderRadius={0} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' bgColor={'#ffff'}>
+              <Button bgColor="#FFFFFF"  color={'#000'} onClick={onClickButtonClose}  style={{padding: ` 0 ${px(15)}`,}} borderRadius={0} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
                 {buttonLeftText}
               </Button>
             )}
             {buttonRightText && (
-              <Button borderRadius={0} onClick={onClickButtonSubmit}  style={{padding: ` 0 ${px(15)}`,}}  color={single? '#0A84FE':'#000'} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' bgColor={'#fff'} >
+              <Button bgColor="#FFFFFF" borderRadius={0} onClick={onClickButtonSubmit}  style={{padding: ` 0 ${px(15)}`,}}  color={single? '#0A84FE':'#000'} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
                 {buttonRightText}
               </Button>
             )}

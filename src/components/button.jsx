@@ -14,9 +14,6 @@ export const Button = ({
   lineHeight,
   fontWeight,
   height,
-  bgColorHover,
-  bgColorActive,
-  bgColorDisabled,
   bgOpacityDisabled,
   marginTop,
   marginBottom,
@@ -28,16 +25,16 @@ export const Button = ({
       {...props}
       className={`button ${className || ''}  
       
-      ${bgColorActive ? `active:bg-[${bgColorActive}]` : 'active:bg-[#0873de]'}
+      ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
       
        
        ${color ? `text-[${color}]` : 'text-[#fff]'}
        ${bgColor ? `bg-[${bgColor}]` : 'bg-[#0a84fe]'}
-       ${bgColorHover ? `hover:bg-[${bgColorHover}]` : 'hover:bg-[#087bef]'}
+       ${bgColor ? `hover:bg-[${bgColor}]` : 'hover:bg-[#087bef]'}
        ${bgOpacityDisabled ? `disabled:bg-opacity-${bgOpacityDisabled}` : 'disabled:bg-opacity-50'}
       
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
-       ${bgColorDisabled ? `bg-[${bgColorDisabled}]` : 'bg-[#0a84fe]'}
+       ${bgColor ? `bg-[${bgColor}]` : 'bg-[#0a84fe]'}
        `}
       style={{
         fontSize: px(fontSize || 20),
