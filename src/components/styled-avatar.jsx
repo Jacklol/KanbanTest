@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import AvatarEditor from 'react-avatar-editor';
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 const data = [
   {
     id: 2,
@@ -24,6 +24,7 @@ const data = [
 
 // Container
 export const StyledAvatar = () => {
+
   const [isClick, setIsClick] = useState('');
   // image src
   const [src, setSrc] = useState(null);
@@ -64,10 +65,7 @@ export const StyledAvatar = () => {
 
   return (
     <>
-    <div style={{
-              marginRight: px(-15),
-              marginLeft: px(-15),
-            }}>
+    <div className={`mr-[${px(-15)}] ml-[${px(-15)}]]`} >
       <AvatarEditor
         ref={cropRef}
         image={src}

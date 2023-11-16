@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { px } from '../constants/Px';
+import { numberPx, px } from '../constants/Px';
 import { useDispatch } from 'react-redux';
 import { profileAvatar } from '../actions/profile';
 
 
 export const Avatar = ({ profile }) => {
+
   const dispatch = useDispatch();
   const data = [
     {
@@ -94,7 +95,7 @@ export const Avatar = ({ profile }) => {
           <div
             className='w-full border-solid border-black border-opacity-30 border-2  flex items-center justify-center'
             style={{
-              marginTop: px(12),
+              marginTop: px(12), 
               marginBottom: px(10),
               height: px(224),
             }}

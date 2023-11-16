@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Footer } from '../../components';
+import { Footer, StyledAvatar } from '../../components';
 import { Icon } from '../../components/Icon';
 import Banner from '../../components/banner';
-import { Header } from '../../components/header';
+import DraggableModal from '../../components/draggable-modal';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 
@@ -196,11 +196,11 @@ export const UserProfile = () => {
 
   return (
     <div className='h-[100vh]'>
-      <Header/>
+{/*       <Header/> */}
       <div >
-{/*         <DraggableModal  show={true}>
-          <Avatar profile={profile}/>
-        </DraggableModal> */}
+        <DraggableModal  show={true}>
+          <StyledAvatar profile={profile}/>
+        </DraggableModal>
 
       </div>
       <main>
