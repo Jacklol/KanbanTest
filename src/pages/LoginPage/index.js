@@ -99,7 +99,7 @@ export const LoginPage = () => {
         {!isSendPhone && (
           <Button
             type='submit'
-            disabled={!phone || !isValidPhone}
+            disabled={!phone || !isValidPhone || phone?.length<4}
             onClick={handleSendNumber}
             className='border-solid border-[#dddddd] border-[1px] w-full'
             height={60}
