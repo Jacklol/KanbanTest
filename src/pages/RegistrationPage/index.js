@@ -12,9 +12,7 @@ export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-
   const [phone, setPhone] = useState('');
-
   const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');

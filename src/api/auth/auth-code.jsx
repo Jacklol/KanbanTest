@@ -5,7 +5,7 @@ export const authCode = async ({
 }) => {
   const response =   await request({
     url: `profile/authCode`,
-    method: 'PATCH',
+    method: 'PUT',
     /* data: {
       authCode,
     } */

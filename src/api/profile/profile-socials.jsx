@@ -4,7 +4,7 @@ export const profileSocials = async (data) => {
 
   const response =   await request({
     url: `profile/socials`,
-    method: 'PATCH',
+    method: 'PUT',
     data
   });
 

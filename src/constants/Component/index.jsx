@@ -333,7 +333,7 @@ export const timeDate = {
 export const settingsProfilePageValuesPersonalInfo = {
   name: '',
   surname: 'Прушак',
-  phone: '+7(996)*******',
+  phone: '+375292222273',
   email: 'ogmprushak@mail.ru',
   country: 'Беларусь',
   town: 'Минск',

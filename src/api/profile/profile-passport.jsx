@@ -4,7 +4,7 @@ export const profilePassport = async () => {
 
   const response =   await request({
     url: `profile/passport`,
-    method: 'PATCH',
+    method: 'PUT',
   });
 
   return response;

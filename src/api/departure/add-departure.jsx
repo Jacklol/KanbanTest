@@ -6,7 +6,7 @@ export const addDeparture = async (data) => {
     headers: {
       'Content-Type': 'multipart/form-data;',
     },
-    method: 'PATCH',
+    method: 'PUT',
     data,
   });
 

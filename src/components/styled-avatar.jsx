@@ -4,6 +4,8 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import Button from './button';
+import { profileAvatar } from '../actions/profile';
+import { useDispatch } from 'react-redux';
 const data = [
   {
     id: 2,
@@ -24,42 +26,73 @@ const data = [
 ];
 
 // Container
-export const StyledAvatar = ({handleClose}) => {
-  const [isClick, setIsClick] = useState('');
-  // image src
-  const [src, setSrc] = useState(null);
-
-  // preview
-  const [preview, setPreview] = useState(null);
-
-  // modal state
-  const [modalOpen, setModalOpen] = useState(false);
-
-  // ref to control input element
+export const StyledAvatar = ({ handleClose }) => {
+  const dispatch = useDispatch();
+  const cropRef = useRef(null);
   const inputRef = useRef(null);
+
+  const [isClick, setIsClick] = useState('');
+  const [filesSrc, setFilesSrc] = useState({});
+  console.log('filesSrc', filesSrc?.file);
+  const [preview, setPreview] = useState({});
+  console.log('preview', preview);
+
+  const [slideValue, setSlideValue] = useState(1);
+  const [isImage, setIsImage] = useState(false);
 
   // handle Change
   const handleImgChange = (e) => {
     if (e?.target?.files[0]) {
-      setSrc(URL?.createObjectURL(e?.target?.files[0]));
+      if (e.target.files) {
+        const { files } = e.target;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files.item(i);
+
+          if (file) {
+            /*         if (file.size > maxFileSize) {
+              setError('Твои файлы превысили разрешенный размер в 250MB');
+              return;
+            }
+  
+            if (!acceptFileType.includes(file.type.split('/')[1])) {
+              setError('Твой тип файлов не может быть загружен');
+              return;
+            } */
+
+            const reader = new FileReader();
+
+            reader.onload = (ev) => {
+              setFilesSrc((prevState) => ({
+                ...prevState,
+                [file.name]: String(ev.target?.result) || '',
+                url: String(ev.target?.result) || '',
+                file: file,
+              }));
+            };
+
+            reader.readAsDataURL(file);
+          }
+        }
+      }
     }
-
-    setModalOpen(true);
   };
-
-  const [slideValue, setSlideValue] = useState(1);
-  const [isImage, setIsImage] = useState(false);
-  const cropRef = useRef(null);
 
   //handle save
   const handleSave = async () => {
     if (cropRef.current !== null) {
+      const formDateFile = new FormData();
+      formDateFile.append('files', filesSrc?.file);
+
       const dataUrl = cropRef.current.getImage().toDataURL();
 
       const result = await fetch(dataUrl);
+      console.log('result', result);
       const blob = await result.blob();
+      formDateFile.append('files', blob);
       setPreview(URL.createObjectURL(blob));
-      setModalOpen(false);
+
+      dispatch(profileAvatar(formDateFile));
     }
   };
 
@@ -78,7 +111,7 @@ export const StyledAvatar = ({handleClose}) => {
   const handleDeletePhoto = (e) => {
     setIsImage(false);
     setSlideValue(1);
-    setSrc(null);
+    setFilesSrc({});
   };
 
   return (
@@ -96,7 +129,7 @@ export const StyledAvatar = ({handleClose}) => {
           Аватар
         </p>
         <div className='relative  '>
-          {!src && !isImage && (
+          {!filesSrc?.url && !isImage && (
             <Icon
               className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'
               type={TypesIcon.USERPHOTO}
@@ -105,7 +138,7 @@ export const StyledAvatar = ({handleClose}) => {
               height={px(204)}
             />
           )}
-          {src && !isImage && (
+          {filesSrc?.url && !isImage && (
             <div
               className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'
               style={{
@@ -126,7 +159,7 @@ export const StyledAvatar = ({handleClose}) => {
           >
             <AvatarEditor
               ref={cropRef}
-              image={src}
+              image={filesSrc?.url}
               style={{
                 width: px(!isImage ? 320 : 204),
                 height: px(!isImage ? 224 : 204),
@@ -244,7 +277,7 @@ export const StyledAvatar = ({handleClose}) => {
                 ),
               )}
             </div>
-            {src && !isImage && (
+            {filesSrc?.url && !isImage && (
               <div
                 style={{
                   padding: ` ${px(10)} ${px(15)} ${px(0)} ${px(15)}`,
@@ -264,7 +297,7 @@ export const StyledAvatar = ({handleClose}) => {
             )}
           </>
         )}
-        {src && isImage && (
+        {filesSrc?.url && isImage && (
           <div
             style={{
               padding: ` ${px(0)} ${px(15)}`,
@@ -296,7 +329,7 @@ export const StyledAvatar = ({handleClose}) => {
                 lineHeight={26}
                 height={60}
                 borderRadius={0}
-                onClick={handleClose}
+                onClick={handleSave}
               >
                 Утвердить
               </Button>
