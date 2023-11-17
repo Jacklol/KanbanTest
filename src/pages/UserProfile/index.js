@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Footer, StyledAvatar } from '../../components';
+import { Footer, Header, StyledAvatar } from '../../components';
 import { Icon } from '../../components/Icon';
 import Banner from '../../components/banner';
 import DraggableModal from '../../components/draggable-modal';
@@ -21,7 +21,7 @@ export const UserProfile = () => {
 
   const MenuOptions = [
     {
-      id:100,
+      id: 100,
       name: 'Вход по  паролю',
       iconName: 'PERSONALINFO',
       width: 22.47,
@@ -185,26 +185,41 @@ export const UserProfile = () => {
   ];
 
   const options = [
-    { id: 1, name: 'Игра. Отдых. Услуги', },
-    { id: 2, name: 'Гиды. Обучение. Туры', },
-    { id: 3, name: 'Турниры. Соревнования',  },
+    { id: 1, name: 'Игра. Отдых. Услуги' },
+    { id: 2, name: 'Гиды. Обучение. Туры' },
+    { id: 3, name: 'Турниры. Соревнования' },
   ];
+  const [show, setShow] = useState(false);
 
   const navigeRoute = (link) => {
     navigate(`/${link}`);
   };
 
+  const handleShow = () => {
+    setShow(true);
+  };
+  const handleClose = () => {
+    setShow(false);
+  };
+
   return (
     <div className='h-[100vh]'>
-{/*       <Header/> */}
-      <div >
-        <DraggableModal  show={true}>
-          <StyledAvatar profile={profile}/>
-        </DraggableModal>
+      {!show && <Header />}
 
+      <div>
+        <DraggableModal
+          show={show}
+          onClose={handleClose}
+        >
+          <StyledAvatar handleClose={handleClose} profile={profile} />
+        </DraggableModal>
       </div>
       <main>
-        <div className='  flex flex-col items-center ' style={{ paddingTop: `${px(29)}` }}>
+        <div
+          onClick={handleShow}
+          className='  flex flex-col items-center '
+          style={{ paddingTop: `${px(29)}` }}
+        >
           <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
@@ -293,7 +308,7 @@ export const UserProfile = () => {
                   key={item.id}
                   className={`flex  
                 flex-row items-center border-opacity-30 ${
-                  item.id === 3? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
+                  item.id === 3 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
                 }`}
                 >
                   <h1
@@ -302,8 +317,8 @@ export const UserProfile = () => {
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop: `${item.id==1 ? px(17) : px(22)}`,
-                      paddingBottom:px(22),
+                      paddingTop: `${item.id == 1 ? px(17) : px(22)}`,
+                      paddingBottom: px(22),
                       paddingLeft: `${px(18)}`,
                     }}
                   >

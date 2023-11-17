@@ -10,7 +10,6 @@ import {
 } from '../../constants/Component';
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
-  console.log('state', state);
 
   useEffect(() => {
     window.scrollTo(0, 0);

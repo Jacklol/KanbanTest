@@ -129,9 +129,8 @@ export const ProfilePage = () => {
               height={60}
               borderRadius={0}
               onClick={handleLogout}
-
             >
-Выйти
+              Выйти
             </Button>
           </div>
           <Link to='/'>

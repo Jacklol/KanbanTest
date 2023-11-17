@@ -14,7 +14,7 @@ export const RegistrationPage = () => {
   const { pathname } = useLocation();
 
   const [phone, setPhone] = useState('');
-  console.log('phone', phone);
+
   const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
