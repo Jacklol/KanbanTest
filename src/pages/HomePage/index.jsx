@@ -214,8 +214,11 @@ export const HomePage = () => {
               <div
                 style={{
                   marginBottom: px(10),
+                  marginRight: px(0),
+                  marginLeft:px(-5)
+
                 }}
-                className='row'
+                className='row '
               >
                 <div className='col '>
                   <ImageBlock src={icecreamImage} />
@@ -235,8 +238,9 @@ export const HomePage = () => {
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
+
             }}
-            className='bg-green'
+            className='bg-green '
           >
             <div className='container'>
               <h2
@@ -281,8 +285,9 @@ export const HomePage = () => {
           </section>
           <section
             style={{
-              paddingTop: px(15),
+              paddingTop: px(10),
               paddingBottom: px(20),
+
             }}
             className='bg-green'
           >

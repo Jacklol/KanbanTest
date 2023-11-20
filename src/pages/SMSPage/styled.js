@@ -12,7 +12,7 @@ export const StyledContainer = styled.div`
   display: flex;
   gap: ${px(36)};
   flex-direction: column;
-  padding: ${px(75)} ${px(8)} 0 ${px(15)};
+  padding: ${px(79)} ${px(8)} ${px(20)} ${px(15)};
 `;
 
 export const StyledTitle = styled.h1`
@@ -30,20 +30,25 @@ export const StyledSubtitle = styled.p`
   font-size: ${px(20)};
   line-height: ${px(26)};
   opacity: 0.5;
+  font-weight: normal;
 `;
 
 export const StyledText = styled.p`
   font-size: ${px(15)};
   line-height: ${px(20)};
+  font-weight: normal;
 `;
 
 export const StyledUpperText = styled.p`
   font-size: ${px(20)};
   line-height: ${px(26)};
+  width:${px(237)};
+  font-weight: normal;
 `;
 
 export const StyledLink = styled(Link)`
   color: #0a84fe;
   font-size: ${px(15)};
   line-height: ${px(20)};
+  font-weight: normal;
 `;
