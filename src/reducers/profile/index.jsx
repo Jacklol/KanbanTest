@@ -11,8 +11,5 @@ export const profile = createReducer({}, (builder) => {
   builder.addCase(clearProfile, () => ({
     profile: {},
   }));
-  builder.addCase(profileAuthCode.fulfilled, (state, { payload }) => ({
-    ...state,
-    profile: payload,
-  }));
+
 });

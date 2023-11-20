@@ -1,6 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { loginEnd, logout, verify } from '../../actions/auth/thunks';
 import { clearAuth } from '../../actions/auth/clear-auth';
+import { profileAuthCode } from '../../actions/profile';
 
 export const auth = createReducer({}, (builder) => {
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
@@ -20,6 +21,10 @@ export const auth = createReducer({}, (builder) => {
   }));
   builder.addCase(clearAuth, () => ({
     auth: false,
+  }));
+  builder.addCase(profileAuthCode.fulfilled, (state, { payload }) => ({
+    ...state,
+    isCode:  payload?.data?.authCode,
   }));
 });
 
