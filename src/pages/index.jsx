@@ -40,6 +40,7 @@ import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { HolidayPage } from './HolidayPage';
+import { RegistrationObjectPage } from './RegistrationObjectPage';
 
 export const Router = () => (
   <StateProvider>
@@ -49,6 +50,7 @@ export const Router = () => (
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.blocked} element={<BlockedPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
+      <Route path={routes.registrationObject} element={<RegistrationObjectPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.userProfile} element={<UserProfile />} />

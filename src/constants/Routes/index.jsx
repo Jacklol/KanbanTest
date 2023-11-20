@@ -5,6 +5,7 @@ export const routes = {
   blocked: '/blocked',
   profile: '/profile',
   registration: '/registration',
+  registrationObject: '/registration-object',
   faceId: '/face-id',
   map: '/map',
   userProfile: '/user-profile',

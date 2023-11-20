@@ -133,7 +133,7 @@ export const ProfilePage = () => {
               Выйти
             </Button>
           </div>
-          <Link to='/'>
+          <Link to='/registration-object'>
             <p
               style={{
                 fontSize: px(15),

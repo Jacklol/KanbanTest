@@ -4,8 +4,10 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import Button from './button';
-import { profileAvatar } from '../actions/profile';
+import { getProfile, profileAvatar } from '../actions/profile';
 import { useDispatch } from 'react-redux';
+import { DataURIToBlob } from '../constants/DataURIToBlob';
+
 const data = [
   {
     id: 2,
@@ -30,12 +32,9 @@ export const StyledAvatar = ({ handleClose }) => {
   const dispatch = useDispatch();
   const cropRef = useRef(null);
   const inputRef = useRef(null);
-
   const [isClick, setIsClick] = useState('');
   const [filesSrc, setFilesSrc] = useState({});
-  console.log('filesSrc', filesSrc?.file);
-  const [preview, setPreview] = useState({});
-  console.log('preview', preview);
+
 
   const [slideValue, setSlideValue] = useState(1);
   const [isImage, setIsImage] = useState(false);
@@ -83,16 +82,12 @@ export const StyledAvatar = ({ handleClose }) => {
     if (cropRef.current !== null) {
       const formDateFile = new FormData();
       formDateFile.append('files', filesSrc?.file);
-
       const dataUrl = cropRef.current.getImage().toDataURL();
-
-      const result = await fetch(dataUrl);
-      console.log('result', result);
-      const blob = await result.blob();
-      formDateFile.append('files', blob);
-      setPreview(URL.createObjectURL(blob));
-
+      const file = DataURIToBlob(dataUrl)
+      formDateFile.append('files', file, 'image.png');
       dispatch(profileAvatar(formDateFile));
+      dispatch(getProfile())
+      handleClose()
     }
   };
 
