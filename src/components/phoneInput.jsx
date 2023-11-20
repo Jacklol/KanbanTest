@@ -60,19 +60,8 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
             onClick={() => setIsSelectOpen(!isSelectOpen)}
           >
             <Icon type={country.svg} viewBox='0 0 22 14.667' width={px(30)} height={px(24)} />
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width={px(8)}
-              height={px(5.17)}
-              viewBox='0 0 8 6'
-              className={`arrow-down`}
-            >
-              <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                  <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
-                </g>
-              </g>
-            </svg>
+
+            <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox={'0 0 8 6'} />
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}

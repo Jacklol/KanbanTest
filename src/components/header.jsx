@@ -6,6 +6,7 @@ import DraggableModal from './draggable-modal';
 import Search from './search';
 import { refresh } from '../actions/auth/thunks/refresh';
 
+
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();

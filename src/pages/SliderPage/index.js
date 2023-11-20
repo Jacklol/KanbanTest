@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { StyledVideo } from '../../components';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
+import { px } from '../../constants/Px';
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -66,39 +69,19 @@ export const SliderPage = () => {
           <div className='home_page-hero-popup-overflow'>
             <div className='search-menu-item-preferences-close' onClick={closePopup}>
               {screenWidthVertical ? (
-                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
-                  <g id='cancel' transform='translate(-2209 1344.999)'>
-                    <g
-                      id='Сгруппировать_39'
-                      data-name='Сгруппировать 39'
-                      transform='translate(2209 -1344.999)'
-                    >
-                      <path
-                        id='Контур_32'
-                        data-name='Контур 32'
-                        d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                        transform='translate(0 -0.001)'
-                      ></path>
-                    </g>
-                  </g>
-                </svg>
+                <Icon
+                type={TypesIcon.CROSS}
+                width={px(17)}
+                height={px(17)}
+                viewBox={'0 0 17 17'}
+                />
               ) : (
-                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
-                  <g id='cancel' transform='translate(-2209 1344.999)'>
-                    <g
-                      id='Сгруппировать_39'
-                      data-name='Сгруппировать 39'
-                      transform='translate(2209 -1344.999)'
-                    >
-                      <path
-                        id='Контур_32'
-                        data-name='Контур 32'
-                        d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                        transform='translate(0 -0.001)'
-                      ></path>
-                    </g>
-                  </g>
-                </svg>
+                <Icon
+                  type={TypesIcon.CROSS}
+                  width={px(17)}
+                  height={px(17)}
+                  viewBox={'0 0 17 17'}
+                />
               )}
             </div>
 

@@ -14,7 +14,6 @@ export { SettingsButton } from './settings-button';
 export { Slider } from './slider';
 export { Button } from './button';
 export { Checkbox } from './checkbox';
-export { FavoriteButton } from './favorite-button';
 export { SearchInput } from './search-input';
 export { SearchMenu } from './search-menu';
 export { SearchMenuItem } from './search-menu-item';

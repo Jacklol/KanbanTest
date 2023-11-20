@@ -23,6 +23,8 @@ import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { regexEmail } from './../../constants/Component/index';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
 
 
 export const HomePage = () => {
@@ -332,9 +334,18 @@ export const HomePage = () => {
                     bgColorHover={'#0a84fe'}
                     type='submit'
                     disabled={!isChecked || !isValidEmail || !subscription}
-                    mail
+                    className='flex flex-row '
+                    style={{
+                      gap:px(9.6)
+                    }}
                   >
-                    Подписаться
+                    <Icon
+                      type={TypesIcon.MAILSUBSCRIBE}
+                      width={px(19.393)}
+                      height={px(12.929)}
+                      viewBox={'0 0 19.393 12.929'}
+                    />
+                  Подписаться
                   </Button>
                 </div>
 

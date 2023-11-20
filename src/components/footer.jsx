@@ -9,6 +9,9 @@ import Visa from '../assets/svgs/visa';
 import Mastercard from '../assets/svgs/mastercard';
 import { Paypal } from '../assets/svgs/paypal';
 import Mir from '../assets/svgs/mir';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
 
 export const Footer = () => {
   const projectXOptions = [
@@ -44,21 +47,27 @@ export const Footer = () => {
       element.removeEventListener('wheel', handleScrollFooterPayments);
     };
   }, []);
+  const networkIcons=[
+    {id:1, type:TypesIcon.TELEGRAMWITHOUTBG,width:px(31.15),height:px(24),viewBox:'0 0 31.154 24', href:'https:/t.me'},
+    {id:2, type:TypesIcon.VKONTAKTE,width:px(40.22),height:px(22.97),viewBox:'0 0 40.222 22.97', href:'https:/t.me'},
+    {id:3, type:TypesIcon.YOUTUBE,width:px(22.05),height:px(23.99),viewBox:'0 0 22.05 23.993', href:'https:/t.me'},
+  ]
   return (
     <footer>
       <div className='footer__content'>
         <div className='footer__follow-us'>
           <h2>Подпишитесь на нас</h2>
           <div className='footer__follow-us-links'>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <TelegramSvg />
-            </a>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <VkontakteSvg />
-            </a>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <YoutubeSvg />
-            </a>
+            {networkIcons.map((item)=>(
+              <a href={item.href} target='_blank' rel='noreferrer'>
+                <Icon
+                type={item.type}
+                width={item.width}
+                height={item.height}
+                viewBox={item.viewBox}
+                />
+              </a>
+            ))}
           </div>
         </div>
         <div className='footer__dropdowns'>

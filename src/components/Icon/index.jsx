@@ -73,6 +73,24 @@ import  {ReactComponent as telegram } from './icons/telegram.svg'
 import  {ReactComponent as viber } from './icons/viber.svg'
 import  {ReactComponent as personInCircle } from './icons/person-in-circle.svg'
 import  {ReactComponent as whatsup } from './icons/whatsUp.svg'
+import  {ReactComponent as arrowDown } from './icons/arrow-down.svg'
+import  {ReactComponent as cross } from './icons/cross.svg'
+import  {ReactComponent as mailSubscribe } from './icons/mail-subscripe.svg'
+import  {ReactComponent as star } from './icons/star.svg'
+import  {ReactComponent as seven } from './icons/seven.svg'
+import  {ReactComponent as pensil } from './icons/pensil.svg'
+import  {ReactComponent as lamp } from './icons/lamp.svg'
+import  {ReactComponent as settings } from './icons/settings.svg'
+import  {ReactComponent as dotsMore } from './icons/dots-more.svg'
+import  {ReactComponent as booking } from './icons/booking.svg'
+import  {ReactComponent as vk } from './icons/vkontakte.svg'
+import  {ReactComponent as youtube } from './icons/youtube.svg'
+import  {ReactComponent as telegramWithoutBg} from './icons/telegram-without-bg.svg'
+import  {ReactComponent as dropdown} from './icons/dropdown.svg'
+
+
+
+
 
 
 
@@ -148,7 +166,21 @@ const sprite = {
   [TypesIcon.TELEGRAM]: telegram,
   [TypesIcon.VIBER]:viber,
   [TypesIcon.PERSONINCIRCLE]:personInCircle,
-  [TypesIcon.WHATSUP]:whatsup
+  [TypesIcon.WHATSUP]:whatsup,
+  [TypesIcon.ARROWDOWN]:arrowDown,
+  [TypesIcon.CROSS]:cross,
+[TypesIcon.MAILSUBSCRIBE]:mailSubscribe,
+  [TypesIcon.STAR]:star,
+  [TypesIcon.SEVEN]:seven,
+  [TypesIcon.SETTINGS]:settings,
+  [TypesIcon.PENSIL]:pensil,
+  [TypesIcon.LAMP]:lamp,
+  [TypesIcon.DOTSMORE]:dotsMore,
+  [TypesIcon.BOOKING]:booking,
+  [TypesIcon.VKONTAKTE]:vk,
+  [TypesIcon.YOUTUBE]:youtube,
+  [TypesIcon.TELEGRAMWITHOUTBG]:telegramWithoutBg,
+  [TypesIcon.DROPDOWN]:dropdown
 
 };
 
