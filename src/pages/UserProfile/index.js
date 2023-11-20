@@ -12,7 +12,7 @@ export const UserProfile = () => {
   const navigate = useNavigate();
 
   const profile = useSelector(profileSelector);
-
+  console.log('profile', profile);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -201,16 +201,14 @@ export const UserProfile = () => {
   const handleClose = () => {
     setShow(false);
   };
-
+  console.log(`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`);
+  console.log(process.env.REACT_APP_STATIC_URL);
   return (
     <div className='h-[100vh]'>
       {!show && <Header />}
 
       <div>
-        <DraggableModal
-          show={show}
-          onClose={handleClose}
-        >
+        <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar handleClose={handleClose} profile={profile} />
         </DraggableModal>
       </div>
@@ -220,7 +218,18 @@ export const UserProfile = () => {
           className='  flex flex-col items-center '
           style={{ paddingTop: `${px(29)}` }}
         >
-          <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+          {profile?.profileImage?.url ? (
+            <img
+              style={{
+                width: px(40),
+                height: px(40),
+                borderRadius: px(40),
+              }}
+              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+            />
+          ) : (
+            <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+          )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${profile?.id}`}</h1>
