@@ -22,9 +22,6 @@ export const auth = createReducer({}, (builder) => {
   builder.addCase(clearAuth, () => ({
     auth: false,
   }));
-  builder.addCase(profileAuthCode.fulfilled, (state, { payload }) => ({
-    ...state,
-    isCode:  payload?.data?.authCode,
-  }));
+
 });
 

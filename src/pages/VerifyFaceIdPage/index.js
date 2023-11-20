@@ -1,19 +1,21 @@
 import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { profileAuthCode } from '../../actions/profile';
 import { CustomAlert, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 import { verifyFaceId } from '../../constants/Component';
+import { isCodeSelector } from '../../selectors/auth';
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-
+  const isCode = useSelector(isCodeSelector);
   const [modal, setModal] = useState(false);
   const [toggle, setToggle] = useState(false);
-  const { pathname } = useLocation();
+
 
   const handleNavigate = async ({ patch, deleteCode }) => {
     if (!deleteCode) {
@@ -22,7 +24,9 @@ export const VerifyFaceIdPage = () => {
       try {
         dispatch(
           profileAuthCode({
-            authCode: '',
+            authCode: '1111',
+            codeToken: isCode,
+
           }),
         );
         setModal(true);
