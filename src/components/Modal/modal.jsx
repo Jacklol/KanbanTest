@@ -9,7 +9,7 @@ import { px } from '../../constants/Px';
 import Button from '../button';
 import { Navigate, useNavigate } from 'react-router-dom';
 
-export const Modal = ({ id, onClose, data, path }) => {
+export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
   const modals = useSelector(selectModals);
   const navigate = useNavigate()
 
@@ -42,6 +42,19 @@ export const Modal = ({ id, onClose, data, path }) => {
     dispatch(removeModal(id));
     if(path){
       navigate(`/${path}`)
+    }
+ 
+  }, [dispatch, id, onClose]);
+
+
+  const onSubmit = useCallback(() => {
+    if (onClose) {
+      onClose();
+    }
+
+    dispatch(removeModal(id));
+    if(pathSubmit){
+      navigate(`/${pathSubmit}`)
     }
  
   }, [dispatch, id, onClose]);
@@ -96,7 +109,7 @@ export const Modal = ({ id, onClose, data, path }) => {
               className={`w-full border-solid border-[#dddddd] border-[1px]  flex items-center justify-center cursor-pointer`}
               style={{ padding: ` 0 ${px(15)}` }}
               borderRadius={0}
-              onClick={data?.onClickButtonSubmit}
+              onClick={onSubmit}
             >
               {data?.buttonRightText}
             </Button>
