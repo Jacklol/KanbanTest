@@ -29,9 +29,10 @@ export const AppealsPage = () => {
     setText(e.target.value);
   };
 
-  const onSubmit = () => {
+  const onSubmit = (e) => {
+    e.preventDefault();
     try {
-      dispatch(addAppeal({ text }));
+      dispatch(addAppeal({ department: selectedOption, appealMessage: text }));
     } catch (error) {}
   };
 

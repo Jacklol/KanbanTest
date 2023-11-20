@@ -15,10 +15,11 @@ export const App = () => {
     <Provider store={store}>
     <PersistGate loading={null} persistor={persistor}>
       <BrowserRouter>
-        <Router />      
+        <Router />    
+        <Modals/>  
       </BrowserRouter>
       <ToastContainer />
-      <Modals/>
+
       </PersistGate>
     </Provider>
   );

@@ -7,9 +7,12 @@ import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
 import { px } from '../../constants/Px';
 import Button from '../button';
+import { Navigate, useNavigate } from 'react-router-dom';
 
-export const Modal = ({ id, onClose, data }) => {
+export const Modal = ({ id, onClose, data, path }) => {
   const modals = useSelector(selectModals);
+  const navigate = useNavigate()
+
 
   const ref = useRef(null);
 
@@ -37,6 +40,10 @@ export const Modal = ({ id, onClose, data }) => {
     }
 
     dispatch(removeModal(id));
+    if(path){
+      navigate(`/${path}`)
+    }
+ 
   }, [dispatch, id, onClose]);
 
   return (
