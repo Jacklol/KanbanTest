@@ -24,12 +24,11 @@ import {
   settingsProfilePageTitlesPassport as titlesPassport,
   settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
   settingsProfilePageTitlesSport as titlesSport,
-
   settingsProfilePageValuesOthers as valuesOthers,
   settingsProfilePageValuesPassport as valuesPassport,
   settingsProfilePageValuesPersonalInfo as valuesPersonalInfo,
   settingsProfilePageValuesSport as valuesSport,
-  settingsProfilePageValusRecomendation as valusRecomendation
+  settingsProfilePageValusRecomendation as valusRecomendation,
 } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
@@ -39,7 +38,7 @@ export const SettingsProfilePage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
-  
+
   const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
     name: profile?.name,
     surname: profile?.surname,
@@ -52,8 +51,7 @@ export const SettingsProfilePage = () => {
     passportNumber: profile?.passportDetails?.passportNumber,
     issuedBy: profile?.passportDetails?.issuedBy,
     issueDate: profile?.passportDetails?.issueDate,
-    divisionCode:profile?.passportDetails?.divisionCode,
-    
+    divisionCode: profile?.passportDetails?.divisionCode,
   });
 
   const [inputRecomendation, setInputRecomendation] = useState({
@@ -62,14 +60,12 @@ export const SettingsProfilePage = () => {
   });
   const [inputSport, setInputSport] = useState(valuesSport);
   const [inputOthers, setInputOthers] = useState(valuesOthers);
-  const [inputNetwork,setInputNetwork] = useState({
+  const [inputNetwork, setInputNetwork] = useState({
     telegramLink: profile?.socials?.telegramLink,
     viberLink: profile?.socials?.viberLink,
     whatsupLink: profile?.socials?.whatsupLink,
-  })
-  console.log('inputNetwork', inputNetwork)
-
-
+  });
+  console.log('inputNetwork', inputNetwork);
 
   const onSubmitProfile = async () => {
     try {
@@ -91,30 +87,30 @@ export const SettingsProfilePage = () => {
           divisionCode: inputsPassport?.divisionCode,
         }),
       );
-      await dispatch(addRecommendation({recommendedId: 1}))
-      await dispatch(addRecommendation({recommendedId: 2}))
+      await dispatch(addRecommendation({ recommendedId: 1 }));
+      await dispatch(addRecommendation({ recommendedId: 2 }));
       await dispatch(
         profileSocials({
           telegramLink: inputNetwork?.telegramLink,
           whatsappLink: inputNetwork?.whatsupLink,
-          viberLink: inputNetwork?.viberLink,      
+          viberLink: inputNetwork?.viberLink,
         }),
       );
-      await dispatch(getProfile())
+      await dispatch(getProfile());
     } catch (error) {}
   };
-
-
 
   const navigateChangeEmail = () => {
     navigate('/add-email');
   };
 
-
-
   return (
-
-    <Main title='Личная информация' navigatePatch='/user-profile' light backSubmit={onSubmitProfile} >
+    <Main
+      title='Личная информация'
+      navigatePatch='/user-profile'
+      light
+      backSubmit={onSubmitProfile}
+    >
       <p
         style={{
           fontSize: px(15),
@@ -130,7 +126,7 @@ export const SettingsProfilePage = () => {
           setValues={setInputsPersonalInfo}
           placeholders={placeholdersPersonalInfo}
           titles={titlesPersonalInfo}
-          valuesObj={valuesPersonalInfo}
+          valuesObj={inputsPersonalInfo}
           isMarginBottom
           values={inputsPersonalInfo}
           navigateChangeEmail={navigateChangeEmail}
@@ -377,9 +373,11 @@ export const SettingsProfilePage = () => {
         />
 
         <div className='flex flex-row'>
-          <div  style={{
-            width:px(255)
-          }}>
+          <div
+            style={{
+              width: px(255),
+            }}
+          >
             <SettingProfileInfo
               setValues={setInputNetwork}
               values={inputNetwork}
@@ -388,32 +386,39 @@ export const SettingsProfilePage = () => {
               isMarginBottom
               placeholders={placeholderNetwork}
             />
-
           </div>
-          <div className='flex flex-column  justify-center' style={{
-            gap:px(53)
-          }}>
-            {['whatsappLink','telegramLink','viberLink'].map((item)=>(
-                <div className={`${inputNetwork[item]!=''?'bg-[#0a84fe]':'bg-white border-solid border-[1px] border-[#000]'}`} style={{
-                  width:px(17),
-                  height:px(17),
-                  marginLeft:px(10)
-                }}></div>
-              )
-            )}
+          <div
+            className='flex flex-column  justify-center'
+            style={{
+              gap: px(53),
+            }}
+          >
+            {['whatsappLink', 'telegramLink', 'viberLink'].map((item) => (
+              <div
+                className={`${
+                  inputNetwork[item] != ''
+                    ? 'bg-[#0a84fe]'
+                    : 'bg-white border-solid border-[1px] border-[#000]'
+                }`}
+                style={{
+                  width: px(17),
+                  height: px(17),
+                  marginLeft: px(10),
+                }}
+              ></div>
+            ))}
           </div>
         </div>
-
       </div>
-      <div style={{
-        marginRight:px(-15),
-        marginLeft:px(-15),
-        marginTop:px(58),
-      }}>
-        <Footer/>
+      <div
+        style={{
+          marginRight: px(-15),
+          marginLeft: px(-15),
+          marginTop: px(58),
+        }}
+      >
+        <Footer />
       </div>
-
     </Main>
-
   );
 };
