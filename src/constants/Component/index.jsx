@@ -349,6 +349,7 @@ export const settingsProfilePageTitlesPersonalInfo = [
   'Страна',
   'Город',
 ];
+
 export const settingsProfilePageTitlesPassport = [
   'Серия и номер',
   'Кем выдан',

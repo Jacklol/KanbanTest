@@ -13,7 +13,7 @@ export const UserProfile = () => {
   const navigate = useNavigate();
 
   const profile = useSelector(profileSelector);
-  console.log('profile', profile);
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -220,15 +220,14 @@ export const UserProfile = () => {
   const handleClose = () => {
     setShow(false);
   };
-  console.log(`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`);
-  console.log(process.env.REACT_APP_STATIC_URL);
+
   return (
     <div className='h-[100vh]'>
       {!show && <Header />}
 
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar handleClose={handleClose} profile={profile} />
+          <StyledAvatar handleClose={handleClose} />
         </DraggableModal>
       </div>
       <main>

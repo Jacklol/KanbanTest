@@ -68,7 +68,6 @@ export const SettingsProfilePage = () => {
     viberLink: profile?.socials?.viberLink,
     whatsupLink: profile?.socials?.whatsupLink,
   });
-  console.log('inputNetwork', inputNetwork);
 
   const onSubmitProfile = async () => {
     try {
