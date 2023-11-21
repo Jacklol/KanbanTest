@@ -331,14 +331,6 @@ export const timeDate = {
   ],
 };
 
-export const settingsProfilePageValuesNetwork = {
-  whatsappLink:'',
-  telegramLink:'',
-  viberLink:'https://www.viber.c',
-
-};
-
-
 
 
 export const settingsProfilePageValuesPersonalInfo = {
@@ -349,8 +341,6 @@ export const settingsProfilePageValuesPersonalInfo = {
   country: 'Беларусь',
   town: 'Минск',
 };
-
-
 
 export const settingsProfilePageValuesPassport = {
   passportNumber: '',
@@ -375,12 +365,7 @@ export const settingsProfilePageValuesOthers = {
   number: '',
 };
 
-export const settingsProfilePageTitlesNetwork = [
-  'WhatsUp',
-  'Telegram',
-  'Viber'
-
-];
+export const settingsProfilePageTitlesNetwork = ['WhatsUp', 'Telegram', 'Viber'];
 
 export const settingsProfilePageTitlesPersonalInfo = [
   'Имя',
@@ -390,7 +375,12 @@ export const settingsProfilePageTitlesPersonalInfo = [
   'Страна',
   'Город',
 ];
-export const settingsProfilePageTitlesPassport = ['Серия и номер', 'Кем выдан', 'Дата выдачи', 'Код подразделения'];
+export const settingsProfilePageTitlesPassport = [
+  'Серия и номер',
+  'Кем выдан',
+  'Дата выдачи',
+  'Код подразделения',
+];
 
 export const settingsProfilePageTitlesSport = ['Спортивная команда', 'Спортивный клуб'];
 
@@ -400,7 +390,12 @@ export const settingsProfilePageTitleOthers = [
   'Дата регистрации',
   'Номер личного кабинета',
 ];
-export const settingsProfilePagePlaceholderPassport = ['XX XX XXXXXX', 'Подразделение...', '00.00.0000', 'XXX-XXX'];
+export const settingsProfilePagePlaceholderPassport = [
+  'XX XX XXXXXX',
+  'Подразделение...',
+  '00.00.0000',
+  'XXX-XXX',
+];
 export const settingsProfilePagePlaceholdersPersonalInfo = [
   'Введите имя…',
   'Введите фамилию…',
@@ -409,6 +404,11 @@ export const settingsProfilePagePlaceholdersPersonalInfo = [
   'Страна проживания',
   'Город проживания',
 ];
-export const settingsProfilePagePlaceholderOthers = ['XX XX XXXXXX', 'OOOOOOO...', '04.06.2021', 'ID 87548475'];
+export const settingsProfilePagePlaceholderOthers = [
+  'XX XX XXXXXX',
+  'OOOOOOO...',
+  '04.06.2021',
+  'ID 87548475',
+];
 
 export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];

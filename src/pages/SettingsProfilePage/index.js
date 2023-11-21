@@ -24,7 +24,7 @@ import {
   settingsProfilePageTitlesPassport as titlesPassport,
   settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
   settingsProfilePageTitlesSport as titlesSport,
-  settingsProfilePageValuesNetwork as valuesNetwork,
+
   settingsProfilePageValuesOthers as valuesOthers,
   settingsProfilePageValuesPassport as valuesPassport,
   settingsProfilePageValuesPersonalInfo as valuesPersonalInfo,
@@ -62,7 +62,12 @@ export const SettingsProfilePage = () => {
   });
   const [inputSport, setInputSport] = useState(valuesSport);
   const [inputOthers, setInputOthers] = useState(valuesOthers);
-  const [inputNetwork,setInputNetwork] = useState(valuesNetwork)
+  const [inputNetwork,setInputNetwork] = useState({
+    telegramLink: profile?.socials?.telegramLink,
+    viberLink: profile?.socials?.viberLink,
+    whatsupLink: profile?.socials?.whatsupLink,
+  })
+  console.log('inputNetwork', inputNetwork)
 
 
 
@@ -90,9 +95,9 @@ export const SettingsProfilePage = () => {
       await dispatch(addRecommendation({recommendedId: 2}))
       await dispatch(
         profileSocials({
-          telegramLink: inputsPassport?.passportNumber,
-          whatsappLink: inputsPassport?.issuedBy,
-          viberLink: inputsPassport?.issueDate,      
+          telegramLink: inputNetwork?.telegramLink,
+          whatsappLink: inputNetwork?.whatsupLink,
+          viberLink: inputNetwork?.viberLink,      
         }),
       );
       await dispatch(getProfile())
@@ -301,7 +306,7 @@ export const SettingsProfilePage = () => {
           isSettingsProfilePage
           setValues={setInputRecomendation}
           onePlaceholder={'Введите ID кабинета'}
-          valuesObj={valusRecomendation}
+          valuesObj={inputRecomendation}
           values={inputRecomendation}
           isMarginBottom
         />
@@ -378,7 +383,7 @@ export const SettingsProfilePage = () => {
             <SettingProfileInfo
               setValues={setInputNetwork}
               values={inputNetwork}
-              valuesObj={valuesNetwork}
+              valuesObj={inputNetwork}
               titles={titlesNetwork}
               isMarginBottom
               placeholders={placeholderNetwork}

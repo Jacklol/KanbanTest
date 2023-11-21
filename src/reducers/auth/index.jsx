@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { authCodeUpdate, loginEnd, logout, verify } from '../../actions/auth/thunks';
+import { authCodeDelete, authCodeUpdate, loginEnd, logout, verify } from '../../actions/auth/thunks';
 import { clearAuth } from '../../actions/auth/clear-auth';
 
 export const auth = createReducer({}, (builder) => {
@@ -12,6 +12,10 @@ export const auth = createReducer({}, (builder) => {
   builder.addCase(authCodeUpdate.fulfilled, (state, { payload }) => ({
     ...state,
     isCode: payload?.data?.isCode,
+  }));
+  builder.addCase(authCodeDelete.fulfilled, (state, { payload }) => ({
+    ...state,
+    isCode: false,
   }));
   builder.addCase(verify.fulfilled, (state, { payload }) => ({
     ...state,

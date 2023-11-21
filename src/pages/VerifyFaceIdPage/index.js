@@ -7,6 +7,7 @@ import { CustomAlert, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 import { verifyFaceId } from '../../constants/Component';
 import { isCodeSelector } from '../../selectors/auth';
+import { authCodeDelete } from '../../actions/auth';
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
@@ -16,19 +17,12 @@ export const VerifyFaceIdPage = () => {
   const [modal, setModal] = useState(false);
   const [toggle, setToggle] = useState(false);
 
-
   const handleNavigate = async ({ patch, deleteCode }) => {
     if (!deleteCode) {
       navigate(`/${patch}`);
     } else {
       try {
-      /*   dispatch(
-          profileAuthCode({
-            authCode: '1111',
-            codeToken: isCode,
-
-          }),
-        ); */
+        dispatch(authCodeDelete());
         setModal(true);
       } catch (error) {}
     }
