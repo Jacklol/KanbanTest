@@ -8,12 +8,29 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '../../assets/images/slider/1.png';
-import { Checkbox, Main, RoundedButton, Slider } from '../../components';
+import { Footer, Main, RoundedButton, Slider } from '../../components';
 import { Icon } from '../../components/Icon';
 import SettingProfileAddPhoto from '../../components/setting-profile-add-photo';
 import SettingProfileInfo from '../../components/setting-profile-info';
 import SettingProfileTitles from '../../components/setting-profile-titles';
-import { settingsProfilePagePlaceholderOthers as placeholderOthers, settingsProfilePagePlaceholderPassport as placeholderPassport, settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo, settingsProfilePageTitleOthers as titleOthers, settingsProfilePageTitlesPassport as titlesPassport, settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo, settingsProfilePageTitlesSport as titlesSport, settingsProfilePageValuesOthers as valuesOthers, settingsProfilePageValuesPassport as valuesPassport, settingsProfilePageValuesPersonalInfo as valuesPersonalInfo, settingsProfilePageValuesSport as valuesSport, settingsProfilePageValusRecomendation as valusRecomendation } from '../../constants/Component/index';
+import {
+  settingsProfilePagePlaceholderNetwork as placeholderNetwork,
+  settingsProfilePageTitlesNetwork as titlesNetwork,
+  settingsProfilePageValuesNetwork as valuesNetwork,
+  settingsProfilePagePlaceholderOthers as placeholderOthers,
+  settingsProfilePagePlaceholderPassport as placeholderPassport,
+  settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo,
+  settingsProfilePageTitleOthers as titleOthers,
+  settingsProfilePageTitlesPassport as titlesPassport,
+  settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
+  settingsProfilePageTitlesSport as titlesSport,
+  settingsProfilePageValuesOthers as valuesOthers,
+  settingsProfilePageValuesPassport as valuesPassport,
+  settingsProfilePageValuesPersonalInfo as valuesPersonalInfo,
+  settingsProfilePageValuesSport as valuesSport,
+  settingsProfilePageValusRecomendation as valusRecomendation,
+  settingsProfilePageValuesNetwork,
+} from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -35,24 +52,9 @@ export const SettingsProfilePage = () => {
   const [inputRecomendation, setInputRecomendation] = useState(valusRecomendation);
   const [inputSport, setInputSport] = useState(valuesSport);
   const [inputOthers, setInputOthers] = useState(valuesOthers);
+  const [inputNetwork,setInputNetwork] = useState(valuesNetwork)
 
-  const networkIcons = [
-    {
-      id: 1,
-      type: TypesIcon.WHATSUP,
-      width: px(50),
-      height: px(49.94),
-      viewBox: '0 0 49.996 49.938',
-    },
-    { id: 2, type: TypesIcon.TELEGRAM, width: px(50), height: px(50), viewBox: '0 0 50 50' },
-    {
-      id: 3,
-      type: TypesIcon.VIBER,
-      width: px(50),
-      height: px(53.98),
-      viewBox: '0 0 50.003 53.981',
-    },
-  ];
+
 
   const onSubmitProfile = async () => {
     try {
@@ -93,7 +95,8 @@ export const SettingsProfilePage = () => {
 
 
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile' light backSubmit={onSubmitProfile}>
+
+    <Main title='Личная информация' navigatePatch='/user-profile' light backSubmit={onSubmitProfile} >
       <p
         style={{
           fontSize: px(15),
@@ -346,7 +349,7 @@ export const SettingsProfilePage = () => {
 
         <SettingProfileTitles
           gap={px(16.4)}
-          bottom={px(27)}
+          bottom={px(11)}
           top={px(17)}
           iconType={TypesIcon.MAIL}
           iconViewBox={'0 0 31.611 22.227'}
@@ -354,53 +357,45 @@ export const SettingsProfilePage = () => {
           iconHeight={px(22.23)}
           title={'Ваша соц. сеть'}
         />
-        <div
-          className='flex flex-row justify-center items-center'
-          style={{
-            gap: px(30),
-          }}
-        >
-          {networkIcons.map((icon) => (
-            <RoundedButton>
-              <Icon
-                type={icon.type}
-                viewBox={icon.viewBox}
-                width={icon.width}
-                height={icon.height}
-              />
-            </RoundedButton>
-          ))}
-        </div>
+
         <div className='flex flex-row'>
-          <div
-            style={{
-              paddingLeft: px(49),
-              paddingTop: px(14),
-              paddingRight: px(40),
-            }}
-          >
-            <Checkbox />
-          </div>
+          <div  style={{
+            width:px(255)
+          }}>
+            <SettingProfileInfo
+              setValues={setInputNetwork}
+              values={inputNetwork}
+              valuesObj={valuesNetwork}
+              titles={titlesNetwork}
+              isMarginBottom
+              placeholders={placeholderNetwork}
+            />
 
-          <div
-            style={{
-              paddingTop: px(14),
-              paddingRight: px(38),
-            }}
-          >
-            <Checkbox />
           </div>
-
-          <div
-            style={{
-              paddingTop: px(12),
-              paddingRight: px(40),
-            }}
-          >
-            <Checkbox />
+          <div className='flex flex-column  justify-center' style={{
+            gap:px(53)
+          }}>
+            {['whatsappLink','telegramLink','viberLink'].map((item)=>(
+                <div className={`${inputNetwork[item]!=''?'bg-[#0a84fe]':'bg-white border-solid border-[1px] border-[#000]'}`} style={{
+                  width:px(17),
+                  height:px(17),
+                  marginLeft:px(10)
+                }}></div>
+              )
+            )}
           </div>
         </div>
+
       </div>
+      <div style={{
+        marginRight:px(-15),
+        marginLeft:px(-15),
+        marginTop:px(58),
+      }}>
+        <Footer/>
+      </div>
+
     </Main>
+
   );
 };
