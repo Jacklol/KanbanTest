@@ -338,9 +338,6 @@ export const settingsProfilePageValuesNetwork = {
 
 };
 
-
-
-
 export const settingsProfilePageValuesPersonalInfo = {
   name: '',
   surname: 'Прушак',
