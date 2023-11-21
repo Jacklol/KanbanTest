@@ -7,6 +7,8 @@ export const getProfile = async () => {
     method: 'GET',
   });
 
+
+
   return response;
 };
 
