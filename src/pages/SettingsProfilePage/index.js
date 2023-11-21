@@ -39,7 +39,6 @@ export const SettingsProfilePage = () => {
     divisionCode:profile?.passportDetails?.divisionCode,
     
   });
-  console.log('inputsPassport', inputsPassport)
 
   const [inputRecomendation, setInputRecomendation] = useState({
     recommendedId: profile?.recommends?.[0]?.id || '',
