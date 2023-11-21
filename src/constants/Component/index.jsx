@@ -349,8 +349,8 @@ export const settingsProfilePageValuesPassport = {
 };
 
 export const settingsProfilePageValusRecomendation = {
-  ID1: '',
-  ID2: '',
+  recommendedId: '',
+  recommendedId2: '',
 };
 
 export const settingsProfilePageValuesSport = {

@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { clearProfile,getProfile, profileAvatar, updateProfile } from '../../actions/profile';
+import { clearProfile, getProfile, profileAvatar, updateProfile } from '../../actions/profile';
 
 
 

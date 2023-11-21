@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { profilePassport, profileSocials, updateProfile } from '../../actions/profile';
+import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -17,6 +17,7 @@ import { settingsProfilePagePlaceholderOthers as placeholderOthers, settingsProf
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { addRecommendation } from '../../actions/recommendation/thunks';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
@@ -31,8 +32,19 @@ export const SettingsProfilePage = () => {
     country: profile?.country,
     town: profile?.town,
   });
-  const [inputsPassport, setInputsPassport] = useState(valuesPassport);
-  const [inputRecomendation, setInputRecomendation] = useState(valusRecomendation);
+  const [inputsPassport, setInputsPassport] = useState({
+    passportNumber: profile?.passportDetails?.passportNumber,
+    issuedBy: profile?.passportDetails?.issuedBy,
+    issueDate: profile?.passportDetails?.issueDate,
+    divisionCode:profile?.passportDetails?.divisionCode,
+    
+  });
+  console.log('inputsPassport', inputsPassport)
+
+  const [inputRecomendation, setInputRecomendation] = useState({
+    recommendedId: profile?.recommends?.[0]?.id || '',
+    recommendedId2: profile?.recommends?.[0]?.id || '',
+  });
   const [inputSport, setInputSport] = useState(valuesSport);
   const [inputOthers, setInputOthers] = useState(valuesOthers);
 
@@ -74,6 +86,8 @@ export const SettingsProfilePage = () => {
           divisionCode: inputsPassport?.divisionCode,
         }),
       );
+      await dispatch(addRecommendation({recommendedId: 1}))
+      await dispatch(addRecommendation({recommendedId: 2}))
       await dispatch(
         profileSocials({
           telegramLink: inputsPassport?.passportNumber,
@@ -81,6 +95,7 @@ export const SettingsProfilePage = () => {
           viberLink: inputsPassport?.issueDate,      
         }),
       );
+      await dispatch(getProfile())
     } catch (error) {}
   };
 
