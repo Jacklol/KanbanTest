@@ -6,7 +6,7 @@ export const addAchievement = async (data) => {
     headers: {
       'Content-Type': 'multipart/form-data;',
     },
-    method: 'PUT',
+    method: 'PATCH',
     data,
   });
 

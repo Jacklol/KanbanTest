@@ -2,7 +2,18 @@ import React from 'react';
 import { px } from '../constants/Px';
 import StyledInput from './styled-input';
 
-export const SettingProfileInfo = ({isBigMarginBottom,isSettingsProfilePage, onePlaceholder,valuesObj, titles,placeholders, values,setValues,isMarginBottom,navigateChangeEmail} ) => {
+export const SettingProfileInfo = ({
+  isBigMarginBottom,
+  isSettingsProfilePage,
+  onePlaceholder,
+  valuesObj,
+  titles,
+  placeholders,
+  values,
+  setValues,
+  isMarginBottom,
+  navigateChangeEmail,
+}) => {
   const valuesEntries = Object.entries(valuesObj);
 
   const handleInputChange = (key, value) => {
@@ -23,15 +34,16 @@ export const SettingProfileInfo = ({isBigMarginBottom,isSettingsProfilePage, one
           return (
             <StyledInput
               key={key}
-              title={titles?titles[index]:null}
+              title={titles ? titles[index] : null}
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
-              isBigMarginBottom={isBigMarginBottom && index===1?isBigMarginBottom:null}
-              placeholder={onePlaceholder ? onePlaceholder:placeholders[index]}
+              isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
+              placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
               value={values[key] || ''}
               onChange={(e) => handleInputChange(key, e.target.value)}
               isMarginBottom={isMarginBottom}
               isSettingsProfilePage={isSettingsProfilePage}
               textOpacity={50}
+              disabled={placeholders?.[index] === 'Введите телефон…'}
               placeholderOpacity={50}
             />
           );

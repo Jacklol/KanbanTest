@@ -332,32 +332,6 @@ export const timeDate = {
 };
 
 
-
-export const settingsProfilePageValuesPersonalInfo = {
-  name: '',
-  surname: 'Прушак',
-  phone: '+375292222273',
-  email: 'ogmprushak@mail.ru',
-  country: 'Беларусь',
-  town: 'Минск',
-};
-
-export const settingsProfilePageValuesPassport = {
-  passportNumber: '',
-  issuedBy: '',
-  issueDate: '',
-  divisionCode: '',
-};
-
-export const settingsProfilePageValusRecomendation = {
-  recommendedId: '',
-  recommendedId2: '',
-};
-
-export const settingsProfilePageValuesSport = {
-  team: '',
-  club: '',
-};
 export const settingsProfilePageValuesOthers = {
   other1: '',
   other2: '',

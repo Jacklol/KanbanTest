@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
-import { addRecommendation } from '../../actions/recommendation/thunks';
+import { addRecommendation } from '../../actions/recommendation';
+import { addAchievement } from '../../actions/achievement';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -25,14 +26,12 @@ import {
   settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
   settingsProfilePageTitlesSport as titlesSport,
   settingsProfilePageValuesOthers as valuesOthers,
-  settingsProfilePageValuesPassport as valuesPassport,
-  settingsProfilePageValuesPersonalInfo as valuesPersonalInfo,
-  settingsProfilePageValuesSport as valuesSport,
-  settingsProfilePageValusRecomendation as valusRecomendation,
+
 } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
@@ -58,7 +57,11 @@ export const SettingsProfilePage = () => {
     recommendedId: profile?.recommends?.[0]?.id || '',
     recommendedId2: profile?.recommends?.[0]?.id || '',
   });
-  const [inputSport, setInputSport] = useState(valuesSport);
+  const [inputSport, setInputSport] = useState({
+    club: profile?.sportAchivments?.club,
+    team: profile?.sportAchivments?.team,
+
+  });
   const [inputOthers, setInputOthers] = useState(valuesOthers);
   const [inputNetwork, setInputNetwork] = useState({
     telegramLink: profile?.socials?.telegramLink,
@@ -94,6 +97,13 @@ export const SettingsProfilePage = () => {
           telegramLink: inputNetwork?.telegramLink,
           whatsappLink: inputNetwork?.whatsupLink,
           viberLink: inputNetwork?.viberLink,
+        }),
+      );
+      await dispatch(
+        addAchievement({
+          club: inputSport?.club,
+          team: inputSport?.team,
+          image: inputSport?.image,
         }),
       );
       await dispatch(getProfile());
@@ -164,7 +174,7 @@ export const SettingsProfilePage = () => {
           setValues={setInputsPassport}
           titles={titlesPassport}
           values={inputsPassport}
-          valuesObj={valuesPassport}
+          valuesObj={inputsPassport}
           isMarginBottom
           placeholders={placeholderPassport}
         />
@@ -322,7 +332,7 @@ export const SettingsProfilePage = () => {
           values={inputSport}
           isMarginBottom
           titles={titlesSport}
-          valuesObj={valuesSport}
+          valuesObj={inputSport}
           onePlaceholder={'Название или ссылка'}
         />
 
