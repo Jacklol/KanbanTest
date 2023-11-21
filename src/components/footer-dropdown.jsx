@@ -1,5 +1,8 @@
 import React, { useState } from "react"
 import { FooterDropdownSvg } from "../assets/svgs/footer-dropdown"
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
 
 export const FooterDropdown = ({ options, label }) => {
     const [isOpen, setIsOpen] = useState(false)
@@ -13,7 +16,15 @@ export const FooterDropdown = ({ options, label }) => {
                 onClick={() => setIsOpen(!isOpen)}
             >
                 {label && <h3>{label}</h3>}
-                <FooterDropdownSvg />
+              <div  className='footer-dropdown-svg'>
+                <Icon
+                  type={TypesIcon.DROPDOWN}
+                  width={px(12)}
+                  height={px(7)}
+                  viewBox={'0 0 12 7'}
+                />
+              </div>
+
             </div>
             {isOpen && (
                 <ul className='dropdown-options'>

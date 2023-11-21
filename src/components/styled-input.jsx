@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
 
-export const StyledInput = ({ isBigMarginBottom,title, value, onChange, placeholder, isMarginBottom, navigate,opacityBlockAccountPage,isSettingsProfilePage }) => {
+export const StyledInput = ({ isBigMarginBottom,title, value, onChange, placeholder, isMarginBottom, navigate,isSettingsProfilePage,
+                            textOpacity,placeholderOpacity}) => {
   const [isFocus, setIsFocus] = useState(false);
 
   const onFocus = () => setIsFocus(true);
@@ -20,7 +21,7 @@ export const StyledInput = ({ isBigMarginBottom,title, value, onChange, placehol
       onClick={navigate}
     >
       { !isSettingsProfilePage && <p
-      className={`text-black font-normal ${opacityBlockAccountPage?'opacity-50' :'opacity-30'}`}
+      className={`text-black font-normal  ${textOpacity?`opacity-${textOpacity}`:'opacity-30'}`}
       style={{
         lineHeight: `${px(26)}`,
         fontSize: `${px(20)}`,
@@ -37,7 +38,7 @@ export const StyledInput = ({ isBigMarginBottom,title, value, onChange, placehol
           fontSize: `${px(20)}`,      
           height: `${px(26)}`,
         }}
-        className={`focus:outline-0 font-normal placeholder:text-black ${opacityBlockAccountPage?'placeholder:opacity-50':'placeholder:opacity-30'} min-w-full`}
+        className={`focus:outline-0 font-normal placeholder:text-black ${placeholderOpacity?`placeholder:opacity-${placeholderOpacity}`:'placeholder:opacity-30'} min-w-full`}
         placeholder={placeholder}
         onFocus={onFocus}
         onBlur={onBlur}

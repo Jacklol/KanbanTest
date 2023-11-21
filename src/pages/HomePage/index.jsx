@@ -23,6 +23,8 @@ import EventsCards from '../../components/events-cards';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { regexEmail } from './../../constants/Component/index';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
 
 
 export const HomePage = () => {
@@ -212,8 +214,11 @@ export const HomePage = () => {
               <div
                 style={{
                   marginBottom: px(10),
+                  marginRight: px(0),
+                  marginLeft:px(-5)
+
                 }}
-                className='row'
+                className='row '
               >
                 <div className='col '>
                   <ImageBlock src={icecreamImage} />
@@ -233,8 +238,9 @@ export const HomePage = () => {
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
+
             }}
-            className='bg-green'
+            className='bg-green '
           >
             <div className='container'>
               <h2
@@ -279,17 +285,20 @@ export const HomePage = () => {
           </section>
           <section
             style={{
-              paddingTop: px(15),
+              paddingTop: px(10),
               paddingBottom: px(20),
+
             }}
             className='bg-green'
           >
-            <div className='container'>
+            <div className='container ' >
               <p
                 style={{
                   marginBottom: px(10),
+                  fontSize:px(20),
+                  lineHeight:px(25)
                 }}
-                className='text-center'
+                className='text-center font-normal'
               >
                 <strong>
                   Подпишитесь на нашу
@@ -297,7 +306,10 @@ export const HomePage = () => {
                   рассылку
                 </strong>
               </p>
-              <p className='text-center'>
+              <p className='text-center font-light' style={{
+                fontSize:px(20),
+                lineHeight:px(25)
+              }}>
                 Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
@@ -332,9 +344,18 @@ export const HomePage = () => {
                     bgColorHover={'#0a84fe'}
                     type='submit'
                     disabled={!isChecked || !isValidEmail || !subscription}
-                    mail
+                    className='flex flex-row '
+                    style={{
+                      gap:px(9.6)
+                    }}
                   >
-                    Подписаться
+                    <Icon
+                      type={TypesIcon.MAILSUBSCRIBE}
+                      width={px(19.393)}
+                      height={px(12.929)}
+                      viewBox={'0 0 19.393 12.929'}
+                    />
+                  Подписаться
                   </Button>
                 </div>
 

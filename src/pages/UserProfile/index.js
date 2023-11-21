@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Footer, Header, StyledAvatar } from '../../components';
 import { Icon } from '../../components/Icon';
 import Banner from '../../components/banner';
 import DraggableModal from '../../components/draggable-modal';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
+import ad2Image from '../../assets/images/ad-2.png';
 
 export const UserProfile = () => {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ export const UserProfile = () => {
       height: 25.56,
       viewBox: '0 0 22.466 25.561',
       link: 'face-id',
+      bottom:px(25)
     },
     {
       id: 1,
@@ -37,6 +39,7 @@ export const UserProfile = () => {
       height: 25.56,
       viewBox: '0 0 22.466 25.561',
       link: 'settings-profile',
+      bottom:px(25)
     },
     {
       id: 2,
@@ -46,6 +49,7 @@ export const UserProfile = () => {
       height: 30.07,
       viewBox: '0 0 26.128 30.074',
       link: 'verify-face-id',
+      bottom:px(20.9)
     },
     {
       id: 3,
@@ -55,6 +59,7 @@ export const UserProfile = () => {
       height: 27.56,
       viewBox: '0 0 22.968 27.562',
       link: 'notification',
+      bottom:px(23.2)
     },
     {
       id: 4,
@@ -64,6 +69,7 @@ export const UserProfile = () => {
       height: 28.47,
       viewBox: '0 0 28.474 28.474',
       link: 'account-control',
+      bottom:px(22.3)
     },
     {
       id: 5,
@@ -73,6 +79,7 @@ export const UserProfile = () => {
       height: 23.08,
       viewBox: '0 0 29.117 23.077',
       link: 'add-card',
+      bottom:px(23.9)
     },
     {
       id: 6,
@@ -82,6 +89,7 @@ export const UserProfile = () => {
       height: 28.74,
       viewBox: '0 0 27.58 29.737',
       link: 'finance',
+      bottom:px(25)
     },
     {
       id: 7,
@@ -91,6 +99,7 @@ export const UserProfile = () => {
       height: 27.15,
       viewBox: '0 0 27.145 27.145',
       link: 'user-profile',
+      bottom:px(22.9)
     },
     {
       id: 8,
@@ -100,6 +109,7 @@ export const UserProfile = () => {
       height: 25.83,
       viewBox: '0 0 25.827 25.827',
       link: 'user-profile',
+      bottom:px(23.6)
     },
     {
       id: 9,
@@ -109,6 +119,7 @@ export const UserProfile = () => {
       height: 19.17,
       viewBox: '0 0 27.41 19.172',
       link: 'user-profile',
+      bottom:px(25)
     },
     {
       id: 10,
@@ -118,6 +129,7 @@ export const UserProfile = () => {
       height: 23.19,
       viewBox: '0 0 23.188 23.188',
       link: 'user-profile',
+      bottom:px(25)
     },
     {
       id: 11,
@@ -127,6 +139,7 @@ export const UserProfile = () => {
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
       link: 'user-profile',
+      bottom:px(23.8)
     },
     {
       id: 12,
@@ -136,6 +149,7 @@ export const UserProfile = () => {
       height: 25.42,
       viewBox: '0 0 24.964 25.423',
       link: 'appeals',
+      bottom:px(23.8)
     },
     {
       id: 13,
@@ -145,6 +159,7 @@ export const UserProfile = () => {
       height: 27.37,
       viewBox: '0 0 27.269 27.372',
       link: 'user-profile',
+      bottom:px(22.8)
     },
     {
       id: 14,
@@ -154,6 +169,7 @@ export const UserProfile = () => {
       height: 23.53,
       viewBox: '0 0 25.683 23.53',
       link: 'mobile',
+      bottom:px(25)
     },
     {
       id: 15,
@@ -163,6 +179,7 @@ export const UserProfile = () => {
       height: 28,
       viewBox: '0 0 21 28',
       link: 'block-account',
+      bottom:px(23)
     },
     {
       id: 16,
@@ -172,6 +189,7 @@ export const UserProfile = () => {
       height: 26.08,
       viewBox: '0 0 30.48 27.582',
       link: 'translation-office',
+      bottom:px(25)
     },
     {
       id: 17,
@@ -181,6 +199,7 @@ export const UserProfile = () => {
       height: 25.23,
       viewBox: '0 0 20.5 25.231',
       link: 'delete-account',
+      bottom:px(25)
     },
   ];
 
@@ -240,15 +259,15 @@ export const UserProfile = () => {
             paddingTop: `${px(10)}`,
             paddingLeft: `${px(17)}`,
             paddingRight: `${px(13)}`,
-            paddingBottom: px(35),
+            paddingBottom: px(10),
           }}
         >
           {MenuOptions?.map((item) => (
             <div
-              className='flex flex-row items-center border-b-solid border-b-[1px] border-b-black'
+              className={`flex flex-row items-center ${item.id==MenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
               style={{
                 paddingTop: `${px(19)}`,
-                paddingBottom: `${px(25)}`,
+                paddingBottom: item.bottom,
               }}
               key={item.id}
               onClick={() => navigeRoute(item?.link)}
@@ -268,7 +287,7 @@ export const UserProfile = () => {
                 </div>
               )}
               <h1
-                className='font-normal'
+                className='font-normal '
                 style={{
                   fontSize: `${px(20)}`,
                   lineHeight: `${px(26)}`,
@@ -289,18 +308,18 @@ export const UserProfile = () => {
             style={{
               fontSize: `${px(32)}`,
               lineHeight: `${px(43)}`,
-              paddingTop: `${px(22)}`,
+              paddingTop: `${px(20)}`,
             }}
           >
             Добавить кабинет
           </div>
-          <p style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
+          <p className='font-normal' style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
             Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
           </p>
         </div>
         <div
           style={{
-            paddingBottom: px(16),
+            paddingBottom: px(10),
           }}
         >
           <div
@@ -338,7 +357,13 @@ export const UserProfile = () => {
             </div>
           </div>
 
-          <Banner />
+          <section className='home__ad home__ad--2'>
+            <div className='container'>
+              <Link to='https://https://yudginstudio.by'>
+                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
+              </Link>
+            </div>
+          </section>
         </div>
         <Footer />
       </main>

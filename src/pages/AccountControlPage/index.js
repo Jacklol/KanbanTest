@@ -23,7 +23,7 @@ export const AccountControl = () => {
           fontSize: px(15),
           lineHeight: px(20),
           paddingTop: px(13),
-          paddingBottom: px(27),
+          paddingBottom: px(33),
         }}
       >
         Пригласить для общего управления

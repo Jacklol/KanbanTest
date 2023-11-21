@@ -38,7 +38,7 @@ export const FinancePage = () => {
       </div>
       <div
         style={{
-          paddingBottom: px(22),
+          paddingBottom: px(24),
         }}
         className='flex justify-between w-full items-center'
       >

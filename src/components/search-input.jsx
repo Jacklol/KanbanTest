@@ -3,6 +3,9 @@ import SearchSvg from "../assets/svgs/search"
 import Input from "./input"
 import { SearchInputResults } from "./search-input-results"
 import { StateContext } from "./state-provider"
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
 
 export const SearchInput = ({
     searchInputOpen,
@@ -20,7 +23,11 @@ export const SearchInput = ({
                             dragControls.start(e)
                         }}>
             <div className='search-input' >
-                <SearchSvg />
+              <Icon
+              type={TypesIcon.BLACKSEARCH}
+              width={px(21.36)}
+              height={px(21.36)}
+              viewBox={'0 0 21.357 21.358'}/>
                 <Input
                     placeholder='Искать...'
                     value={searchValue}

@@ -23,7 +23,7 @@ export const SettingProfileInfo = ({isBigMarginBottom,isSettingsProfilePage, one
           return (
             <StyledInput
               key={key}
-               title={titles?titles[index]:null}
+              title={titles?titles[index]:null}
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
               isBigMarginBottom={isBigMarginBottom && index===1?isBigMarginBottom:null}
               placeholder={onePlaceholder ? onePlaceholder:placeholders[index]}
@@ -31,6 +31,8 @@ export const SettingProfileInfo = ({isBigMarginBottom,isSettingsProfilePage, one
               onChange={(e) => handleInputChange(key, e.target.value)}
               isMarginBottom={isMarginBottom}
               isSettingsProfilePage={isSettingsProfilePage}
+              textOpacity={50}
+              placeholderOpacity={50}
             />
           );
         })}

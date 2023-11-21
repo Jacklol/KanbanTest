@@ -108,7 +108,8 @@ export const BlockTheAccountPage = () => {
         }}
       >
         <StyledInput
-          opacityBlockAccountPage
+          textOpacity={50}
+          placeholderOpacity={50}
           title={'Ваша надпись на входе'}
           value={value}
           onChange={(e) => changeHandler(e)}

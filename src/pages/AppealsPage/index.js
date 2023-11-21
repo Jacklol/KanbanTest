@@ -4,6 +4,8 @@ import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';
 import { useDispatch } from 'react-redux';
 import { addAppeal } from '../../actions/appeal/thunks/add-appeal';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const AppealsPage = () => {
   const dispatch = useDispatch();
@@ -62,19 +64,12 @@ export const AppealsPage = () => {
             {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Создать обращение'}
           </p>
           {!isOpen && (
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='8'
-              height='6'
+            <Icon
+              width={px(8)}
+              height={px(6)}
               viewBox='0 0 8 6'
-              className={`arrow-down`}
-            >
-              <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                  <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
-                </g>
-              </g>
-            </svg>
+              type={TypesIcon.ARROWDOWN}
+            />
           )}
         </div>
       </div>
@@ -129,7 +124,8 @@ export const AppealsPage = () => {
             fontSize={24}
             lineHeight={32}
             height={60}
-            marginTop={10}
+            borderRadius={0}
+            marginTop={7}
             disabled={!text?.length}
             className='w-full'
           >
