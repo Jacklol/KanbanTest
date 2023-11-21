@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { clearProfile,getProfile, updateProfile } from '../../actions/profile';
+import { clearProfile,getProfile, profileAvatar, updateProfile } from '../../actions/profile';
 
 
 
@@ -9,6 +9,10 @@ export const profile = createReducer({}, (builder) => {
     profile: payload,
   }));
   builder.addCase(updateProfile.fulfilled, (state, { payload }) => ({
+    ...state,
+    profile: payload,
+  }));
+  builder.addCase(profileAvatar.fulfilled, (state, { payload }) => ({
     ...state,
     profile: payload,
   }));
