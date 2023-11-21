@@ -2,7 +2,7 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { profileAuthCode } from '../../actions/profile';
+
 import { CustomAlert, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
 import { verifyFaceId } from '../../constants/Component';
@@ -22,13 +22,13 @@ export const VerifyFaceIdPage = () => {
       navigate(`/${patch}`);
     } else {
       try {
-        dispatch(
+      /*   dispatch(
           profileAuthCode({
             authCode: '1111',
             codeToken: isCode,
 
           }),
-        );
+        ); */
         setModal(true);
       } catch (error) {}
     }

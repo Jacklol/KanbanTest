@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { profileAuthCode } from '../../actions/profile';
+
 import { CustomAlert, Main } from '../../components';
 
 import { Icon } from '../../components/Icon';
@@ -10,6 +10,7 @@ import { changeCodePageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
 import { TypesIcon } from '../../types/TypesIcon';
+import { authCodeUpdate } from '../../actions/auth';
 
 export const AddCodePage = () => {
   const dispatch = useDispatch();
@@ -33,7 +34,7 @@ export const AddCodePage = () => {
     if (code === confirm) {
       try {
         dispatch(
-          profileAuthCode({
+          authCodeUpdate({
             authCode: confirm,
           }),
         );

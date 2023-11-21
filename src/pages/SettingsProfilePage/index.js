@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
+import { addRecommendation } from '../../actions/recommendation/thunks';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -15,26 +16,24 @@ import SettingProfileInfo from '../../components/setting-profile-info';
 import SettingProfileTitles from '../../components/setting-profile-titles';
 import {
   settingsProfilePagePlaceholderNetwork as placeholderNetwork,
-  settingsProfilePageTitlesNetwork as titlesNetwork,
-  settingsProfilePageValuesNetwork as valuesNetwork,
   settingsProfilePagePlaceholderOthers as placeholderOthers,
   settingsProfilePagePlaceholderPassport as placeholderPassport,
   settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo,
   settingsProfilePageTitleOthers as titleOthers,
+  settingsProfilePageTitlesNetwork as titlesNetwork,
   settingsProfilePageTitlesPassport as titlesPassport,
   settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
   settingsProfilePageTitlesSport as titlesSport,
+  settingsProfilePageValuesNetwork as valuesNetwork,
   settingsProfilePageValuesOthers as valuesOthers,
   settingsProfilePageValuesPassport as valuesPassport,
   settingsProfilePageValuesPersonalInfo as valuesPersonalInfo,
   settingsProfilePageValuesSport as valuesSport,
-  settingsProfilePageValusRecomendation as valusRecomendation,
-  settingsProfilePageValuesNetwork,
+  settingsProfilePageValusRecomendation as valusRecomendation
 } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
-import { addRecommendation } from '../../actions/recommendation/thunks';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
