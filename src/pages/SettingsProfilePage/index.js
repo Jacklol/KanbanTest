@@ -1,33 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { Checkbox, Main, RoundedButton, Slider } from '../../components';
-import { px } from '../../constants/Px';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { profilePassport, profileSocials, updateProfile } from '../../actions/profile';
 import {
   default as sliderImage1,
   default as sliderImage2,
   default as sliderImage3,
   default as sliderImage4,
 } from '../../assets/images/slider/1.png';
-import SettingProfileTitles from '../../components/setting-profile-titles';
+import { Checkbox, Main, RoundedButton, Slider } from '../../components';
+import { Icon } from '../../components/Icon';
 import SettingProfileAddPhoto from '../../components/setting-profile-add-photo';
 import SettingProfileInfo from '../../components/setting-profile-info';
-import { settingsProfilePageValuesPersonalInfo as valuesPersonalInfo } from '../../constants/Component/index';
-import { settingsProfilePageValuesPassport as valuesPassport } from '../../constants/Component/index';
-import { settingsProfilePageValusRecomendation as valusRecomendation } from '../../constants/Component/index';
-import { settingsProfilePageValuesSport as valuesSport } from '../../constants/Component/index';
-import { settingsProfilePageValuesOthers as valuesOthers } from '../../constants/Component/index';
-import { settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo } from '../../constants/Component/index';
-import { settingsProfilePageTitlesPassport as titlesPassport } from '../../constants/Component/index';
-import { settingsProfilePageTitlesSport as titlesSport } from '../../constants/Component/index';
-import { settingsProfilePageTitleOthers as titleOthers } from '../../constants/Component/index';
-import { settingsProfilePagePlaceholderPassport as placeholderPassport } from '../../constants/Component/index';
-import { settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo } from '../../constants/Component/index';
-import { settingsProfilePagePlaceholderOthers as placeholderOthers } from '../../constants/Component/index';
-import { useDispatch, useSelector } from 'react-redux';
-import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
+import SettingProfileTitles from '../../components/setting-profile-titles';
+import { settingsProfilePagePlaceholderOthers as placeholderOthers, settingsProfilePagePlaceholderPassport as placeholderPassport, settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo, settingsProfilePageTitleOthers as titleOthers, settingsProfilePageTitlesPassport as titlesPassport, settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo, settingsProfilePageTitlesSport as titlesSport, settingsProfilePageValuesOthers as valuesOthers, settingsProfilePageValuesPassport as valuesPassport, settingsProfilePageValuesPersonalInfo as valuesPersonalInfo, settingsProfilePageValuesSport as valuesSport, settingsProfilePageValusRecomendation as valusRecomendation } from '../../constants/Component/index';
+import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
@@ -95,7 +84,7 @@ export const SettingsProfilePage = () => {
     } catch (error) {}
   };
 
-/*   onSubmitProfile(); */
+
 
   const navigateChangeEmail = () => {
     navigate('/add-email');
@@ -104,7 +93,7 @@ export const SettingsProfilePage = () => {
 
 
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile' light>
+    <Main title='Личная информация' navigatePatch='/user-profile' light backSubmit={onSubmitProfile}>
       <p
         style={{
           fontSize: px(15),

@@ -4,12 +4,25 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 import { useEffect } from 'react';
 
-export const Main = ({ registration, title, children, navigatePatch, light, center, lineHeight, fontSize }) => {
+export const Main = ({
+  registration,
+  title,
+  children,
+  navigatePatch,
+  light,
+  center,
+  lineHeight,
+  fontSize,
+  backSubmit,
+}) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
 
   const handleNavigateBack = () => {
     navigete(navigatePatch || -1);
+    if (backSubmit) {
+      backSubmit();
+    }
   };
 
   useEffect(() => {
@@ -48,14 +61,14 @@ export const Main = ({ registration, title, children, navigatePatch, light, cent
           </div>
           <div
             style={{
-              padding: `${px( 19)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: `${px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&
               (!registration ? (
                 <p
                   style={{
-                    fontSize: `${px(fontSize|| 32)}`,
+                    fontSize: `${px(fontSize || 32)}`,
                     lineHeight: ` ${px(lineHeight || 43)}`,
                   }}
                   className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
@@ -80,8 +93,8 @@ export const Main = ({ registration, title, children, navigatePatch, light, cent
                   />
                   <p
                     style={{
-                      fontSize: px(fontSize|| 32),
-                      lineHeight: px(lineHeight || 43 ),
+                      fontSize: px(fontSize || 32),
+                      lineHeight: px(lineHeight || 43),
                     }}
                     className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
                       center && 'text-center'
