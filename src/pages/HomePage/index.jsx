@@ -291,12 +291,14 @@ export const HomePage = () => {
             }}
             className='bg-green'
           >
-            <div className='container'>
+            <div className='container ' >
               <p
                 style={{
                   marginBottom: px(10),
+                  fontSize:px(20),
+                  lineHeight:px(25)
                 }}
-                className='text-center'
+                className='text-center font-normal'
               >
                 <strong>
                   Подпишитесь на нашу
@@ -304,7 +306,10 @@ export const HomePage = () => {
                   рассылку
                 </strong>
               </p>
-              <p className='text-center'>
+              <p className='text-center font-light' style={{
+                fontSize:px(20),
+                lineHeight:px(25)
+              }}>
                 Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>

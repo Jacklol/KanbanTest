@@ -22,6 +22,7 @@ export const Button = ({
   borderRadius,
   ...props
 }) => {
+
   return (
     <button
       {...props}
@@ -36,7 +37,7 @@ export const Button = ({
        ${bgOpacityDisabled ? `disabled:bg-opacity-${bgOpacityDisabled}` : 'disabled:bg-opacity-50'}
       
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
-       ${bgColorDisabled ? `bg-[${bgColorDisabled}]` : 'bg-[#0a84fe]'}
+       ${bgColorDisabled ? `disabled:bg-[${bgColorDisabled}]` : 'disabled:bg-[#0a84fe]'}
        `}
       style={{
         fontSize: px(fontSize || 20),

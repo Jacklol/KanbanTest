@@ -57,7 +57,7 @@ export const SettingsProfilePage = () => {
     navigate('/add-email');
   };
   return (
-    <Main title='Личная информация' navigatePatch='/user-profile' >
+    <Main title='Личная информация' navigatePatch='/user-profile' light >
       <p
         style={{
           fontSize: px(15),

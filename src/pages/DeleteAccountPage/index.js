@@ -48,7 +48,7 @@ export const DeleteAccountPage = () => {
 
       <Button style={{
         padding: `0 ${px(17)}`,
-      }} className='focus:outline-none focus:shadow-outline w-full' bgColor={'#FD0303'} height={60} marginTop={36}  borderRadius={0}>
+      }} className='focus:outline-none focus:shadow-outline w-full' bgColor={'#fd0303'} height={60} marginTop={36}  borderRadius={0}>
         Удалить
       </Button>
 

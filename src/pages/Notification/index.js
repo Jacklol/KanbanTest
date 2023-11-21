@@ -49,7 +49,7 @@ export const Notification = () => {
       </div>
       {notificationData?.map((element) => (
         <>
-          <ItemWithIcon title={element.title} marginTop={element.id==1?17:19}/>
+          <ItemWithIcon title={element.title} marginTop={20}/>
           <div
             key={element.id}
             style={{

@@ -16,7 +16,7 @@ export const RegistrationCardModal = () => {
     { id: 2, title: 'Спортивная команда', info: 'Газмяс или ID: 12643784' },
     { id: 3, title: 'Спортивный клуб', info: 'Вперпед или ID: 12643784' },
     { id: 4, title: 'Книжка спортсмена', info: 'Вперпед или ID: 12643784' },
-    { id: 5, title: 'Клубная карта', info: '0000000000000000 Classic' },
+    { id: 5, title: 'Клубная карта', info: ['0000000000000000', 'Classic'] },
   ];
 
   return (
@@ -119,7 +119,20 @@ export const RegistrationCardModal = () => {
                 {element}
               </p>
             ))
-          ) : (
+          ) : item.id==5? <div className='flex flex-row' style={{
+            gap:px(40)
+          }}>{item.info.map((element) => (
+
+            <p
+              className='text-[#0a84fe] font-normal'
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              {element}
+            </p>
+          ))}</div>: (
             <p
               className='text-[#0a84fe] font-normal'
               style={{

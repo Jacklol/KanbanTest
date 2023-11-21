@@ -124,7 +124,7 @@ export const AppealsPage = () => {
             lineHeight={32}
             height={60}
             borderRadius={0}
-            marginTop={10}
+            marginTop={7}
             disabled={!text?.length}
             className='w-full'
           >
