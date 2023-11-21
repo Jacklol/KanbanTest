@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const StyledInput = ({
   isBigMarginBottom,

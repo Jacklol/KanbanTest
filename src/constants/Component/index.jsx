@@ -330,6 +330,17 @@ export const timeDate = {
     '24:00',
   ],
 };
+
+export const settingsProfilePageValuesNetwork = {
+  whatsappLink:'',
+  telegramLink:'',
+  viberLink:'https://www.viber.c',
+
+};
+
+
+
+
 export const settingsProfilePageValuesPersonalInfo = {
   name: '',
   surname: 'Прушак',
@@ -364,6 +375,13 @@ export const settingsProfilePageValuesOthers = {
   number: '',
 };
 
+export const settingsProfilePageTitlesNetwork = [
+  'WhatsUp',
+  'Telegram',
+  'Viber'
+
+];
+
 export const settingsProfilePageTitlesPersonalInfo = [
   'Имя',
   'Фамилия',
@@ -392,3 +410,5 @@ export const settingsProfilePagePlaceholdersPersonalInfo = [
   'Город проживания',
 ];
 export const settingsProfilePagePlaceholderOthers = ['XX XX XXXXXX', 'OOOOOOO...', '04.06.2021', 'ID 87548475'];
+
+export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
