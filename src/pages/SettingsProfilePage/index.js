@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Checkbox, Main, RoundedButton, Slider } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
@@ -25,14 +25,23 @@ import { settingsProfilePageTitleOthers as titleOthers } from '../../constants/C
 import { settingsProfilePagePlaceholderPassport as placeholderPassport } from '../../constants/Component/index';
 import { settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo } from '../../constants/Component/index';
 import { settingsProfilePagePlaceholderOthers as placeholderOthers } from '../../constants/Component/index';
-import { useDispatch } from 'react-redux';
-import { profilePassport, profileSocials, updateProfile } from '../../actions/profile';
+import { useDispatch, useSelector } from 'react-redux';
+import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
+import { profileSelector } from '../../selectors/profile';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  const [inputsPersonalInfo, setInputsPersonalInfo] = useState(valuesPersonalInfo);
+  const profile = useSelector(profileSelector);
+  
+  const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
+    name: profile?.name,
+    surname: profile?.surname,
+    phone: profile?.phone,
+    email: profile?.email,
+    country: profile?.country,
+    town: profile?.town,
+  });
   const [inputsPassport, setInputsPassport] = useState(valuesPassport);
   const [inputRecomendation, setInputRecomendation] = useState(valusRecomendation);
   const [inputSport, setInputSport] = useState(valuesSport);
@@ -86,11 +95,14 @@ export const SettingsProfilePage = () => {
     } catch (error) {}
   };
 
-  onSubmitProfile();
+/*   onSubmitProfile(); */
 
   const navigateChangeEmail = () => {
     navigate('/add-email');
   };
+
+
+
   return (
     <Main title='Личная информация' navigatePatch='/user-profile' light>
       <p
