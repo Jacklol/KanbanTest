@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Button, Input, Main } from '../../components';
-import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { updateProfile } from '../../actions/profile';
 import { useNavigate } from 'react-router';
+import { updateProfile } from '../../actions/profile';
+import { Button, Main } from '../../components';
 import PhoneInput from '../../components/phoneInput';
+import { px } from '../../constants/Px';
 
 export const ChangePhonePage = () => {
   const navigate = useNavigate();
