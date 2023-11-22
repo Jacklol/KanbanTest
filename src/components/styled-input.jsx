@@ -56,7 +56,7 @@ export const StyledInput = ({
           fontSize: `${px(20)}`,
           height: `${px(26)}`,
         }}
-        className={`focus:outline-0 font-normal  ${placeholderOpacity?`placeholder:opacity-${placeholderOpacity}`:'placeholder:opacity-30'} placeholder:text-black  min-w-full`}
+        className={`focus:outline-0 font-normal  ${placeholderOpacity?`placeholder:opacity-50`:'placeholder:opacity-30'} placeholder:text-black  min-w-full`}
         placeholder={placeholder}
         onFocus={onFocus}
         onBlur={onBlur}
