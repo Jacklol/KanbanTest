@@ -27,7 +27,15 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
   }
 
   useEffect(() => {
-    setPhone(country.phoneCode);
+    if(phone){
+      if(phone?.substring(0,2)==='+3'){
+        setCountry(countryData[1])
+      }
+      if(phone?.substring(0,2)==='+7'){
+        setCountry(countryData[0])
+      }
+    }
+    else setPhone(country.phoneCode);
   }, []);
 
   return (
