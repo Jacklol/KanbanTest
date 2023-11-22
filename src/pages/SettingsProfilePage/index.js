@@ -10,7 +10,7 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '../../assets/images/slider/1.png';
-import { Footer, Main, RoundedButton, Slider } from '../../components';
+import { Footer, Header, Main, RoundedButton, Slider } from '../../components';
 import { Icon } from '../../components/Icon';
 import SettingProfileAddPhoto from '../../components/setting-profile-add-photo';
 import SettingProfileInfo from '../../components/setting-profile-info';
@@ -113,13 +113,35 @@ export const SettingsProfilePage = () => {
     navigate('/add-email');
   };
 
+  const handleNavigateBack = () => {
+    navigate('/user-profile');
+  };
+
   return (
-    <Main
-      title='Личная информация'
-      navigatePatch='/user-profile'
-      light
-      backSubmit={onSubmitProfile}
-    >
+    <div className='h-[100vh]' >
+<div className='w-full flex flex-column justify-center ' style={{
+  height:px(60),
+  paddingLeft:px(15)
+}}>
+  <Icon
+    type={TypesIcon.COLORBACK}
+    viewBox='0 0 11.6 19.76'
+    width={px(11.6)}
+    height={px(19.76)}
+    onClick={handleNavigateBack}
+
+  />
+</div>
+    <main style={{
+      paddingRight:px(15),
+      paddingLeft:px(15)
+    }}>
+      <p className='font-light' style={{
+        fontSize:px(32),
+        lineHeight:px(32),
+        paddingTop:px(20)
+
+      }}>Личная информация</p>
       <p
         style={{
           fontSize: px(15),
@@ -428,6 +450,8 @@ export const SettingsProfilePage = () => {
       >
         <Footer />
       </div>
-    </Main>
+
+    </main>
+</div>
   );
 };
