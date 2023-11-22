@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { getProfile } from '../../actions/profile';
 import { addEvent } from '../../api/event/add-event';
 import { Button, Input, Main } from '../../components';
-import PhoneInput from '../../components/phoneInput';
 import { profileSelector } from '../../selectors/profile';
-import { getProfile } from '../../actions/profile';
 
 export const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
