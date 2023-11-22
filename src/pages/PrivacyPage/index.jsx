@@ -7,10 +7,11 @@ import { useEffect } from 'react';
 
 export const PrivacyPage = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const handleClose = () => {
     navigate(-1);
   };
-  const { pathname } = useLocation();
+
 
   useEffect(() => {
     window.scrollTo(0, 0);

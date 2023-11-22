@@ -1,5 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
@@ -7,10 +7,15 @@ import { mobilePageLinks as mobile } from '../../constants/Component';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const navigeRoute = (link) => {
     navigate(`/${link}`);
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <Main title='Мобильная версия' light>
