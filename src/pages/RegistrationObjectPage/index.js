@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getProfile } from '../../actions/profile';
-import { addEvent } from '../../api/event/add-event';
+
 import { Button, Input, Main } from '../../components';
 import { profileSelector } from '../../selectors/profile';
 import PhoneInput from '../../components/phoneInput';
+import { addEvent } from './../../actions/event';
 
 export const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
@@ -27,9 +28,7 @@ export const RegistrationObjectPage = () => {
 
   return (
     <Main light registration title='Регистрация' navigatePatch='/'>
-  
-
-        <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit}>
         <div className='reg'>
           <Input
             placeholder='Введите название'
@@ -37,26 +36,19 @@ export const RegistrationObjectPage = () => {
             value={name}
           />
         </div>
-          <PhoneInput
-       
- 
+        <PhoneInput phone={'+375292222273'} disabled />
 
-            phone={'+375292222273'}
-            disabled
-          />
-
-          <Button
-            type='submit'
-            disabled={!name}
-            className='border-solid border-[#dddddd] border-[1px] w-full'
-            height={60}
-            borderRadius={0}
-            marginBottom={75}
-          >
-            Зарегистрироваться
-          </Button>
-        </form>
-  
+        <Button
+          type='submit'
+          disabled={!name}
+          className='border-solid border-[#dddddd] border-[1px] w-full'
+          height={60}
+          borderRadius={0}
+          marginBottom={75}
+        >
+          Зарегистрироваться
+        </Button>
+      </form>
     </Main>
   );
 };
