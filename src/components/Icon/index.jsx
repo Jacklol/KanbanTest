@@ -95,6 +95,9 @@ import  {ReactComponent as dropdown} from './icons/dropdown.svg'
 
 
 
+
+
+
 const sprite = {
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: Close,
@@ -180,7 +183,9 @@ const sprite = {
   [TypesIcon.VKONTAKTE]:vk,
   [TypesIcon.YOUTUBE]:youtube,
   [TypesIcon.TELEGRAMWITHOUTBG]:telegramWithoutBg,
-  [TypesIcon.DROPDOWN]:dropdown
+  [TypesIcon.DROPDOWN]:dropdown,
+
+
 
 };
 
