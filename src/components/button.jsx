@@ -26,15 +26,15 @@ export const Button = ({
       className={`button ${className || ''}  
       
       ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
-      
-       
+
+
        ${color ? `text-[${color}]` : 'text-[#fff]'}
        ${bgColor ? `bg-[${bgColor}]` : 'bg-[#0a84fe]'}
        ${bgColor ? `hover:bg-[${bgColor}]` : 'hover:bg-[#087bef]'}
        ${bgOpacityDisabled ? `disabled:bg-opacity-${bgOpacityDisabled}` : 'disabled:bg-opacity-50'}
-      
+
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
-       ${bgColor ? `bg-[${bgColor}]` : 'bg-[#0a84fe]'}
+       
        `}
       style={{
         fontSize: px(fontSize || 20),
