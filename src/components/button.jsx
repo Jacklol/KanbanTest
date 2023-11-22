@@ -19,7 +19,7 @@ export const Button = ({
   borderRadius,
   ...props
 }) => {
-
+  console.log(bgColor);
   return (
     <button
       {...props}
@@ -41,7 +41,7 @@ export const Button = ({
         marginBottom: px(marginBottom),
         borderRadius: borderRadius !== undefined ? px(borderRadius) : px(25),
         color: color ? `${color}` : '#fff',
-        background: `${bgColor}`|| '#0a84fe',
+        background:bgColor!==undefined? `${bgColor}`: '#0a84fe',
         ...style
       }}
       onClick={onClick}
