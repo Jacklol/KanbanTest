@@ -1,20 +1,17 @@
 import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-
-import { CustomAlert, Main, Switch } from '../../components';
-import { px } from '../../constants/Px';
-import { verifyFaceId } from '../../constants/Component';
-import { isCodeSelector } from '../../selectors/auth';
 import { authCodeDelete } from '../../actions/auth';
+import { Main, Switch } from '../../components';
+import { verifyFaceId } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const isCode = useSelector(isCodeSelector);
-  const [modal, setModal] = useState(false);
+
   const [toggle, setToggle] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
@@ -23,13 +20,8 @@ export const VerifyFaceIdPage = () => {
     } else {
       try {
         dispatch(authCodeDelete());
-        setModal(true);
       } catch (error) {}
     }
-  };
-
-  const onClickButtonSubmit = () => {
-    setModal(false);
   };
 
   useEffect(() => {
@@ -106,14 +98,6 @@ export const VerifyFaceIdPage = () => {
           </div>
         ))}
       </div>
-      {modal && (
-        <CustomAlert
-          onClickButtonSubmit={onClickButtonSubmit}
-          single
-          title={`Код доступа удален`}
-          buttonRightText={'Ок'}
-        />
-      )}
     </Main>
   );
 };
