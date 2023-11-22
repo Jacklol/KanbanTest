@@ -10,8 +10,11 @@ import {
   timeDate,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { useDispatch } from 'react-redux';
+import { blockEvent } from '../../actions/event';
 
 export const BlockTheAccountPage = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const date = new Date();
@@ -32,6 +35,7 @@ export const BlockTheAccountPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: currentYear || '2023',
   });
+
   const [endTime, setEndTime] = useState({
     hour: `${hour}:00` || '1',
   });
@@ -53,22 +57,33 @@ export const BlockTheAccountPage = () => {
   const onClickButtonClose = () => {
     setToggle(false);
   };
+  console.log('startDate', `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${startDate?.day}T${time?.hour}:00`)
 
   const onClickButtonSubmit = () => {
-    navigate('/holiday', { state: {
-      time,
-      startDate,
-      endTime,
-      endDate,
-      text: value,
-    } });
+    dispatch(
+      blockEvent({
+        eventId: 1,
+        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${startDate?.day}T${time?.hour}:00`,
+        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month)}-${endDate?.day}T${endTime?.hour}:00`,
+        blockMessage: value,
+      }),
+    );
+    navigate('/holiday', {
+      state: {
+        time,
+        startDate,
+        endTime,
+        endDate,
+        text: value,
+      },
+    });
   };
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
- return (
+  return (
     <Main title='Заблокировать кабинет' light lineHeight={32}>
       <DatePicker
         singleItem={id === 1 || id === 3}
@@ -149,7 +164,7 @@ export const BlockTheAccountPage = () => {
             paddingLeft: px(36),
           }}
         >
-          <Switch toggle={toggle} setToggle={setToggle} />
+          <Switch disabled={!value} toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
       {isChecked && (
@@ -250,7 +265,7 @@ export const BlockTheAccountPage = () => {
                     {index === 0
                       ? `${startDate?.day}.${selectionsDate?.month?.indexOf(
                           startDate?.month,
-                        )}.${String(startDate?.year).slice(2, 4)}`
+                        )+1}.${String(startDate?.year).slice(2, 4)}`
                       : `${endDate?.day}.${selectionsDate?.month?.indexOf(endDate?.month)}.${String(
                           endDate?.year,
                         ).slice(2, 4)}`}

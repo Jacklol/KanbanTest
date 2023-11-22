@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import React from 'react';
 import { px } from '../constants/Px';
 
-export const Switch = ({ className, toggle, setToggle }) => (
+export const Switch = ({ className, toggle, setToggle, disabled }) => (
   <motion.div
     layout
     layoutRoot
@@ -15,23 +15,23 @@ export const Switch = ({ className, toggle, setToggle }) => (
       paddingRight: px(2.5),
     }}
     className={`flex  cursor-pointer items-center rounded-full   transition-colors ${
-      toggle ? 'justify-end bg-[#39CA1C]' : 'justify-start bg-[lightgray] '
+      !disabled && toggle ? 'justify-end bg-[#39CA1C]' : 'justify-start bg-[lightgray] '
     } ${className || ''}`}
     onClick={() => {
-      setToggle(!toggle);
+      !disabled && setToggle(!toggle);
     }}
-    aria-hidden="true"
+    aria-hidden='true'
   >
     <motion.div
-      layout="position"
+      layout='position'
       transition={{
         duration: 0.2,
       }}
       style={{
-      width: px(27),
-      height: px(27),
-    }}
-      className="rounded-full bg-white"
+        width: px(27),
+        height: px(27),
+      }}
+      className='rounded-full bg-white'
     />
   </motion.div>
 );

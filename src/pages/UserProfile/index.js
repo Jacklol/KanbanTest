@@ -263,7 +263,7 @@ export const UserProfile = () => {
         >
           {MenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center ${item.id==MenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
+              className={`flex flex-row items-center ${item.id===MenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
@@ -344,7 +344,7 @@ export const UserProfile = () => {
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop: `${item.id == 1 ? px(17) : px(22)}`,
+                      paddingTop: `${item.id === 1 ? px(17) : px(22)}`,
                       paddingBottom: px(22),
                       paddingLeft: `${px(18)}`,
                     }}

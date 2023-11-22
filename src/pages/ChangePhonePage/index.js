@@ -1,20 +1,22 @@
 import { useState } from 'react';
-import { Button, Input, Main } from '../../components';
-import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { updateProfile } from '../../actions/profile';
 import { useNavigate } from 'react-router';
+import { updateProfile } from '../../actions/profile';
+import { Button, Main } from '../../components';
+import PhoneInput from '../../components/phoneInput';
+import { px } from '../../constants/Px';
 
 export const ChangePhonePage = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [phone, setPhone] = useState('');
 
   const handleChangePhone = (e) => {
+    let input = e.target.value.replace(/\D/g, '');
     const regex =
       /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
-    setIsValidPhone(regex.test(phone));
+    setIsValidPhone(regex.test(input));
     setPhone(e.target.value);
   };
 
@@ -22,13 +24,13 @@ export const ChangePhonePage = () => {
     e.preventDefault();
 
     try {
-      const {payload}= await dispatch(
+      const { payload } = await dispatch(
         updateProfile({
           phone: phone,
         }),
       );
-      console.log('payload', payload)
-      payload?.status === 201 && navigate('/verify-face-id');
+      console.log('payload', payload);
+      payload?.status === 200 && navigate('/verify-face-id');
     } catch (error) {}
   };
 
@@ -45,13 +47,12 @@ export const ChangePhonePage = () => {
         Работа с сервисом будет еще удобнее, если Вы заполните все формы
       </p>
 
-      <form className='reg' onSubmit={handleSubmit}>
-        <Input
-          type='phone'
-          className={`${!isValidPhone && 'error'}`}
-          placeholder='Введите номер телефона...'
-          onChange={handleChangePhone}
-          value={phone}
+      <form onSubmit={handleSubmit}>
+        <PhoneInput
+          error={!isValidPhone}
+          setPhone={setPhone}
+          handleChangePhone={(e) => handleChangePhone(e)}
+          phone={phone}
         />
 
         <Button
@@ -62,6 +63,7 @@ export const ChangePhonePage = () => {
           onClick={handleSubmit}
           borderRadius={0}
           height={60}
+          disabled={!isValidPhone || phone?.length < 5}
         >
           Сохранить
         </Button>

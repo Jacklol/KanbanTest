@@ -42,7 +42,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
     <>
       <div
         className={`w-full   relative box-content ${
-          isSelectOpen
+          !disabled&& isSelectOpen
             ? 'border-none'
             : error
             ? 'border-[2px] rounded border-solid border-[red]'
@@ -52,7 +52,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
         }`}
         style={{
           height: px(60),
-          marginBottom: isSelectOpen ? px(0) : px(10),
+          marginBottom: !disabled&&isSelectOpen ? px(0) : px(10),
         }}
       >
         <div
@@ -87,7 +87,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           />
         </div>
       </div>
-      {isSelectOpen && (
+      {isSelectOpen&& !disabled && (
         <div className='relative bg-[green]  z-[1000] h-[0px]'>
           <div
             className=' flex flex-column  overflow-y-scroll absolute w-full '

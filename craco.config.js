@@ -1,6 +1,6 @@
   
 const path = require(`path`);
-
+const NodePolyfillPlugin = require("node-polyfill-webpack-plugin")
 module.exports = {
   webpack: {
     alias: {
@@ -19,6 +19,9 @@ module.exports = {
       '@store': path.resolve(__dirname, 'src/store'),
       '@styles': path.resolve(__dirname, 'src/styles'),
       '@types': path.resolve(__dirname, 'src/types'),
-    }
+    },
+    plugins: [
+      new NodePolyfillPlugin()
+  ]
   },
 };

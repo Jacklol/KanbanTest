@@ -11,6 +11,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
   ];
   const [eventsCards, setEventsCards] = useState([]);
+  console.log('eventsCards', eventsCards)
 
   const [selectedCard, setSelectedCard] = useState({});
   const requestObject = {
@@ -33,6 +34,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
         console.error(error);
       });
   }, []);
+  
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(() => {
     return eventsCards

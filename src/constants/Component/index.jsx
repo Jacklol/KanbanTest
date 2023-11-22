@@ -152,7 +152,7 @@ export const mobilePageLinks = [
     width: 24.78,
     height: 29.05,
     viewBox: '0 0 26.128 30.074',
-    link: 'settings-profile',
+    link: 'privacy',
     paddingBottom: px(18),
   },
   {

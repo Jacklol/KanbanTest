@@ -1,4 +1,4 @@
-import * as authApi from '@/api/auth';
+import * as authApi from '@/api/event';
 import { createRequest } from '@/helpers/api/createRequest';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
