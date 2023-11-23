@@ -19,7 +19,7 @@ export const Button = ({
   borderRadius,
   ...props
 }) => {
-  console.log(bgColor);
+
   return (
     <button
       {...props}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { getProfile, profilePassport, profileSocials, updateProfile } from '../../actions/profile';
-import { addRecommendation } from '../../actions/recommendation';
+import { addRecommendation, deleteRecommendation } from '../../actions/recommendation';
 import { addAchievement } from '../../actions/achievement';
 import {
   default as sliderImage1,

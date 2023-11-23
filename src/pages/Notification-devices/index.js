@@ -6,7 +6,7 @@ export const NotificationDevices = () => {
 
   return (
 
-      <Main title='Уведомления' >
+      <Main title='Уведомления' light>
         <div
           className='flex flex-column '
           style={{
@@ -21,6 +21,7 @@ export const NotificationDevices = () => {
           >
             <div>
               <p
+                className='font-normal'
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
@@ -29,6 +30,7 @@ export const NotificationDevices = () => {
                 Push-уведомления
               </p>
               <p
+                className='font-normal'
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
@@ -54,6 +56,7 @@ export const NotificationDevices = () => {
             }}
           >
             <p
+              className='font-normal'
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -62,6 +65,7 @@ export const NotificationDevices = () => {
               Куда присылать push
             </p>
             <p
+              className='font-normal'
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
@@ -77,6 +81,7 @@ export const NotificationDevices = () => {
             }}
           >
             <p
+              className='font-normal'
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -85,6 +90,7 @@ export const NotificationDevices = () => {
               Время рассылки
             </p>
             <p
+              className='font-normal'
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
@@ -102,6 +108,7 @@ export const NotificationDevices = () => {
           >
             <div>
               <p
+                className='font-normal'
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
@@ -110,6 +117,7 @@ export const NotificationDevices = () => {
                 Раздел уведомлений
               </p>
               <p
+                className='font-normal'
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
@@ -134,6 +142,7 @@ export const NotificationDevices = () => {
             }}
           >
             <p
+              className='font-normal'
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -142,6 +151,7 @@ export const NotificationDevices = () => {
               Push-коды
             </p>
             <p
+              className='font-normal'
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
