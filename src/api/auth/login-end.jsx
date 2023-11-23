@@ -13,6 +13,5 @@ export const loginEnd = async ({
       code
     }
   });
-
   return response;
 };

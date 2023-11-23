@@ -5,21 +5,28 @@ import { Icon } from '../../components/Icon';
 import ItemWithIcon from '../../components/item-with-icon';
 import { notificationPageLinks as arrayLinks} from '../../constants/Component'
 import {notificationPageBlockTitles as notificationData} from '../../constants/Component'
+import { useNavigate } from 'react-router';
 
 
 
 export const Notification = () => {
+  const navigate = useNavigate();
   const [showAlert, setShowAlert] = useState(false);
 
+  const navigateNotificationDevices = () => {
+    navigate('/notification-devices');
+  };
   return (
     <Main title='Уведомления' light lineHeight={32}>
       <div
         style={{
           marginTop: px(9),
         }}
-        className='flex  items-center'
+        className='flex  items-center '
+        onClick={navigateNotificationDevices}
       >
         <div
+
           style={{
             width: px(48),
           }}
@@ -37,7 +44,7 @@ export const Notification = () => {
           }}
           className='flex flex-col '
         >
-          <p className='font-normal '
+          <p className='font-normal  '
             style={{
               fontSize: px(20),
               lineHeight: px(26),
