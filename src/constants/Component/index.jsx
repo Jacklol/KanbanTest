@@ -387,3 +387,30 @@ export const settingsProfilePagePlaceholderOthers = [
 ];
 
 export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
+
+export const timeDateSendingNotification = {
+  hour: [
+    '09:00',
+    '10:00',
+    '11:00',
+    '12:00',
+    '13:00',
+    '14:00',
+    '15:00',
+    '16:00',
+    '17:00',
+    '18:00',
+    '19:00',
+    '20:00',
+    '21:00',
+    '22:00',
+    '23:00',
+    'Круглосуточно',
+  ],
+};
+
+export const NotificationSendingTimePageDataDays = [
+  {id:1,day:'Ежедневно'},
+  {id:2,day:'Будние'},
+  {id:3,day:'Выходные'},
+]

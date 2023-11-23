@@ -1,30 +1,56 @@
-import { Main } from '../../components';
+import { DatePicker, Main } from '../../components';
 import Switch from '../../components/switch';
 import { px } from '../../constants/Px';
+import { NotificationSendingTimePageDataDays, timeDateSendingNotification } from '../../constants/Component';
+import { useState } from 'react';
 
 export const NotificationSendingTime = () => {
 
-
-  const dataDays = [
-    {id:1,day:'Ежедневно'},
-    {id:2,day:'Будние'},
-    {id:3,day:'Выходные'},
-  ]
-
   const dataTime=[
-    {id:1,title:'Начало',time:'09:00',},
-    {id:2,title:'Окончание',time:'23:00',}
+    {id:1,title:'Начало'},
+    {id:2,title:'Окончание'}
   ]
+
+  const date = new Date();
+  const hour = date?.getHours();
+  const [show, setShow] = useState(false);
+  const [id, setId] = useState(null);
+  const [time, setTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+  const [endTime, setEndTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+  const openPicker = (value) => {
+    setId(value);
+    setShow(true);
+  };
   return (
     <Main title='Время рассылки' >
+      <DatePicker
+        singleItem={true}
+        title='Время рассылки'
+        setShow={setShow}
+        show={show}
+        data={timeDateSendingNotification }
+        setPickerValue={
+             id===1?setTime:setEndTime
+        }
+        pickerValue={
+         id===1?time:endTime
+        }
+        buttonTitle='Применить'
+      />
       <div className='flex flex-column ' style={{
         paddingTop:px(33)
       }}>
 
-        {dataDays.map((item)=>{
+        {NotificationSendingTimePageDataDays.map((item)=>{
           return (<div className='flex flex-row justify-between items-center' style={{
             paddingBottom:item.id==3?px(22):px(39)
-          }}><p style={{
+          }}><p
+            className='font-normal'
+            style={{
             fontSize:px(20),
             lineHeight:px(26)
           }}>{item.day}</p><div style={{
@@ -36,16 +62,21 @@ export const NotificationSendingTime = () => {
           {dataTime.map((item)=>{
             return(
               <div className='flex flex-column'>
-                <p className='opacity-50' style={{
+                <p className='opacity-50 font-normal' style={{
                   fontSize:px(15),
                   lineHeight:px(20),
                   paddingBottom:px(13)
                 }}>{item.title}</p>
-                <p style={{
+                <p
+                  onClick={() => {
+                    openPicker(item.id === 1 ? 1 : 2);
+                  }}
+                  className='font-normal'
+                  style={{
                   fontSize:px(20),
                   lineHeight:px(26),
                   paddingBottom:px(5)
-                }}>{item.time}</p>
+                }}>{item.id===1?time.hour:endTime.hour}</p>
                 <hr style={{
                   width:px(125)
                 }}/>

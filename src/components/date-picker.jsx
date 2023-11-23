@@ -14,6 +14,7 @@ export const DatePicker = ({
   buttonTitle,
   singleItem,
 }) => {
+
   return (
     <DraggableModal
       show={show}
@@ -26,14 +27,15 @@ export const DatePicker = ({
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingBottom: px(12),
+            marginTop:px(12),
+            marginBottom:px(12)
           }}
           className='font-light text-center'
         >
-          Календарь
+          {title}
         </p>
       )}
-
+<hr className='opacity-30 text-[black]' />
       <div
         style={{
           padding: `${px(35)} ${px(15)} ${px(49)} ${px(15)}`,
