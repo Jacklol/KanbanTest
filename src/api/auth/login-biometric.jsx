@@ -1,9 +1,14 @@
 import { request } from '@/helpers/api/request';
 
 export const loginBiometric = async (data) => {
-  await request({
+  const response = await request({
     url: `auth/login/biometric`,    
     method: 'POST',
+    headers: {
+      'content-type': 'application/cbor',
+      Accept: 'application/cbor',
+    },
     data,
   });
+  return response;
 };

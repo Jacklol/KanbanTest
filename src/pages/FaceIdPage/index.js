@@ -8,14 +8,20 @@ import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
+import cbor from 'cbor';
+import axios from 'axios';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
+  const axiosInstance = axios.create({
+    withCredentials: true,
+  });
+
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isCode = useSelector(isCodeSelector);
   const isBiometric = useSelector(isBiometricSelector);
-
+  console.log('isBiometric', isBiometric);
 
   const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
@@ -44,9 +50,7 @@ export const FaceIdPage = () => {
     navigate('/user-profile');
   };
 
-
-
-  const onSubmit = async ()=>{
+  const onSubmit = async () => {
     const { payload } = await dispatch(
       loginBiometric({
         authCode: code,
@@ -54,8 +58,7 @@ export const FaceIdPage = () => {
       }),
     );
     payload?.status === 201 && navigate('/user-profile');
-  }
-
+  };
 
   useEffect(() => {
     if (code?.length === 4) {
@@ -68,7 +71,6 @@ export const FaceIdPage = () => {
             }),
           );
           payload?.status === 201 && navigate('/user-profile');
-        
         }
 
         fetchData();
@@ -76,7 +78,69 @@ export const FaceIdPage = () => {
     }
   }, [code, dispatch]);
 
+  const loginByKey = async (e) => {
+    try {
 
+
+      const credentialRequestOptions = await axiosInstance.post(
+        'http://localhost:3001/api/auth/login/challenge',
+        cbor.encode({
+          biometricToken: isBiometric,
+        }),
+        {
+          headers: {
+            'content-type': 'application/cbor',
+            Accept: 'application/cbor',
+          },
+          responseType: 'arraybuffer',
+        },
+        {
+          biometricToken: isBiometric,
+        },
+      );
+      console.log(credentialRequestOptions);
+      const parsedOptions = cbor.decodeFirstSync(credentialRequestOptions.data);
+      let credential = await navigator.credentials.get({
+        publicKey: parsedOptions,
+      });
+      await dispatch(
+        loginBiometric(
+          cbor.encode({
+            biometricToken: isBiometric,
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              clientDataJSON: credential.response.clientDataJSON,
+              authenticatorData: credential.response.authenticatorData,
+              signature: credential.response.signature,
+              userHandle: credential.response.userHandle,
+            },
+          }),
+        ),
+      );
+    } catch (error) {}
+
+    /*     const res = await axiosInstance.post(
+      'http://localhost:3001/api/auth/login/biometric',
+      cbor.encode({
+        biometricToken: isBiometric,
+        rawId: credential.rawId,
+        type: credential.type,
+        response: {
+          clientDataJSON: credential.response.clientDataJSON,
+          authenticatorData: credential.response.authenticatorData,
+          signature: credential.response.signature,
+          userHandle: credential.response.userHandle,
+        },
+      }),
+      {
+        headers: {
+          'content-type': 'application/cbor',
+          Accept: 'application/cbor',
+        },
+      },
+    ); */
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -193,9 +257,7 @@ export const FaceIdPage = () => {
                         style={{
                           marginTop: `${px(16)}`,
                         }}
-                        onClick={() => {
-                          navigate('/face-id');
-                        }}
+                        onClick={(e) => loginByKey(e)}
                       />
                     ) : item?.isIcon && code?.length !== 0 ? (
                       <Icon

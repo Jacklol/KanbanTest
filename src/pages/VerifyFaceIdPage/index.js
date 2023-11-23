@@ -1,8 +1,8 @@
 import { Icon } from '@/components/Icon';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete } from '../../actions/auth';
+import { authCodeDelete, signupBiometric } from '../../actions/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
@@ -49,31 +49,23 @@ export const VerifyFaceIdPage = () => {
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-  
-      await axiosInstance.post(
-        'http://localhost:3001/api/auth/signup/biometric',
-        cbor.encode({
-          rawId: credential.rawId,
-          type: credential.type,
-          response: {
-            attestationObject: credential.response.attestationObject,
-            clientDataJSON: credential.response.clientDataJSON,
-          },
-        }),
-        {
-          headers: {
-            'content-type': 'application/cbor',
-            Accept: 'application/cbor',
-          },
-          responseType: 'arraybuffer',
+
+      await dispatch(signupBiometric(cbor.encode({
+        rawId: credential.rawId,
+        type: credential.type,
+        response: {
+          attestationObject: credential.response.attestationObject,
+          clientDataJSON: credential.response.clientDataJSON,
         },
-      );
+      })))
+
     } catch (error) {
       setError(true)
     }
 
   };
  const  onClickButtonSubmit =()=>{
+  setToggle(false);
   setError(false)
   }
 
@@ -82,7 +74,7 @@ export const VerifyFaceIdPage = () => {
       genKey();
     }
   }, [toggle]);
-  console.log('window.WebAuth', window.WebAuth)
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
