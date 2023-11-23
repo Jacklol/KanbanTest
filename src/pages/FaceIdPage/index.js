@@ -50,15 +50,7 @@ export const FaceIdPage = () => {
     navigate('/user-profile');
   };
 
-  const onSubmit = async () => {
-    const { payload } = await dispatch(
-      loginBiometric({
-        authCode: code,
-        codeToken: isBiometric,
-      }),
-    );
-    payload?.status === 201 && navigate('/user-profile');
-  };
+
 
   useEffect(() => {
     if (code?.length === 4) {
@@ -120,26 +112,7 @@ export const FaceIdPage = () => {
       );
     } catch (error) {}
 
-    /*     const res = await axiosInstance.post(
-      'http://localhost:3001/api/auth/login/biometric',
-      cbor.encode({
-        biometricToken: isBiometric,
-        rawId: credential.rawId,
-        type: credential.type,
-        response: {
-          clientDataJSON: credential.response.clientDataJSON,
-          authenticatorData: credential.response.authenticatorData,
-          signature: credential.response.signature,
-          userHandle: credential.response.userHandle,
-        },
-      }),
-      {
-        headers: {
-          'content-type': 'application/cbor',
-          Accept: 'application/cbor',
-        },
-      },
-    ); */
+
   };
 
   useEffect(() => {
