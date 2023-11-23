@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { authSelector } from '../selectors/auth';
+import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
 import DraggableModal from './draggable-modal';
 import Search from './search';
 import { refresh } from '../actions/auth/thunks/refresh';
@@ -11,7 +11,10 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
-
+  const isBiometric = useSelector(isBiometricSelector);
+  console.log('isBiometric', isBiometric)
+  const isCode = useSelector(isCodeSelector);
+  console.log('isCode', isCode);
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -198,7 +201,8 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
 
           <li className='navbar__item navbar-item'>
-            <Link className='navbar-item__link' to={`${auth ? '/profile' : '/login'}`}>
+
+            <Link className='navbar-item__link' to={`${auth ? '/profile' : isCode || isBiometric? '/face-id':  '/login'}`}>
               <svg
                 xmlns='http://www.w3.org/2000/svg'
                 viewBox='0 0 40 40'

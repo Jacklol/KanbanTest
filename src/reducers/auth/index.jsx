@@ -1,6 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { authCodeDelete, authCodeUpdate, loginEnd, logout, signupBiometric, verify } from '../../actions/auth/thunks';
+import { authCodeDelete, authCodeUpdate, loginBiometric, loginCode, loginEnd, logout, signupBiometric, verify } from '../../actions/auth/thunks';
 import { clearAuth } from '../../actions/auth/clear-auth';
+
 
 export const auth = createReducer({}, (builder) => {
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
@@ -8,6 +9,16 @@ export const auth = createReducer({}, (builder) => {
     auth: payload?.status === 201 ? true : false,
     isBiometric: payload?.data?.isBiometric,
     isCode: payload?.data?.isCode,
+  }));
+  builder.addCase(loginBiometric.fulfilled, (state, { payload }) => ({
+    ...state,
+    auth:  true ,
+
+  }));
+  builder.addCase(loginCode.fulfilled, (state, { payload }) => ({
+    ...state,
+    auth: true,
+
   }));
   builder.addCase(authCodeUpdate.fulfilled, (state, { payload }) => ({
     ...state,
@@ -29,7 +40,8 @@ export const auth = createReducer({}, (builder) => {
     ...state,
     auth: false,
   }));
-  builder.addCase(clearAuth, () => ({
+  builder.addCase(clearAuth, (state) => ({
+    ...state,
     auth: false,
   }));
 });
