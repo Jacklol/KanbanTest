@@ -11,7 +11,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
   ];
   const [eventsCards, setEventsCards] = useState([]);
-  console.log('eventsCards', eventsCards)
+  console.log('eventsCards', eventsCards);
 
   const [selectedCard, setSelectedCard] = useState({});
   const requestObject = {
@@ -34,7 +34,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
         console.error(error);
       });
   }, []);
-  
+
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(() => {
     return eventsCards
@@ -64,9 +64,8 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) => {
             return item.type === 'ad' ? (
-              <div               key={item?.id || key} onClick={(e) => setSelectedCard(item)}>
+              <div key={item?.id || key} onClick={(e) => setSelectedCard(item)}>
                 <Card
-    
                   blocked={item.status}
                   image={item?.image}
                   addressTitle={item?.region}
@@ -82,13 +81,12 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
-                     key={item?.id || key}
+                key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
-           
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
@@ -114,13 +112,12 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           .map((item, key) => {
             return item.type === 'ad' ? (
               <div
-                   key={item?.id || key}
+                key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
-             
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.region}
@@ -142,7 +139,6 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 key={item?.id || key}
               >
                 <Card
-      
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
