@@ -41,7 +41,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
   return (
     <>
       <div
-        className={`w-full   relative box-content ${
+        className={`w-full box-content relative  ${
           !disabled&& isSelectOpen
             ? 'border-none'
             : error
@@ -56,7 +56,8 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
         }}
       >
         <div
-          className={`absolute   flex flex-row justify-between items-center top-0 left-0 w-full `}
+          className={`absolute  flex flex-row justify-between items-center  left-0 top-0 bottom-0 w-full `}
+
         >
           <div
             className=' flex flex-row items-center'
@@ -73,7 +74,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
-            className='w-[90%] outline-none font-normal  '
+            className='w-[90%] outline-none font-normal '
             style={{
               fontSize: px(22),
               lineHeight: px(29),

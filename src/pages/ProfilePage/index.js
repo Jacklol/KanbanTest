@@ -4,12 +4,12 @@ import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../../components/header';
 import { px } from '../../constants/Px';
-import * as S from './styled';
 
 import { logout } from '../../actions/auth';
 import { getProfile } from '../../actions/profile';
 import { profileSelector } from '../../selectors/profile';
 import { Button, CustomAlert } from '../../components';
+import { Icon } from '../../components/Icon';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
@@ -79,28 +79,44 @@ export const ProfilePage = () => {
       />
 
       <main>
-        <S.StyledContainer>
+        <div className='h-screen' style={{
+          padding: `${px(10)} ${px(15)} ${px(33)} ${px(15)}`
+        }}>
           {PROFILE.map((item) => (
-            <S.StyledObjectItem
+            <div
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                height: px(60),
+                padding: `${px(17)} ${px(18)}`,
+                borderRadius: px(0),
+                marginBottom: px(10),
+              }}
               key={item.id}
               onClick={() => setActive(item?.id)}
-              className={`${
+              className={`relative font-normal w-full ${
                 item?.id === active
                   ? 'border-solid border-[2px] border-[#0A84FE]'
                   : 'border-solid border-[2px] border-[#04B810]'
               }`}
             >
               {item.iconName && (
-                <S.StyledIcon
-                  width={px(21.1)}
-                  height={px(23.8)}
-                  viewBox='0 0 21.1 23.8'
-                  type={item.iconName}
-                />
+                <div className='absolute' style={{
+                  top: px(-8),
+                  left: px(-0.5)
+                }}>
+                  <Icon
+                    width={px(21.1)}
+                    height={px(23.8)}
+                    viewBox='0 0 21.1 23.8'
+                    type={item.iconName}
+                  />
+                </div>
+
               )}
 
               {item.name}
-            </S.StyledObjectItem>
+            </div>
           ))}
           <div
             style={{
@@ -155,7 +171,7 @@ export const ProfilePage = () => {
               buttonRightText={'Выйти'}
             />
           )}
-        </S.StyledContainer>
+        </div>
       </main>
     </div>
   );

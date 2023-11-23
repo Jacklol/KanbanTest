@@ -3,10 +3,9 @@ import 'react-phone-input-2/lib/style.css';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginEnd, loginStart } from '../../actions/auth';
-import { Button, Main } from '../../components';
+import { Button, Input, Main } from '../../components';
 import PhoneInput from '../../components/phoneInput';
 import { px } from '../../constants/Px';
-import * as S from './styled';
 
 export const LoginPage = () => {
   const dispatch = useDispatch();
@@ -93,7 +92,11 @@ export const LoginPage = () => {
         />
         {isSendPhone && (
           <div className='number'>
-            <S.StyledInput placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
+            <Input className='border-solid border-[#dddddd] ' style={{
+              borderWidth: px(1),
+              borderRadius: px(0),
+              margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
+            }} placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
           </div>
         )}
         {!isSendPhone && (

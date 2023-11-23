@@ -5,6 +5,9 @@ import { countriesDataArray } from "../data/countries"
 import Button from "./button"
 import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
 import { StateContext } from "./state-provider"
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
 
 export const SearchMenuItemPreferences = () => {
     const navigate = useNavigate()
@@ -42,7 +45,12 @@ export const SearchMenuItemPreferences = () => {
                 className='search-menu-item-preferences-close'
                 onClick={handleNavigate}
             >
-                <CloseArrowSvg />
+                <Icon
+                  type={TypesIcon.CLOSE}
+                  width={px(17)}
+                  height={px(17)}
+                  viewBox={'0 0 17 17'}
+                />
             </div>
             <div className='search-menu-item-preferences-overflow'>
                 <div className='search-menu-item-preferences-container'>

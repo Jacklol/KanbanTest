@@ -3,8 +3,12 @@ import { useNavigate } from 'react-router';
 import { Map, Placemark, YMaps } from 'react-yandex-maps';
 import { Card, RoundedButton } from '.';
 import { px } from '../constants/Px';
-
 import { ReturnButton } from './return-button';
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import { locationEvent } from '../actions/event';
+import { useDispatch, useSelector } from 'react-redux';
+import { cardsSelector } from '../selectors/event';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -25,29 +29,13 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     };
   }, [window.screen.height]);
 
-  const [yMapsCards, setYMapsCards] = useState([]);
-  const requestObject = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ skip: 0 }),
-  };
+  const dispatch = useDispatch();
+  const cards = useSelector(cardsSelector)
+
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("response isn't Ok");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setYMapsCards(data.data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    dispatch(locationEvent({ skip: 0 }))
   }, []);
+
 
   const handleClose = () => {
     navigate(-1);
@@ -75,7 +63,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           <Map
             {...props}
             defaultState={{
-              center: [yMapsCards[0]?.coordinates[0], yMapsCards[0]?.coordinates[1]],
+              center: [cards && cards[0]?.coordinates[0], cards && cards[0]?.coordinates[1]],
               zoom: 5,
             }}
             modules={['geoObject.addon.hint']}
@@ -84,7 +72,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               setSelectedCard(null);
             }}
           >
-            {yMapsCards.map(({ name, coordinates, id }) => (
+            {cards?.map(({ name, coordinates, id }) => (
               <Placemark
                 geometry={[coordinates[0], coordinates[1]]}
                 options={{
@@ -93,7 +81,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 properties={{
                   hintContent: name,
                 }}
-                onClick={() => setSelectedCard(yMapsCards.find((c) => c?.id === id))}
+                onClick={() => setSelectedCard(cards?.find((c) => c?.id === id))}
               />
             ))}
           </Map>
@@ -114,23 +102,13 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 }}
                 onClick={() => setSelectedCard(null)}
               >
-                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
-                  <g id='cancel' transform='translate(-2209 1344.999)'>
-                    <g
-                      id='Сгруппировать_39'
-                      data-name='Сгруппировать 39'
-                      transform='translate(2209 -1344.999)'
-                    >
-                      <path
-                        id='Контур_32'
-                        data-name='Контур 32'
-                        d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                        transform='translate(0 -0.001)'
-                        fill='#fff'
-                      />
-                    </g>
-                  </g>
-                </svg>
+                <Icon
+                type={TypesIcon.CLOSE}
+                fill={'#fff'}
+                width={px(17)}
+                height={px(17)}
+                viewBox={'0 0 17 17'}
+                />
               </RoundedButton>
               <Card
                 title={selectedCard?.name}
@@ -147,21 +125,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 margin: 'auto',
                 marginTop: px(16),
               }} bgColor='white' bgShadow onClick={handleNavigateLogin}>
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  width='27.5'
-                  height='26.233'
-                  viewBox='0 0 27.5 26.233'
-                  className='favorite'
-                >
-                  <path
-                    id='Контур_327'
-                    data-name='Контур 327'
-                    d='M27.461,21.755a.806.806,0,0,0-.65-.548l-8.525-1.239-3.813-7.725a.806.806,0,0,0-1.445,0L9.215,19.968.69,21.207a.806.806,0,0,0-.446,1.374l6.169,6.013L4.956,37.085a.806.806,0,0,0,1.169.849l7.625-4.009,7.625,4.009a.806.806,0,0,0,1.169-.849l-1.456-8.491,6.169-6.013A.806.806,0,0,0,27.461,21.755Zm-7.8,5.981a.805.805,0,0,0-.232.713l1.252,7.3L14.125,32.3a.806.806,0,0,0-.75,0L6.82,35.748l1.252-7.3a.806.806,0,0,0-.232-.713l-5.3-5.169L9.866,21.5a.806.806,0,0,0,.607-.441L13.75,14.42l3.278,6.641a.806.806,0,0,0,.607.441l7.329,1.065Z'
-                    transform='translate(0 -11.794)'
-                    fill='#0a84fe'
-                  />
-                </svg>
+                <Icon
+                  type={TypesIcon.STAR}
+                  width={px(27.5)}
+                  height={px(26.233)}
+                  viewBox={'0 0 27.5 26.233'}
+                />
               </RoundedButton>
             </div>
           </div>

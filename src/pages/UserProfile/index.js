@@ -8,6 +8,7 @@ import DraggableModal from '../../components/draggable-modal';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import ad2Image from '../../assets/images/ad-2.png';
+import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 
 export const UserProfile = () => {
   const navigate = useNavigate();
@@ -20,194 +21,6 @@ export const UserProfile = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const MenuOptions = [
-    {
-      id: 100,
-      name: 'Вход по  паролю',
-      iconName: 'PERSONALINFO',
-      width: 22.47,
-      height: 25.56,
-      viewBox: '0 0 22.466 25.561',
-      link: 'face-id',
-      bottom:px(25)
-    },
-    {
-      id: 1,
-      name: 'Личная информация',
-      iconName: 'PERSONALINFO',
-      width: 22.47,
-      height: 25.56,
-      viewBox: '0 0 22.466 25.561',
-      link: 'settings-profile',
-      bottom:px(25)
-    },
-    {
-      id: 2,
-      name: 'Вход и Надежность',
-      iconName: 'SECURITY',
-      width: 26.13,
-      height: 30.07,
-      viewBox: '0 0 26.128 30.074',
-      link: 'verify-face-id',
-      bottom:px(20.9)
-    },
-    {
-      id: 3,
-      name: 'Уведомления. Копии',
-      iconName: 'NOTIFICATION',
-      width: 22.97,
-      height: 27.56,
-      viewBox: '0 0 22.968 27.562',
-      link: 'notification',
-      bottom:px(23.2)
-    },
-    {
-      id: 4,
-      name: 'Управление кабинетом',
-      iconName: 'CONTROL',
-      width: 28.47,
-      height: 28.47,
-      viewBox: '0 0 28.474 28.474',
-      link: 'account-control',
-      bottom:px(22.3)
-    },
-    {
-      id: 5,
-      name: 'Банковские карты',
-      iconName: 'CARDS',
-      width: 29.12,
-      height: 23.08,
-      viewBox: '0 0 29.117 23.077',
-      link: 'add-card',
-      bottom:px(23.9)
-    },
-    {
-      id: 6,
-      name: 'Финансы. Организации',
-      iconName: 'FINANCE',
-      width: 26.58,
-      height: 28.74,
-      viewBox: '0 0 27.58 29.737',
-      link: 'finance',
-      bottom:px(25)
-    },
-    {
-      id: 7,
-      name: 'Аналитика. Финансы',
-      iconName: 'ANALYTICS',
-      width: 27.15,
-      height: 27.15,
-      viewBox: '0 0 27.145 27.145',
-      link: 'user-profile',
-      bottom:px(22.9)
-    },
-    {
-      id: 8,
-      name: 'Подписки',
-      iconName: 'SYBSCRIPTIONS',
-      width: 25.83,
-      height: 25.83,
-      viewBox: '0 0 25.827 25.827',
-      link: 'user-profile',
-      bottom:px(23.6)
-    },
-    {
-      id: 9,
-      name: 'Клубные карты',
-      iconName: 'CLUBCARTS',
-      width: 27.41,
-      height: 19.17,
-      viewBox: '0 0 27.41 19.172',
-      link: 'user-profile',
-      bottom:px(25)
-    },
-    {
-      id: 10,
-      name: 'Сертификаты',
-      iconName: 'SERTIFICATE',
-      width: 23.19,
-      height: 23.19,
-      viewBox: '0 0 23.188 23.188',
-      link: 'user-profile',
-      bottom:px(25)
-    },
-    {
-      id: 11,
-      name: 'Чат с техподдержкой',
-      iconName: 'SUPPORT',
-      width: 24.96,
-      height: 25.42,
-      viewBox: '0 0 24.964 25.423',
-      link: 'user-profile',
-      bottom:px(23.8)
-    },
-    {
-      id: 12,
-      name: 'Обращения',
-      iconName: 'APPEALS',
-      width: 24.96,
-      height: 25.42,
-      viewBox: '0 0 24.964 25.423',
-      link: 'appeals',
-      bottom:px(23.8)
-    },
-    {
-      id: 13,
-      name: 'Позвонить нам',
-      iconName: 'CALL',
-      width: 27.27,
-      height: 27.37,
-      viewBox: '0 0 27.269 27.372',
-      link: 'user-profile',
-      bottom:px(22.8)
-    },
-    {
-      id: 14,
-      name: 'Мобильная версия',
-      iconName: 'MOBILE',
-      width: 25.68,
-      height: 23.53,
-      viewBox: '0 0 25.683 23.53',
-      link: 'mobile',
-      bottom:px(25)
-    },
-    {
-      id: 15,
-      name: 'Заблокировать кабинет',
-      iconName: 'BLOCK',
-      width: 21,
-      height: 28,
-      viewBox: '0 0 21 28',
-      link: 'block-account',
-      bottom:px(23)
-    },
-    {
-      id: 16,
-      name: 'Перевод кабинета',
-      iconName: 'TRANSFER',
-      width: 28.98,
-      height: 26.08,
-      viewBox: '0 0 30.48 27.582',
-      link: 'translation-office',
-      bottom:px(25)
-    },
-    {
-      id: 17,
-      name: 'Удалить кабинет',
-      iconName: 'DELETE',
-      width: 20.5,
-      height: 25.23,
-      viewBox: '0 0 20.5 25.231',
-      link: 'delete-account',
-      bottom:px(25)
-    },
-  ];
-
-  const options = [
-    { id: 1, name: 'Игра. Отдых. Услуги' },
-    { id: 2, name: 'Гиды. Обучение. Туры' },
-    { id: 3, name: 'Турниры. Соревнования' },
-  ];
   const [show, setShow] = useState(false);
 
   const navigeRoute = (link) => {
@@ -261,9 +74,9 @@ export const UserProfile = () => {
             paddingBottom: px(10),
           }}
         >
-          {MenuOptions?.map((item) => (
+          {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center ${item.id===MenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
+              className={`flex flex-row items-center ${item.id===UserProfilePageMenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
@@ -330,7 +143,7 @@ export const UserProfile = () => {
             }}
           >
             <div className='border-solid border-black border-[2px] border-opacity-30'>
-              {options?.map((item) => (
+              {UserProfilePageOptions?.map((item) => (
                 <div
                   key={item.id}
                   className={`flex  

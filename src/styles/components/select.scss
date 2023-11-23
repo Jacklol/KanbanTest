@@ -20,6 +20,19 @@
             transition: all 0.3s;
         }
     }
+    & .arrow-down {
+        position: absolute;
+        top: 50%;
+        right: px(18);
+        transform: translateY(-50%);
+        width: px(8);
+        height: px(6);
+        transition: all 0.3s;
+        &.open {
+            transform: (rotate(180deg));
+            transition: all 0.3s;
+        }
+    }
 }
 
 .start {

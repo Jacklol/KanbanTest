@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react';
-
 import { Header, Menu } from '../../components';
-import { StyledContainer } from './styled';
 import { useLocation } from 'react-router-dom';
 
 export const UserAccount = () => {
@@ -13,10 +11,10 @@ export const UserAccount = () => {
   return (
     <div  className="global-container">
       <main>
-        <StyledContainer>
+        <div className='bg-[white] h-screen'>
           <Header />
           <Menu />
-        </StyledContainer>
+        </div>
       </main>
     </div>
   );

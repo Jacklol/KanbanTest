@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import StyledInput from '../../components/styled-input';
 
 export const ConfidentialInfoPage = () => {

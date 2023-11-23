@@ -32,7 +32,12 @@ export const HomeAddPopup = ({ children, search, path }) => {
       <div className='home-add-popup-container-overflow'>
         <div className='home-add-popup-content'>
           <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
-            <CloseArrowSvg />
+            <Icon
+              type={TypesIcon.CLOSE}
+              width={px(17)}
+              height={px(17)}
+              viewBox={'0 0 17 17'}
+            />
           </div>
 
           <div className='home-add-popup-content-photo-text'>

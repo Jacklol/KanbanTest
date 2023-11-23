@@ -4,6 +4,8 @@ import Checkbox from "./checkbox"
 import { SearchMenuFilterGameSvg } from "./../assets/svgs/games"
 import { StateContext } from "./state-provider"
 import { px } from "../constants/Px"
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
 
 export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     const { selectedOptions, setSelectedOptions } = useContext(StateContext);
@@ -65,25 +67,30 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
                                 : selectedOption === option?.value
 
                         return (
-                            <div
-                                key={option.label}
-                                className={`search-menu-filter-block-game-item ${
-                                    isChecked ? "selected" : ""
-                                }`}
-                                onClick={() => setSelectedOption(option?.value)}
-                            >
-                                <div className='search-menu-filter-block-game-content'>
-                                    <div className='search-menu-filter-block-game-svg'>
-                                        <SearchMenuFilterGameSvg />
-                                    </div>
-                                    <div>
-                                        <h3>{filter.title}</h3>
-                                        <p>{option.label}</p>
-                                    </div>
-                                </div>
-                                <Checkbox checked={isChecked} />
+                          <div
+                            key={option.label}
+                            className={`search-menu-filter-block-game-item ${
+                              isChecked ? 'selected' : ''
+                            }`}
+                            onClick={() => setSelectedOption(option?.value)}
+                          >
+                            <div className='search-menu-filter-block-game-content'>
+                              <div className='search-menu-filter-block-game-svg'>
+                                <Icon
+                                  type={TypesIcon.GAMES}
+                                  width={px(24.128)}
+                                  height={px(26.848)}
+                                  viewBox={'0 0 24.128 26.848'}
+                                />
+                              </div>
+                              <div>
+                                <h3>{filter.title}</h3>
+                                <p>{option.label}</p>
+                              </div>
                             </div>
-                        )
+                            <Checkbox checked={isChecked} />
+                          </div>
+                        );
                     })}
                 </div>
             )}
