@@ -24,16 +24,16 @@ export const Test = () => {
   return (
     <div className='global-container'>
       <main>
-        {/*<DraggableModal show={show} onClose={setShow}>*/}
-        {/*  <RegistrationCardModal />*/}
-        {/*</DraggableModal>*/}
+        <DraggableModal show={show} onClose={setShow}>
+          <RegistrationCardModal />
+        </DraggableModal>
 
 
-          <FooterSlider/>
+          {/*<FooterSlider/>*/}
       </main>
 
       {/*<PhoneInput handleChangePhone={(e)=>setPhone(e.target.value)} phone={phone} setPhone={setPhone}/>*/}
-      {/*<button onClick={() => setShow(true)}>open modal</button>*/}
+      <button onClick={() => setShow(true)}>open modal</button>
     </div>
   );
 };

@@ -63,10 +63,9 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
 
   return (
     <Swiper
-      onRealIndexChange={(element)=>setActiveIndex(element.activeIndex)}
       spaceBetween={0}
       modules={[Navigation, Pagination]}
-      pagination={{ clickable: true }}
+      pagination={{ clickable: true}}
       navigation={
         !screenWidthHorizontal
           ? {
@@ -78,11 +77,11 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
               nextEl: '.popup-arrow-next',
             }
       }
-      className={`home_page-hero  ${
+      className={`home_page-hero   ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}
-
+       onRealIndexChange={(element)=>setActiveIndex(element.activeIndex)}
 
     >
       {images.map((img, i) =>  (<SwiperSlide key={i}>
