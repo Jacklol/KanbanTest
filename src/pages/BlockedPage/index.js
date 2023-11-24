@@ -1,5 +1,4 @@
 import { TypesIcon } from '@/types/TypesIcon';
-import * as S from './styled';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { useEffect } from 'react';
@@ -19,8 +18,12 @@ export const BlockedPage = () => {
   return (
     <main>
       <div className='global-container'>
-        <S.StyledContainer>
-          <S.StyledArrowWrapper>
+        <div className='flex flex-column min-h-screen h-auto' style={{
+          padding: `${px(10)} ${px(20)} ${px(72)} ${px(20)}`
+        }}>
+          <div style={{
+            padding: `${px(15)} 0`,
+          }}>
             <Link to='/login'>
               <Icon
                 viewBox='0 0 11.6 19.8'
@@ -29,30 +32,39 @@ export const BlockedPage = () => {
                 type={TypesIcon.BACK}
               />
             </Link>
-          </S.StyledArrowWrapper>
+          </div>
 
-          <S.StyledWrapper>
+          <div className='flex justify-center' style={{
+            padding: `${px(10)} 0 ${px(11.7)} 0`,
+          }}>
             <Icon
               viewBox='0 0 59.3 59.3'
               width={px(59.3)}
               height={px(59.3)}
               type={TypesIcon.REDCLOSE}
             />
-          </S.StyledWrapper>
-          <S.StyledText className='text-center'>
+          </div>
+          <p style={{
+            fontSize: px(32),
+            lineHeight: px(32),
+            marginBottom: px(10),
+          }} className='text-center text-[#000000]'>
             Вход временно
             <br /> заблокирован
-          </S.StyledText>
-          <S.StyledTextBody className='text-center'>
+          </p>
+          <p style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }} className='text-center text-[#000000] font-normal'>
             Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз <br /> через 5 минут.
-          </S.StyledTextBody>
+          </p>
 
           <Button style={{
             padding: `${px(17)} ${px(12)} ${px(17)} ${px(13)}`
           }} type='submit' className='border-[1px] border-solid border-[#dddddd]' disabled={false}  borderRadius={0} marginTop={20} >
             ОК
           </Button>
-        </S.StyledContainer>
+        </div>
       </div>
     </main>
   );

@@ -616,3 +616,25 @@ export const menuComponentMenuItems = [
   { icon: TypesIcon.LAMP, width: px(24.715),height: px(29.646),viewBox:'0 0 24.715 29.646' },
   { icon: TypesIcon.DOTSMORE, width: px(28),height: px(6),viewBox:'0 0 28 6'},
 ]
+export const footerNetworkIcons=[
+  {id:1, type:TypesIcon.TELEGRAMWITHOUTBG,width:px(31.15),height:px(24),viewBox:'0 0 31.154 24', href:'https:/t.me'},
+  {id:2, type:TypesIcon.VKONTAKTE,width:px(40.22),height:px(22.97),viewBox:'0 0 40.222 22.97', href:'https:/t.me'},
+  {id:3, type:TypesIcon.YOUTUBE,width:px(22.05),height:px(23.99),viewBox:'0 0 22.05 23.993', href:'https:/t.me'},
+]
+export const footerProjectXOptions = [
+  { id: 1, value: 'option1', label: 'Option 1', link: 'link' },
+  { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
+  { id: 3, value: 'option3', label: 'Option 3', link: 'link' },
+];
+export const footerAdvertOptions = [
+  {
+    value: 'Скачать MEDIA KIT',
+    label: 'Скачать MEDIA KIT',
+    link: 'link',
+  },
+  {
+    value: 'Разместить рекламу',
+    label: 'Разместить рекламу',
+    link: 'link',
+  },
+];

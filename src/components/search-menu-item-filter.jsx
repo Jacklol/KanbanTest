@@ -9,6 +9,10 @@ import RangeSlider from './range-slider';
 import RoundedButton from './rounded-button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
+import { useDispatch, useSelector } from 'react-redux';
+import { cardsSelector } from '../selectors/event';
+import { locationEvent } from '../actions/event';
+
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -24,6 +28,9 @@ export const SearchMenuItemFilter = ({
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [scrollActive, setScrollActive] = useState(false);
+  const dispatch = useDispatch();
+  const fetchedData = useSelector(cardsSelector)
+
   
   const getDefaultStateMapping = () => ({
     discount: [],
@@ -42,7 +49,9 @@ export const SearchMenuItemFilter = ({
       currentLon: position ? position?.longitude : 0,
     },
   });
+
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
+
   useEffect(() => {
     setFilterTotalOptions({
       ...filterTotalOptions,
@@ -54,27 +63,24 @@ export const SearchMenuItemFilter = ({
       eventType: selectedItem?.eventType,
     });
   }, [position]);
-  const requestObject = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ skip: 0, take: 100, where: filterTotalOptions }),
-  };
+
+
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("response isn't Ok");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setResultsListItems(data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    dispatch(locationEvent({ skip: 0, take: 100, where: filterTotalOptions }))
+    setResultsListItems(fetchedData)
+    // fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
+    //   .then((response) => {
+    //     if (!response.ok) {
+    //       throw new Error("response isn't Ok");
+    //     }
+    //     return response.json();
+    //   })
+    //   .then((data) => {
+    //     setResultsListItems(data);
+    //   })
+    //   .catch((error) => {
+    //     console.error(error);
+    //   });
   }, [filterTotalOptions]);
 
   useEffect(() => {

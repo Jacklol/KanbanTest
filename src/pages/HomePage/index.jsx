@@ -25,6 +25,9 @@ import { px } from '../../constants/Px';
 import { regexEmail } from './../../constants/Component/index';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
+import { useDispatch, useSelector } from 'react-redux';
+import { subscribeSelector } from '../../selectors/subscription';
+import { addSubscription } from '../../actions/subscription';
 
 
 export const HomePage = () => {
@@ -56,34 +59,32 @@ export const HomePage = () => {
     });
   };
 
+  const dispatch = useDispatch();
+  const isSubscribed = useSelector(subscribeSelector)
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const requestObject = {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email: subscription }),
-    };
-    fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
-      .then((response) => {
-        if (response.status === 409) {
-          setIsChecked(false);
-        } else if (response.status === 421) {
-          setIsChecked(false);
-        } else if (response.status === 400) {
-          setIsChecked(false);
-        } else if (response.status === 201) {
-          setIsChecked(false);
-        } else {
-          setIsChecked(false);
-        }
-        return response.json();
-      })
-      .catch((error) => {
-        setIsChecked(false);
-      });
+    dispatch(addSubscription({ email: subscription }))
+    setIsChecked(isSubscribed)
+    // fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
+    //   .then((response) => {
+    //     if (response.status === 409) {
+    //       setIsChecked(false);
+    //     } else if (response.status === 421) {
+    //       setIsChecked(false);
+    //     } else if (response.status === 400) {
+    //       setIsChecked(false);
+    //     } else if (response.status === 201) {
+    //       setIsChecked(false);
+    //     } else {
+    //       setIsChecked(false);
+    //     }
+    //     return response.json();
+    //   })
+    //   .catch((error) => {
+    //     setIsChecked(false);
+    //   });
   };
 
   const handleChangeEmail = (e) => {
@@ -343,7 +344,7 @@ export const HomePage = () => {
                     marginTop={20}
                     bgColorHover={'#0a84fe'}
                     type='submit'
-                    disabled={!isChecked || !isValidEmail || !subscription}
+                     disabled={!isChecked || !isValidEmail || !subscription}
                     className='flex flex-row '
                     style={{
                       gap:px(9.6)

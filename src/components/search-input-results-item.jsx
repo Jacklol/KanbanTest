@@ -1,8 +1,7 @@
 import React from "react"
-import { SearchMenuItemEducationSvg } from "../assets/svgs/search-menu-item-education"
-import { SearchMenuItemGamesSvg } from "../assets/svgs/search-menu-item-games"
-import { SearchMenuItemTourSvg } from "../assets/svgs/search-menu-item-tour"
-import { SearchMenuItemTournamentSvg } from "../assets/svgs/search-menu-item-tournament"
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
 
 export default function SearchInputResultsItem({
     svg,
@@ -13,15 +12,40 @@ export default function SearchInputResultsItem({
     const mapSvg = (eventType) => {
         switch (eventType) {
             case "game":
-                return <SearchMenuItemGamesSvg />
+                return <Icon
+                  type={TypesIcon.GAMES}
+                  width={px(24.128)}
+                  height={px(26.848)}
+                  viewBox={'0 0 24.128 26.848'}
+                />
             case "guides_education":
-                return <SearchMenuItemEducationSvg />
+                return <Icon
+                  type={TypesIcon.EDUCATION}
+                  width={px(25.809)}
+                  height={px(25.806)}
+                  viewBox={'0 0 25.809 25.806'}
+                />
             case "tour":
-                return <SearchMenuItemTourSvg />
+                return <Icon
+                  type={TypesIcon.GOLF}
+                  width={px(25.213)}
+                  height={px(30.251)}
+                  viewBox={'0 0 25.213 30.251'}
+                />
             case "tournaments":
-                return <SearchMenuItemTournamentSvg />
+                return <Icon
+                  type={TypesIcon.TOURNAMENT}
+                  width={px(24.551)}
+                  height={px(22.098)}
+                  viewBox={'0 0 24.551 22.098'}
+                />
             default:
-                return <SearchMenuItemGamesSvg />
+                return <Icon
+                  type={TypesIcon.GAMES}
+                  width={px(24.128)}
+                  height={px(26.848)}
+                  viewBox={'0 0 24.128 26.848'}
+                />
         }
     }
     return (

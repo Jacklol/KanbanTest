@@ -28,10 +28,10 @@ export const Button = ({
       ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
       
        ${bgColor ? `hover:bg-[${bgColor}]` : 'hover:bg-[#087bef]'}
-       ${bgOpacityDisabled ? `disabled:bg-opacity-${bgOpacityDisabled}` : 'disabled:bg-opacity-50'}
+      
 
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
-       
+      
        `}
       style={{
         fontSize: px(fontSize || 20),
@@ -42,6 +42,7 @@ export const Button = ({
         borderRadius: borderRadius !== undefined ? px(borderRadius) : px(25),
         color: color ? `${color}` : '#fff',
         background:bgColor!==undefined? `${bgColor}`: '#0a84fe',
+        opacity:disabled?bgOpacityDisabled? bgOpacityDisabled: 0.5:null,
         ...style
       }}
       onClick={onClick}

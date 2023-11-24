@@ -1,5 +1,4 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import { pick } from 'lodash';
 import { profile } from './profile';
 import { loaders } from './loaders/index';
 import { auth } from './auth';
@@ -8,6 +7,8 @@ import storage from 'redux-persist/lib/storage'
 import { image } from './image';
 import { modals } from './modal';
 import { event } from './event';
+import { isSubscription } from './subscription';
+import { searchedValue } from './search';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -27,7 +28,10 @@ export const createRootReducer = () => {
     image,
     modals,
     auth: persistReducer(persistConfig, auth),
-    event
+    event,
+    isSubscription,
+    searchedValue,
+
   });
 
   return (state, action) => {

@@ -87,6 +87,17 @@ import  {ReactComponent as vk } from './icons/vkontakte.svg'
 import  {ReactComponent as youtube } from './icons/youtube.svg'
 import  {ReactComponent as telegramWithoutBg} from './icons/telegram-without-bg.svg'
 import  {ReactComponent as dropdown} from './icons/dropdown.svg'
+import  {ReactComponent as whiteLock} from './icons/white-lock.svg'
+import  {ReactComponent as line} from './icons/line.svg'
+import  {ReactComponent as arrowTop} from './icons/arrow-top.svg'
+import  {ReactComponent as jcb} from './icons/jcb.svg'
+import  {ReactComponent as visa} from './icons/visa.svg'
+import  {ReactComponent as mastercard} from './icons/mastercard.svg'
+import  {ReactComponent as mirFooter} from './icons/mir-footer.svg'
+import  {ReactComponent as paypal} from './icons/paypal.svg'
+import  {ReactComponent as education} from './icons/education.svg'
+import  {ReactComponent as golf} from './icons/golf.svg'
+import  {ReactComponent as tournament} from './icons/tournament.svg'
 
 
 
@@ -184,6 +195,17 @@ const sprite = {
   [TypesIcon.YOUTUBE]:youtube,
   [TypesIcon.TELEGRAMWITHOUTBG]:telegramWithoutBg,
   [TypesIcon.DROPDOWN]:dropdown,
+  [TypesIcon.WHITELOCK]:whiteLock,
+  [TypesIcon.LINE]:line,
+  [TypesIcon.ARROWTOP]:arrowTop,
+  [TypesIcon.JCB]:jcb,
+  [TypesIcon.VISA]:visa,
+  [TypesIcon.MASTERCARD]:mastercard,
+  [TypesIcon.MIRFOOTER]:mirFooter,
+  [TypesIcon.PAYPAL]:paypal,
+  [TypesIcon.EDUCATION]:education,
+  [TypesIcon.GOLF]:golf,
+  [TypesIcon.TOURNAMENT]:tournament
 
 
 

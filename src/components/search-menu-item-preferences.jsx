@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react"
 import { useNavigate } from "react-router"
-import CloseArrowSvg from "../assets/svgs/close-arrow"
 import { countriesDataArray } from "../data/countries"
 import Button from "./button"
 import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"

@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react"
 import { SearchMenuFilterBlockItem } from "./search-menu-filter-block-item"
 import Checkbox from "./checkbox"
-import { SearchMenuFilterGameSvg } from "./../assets/svgs/games"
 import { StateContext } from "./state-provider"
 import { px } from "../constants/Px"
 import { Icon } from './Icon';
