@@ -7,7 +7,7 @@ import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { useOutSideClick } from '@/hooks/useOutSideClick';
 import { px } from '../../constants/Px';
 import Button from '../button';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
   const modals = useSelector(selectModals);

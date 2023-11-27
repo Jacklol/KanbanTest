@@ -98,6 +98,12 @@ import  {ReactComponent as paypal} from './icons/paypal.svg'
 import  {ReactComponent as education} from './icons/education.svg'
 import  {ReactComponent as golf} from './icons/golf.svg'
 import  {ReactComponent as tournament} from './icons/tournament.svg'
+import  {ReactComponent as burgerMenu} from './icons/burger-menu.svg'
+import  {ReactComponent as headerBell} from './icons/header-bell.svg'
+import  {ReactComponent as headerProfile} from './icons/person-in-circle-header.svg'
+
+
+
 
 
 
@@ -205,7 +211,12 @@ const sprite = {
   [TypesIcon.PAYPAL]:paypal,
   [TypesIcon.EDUCATION]:education,
   [TypesIcon.GOLF]:golf,
-  [TypesIcon.TOURNAMENT]:tournament
+  [TypesIcon.TOURNAMENT]:tournament,
+  [TypesIcon.BURGERMENU]:burgerMenu,
+  [TypesIcon.HEADERBELL]:headerBell,
+  [TypesIcon.HEADERPROFILE]:headerProfile,
+
+
 
 
 
