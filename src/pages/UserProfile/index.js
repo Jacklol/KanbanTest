@@ -50,7 +50,8 @@ export const UserProfile = () => {
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
-            <img
+            <image
+              alt='default photo'
               style={{
                 width: px(40),
                 height: px(40),
@@ -76,7 +77,11 @@ export const UserProfile = () => {
         >
           {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center ${item.id===UserProfilePageMenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
+              className={`flex flex-row items-center ${
+                item.id === UserProfilePageMenuOptions.length - 1
+                  ? ''
+                  : 'border-b-solid border-b-[1px] border-b-black'
+              }`}
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
