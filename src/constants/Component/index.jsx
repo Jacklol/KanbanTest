@@ -626,6 +626,7 @@ export const footerProjectXOptions = [
   { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
   { id: 3, value: 'option3', label: 'Option 3', link: 'link' },
 ];
+
 export const footerAdvertOptions = [
   {
     value: 'Скачать MEDIA KIT',
@@ -636,5 +637,35 @@ export const footerAdvertOptions = [
     value: 'Разместить рекламу',
     label: 'Разместить рекламу',
     link: 'link',
+  },
+];
+
+export const clubCards = [
+  {
+    name: 'ДЖОННИ КОЛЬТ',
+    location: 'Франция, Марсель',
+    id: '7579086',
+    type: 'Classic',
+    startDate: `06:30 26 МАР 2021`,
+    endDate: `06:30 26 МАР 2024`,
+    cardNumber: '000000000100',
+  },
+  {
+    name: 'ДЖОННИ КОЛЬТ',
+    location: 'Франция, Марсель',
+    id: '7579086',
+    type: 'Classic',
+    startDate: `06:30 26 МАР 2022`,
+    endDate: `06:30 26 МАР 2024`,
+    cardNumber: '000000000101',
+  },
+  {
+    name: 'ДЖОННИ КОЛЬТ',
+    location: 'Франция, Марсель',
+    id: '7579086',
+    type: 'Classic',
+    startDate: `06:30 26 МАР 2022`,
+    endDate: `06:30 26 МАР 2023`,
+    cardNumber: '000000000134',
   },
 ];

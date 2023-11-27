@@ -1,42 +1,12 @@
-import QRCode from 'react-qr-code';
 import { Main } from '../../components';
 import { LoyaltyCard } from '../../components/loyalty-card';
+import { clubCards } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
 export const ClubCardsPage = () => {
-  const clubCards = [
-    {
-      name: 'ДЖОННИ КОЛЬТ',
-      location: 'Франция, Марсель',
-      id: '7579086',
-      type: 'Classic',
-      startDate: `06:30 26 МАР 2021`,
-      endDate: `06:30 26 МАР 2024`,
-      cardNumber: '000000000100',
-    },
-    {
-      name: 'ДЖОННИ КОЛЬТ',
-      location: 'Франция, Марсель',
-      id: '7579086',
-      type: 'Classic',
-      startDate: `06:30 26 МАР 2022`,
-      endDate: `06:30 26 МАР 2024`,
-      cardNumber: '000000000101',
-    },
-    {
-      name: 'ДЖОННИ КОЛЬТ',
-      location: 'Франция, Марсель',
-      id: '7579086',
-      type: 'Classic',
-      startDate: `06:30 26 МАР 2022`,
-      endDate: `06:30 26 МАР 2023`,
-      cardNumber: '000000000134',
-    },
-  ];
   return (
     <Main>
-      <div 
-      className='flex justify-center items-center'>
+      <div className='flex justify-center items-center'>
         <p
           style={{
             fontSize: px(32),
