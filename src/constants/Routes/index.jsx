@@ -40,4 +40,5 @@ export const routes = {
   translationOffice: '/translation-office',
   holiday: '/holiday',
   clubCards: '/club-cards',
+  sort: '/sort',
 };
