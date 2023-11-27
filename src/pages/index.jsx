@@ -41,6 +41,7 @@ import { DeleteAccountPage } from './DeleteAccountPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { HolidayPage } from './HolidayPage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
+import { ClubCardsPage } from './ClubCardsPage';
 
 export const Router = () => (
   <StateProvider>
@@ -85,6 +86,7 @@ export const Router = () => (
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
       <Route path={routes.translationOffice} element={<TranslationOfficePage />} />
       <Route path={routes.holiday} element={<HolidayPage />} />
+      <Route path={routes.clubCards} element={<ClubCardsPage />} />
       <Route path={routes.test} element={<Test />} />
     </Routes>
   </StateProvider>
