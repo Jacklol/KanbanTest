@@ -74,7 +74,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
-            className='w-[90%] outline-none font-normal '
+            className='w-[90%] outline-none font-normal'
             style={{
               fontSize: px(22),
               lineHeight: px(29),

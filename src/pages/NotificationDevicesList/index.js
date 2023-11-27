@@ -2,8 +2,10 @@ import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import Switch from '../../components/switch';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 export const NotificationDevicesList = () => {
+  const [toggle, setToggle] = useState(false);
   return (
     <Main title='Список устройств '>
       <div className='flex flex-column '>
@@ -72,7 +74,7 @@ export const NotificationDevicesList = () => {
                 width:px(51),
                 height:px(31)
               }}>
-                <Switch />
+                <Switch toggle={toggle} setToggle={setToggle} />
               </div>
             </div>
           </div>

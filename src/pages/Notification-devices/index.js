@@ -2,9 +2,11 @@ import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import Switch from '../../components/switch';
 import { useNavigate } from 'react-router';
+import { useState } from 'react';
 
 export const NotificationDevices = () => {
   const navigate = useNavigate();
+  const [toggle, setToggle] = useState(false);
   const navigateTo = (link) => {
     navigate(link);
   };
@@ -38,7 +40,7 @@ export const NotificationDevices = () => {
               lineHeight:px(20)
             }} className='font-normal '>{item.subTitle}</p>
               </div>
-              {item.switch && <div><Switch /></div>}
+              {item.switch && <div><Switch toggle={toggle} setToggle={setToggle}  /></div>}
             </div>
           ))}
         </div>

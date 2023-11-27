@@ -7,7 +7,7 @@ import { HeroSearch } from './hero-search';
 import StyledVideo from './styled-video';
 
 
-export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistrationCard }) => {
+export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
