@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Checkbox, Main } from '../../components';
+import { Checkbox, Main, SearchCard } from '../../components';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -7,7 +7,7 @@ import { sort } from '../../constants/Component';
 
 export const SortPage = () => {
   const [selectedOption, setSelectedOption] = useState('default');
-
+  const [show, setShow] = useState(true);
   const handleOptionChange = (e) => setSelectedOption(e.target.value);
 
   return (
@@ -61,6 +61,7 @@ export const SortPage = () => {
           </div>
         ))}
       </div>
+      <SearchCard title='Клубные карты' setShow={setShow} show={show} buttonTitle='Найти' />
     </Main>
   );
 };

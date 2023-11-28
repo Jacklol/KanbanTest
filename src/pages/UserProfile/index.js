@@ -12,9 +12,10 @@ import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../consta
 
 export const UserProfile = () => {
   const navigate = useNavigate();
+  console.log('process.env.REACT_APP_STATIC_URL', process.env.REACT_APP_STATIC_URL);
 
   const profile = useSelector(profileSelector);
-
+  console.log('profile?.profileImage?.url', profile?.profileImage?.url)
   const { pathname } = useLocation();
 
   useEffect(() => {

@@ -251,7 +251,6 @@ export const selectionsDate = {
     '20',
     '21',
     '22',
-    '22',
     '23',
     '24',
     '25',
@@ -332,7 +331,6 @@ export const timeDate = {
   ],
 };
 
-
 export const settingsProfilePageValuesOthers = {
   other1: '',
   other2: '',
@@ -411,10 +409,10 @@ export const timeDateSendingNotification = {
 };
 
 export const NotificationSendingTimePageDataDays = [
-  {id:1,day:'Ежедневно'},
-  {id:2,day:'Будние'},
-  {id:3,day:'Выходные'},
-]
+  { id: 1, day: 'Ежедневно' },
+  { id: 2, day: 'Будние' },
+  { id: 3, day: 'Выходные' },
+];
 export const UserProfilePageMenuOptions = [
   {
     id: 100,
@@ -424,7 +422,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
     link: 'face-id',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 1,
@@ -434,7 +432,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
     link: 'settings-profile',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 2,
@@ -444,7 +442,7 @@ export const UserProfilePageMenuOptions = [
     height: 30.07,
     viewBox: '0 0 26.128 30.074',
     link: 'verify-face-id',
-    bottom:px(20.9)
+    bottom: px(20.9),
   },
   {
     id: 3,
@@ -454,7 +452,7 @@ export const UserProfilePageMenuOptions = [
     height: 27.56,
     viewBox: '0 0 22.968 27.562',
     link: 'notification',
-    bottom:px(23.2)
+    bottom: px(23.2),
   },
   {
     id: 4,
@@ -464,7 +462,7 @@ export const UserProfilePageMenuOptions = [
     height: 28.47,
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
-    bottom:px(22.3)
+    bottom: px(22.3),
   },
   {
     id: 5,
@@ -474,7 +472,7 @@ export const UserProfilePageMenuOptions = [
     height: 23.08,
     viewBox: '0 0 29.117 23.077',
     link: 'add-card',
-    bottom:px(23.9)
+    bottom: px(23.9),
   },
   {
     id: 6,
@@ -484,7 +482,7 @@ export const UserProfilePageMenuOptions = [
     height: 28.74,
     viewBox: '0 0 27.58 29.737',
     link: 'finance',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 7,
@@ -494,7 +492,7 @@ export const UserProfilePageMenuOptions = [
     height: 27.15,
     viewBox: '0 0 27.145 27.145',
     link: 'user-profile',
-    bottom:px(22.9)
+    bottom: px(22.9),
   },
   {
     id: 8,
@@ -504,7 +502,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.83,
     viewBox: '0 0 25.827 25.827',
     link: 'user-profile',
-    bottom:px(23.6)
+    bottom: px(23.6),
   },
   {
     id: 9,
@@ -514,7 +512,7 @@ export const UserProfilePageMenuOptions = [
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
     link: 'user-profile',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 10,
@@ -524,7 +522,7 @@ export const UserProfilePageMenuOptions = [
     height: 23.19,
     viewBox: '0 0 23.188 23.188',
     link: 'user-profile',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 11,
@@ -534,7 +532,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.42,
     viewBox: '0 0 24.964 25.423',
     link: 'user-profile',
-    bottom:px(23.8)
+    bottom: px(23.8),
   },
   {
     id: 12,
@@ -544,7 +542,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.42,
     viewBox: '0 0 24.964 25.423',
     link: 'appeals',
-    bottom:px(23.8)
+    bottom: px(23.8),
   },
   {
     id: 13,
@@ -554,7 +552,7 @@ export const UserProfilePageMenuOptions = [
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
     link: 'user-profile',
-    bottom:px(22.8)
+    bottom: px(22.8),
   },
   {
     id: 14,
@@ -564,7 +562,7 @@ export const UserProfilePageMenuOptions = [
     height: 23.53,
     viewBox: '0 0 25.683 23.53',
     link: 'mobile',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 15,
@@ -574,7 +572,7 @@ export const UserProfilePageMenuOptions = [
     height: 28,
     viewBox: '0 0 21 28',
     link: 'block-account',
-    bottom:px(23)
+    bottom: px(23),
   },
   {
     id: 16,
@@ -584,7 +582,7 @@ export const UserProfilePageMenuOptions = [
     height: 26.08,
     viewBox: '0 0 30.48 27.582',
     link: 'translation-office',
-    bottom:px(25)
+    bottom: px(25),
   },
   {
     id: 17,
@@ -594,7 +592,7 @@ export const UserProfilePageMenuOptions = [
     height: 25.23,
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
-    bottom:px(25)
+    bottom: px(25),
   },
 ];
 export const UserProfilePageOptions = [
@@ -604,23 +602,57 @@ export const UserProfilePageOptions = [
 ];
 export const menuComponentMenuItems = [
   {},
-  { icon: TypesIcon.SETTINGS, width:px(28.214), height:px(28.214),viewBox:'0 0 28.214 28.214',link:'/user-profile' },
-  { icon: TypesIcon.STAR, width: px(27.5), height: px(26.233),viewBox: '0 0 27.5 26.233' },
-  { icon: TypesIcon.PENSIL, title: "дневник", link: "", width: px(18.51),height: px(23.873),viewBox:'0 0 18.51 23.873' },
-  { title: "зал<br>славы" },
-  { title: "Новости" },
+  {
+    icon: TypesIcon.SETTINGS,
+    width: px(28.214),
+    height: px(28.214),
+    viewBox: '0 0 28.214 28.214',
+    link: '/user-profile',
+  },
+  { icon: TypesIcon.STAR, width: px(27.5), height: px(26.233), viewBox: '0 0 27.5 26.233' },
+  {
+    icon: TypesIcon.PENSIL,
+    title: 'дневник',
+    link: '',
+    width: px(18.51),
+    height: px(23.873),
+    viewBox: '0 0 18.51 23.873',
+  },
+  { title: 'зал<br>славы' },
+  { title: 'Новости' },
   {},
-  { title: "Отчеты" },
-  { icon: TypesIcon.BOOKING, width: px(51.919), height: px(61.411),viewBox: '0 0 51.919 61.411'},
-  { icon: TypesIcon.SEVEN, width: px(24.5),height: px(31),viewBox: '0 0 24.5 31'},
-  { icon: TypesIcon.LAMP, width: px(24.715),height: px(29.646),viewBox:'0 0 24.715 29.646' },
-  { icon: TypesIcon.DOTSMORE, width: px(28),height: px(6),viewBox:'0 0 28 6'},
-]
-export const footerNetworkIcons=[
-  {id:1, type:TypesIcon.TELEGRAMWITHOUTBG,width:px(31.15),height:px(24),viewBox:'0 0 31.154 24', href:'https:/t.me'},
-  {id:2, type:TypesIcon.VKONTAKTE,width:px(40.22),height:px(22.97),viewBox:'0 0 40.222 22.97', href:'https:/t.me'},
-  {id:3, type:TypesIcon.YOUTUBE,width:px(22.05),height:px(23.99),viewBox:'0 0 22.05 23.993', href:'https:/t.me'},
-]
+  { title: 'Отчеты' },
+  { icon: TypesIcon.BOOKING, width: px(51.919), height: px(61.411), viewBox: '0 0 51.919 61.411' },
+  { icon: TypesIcon.SEVEN, width: px(24.5), height: px(31), viewBox: '0 0 24.5 31' },
+  { icon: TypesIcon.LAMP, width: px(24.715), height: px(29.646), viewBox: '0 0 24.715 29.646' },
+  { icon: TypesIcon.DOTSMORE, width: px(28), height: px(6), viewBox: '0 0 28 6' },
+];
+export const footerNetworkIcons = [
+  {
+    id: 1,
+    type: TypesIcon.TELEGRAMWITHOUTBG,
+    width: px(31.15),
+    height: px(24),
+    viewBox: '0 0 31.154 24',
+    href: 'https:/t.me',
+  },
+  {
+    id: 2,
+    type: TypesIcon.VKONTAKTE,
+    width: px(40.22),
+    height: px(22.97),
+    viewBox: '0 0 40.222 22.97',
+    href: 'https:/t.me',
+  },
+  {
+    id: 3,
+    type: TypesIcon.YOUTUBE,
+    width: px(22.05),
+    height: px(23.99),
+    viewBox: '0 0 22.05 23.993',
+    href: 'https:/t.me',
+  },
+];
 export const footerProjectXOptions = [
   { id: 1, value: 'option1', label: 'Option 1', link: 'link' },
   { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
@@ -712,3 +744,38 @@ export const sort = [
     value: 'expired',
   },
 ];
+
+export const getDaysInMonth = (year, month) => {
+  return new Date(year, month, 0).getDate();
+};
+
+export const getData = (data) => {
+  const date = new Date();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
+
+  
+  if (data?.year === `${currentYear}`&& data?.month === selectionsDate?.month?.[currentMonth]) {
+
+    const NewDataYear = {
+
+      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth ),
+      day: selectionsDate?.day?.filter((item) => +item >= currentDay),
+      year: selectionsDate?.year?.filter((item) => +item >= currentYear),
+    };
+
+    return  NewDataYear;
+  } else if(data?.year === `${currentYear}`) {
+    const NewData = {
+
+      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth ),
+      day: selectionsDate?.day,
+      year: selectionsDate?.year?.filter((item) => +item >= currentYear),
+    };
+    return NewData
+  }
+
+
+  return selectionsDate; 
+};
