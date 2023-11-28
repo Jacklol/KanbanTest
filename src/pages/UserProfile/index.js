@@ -15,7 +15,7 @@ export const UserProfile = () => {
   console.log('process.env.REACT_APP_STATIC_URL', process.env.REACT_APP_STATIC_URL);
 
   const profile = useSelector(profileSelector);
-  console.log('profile?.profileImage?.url', profile?.profileImage?.url)
+  console.log(profile?.avatar?.url)
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -51,8 +51,8 @@ export const UserProfile = () => {
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
-            <image
-              alt='default photo'
+            <img
+              alt='avatar'
               style={{
                 width: px(40),
                 height: px(40),
