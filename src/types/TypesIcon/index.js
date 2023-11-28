@@ -96,4 +96,5 @@ export const TypesIcon = {
   GOLF: 'GOLF',
   TOURNAMENT: 'TOURNAMENT',
   CARD: 'CARD',
+  SORT: 'SORT',
 };

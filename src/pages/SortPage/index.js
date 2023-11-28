@@ -1,51 +1,64 @@
-import { Main } from '../../components';
-import { LoyaltyCard } from '../../components/loyalty-card';
-import { clubCards } from '../../constants/Component';
+import { useState } from 'react';
+import { Checkbox, Main } from '../../components';
+import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
+import { sort } from '../../constants/Component';
 
 export const SortPage = () => {
+  const [selectedOption, setSelectedOption] = useState('default');
+
+  const handleOptionChange = (e) => setSelectedOption(e.target.value);
+
   return (
-    <Main>
-      <div className='flex justify-center items-center'>
+    <Main registration>
+      <div
+        style={{
+          gap: px(10),
+          marginBottom: px(33),
+        }}
+        registration
+        className='flex  items-center justify-center'
+      >
+        <Icon type={TypesIcon.SORT} viewBox='0 0 25 23.607' width={px(25)} height={px(23.607)} />
         <p
           style={{
             fontSize: px(32),
             lineHeight: px(32),
-            width: px(126),
           }}
           className='font-light'
         >
-          Карты клубные
+          Сортировка
         </p>
       </div>
-      <p
-        className='font-normal'
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          paddingBottom: px(16),
-        }}
-      >
-        Виртуальные карты лояльности для постоянных гостей.
-      </p>
 
       <div
         style={{
-          gap: px(10),
+          gap: px(39),
         }}
         className='flex flex-col'
       >
-        {clubCards.map((item, index) => (
-          <LoyaltyCard
-            key={index}
-            name={item.name}
-            location={item.location}
-            id={item.id}
-            type={item.type}
-            startDate={item.startDate}
-            endDate={item.endDate}
-            cardNumber={item.cardNumber}
-          />
+        {sort.map((item) => (
+          <div key={item?.id} className='flex items-center justify-between'>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className='font-normal'
+            >
+              {item?.title}
+            </p>
+            <Checkbox
+              margin
+              checked={selectedOption === item?.value}
+              value={item?.value}
+              onChange={(e) => handleOptionChange(e)}
+              style={{
+                margin: '0px',
+              }}
+            />
+          </div>
         ))}
       </div>
     </Main>

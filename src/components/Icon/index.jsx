@@ -98,6 +98,7 @@ import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as tournament } from './icons/tournament.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
+import { ReactComponent as sort } from './icons/sort.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -197,6 +198,7 @@ const sprite = {
   [TypesIcon.GOLF]: golf,
   [TypesIcon.TOURNAMENT]: tournament,
   [TypesIcon.CARD]: card,
+  [TypesIcon.SORT]: sort,
 };
 
 export const Icon = (props) => {

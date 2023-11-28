@@ -669,3 +669,46 @@ export const clubCards = [
     cardNumber: '000000000134',
   },
 ];
+
+export const sort = [
+  {
+    id: 0,
+    title: 'По умолчанию',
+    value: 'default',
+  },
+  {
+    id: 1,
+    title: 'По дате присвоения',
+    value: 'dateStart',
+  },
+  {
+    id: 2,
+    title: 'По дате окончания',
+    value: 'dateEnd',
+  },
+  {
+    id: 3,
+    title: 'Последовательно',
+    value: 'sequentially',
+  },
+  {
+    id: 4,
+    title: 'Сначала новые',
+    value: 'new',
+  },
+  {
+    id: 5,
+    title: 'Заблокированные',
+    value: 'blocked',
+  },
+  {
+    id: 6,
+    title: 'Удаленные',
+    value: 'delete',
+  },
+  {
+    id: 7,
+    title: 'Утратившие действия',
+    value: 'expired',
+  },
+];
