@@ -14,6 +14,7 @@ export const Main = ({
   lineHeight,
   fontSize,
   backSubmit,
+
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -73,7 +74,7 @@ export const Main = ({
                   }}
                   className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
                     center && 'text-center'
-                  } `}
+                  } whitespace-pre-wrap `}
                 >
                   {title}
                 </p>

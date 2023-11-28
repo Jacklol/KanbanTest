@@ -20,5 +20,8 @@
    .bgImg {
      background-image: url('./assets/images/slider/1.png');
   }
+  .bgImgCardsLandRover {
+    background-image: url('./assets/images/land-rover-card.png');
+  }
 }
 
