@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { StyledVideo } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -92,7 +92,7 @@ export const SliderPage = () => {
                 {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
                   spaceBetween={0}
-                  modules={[Navigation, Pagination]}
+                  modules={[Navigation, Pagination,Zoom]}
                   pagination={{ clickable: true }}
                   navigation={{
                     prevEl: '.popup-arrow-prev',
@@ -100,9 +100,11 @@ export const SliderPage = () => {
                   }}
                   className='home_page-hero horizontal'
                   ref={sliderRef}
+                  zoom={true}
                 >
                   {state.map((img, i) => (
                     <SwiperSlide key={i}>
+                      <div className="swiper-zoom-container">
                       {img.type === 'image' ? (
                         <img src={img.src} className='slider__image' alt={`slider-${i}`} />
                       ) : img.type === 'youtube' ? (
@@ -110,6 +112,7 @@ export const SliderPage = () => {
                           <StyledVideo src={img.src} />
                         </div>
                       ) : null}
+                        </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>

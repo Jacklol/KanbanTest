@@ -6,7 +6,6 @@ import 'swiper/scss';
 import { HeroSearch } from './hero-search';
 import StyledVideo from './styled-video';
 
-
 export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistrationCard }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
@@ -18,8 +17,6 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sliderRef = useRef(null);
-
-
 
   useEffect(() => {
     const handleResize = () => {
@@ -59,13 +56,11 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
     navigate('/slider', { state: images });
   };
 
-
-
   return (
     <Swiper
       spaceBetween={0}
       modules={[Navigation, Pagination]}
-      pagination={{ clickable: true}}
+      pagination={{ clickable: true }}
       navigation={
         !screenWidthHorizontal
           ? {
@@ -81,10 +76,10 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}
-       onRealIndexChange={(element)=>setActiveIndex(element.activeIndex)}
-
+      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
     >
-      {images.map((img, i) =>  (<SwiperSlide key={i}>
+      {images.map((img, i) => (
+        <SwiperSlide key={i}>
           {img.type === 'image' ? (
             <img
               src={img.src}
@@ -103,7 +98,11 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
       <>
         <div className='swiper-button-prev' />
         <div className='swiper-button-next' />
-        {!sliderInRegistrationCard?activeIndex===0?<HeroSearch setShowSearch={setShowSearch} />:null:null}
+        {!sliderInRegistrationCard ? (
+          activeIndex === 0 ? (
+            <HeroSearch setShowSearch={setShowSearch} />
+          ) : null
+        ) : null}
       </>
     </Swiper>
   );
