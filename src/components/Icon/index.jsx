@@ -100,6 +100,8 @@ import { ReactComponent as tournament } from './icons/tournament.svg';
 import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as headerProfile } from './icons/person-in-circle-header.svg';
+import { ReactComponent as sort } from './icons/sort.svg';
+import { ReactComponent as card } from './icons/card-icon.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -201,6 +203,8 @@ const sprite = {
   [TypesIcon.BURGERMENU]: burgerMenu,
   [TypesIcon.HEADERBELL]: headerBell,
   [TypesIcon.HEADERPROFILE]: headerProfile,
+  [TypesIcon.SORT]: sort,
+  [TypesIcon.CARD]: card,
 };
 
 export const Icon = (props) => {
