@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Footer, Header, StyledAvatar } from '../../components';
+import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Icon } from '../../components/Icon';
 import Banner from '../../components/banner';
 import DraggableModal from '../../components/draggable-modal';
@@ -11,6 +11,30 @@ import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 
 export const UserProfile = () => {
+  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
+  const prevScrollTop = useRef(0);
+
+  const handleScrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+
+      prevScrollTop.current = scrollTop;
+
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
   const navigate = useNavigate();
   console.log('process.env.REACT_APP_STATIC_URL', process.env.REACT_APP_STATIC_URL);
 
@@ -184,6 +208,10 @@ export const UserProfile = () => {
           </section>
         </div>
         <Footer />
+        <ScrollUpToTopArrow
+          scrollActive={scrollActiveBottom}
+           handleScrollToTop={handleScrollToTop}
+        />
       </main>
     </div>
   );

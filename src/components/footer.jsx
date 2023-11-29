@@ -4,7 +4,13 @@ import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import { FooterSlider } from './footer-slider';
-import { footerAdvertOptions, footerNetworkIcons, footerProjectXOptions } from '../constants/Component';
+import {
+  footerAdvertOptions,
+  footerCardsSliderIcons,
+  footerNetworkIcons,
+  footerProjectXOptions,
+} from '../constants/Component';
+
 
 export const Footer = () => {
 
@@ -45,9 +51,9 @@ export const Footer = () => {
           </div>
         </div>
         <div className='footer__dropdowns'>
-          <FooterDropdown label='Проект X' options={footerProjectXOptions} />
-          <FooterDropdown label='Реклама' options={footerAdvertOptions} />
-          <FooterDropdown label='Чат. Обращения' options={footerProjectXOptions} />
+          <FooterDropdown footerIcon label='Проект X' options={footerProjectXOptions} />
+          <FooterDropdown footerIcon label='Реклама' options={footerAdvertOptions} />
+          <FooterDropdown footerIcon label='Чат. Обращения' options={footerProjectXOptions} />
         </div>
         <div className='footer__payment-methods'>
           <div className='footer__payment-methods-protection'>
@@ -60,7 +66,7 @@ export const Footer = () => {
             <p>Безопасные покупки</p>
           </div>
           <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
-           <FooterSlider/>
+           <FooterSlider slides={footerCardsSliderIcons} slidesPerView={3} gap={15}/>
           </div>
         </div>
         <div className='footer__copyright'>

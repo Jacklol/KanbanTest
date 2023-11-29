@@ -781,3 +781,133 @@ export const getData = (data) => {
 
   return selectionsDate; 
 };
+
+export const footerCardsSliderIcons = [
+  {id:1, type:TypesIcon.JCB,width:px(56.613),height:px(45.695),viewBox:'0 0 56.613 45.695',className:'jcb'},
+  {id:2,type:TypesIcon.VISA,width:px(52.455),height:px(16.843),viewBox:'0 0 52.455 16.843',className:'visa'},
+  {id:3,type:TypesIcon.MASTERCARD,width:px(68.485),height:px(48.525),viewBox:'0 0 68.485 48.525',className:'mastercard'},
+  {id:4,type:TypesIcon.MIRFOOTER,width:px(60),height:px(60),viewBox:'252.448 288.608 776.384 219.776',className:'mir'},
+  {id:5,type:TypesIcon.PAYPAL,width:px(60),height:px(60),viewBox:'0 -140 780 780',className:'paypal'}
+]
+const options = [
+  { id: 1, value: 'option1', label: 'Option 1' },
+  { id: 2, value: 'option2', label: 'Option 2' },
+  { id: 3, value: 'option3', label: 'Option 3' },
+];
+
+export const CardTypesPageLabels = [
+  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15 },
+  { id: 2, label: 'Статус карты', value: '10%' },
+  { id: 3, label: 'Срок действия', value: 'Бессрочно' },
+  { id: 4, label: 'Условия получения', value: '5000.00' },
+  { id: 5, label: 'Где применяется', value: 'icon', option: options },
+  { id: 6, label: 'Соглашение', value: 'icon', option: options },
+  {
+    id: 7,
+    label: 'Регламент использования',
+    value: 'icon',
+    option: [
+      {
+        id: 4,
+        value: 'text',
+        label:
+          'Карты лояльности не действуют, когда \n' +
+          'вы покупаете товары брендов или \n' +
+          'секций: Apple, Baden, Chanel, Dior, корнер \n' +
+          'Fendi, Глобус Гурмэ, корнер Gucci, LOUIS \n' +
+          'VUITTON, Prada/miu miu, ресторан BURO, \n' +
+          'кафе ЦУМ (2 и 4 этаж), секция \n' +
+          'подарочной упаковки, Stephen Webster,',
+      },
+    ],
+    paddingTop: 22,
+    paddingBottom: 15,
+    labelFontSize: 20,
+    labelLineHeight: 26,
+  },
+];
+
+export const CardTypesPageCardData = [
+  {
+    id: 1,
+    bgClassName: 'bgImgCardsLandRover',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: 'Classic',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[transparent]',
+    textColor: '#000',
+    percent: '15',
+    ownerName: '',
+    cardNumber: '',
+    cardType: 'Льготник',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[red]',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: '',
+  },
+
+  {
+    id: 1,
+    bgClassName: 'bgImgCardsLandRover',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: 'Classic',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[transparent]',
+    textColor: '#000',
+    percent: '15',
+    ownerName: '',
+    cardNumber: '',
+    cardType: 'Льготник',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[red]',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: '',
+  },
+  {
+    id: 1,
+    bgClassName: 'bgImgCardsLandRover',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: 'Classic',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[transparent]',
+    textColor: '#000',
+    percent: '15',
+    ownerName: '',
+    cardNumber: '',
+    cardType: 'Льготник',
+  },
+  {
+    id: 3,
+    bgClassName: 'bg-[red]',
+    textColor: '#fff',
+    percent: '15',
+    ownerName: 'Имя владельца',
+    cardNumber: '00/00',
+    cardType: '',
+  },
+];

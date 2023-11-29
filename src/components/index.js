@@ -46,4 +46,5 @@ export {SettingProfileWhiteArrowSquare} from './setting-profile-white-arrow-squa
 export {FooterSlider} from './footer-slider'
 export {SearchCard} from './search-card'
 
+export {LoyalCard} from './loyal-card'
 

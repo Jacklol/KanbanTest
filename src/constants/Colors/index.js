@@ -3,7 +3,7 @@ export const colors = {
     background_60: '#ACACAC99',
     black: '#000000',
     blue: '#0A84FE',
-    gray: '#DDDDDD',
+    gray_10: '#DDDDDD',
    
 
     red: '#FF0A0A',
