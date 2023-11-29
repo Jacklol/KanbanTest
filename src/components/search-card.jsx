@@ -3,6 +3,7 @@ import { px } from '../constants/Px';
 import Button from './button';
 import DraggableModal from './draggable-modal';
 import SettingProfileInfo from './setting-profile-info';
+import { sortPlaceholder } from '../constants/Component';
 
 export const SearchCard = ({
   show,
@@ -50,7 +51,7 @@ export const SearchCard = ({
           <SettingProfileInfo
             isSettingsProfilePage
             setValues={setInputRecomendation}
-            onePlaceholder={'Введите ID кабинета'}
+            placeholders={sortPlaceholder}
             valuesObj={inputRecomendation}
             values={inputRecomendation}
             isMarginBottom
@@ -60,6 +61,7 @@ export const SearchCard = ({
           style={{
             fontSize: px(15),
             lineHeight: px(20),
+            paddingTop: px(10),
           }}
           className='font-normal '
         >
