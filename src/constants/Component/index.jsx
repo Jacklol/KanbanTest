@@ -385,7 +385,7 @@ export const settingsProfilePagePlaceholderOthers = [
   'ID 87548475',
 ];
 
-export const sortPlaceholder = ['Номер телефона','ID кабинета'];
+export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
 
@@ -758,38 +758,68 @@ export const getData = (data) => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
 
-  
-  if (data?.year === `${currentYear}`&& data?.month === selectionsDate?.month?.[currentMonth]) {
-
+  if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     const NewDataYear = {
-
-      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth ),
+      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
       day: selectionsDate?.day?.filter((item) => +item >= currentDay),
       year: selectionsDate?.year?.filter((item) => +item >= currentYear),
     };
 
-    return  NewDataYear;
-  } else if(data?.year === `${currentYear}`) {
+    return NewDataYear;
+  } else if (data?.year === `${currentYear}`) {
     const NewData = {
-
-      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth ),
+      month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
       day: selectionsDate?.day,
       year: selectionsDate?.year?.filter((item) => +item >= currentYear),
     };
-    return NewData
+    return NewData;
   }
 
-
-  return selectionsDate; 
+  return selectionsDate;
 };
 
 export const footerCardsSliderIcons = [
-  {id:1, type:TypesIcon.JCB,width:px(56.613),height:px(45.695),viewBox:'0 0 56.613 45.695',className:'jcb'},
-  {id:2,type:TypesIcon.VISA,width:px(52.455),height:px(16.843),viewBox:'0 0 52.455 16.843',className:'visa'},
-  {id:3,type:TypesIcon.MASTERCARD,width:px(68.485),height:px(48.525),viewBox:'0 0 68.485 48.525',className:'mastercard'},
-  {id:4,type:TypesIcon.MIRFOOTER,width:px(60),height:px(60),viewBox:'252.448 288.608 776.384 219.776',className:'mir'},
-  {id:5,type:TypesIcon.PAYPAL,width:px(60),height:px(60),viewBox:'0 -140 780 780',className:'paypal'}
-]
+  {
+    id: 1,
+    type: TypesIcon.JCB,
+    width: px(56.613),
+    height: px(45.695),
+    viewBox: '0 0 56.613 45.695',
+    className: 'jcb',
+  },
+  {
+    id: 2,
+    type: TypesIcon.VISA,
+    width: px(52.455),
+    height: px(16.843),
+    viewBox: '0 0 52.455 16.843',
+    className: 'visa',
+  },
+  {
+    id: 3,
+    type: TypesIcon.MASTERCARD,
+    width: px(68.485),
+    height: px(48.525),
+    viewBox: '0 0 68.485 48.525',
+    className: 'mastercard',
+  },
+  {
+    id: 4,
+    type: TypesIcon.MIRFOOTER,
+    width: px(60),
+    height: px(60),
+    viewBox: '252.448 288.608 776.384 219.776',
+    className: 'mir',
+  },
+  {
+    id: 5,
+    type: TypesIcon.PAYPAL,
+    width: px(60),
+    height: px(60),
+    viewBox: '0 -140 780 780',
+    className: 'paypal',
+  },
+];
 const options = [
   { id: 1, value: 'option1', label: 'Option 1' },
   { id: 2, value: 'option2', label: 'Option 2' },
@@ -797,16 +827,16 @@ const options = [
 ];
 
 export const CardTypesPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false  },
-  { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false  },
-  { id: 3, label: 'Срок действия', value: 'Бессрочно',isDropdownIcon: false  },
-  { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false  },
-  { id: 5, label: 'Где применяется', value: 'icon', option: options, isDropdownIcon: true },
-  { id: 6, label: 'Соглашение', value: 'icon', option: options, isDropdownIcon: true },
+  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
+  { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false },
+  { id: 3, label: 'Срок действия', value: 'Бессрочно', isDropdownIcon: false },
+  { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false },
+  { id: 5, label: 'Где применяется', value: '', option: options, isDropdownIcon: true },
+  { id: 6, label: 'Соглашение', value: '', option: options, isDropdownIcon: true },
   {
     id: 7,
     label: 'Регламент использования',
-    value: 'icon',
+    value: '',
     option: [
       {
         id: 4,
@@ -825,7 +855,16 @@ export const CardTypesPageLabels = [
     paddingBottom: 15,
     labelFontSize: 20,
     labelLineHeight: 26,
+    isDropdownIcon: true,
   },
+];
+
+export const presentCard = [
+  { id: 1, label: 'Имя Владельца', value: 'ID кабинета', paddingTop: 15, isDropdownIcon: false },
+  { id: 2, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
+  { id: 3, label: 'Вид карты', value: 'Скидочная', isDropdownIcon: false },
+  { id: 4, label: 'Допуск', value: '', isDropdownIcon: true },
+  { id: 5, label: 'Комментарий', value: '', isDropdownIcon: true },
 ];
 
 export const CardTypesPageCardData = [
