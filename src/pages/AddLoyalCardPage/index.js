@@ -12,6 +12,8 @@ import {
   typeAddLoyalCardPage,
   validityAddLoyalCardPage,
 } from '../../constants/Component';
+import AddLoyalCardPageTextarea from '../../components/add-loyal-card-page-textarea';
+import AddLoyalCardPageClientsService from '../../components/add-loyal-card-page-clients-service';
 
 
 export const AddLoyalCardPage = () => {
@@ -40,34 +42,44 @@ export const AddLoyalCardPage = () => {
     setShow(true);
   };
 
+const pickerTitle =[
+  {id:1,title:'Создать карту.Имя карты'},
+  {id:2,title:'Создать карту.Вид карты'},
+  {id:3,title:'Создать карту.Тип карты'},
+  {id:5,title:'Создать карту.Статус карты'},
+  {id:6,title:'Создать карту.Срок действия карты'},
+]
 
-  console.log(id);
 
   return (
     <div className='global-container '>
       <DatePicker
         singleItem={true}
-        title='Создать карту.Статус карты'
+        title={
+        pickerTitle.map((item)=>{
+          return item.id===id?item.title:''
+        })
+        }
         setShow={setShow}
         show={show}
         data={id===1?nameAddLoyalCardPage:
           id===2?kindAddLoyalCardPage:
             id===3?typeAddLoyalCardPage:
               id===5?statusAddLoyalCardPage:
-                id===6?validityAddLoyalCardPage:null }
+                id===6?validityAddLoyalCardPage:'' }
         setPickerValue={
           id===1?setCardName:
             id===2?setCardKind:
               id===3?setCardType:
                 id===5?setCardStatus:
-                  id===6?setValidity:null
+                  id===6?setValidity:''
         }
         pickerValue={
           id===1?cardName:
             id===2?cardKind:
               id===3?cardType:
                 id===5?cardStatus:
-                  id===6?validity:null
+                  id===6?validity:''
         }
         buttonTitle='Применить'
       />
@@ -119,13 +131,16 @@ export const AddLoyalCardPage = () => {
           {addLoyalCardPageLabels.map((item) =>
             item.id !== 8 ? (
               <FooterDropdown
-                onClick={()=>openPicker(item.id)}
+                onClick={item.id===1 || item.id===2 || item.id===3 || item.id===5 || item.id===6 ?()=>openPicker(item.id):null}
                 label={item.label}
                 isDropdownIcon={item.isDropdownIcon}
                 color={'#000'}
-                value={item.value}
+                value={item.id===1?cardName.name:
+                  item.id===2?cardKind.kind:
+                    item.id===3?cardType.type:
+                      item.id===5?cardStatus.status:
+                        item.id===6?validity.validity:item.value}
                 options={item.option}
-                optionComponent={item.optionComponent}
                 optionsColorBlack
                 labelFontSize={item.labelFontSize || 15}
                 labelLineHeight={item.labelLineHeight || 20}
@@ -136,7 +151,7 @@ export const AddLoyalCardPage = () => {
                 borderTop={item?.bottomTop || false}
                 fontSize={15}
                 lineHeight={20}
-              />
+              >{item.id===10?<AddLoyalCardPageTextarea/>:<AddLoyalCardPageClientsService/>} </FooterDropdown>
             ) : (
               <div className='flex flex-column'style={{
                 gap:px(10),
