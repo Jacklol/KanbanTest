@@ -827,7 +827,7 @@ const options = [
   { id: 3, value: 'option3', label: 'Option 3' },
 ];
 
-export const CardTypesPageLabels = [
+export const cardTypesPageLabels = [
   { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
   { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false },
   { id: 3, label: 'Срок действия', value: 'Бессрочно', isDropdownIcon: false },
