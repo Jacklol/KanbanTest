@@ -1,4 +1,4 @@
-import { FooterSlider, Main } from '../../components';
+import { FooterSlider } from '../../components';
 import FooterDropdown from '../../components/footer-dropdown';
 import React from 'react';
 import { px } from '../../constants/Px';
@@ -6,7 +6,7 @@ import LoyalCard from '../../components/loyal-card';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
-import { CardTypesPageCardData, CardTypesPageLabels } from '../../constants/Component';
+import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
 
 export const CardsTypesPage = () => {
 
@@ -67,10 +67,11 @@ export const CardsTypesPage = () => {
             gap={20}
             cards
             pagination
-            slides={CardTypesPageCardData.map((item) => (
+            slides={cardTypesPageCardData.map((item) => (
               <LoyalCard
                 color={item.textColor}
-                bgClassName={item.bgClassName}
+               bgColor={item.bgColor}
+                bgImg={item.bgImg}
                 cardNumber={item.cardNumber}
                 ownerName={item.ownerName}
                 cardType={item.cardType}
@@ -86,7 +87,7 @@ export const CardsTypesPage = () => {
             background: 'white',
           }}
         >
-          {CardTypesPageLabels.map((item) => (
+          {cardTypesPageLabels.map((item) => (
             <FooterDropdown
               label={item.label}
               color={'#000'}
@@ -98,7 +99,8 @@ export const CardsTypesPage = () => {
               fill={'black'}
               paddingTop={item.paddingTop || 24}
               paddingBottom={item.paddingBottom || 26}
-              borderBottom
+              borderBottom={ true}
+              borderTop={ false}
               fontSize={15}
               lineHeight={20}
             />

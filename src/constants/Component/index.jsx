@@ -1,5 +1,6 @@
 import { px } from '../Px';
 import { TypesIcon } from '../../types/TypesIcon';
+import landRover from '../../assets/images/land-rover-card.png'
 
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
@@ -795,11 +796,11 @@ const options = [
   { id: 3, value: 'option3', label: 'Option 3' },
 ];
 
-export const CardTypesPageLabels = [
+export const cardTypesPageLabels = [
   { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15 },
   { id: 2, label: 'Статус карты', value: '10%' },
   { id: 3, label: 'Срок действия', value: 'Бессрочно' },
-  { id: 4, label: 'Условия получения', value: '5000.00' },
+  { id: 4, label: 'Условия получения', value: '5000.00'},
   { id: 5, label: 'Где применяется', value: 'icon', option: options },
   { id: 6, label: 'Соглашение', value: 'icon', option: options },
   {
@@ -827,10 +828,10 @@ export const CardTypesPageLabels = [
   },
 ];
 
-export const CardTypesPageCardData = [
+export const cardTypesPageCardData = [
   {
     id: 1,
-    bgClassName: 'bgImgCardsLandRover',
+    bgImg: landRover,
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -839,7 +840,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[transparent]',
+    bgColor: 'transparent',
     textColor: '#000',
     percent: '15',
     ownerName: '',
@@ -848,7 +849,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[red]',
+    bgColor: 'red',
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -858,7 +859,7 @@ export const CardTypesPageCardData = [
 
   {
     id: 1,
-    bgClassName: 'bgImgCardsLandRover',
+    bgImg: landRover,
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -867,7 +868,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[transparent]',
+    bgColor: 'transparent',
     textColor: '#000',
     percent: '15',
     ownerName: '',
@@ -876,7 +877,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[red]',
+    bgColor: 'red',
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -885,7 +886,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 1,
-    bgClassName: 'bgImgCardsLandRover',
+    bgImg: landRover,
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',
@@ -894,7 +895,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[transparent]',
+    bgColor: 'transparent',
     textColor: '#000',
     percent: '15',
     ownerName: '',
@@ -903,7 +904,7 @@ export const CardTypesPageCardData = [
   },
   {
     id: 3,
-    bgClassName: 'bg-[red]',
+    bgColor: 'red',
     textColor: '#fff',
     percent: '15',
     ownerName: 'Имя владельца',

@@ -4,15 +4,21 @@ import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 
 export const FooterDropdown = ({ options, label,labelFontSize,labelLineHeight,optionsColorBlack,fill,paddingTop,paddingBottom,
-                               borderTop,borderBottom,color,footerIcon,value,fontSize,lineHeight}) => {
+                                 borderTop,borderBottom,color,footerIcon,value,fontSize,lineHeight}) => {
     const [isOpen, setIsOpen] = useState(false)
     const handleOptionClick = (option) => {
         setIsOpen(false)
     }
+
+
     return (
-        <div className={` border-solid border-[black] border-opacity-30 ${borderTop?'border-t-[1px]':null} ${borderBottom?'border-b-[1px]':null}  dropdown-container ${isOpen ? "active" : ""}`} style={{
+        <div className={` border-solid border-black  ${borderTop && 'border-t-[1px] border-t-opacity-30'}   dropdown-container ${isOpen ? "active" : ""}`} style={{
           paddingTop:paddingTop && px(paddingTop),
           paddingBottom:paddingBottom && px(paddingBottom),
+          borderTop: !borderTop && 0,
+          borderBottom: !borderBottom && 0,
+          borderColor: 'rgb(0,0,0,0.3)'
+
         }}>
             <div
                 className={` dropdown-header ${isOpen ? "active" : ""}`}
