@@ -3,13 +3,13 @@ import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 
-export const SettingProfileBlackArrowSquare = () => {
+export const SettingProfileBlackArrowSquare = ({noSearch}) => {
   return (
     <div
       className=' relative '
       style={{
-        marginTop: px(102),
-        marginLeft: px(125),
+        marginTop:noSearch? px(0): px(102),
+        marginLeft:noSearch? px(0): px(125),
         height: px(70),
         width: px(70),
       }}
@@ -22,18 +22,24 @@ export const SettingProfileBlackArrowSquare = () => {
         style={{ top: px(28), left: px(0), gap: px(1.6) }}
       >
         <Icon type={TypesIcon.ARROWLEFT} viewBox='0 0 21 14' width={px(21)} height={px(14)} />
-        <div
-          style={{
-            paddingLeft: px(4.4),
-          }}
-        >
+
+        {!noSearch?
+          <div
+            style={{
+              paddingLeft: px(4.4),
+            }}
+          >
           <Icon
             type={TypesIcon.BLACKSEARCH}
             viewBox='0 0 21.357 21.358'
             width={px(21.36)}
             height={px(21.36)}
-          />
-        </div>
+          /></div> : <div style={{
+            height:px(28),
+            width:px(28)
+          }}></div>
+        }
+
 
         <Icon  type={TypesIcon.ARROWRIGHT} viewBox='0 0 21 14' width={px(21)} height={px(14)} />
       </div>
