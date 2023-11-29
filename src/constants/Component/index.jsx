@@ -629,6 +629,7 @@ export const menuComponentMenuItems = [
   { icon: TypesIcon.LAMP, width: px(24.715), height: px(29.646), viewBox: '0 0 24.715 29.646' },
   { icon: TypesIcon.DOTSMORE, width: px(28), height: px(6), viewBox: '0 0 28 6' },
 ];
+
 export const footerNetworkIcons = [
   {
     id: 1,

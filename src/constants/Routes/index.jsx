@@ -41,5 +41,6 @@ export const routes = {
   holiday: '/holiday',
   clubCards: '/club-cards',
   sort: '/sort',
-  cardTypes:'card-types'
+  cardTypes:'card-types',
+  presentCard:'present-card'
 };
