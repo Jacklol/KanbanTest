@@ -11,11 +11,12 @@ export const DatePicker = ({
   pickerValue,
   setPickerValue,
   data,
+  isDate,
   title,
   buttonTitle,
   singleItem,
 }) => {
-  let modifierData = getData(pickerValue);
+  let modifierData =isDate? getData(pickerValue): data;
 
   return (
     <DraggableModal

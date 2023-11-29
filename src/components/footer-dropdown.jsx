@@ -20,6 +20,7 @@ export const FooterDropdown = ({
   value,
   fontSize,
   lineHeight,
+  children,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -80,6 +81,7 @@ export const FooterDropdown = ({
         )}
       </div>
       {isOpen && (
+        <>
         <ul className='dropdown-options'>
           {options?.map((option, key) => (
             <a href={option?.link} key={key}>
@@ -97,6 +99,8 @@ export const FooterDropdown = ({
             </a>
           ))}
         </ul>
+        {children}
+</>
       )}
     </div>
   );

@@ -1,13 +1,11 @@
-import { FooterSlider, Main } from '../../components';
-import FooterDropdown from '../../components/footer-dropdown';
 import React from 'react';
-import { px } from '../../constants/Px';
-import LoyalCard from '../../components/loyal-card';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
-import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
+import { Icon } from '../../components/Icon';
+import FooterDropdown from '../../components/footer-dropdown';
 import SettingProfileBlackArrowSquare from '../../components/setting-profile-black-arrow-square';
+import { cardTypesPageLabels } from '../../constants/Component';
+import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const AddLoyalCardPage = () => {
 

@@ -60,7 +60,6 @@ export const BlockTheAccountPage = () => {
     setToggle(false);
   };
 
-
   const onClickButtonSubmit = () => {
     dispatch(
       blockEvent({
@@ -96,6 +95,7 @@ export const BlockTheAccountPage = () => {
         title='Календарь'
         setShow={setShow}
         show={show}
+        isDate={id === 2 || (id === 4 && true)}
         data={
           id === 2 || id === 4
             ? {

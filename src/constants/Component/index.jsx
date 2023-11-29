@@ -864,7 +864,7 @@ export const presentCard = [
   { id: 1, label: 'Имя Владельца', value: 'ID кабинета', paddingTop: 15, isDropdownIcon: false },
   { id: 2, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
   { id: 3, label: 'Вид карты', value: 'Скидочная', isDropdownIcon: false },
-  { id: 4, label: 'Допуск', value: '', isDropdownIcon: true },
+  { id: 4, label: 'Допуск', value: '', isDropdownIcon: true, children: true},
   { id: 5, label: 'Комментарий', value: '', isDropdownIcon: true },
 ];
 
