@@ -89,6 +89,7 @@ export const CardsTypesPage = () => {
           {CardTypesPageLabels.map((item) => (
             <FooterDropdown
               label={item.label}
+              isDropdownIcon={item.isDropdownIcon}
               color={'#000'}
               value={item.value}
               options={item.option}

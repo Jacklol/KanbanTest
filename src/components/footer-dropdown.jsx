@@ -16,14 +16,20 @@ export const FooterDropdown = ({
   borderBottom,
   color,
   footerIcon,
+  isDropdownIcon,
   value,
   fontSize,
   lineHeight,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const handleOptionClick = (option) => {
+
+  const handleOptionClick = () => {
     setIsOpen(false);
   };
+  const handleClose = () => {
+    setIsOpen(!isOpen);
+  };
+
   return (
     <div
       className={` border-solid border-[black] border-opacity-30 ${borderTop && 'border-t-[1px]'} ${
@@ -47,8 +53,8 @@ export const FooterDropdown = ({
           </h3>
         )}
 
-        {footerIcon || value === 'icon' ? (
-          <div className='footer-dropdown-svg' onClick={() => setIsOpen(!isOpen)}>
+        {footerIcon || isDropdownIcon ? (
+          <div className='footer-dropdown-svg' onClick={handleClose}>
             {footerIcon ? (
               <Icon
                 type={TypesIcon.DROPDOWN}
@@ -57,30 +63,28 @@ export const FooterDropdown = ({
                 viewBox={'0 0 12 7'}
                 fill={fill || 'white'}
               />
-            ) : value === 'icon' ? (
+            ) : (
               <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
-            ) : null}
+            )}
           </div>
         ) : (
-          value !== 'icon' && (
-            <p
-              className='font-normal'
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              {value}
-            </p>
-          )
+          <p
+            className='font-normal'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+          >
+            {value}
+          </p>
         )}
       </div>
       {isOpen && (
         <ul className='dropdown-options'>
-          {options.map((option, key) => (
-            <a href={option.link} key={key}>
+          {options?.map((option, key) => (
+            <a href={option?.link} key={key}>
               <li
-                key={option.value}
+                key={option?.value}
                 onClick={() => handleOptionClick(option)}
                 className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
                 style={{

@@ -797,12 +797,12 @@ const options = [
 ];
 
 export const CardTypesPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15 },
-  { id: 2, label: 'Статус карты', value: '10%' },
-  { id: 3, label: 'Срок действия', value: 'Бессрочно' },
-  { id: 4, label: 'Условия получения', value: '5000.00' },
-  { id: 5, label: 'Где применяется', value: 'icon', option: options },
-  { id: 6, label: 'Соглашение', value: 'icon', option: options },
+  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false  },
+  { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false  },
+  { id: 3, label: 'Срок действия', value: 'Бессрочно',isDropdownIcon: false  },
+  { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false  },
+  { id: 5, label: 'Где применяется', value: 'icon', option: options, isDropdownIcon: true },
+  { id: 6, label: 'Соглашение', value: 'icon', option: options, isDropdownIcon: true },
   {
     id: 7,
     label: 'Регламент использования',
