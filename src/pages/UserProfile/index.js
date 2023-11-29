@@ -36,9 +36,10 @@ export const UserProfile = () => {
 
 
   const navigate = useNavigate();
+  console.log('process.env.REACT_APP_STATIC_URL', process.env.REACT_APP_STATIC_URL);
 
   const profile = useSelector(profileSelector);
-
+  console.log(profile?.avatar?.url)
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -75,6 +76,7 @@ export const UserProfile = () => {
         >
           {profile?.profileImage?.url ? (
             <img
+              alt='avatar'
               style={{
                 width: px(40),
                 height: px(40),
@@ -100,7 +102,11 @@ export const UserProfile = () => {
         >
           {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center ${item.id===UserProfilePageMenuOptions.length-1?'': 'border-b-solid border-b-[1px] border-b-black'}`}
+              className={`flex flex-row items-center ${
+                item.id === UserProfilePageMenuOptions.length - 1
+                  ? ''
+                  : 'border-b-solid border-b-[1px] border-b-black'
+              }`}
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,

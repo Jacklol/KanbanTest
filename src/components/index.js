@@ -44,5 +44,7 @@ export {SettingProfileAddPhoto} from './setting-profile-add-photo';
 export {SettingProfileBlackArrowSquare} from './setting-profile-black-arrow-square';
 export {SettingProfileWhiteArrowSquare} from './setting-profile-white-arrow-square';
 export {FooterSlider} from './footer-slider'
+export {SearchCard} from './search-card'
+
 export {LoyalCard} from './loyal-card'
 

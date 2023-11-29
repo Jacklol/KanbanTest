@@ -1,9 +1,8 @@
-import React from "react"
-import { RoundedReturnSvg } from "../assets/svgs/rounded-return-svg"
-import RoundedButton from "./rounded-button"
-import { TypesIcon } from '../types/TypesIcon';
+import React from "react";
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import RoundedButton from "./rounded-button";
 
 export const RoundedReturn = ({ setSearchInputOpen, clearSearchInput }) => {
     return (

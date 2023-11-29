@@ -1,8 +1,9 @@
 import React from 'react';
 import Picker from 'react-mobile-picker';
-import DraggableModal from './draggable-modal';
 import { px } from '../constants/Px';
 import Button from './button';
+import DraggableModal from './draggable-modal';
+import { getData } from '../constants/Component';
 
 export const DatePicker = ({
   show,
@@ -14,6 +15,7 @@ export const DatePicker = ({
   buttonTitle,
   singleItem,
 }) => {
+  let modifierData = getData(pickerValue);
 
   return (
     <DraggableModal
@@ -27,15 +29,15 @@ export const DatePicker = ({
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginTop:px(12),
-            marginBottom:px(12)
+            marginTop: px(2),
+            marginBottom: px(12),
           }}
           className='font-light text-center'
         >
           {title}
         </p>
       )}
-<hr className='opacity-30 text-[black]' />
+      <hr className='opacity-30 text-[black]' />
       <div
         style={{
           padding: `${px(35)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -51,7 +53,7 @@ export const DatePicker = ({
           value={pickerValue}
           onChange={setPickerValue}
         >
-          {Object.keys(data).map((name, index) => {
+          {Object.keys(modifierData).map((name, index) => {
             return (
               <Picker.Column
                 style={{
@@ -63,7 +65,7 @@ export const DatePicker = ({
                 key={name}
                 name={name}
               >
-                {data[name].map((option) => (
+                {modifierData?.[name].map((option) => (
                   <Picker.Item
                     key={option}
                     value={option}

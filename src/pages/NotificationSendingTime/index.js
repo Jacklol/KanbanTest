@@ -5,7 +5,7 @@ import { NotificationSendingTimePageDataDays, timeDateSendingNotification } from
 import { useState } from 'react';
 
 export const NotificationSendingTime = () => {
-
+  const [toggle, setToggle] = useState(false);
   const dataTime=[
     {id:1,title:'Начало'},
     {id:2,title:'Окончание'}
@@ -56,7 +56,7 @@ export const NotificationSendingTime = () => {
           }}>{item.day}</p><div style={{
             width:px(51),
             height:px(31)
-          }}><Switch/></div></div>)
+          }}><Switch toggle={toggle} setToggle={setToggle}  /></div></div>)
         })}
         <div className='flex flex-row justify-between items-center'>
           {dataTime.map((item)=>{

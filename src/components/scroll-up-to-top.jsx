@@ -1,8 +1,7 @@
-import React from "react"
-import { ScrollUpToTopArrowSvg } from "../assets/svgs/scroll-up-to-top-arrow"
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
+import React from "react";
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
 export const ScrollUpToTopArrow = ({ scrollActive, handleScrollToTop }) => {
     const containerClass = `scroll-up-to-top-container ${

@@ -12,6 +12,8 @@ export const Checkbox = ({
   onClick,
   selectCard,
   checkboxRegistrationPage,
+  value,
+  margin,
   ...props
 }) => {
   return (
@@ -20,10 +22,15 @@ export const Checkbox = ({
         {...props}
         type='checkbox'
         className='checkbox-input'
+        value={value}
         checked={checked}
         onChange={onChange}
       />
-      <span className={`${selectCard ? 'checkbox-select-card' : 'checkbox-custom'}`}></span>
+      <span
+        className={`${
+          selectCard ? 'checkbox-select-card' : `checkbox-custom  ${!margin && 'checkbox-margin'}`
+        }`}
+      ></span>
       {(label || checkboxRegistrationPage) && (
         <div>
           {(label || checkboxRegistrationPage) && (
@@ -36,7 +43,7 @@ export const Checkbox = ({
           )}
           {link && (
             <Link
-              to={checkboxRegistrationPage?'/rules-conditions':'/privacy'}
+              to={checkboxRegistrationPage ? '/rules-conditions' : '/privacy'}
               className={`checkbox-label-${
                 checkboxRegistrationPage ? 'checked' : isChecked ? 'underline' : 'link'
               }`}

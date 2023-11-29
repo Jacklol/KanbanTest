@@ -5,6 +5,7 @@ import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
 import {
+  getDaysInMonth,
   selectionsDate,
   blockTheAccountPageTimeData as timeData,
   timeDate,
@@ -22,6 +23,7 @@ export const BlockTheAccountPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
+
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
@@ -31,9 +33,9 @@ export const BlockTheAccountPage = () => {
     hour: `${hour}:00` || '1',
   });
   const [startDate, setStartDate] = useState({
-    day: currentDay || '1',
+    day: `${currentDay}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: currentYear || '2023',
+    year: `${currentYear}` || '2023',
   });
 
   const [endTime, setEndTime] = useState({
@@ -57,14 +59,18 @@ export const BlockTheAccountPage = () => {
   const onClickButtonClose = () => {
     setToggle(false);
   };
-  console.log('startDate', `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${startDate?.day}T${time?.hour}:00`)
+
 
   const onClickButtonSubmit = () => {
     dispatch(
       blockEvent({
         eventId: 1,
-        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${startDate?.day}T${time?.hour}:00`,
-        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month)}-${endDate?.day}T${endTime?.hour}:00`,
+        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${
+          startDate?.day
+        }T${time?.hour}:00`,
+        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month)}-${
+          endDate?.day
+        }T${endTime?.hour}:00`,
         blockMessage: value,
       }),
     );
@@ -90,7 +96,21 @@ export const BlockTheAccountPage = () => {
         title='Календарь'
         setShow={setShow}
         show={show}
-        data={id === 2 || id === 4 ? selectionsDate : timeDate}
+        data={
+          id === 2 || id === 4
+            ? {
+                ...selectionsDate,
+                day: selectionsDate?.day?.slice(
+                  0,
+                  1 +
+                    getDaysInMonth(
+                      startDate?.year,
+                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
+                    ),
+                ),
+              }
+            : timeDate
+        }
         setPickerValue={
           id === 1
             ? setTime
@@ -263,9 +283,9 @@ export const BlockTheAccountPage = () => {
                     }}
                   >
                     {index === 0
-                      ? `${startDate?.day}.${selectionsDate?.month?.indexOf(
-                          startDate?.month,
-                        )+1}.${String(startDate?.year).slice(2, 4)}`
+                      ? `${startDate?.day}.${
+                          selectionsDate?.month?.indexOf(startDate?.month) + 1
+                        }.${String(startDate?.year).slice(2, 4)}`
                       : `${endDate?.day}.${selectionsDate?.month?.indexOf(endDate?.month)}.${String(
                           endDate?.year,
                         ).slice(2, 4)}`}

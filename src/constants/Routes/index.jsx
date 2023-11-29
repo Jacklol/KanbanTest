@@ -39,5 +39,7 @@ export const routes = {
   rulesAndConditions:'/rules-conditions',
   translationOffice: '/translation-office',
   holiday: '/holiday',
+  clubCards: '/club-cards',
+  sort: '/sort',
   cardTypes:'card-types'
 };
