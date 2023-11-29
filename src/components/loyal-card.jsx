@@ -6,7 +6,7 @@ export const LoyalCard = ({bgColor,bgImg,color,ownerName,cardNumber,cardType,per
 
   return (
     <div
-      className={`border-solid border-black border-[1px] flex flex-column justify-between`}
+      className={`border-solid border-black border-[1px] flex flex-column justify-between bg-no-repeat bg-cover`}
       style={{
         width: px(135),
         height: px(100),

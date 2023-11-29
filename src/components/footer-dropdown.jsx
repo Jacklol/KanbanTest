@@ -20,6 +20,8 @@ export const FooterDropdown = ({
   value,
   fontSize,
   lineHeight,
+                                 onClick,
+  optionComponent,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -32,13 +34,17 @@ export const FooterDropdown = ({
 
   return (
     <div
-      className={` border-solid border-[black] border-opacity-30 ${borderTop && 'border-t-[1px]'} ${
-        borderBottom && 'border-b-[1px]'
-      }  dropdown-container ${isOpen && 'active'}`}
+      className={`border-solid border-black  ${
+        borderTop && 'border-t-[1px] border-t-opacity-30'
+      }   dropdown-container ${isOpen ? 'active' : ''}`}
       style={{
         paddingTop: paddingTop && px(paddingTop),
         paddingBottom: paddingBottom && px(paddingBottom),
+        borderTop: !borderTop && 0,
+        borderBottom: !borderBottom && 0,
+        borderColor: 'rgb(0,0,0,0.3)',
       }}
+      onClick={onClick}
     >
       <div className={` dropdown-header ${isOpen && 'active'}`}>
         {label && (
@@ -79,25 +85,28 @@ export const FooterDropdown = ({
           </p>
         )}
       </div>
-      {isOpen && (
-        <ul className='dropdown-options'>
-          {options?.map((option, key) => (
-            <a href={option?.link} key={key}>
-              <li
-                key={option?.value}
-                onClick={() => handleOptionClick(option)}
-                className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
-                style={{
-                  fontSize: fontSize && px(fontSize),
-                  lineHeight: lineHeight && px(lineHeight),
-                }}
-              >
-                {option.label}
-              </li>
-            </a>
-          ))}
-        </ul>
-      )}
+      {isOpen &&
+        (optionComponent ? (
+          optionComponent
+        ) : (
+          <ul className='dropdown-options'>
+            {options?.map((option, key) => (
+              <a href={option?.link} key={key}>
+                <li
+                  key={option?.value}
+                  onClick={() => handleOptionClick(option)}
+                  className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
+                  style={{
+                    fontSize: fontSize && px(fontSize),
+                    lineHeight: lineHeight && px(lineHeight),
+                  }}
+                >
+                  {option.label}
+                </li>
+              </a>
+            ))}
+          </ul>
+        ))}
     </div>
   );
 };

@@ -45,6 +45,8 @@ export {SettingProfileBlackArrowSquare} from './setting-profile-black-arrow-squa
 export {SettingProfileWhiteArrowSquare} from './setting-profile-white-arrow-square';
 export {FooterSlider} from './footer-slider'
 export {SearchCard} from './search-card'
-
+export {AddLoyalCard} from './add-loyal-card'
 export {LoyalCard} from './loyal-card'
+export {AddLoyalCardPageTextarea} from './add-loyal-card-page-textarea'
+export {AddLoyalCardPageClientsService} from './add-loyal-card-page-clients-service'
 

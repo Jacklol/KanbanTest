@@ -1,6 +1,9 @@
 import { px } from '../Px';
 import { TypesIcon } from '../../types/TypesIcon';
 import landRover from '../../assets/images/land-rover-card.png'
+import AddLoyalCardPageTextarea from '../../components/add-loyal-card-page-textarea';
+import AddLoyalCardPageClientsService from '../../components/add-loyal-card-page-clients-service';
+import React from 'react';
 
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
@@ -952,3 +955,71 @@ export const cardTypesPageCardData = [
     cardType: '',
   },
 ];
+export const addLoyalCardPageLabels = [
+  { id: 1, label: 'Имя карты', value: 'Classic',isDropdownIcon: false },
+  { id: 2, label: 'Вид карты', value: 'Скидочная',isDropdownIcon: false },
+  { id: 3, label: 'Тип карты', value: 'Платная',isDropdownIcon: false },
+  { id: 4, label: 'Условия получения', value: '5000.00',isDropdownIcon: false},
+  { id: 5, label: 'Статус карты', value: '10%',isDropdownIcon: false },
+  { id: 6, label: 'Срок действия', value: '00/00',isDropdownIcon: false},
+  { id: 7, label: 'Допуск', value: '',isDropdownIcon: true },
+  {id: 8, links:[{id:1, label:'Загрузить фото с моим логотипом',link:'' },{id:2, label:'Загрузить фото без логотипа',link:'' }]},
+  { id: 9, label: 'Общая информация', value: '',isDropdownIcon: true, bottomTop:true,paddingTop:25,paddingBottom:25,  },
+  { id: 10, label: 'Где применяется', value: '' ,isDropdownIcon: true, labelFontSize:20,labelLineHeight:26,paddingTop:22, paddingBottom:22,
+    optionComponent: (<AddLoyalCardPageTextarea/>)
+  },
+  { id: 11, label: 'Соглашение', value: '',isDropdownIcon: true, paddingTop:25, paddingBottom:25, },
+  { id: 12, label: 'Oбслуживание клиентов', value: '' ,isDropdownIcon: true,labelFontSize:20,labelLineHeight:26,
+    paddingTop:22, paddingBottom:30,optionComponent:(<AddLoyalCardPageClientsService/>)}
+];
+export const statusAddLoyalCardPage = {
+  status: [
+    '5%',
+    '10%',
+    '20%',
+    '30%',
+    '40%',
+    '50%',
+    '60%',
+    '70%',
+    '80%',
+    '90%',
+    '100%',
+  ],
+};
+export const validityAddLoyalCardPage = {
+  validity: [
+    '2 года',
+    '1 год',
+    'Точная дата',
+    'Бессрочно',
+    '5 лет',
+  ],
+};
+
+export const kindAddLoyalCardPage = {
+  kind: [
+    'Скидочная',
+    'Клубная',
+    'Льготная',
+  ],
+};
+
+export const typeAddLoyalCardPage = {
+  type: [
+    '-',
+    'С оплатой',
+    'Бесплатная',
+    '-'
+  ],
+};
+
+export const nameAddLoyalCardPage = {
+  name: [
+    '-',
+    'Gold',
+    'Classic',
+    'Premium',
+    '-'
+  ],
+};
