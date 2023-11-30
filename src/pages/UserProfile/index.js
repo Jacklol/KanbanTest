@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -9,10 +9,12 @@ import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
+import { getProfile } from '../../actions/profile';
 
 export const UserProfile = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const prevScrollTop = useRef(0);
+  const dispatch =useDispatch()
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -34,12 +36,10 @@ export const UserProfile = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
   const navigate = useNavigate();
-  console.log('process.env.REACT_APP_STATIC_URL', process.env.REACT_APP_STATIC_URL);
 
   const profile = useSelector(profileSelector);
-  console.log(profile?.avatar?.url)
+  console.log(profile?.avatar?.url);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -55,14 +55,20 @@ export const UserProfile = () => {
   const handleShow = () => {
     setShow(true);
   };
+
   const handleClose = () => {
     setShow(false);
   };
 
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
   return (
     <div className='h-[100vh]'>
       {!show && <Header />}
-
       <div>
         <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar handleClose={handleClose} />
@@ -210,7 +216,7 @@ export const UserProfile = () => {
         <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
-           handleScrollToTop={handleScrollToTop}
+          handleScrollToTop={handleScrollToTop}
         />
       </main>
     </div>
