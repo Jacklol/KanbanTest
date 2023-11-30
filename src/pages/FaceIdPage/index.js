@@ -22,10 +22,9 @@ export const FaceIdPage = () => {
   const isCode = useSelector(isCodeSelector);
   const isBiometric = useSelector(isBiometricSelector);
 
-
   const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const date = new Date();
@@ -50,8 +49,6 @@ export const FaceIdPage = () => {
     navigate('/user-profile');
   };
 
-
-
   useEffect(() => {
     if (code?.length === 4) {
       try {
@@ -62,18 +59,19 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
-          payload?.status === 201 && navigate('/user-profile');
+          console.log('payload?.status ', payload);
+          payload?.status === 201 ? navigate('/user-profile') : setError(true);
         }
 
         fetchData();
-      } catch (error) {}
+      } catch (error) {
+        console.log('errror');
+      }
     }
   }, [code, dispatch]);
 
   const loginByKey = async (e) => {
     try {
-
-
       const credentialRequestOptions = await axiosInstance.post(
         'http://localhost:3001/api/auth/login/challenge',
         cbor.encode({
@@ -111,8 +109,6 @@ export const FaceIdPage = () => {
         ),
       );
     } catch (error) {}
-
-
   };
 
   useEffect(() => {
@@ -243,6 +239,7 @@ export const FaceIdPage = () => {
                         }}
                         onClick={() => {
                           setCode(code.slice(0, -1));
+                          setError(false);
                         }}
                       />
                     ) : (
