@@ -62,7 +62,7 @@ export const ProfilePage = () => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
-  }, []);
+  }, [profile?.id]);
 
   return (
     <div className='global-container '>
@@ -79,9 +79,12 @@ export const ProfilePage = () => {
       />
 
       <main>
-        <div className='h-screen' style={{
-          padding: `${px(10)} ${px(15)} ${px(33)} ${px(15)}`
-        }}>
+        <div
+          className='h-screen'
+          style={{
+            padding: `${px(10)} ${px(15)} ${px(33)} ${px(15)}`,
+          }}
+        >
           {PROFILE.map((item) => (
             <div
               style={{
@@ -101,10 +104,13 @@ export const ProfilePage = () => {
               }`}
             >
               {item.iconName && (
-                <div className='absolute' style={{
-                  top: px(-8),
-                  left: px(-0.5)
-                }}>
+                <div
+                  className='absolute'
+                  style={{
+                    top: px(-8),
+                    left: px(-0.5),
+                  }}
+                >
                   <Icon
                     width={px(21.1)}
                     height={px(23.8)}
@@ -112,7 +118,6 @@ export const ProfilePage = () => {
                     type={item.iconName}
                   />
                 </div>
-
               )}
 
               {item.name}
