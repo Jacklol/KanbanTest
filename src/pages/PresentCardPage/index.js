@@ -143,9 +143,7 @@ export const PresentCardPage = () => {
                           fontSize: px(20),
                           lineHeight: px(26),
                         }}
-                      >
-                        
-                      </p>
+                      ></p>
                       <p
                         className='font-normal'
                         style={{
