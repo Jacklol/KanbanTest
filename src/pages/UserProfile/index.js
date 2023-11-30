@@ -59,9 +59,13 @@ export const UserProfile = () => {
     setShow(false);
   };
 
+  const getFirstLetter = profile?.name.split('')[0].toUpperCase()
+
+
+
   return (
     <div className='h-[100vh]'>
-      {!show && <Header />}
+      {!show && <Header firstLetter={getFirstLetter}/>}
 
       <div>
         <DraggableModal show={show} onClose={handleClose}>
@@ -95,8 +99,8 @@ export const UserProfile = () => {
         <div
           style={{
             paddingTop: `${px(10)}`,
-            paddingLeft: `${px(17)}`,
-            paddingRight: `${px(13)}`,
+            paddingLeft: `${px(15)}`,
+            paddingRight: `${px(15)}`,
             paddingBottom: px(10),
           }}
         >
