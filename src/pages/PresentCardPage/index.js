@@ -38,7 +38,7 @@ export const PresentCardPage = () => {
   const [endDate, setEndDate] = useState({
     day: currentDay || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: currentYear || '2023',
+    year: currentYear || '2023  ',
   });
 
   const openPicker = (value) => {
@@ -117,7 +117,6 @@ export const PresentCardPage = () => {
             >
               {item?.children && (
                 <>
-
                   <p
                     style={{
                       fontSize: px(32),
@@ -136,34 +135,30 @@ export const PresentCardPage = () => {
                   >
                     Меняйте период, в зависимости от задач, условий, погоды и сезона:
                   </p>
-                  <div className='flex flex-row items-center '>
-        <div
-   
-        >
-          <p
-            className='font-normal'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-          >
-            Заблокировать
-          </p>
-          <p
-            className='font-normal'
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-          >
-            Указать период
-          </p>
-        </div>
+                  <div className='flex justify-between items-center'>
+                    <div className=''>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        
+                      </p>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                      >
+                        Указать период
+                      </p>
+                    </div>
 
-    
-          <Switch  toggle={toggle} setToggle={setToggle} />``
-     ````
-      </div>
+                    <Switch toggle={toggle} setToggle={setToggle} />
+                  </div>
                   {
                     <>
                       <div
