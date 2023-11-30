@@ -1023,3 +1023,10 @@ export const nameAddLoyalCardPage = {
     '-'
   ],
 };
+export const pickerTitleAddLoyalCardPage = [
+  { id: 1, title: 'Создать карту.Имя карты' },
+  { id: 2, title: 'Создать карту.Вид карты' },
+  { id: 3, title: 'Создать карту.Тип карты' },
+  { id: 5, title: 'Создать карту.Статус карты' },
+  { id: 6, title: 'Создать карту.Срок действия карты' },
+];
