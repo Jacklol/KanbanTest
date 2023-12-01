@@ -130,13 +130,13 @@ export const StyledAvatar = ({ handleClose }) => {
         </p>
         <div className='relative  '>
           {!filesSrc?.url && !isImage && (
-            <Icon
-              className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'
-              type={TypesIcon.USERPHOTO}
-              viewBox='0 0 40 40'
-              width={px(204)}
-              height={px(204)}
-            />
+            <div style={{height:px(204),width:px(204),top:px(10),left:px(58)}} className='flex justify-center items-center absolute  rounded-[50%] border-black border-solid border-[1px]'><Icon
+              type={TypesIcon.AVATARCAMERA}
+              viewBox='0 0 80.723 65.533'
+              width={px(80.723)}
+              height={px(65.533)}
+              fill={'#707070'}
+            /></div>
           )}
           {filesSrc?.url && !isImage && (
             <div

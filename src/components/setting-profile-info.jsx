@@ -34,6 +34,7 @@ export const SettingProfileInfo = ({
           return (
             <StyledInput
               key={key}
+             phoneInput={key==='phone'}
               title={titles ? titles[index] : null}
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
               isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}

@@ -14,7 +14,7 @@ import { getProfile } from '../../actions/profile';
 export const UserProfile = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const prevScrollTop = useRef(0);
-  const dispatch =useDispatch()
+  const dispatch = useDispatch();
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -66,6 +66,12 @@ export const UserProfile = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
   return (
     <div className='h-[100vh]'>
       {!show && <Header />}
@@ -101,8 +107,8 @@ export const UserProfile = () => {
         <div
           style={{
             paddingTop: `${px(10)}`,
-            paddingLeft: `${px(17)}`,
-            paddingRight: `${px(13)}`,
+            paddingLeft: `${px(15)}`,
+            paddingRight: `${px(15)}`,
             paddingBottom: px(10),
           }}
         >

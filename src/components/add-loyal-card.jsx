@@ -3,7 +3,7 @@ import { px } from '../constants/Px';
 import SettingProfileBlackArrowSquare from './setting-profile-black-arrow-square';
 import qrCode from '../assets/images/qr-code.png'
 
-export const AddLoyalCard = () => {
+export const AddLoyalCard = ({status,name,validity}) => {
   return (
     <div
       className='shadow-md'
@@ -29,7 +29,7 @@ export const AddLoyalCard = () => {
             paddingBottom: px(44),
           }}
         >
-          10%
+          {status}
         </div>
 
         <div
@@ -96,7 +96,7 @@ export const AddLoyalCard = () => {
                 lineHeight: px(26),
               }}
             >
-              00/00
+              {validity}
             </p>
           </div>
           <p
@@ -106,7 +106,7 @@ export const AddLoyalCard = () => {
               lineHeight: px(26),
             }}
           >
-            Classic
+            {name}
           </p>
         </div>
       </div>

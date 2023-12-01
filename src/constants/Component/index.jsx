@@ -951,12 +951,12 @@ export const addLoyalCardPageLabels = [
   { id: 7, label: 'Допуск', value: '',isDropdownIcon: true },
   {id: 8, links:[{id:1, label:'Загрузить фото с моим логотипом',link:'' },{id:2, label:'Загрузить фото без логотипа',link:'' }]},
   { id: 9, label: 'Общая информация', value: '',isDropdownIcon: true, bottomTop:true,paddingTop:25,paddingBottom:25,  },
-  { id: 10, label: 'Где применяется', value: '' ,isDropdownIcon: true, labelFontSize:20,labelLineHeight:26,paddingTop:22, paddingBottom:22,
-    optionComponent: (<AddLoyalCardPageTextarea/>)
+  { id: 10, label: 'Где применяется', value: '' ,isDropdownIcon: true, labelFontSize:20,labelLineHeight:26,paddingTop:22, paddingBottom:22
+
   },
   { id: 11, label: 'Соглашение', value: '',isDropdownIcon: true, paddingTop:25, paddingBottom:25, },
   { id: 12, label: 'Oбслуживание клиентов', value: '' ,isDropdownIcon: true,labelFontSize:20,labelLineHeight:26,
-    paddingTop:22, paddingBottom:30,optionComponent:(<AddLoyalCardPageClientsService/>)}
+    paddingTop:22, paddingBottom:30}
 ];
 export const statusAddLoyalCardPage = {
   status: [
@@ -1009,3 +1009,10 @@ export const nameAddLoyalCardPage = {
     '-'
   ],
 };
+export const pickerTitleAddLoyalCardPage = [
+  { id: 1, title: 'Создать карту.Имя карты' },
+  { id: 2, title: 'Создать карту.Вид карты' },
+  { id: 3, title: 'Создать карту.Тип карты' },
+  { id: 5, title: 'Создать карту.Статус карты' },
+  { id: 6, title: 'Создать карту.Срок действия карты' },
+];

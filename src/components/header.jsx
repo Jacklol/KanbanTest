@@ -9,21 +9,21 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { px } from '../constants/Px';
 
-
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, firstLetter }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const isBiometric = useSelector(isBiometricSelector);
-  console.log('isBiometric', isBiometric)
+
   const isCode = useSelector(isCodeSelector);
-  console.log('isCode', isCode);
+
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   useEffect(() => {
-   dispatch(refresh())
-
+    dispatch(refresh());
   }, []);
+
+
 
   return (
     <header className='header'>
@@ -37,7 +37,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               }}
             >
               <div>
-                <Icon type={TypesIcon.BLACKSEARCH} width={px(21.357)} height={px(21.358)} viewBox={'0 0 21.357 21.358'}/>
+                <Icon
+                  type={TypesIcon.BLACKSEARCH}
+                  width={px(21.357)}
+                  height={px(21.358)}
+                  viewBox={'0 0 21.357 21.358'}
+                />
               </div>
             </div>
           </li>
@@ -46,7 +51,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link' to='/'>
-                <Icon type={TypesIcon.GOLF} width={px(25.213)} height={px(30.251)} viewBox={'0 0 25.213 30.251'}/>
+                <Icon
+                  type={TypesIcon.GOLF}
+                  width={px(25.213)}
+                  height={px(30.251)}
+                  viewBox={'0 0 25.213 30.251'}
+                />
               </Link>
             </li>
           )}
@@ -59,8 +69,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
             >
               <div className='navbar-item__link'>
                 {!menuToggleOpen && (
-                  <Icon type={TypesIcon.BURGERMENU} width={px(22)} height={px(18)} viewBox={'0 0 22 18'}/>
-
+                  <Icon
+                    type={TypesIcon.BURGERMENU}
+                    width={px(22)}
+                    height={px(18)}
+                    viewBox={'0 0 22 18'}
+                  />
                 )}
                 {menuToggleOpen && (
                   <svg
@@ -86,15 +100,41 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link notifications' to={'/login'}>
                 <span>15</span>
-                <Icon type={TypesIcon.HEADERBELL} width={px(19.901)} height={px(22.643)} viewBox={'0 0 19.901 22.643'}/>
+                <Icon
+                  type={TypesIcon.HEADERBELL}
+                  width={px(19.901)}
+                  height={px(22.643)}
+                  viewBox={'0 0 19.901 22.643'}
+                />
               </Link>
             </li>
           )}
 
           <li className='navbar__item navbar-item'>
-
-            <Link className='navbar-item__link' to={`${auth ? '/profile' : isCode || isBiometric? '/face-id':  '/login'}`}>
-              <Icon type={TypesIcon.HEADERPROFILE} width={px(40)} height={px(40)} viewBox={'0 0 40 40'}/>
+            <Link
+              className='navbar-item__link'
+              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
+            >
+              {firstLetter ? (
+                <div
+                  style={{ height: px(40), width: px(40) }}
+                  className='border-solid border-black rounded-[50%] border-opacity-50 border-[1px] flex items-center justify-center'
+                >
+                  <p
+                    className='font-light text-black'
+                    style={{ fontSize: px(32), lineHeight: px(43) }}
+                  >
+                    {firstLetter}
+                  </p>
+                </div>
+              ) : (
+                <Icon
+                  type={TypesIcon.HEADERPROFILE}
+                  width={px(40)}
+                  height={px(40)}
+                  viewBox={'0 0 40 40'}
+                />
+              )}
             </Link>
           </li>
         </ul>

@@ -102,6 +102,7 @@ import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as headerProfile } from './icons/person-in-circle-header.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
+import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -205,6 +206,7 @@ const sprite = {
   [TypesIcon.HEADERPROFILE]: headerProfile,
   [TypesIcon.SORT]: sort,
   [TypesIcon.CARD]: card,
+  [TypesIcon.AVATARCAMERA]:avatarCamera
 };
 
 export const Icon = (props) => {

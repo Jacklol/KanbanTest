@@ -8,13 +8,14 @@ export const LoyaltyCard = ({ name, location, id, type, startDate, endDate, card
     <div
       style={{
         height: px(210),
-        padding: `${px(6)} ${px(18)} ${px(8)}   ${px(10)}`,
+        padding: `${px(6)} ${px(0)} ${px(8)}   ${px(10)}`,
       }}
       className='border-[1px] border-solid border-[#DDDDDD]'
     >
       <div
         style={{
           gap: px(10),
+          paddingLeft:px(8)
         }}
         className='flex'
       >
@@ -62,6 +63,14 @@ export const LoyaltyCard = ({ name, location, id, type, startDate, endDate, card
             value={`https://www.mcgc.ru/`}
             viewBox={`0 0 256 256`}
           />
+          <p className='font-normal'
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            {cardNumber}
+          </p>
         </div>
         <div
           style={{
@@ -110,15 +119,7 @@ export const LoyaltyCard = ({ name, location, id, type, startDate, endDate, card
           </p>
         </div>
       </div>
-      <p
-        style={{
-          paddingLeft: px(5),
-          fontSize: px(15),
-          lineHeight: px(20),
-        }}
-      >
-        {cardNumber}
-      </p>
+
     </div>
   );
 };

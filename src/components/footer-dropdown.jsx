@@ -85,7 +85,8 @@ export const FooterDropdown = ({
           </p>
         )}
       </div>
-      {isOpen && (
+      {isOpen && ( children?
+          children:
         <>
         <ul className='dropdown-options'>
           {options?.map((option, key) => (

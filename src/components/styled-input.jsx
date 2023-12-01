@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
-
+import InputMask from 'react-input-mask';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -14,6 +14,7 @@ export const StyledInput = ({
   textOpacity,
   placeholderOpacity,
   disabled,
+  phoneInput,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -23,13 +24,13 @@ export const StyledInput = ({
   return (
     <div
       className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
-        isFocus || value ? 'border-0' : 'border-[1px]'
+        isFocus ? 'border-[1px]' : value ? 'border-0' : 'border-[1px]'
       }`}
       style={{
         height: `${px(60)}`,
         padding: isSettingsProfilePage
-          ? `${px(17)} 0 ${px(17)} ${px(18)} `
-          : `${px(4)} 0 ${px(4)} ${px(18)} `,
+          ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
+          : `${px(4)} ${px(18)} ${px(4)} ${px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
       }}
       onClick={navigate}
@@ -47,21 +48,42 @@ export const StyledInput = ({
           {title}
         </p>
       )}
-
-      <input
-        value={value}
-        onChange={(e) => onChange(e, title)}
-        style={{
-          lineHeight: `${px(26)}`,
-          fontSize: `${px(20)}`,
-          height: `${px(26)}`,
-        }}
-        className={`focus:outline-0 font-normal  ${placeholderOpacity?`placeholder:opacity-50`:'placeholder:opacity-30'} placeholder:text-black  min-w-full`}
-        placeholder={placeholder}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        disabled={navigate || disabled ? true : false}
-      />
+      {phoneInput ? (
+        <InputMask
+          mask={value === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
+          className={`focus:outline-0 font-normal  ${
+            placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
+          } placeholder:text-black  min-w-full`}
+          style={{
+            lineHeight: `${px(26)}`,
+            fontSize: `${px(20)}`,
+            height: `${px(26)}`,
+          }}
+          disabled={navigate || disabled ? true : false}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e, title)}
+          value={value}
+          onFocus={onFocus}
+          onBlur={onBlur}
+        />
+      ) : (
+        <input
+          value={value}
+          onChange={(e) => onChange(e, title)}
+          style={{
+            lineHeight: `${px(26)}`,
+            fontSize: `${px(20)}`,
+            height: `${px(26)}`,
+          }}
+          className={`focus:outline-0 font-normal  ${
+            placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
+          } placeholder:text-black  min-w-full`}
+          placeholder={placeholder}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          disabled={navigate || disabled ? true : false}
+        />
+      )}
     </div>
   );
 };
