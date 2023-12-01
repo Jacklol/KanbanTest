@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import AvatarEditor from 'react-avatar-editor';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -7,6 +7,7 @@ import Button from './button';
 import { getProfile, profileAvatar } from '../actions/profile';
 import { useDispatch } from 'react-redux';
 import { DataURIToBlob } from '../constants/DataURIToBlob';
+import { StateContext } from './state-provider';
 
 const data = [
   {
@@ -29,6 +30,7 @@ const data = [
 
 // Container
 export const StyledAvatar = ({ handleClose }) => {
+  const { dragControls } = useContext(StateContext);
   const dispatch = useDispatch();
   const cropRef = useRef(null);
   const inputRef = useRef(null);
@@ -120,6 +122,9 @@ export const StyledAvatar = ({ handleClose }) => {
             paddingTop: px(2),
             paddingBottom: px(13),
           }}
+          onPointerDown={(e) => {
+              dragControls.start(e);
+            }}
         >
           Аватар
         </p>
