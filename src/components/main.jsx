@@ -14,7 +14,6 @@ export const Main = ({
   lineHeight,
   fontSize,
   backSubmit,
-
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -39,24 +38,20 @@ export const Main = ({
               top: px(20),
               left: `${!registration && px(15)}`,
               right: `${registration && px(28)}`,
+              width: '100%',
+              height: px(40),
             }}
             className='absolute bg-[#fff] cursor-pointer'
+            onClick={!registration?handleNavigateBack: ()=>{}}
           >
             {registration ? (
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleNavigateBack}
-              />
+              <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
             ) : (
               <Icon
                 type={TypesIcon.COLORBACK}
                 viewBox='0 0 11.6 19.76'
                 width={px(11.6)}
                 height={px(19.76)}
-                onClick={handleNavigateBack}
               />
             )}
           </div>
