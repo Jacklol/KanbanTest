@@ -10,10 +10,10 @@ import {
   footerNetworkIcons,
   footerProjectXOptions,
 } from '../constants/Component';
-
+import { Link, useLocation } from 'react-router-dom';
 
 export const Footer = () => {
-
+  const { pathname } = useLocation();
 
   const paymentMethodsRef = useRef(null);
   const handleScrollFooterPayments = (event) => {
@@ -32,19 +32,23 @@ export const Footer = () => {
     };
   }, []);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <footer>
       <div className='footer__content'>
         <div className='footer__follow-us'>
           <h2>Подпишитесь на нас</h2>
           <div className='footer__follow-us-links'>
-            {footerNetworkIcons.map((item)=>(
+            {footerNetworkIcons.map((item) => (
               <a href={item.href} target='_blank' rel='noreferrer'>
                 <Icon
-                type={item.type}
-                width={item.width}
-                height={item.height}
-                viewBox={item.viewBox}
+                  type={item.type}
+                  width={item.width}
+                  height={item.height}
+                  viewBox={item.viewBox}
                 />
               </a>
             ))}
@@ -66,7 +70,7 @@ export const Footer = () => {
             <p>Безопасные покупки</p>
           </div>
           <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
-           <FooterSlider slides={footerCardsSliderIcons} slidesPerView={3} gap={15}/>
+            <FooterSlider slides={footerCardsSliderIcons} slidesPerView={3} gap={15} />
           </div>
         </div>
         <div className='footer__copyright'>
@@ -78,12 +82,12 @@ export const Footer = () => {
           </p>
         </div>
         <div className='footer__bottom-links'>
-          <a href='/privacy'>Privacy</a>
-          <a href='/'>Cookies</a>
-          <a href='/'>Terms and conditions</a>
-          <a href='/'>RSS News</a>
-          <a href='/'>of Use</a>
-          <a href='/'>Rss Products</a>
+          <Link to='/privacy'>Privacy</Link>
+          <Link href='/'>Cookies</Link>
+          <Link href='/'>Terms and conditions</Link>
+          <Link href='/'>RSS News</Link>
+          <Link href='/'>of Use</Link>
+          <Link href='/'>Rss Products</Link>
         </div>
       </div>
     </footer>

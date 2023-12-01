@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 export const Checkbox = ({
   className,
@@ -16,6 +16,10 @@ export const Checkbox = ({
   margin,
   ...props
 }) => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <label className={`checkbox-label ${className || ''}`}>
       <input
