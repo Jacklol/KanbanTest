@@ -52,7 +52,7 @@ export const AddCodePage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  console.log(code);
+
   return (
     <Main>
       <p
