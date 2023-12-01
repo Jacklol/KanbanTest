@@ -43,31 +43,33 @@ export const VerifyFaceIdPage = () => {
           responseType: 'arraybuffer',
         },
       );
-  
+
       const parsedOptions = cbor.decodeFirstSync(credentialCreationOptions.data);
-  
+
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
 
-      await dispatch(signupBiometric(cbor.encode({
-        rawId: credential.rawId,
-        type: credential.type,
-        response: {
-          attestationObject: credential.response.attestationObject,
-          clientDataJSON: credential.response.clientDataJSON,
-        },
-      })))
-
+      await dispatch(
+        signupBiometric(
+          cbor.encode({
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              attestationObject: credential.response.attestationObject,
+              clientDataJSON: credential.response.clientDataJSON,
+            },
+          }),
+        ),
+      );
     } catch (error) {
-      setError(true)
+      setError(true);
     }
-
   };
- const  onClickButtonSubmit =()=>{
-  setToggle(false);
-  setError(false)
-  }
+  const onClickButtonSubmit = () => {
+    setToggle(false);
+    setError(false);
+  };
 
   useEffect(() => {
     if (toggle) {
@@ -85,9 +87,8 @@ export const VerifyFaceIdPage = () => {
         style={{
           marginTop: px(15),
           marginBottom: px(22),
-          gap: px(21),
         }}
-        className='flex  items-center'
+        className='flex  items-center justify-between'
       >
         <div
           style={{
