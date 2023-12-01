@@ -71,7 +71,7 @@ export const DatePicker = ({
                     key={option}
                     value={option}
                     style={{
-                      justifyContent: 'flex-start',
+                      justifyContent: isDate && index === 0 ? 'flex-start' : 'flex-end',
                       fontSize: px(32),
                       lineHeight: px(20),
                       height: px(43),
