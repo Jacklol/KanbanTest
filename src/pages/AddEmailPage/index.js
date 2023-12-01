@@ -10,7 +10,7 @@ export const AddEmailPage = () => {
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [isValidCode, setIsValidCode] = useState(false);
+  const [isValidCode, setIsValidCode] = useState(true);
 
   const handleChangeEmail = (e) => {
     setEmail(e);
