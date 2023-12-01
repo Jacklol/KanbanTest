@@ -5,6 +5,7 @@ import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
 import {
+  blockTheAccountPageTimeData,
   getDaysInMonth,
   selectionsDate,
   blockTheAccountPageTimeData as timeData,
@@ -188,119 +189,79 @@ export const BlockTheAccountPage = () => {
         </div>
       </div>
       {isChecked && (
-        <>
-          <div
-            className='flex flex-row  '
-            style={{
-              gap: px(36),
-              marginBottom: px(13),
-            }}
-          >
-            {timeData.map((item) => (
-              <>
-                <div>
-                  <p
-                    className='font-normal opacity-50'
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                    }}
-                  >
-                    {item.title}
-                  </p>
-                  <div
-                    className='flex flex-row'
-                    style={{
-                      gap: px(15),
-                    }}
-                  >
-                    <p
-                      className='font-normal opacity-50'
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      {item.timeTitle}
-                    </p>
-                    <p
-                      className='font-normal opacity-50'
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      {item.dataTitle}
-                    </p>
-                  </div>
-                </div>
-              </>
-            ))}
-          </div>
-          <div
-            className='flex flex-row'
-            style={{
-              gap: px(14),
-            }}
-          >
-            {timeData.map((item, index) => (
+        <div
+          style={{
+            gap: px(14),
+          }}
+          className='flex'
+        >
+          {blockTheAccountPageTimeData.map((item) => (
+            <div key={item?.id} className='flex flex-col'>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className='opacity-50  font-normal'
+              >
+                {item?.title}
+              </p>
+
               <div
-                className='flex flex-row'
                 style={{
                   gap: px(10),
+                
                 }}
-                key={index}
+                className='flex flex-row'
               >
-                <div>
-                  <p
-                    className='font-normal'
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                    onClick={() => {
-                      openPicker(index === 0 ? 1 : 3);
-                    }}
-                  >
-                    {index === 0 ? `${time?.hour}` : `${endTime?.hour}`}
-                  </p>
-                  <hr
-                    className='text-black opacity-30'
-                    style={{
-                      marginTop: px(5),
-                    }}
-                  />
-                </div>
-                <div>
-                  <p
-                    className='font-normal'
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                    onClick={() => {
-                      openPicker(index === 0 ? 2 : 4);
-                    }}
-                  >
-                    {index === 0
-                      ? `${startDate?.day}.${
-                          selectionsDate?.month?.indexOf(startDate?.month) + 1
-                        }.${String(startDate?.year).slice(2, 4)}`
-                      : `${endDate?.day}.${selectionsDate?.month?.indexOf(endDate?.month)}.${String(
-                          endDate?.year,
-                        ).slice(2, 4)}`}
-                  </p>
-                  <hr
-                    className='text-black opacity-30'
-                    style={{
-                      marginTop: px(5),
-                    }}
-                  />
-                </div>
+                {item?.data?.map((el) => (
+                  <div key={el?.id}>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        paddingBottom: px(20),
+                      }}
+                      className='font-normal  opacity-50'
+                    >
+                      {el?.subTitle}
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                      className='text-black font-normal'
+                      onClick={() => {
+                        openPicker(el?.id);
+                      }}
+                    >
+                      {el?.id === 1
+                        ? `${time?.hour}`
+                        : el?.id === 3
+                        ? `${endTime?.hour}`
+                        : el?.id === 2
+                        ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                            selectionsDate?.month?.indexOf(startDate?.month) + 1
+                          }.${String(startDate?.year).slice(2, 4)}`
+                        : `${
+                            +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
+                          }.${selectionsDate?.month?.indexOf(endDate?.month)}.${String(
+                            endDate?.year,
+                          ).slice(2, 4)}`}
+                    </p>
+                    <hr
+                      className='text-black opacity-30'
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </>
+            </div>
+          ))}
+        </div>
       )}
       {toggle && (
         <CustomAlert

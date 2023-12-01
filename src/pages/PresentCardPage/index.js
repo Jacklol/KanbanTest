@@ -186,7 +186,7 @@ export const PresentCardPage = () => {
 
                         <div
                           style={{
-                            gap: px(15),
+                            gap: px(10),
                             paddingBottom: px(20),
                           }}
                           className='flex flex-row'
