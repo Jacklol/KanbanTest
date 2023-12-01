@@ -18,6 +18,7 @@ export const PresentCardPage = () => {
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
   const [toggle, setToggle] = useState(false);
+  const [block, setBlock] = useState(false);
   const [time, setTime] = useState({
     hour: `${hour}:00` || '1',
   });
@@ -256,6 +257,36 @@ export const PresentCardPage = () => {
                     Вы можете временно приостановить действие клубной карты, услуг или бронирование
                     по ней
                   </p>
+                  <div
+                    style={{
+                      paddingTop: px(35),
+                   
+                    }}
+                    className='flex justify-between items-center w-full'
+                  >
+                    <div>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        Заблокировать
+                      </p>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                      >
+                        Указать период
+                      </p>
+                    </div>
+
+                    <Switch toggle={block} setToggle={setBlock} />
+                  </div>
                 </>
               )}
             </FooterDropdown>
