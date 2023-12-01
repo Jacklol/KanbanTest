@@ -159,7 +159,7 @@ export const FaceIdPage = () => {
               }}
             >
               {[0, 1, 2, 3].map((index) => {
-                return <FaceIdDot error={error} code={code} index={index} />;
+                return <FaceIdDot key={index} error={error} code={code} index={index} />;
               })}
             </div>
 
@@ -251,6 +251,9 @@ export const FaceIdPage = () => {
                           paddingLeft: `${px(50)}`,
                           paddingRight: `${px(50)}`,
                           fontWeight: 400,
+                        }}
+                        onClick={() => {
+                          item?.id === '0' && handleChangeCode(item?.value);
                         }}
                       >
                         {item.value}

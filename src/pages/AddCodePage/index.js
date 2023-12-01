@@ -52,7 +52,7 @@ export const AddCodePage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  console.log(code);
   return (
     <Main>
       <p
@@ -154,6 +154,9 @@ export const AddCodePage = () => {
                       fontSize: `${px(42)}`,
                       lineHeight: `${px(55)}`,
                       fontWeight: 400,
+                    }}
+                    onClick={() => {
+                      item?.id === '0' && handleChangeCode(item?.value);
                     }}
                   >
                     {item.value}
