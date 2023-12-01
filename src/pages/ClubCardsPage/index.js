@@ -1,11 +1,9 @@
-import { FooterSlider, Main } from '../../components';
+import { FooterSlider, HeaderColorBack, Main } from '../../components';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { cardTypesPageCardData, clubCards } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import LoyalCard from '../../components/loyal-card';
 import React from 'react';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
 
 export const ClubCardsPage = () => {
@@ -15,21 +13,7 @@ export const ClubCardsPage = () => {
   };
   return (
     <div className='global-container '>
-      <div
-        className='w-full flex flex-column justify-center '
-        style={{
-          height: px(60),
-          paddingLeft: px(15),
-        }}
-      >
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(19.76)}
-          onClick={handleNavigateBack}
-        />
-      </div>
+      <HeaderColorBack onClick={handleNavigateBack}/>
       <main>
         <p
           style={{

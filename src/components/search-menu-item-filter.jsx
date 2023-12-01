@@ -12,6 +12,7 @@ import { StateContext } from './state-provider';
 import { useDispatch, useSelector } from 'react-redux';
 import { cardsSelector } from '../selectors/event';
 import { locationEvent } from '../actions/event';
+import { HeaderColorBack } from './header-colorback';
 
 
 export const SearchMenuItemFilter = ({
@@ -124,14 +125,7 @@ export const SearchMenuItemFilter = ({
 
   return (
     <div className='search-menu-item-filter-container'>
-      <div className='search-menu-item-filter-close' onClick={handleNavigate}>
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(17)}
-        />
-      </div>
+      <HeaderColorBack onClick={handleNavigate}/>
       <div      id="scroll" className='search-menu-item-filter-overflow '>
         <div className='search-menu-item-filter-content'>
           <p     style={{

@@ -59,7 +59,7 @@ export const UserProfile = () => {
     setShow(false);
   };
 
-  const getFirstLetter = profile?.name.split('')[0].toUpperCase()
+  const getFirstLetter = profile?.name?.split('')[0]?.toUpperCase()
 
 
 
@@ -106,7 +106,7 @@ export const UserProfile = () => {
         >
           {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center ${
+              className={`flex flex-row items-center  ${
                 item.id === UserProfilePageMenuOptions.length - 1
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
@@ -114,6 +114,7 @@ export const UserProfile = () => {
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
+                height:px(70)
               }}
               key={item.id}
               onClick={() => navigeRoute(item?.link)}
@@ -191,7 +192,7 @@ export const UserProfile = () => {
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop: `${item.id === 1 ? px(17) : px(22)}`,
+                      paddingTop:  px(22),
                       paddingBottom: px(22),
                       paddingLeft: `${px(18)}`,
                     }}

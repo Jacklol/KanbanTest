@@ -49,7 +49,7 @@ export const AppealsPage = () => {
           className='  flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
           onClick={mainSelect}
           style={{
-            height: isOpen ? px(65) : px(60),
+            height: isOpen ? px(70) : px(60),
             paddingLeft: px(18),
             paddingRight: px(18),
           }}
@@ -79,10 +79,10 @@ export const AppealsPage = () => {
             item?.id !== 1 && (
               <div>
                 <div
-                  className=' flex flex-row justify-start items-center border-solid border-[1px] border-black border-opacity-30'
+                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
                   onClick={() => select(item?.id)}
                   style={{
-                    height: item?.id !== appealsPage?.length ? px(70) : px(65),
+                    height:  px(70) ,
                     paddingLeft: px(18),
                     paddingRight: px(18),
                   }}

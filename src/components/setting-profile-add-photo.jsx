@@ -21,23 +21,22 @@ export const SettingProfileAddPhoto = ({withBgImage}) => {
   return (
 
     <div
-      className={`${withBgImage?'bgImg bg-no-repeat bg-cover':''} border-solid border-[#0a84fe] border-[1px] relative `}
+      className={`${withBgImage?'bgImg bg-no-repeat bg-cover':''} border-solid border-[#0a84fe] border-[1px] relative  `}
       style={{
         height: px(290),
-        marginLeft: px(-15),
-        marginRight: px(-15),
-        marginBottom: px(27),
+        marginBottom:withBgImage?px(22.2): px(27),
+        marginRight:px(-15),
+        marginLeft:px(-15)
       }}
     >
       {withBgImage? <SettingProfileWhiteArrowSquare/>:<SettingProfileBlackArrowSquare/>}
 
       <div
-        className='flex flex-row absolute'
+        className='flex flex-row absolute w-full justify-center items-center'
         style={{
           bottom: px(15),
           gap: px(10),
-          paddingRight: px(15),
-          paddingLeft: px(15),
+
         }}
       >
         {buttonData.map((item)=>(

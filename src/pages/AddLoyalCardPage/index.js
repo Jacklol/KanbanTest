@@ -1,4 +1,4 @@
-import { Button, DatePicker } from '../../components';
+import { Button, DatePicker, HeaderColorBack } from '../../components';
 import FooterDropdown from '../../components/footer-dropdown';
 import React, { useState } from 'react';
 import { px } from '../../constants/Px';
@@ -86,21 +86,7 @@ export const AddLoyalCardPage = () => {
         }
         buttonTitle='Применить'
       />
-      <div
-        className='w-full flex flex-column justify-center '
-        style={{
-          height: px(60),
-          paddingLeft: px(15),
-        }}
-      >
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(19.76)}
-          onClick={handleNavigateBack}
-        />
-      </div>
+      <HeaderColorBack onClick={handleNavigateBack}/>
       <main>
         <p
           style={{

@@ -1,4 +1,4 @@
-import { FooterSlider } from '../../components';
+import { FooterSlider, HeaderColorBack } from '../../components';
 import FooterDropdown from '../../components/footer-dropdown';
 import React from 'react';
 import { px } from '../../constants/Px';
@@ -17,21 +17,7 @@ export const CardsTypesPage = () => {
 
   return (
     <div className='global-container '>
-      <div
-        className='w-full flex flex-column justify-center '
-        style={{
-          height: px(60),
-          paddingLeft: px(15),
-        }}
-      >
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(19.76)}
-          onClick={handleNavigateBack}
-        />
-      </div>
+      <HeaderColorBack onClick={handleNavigateBack}/>
       <main>
         <p
           style={{

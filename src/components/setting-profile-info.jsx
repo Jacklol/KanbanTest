@@ -1,6 +1,7 @@
 import React from 'react';
 import { px } from '../constants/Px';
 import StyledInput from './styled-input';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const SettingProfileInfo = ({
   isBigMarginBottom,

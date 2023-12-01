@@ -10,7 +10,7 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '../../assets/images/slider/1.png';
-import { Footer, Header, Main, RoundedButton, Slider } from '../../components';
+import { Footer, Header, HeaderColorBack, Main, RoundedButton, Slider } from '../../components';
 import { Icon } from '../../components/Icon';
 import SettingProfileAddPhoto from '../../components/setting-profile-add-photo';
 import SettingProfileInfo from '../../components/setting-profile-info';
@@ -31,6 +31,8 @@ import {
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { Link } from 'react-router-dom';
+import ad2Image from '../../assets/images/ad-2.png';
 
 
 export const SettingsProfilePage = () => {
@@ -118,21 +120,10 @@ export const SettingsProfilePage = () => {
   };
 
   return (
-    <div className='h-[100vh]' >
-<div className='w-full flex flex-column justify-center ' style={{
-  height:px(60),
-  paddingLeft:px(15)
-}}>
-  <Icon
-    type={TypesIcon.COLORBACK}
-    viewBox='0 0 11.6 19.76'
-    width={px(11.6)}
-    height={px(19.76)}
-    onClick={handleNavigateBack}
-
-  />
-</div>
-    <main style={{
+    <div className='global-container '>
+      <HeaderColorBack onClick={handleNavigateBack}/>
+      <main>
+    <div style={{
       paddingRight:px(15),
       paddingLeft:px(15)
     }}>
@@ -167,7 +158,7 @@ export const SettingsProfilePage = () => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingTop: px(16),
+            paddingTop: px(17),
           }}
         >
           Документы. Паспорт
@@ -177,14 +168,14 @@ export const SettingsProfilePage = () => {
           style={{
             fontSize: px(15),
             lineHeight: px(20),
-            paddingBottom: px(30),
+            paddingBottom: px(29.1),
           }}
         >
           Для сложных бронирований и аренды
         </p>
         <SettingProfileTitles
           gap={px(21.9)}
-          bottom={px(11)}
+          bottom={px(7)}
           iconType={TypesIcon.PASSPORT}
           iconViewBox={'0 0 26.116 34.821'}
           iconWidth={px(26.116)}
@@ -205,7 +196,7 @@ export const SettingsProfilePage = () => {
             lineHeight: px(26),
             marginTop: px(4),
             marginLeft: px(17),
-            marginBottom: px(15),
+            marginBottom: px(10),
           }}
           className='opacity-50 font-normal text-[black] '
         >
@@ -216,7 +207,7 @@ export const SettingsProfilePage = () => {
 
         <SettingProfileTitles
           gap={px(27)}
-          bottom={px(31)}
+          bottom={px(29.7)}
           iconType={TypesIcon.DOCUMENT}
           iconViewBox={'0 0 20.819 27.331'}
           iconWidth={px(20.819)}
@@ -245,7 +236,6 @@ export const SettingsProfilePage = () => {
               { type: 'image', src: sliderImage1 },
               { type: 'image', src: sliderImage2 },
               { type: 'image', src: sliderImage3 },
-              { type: 'image', src: sliderImage4 },
             ]}
             sliderInRegistrationCard
           />
@@ -340,8 +330,8 @@ export const SettingsProfilePage = () => {
 
         <SettingProfileTitles
           gap={px(17.8)}
-          bottom={px(10)}
-          top={px(19)}
+          bottom={px(7)}
+          top={px(17)}
           iconType={TypesIcon.REWARD}
           iconViewBox={'0 0 30.198 30.936'}
           iconWidth={px(30.2)}
@@ -374,7 +364,7 @@ export const SettingsProfilePage = () => {
 
         <SettingProfileTitles
           gap={px(21.9)}
-          bottom={px(11)}
+          bottom={px(6)}
           iconType={TypesIcon.PASSPORT}
           iconViewBox={'0 0 26.116 34.821'}
           iconWidth={px(26.116)}
@@ -394,8 +384,8 @@ export const SettingsProfilePage = () => {
 
         <SettingProfileTitles
           gap={px(16.4)}
-          bottom={px(11)}
-          top={px(17)}
+          bottom={px(12.8)}
+          top={px(15)}
           iconType={TypesIcon.MAIL}
           iconViewBox={'0 0 31.611 22.227'}
           iconWidth={px(31.61)}
@@ -441,17 +431,26 @@ export const SettingsProfilePage = () => {
           </div>
         </div>
       </div>
+      <section className='home__ad home__ad--2' style={{ marginRight: px(-15),
+        marginLeft: px(-15),}}>
+        <div className='container'>
+          <Link to='https://https://yudginstudio.by'>
+            <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
+          </Link>
+        </div>
+      </section>
       <div
         style={{
           marginRight: px(-15),
           marginLeft: px(-15),
-          marginTop: px(58),
+          marginTop: px(10),
         }}
       >
         <Footer />
       </div>
 
-    </main>
+    </div>
+      </main>
 </div>
   );
 };
