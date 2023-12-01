@@ -10,6 +10,7 @@ import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 import cbor from 'cbor';
 import axios from 'axios';
+import { HeaderColorBack } from '../../components';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -118,22 +119,7 @@ export const FaceIdPage = () => {
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
-        <div className='home-add-popup-content'>
-          <div
-            style={{
-              top: px(20),
-              left: px(15),
-            }}
-            className='absolute'
-          >
-            <Icon
-              type={TypesIcon.COLORBACK}
-              viewBox='0 0 11.6 19.76'
-              width={px(11.6)}
-              height={px(17)}
-              onClick={handleClose}
-            />
-          </div>
+          <HeaderColorBack onClick={handleClose}/>
           <div
             style={{
               padding: `${px(0)}  ${px(15)}`,
@@ -143,9 +129,9 @@ export const FaceIdPage = () => {
               style={{
                 fontSize: `${px(32)}`,
                 lineHeight: ` ${px(43)}`,
-                paddingTop: `${px(19)}`,
+                paddingTop: `${px(20)}`,
               }}
-              className='font-normal text-[#000000] text-center'
+              className='font-light text-[#000000] text-center'
             >
               {greeting}
             </p>
@@ -264,7 +250,6 @@ export const FaceIdPage = () => {
               )}
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

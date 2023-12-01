@@ -235,6 +235,15 @@ export const SettingsProfilePage = () => {
             iconHeight={px(27.331)}
             title={'Документы'}
           />
+          <SettingProfileTitles
+            gap={px(27)}
+            bottom={px(29.7)}
+            iconType={TypesIcon.DOCUMENT}
+            iconViewBox={'0 0 20.819 27.331'}
+            iconWidth={px(20.819)}
+            iconHeight={px(27.331)}
+            title={'Документы'}
+          />
 
           <p
             style={{
@@ -258,6 +267,31 @@ export const SettingsProfilePage = () => {
                 { type: 'image', src: sliderImage2 },
                 { type: 'image', src: sliderImage3 },
                 { type: 'image', src: sliderImage4 },
+              ]}
+              sliderInRegistrationCard
+            />
+          </div>
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              marginBottom: px(10),
+            }}
+            className='opacity-50 text-center font-normal'
+          >
+            Лицензии. Права. Прочее…
+          </p>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
+            <Slider
+              images={[
+                { type: 'image', src: sliderImage1 },
+                { type: 'image', src: sliderImage2 },
+                { type: 'image', src: sliderImage3 },
               ]}
               sliderInRegistrationCard
             />
@@ -373,6 +407,24 @@ export const SettingsProfilePage = () => {
             valuesObj={inputSport}
             onePlaceholder={'Название или ссылка'}
           />
+          <SettingProfileTitles
+            gap={px(17.8)}
+            bottom={px(7)}
+            top={px(17)}
+            iconType={TypesIcon.REWARD}
+            iconViewBox={'0 0 30.198 30.936'}
+            iconWidth={px(30.2)}
+            iconHeight={px(30.94)}
+            title={'Спортивные достижения'}
+          />
+          <SettingProfileInfo
+            setValues={setInputSport}
+            values={inputSport}
+            isMarginBottom
+            titles={titlesSport}
+            valuesObj={inputSport}
+            onePlaceholder={'Название или ссылка'}
+          />
 
           <p
             className='font-normal opacity-50'
@@ -398,6 +450,15 @@ export const SettingsProfilePage = () => {
             iconHeight={px(34.821)}
             title={'Другое'}
           />
+          <SettingProfileTitles
+            gap={px(21.9)}
+            bottom={px(6)}
+            iconType={TypesIcon.PASSPORT}
+            iconViewBox={'0 0 26.116 34.821'}
+            iconWidth={px(26.116)}
+            iconHeight={px(34.821)}
+            title={'Другое'}
+          />
 
           <SettingProfileInfo
             setValues={setInputOthers}
@@ -413,6 +474,16 @@ export const SettingsProfilePage = () => {
             gap={px(16.4)}
             bottom={px(11)}
             top={px(17)}
+            iconType={TypesIcon.MAIL}
+            iconViewBox={'0 0 31.611 22.227'}
+            iconWidth={px(31.61)}
+            iconHeight={px(22.23)}
+            title={'Ваша соц. сеть'}
+          />
+          <SettingProfileTitles
+            gap={px(16.4)}
+            bottom={px(12.8)}
+            top={px(15)}
             iconType={TypesIcon.MAIL}
             iconViewBox={'0 0 31.611 22.227'}
             iconWidth={px(31.61)}
@@ -443,7 +514,7 @@ export const SettingsProfilePage = () => {
             >
               {['whatsappLink', 'telegramLink', 'viberLink'].map((item) => (
                 <Link
-                to={'https://msng.link/o?375297347320=vi'}
+                  to={'https://msng.link/o?375297347320=vi'}
                   className={`${
                     inputNetwork[item] != ''
                       ? 'bg-[#0a84fe]'

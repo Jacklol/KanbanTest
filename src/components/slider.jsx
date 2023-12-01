@@ -86,7 +86,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
               src={img.src}
               className='slider__image'
               alt={`slider-${i}`}
-              onClick={() => openPopup(i)}
+              onClick={sliderInRegistrationCard?null:() => openPopup(i)}
             />
           ) : img.type === 'youtube' ? (
             <div className='swiper-youtube'>

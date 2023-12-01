@@ -49,4 +49,4 @@ export {AddLoyalCard} from './add-loyal-card'
 export {LoyalCard} from './loyal-card'
 export {AddLoyalCardPageTextarea} from './add-loyal-card-page-textarea'
 export {AddLoyalCardPageClientsService} from './add-loyal-card-page-clients-service'
-
+export {HeaderColorBack} from './header-colorback'
