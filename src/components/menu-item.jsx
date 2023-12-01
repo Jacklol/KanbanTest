@@ -1,32 +1,29 @@
-import React from "react"
+import React, { useEffect } from 'react';
 import { Icon } from './Icon';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
-
-export const MenuItem = ({ iconType,iconWidth,iconHeight,iconViewBox, title, link }) => {
+export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, link }) => {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  function navigateTo (){
-    navigate(link)
+  function navigateTo() {
+    navigate(link);
   }
-    return (
-        <>
-                <div className='menu__item' onClick={navigateTo}>
-                    <div className='menu__item-container'>
-                        {iconType &&<Icon
-                           type={iconType}
-                           width={iconWidth}
-                           height={iconHeight}
-                           viewBox={iconViewBox}
 
-                           />}
-                        {title && (
-                            <p dangerouslySetInnerHTML={{ __html: title }} />
-                        )}
-                    </div>
-                </div>
-        </>
-    )
-}
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <>
+      <div className='menu__item' onClick={navigateTo}>
+        <div className='menu__item-container'>
+          {iconType && (
+            <Icon type={iconType} width={iconWidth} height={iconHeight} viewBox={iconViewBox} />
+          )}
+          {title && <p dangerouslySetInnerHTML={{ __html: title }} />}
+        </div>
+      </div>
+    </>
+  );
+};
 
-export default MenuItem
-
+export default MenuItem;
