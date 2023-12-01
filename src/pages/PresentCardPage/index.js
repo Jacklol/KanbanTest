@@ -214,16 +214,23 @@ export const PresentCardPage = () => {
                                 }}
                               >
                                 {el?.id === 1
-                                  ? `${time?.hour}`
+                                  ? `${time?.hour<10? '0' + time?.hour : time?.hour}`
                                   : el?.id === 3
-                                  ? `${endTime?.hour}`
+                                  ? `${endTime?.hour<10? '0' + endTime?.hour : endTime?.hour}`
                                   : el?.id === 2
-                                  ? `${startDate?.day}.${
-                                      selectionsDate?.month?.indexOf(startDate?.month) + 1
+                                  ? `${
+                                      +startDate?.day < 10 ? '0' + startDate?.day : startDate?.day
+                                    }.${
+                                      selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                                        ? '0' +
+                                          (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                        : selectionsDate?.month?.indexOf(startDate?.month) + 1
                                     }.${String(startDate?.year).slice(2, 4)}`
-                                  : `${endDate?.day}.${selectionsDate?.month?.indexOf(
-                                      endDate?.month,
-                                    )}.${String(endDate?.year).slice(2, 4)}`}
+                                  : `${+endDate?.day < 10 ? '0' + endDate?.day : endDate?.day}.${
+                                      selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                                        ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                                        : selectionsDate?.month?.indexOf(endDate?.month) + 1
+                                    }.${String(endDate?.year).slice(2, 4)}`}
                               </p>
                               <hr
                                 className='text-black opacity-30'
@@ -260,7 +267,6 @@ export const PresentCardPage = () => {
                   <div
                     style={{
                       paddingTop: px(35),
-                   
                     }}
                     className='flex justify-between items-center w-full'
                   >
