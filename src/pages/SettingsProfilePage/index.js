@@ -30,6 +30,7 @@ import {
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { Link } from 'react-router-dom';
 
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
@@ -441,7 +442,8 @@ export const SettingsProfilePage = () => {
               }}
             >
               {['whatsappLink', 'telegramLink', 'viberLink'].map((item) => (
-                <div
+                <Link
+                to={'https://msng.link/o?375297347320=vi'}
                   className={`${
                     inputNetwork[item] != ''
                       ? 'bg-[#0a84fe]'
@@ -452,7 +454,7 @@ export const SettingsProfilePage = () => {
                     height: px(17),
                     marginLeft: px(10),
                   }}
-                ></div>
+                />
               ))}
             </div>
           </div>
