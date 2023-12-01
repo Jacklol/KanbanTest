@@ -43,9 +43,9 @@ export const BlockTheAccountPage = () => {
     hour: `${hour}:00` || '1',
   });
   const [endDate, setEndDate] = useState({
-    day: currentDay || '1',
+    day: `${currentDay}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: currentYear || '2023',
+    year: `${currentYear}` || '2023',
   });
 
   const changeHandler = (e) => {
@@ -210,7 +210,6 @@ export const BlockTheAccountPage = () => {
               <div
                 style={{
                   gap: px(10),
-                
                 }}
                 className='flex flex-row'
               >
@@ -242,11 +241,15 @@ export const BlockTheAccountPage = () => {
                         ? `${endTime?.hour}`
                         : el?.id === 2
                         ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
-                            selectionsDate?.month?.indexOf(startDate?.month) + 1
+                            selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                              ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                              : selectionsDate?.month?.indexOf(startDate?.month) + 1
                           }.${String(startDate?.year).slice(2, 4)}`
                         : `${
                             +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
-                          }.${selectionsDate?.month?.indexOf(endDate?.month)}.${String(
+                          }.${       selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                              ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                              : selectionsDate?.month?.indexOf(endDate?.month) + 1}.${String(
                             endDate?.year,
                           ).slice(2, 4)}`}
                     </p>
