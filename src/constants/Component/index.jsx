@@ -200,20 +200,16 @@ export const accountControlPageIcons = [
 
 export const blockTheAccountPageTimeData = [
   {
-    id: 1,
+    id: 5,
     title: 'Начало периода',
-    timeTitle: 'Время',
-    dataTitle: 'Дата',
-    time: '06:00',
-    data: '10.03.22',
+    data: [{id: 1, subTitle:'Время'}, {id: 2, subTitle:'Дата'}],
+  
+
   },
   {
-    id: 2,
+    id: 6,
     title: 'Конец периода',
-    timeTitle: 'Время',
-    dataTitle: 'Дата',
-    time: '06:00',
-    data: '26.07.22',
+    data: [{id: 3, subTitle:'Время'}, {id: 4, subTitle:'Дата'}],
   },
 ];
 

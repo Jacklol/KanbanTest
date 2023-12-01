@@ -16,7 +16,7 @@ export const DatePicker = ({
   buttonTitle,
   singleItem,
 }) => {
-  let modifierData =isDate? getData(pickerValue): data;
+  let modifierData = isDate ? getData(pickerValue) : data;
 
   return (
     <DraggableModal
@@ -71,9 +71,11 @@ export const DatePicker = ({
                     key={option}
                     value={option}
                     style={{
+                      justifyContent: 'flex-start',
                       fontSize: px(32),
                       lineHeight: px(20),
                       height: px(43),
+                      width: isDate && index === 0 && px(140.08),
                     }}
                   >
                     {({ selected }) => (
@@ -85,7 +87,7 @@ export const DatePicker = ({
                           height: px(43),
                           display: 'flex',
                           alignItems: 'center',
-
+                          textAlign: isDate && index === 0 && 'left',
                           opacity: selected ? '1' : '0.2',
                         }}
                       >

@@ -1,25 +1,21 @@
 import { useState } from 'react';
-import { Checkbox, DatePicker, FooterDropdown, Main, SearchCard, Switch } from '../../components';
-import { Icon } from '../../components/Icon';
+import { DatePicker, FooterDropdown, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   presentCard,
   selectionsDate,
-  sort,
   timeDate,
 } from '../../constants/Component';
 
 export const PresentCardPage = () => {
-  const [selectedOption, setSelectedOption] = useState('default');
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
   const [toggle, setToggle] = useState(false);
   const [time, setTime] = useState({
@@ -35,10 +31,11 @@ export const PresentCardPage = () => {
   const [endTime, setEndTime] = useState({
     hour: `${hour}:00` || '1',
   });
+
   const [endDate, setEndDate] = useState({
-    day: currentDay || '1',
+    day: `${currentDay}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: currentYear || '2023  ',
+    year: `${currentYear}` || '2023  ',
   });
 
   const openPicker = (value) => {
@@ -121,6 +118,7 @@ export const PresentCardPage = () => {
                     style={{
                       fontSize: px(32),
                       lineHeight: px(32),
+                      paddingBottom: px(10),
                     }}
                     className='font-light'
                   >
@@ -135,15 +133,24 @@ export const PresentCardPage = () => {
                   >
                     Меняйте период, в зависимости от задач, условий, погоды и сезона:
                   </p>
-                  <div className='flex justify-between items-center'>
-                    <div className=''>
+
+                  <div
+                    style={{
+                      paddingTop: px(33),
+                      paddingBottom: px(15),
+                    }}
+                    className='flex justify-between items-center w-full'
+                  >
+                    <div>
                       <p
                         className='font-normal'
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
                         }}
-                      ></p>
+                      >
+                        Открыть
+                      </p>
                       <p
                         className='font-normal'
                         style={{
@@ -157,102 +164,59 @@ export const PresentCardPage = () => {
 
                     <Switch toggle={toggle} setToggle={setToggle} />
                   </div>
-                  {
-                    <>
-                      <div
-                        className='flex flex-row  '
-                        style={{
-                          gap: px(36),
-                          marginBottom: px(13),
-                        }}
-                      >
-                        {blockTheAccountPageTimeData.map((item) => (
-                          <>
-                            <div>
+
+                  <div
+                    style={{
+                      gap: px(14),
+                    }}
+                    className='flex'
+                  >
+                    {blockTheAccountPageTimeData.map((item) => (
+                      <div key={item?.id} className='flex flex-col'>
+                        <p
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                          }}
+                          className='opacity-50  font-normal'
+                        >
+                          {item?.title}
+                        </p>
+
+                        <div
+                          style={{
+                            gap: px(15),
+                            paddingBottom: px(20),
+                          }}
+                          className='flex flex-row'
+                        >
+                          {item?.data?.map((el) => (
+                            <div key={el?.id}>
                               <p
-                                className='font-normal opacity-50'
                                 style={{
                                   fontSize: px(15),
                                   lineHeight: px(20),
+                                  paddingBottom: px(20),
                                 }}
+                                className='font-normal  opacity-50'
                               >
-                                {item.title}
+                                {el?.subTitle}
                               </p>
-                              <div
-                                className='flex flex-row'
-                                style={{
-                                  gap: px(15),
-                                }}
-                              >
-                                <p
-                                  className='font-normal opacity-50'
-                                  style={{
-                                    fontSize: px(15),
-                                    lineHeight: px(20),
-                                  }}
-                                >
-                                  {item.timeTitle}
-                                </p>
-                                <p
-                                  className='font-normal opacity-50'
-                                  style={{
-                                    fontSize: px(15),
-                                    lineHeight: px(20),
-                                  }}
-                                >
-                                  {item.dataTitle}
-                                </p>
-                              </div>
-                            </div>
-                          </>
-                        ))}
-                      </div>
-                      <div
-                        className='flex flex-row'
-                        style={{
-                          gap: px(14),
-                        }}
-                      >
-                        {blockTheAccountPageTimeData.map((item, index) => (
-                          <div
-                            className='flex flex-row'
-                            style={{
-                              gap: px(10),
-                            }}
-                            key={index}
-                          >
-                            <div>
                               <p
-                                className='font-normal'
                                 style={{
                                   fontSize: px(20),
                                   lineHeight: px(26),
                                 }}
+                                className='text-black font-normal'
                                 onClick={() => {
-                                  openPicker(index === 0 ? 1 : 3);
+                                  openPicker(el?.id);
                                 }}
                               >
-                                {index === 0 ? `${time?.hour}` : `${endTime?.hour}`}
-                              </p>
-                              <hr
-                                className='text-black opacity-30'
-                                style={{
-                                  marginTop: px(5),
-                                }}
-                              />
-                            </div>
-                            <div>
-                              <p
-                                className='font-normal'
-                                style={{
-                                  fontSize: px(20),
-                                  lineHeight: px(26),
-                                }}
-                                onClick={() => {
-                                  openPicker(index === 0 ? 2 : 4);
-                                }}
-                              >
-                                {index === 0
+                                {el?.id === 1
+                                  ? `${time?.hour}`
+                                  : el?.id === 3
+                                  ? `${endTime?.hour}`
+                                  : el?.id === 2
                                   ? `${startDate?.day}.${
                                       selectionsDate?.month?.indexOf(startDate?.month) + 1
                                     }.${String(startDate?.year).slice(2, 4)}`
@@ -267,11 +231,31 @@ export const PresentCardPage = () => {
                                 }}
                               />
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
-                    </>
-                  }
+                    ))}
+                  </div>
+
+                  <p
+                    className='font-light'
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(32),
+                    }}
+                  >
+                    Заблокировать временно
+                  </p>
+                  <p
+                    className='font-normal'
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                  >
+                    Вы можете временно приостановить действие клубной карты, услуг или бронирование
+                    по ней
+                  </p>
                 </>
               )}
             </FooterDropdown>
