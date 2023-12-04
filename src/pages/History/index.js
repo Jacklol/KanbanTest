@@ -1,7 +1,18 @@
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
+import { useDispatch, useSelector } from 'react-redux';
+import { historySelector } from '../../selectors/history';
+import { useEffect } from 'react';
+import { getHistory } from '../../actions/history';
 
 export const History = () => {
+  const dispatch = useDispatch();
+  const history = useSelector(historySelector);
+
+  useEffect(() => {
+    dispatch(getHistory());
+  }, []);
+
   return (
     <Main title='История посещен...' light lineHeight={32}>
       <p
@@ -9,7 +20,6 @@ export const History = () => {
           fontSize: px(15),
           lineHeight: px(20),
           marginBottom: px(10),
-
         }}
         className='font-normal'
       >
@@ -47,7 +57,8 @@ export const History = () => {
           marginTop: px(27),
         }}
       >
-        <p className='font-normal'
+        <p
+          className='font-normal'
           style={{
             fontSize: px(20),
             lineHeight: px(26),

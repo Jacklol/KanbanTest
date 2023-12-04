@@ -20,6 +20,7 @@ import {
   settingsProfilePagePlaceholderOthers as placeholderOthers,
   settingsProfilePagePlaceholderPassport as placeholderPassport,
   settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo,
+  settingsProfile,
   settingsProfilePageTitleOthers as titleOthers,
   settingsProfilePageTitlesNetwork as titlesNetwork,
   settingsProfilePageTitlesPassport as titlesPassport,
@@ -512,9 +513,10 @@ export const SettingsProfilePage = () => {
                 gap: px(53),
               }}
             >
-              {['whatsappLink', 'telegramLink', 'viberLink'].map((item) => (
+              {settingsProfile.map((item) => (
                 <Link
-                  to={'https://msng.link/o?375297347320=vi'}
+                key={item?.id}
+                  to={item?.id===2?`https://t.me/+375292222273`:item?.id===3? `https://msng.link/o?375293960244=vi`:`https://msng.link/o?3752922222273=wa`}
                   className={`${
                     inputNetwork[item] != ''
                       ? 'bg-[#0a84fe]'
