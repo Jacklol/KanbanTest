@@ -19,7 +19,7 @@ export const SettingProfileInfo = ({
 
 const valuesEntries = Object.entries(valuesObj)
 
-
+  console.log(values);
   const handleInputChange = (key, value) => {
     setValues((prevInputs) => ({
       ...prevInputs,
@@ -43,7 +43,7 @@ const valuesEntries = Object.entries(valuesObj)
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
               isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
               placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
-              value={values[key]?.charAt(0)?.toUpperCase() + values[key]?.slice(1) || ''}
+              value={ typeof values[key] === 'string' && values[key]? values[key]?.charAt(0)?.toUpperCase() + values[key]?.slice(1) : ''}
               onChange={(e) => handleInputChange(key, e.target.value)}
               isMarginBottom={isMarginBottom}
               isSettingsProfilePage={isSettingsProfilePage}
