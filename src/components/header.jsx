@@ -24,7 +24,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, []);
 
 
-
   return (
     <header className='header'>
       <nav className='header__navbar navbar'>
