@@ -389,7 +389,7 @@ export const settingsProfilePagePlaceholderOthers = [
 
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
-export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
+export const settingsProfilePagePlaceholderNetwork = ['Номер телефона', 'Номер телефона', 'Номер телефона'];
 
 export const timeDateSendingNotification = {
   hour: [
@@ -1024,7 +1024,7 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  {id: 1, social: 'whatsappLink' },
+  {id: 1, social: 'whatsupLink' },
   {id: 2, social: 'telegramLink' },
   {id: 3,  social: 'viberLink' },
 ];
