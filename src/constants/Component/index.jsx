@@ -2,7 +2,6 @@ import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 
-
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
   { id: '2', value: '2', isIcon: false, position: 'center' },
@@ -1024,7 +1023,37 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  {id: 1, social: 'whatsappLink' },
-  {id: 2, social: 'telegramLink' },
-  {id: 3,  social: 'viberLink' },
+  { id: 1, social: 'whatsappLink' },
+  { id: 2, social: 'telegramLink' },
+  { id: 3, social: 'viberLink' },
 ];
+
+export const financePlaceholder = [
+  'ОПФ',
+  'Наименование',
+  'Налоговый режим',
+  'ИНН',
+  'КПП (при наличии)',
+  'БИК',
+  'Р/с',
+];
+
+export const financePlaceholderInfo = [
+  'OOO',
+  'DdtlbntÍ›',
+  'Выбрать',
+  'ХХХХХХХХХХ',
+  'ХХХХХХХХХХ',
+  'ХХХХХХХХХХ',
+  '40702810127499101230',
+];
+export const organization = {
+  type: [
+    'НПД',
+    'ИП',
+    'ООО',
+    'АО',
+    'Физическое лицо',
+    
+  ],
+};

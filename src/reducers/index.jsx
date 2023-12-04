@@ -9,6 +9,8 @@ import { modals } from './modal';
 import { event } from './event';
 import { isSubscription } from './subscription';
 import { searchedValue } from './search';
+import { history } from './history';
+import { finance } from './finance';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -26,6 +28,8 @@ export const createRootReducer = () => {
     profile,
     loaders,
     image,
+    history,
+    finance,
     modals,
     auth: persistReducer(persistConfig, auth),
     event,

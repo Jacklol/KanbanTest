@@ -46,6 +46,7 @@ import { SortPage } from './SortPage';
 import { CardsTypesPage } from './CardsTypesPage';
 import { PresentCardPage } from './PresentCardPage';
 import { AddLoyalCardPage } from './AddLoyalCardPage';
+import { FinanceMainPage } from './FinanceMainPage';
 
 export const Router = () => (
   <StateProvider>
@@ -84,6 +85,7 @@ export const Router = () => (
       <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCardPage />} />
       <Route path={routes.finance} element={<FinancePage />} />
+      <Route path={routes.financeMain} element={<FinanceMainPage />} />
       <Route path={routes.mobile} element={<MobilePage />} />
       <Route path={routes.accountControl} element={<AccountControl />} />
       <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
@@ -95,7 +97,7 @@ export const Router = () => (
       <Route path={routes.presentCard} element={<PresentCardPage />} />
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
-      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage/>} />
+      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
     </Routes>
   </StateProvider>
 );
