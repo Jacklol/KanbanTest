@@ -1,9 +1,7 @@
-import { px } from '../Px';
+import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
-import landRover from '../../assets/images/land-rover-card.png'
-import AddLoyalCardPageTextarea from '../../components/add-loyal-card-page-textarea';
-import AddLoyalCardPageClientsService from '../../components/add-loyal-card-page-clients-service';
-import React from 'react';
+import { px } from '../Px';
+
 
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
@@ -202,14 +200,18 @@ export const blockTheAccountPageTimeData = [
   {
     id: 5,
     title: 'Начало периода',
-    data: [{id: 1, subTitle:'Время'}, {id: 2, subTitle:'Дата'}],
-  
-
+    data: [
+      { id: 1, subTitle: 'Время' },
+      { id: 2, subTitle: 'Дата' },
+    ],
   },
   {
     id: 6,
     title: 'Конец периода',
-    data: [{id: 3, subTitle:'Время'}, {id: 4, subTitle:'Дата'}],
+    data: [
+      { id: 3, subTitle: 'Время' },
+      { id: 4, subTitle: 'Дата' },
+    ],
   },
 ];
 
@@ -853,7 +855,7 @@ export const presentCard = [
   { id: 1, label: 'Имя Владельца', value: 'ID кабинета', paddingTop: 15, isDropdownIcon: false },
   { id: 2, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
   { id: 3, label: 'Вид карты', value: 'Скидочная', isDropdownIcon: false },
-  { id: 4, label: 'Допуск', value: '', isDropdownIcon: true, children: true},
+  { id: 4, label: 'Допуск', value: '', isDropdownIcon: true, children: true },
   { id: 5, label: 'Комментарий', value: '', isDropdownIcon: true },
 ];
 
@@ -942,77 +944,87 @@ export const cardTypesPageCardData = [
   },
 ];
 export const addLoyalCardPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic',isDropdownIcon: false },
-  { id: 2, label: 'Вид карты', value: 'Скидочная',isDropdownIcon: false },
-  { id: 3, label: 'Тип карты', value: 'Платная',isDropdownIcon: false },
-  { id: 4, label: 'Условия получения', value: '5000.00',isDropdownIcon: false},
-  { id: 5, label: 'Статус карты', value: '10%',isDropdownIcon: false },
-  { id: 6, label: 'Срок действия', value: '00/00',isDropdownIcon: false},
-  { id: 7, label: 'Допуск', value: '',isDropdownIcon: true },
-  {id: 8, links:[{id:1, label:'Загрузить фото с моим логотипом',link:'' },{id:2, label:'Загрузить фото без логотипа',link:'' }]},
-  { id: 9, label: 'Общая информация', value: '',isDropdownIcon: true, bottomTop:true,paddingTop:25,paddingBottom:25,  },
-  { id: 10, label: 'Где применяется', value: '' ,isDropdownIcon: true, labelFontSize:20,labelLineHeight:26,paddingTop:22, paddingBottom:22
-
+  { id: 1, label: 'Имя карты', value: 'Classic', isDropdownIcon: false },
+  { id: 2, label: 'Вид карты', value: 'Скидочная', isDropdownIcon: false },
+  { id: 3, label: 'Тип карты', value: 'Платная', isDropdownIcon: false },
+  { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false },
+  { id: 5, label: 'Статус карты', value: '10%', isDropdownIcon: false },
+  { id: 6, label: 'Срок действия', value: '00/00', isDropdownIcon: false },
+  { id: 7, label: 'Допуск', value: '', isDropdownIcon: true },
+  {
+    id: 8,
+    links: [
+      { id: 1, label: 'Загрузить фото с моим логотипом', link: '' },
+      { id: 2, label: 'Загрузить фото без логотипа', link: '' },
+    ],
   },
-  { id: 11, label: 'Соглашение', value: '',isDropdownIcon: true, paddingTop:25, paddingBottom:25, },
-  { id: 12, label: 'Oбслуживание клиентов', value: '' ,isDropdownIcon: true,labelFontSize:20,labelLineHeight:26,
-    paddingTop:22, paddingBottom:30}
+  {
+    id: 9,
+    label: 'Общая информация',
+    value: '',
+    isDropdownIcon: true,
+    bottomTop: true,
+    paddingTop: 25,
+    paddingBottom: 25,
+  },
+  {
+    id: 10,
+    label: 'Где применяется',
+    value: '',
+    isDropdownIcon: true,
+    labelFontSize: 20,
+    labelLineHeight: 26,
+    paddingTop: 22,
+    paddingBottom: 22,
+  },
+  {
+    id: 11,
+    label: 'Соглашение',
+    value: '',
+    isDropdownIcon: true,
+    paddingTop: 25,
+    paddingBottom: 25,
+  },
+  {
+    id: 12,
+    label: 'Oбслуживание клиентов',
+    value: '',
+    isDropdownIcon: true,
+    labelFontSize: 20,
+    labelLineHeight: 26,
+    paddingTop: 22,
+    paddingBottom: 30,
+  },
 ];
 export const statusAddLoyalCardPage = {
-  status: [
-    '5%',
-    '10%',
-    '20%',
-    '30%',
-    '40%',
-    '50%',
-    '60%',
-    '70%',
-    '80%',
-    '90%',
-    '100%',
-  ],
+  status: ['5%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
 };
 export const validityAddLoyalCardPage = {
-  validity: [
-    '2 года',
-    '1 год',
-    'Точная дата',
-    'Бессрочно',
-    '5 лет',
-  ],
+  validity: ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'],
 };
 
 export const kindAddLoyalCardPage = {
-  kind: [
-    'Скидочная',
-    'Клубная',
-    'Льготная',
-  ],
+  kind: ['Скидочная', 'Клубная', 'Льготная'],
 };
 
 export const typeAddLoyalCardPage = {
-  type: [
-    '-',
-    'С оплатой',
-    'Бесплатная',
-    '-'
-  ],
+  type: ['-', 'С оплатой', 'Бесплатная', '-'],
 };
 
 export const nameAddLoyalCardPage = {
-  name: [
-    '-',
-    'Gold',
-    'Classic',
-    'Premium',
-    '-'
-  ],
+  name: ['-', 'Gold', 'Classic', 'Premium', '-'],
 };
+
 export const pickerTitleAddLoyalCardPage = [
   { id: 1, title: 'Создать карту.Имя карты' },
   { id: 2, title: 'Создать карту.Вид карты' },
   { id: 3, title: 'Создать карту.Тип карты' },
   { id: 5, title: 'Создать карту.Статус карты' },
   { id: 6, title: 'Создать карту.Срок действия карты' },
+];
+
+export const settingsProfile = [
+  {id: 1, social: 'whatsappLink' },
+  {id: 2, social: 'telegramLink' },
+  {id: 3,  social: 'viberLink' },
 ];
