@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
@@ -10,11 +10,13 @@ import { profileSelector } from '../../selectors/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { getProfile } from '../../actions/profile';
+import { StateContext } from '../../components/state-provider';
 
 export const UserProfile = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const prevScrollTop = useRef(0);
   const dispatch = useDispatch();
+  const { showSearch, setShowSearch } = useContext(StateContext);
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -69,7 +71,7 @@ export const UserProfile = () => {
 
   return (
     <div className='h-[100vh]'>
-      {!show && <Header />}
+      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch}/>}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar handleClose={handleClose} />
