@@ -7,6 +7,7 @@ import { financeSelector } from '../../selectors/finance';
 import {
   financePlaceholder,
   financePlaceholderInfo,
+  nalog,
   organization,
 } from '../../constants/Component';
 import SettingProfileInfo from '../../components/setting-profile-info';
@@ -25,7 +26,7 @@ export const FinanceMainPage = () => {
     kpp: finance?.kpp || '',
     bik: finance?.bik || '40702810127499101230',
     iban: finance?.iban || '',
-    type: '',
+    type: 'ООО',
   });
 
   const openPicker = (value) => {
@@ -38,10 +39,11 @@ export const FinanceMainPage = () => {
   const [type, setType] = useState({
     type: 'ООО',
   });
-console.log('type', type )
+  console.log('type', type);
   const [tax, setTax] = useState({
     nalog: '',
   });
+ 
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -55,42 +57,48 @@ console.log('type', type )
           kpp: finance?.kpp || '',
           bik: finance?.bik || '40702810127499101230',
           iban: finance?.iban || '',
-        
         }),
       );
     } catch (error) {}
   };
 
   useEffect(() => {
-    if(type?.type){
+    if (type?.type) {
       setFinaceInfo({
         ...finaceInfo,
         opf: type?.type,
-      })
+      });
     }
-    
-
   }, [type?.type]);
+
+  useEffect(() => {
+    if (tax?.nalog) {
+      setFinaceInfo({
+        ...finaceInfo,
+        nalog: tax?.nalog,
+      });
+    }
+  }, [tax?.nalog]);
 
   useEffect(() => {
     dispatch(getFinance());
   }, []);
 
   return (
-    <Main title={`Выбор ОПФ`} light>
+    <Main title={`Финансы`} light backSubmit={onSubmit}>
+    <p></p>
       <DatePicker
         singleItem={true}
         title='Время рассылки'
         setShow={setShow}
         show={show}
-        
-        data={organization}
+        data={id === 0 ?organization : nalog}
         setPickerValue={id === 0 ? setType : setTax}
         pickerValue={id === 0 ? type : tax}
         buttonTitle='Применить'
       />
       <div
-        style={{
+        style={{ 
           marginTop: px(4),
         }}
         className='flex flex-col'

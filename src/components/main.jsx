@@ -38,10 +38,10 @@ export const Main = ({
               top: px(20),
               left: `${!registration && px(15)}`,
               right: `${registration && px(28)}`,
-              width: '100%',
+             
               height: px(40),
             }}
-            className='absolute bg-[#fff] cursor-pointer'
+            className='w-full absolute bg-[#fff] cursor-pointer'
             onClick={!registration?handleNavigateBack: ()=>{}}
           >
             {registration ? (
