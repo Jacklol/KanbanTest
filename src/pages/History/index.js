@@ -1,3 +1,4 @@
+import React from 'react';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,6 +13,9 @@ export const History = () => {
   useEffect(() => {
     dispatch(getHistory());
   }, []);
+  const osType = navigator.platform;
+  console.log('osType', osType)
+
 
   return (
     <Main title='История посещен...' light lineHeight={32}>
