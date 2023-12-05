@@ -8,6 +8,7 @@ import { BlockedPage } from './BlockedPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
 import { FaceIdPage } from './FaceIdPage';
+import { FavouritesPage } from './FavouritesPage';
 import { FilterPage } from './FilterPage';
 import { History } from './History';
 import { HomePage } from './HomePage';
@@ -96,6 +97,7 @@ export const Router = () => (
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
       <Route path={routes.addLoyalCard} element={<AddLoyalCardPage/>} />
+      <Route path={routes.favourites} element={<FavouritesPage/>} />
     </Routes>
   </StateProvider>
 );
