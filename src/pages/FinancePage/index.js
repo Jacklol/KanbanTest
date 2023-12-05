@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { Button, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
+import { useNavigate } from 'react-router';
 
 export const FinancePage = () => {
+  const navigate = useNavigate();
   const [toggle, setToggle] = useState(false);
   const [toggleOrganization, setToggleOrganization] = useState(true);
 
+  const handleNavigate = () => {
+    navigate('/finance/main');
+  };
   return (
     <Main title={`Финансы`} light lineHeight={32}>
       <p
@@ -54,7 +59,7 @@ export const FinancePage = () => {
         <Switch toggle={toggleOrganization} setToggle={setToggleOrganization} />
       </div>
       <Button
-        onClick={() => {}}
+        onClick={handleNavigate}
         borderRadius={0}
         height={60}
         className='w-full focus:outline-none focus:shadow-outline'

@@ -10,6 +10,7 @@ import {
   organization,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import FileUpload from '../../components/ file-upload';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
@@ -18,86 +19,84 @@ export const FinanceMainPage = () => {
   const [id, setId] = useState(null);
 
   const [finaceInfo, setFinaceInfo] = useState({
-    legal_form:  'ООО',
-    organization_name: 'Аврора',
-    tax:'',
-    inn:  '',
-    kpp:'',
+    legal_form: '',
+    organization_name: '',
+    tax: '',
+    inn: '',
+    kpp: '',
     bik: '',
-    payment_account: '40702810127499101230',
+    payment_account: '',
   });
+  console.log('finaceInfo', finaceInfo);
 
   const openPicker = (value) => {
     setId(value);
-    if (id === 2 || id === 0) {
+    if (value === 2 || value === 0) {
       setShow(true);
     }
   };
 
   const [type, setType] = useState({
-    type: 'ООО',
+    legal_form: '',
   });
-  console.log('type', type);
+
   const [tax, setTax] = useState({
-    nalog: '',
+    tax: '',
   });
- 
 
   const onSubmit = async (e) => {
     e.preventDefault();
     try {
       await dispatch(
         addLegalInformation({
-          legal_form: finaceInfo?.legal_form || 'ООО',
-          organization_name: finaceInfo?.organization_name || 'Аврора',
-          tax: finaceInfo?.tax || '',
-          inn: finaceInfo?.inn || '',
-          kpp: finaceInfo?.kpp || '',
-          bik: finaceInfo?.bik || '',
-          payment_account: finaceInfo?.payment_account || '40702810127499101230',
+          legal_form: finaceInfo?.legal_form,
+          organization_name: finaceInfo?.organization_name,
+          tax: finaceInfo?.tax,
+          inn: finaceInfo?.inn,
+          kpp: finaceInfo?.kpp,
+          bik: finaceInfo?.bik,
+          payment_account: finaceInfo?.payment_account,
         }),
       );
     } catch (error) {}
   };
 
   useEffect(() => {
-    if (type?.type) {
+    if (type?.legal_form) {
       setFinaceInfo({
         ...finaceInfo,
-        opf: type?.type,
+        legal_form: type?.legal_form,
       });
     }
-  }, [type?.type]);
+  }, [type?.legal_form]);
 
   useEffect(() => {
-    if (tax?.nalog) {
+    if (tax?.tax) {
       setFinaceInfo({
         ...finaceInfo,
-        nalog: tax?.nalog,
+        tax: tax?.tax,
       });
     }
-  }, [tax?.nalog]);
-
-
+  }, [tax?.tax]);
 
   return (
     <Main title={`Финансы`} light backSubmit={onSubmit}>
-    <p></p>
       <DatePicker
         singleItem={true}
         title='Время рассылки'
         setShow={setShow}
         show={show}
-        data={id === 0 ?organization : nalog}
+        data={id === 0 ? organization : nalog}
         setPickerValue={id === 0 ? setType : setTax}
         pickerValue={id === 0 ? type : tax}
         buttonTitle='Применить'
       />
-      <div
-        style={{ 
+      <form
+        style={{
           marginTop: px(4),
         }}
         className='flex flex-col'
+        onSubmit={onSubmit}
       >
         <SettingProfileInfo
           setValues={setFinaceInfo}
@@ -108,18 +107,19 @@ export const FinanceMainPage = () => {
           values={finaceInfo}
           onClick={openPicker}
         />
-      </div>
-      <Button
-        onClick={() => {}}
-        borderRadius={0}
-        height={60}
-        className='w-full focus:outline-none focus:shadow-outline'
-        style={{
-          padding: `0 ${px(17)}`,
-        }}
-      >
-        Добавить
-      </Button>
+        <FileUpload/>
+        <Button
+          type='submit'
+          borderRadius={0}
+          height={60}
+          className='w-full focus:outline-none focus:shadow-outline'
+          style={{
+            padding: `0 ${px(17)}`,
+          }}
+        >
+          Добавить
+        </Button>
+      </form>
     </Main>
   );
 };
