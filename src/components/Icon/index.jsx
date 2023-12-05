@@ -103,6 +103,9 @@ import { ReactComponent as headerProfile } from './icons/person-in-circle-header
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
 import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
+import { ReactComponent as classHand } from './icons/class-hand.svg';
+import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
+import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -206,7 +209,10 @@ const sprite = {
   [TypesIcon.HEADERPROFILE]: headerProfile,
   [TypesIcon.SORT]: sort,
   [TypesIcon.CARD]: card,
-  [TypesIcon.AVATARCAMERA]:avatarCamera
+  [TypesIcon.AVATARCAMERA]:avatarCamera,
+  [TypesIcon.CLASS]:classHand,
+  [TypesIcon.FEEDBACKSTARBORDER]:feedbackStarBorder,
+  [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill
 };
 
 export const Icon = (props) => {

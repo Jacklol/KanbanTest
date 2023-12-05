@@ -185,7 +185,7 @@ export const mobilePageLinks = [
     width: 25.84,
     height: 23.22,
     viewBox: '0 0 25.843 23.218',
-    link: 'settings-profile',
+    link: './about',
     paddingBottom: px(0),
   },
 ];

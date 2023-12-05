@@ -48,11 +48,15 @@ export const AddEmailPage = () => {
       <form onSubmit={onSubmit}>
         <div className='reg'>
           <Input
-            placeholder='Введите e-mail'
+            placeholder='Электронная почта'
             className={`${!isValidEmail && 'error'} font-normal`}
             onChange={(e) => handleChangeEmail(e.target.value)}
             value={email}
             disabled={isCode}
+            style={{
+              fontSize:px(22),
+              lineHeight:px(29)
+            }}
           />
         </div>
 
@@ -68,6 +72,7 @@ export const AddEmailPage = () => {
               value={code}
               pattern='\d{4}'
               required
+
             />
           </div>
         )}
@@ -88,7 +93,7 @@ export const AddEmailPage = () => {
           lineHeight={32}
           disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
         >
-          Подтвердить
+          {isCode?'Подтвердить':'Зарегистрировать'}
         </Button>
       </form>
     </Registration>

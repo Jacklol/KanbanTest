@@ -112,7 +112,7 @@ export const UserProfile = () => {
           {UserProfilePageMenuOptions?.map((item) => (
             <div
               className={`flex flex-row items-center  ${
-                item.id === UserProfilePageMenuOptions.length - 1
+                item.id === UserProfilePageMenuOptions.length
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
               }`}
