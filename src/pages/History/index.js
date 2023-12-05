@@ -1,17 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { getVisit } from '../../api/visit';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
-import { useDispatch, useSelector } from 'react-redux';
-import { historySelector } from '../../selectors/history';
-import { useEffect } from 'react';
-import { getHistory } from '../../actions/history';
+import { visitSelector } from '../../selectors/visit';
 
 export const History = () => {
   const dispatch = useDispatch();
-  const history = useSelector(historySelector);
+  const visit = useSelector(visitSelector);
 
   useEffect(() => {
-    dispatch(getHistory());
+    dispatch(getVisit());
   }, []);
   const osType = navigator.platform;
   console.log('osType', osType)
