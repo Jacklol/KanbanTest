@@ -23,8 +23,8 @@ export const FinanceMainPage = () => {
     tax:'',
     inn:  '',
     kpp:'',
-    bik: '40702810127499101230',
-    payment_account: '',
+    bik: '',
+    payment_account: '40702810127499101230',
   });
 
   const openPicker = (value) => {
