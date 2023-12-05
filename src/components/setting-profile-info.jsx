@@ -34,9 +34,9 @@ export const SettingProfileInfo = ({
       <div className='min-w-full'>
         {valuesEntries.map(([key, value], index) => {
           return (
-            <div  onClick={()=>{
+            <div  onClick={onClick?()=>{
                 onClick(index)
-              }}>
+              }:()=>{}}>
             <StyledInput
               key={key}
               phoneInput={key==='phone'}
