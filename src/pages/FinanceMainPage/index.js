@@ -1,32 +1,30 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { addFinance, getFinance } from '../../actions/finance/thunks';
+import { useDispatch } from 'react-redux';
+import { addLegalInformation } from '../../actions/mail/thunks';
 import { Button, DatePicker, Main } from '../../components';
-import { px } from '../../constants/Px';
-import { financeSelector } from '../../selectors/finance';
+import SettingProfileInfo from '../../components/setting-profile-info';
 import {
   financePlaceholder,
   financePlaceholderInfo,
   nalog,
   organization,
 } from '../../constants/Component';
-import SettingProfileInfo from '../../components/setting-profile-info';
+import { px } from '../../constants/Px';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
-  const finance = useSelector(financeSelector);
+
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
 
   const [finaceInfo, setFinaceInfo] = useState({
-    opf: finance?.opf || 'ООО',
-    name: finance?.name || 'Аврора',
-    nalog: finance?.nalog || '',
-    inn: finance?.inn || '',
-    kpp: finance?.kpp || '',
-    bik: finance?.bik || '40702810127499101230',
-    iban: finance?.iban || '',
-    type: 'ООО',
+    legal_form:  'ООО',
+    organization_name: 'Аврора',
+    tax:'',
+    inn:  '',
+    kpp:'',
+    bik: '40702810127499101230',
+    payment_account: '',
   });
 
   const openPicker = (value) => {
@@ -49,14 +47,14 @@ export const FinanceMainPage = () => {
     e.preventDefault();
     try {
       await dispatch(
-        addFinance({
-          opf: finance?.opf || 'ООО',
-          name: finance?.name || 'Аврора',
-          nalog: finance?.nalog || '',
-          inn: finance?.inn || '',
-          kpp: finance?.kpp || '',
-          bik: finance?.bik || '40702810127499101230',
-          iban: finance?.iban || '',
+        addLegalInformation({
+          legal_form: finaceInfo?.legal_form || 'ООО',
+          organization_name: finaceInfo?.organization_name || 'Аврора',
+          tax: finaceInfo?.tax || '',
+          inn: finaceInfo?.inn || '',
+          kpp: finaceInfo?.kpp || '',
+          bik: finaceInfo?.bik || '',
+          payment_account: finaceInfo?.payment_account || '40702810127499101230',
         }),
       );
     } catch (error) {}
@@ -80,9 +78,7 @@ export const FinanceMainPage = () => {
     }
   }, [tax?.nalog]);
 
-  useEffect(() => {
-    dispatch(getFinance());
-  }, []);
+
 
   return (
     <Main title={`Финансы`} light backSubmit={onSubmit}>

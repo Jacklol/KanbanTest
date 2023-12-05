@@ -38,11 +38,9 @@ export const Main = ({
               top: px(20),
               left: `${!registration && px(15)}`,
               right: `${registration && px(28)}`,
-             
-              height: px(40),
             }}
-            className='w-full absolute bg-[#fff] cursor-pointer'
-            onClick={!registration?handleNavigateBack: ()=>{}}
+            className='absolute bg-[#fff] cursor-pointer'
+            onClick={handleNavigateBack}
           >
             {registration ? (
               <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />

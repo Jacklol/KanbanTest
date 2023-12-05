@@ -9,8 +9,6 @@ import { modals } from './modal';
 import { event } from './event';
 import { isSubscription } from './subscription';
 import { searchedValue } from './search';
-
-import { finance } from './finance';
 import { visit } from './visit';
 
 const persistConfig = {
@@ -30,7 +28,6 @@ export const createRootReducer = () => {
     loaders,
     image,
     visit,
-    finance,
     modals,
     auth: persistReducer(persistConfig, auth),
     event,

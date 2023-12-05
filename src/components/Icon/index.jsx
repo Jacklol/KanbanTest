@@ -1,6 +1,6 @@
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
-import { ReactComponent as Close } from './icons/close.svg';
+import { ReactComponent as close } from './icons/close.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
@@ -106,7 +106,7 @@ import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
-  [TypesIcon.CLOSE]: Close,
+  [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
   [TypesIcon.LOCK]: lock,
