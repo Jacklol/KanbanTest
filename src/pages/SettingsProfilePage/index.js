@@ -33,6 +33,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { Link } from 'react-router-dom';
 import ad2Image from '../../assets/images/ad-2.png';
 
+
 export const SettingsProfilePage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -61,11 +62,18 @@ export const SettingsProfilePage = () => {
     club: profile?.sportAchivments?.club,
     team: profile?.sportAchivments?.team,
   });
-  const [inputOthers, setInputOthers] = useState(valuesOthers);
+  const [inputOthers, setInputOthers] = useState({
+    other1: '',
+    other2: '',
+    data: '',
+    number:profile?.socials?.id? `ID: ${profile?.socials?.id} ` : 'ID:',
+  });
+
   const [inputNetwork, setInputNetwork] = useState({
+    whatsupLink: profile?.socials?.whatsupLink,
     telegramLink: profile?.socials?.telegramLink,
     viberLink: profile?.socials?.viberLink,
-    whatsupLink: profile?.socials?.whatsupLink,
+
   });
 
   const onSubmitProfile = async () => {
@@ -92,8 +100,8 @@ export const SettingsProfilePage = () => {
       await dispatch(addRecommendation({ recommendedId: 2 }));
       await dispatch(
         profileSocials({
-          telegramLink: inputNetwork?.telegramLink,
           whatsappLink: inputNetwork?.whatsupLink,
+          telegramLink: inputNetwork?.telegramLink,
           viberLink: inputNetwork?.viberLink,
         }),
       );
@@ -113,14 +121,32 @@ export const SettingsProfilePage = () => {
   };
 
   const handleNavigateBack = () => {
+    onSubmitProfile()
     navigate('/user-profile');
   };
+
+  const networkRedirect = (id,item)=>{
+
+  const value =
+    id!==2 && (inputNetwork[item?.social] && inputNetwork[item?.social][0]==='+')?
+    inputNetwork[item?.social]?.split('')
+      ?.slice(1)?.join('') :inputNetwork[item?.social]
+
+
+      return id === 1
+        ? `https://api.whatsapp.com/send/?phone=${value}&text&type=phone_number&app_absent=0`
+        : id === 2
+        ? `https://t.me/${value}`
+        : id === 3 && `https://msng.link/o?${value}=vi`
+
+  }
 
   useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
 
   return (
     <div className='h-[100vh]'>
@@ -442,10 +468,10 @@ export const SettingsProfilePage = () => {
                 gap: px(53),
               }}
             >
-              {settingsProfile.map((item) => (
-                <Link
-                key={item?.id}
-                  to={item?.id===2?`https://t.me/+375292222273`:item?.id===3? `https://msng.link/o?375293960244=vi`:`https://msng.link/o?3752922222273=wa`}
+              {settingsProfile.map((item) => {
+               return ( <Link
+                  key={item?.id}
+                  to={networkRedirect(item?.id,item)}
                   className={`${
                     inputNetwork[item] != ''
                       ? 'bg-[#0a84fe]'
@@ -456,8 +482,8 @@ export const SettingsProfilePage = () => {
                     height: px(17),
                     marginLeft: px(10),
                   }}
-                />
-              ))}
+                />)
+              })}
             </div>
           </div>
         </div>

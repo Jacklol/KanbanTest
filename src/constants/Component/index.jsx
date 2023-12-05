@@ -154,7 +154,7 @@ export const mobilePageLinks = [
     width: 24.78,
     height: 29.05,
     viewBox: '0 0 26.128 30.074',
-    link: 'privacy',
+    link: './privacy',
     paddingBottom: px(18),
   },
   {
@@ -164,7 +164,7 @@ export const mobilePageLinks = [
     width: 27.15,
     height: 27.15,
     viewBox: '0 0 27.145 27.145',
-    link: 'verify-face-id',
+    link: './statistic',
     paddingBottom: px(42.4),
   },
   {
@@ -174,7 +174,7 @@ export const mobilePageLinks = [
     width: 27.19,
     height: 28.08,
     viewBox: '0 0 27.194 28.078',
-    link: 'notification',
+    link: './cash',
     paddingBottom: px(41.9),
   },
   {
@@ -388,7 +388,7 @@ export const settingsProfilePagePlaceholderOthers = [
 
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
-export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
+export const settingsProfilePagePlaceholderNetwork = ['Номер телефона', 'Номер телефона', 'Номер телефона'];
 
 export const timeDateSendingNotification = {
   hour: [
@@ -1023,9 +1023,9 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  { id: 1, social: 'whatsappLink' },
-  { id: 2, social: 'telegramLink' },
-  { id: 3, social: 'viberLink' },
+  {id: 1, social: 'whatsupLink' },
+  {id: 2, social: 'telegramLink' },
+  {id: 3,  social: 'viberLink' },
 ];
 
 export const financePlaceholder = [
