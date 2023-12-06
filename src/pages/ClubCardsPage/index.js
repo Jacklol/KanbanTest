@@ -45,7 +45,7 @@ export const ClubCardsPage = () => {
         >
           <FooterSlider slidesPerView={2} gap={20} pagination>
             {cardTypesPageCardData.map((item) => (
-              <SwiperSlide className='swiper-slide'>
+              <SwiperSlide key={item?.id} className='swiper-slide'>
                 <div
                   style={{
                     width: px(135),
@@ -53,13 +53,13 @@ export const ClubCardsPage = () => {
                   }}
                 >
                   <LoyalCard
-                    color={item.textColor}
-                    bgColor={item.bgColor}
-                    bgImg={item.bgImg}
-                    cardNumber={item.cardNumber}
-                    ownerName={item.ownerName}
-                    cardType={item.cardType}
-                    percent={item.percent}
+                    color={item?.textColor}
+                    bgColor={item?.bgColor}
+                    bgImg={item?.bgImg}
+                    cardNumber={item?.cardNumber}
+                    ownerName={item?.ownerName}
+                    cardType={item?.cardType}
+                    percent={item?.percent}
                   />
                 </div>
               </SwiperSlide>

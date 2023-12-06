@@ -73,13 +73,13 @@ export const Footer = () => {
           <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
             <FooterSlider slidesPerView={3} gap={15}>
               {footerCardsSliderIcons.map((item) => (
-                <SwiperSlide className='swiper-slide'>
-                  <div className={`footer__payment-methods-images-img ${item.className}`}>
+                <SwiperSlide key={item?.id} className='swiper-slide'>
+                  <div className={`footer__payment-methods-images-img ${item?.className}`}>
                     <Icon
-                      type={item.type}
-                      width={item.width}
-                      height={item.height}
-                      viewBox={item.viewBox}
+                      type={item?.type}
+                      width={item?.width}
+                      height={item?.height}
+                      viewBox={item?.viewBox}
                     />
                   </div>
                 </SwiperSlide>

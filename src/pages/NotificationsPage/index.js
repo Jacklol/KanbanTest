@@ -3,40 +3,63 @@ import { useDispatch, useSelector } from 'react-redux';
 import { FooterSlider, Main } from '../../components';
 import { px } from '../../constants/Px/index';
 import { addNotification, addNotificationEvent, getNotification } from '../../actions/notification';
-import { notificationEventSelector, notificationEventsSelector, notificationSelector } from '../../selectors/notification';
-
+import {
+  notificationEventSelector,
+  notificationEventsSelector,
+  notificationSelector,
+} from '../../selectors/notification';
+import { SwiperSlide } from 'swiper/react';
+import { cardTypesPageCardData } from '../../constants/Component';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
   const notification = useSelector(notificationSelector);
   const notificationEvent = useSelector(notificationEventsSelector);
-  console.log(notificationEvent)
+  console.log(notificationEvent);
   console.log('notification', notification);
- 
-  console.log('test', notification?.event)
 
-
-
-
+  console.log('test', notification?.event);
 
   useEffect(() => {
- 
-      dispatch(getNotification());
-      // dispatch(addNotification());
-      // dispatch(addNotificationEvent());
-    
+    dispatch(getNotification());
+    // dispatch(addNotification());
+    // dispatch(addNotificationEvent());
   }, []);
 
   return (
     <Main title={`Финансы`} light>
-    <FooterSlider
-      loop
-            slidesPerView={2}
-            gap={20}
-            cards
-            pagination
-
-    />
+      <FooterSlider slidesPerView={2} gap={20} cards>
+        <SwiperSlide key={21} className='swiper-slide'>
+          <div
+            style={{
+              width: px(64),
+              height: px(38),
+            }}
+          >
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className='font-normal opacity-50'
+            >
+              Все
+            </p>
+          </div>
+        </SwiperSlide>
+        {cardTypesPageCardData.map((item, index) => (
+          <SwiperSlide key={item?.id} className='swiper-slide'>
+            <div
+              style={{
+                width: px(153),
+                height: px(100),
+              }}
+            >
+              {index + 1}
+            </div>
+          </SwiperSlide>
+        ))}
+      </FooterSlider>
       <div className='flex'>
         <div
           style={{
@@ -45,7 +68,7 @@ export const NotificationsPage = () => {
             paddingBottom: px(14),
           }}
           className='flex flex-col justify-between'
-        >      
+        >
           <div>
             <p style={{ fontSize: px(15), lineHeight: px(20) }}>09:20</p>
           </div>
