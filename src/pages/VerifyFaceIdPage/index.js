@@ -2,21 +2,17 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { authCodeDelete, signupBiometric, signupChallenge } from '../../actions/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
-
-import axios from 'axios';
 const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const axiosInstance = axios.create({
-    withCredentials: true,
-  });
+
   const [toggle, setToggle] = useState(false);
   const [error, setError] = useState(false);
 
@@ -32,19 +28,9 @@ export const VerifyFaceIdPage = () => {
 
   const genKey = async () => {
     try {
-      let credentialCreationOptions = await axiosInstance.post(
-        'http://localhost:3001/api/auth/signup/challenge',
-        cbor.encode(),
-        {
-          headers: {
-            'content-type': 'application/cbor',
-            Accept: 'application/cbor',
-          },
-          responseType: 'arraybuffer',
-        },
-      );
+      let { payload } = await dispatch(signupChallenge(cbor.encode({})));
 
-      const parsedOptions = cbor.decodeFirstSync(credentialCreationOptions.data);
+      const parsedOptions = await cbor.decodeFirstSync(payload?.data);
 
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,

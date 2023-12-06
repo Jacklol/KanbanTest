@@ -28,13 +28,13 @@ export const NotificationsPage = () => {
 
   return (
     <Main title={`Финансы`} light>
-      <FooterSlider slidesPerView={2} gap={20} cards>
-        <SwiperSlide key={21} className='swiper-slide'>
-          <div
-            style={{
+      <FooterSlider gap={10} cards>
+        <SwiperSlide      style={{
               width: px(64),
               height: px(38),
-            }}
+            }} key={21} className='swiper-slide'>
+          <div
+       
           >
             <p
               style={{
@@ -52,8 +52,13 @@ export const NotificationsPage = () => {
             <div
               style={{
                 width: px(153),
-                height: px(100),
+                height: px(38),
+                borderRadius: px(50),
+                paddingLeft: px(15),
+                paddingTop: px(12),
+                paddingBottom: px(6),
               }}
+              className='flexborder-solid border-[1px] border-black opacity-30'
             >
               {index + 1}
             </div>
