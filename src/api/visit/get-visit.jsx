@@ -1,10 +1,11 @@
 import { request } from '@/helpers/api/request';
 
-export const getHistory = async () => {
+export const getVisit = async () => {
   const response = await request({
-    url: `history`,
+    url: `visit`,
     method: 'GET',
   });
+
 
   return response;
 };

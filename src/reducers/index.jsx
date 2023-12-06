@@ -10,6 +10,7 @@ import { event } from './event';
 import { isSubscription } from './subscription';
 import { searchedValue } from './search';
 import { favourites } from './favourites';
+import { visit } from './visit';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -27,6 +28,7 @@ export const createRootReducer = () => {
     profile,
     loaders,
     image,
+    visit,
     modals,
     auth: persistReducer(persistConfig, auth),
     event,

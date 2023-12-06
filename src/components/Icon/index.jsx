@@ -1,6 +1,6 @@
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
-import { ReactComponent as Close } from './icons/close.svg';
+import { ReactComponent as close } from './icons/close.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
@@ -103,10 +103,15 @@ import { ReactComponent as headerProfile } from './icons/person-in-circle-header
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
 import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
+import { ReactComponent as classHand } from './icons/class-hand.svg';
+import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
+import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
+import { ReactComponent as closeRed } from './icons/close-red.svg';
+import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
-  [TypesIcon.CLOSE]: Close,
+  [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
   [TypesIcon.LOCK]: lock,
@@ -206,7 +211,12 @@ const sprite = {
   [TypesIcon.HEADERPROFILE]: headerProfile,
   [TypesIcon.SORT]: sort,
   [TypesIcon.CARD]: card,
-  [TypesIcon.AVATARCAMERA]:avatarCamera
+  [TypesIcon.AVATARCAMERA]:avatarCamera,
+  [TypesIcon.CLASS]:classHand,
+  [TypesIcon.FEEDBACKSTARBORDER]:feedbackStarBorder,
+  [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
+  [TypesIcon.CLOSERED]:closeRed,
+  [TypesIcon.DOCUMENTFINANCE]:documentFinance,
 };
 
 export const Icon = (props) => {
