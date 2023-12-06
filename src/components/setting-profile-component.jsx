@@ -1,0 +1,506 @@
+import React, { useState } from 'react';
+import { px } from '../constants/Px';
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import SettingProfileInfo from './setting-profile-info';
+import {
+  settingsProfile,
+  settingsProfilePagePlaceholderNetwork as placeholderNetwork,
+  settingsProfilePagePlaceholderOthers as placeholderOthers,
+  settingsProfilePagePlaceholderPassport as placeholderPassport,
+  settingsProfilePagePlaceholdersPersonalInfo as placeholdersPersonalInfo,
+  settingsProfilePageTitleOthers as titleOthers,
+  settingsProfilePageTitlesNetwork as titlesNetwork,
+  settingsProfilePageTitlesPassport as titlesPassport,
+  settingsProfilePageTitlesPersonalInfo as titlesPersonalInfo,
+  settingsProfilePageTitlesSport as titlesSport,
+  settingsProfilePageValuesOthers as valuesOthers,
+} from '../constants/Component';
+import SettingProfileTitles from './setting-profile-titles';
+import SettingProfileAddPhoto from './setting-profile-add-photo';
+import {
+  default as sliderImage3,
+  default as sliderImage2,
+  default as sliderImage1,
+} from '../assets/images/slider/1.png';
+import { Link } from 'react-router-dom';
+import ad2Image from '../assets/images/ad-2.png';
+import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { getProfile, profilePassport, profileSocials, updateProfile } from '../actions/profile';
+import { addRecommendation } from '../actions/recommendation';
+import { addAchievement } from '../actions/achievement';
+import Slider from './slider';
+import RoundedButton from './rounded-button';
+import Footer from './footer';
+
+export const SettingProfileComponent = ({ profile }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
+    name: profile?.name,
+    surname: profile?.surname,
+    phone: profile?.phone,
+    email: profile?.email,
+    country: profile?.country,
+    town: profile?.town,
+  });
+  const [inputsPassport, setInputsPassport] = useState({
+    passportNumber: profile?.passportDetails?.passportNumber,
+    issuedBy: profile?.passportDetails?.issuedBy,
+    issueDate: profile?.passportDetails?.issueDate,
+    divisionCode: profile?.passportDetails?.divisionCode,
+  });
+
+  const [inputRecomendation, setInputRecomendation] = useState({
+    recommendedId: profile?.recommends?.[0]?.id || '',
+    recommendedId2: profile?.recommends?.[0]?.id || '',
+  });
+  const [inputSport, setInputSport] = useState({
+    club: profile?.sportAchivments?.club,
+    team: profile?.sportAchivments?.team,
+  });
+  const [inputOthers, setInputOthers] = useState({
+    other1: '',
+    other2: '',
+    data: '',
+    number: profile?.socials?.id ? `ID: ${profile?.socials?.id} ` : 'ID:',
+  });
+
+  const [inputNetwork, setInputNetwork] = useState({
+    whatsupLink: profile?.socials?.whatsupLink,
+    telegramLink: profile?.socials?.telegramLink,
+    viberLink: profile?.socials?.viberLink,
+  });
+
+  const onSubmitProfile = async () => {
+    try {
+      await dispatch(
+        updateProfile({
+          name: inputsPersonalInfo?.name,
+          surname: inputsPersonalInfo?.surname,
+          phone: inputsPersonalInfo?.phone,
+          email: inputsPersonalInfo?.email,
+          country: inputsPersonalInfo?.country,
+          town: inputsPersonalInfo?.town,
+        }),
+      );
+      await dispatch(
+        profilePassport({
+          passportNumber: inputsPassport?.passportNumber,
+          issuedBy: inputsPassport?.issuedBy,
+          issueDate: inputsPassport?.issueDate,
+          divisionCode: inputsPassport?.divisionCode,
+        }),
+      );
+      await dispatch(addRecommendation({ recommendedId: 1 }));
+      await dispatch(addRecommendation({ recommendedId: 2 }));
+      await dispatch(
+        profileSocials({
+          whatsappLink: inputNetwork?.whatsupLink,
+          telegramLink: inputNetwork?.telegramLink,
+          viberLink: inputNetwork?.viberLink,
+        }),
+      );
+      await dispatch(
+        addAchievement({
+          club: inputSport?.club,
+          team: inputSport?.team,
+          image: inputSport?.image,
+        }),
+      );
+      await dispatch(getProfile());
+    } catch (error) {}
+  };
+
+  const navigateChangeEmail = () => {
+    navigate('/add-email');
+  };
+
+  const handleNavigateBack = () => {
+    onSubmitProfile();
+    navigate('/user-profile');
+  };
+
+  const networkRedirect = (id, item) => {
+    const value =
+      id !== 2 && inputNetwork[item?.social] && inputNetwork[item?.social][0] === '+'
+        ? inputNetwork[item?.social]?.split('')?.slice(1)?.join('')
+        : inputNetwork[item?.social];
+
+    return id === 1
+      ? `https://api.whatsapp.com/send/?phone=${value}&text&type=phone_number&app_absent=0`
+      : id === 2
+      ? `https://t.me/${value}`
+      : id === 3 && `https://msng.link/o?${value}=vi`;
+  };
+
+  return (
+    <div className='h-[100vh]'>
+      <div
+        className='w-full flex flex-column justify-center '
+        style={{
+          height: px(60),
+          paddingLeft: px(15),
+        }}
+      >
+        <Icon
+          type={TypesIcon.COLORBACK}
+          viewBox='0 0 11.6 19.76'
+          width={px(11.6)}
+          height={px(19.76)}
+          onClick={handleNavigateBack}
+        />
+      </div>
+      <main
+        style={{
+          paddingRight: px(15),
+          paddingLeft: px(15),
+        }}
+      >
+        <p
+          className='font-light'
+          style={{
+            fontSize: px(32),
+            lineHeight: px(32),
+            paddingTop: px(20),
+          }}
+        >
+          Личная информация
+        </p>
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+            paddingRight: px(13),
+          }}
+          className='font-normal'
+        >
+          Работа с сервисом будет еще удобнее, если Вы заполните все формы
+        </p>
+        <div className='flex flex-col '>
+          <SettingProfileInfo
+            setValues={setInputsPersonalInfo}
+            placeholders={placeholdersPersonalInfo}
+            titles={titlesPersonalInfo}
+            valuesObj={inputsPersonalInfo}
+            isMarginBottom
+            values={inputsPersonalInfo}
+            navigateChangeEmail={navigateChangeEmail}
+          />
+          <p
+            className='font-normal'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              paddingTop: px(16),
+            }}
+          >
+            Документы. Паспорт
+          </p>
+          <p
+            className='font-normal'
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              paddingBottom: px(30),
+            }}
+          >
+            Для сложных бронирований и аренды
+          </p>
+          <SettingProfileTitles
+            gap={px(21.9)}
+            bottom={px(11)}
+            iconType={TypesIcon.PASSPORT}
+            iconViewBox={'0 0 26.116 34.821'}
+            iconWidth={px(26.116)}
+            iconHeight={px(34.821)}
+            title={'Паспорт'}
+          />
+          <SettingProfileInfo
+            setValues={setInputsPassport}
+            titles={titlesPassport}
+            values={inputsPassport}
+            valuesObj={inputsPassport}
+            isMarginBottom
+            placeholders={placeholderPassport}
+          />
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              marginTop: px(4),
+              marginLeft: px(17),
+              marginBottom: px(15),
+            }}
+            className='opacity-50 font-normal text-[black] '
+          >
+            Копия первого разворота
+          </p>
+
+          <SettingProfileAddPhoto />
+
+          <SettingProfileTitles
+            gap={px(27)}
+            bottom={px(29.7)}
+            iconType={TypesIcon.DOCUMENT}
+            iconViewBox={'0 0 20.819 27.331'}
+            iconWidth={px(20.819)}
+            iconHeight={px(27.331)}
+            title={'Документы'}
+          />
+
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              marginBottom: px(10),
+            }}
+            className='opacity-50 text-center font-normal'
+          >
+            Лицензии. Права. Прочее…
+          </p>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
+            <Slider
+              images={[
+                { type: 'image', src: sliderImage1 },
+                { type: 'image', src: sliderImage2 },
+                { type: 'image', src: sliderImage3 },
+              ]}
+              sliderInRegistrationCard
+            />
+          </div>
+
+          <div
+            style={{
+              paddingTop: px(27),
+              paddingBottom: px(34),
+            }}
+          >
+            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Регистрационная карта
+            </p>
+            <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+              Гарантия для сложных бронирований
+            </p>
+          </div>
+
+          <SettingProfileTitles
+            gap={px(17)}
+            bottom={px(31.3)}
+            iconType={TypesIcon.GALLERY}
+            iconViewBox={'0 0 26.827 23.512'}
+            iconWidth={px(31.14)}
+            iconHeight={px(27.74)}
+            title={'Фотографии (не > 4 шт.)'}
+          />
+
+          <p
+            className='font-normal opacity-50'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              marginLeft: px(18),
+              marginBottom: px(10),
+            }}
+          >
+            Фото ваших выездов, ...{' '}
+          </p>
+
+          <div
+            style={{
+              height: px(290),
+              marginLeft: px(-15),
+              marginRight: px(-15),
+            }}
+            className='grid grid-cols-2 grid-rows-2 '
+          >
+            <div>
+              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+            </div>
+            <div>
+              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+            </div>
+            <div>
+              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+            </div>
+
+            <div className='flex justify-center items-center w-full h-full  '>
+              <RoundedButton
+                bgShadow
+                style={{
+                  width: px(50),
+                  height: px(50),
+                }}
+                className='flex justify-center items-center'
+              >
+                <Icon
+                  type={TypesIcon.GALLERY}
+                  viewBox='0 0 26.827 23.512'
+                  width={px(26.83)}
+                  height={px(23.51)}
+                />
+              </RoundedButton>
+            </div>
+          </div>
+          <SettingProfileTitles
+            gap={px(17)}
+            bottom={px(8)}
+            top={px(27)}
+            iconType={TypesIcon.PERSONINCIRCLE}
+            iconViewBox={'0 0 30.936 30.936'}
+            iconWidth={px(30.5)}
+            iconHeight={px(30.936)}
+            title={'Рекомендации'}
+          />
+
+          <SettingProfileInfo
+            isSettingsProfilePage
+            setValues={setInputRecomendation}
+            onePlaceholder={'Введите ID кабинета'}
+            valuesObj={inputRecomendation}
+            values={inputRecomendation}
+            isMarginBottom
+          />
+
+          <SettingProfileTitles
+            gap={px(17.8)}
+            bottom={px(7)}
+            top={px(17)}
+            iconType={TypesIcon.REWARD}
+            iconViewBox={'0 0 30.198 30.936'}
+            iconWidth={px(30.2)}
+            iconHeight={px(30.94)}
+            title={'Спортивные достижения'}
+          />
+          <SettingProfileInfo
+            setValues={setInputSport}
+            values={inputSport}
+            isMarginBottom
+            titles={titlesSport}
+            valuesObj={inputSport}
+            onePlaceholder={'Название или ссылка'}
+          />
+
+          <p
+            className='font-normal opacity-50'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              paddingTop: px(4),
+              paddingBottom: px(10),
+              paddingLeft: px(18),
+            }}
+          >
+            Книжка спортсмена
+          </p>
+
+          <SettingProfileAddPhoto withBgImage />
+
+          <SettingProfileTitles
+            gap={px(21.9)}
+            bottom={px(6)}
+            iconType={TypesIcon.PASSPORT}
+            iconViewBox={'0 0 26.116 34.821'}
+            iconWidth={px(26.116)}
+            iconHeight={px(34.821)}
+            title={'Другое'}
+          />
+
+          <SettingProfileInfo
+            setValues={setInputOthers}
+            values={inputOthers}
+            valuesObj={valuesOthers}
+            titles={titleOthers}
+            isMarginBottom
+            isBigMarginBottom
+            placeholders={placeholderOthers}
+          />
+
+          <SettingProfileTitles
+            gap={px(16.4)}
+            bottom={px(12.8)}
+            top={px(15)}
+            iconType={TypesIcon.MAIL}
+            iconViewBox={'0 0 31.611 22.227'}
+            iconWidth={px(31.61)}
+            iconHeight={px(22.23)}
+            title={'Ваша соц. сеть'}
+          />
+
+          <div className='flex flex-row'>
+            <div
+              style={{
+                width: px(255),
+              }}
+            >
+              <SettingProfileInfo
+                setValues={setInputNetwork}
+                values={inputNetwork}
+                valuesObj={inputNetwork}
+                titles={titlesNetwork}
+                isMarginBottom
+                placeholders={placeholderNetwork}
+              />
+            </div>
+            <div
+              className='flex flex-column  justify-center'
+              style={{
+                gap: px(53),
+              }}
+            >
+              {settingsProfile.map((item) => {
+                return (
+                  <Link
+                    key={item?.id}
+                    to={networkRedirect(item?.id, item)}
+                    className={`${
+                      inputNetwork[item] != ''
+                        ? 'bg-[#0a84fe]'
+                        : 'bg-white border-solid border-[1px] border-[#000]'
+                    }`}
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                      marginLeft: px(10),
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <section
+          className='home__ad home__ad--2'
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+          }}
+        >
+          <div className='container'>
+            <Link to='https://https://yudginstudio.by'>
+              <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
+            </Link>
+          </div>
+        </section>
+        <div
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+            marginTop: px(10),
+          }}
+        >
+          <Footer />
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default SettingProfileComponent;

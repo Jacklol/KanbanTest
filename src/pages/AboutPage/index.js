@@ -3,24 +3,24 @@ import { useLocation, useNavigate } from 'react-router';
 import { HeaderColorBack } from '../../components';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
-import { Link } from 'react-router-dom';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const AboutPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const navigateBack = () => {
-    navigate(-1);
+  const navigateTo = (link) => {
+    navigate(link);
   };
 
-  useEffect(() => {
+
+useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
    <div className='global-container '>
-     <HeaderColorBack onClick={navigateBack}/>
+     <HeaderColorBack onClick={()=>navigateTo('/mobile')}/>
      <main>
        <div className='flex flex-column justify-center items-center'>
          <div className='rounded-[35%] bg-[#dadada]' style={{
@@ -38,7 +38,8 @@ export const AboutPage = () => {
            lineHeight:px(20),
            marginTop:px(10)
          }}>Версия: 1.0</p>
-         <div className='flex flex-row items-center self-start' style={{
+
+         <div onClick={()=>navigateTo('/feedback')} className='flex flex-row items-center self-start' style={{
            gap:px(19.8),
            marginTop:px(30),
            paddingLeft:px(15)
@@ -49,9 +50,9 @@ export const AboutPage = () => {
            height={px(28)}
            viewBox={'0 0 29 28'}
            />
-           <Link  style={{
+           <p  style={{
              fontSize:px(20),
-             lineHeight:px(26)}} to={'#'} className='text-black font-normal'>Оцените сайт</Link>
+             lineHeight:px(26)}}  className='font-normal'>Оцените сайт</p>
          </div>
        </div>
      </main>
