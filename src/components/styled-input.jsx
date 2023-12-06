@@ -14,7 +14,7 @@ export const StyledInput = ({
   textOpacity,
   placeholderOpacity,
   disabled,
-  phoneInput,
+  phoneInput, bigTitle
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -43,6 +43,7 @@ export const StyledInput = ({
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
+            marginRight:bigTitle && px(-18)
           }}
         >
           {title}

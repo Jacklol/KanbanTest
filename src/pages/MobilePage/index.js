@@ -18,7 +18,7 @@ export const MobilePage = () => {
   }, [pathname]);
 
   return (
-    <Main title='Мобильная версия' light>
+    <Main title='Мобильная версия' light navigatePatch={'/user-profile'}>
       <div
         style={{
           paddingTop: `${px(22)}`,

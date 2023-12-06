@@ -1,12 +1,10 @@
+import React from 'react';
+import { useNavigate } from 'react-router';
 import { FooterSlider, HeaderColorBack } from '../../components';
 import FooterDropdown from '../../components/footer-dropdown';
-import React from 'react';
-import { px } from '../../constants/Px';
 import LoyalCard from '../../components/loyal-card';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
-import { useNavigate } from 'react-router';
 import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const CardsTypesPage = () => {
 
@@ -55,13 +53,14 @@ export const CardsTypesPage = () => {
             pagination
             slides={cardTypesPageCardData.map((item) => (
               <LoyalCard
-                color={item.textColor}
-               bgColor={item.bgColor}
-                bgImg={item.bgImg}
-                cardNumber={item.cardNumber}
-                ownerName={item.ownerName}
-                cardType={item.cardType}
-                percent={item.percent}
+              key={item?.id}
+                color={item?.textColor}
+               bgColor={item?.bgColor}
+                bgImg={item?.bgImg}
+                cardNumber={item?.cardNumber}
+                ownerName={item?.ownerName}
+                cardType={item?.cardType}
+                percent={item?.percent}
               />
             ))}
           />
