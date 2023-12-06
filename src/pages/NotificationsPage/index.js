@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Main } from '../../components';
+import { FooterSlider, Main } from '../../components';
 import { px } from '../../constants/Px/index';
 import { addNotification, addNotificationEvent, getNotification } from '../../actions/notification';
-import { notificationEventSelector, notificationSelector } from '../../selectors/notification';
+import { notificationEventSelector, notificationEventsSelector, notificationSelector } from '../../selectors/notification';
 
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
   const notification = useSelector(notificationSelector);
-  // const notificationEvent = useSelector(notificationEventSelector);
-  
+  const notificationEvent = useSelector(notificationEventsSelector);
+  console.log(notificationEvent)
   console.log('notification', notification);
-  // console.log('notificationEvent', notificationEvent);
-  const [selectedFiles, set] = useState([]);
+ 
   console.log('test', notification?.event)
 
 
@@ -30,6 +29,14 @@ export const NotificationsPage = () => {
 
   return (
     <Main title={`Финансы`} light>
+    <FooterSlider
+      loop
+            slidesPerView={2}
+            gap={20}
+            cards
+            pagination
+
+    />
       <div className='flex'>
         <div
           style={{

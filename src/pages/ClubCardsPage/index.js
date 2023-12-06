@@ -1,10 +1,11 @@
-import { FooterSlider, HeaderColorBack, Main } from '../../components';
+import React from 'react';
+import { useNavigate } from 'react-router';
+import { SwiperSlide } from 'swiper/react';
+import { FooterSlider, HeaderColorBack } from '../../components';
+import LoyalCard from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { cardTypesPageCardData, clubCards } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import LoyalCard from '../../components/loyal-card';
-import React from 'react';
-import { useNavigate } from 'react-router';
 
 export const ClubCardsPage = () => {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ export const ClubCardsPage = () => {
   };
   return (
     <div className='global-container '>
-      <HeaderColorBack onClick={handleNavigateBack}/>
+      <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
           style={{
@@ -23,7 +24,7 @@ export const ClubCardsPage = () => {
           }}
           className='font-light text-center'
         >
-          Карты <br/> клубные
+          Карты <br /> клубные
         </p>
 
         <p
@@ -41,53 +42,55 @@ export const ClubCardsPage = () => {
           style={{
             padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
           }}
-
         >
-          <FooterSlider
-            loop
-            slidesPerView={2}
-            gap={20}
-            cards
-            pagination
-            slides={cardTypesPageCardData.map((item) => (
-              <LoyalCard
-                color={item.textColor}
-                bgColor={item.bgColor}
-                bgImg={item.bgImg}
-                cardNumber={item.cardNumber}
-                ownerName={item.ownerName}
-                cardType={item.cardType}
-                percent={item.percent}
-              />
+          <FooterSlider slidesPerView={2} gap={20} pagination>
+            {cardTypesPageCardData.map((item) => (
+              <SwiperSlide className='swiper-slide'>
+                <div
+                  style={{
+                    width: px(135),
+                    height: px(100),
+                  }}
+                >
+                  <LoyalCard
+                    color={item.textColor}
+                    bgColor={item.bgColor}
+                    bgImg={item.bgImg}
+                    cardNumber={item.cardNumber}
+                    ownerName={item.ownerName}
+                    cardType={item.cardType}
+                    percent={item.percent}
+                  />
+                </div>
+              </SwiperSlide>
             ))}
-          />
+          </FooterSlider>
         </div>
 
-
-      <div
-        style={{
-          gap: px(10),
-          marginTop:px(20),
-          paddingRight:px(15),
-          paddingLeft:px(15),
-          paddingBottom:px(19)
-        }}
-        className='flex flex-col'
-      >
-        {clubCards.map((item, index) => (
-          <LoyaltyCard
-            key={index}
-            name={item.name}
-            location={item.location}
-            id={item.id}
-            type={item.type}
-            startDate={item.startDate}
-            endDate={item.endDate}
-            cardNumber={item.cardNumber}
-          />
-        ))}
-      </div>
-    </main>
+        <div
+          style={{
+            gap: px(10),
+            marginTop: px(20),
+            paddingRight: px(15),
+            paddingLeft: px(15),
+            paddingBottom: px(19),
+          }}
+          className='flex flex-col'
+        >
+          {clubCards.map((item, index) => (
+            <LoyaltyCard
+              key={index}
+              name={item.name}
+              location={item.location}
+              id={item.id}
+              type={item.type}
+              startDate={item.startDate}
+              endDate={item.endDate}
+              cardNumber={item.cardNumber}
+            />
+          ))}
+        </div>
+      </main>
     </div>
   );
 };
