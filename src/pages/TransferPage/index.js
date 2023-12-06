@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { Main, Button, DatePicker, CustomAlert } from '../../components';
+import { appealsPage } from '../../constants/Component';
+import { px } from '../../constants/Px';
+import { Icon } from '../../components/Icon';
+import Checkbox from '../../components/checkbox';
+import StyledInput from '../../components/styled-input';
+import Switch from '../../components/switch';
+import user from '../../assets/images/jonnyDeph.jpg';
+import { accountControlPageIcons as icons } from '../../constants/Component';
+import { TypesIcon } from '../../types/TypesIcon';
+import {
+  transferTheAccountPageTimeData,
+  selectionsDate,
+  getDaysInMonth,
+  timeDate,
+} from '../../constants/Component';
+
+export const TransferPage = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedOption, setSelectedOption] = useState();
+  const [show, setShow] = useState(false);
+  const [id, setId] = useState(null);
+  const [toggle, setToggle] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  const [value, setValue] = useState();
+  const [confirm, setConfirm] = useState(false);
+  const [submit, setSubmit] = useState(false);
+
+  const date = new Date();
+  const hour = date?.getHours();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
+  const [time, setTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+  const [startDate, setStartDate] = useState({
+    day: `${currentDay}` || '1',
+    month: selectionsDate?.month[currentMonth] || 'Январь',
+    year: `${currentYear}` || '2023',
+  });
+
+  function select(e) {
+    appealsPage.map((elem) => {
+      if (e === elem?.id) setSelectedOption(elem?.title);
+    });
+    setIsOpen(false);
+  }
+
+  function mainSelect() {
+    if (isOpen) {
+      setSelectedOption(appealsPage[0]?.title);
+    }
+    setIsOpen(!isOpen);
+  }
+
+  const openPicker = (value) => {
+    setId(value);
+    setShow(true);
+  };
+
+  const changeHandler = (e) => {
+    setValue(e.target.value);
+  };
+
+  return (
+    <Main
+      title='Перевод кабинета'
+      light
+      lineHeight={32}
+      titleClassName='pt-[7px] pr-[30px] pb-[4px]'
+    >
+      <DatePicker
+        singleItem={id === 1}
+        title='Календарь'
+        setShow={setShow}
+        show={show}
+        isDate={id === 2}
+        data={
+          id === 2
+            ? {
+                ...selectionsDate,
+                day: selectionsDate?.day?.slice(
+                  0,
+                  1 +
+                    getDaysInMonth(
+                      startDate?.year,
+                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
+                    ),
+                ),
+              }
+            : timeDate
+        }
+        setPickerValue={id === 1 ? setTime : setStartDate}
+        pickerValue={id === 1 ? time : startDate}
+        buttonTitle='Применить'
+      />
+      <p
+        className='font-normal'
+        style={{
+          width: px(290),
+          fontSize: px(15),
+          lineHeight: px(20),
+          paddingRight: px(0),
+        }}
+      >
+        Смена управляющего вашего кабинета с сохранением данных:
+      </p>
+
+      <div
+        style={{
+          paddingTop: px(18),
+        }}
+      >
+        <div
+          className='flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
+          onClick={mainSelect}
+          style={{
+            width: px(290),
+            height: isOpen ? px(70) : px(60),
+            paddingLeft: px(18),
+            paddingRight: px(18),
+          }}
+        >
+          <p
+            className='font-normal'
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+          >
+            {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Выбрать кабинет'}
+          </p>
+          {!isOpen && (
+            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+          )}
+        </div>
+      </div>
+      {isOpen &&
+        appealsPage?.map(
+          (item) =>
+            item?.id !== 1 && (
+              <div>
+                <div
+                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
+                  onClick={() => select(item?.id)}
+                  style={{
+                    height: px(70),
+                    paddingLeft: px(18),
+                    paddingRight: px(18),
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className='font-normal'
+                  >
+                    {item.title}
+                  </p>
+                </div>
+              </div>
+            ),
+        )}
+
+      {selectedOption && !isOpen && (
+        <div
+          className='mt-[17px]'
+          style={{
+            width: px(290),
+          }}
+        >
+          <div className='flex items-center mb-[10px]'>
+            <div className='mr-[51px]'>
+              <p className='text-[20px] leading-[26px] text-[black] font-normal'>Перевод</p>
+              <p className='text-[15px] leading-[20px] text-[black] font-normal'>Указать период</p>
+            </div>
+            <div className='mr-[36px]'>
+              <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
+            </div>
+            <div>
+              <Switch toggle={toggle} setToggle={setToggle} />
+            </div>
+          </div>
+
+          {isChecked && (
+            <div>
+              <div className='mb-[20px]'>
+                <div className='flex flex-col'>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className='opacity-50  font-normal'
+                  >
+                    {transferTheAccountPageTimeData?.title}
+                  </p>
+
+                  <div
+                    style={{
+                      gap: px(10),
+                    }}
+                    className='flex flex-row'
+                  >
+                    {transferTheAccountPageTimeData?.data?.map((el) => (
+                      <div key={el?.id}>
+                        <p
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            paddingBottom: px(20),
+                          }}
+                          className='font-normal  opacity-50'
+                        >
+                          {el?.subTitle}
+                        </p>
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                          }}
+                          className='text-black font-normal'
+                          onClick={() => {
+                            openPicker(el?.id);
+                          }}
+                        >
+                          {el?.id === 1
+                            ? `${time?.hour}`
+                            : `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                                selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                  : selectionsDate?.month?.indexOf(startDate?.month) + 1
+                              }.${String(startDate?.year).slice(2, 4)}`}
+                        </p>
+                        <hr
+                          className='text-black opacity-30'
+                          style={{
+                            marginTop: px(5),
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {toggle && (
+                <div>
+                  <p className='text-[32px] leading-[43px] text-[black]'>Переход</p>
+                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                    Введите номер ID кабинета нового управляющего. После подтверждения будет
+                    произведен переход Кабинета в установленное вами время. Все права и условия на
+                    управление перейдут новому владельцу
+                  </p>
+                  <div
+                    className='flex flex-row'
+                    style={{
+                      paddingBottom: px(20),
+                      gap: px(10),
+                    }}
+                  >
+                    <img
+                      className='rounded-[50%]'
+                      src={user}
+                      alt='user'
+                      style={{
+                        height: px(60),
+                        width: px(60),
+                      }}
+                    />
+                    <div>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        Григорий Отрепьев
+                      </p>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                      >
+                        ID: 75847575
+                      </p>
+                      <p
+                        className='font-normal'
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                      >
+                        Управляющий
+                      </p>
+                    </div>
+                  </div>
+                  <p className='text-[20px] leading-[26px] text-[black] font-normal'>
+                    Новый управляющий
+                  </p>
+                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                    Кабинет нового управляющего должен быть заполнен, активен и подтвержден
+                    модератором сайта
+                  </p>
+                  <div className='mb-[10px]'>
+                    <StyledInput
+                      onChange={(e) => changeHandler(e)}
+                      value={value}
+                      placeholder='Введите ID кабинета ...'
+                      textOpacity={50}
+                      placeholderOpacity={50}
+                      isSettingsProfilePage
+                    />
+                  </div>
+                  <Button
+                    height={60}
+                    borderRadius={0}
+                    className='w-full'
+                    onClick={() => setConfirm(true)}
+                  >
+                    Отправить на заверение
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+      {confirm && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            setConfirm(false);
+            setSubmit(true);
+          }}
+          onClickButtonClose={() => setConfirm(false)}
+          /* title={'Временно заблокировать кабинет??'} */
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Да'}
+        >
+          <div
+            className='font-[400] self-center'
+            style={{
+              padding: `${px(21)} ${px(19)} ${px(19)} ${px(20)}`,
+            }}
+          >
+            <p className='text-center mb-[10px] text-[20px] leading-[26px] font-normal'>
+              Подтверждение
+            </p>
+            <div
+              className='flex flex-row'
+              style={{
+                gap: px(10),
+              }}
+            >
+              <img
+                className='rounded-[50%]'
+                src={user}
+                alt='user'
+                style={{
+                  height: px(60),
+                  width: px(60),
+                }}
+              />
+              <div>
+                <p
+                  className='font-normal'
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  Григорий Отрепьев
+                </p>
+                <p
+                  className='font-normal'
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  ID: 75847575
+                </p>
+              </div>
+            </div>
+          </div>
+        </CustomAlert>
+      )}
+      {submit && (
+        <CustomAlert
+          /* onClickButtonSubmit={() => setConfirm(false)}  */
+          onClickButtonClose={() => setConfirm(false)}
+          title={'Временно'}
+          single
+          buttonRightText={'Ок'}
+        />
+      )}
+    </Main>
+  );
+};

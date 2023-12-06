@@ -2,7 +2,6 @@ import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
 
-
 export const faceIdPageConstant = [
   { id: '1', value: '1', isIcon: false, position: 'left' },
   { id: '2', value: '2', isIcon: false, position: 'center' },
@@ -214,6 +213,14 @@ export const blockTheAccountPageTimeData = [
     ],
   },
 ];
+
+export const transferTheAccountPageTimeData = {
+  title: 'Начало периода',
+  data: [
+    { id: 1, subTitle: 'Время' },
+    { id: 2, subTitle: 'Дата' },
+  ],
+};
 
 export const selectionsDate = {
   month: [
@@ -1024,7 +1031,7 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  {id: 1, social: 'whatsappLink' },
-  {id: 2, social: 'telegramLink' },
-  {id: 3,  social: 'viberLink' },
+  { id: 1, social: 'whatsappLink' },
+  { id: 2, social: 'telegramLink' },
+  { id: 3, social: 'viberLink' },
 ];

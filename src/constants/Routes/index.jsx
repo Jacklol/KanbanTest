@@ -43,5 +43,6 @@ export const routes = {
   sort: '/sort',
   cardTypes:'card-types',
   presentCard:'present-card',
-  addLoyalCard:'/add-loyal-card'
+  addLoyalCard:'/add-loyal-card',
+  transfer: '/transfer'
 };

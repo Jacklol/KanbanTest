@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 export const Main = ({
   registration,
   title,
+  titleClassName,
   children,
   navigatePatch,
   light,
@@ -67,7 +68,7 @@ export const Main = ({
                     fontSize: `${px(fontSize || 32)}`,
                     lineHeight: ` ${px(lineHeight || 43)}`,
                   }}
-                  className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
+                  className={`${light ? 'font-light' : 'font-normal'} ${titleClassName ? titleClassName : ''} text-[#000000] ${
                     center && 'text-center'
                   } whitespace-pre-wrap `}
                 >
