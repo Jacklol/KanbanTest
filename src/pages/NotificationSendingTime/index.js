@@ -5,7 +5,10 @@ import { NotificationSendingTimePageDataDays, timeDateSendingNotification } from
 import { useState } from 'react';
 
 export const NotificationSendingTime = () => {
-  const [toggle, setToggle] = useState(false);
+  const [everyDayToggle, setEveryDayToggle] = useState(false);
+  const [workingDaysToggle, setWorkingDaysToggle] = useState(false);
+  const [weekendDayToggle, setWeekendDaysToggle] = useState(false);
+
   const dataTime=[
     {id:1,title:'Начало'},
     {id:2,title:'Окончание'}
@@ -47,7 +50,7 @@ export const NotificationSendingTime = () => {
 
         {NotificationSendingTimePageDataDays.map((item)=>{
           return (<div className='flex flex-row justify-between items-center' style={{
-            paddingBottom:item.id==3?px(22):px(39)
+            paddingBottom:item?.id===3?px(22):px(39)
           }}><p
             className='font-normal'
             style={{
@@ -56,7 +59,8 @@ export const NotificationSendingTime = () => {
           }}>{item.day}</p><div style={{
             width:px(51),
             height:px(31)
-          }}><Switch toggle={toggle} setToggle={setToggle}  /></div></div>)
+          }}><Switch toggle={item?.id===1?everyDayToggle:(item?.id===2?workingDaysToggle:weekendDayToggle)}
+                     setToggle={item?.id===1?setEveryDayToggle:(item?.id===2?setWorkingDaysToggle:setWeekendDaysToggle)}  /></div></div>)
         })}
         <div className='flex flex-row justify-between items-center'>
           {dataTime.map((item)=>{

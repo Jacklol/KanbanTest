@@ -94,10 +94,10 @@ export const FaceIdPage = () => {
       let credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
-      await dispatch(
+      const {payload} = await dispatch(
         loginBiometric(
           cbor.encode({
-            biometricToken: isBiometric,
+            biometricToken: isBiometric,  
             rawId: credential.rawId,
             type: credential.type,
             response: {
@@ -109,6 +109,7 @@ export const FaceIdPage = () => {
           }),
         ),
       );
+      payload?.status === 201 && navigate('/user-profile');
     } catch (error) {}
   };
 
