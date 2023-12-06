@@ -7,12 +7,15 @@ import SettingsButton from '@components/settings-button';
 import { StateContext } from '../../components/state-provider';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useSelector } from 'react-redux';
+import { favouritesSelector } from '../../selectors/favourites';
 
 export const FavouritesPage = () => {
   const navigate = useNavigate();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const [scrollActive, setScrollActive] = useState(false);
   const prevScrollTop = useRef(0);
+  const cards = useSelector(favouritesSelector);
 
   const handleNavigateMap = () => {
     navigate('/map');
@@ -59,8 +62,11 @@ export const FavouritesPage = () => {
           zIndex: 5,
           width: '100vw',
         }}
-        className='bg-green z-[5]'
+        className={cards?.length > 0 ? 'bg-green z-[5]' : 'bg-white z-[5]'}
       >
+        {cards?.length === 0 && <div className='container' style={{width: '100%',}}>
+            <p className='text-center text-[20px] leading-[27px] font-normal' style={{color: 'rgba(0, 0, 0, 0.5)',}}>Ничего не найдено</p>
+          </div>}
         <div className='container' style={{width: '100%',}}>
           <div className={`row events-cards-container show-all`}>
             <FavouritesCards />
