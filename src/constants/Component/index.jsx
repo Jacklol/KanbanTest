@@ -1056,5 +1056,5 @@ export const organization = {
 };
 
 export const nalog = {
-  tax: ['НПД', 'УСН', 'УСХН', 'УСХН', 'ПСН'],
+  tax: ['НПД', 'УСН', 'УСХН', 'ПСН'],
 };

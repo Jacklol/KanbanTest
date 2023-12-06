@@ -89,7 +89,7 @@ export const FinanceMainPage = () => {
   }, [tax?.tax]);
 
   return (
-    <Main title={`Финансы`} light backSubmit={handleFileUpload}>
+    <Main title={`Финансы`} light >
       <DatePicker
         singleItem={true}
         title='Время рассылки'
@@ -124,6 +124,17 @@ export const FinanceMainPage = () => {
           style={{
             padding: `0 ${px(17)}`,
           }}
+          disabled={
+            selectedFiles?.length === 0 ||
+            finaceInfo?.legal_form === '' ||
+            finaceInfo.bik === '' ||
+            finaceInfo.inn === '' ||
+            finaceInfo.kpp === '' ||
+            finaceInfo.payment_account === '' ||
+            finaceInfo.tax === '' ||
+            finaceInfo.organization_name === ''
+
+          }
         >
           Добавить
         </Button>
