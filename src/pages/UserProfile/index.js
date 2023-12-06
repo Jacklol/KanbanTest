@@ -13,16 +13,34 @@ import { getProfile } from '../../actions/profile';
 import { StateContext } from '../../components/state-provider';
 
 export const UserProfile = () => {
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const prevScrollTop = useRef(0);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const prevScrollTop = useRef(0);
+
+  const profile = useSelector(profileSelector);
+
+  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch } = useContext(StateContext);
+  const [show, setShow] = useState(false);
 
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
+  };
+
+  const navigeRoute = (link) => {
+    navigate(`/${link}`);
+  };
+
+  const handleShow = () => {
+    setShow(true);
+  };
+
+  const handleClose = () => {
+    setShow(false);
   };
 
   useEffect(() => {
@@ -38,29 +56,9 @@ export const UserProfile = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navigate = useNavigate();
-
-  const profile = useSelector(profileSelector);
-  console.log(profile?.avatar?.url);
-  const { pathname } = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  const [show, setShow] = useState(false);
-
-  const navigeRoute = (link) => {
-    navigate(`/${link}`);
-  };
-
-  const handleShow = () => {
-    setShow(true);
-  };
-
-  const handleClose = () => {
-    setShow(false);
-  };
 
   useEffect(() => {
     if (!profile?.id) {

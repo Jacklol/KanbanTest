@@ -388,7 +388,11 @@ export const settingsProfilePagePlaceholderOthers = [
 
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
-export const settingsProfilePagePlaceholderNetwork = ['Номер телефона', 'Номер телефона', 'Номер телефона'];
+export const settingsProfilePagePlaceholderNetwork = [
+  'Номер телефона',
+  'Номер телефона',
+  'Номер телефона',
+];
 
 export const timeDateSendingNotification = {
   hour: [
@@ -1023,9 +1027,9 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  {id: 1, social: 'whatsupLink' },
-  {id: 2, social: 'telegramLink' },
-  {id: 3,  social: 'viberLink' },
+  { id: 1, social: 'whatsupLink' },
+  { id: 2, social: 'telegramLink' },
+  { id: 3, social: 'viberLink' },
 ];
 
 export const financePlaceholder = [
@@ -1039,33 +1043,18 @@ export const financePlaceholder = [
 ];
 
 export const financePlaceholderInfo = [
-  'OOO',
-  'DdtlbntÍ›',
+  'ООО, ИП, АО, ...',
+  'Название, ФИО',
   'Выбрать',
   'ХХХХХХХХХХ',
   'ХХХХХХХХХХ',
   'ХХХХХХХХХХ',
-  '40702810127499101230',
+  'Номер счета',
 ];
 export const organization = {
-  type: [
-    'НПД',
-    'ИП',
-    'ООО',
-    'АО',
-    'Физическое лицо',
-    'Самозанятый'
-    
-  ],
+  legal_form: ['НПД', 'ИП', 'ООО', 'АО', 'Физическое лицо', 'Самозанятый'],
 };
 
 export const nalog = {
-  nalog: [
-    'НПД',
-    'УСН',
-    'УСХН',
-    'УСХН',
-    'ПСН',
-    
-  ],
+  tax: ['НПД', 'УСН', 'УСХН', 'ПСН'],
 };

@@ -60,13 +60,13 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
-          console.log('payload?.status ', payload);
+     
           payload?.status === 201 ? navigate('/user-profile') : setError(true);
         }
 
         fetchData();
       } catch (error) {
-        console.log('errror');
+  
       }
     }
   }, [code, dispatch]);
@@ -89,7 +89,7 @@ export const FaceIdPage = () => {
           biometricToken: isBiometric,
         },
       );
-      console.log(credentialRequestOptions);
+  
       const parsedOptions = cbor.decodeFirstSync(credentialRequestOptions.data);
       let credential = await navigator.credentials.get({
         publicKey: parsedOptions,
