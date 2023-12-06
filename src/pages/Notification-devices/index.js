@@ -6,7 +6,9 @@ import { useState } from 'react';
 
 export const NotificationDevices = () => {
   const navigate = useNavigate();
-  const [toggle, setToggle] = useState(false);
+  const [pushNotificationToggle, setPushNotificationToggle] = useState(false);
+  const [notificationToggle, setNotificationToggle] = useState(false);
+
   const navigateTo = (link) => {
     navigate(link);
   };
@@ -40,7 +42,7 @@ export const NotificationDevices = () => {
               lineHeight:px(20)
             }} className='font-normal '>{item.subTitle}</p>
               </div>
-              {item.switch && <div><Switch toggle={toggle} setToggle={setToggle}  /></div>}
+              {item.switch && <div><Switch toggle={item?.id===1?pushNotificationToggle:item?.id===4 && notificationToggle} setToggle={item?.id===1?setPushNotificationToggle:item?.id===4 && setNotificationToggle}  /></div>}
             </div>
           ))}
         </div>
