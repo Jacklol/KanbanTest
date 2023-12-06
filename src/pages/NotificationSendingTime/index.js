@@ -23,7 +23,7 @@ export const NotificationSendingTime = () => {
   });
   const openPicker = (value) => {
     setId(value);
-    setShow(true);
+    // setShow(true);
   };
   return (
     <Main title='Время рассылки' >

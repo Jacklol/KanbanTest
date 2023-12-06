@@ -1,7 +1,6 @@
 import React from 'react';
 import { px } from '../constants/Px';
 import StyledInput from './styled-input';
-import { log } from '@craco/craco/dist/lib/logger';
 
 export const SettingProfileInfo = ({
   isBigMarginBottom,
@@ -14,14 +13,16 @@ export const SettingProfileInfo = ({
   setValues,
   isMarginBottom,
   navigateChangeEmail,
+  onClick,
 }) => {
-  const valuesEntries = Object.entries(valuesObj);
+const valuesEntries = Object.entries(valuesObj)
 
+  console.log(values);
   const handleInputChange = (key, value) => {
     setValues((prevInputs) => ({
       ...prevInputs,
       [key]: value,
-    }));
+    })); 
   };
   return (
     <div
@@ -33,21 +34,26 @@ export const SettingProfileInfo = ({
       <div className='min-w-full'>
         {valuesEntries.map(([key, value], index) => {
           return (
+            <div  onClick={onClick?()=>{
+                onClick(index)
+              }:()=>{}}>
             <StyledInput
               key={key}
-             phoneInput={key==='phone'}
+              phoneInput={key==='phone'}
               title={titles ? titles[index] : null}
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
               isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
               placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
-              value={values[key] || ''}
+              value={ typeof values[key] === 'string' && values[key]? values[key]?.charAt(0)?.toUpperCase() + values[key]?.slice(1) : ''}
               onChange={(e) => handleInputChange(key, e.target.value)}
               isMarginBottom={isMarginBottom}
               isSettingsProfilePage={isSettingsProfilePage}
               textOpacity={50}
               disabled={placeholders?.[index] === 'Введите телефон…'}
               placeholderOpacity={50}
+             
             />
+            </div>
           );
         })}
       </div>

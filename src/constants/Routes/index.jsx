@@ -32,6 +32,7 @@ export const routes = {
   appeals:'/appeals',
   addCard:'/add-card',
   finance: '/finance',
+  financeMain: '/finance/main',
   mobile: '/mobile',
   test:'/test',
   accountControl:'/account-control',
@@ -43,5 +44,9 @@ export const routes = {
   sort: '/sort',
   cardTypes:'card-types',
   presentCard:'present-card',
-  addLoyalCard:'/add-loyal-card'
+  addLoyalCard:'/add-loyal-card',
+  statistic:'/statistic',
+  cash:'/cash',
+  about:'/about',
+  feedback:'/feedback'
 };
