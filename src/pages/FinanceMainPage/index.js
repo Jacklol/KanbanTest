@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { addLegalInformation } from '../../actions/mail/thunks';
-import { Button, DatePicker, Main } from '../../components';
+import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import SettingProfileInfo from '../../components/setting-profile-info';
 import {
   financePlaceholder,
@@ -14,9 +14,10 @@ import FileUpload from '../../components/ file-upload';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
-
+  const [selectedFiles, setSelectedFiles] = useState([]);
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
+  const [error, setError] = useState('');
 
   const [finaceInfo, setFinaceInfo] = useState({
     legal_form: '',
@@ -27,7 +28,28 @@ export const FinanceMainPage = () => {
     bik: '',
     payment_account: '',
   });
-  console.log('finaceInfo', finaceInfo);
+
+  const handleFileUpload = (event) => {
+    event?.preventDefault();
+
+    const formData = new FormData();
+    for (let i = 0; i < selectedFiles.length; i++) {
+      const file = selectedFiles[i];
+      if (file.size > 5 * 1024 * 1024) {
+        setError('Размер файла не должен превышать 5 Мбайт');
+        return;
+      }
+      formData.append('files', file);
+    }
+    formData.append('legal_form', finaceInfo?.legal_form);
+    formData.append('organization_name', finaceInfo?.organization_name);
+    formData.append('tax', finaceInfo?.tax);
+    formData.append('inn', finaceInfo?.inn);
+    formData.append('kpp', finaceInfo?.kpp);
+    formData.append('bik', finaceInfo?.bik);
+    formData.append('payment_account', finaceInfo?.payment_account);
+    dispatch(addLegalInformation(formData));
+  };
 
   const openPicker = (value) => {
     setId(value);
@@ -44,21 +66,8 @@ export const FinanceMainPage = () => {
     tax: '',
   });
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await dispatch(
-        addLegalInformation({
-          legal_form: finaceInfo?.legal_form,
-          organization_name: finaceInfo?.organization_name,
-          tax: finaceInfo?.tax,
-          inn: finaceInfo?.inn,
-          kpp: finaceInfo?.kpp,
-          bik: finaceInfo?.bik,
-          payment_account: finaceInfo?.payment_account,
-        }),
-      );
-    } catch (error) {}
+  const handleCloseAlert = () => {
+    setError(false);
   };
 
   useEffect(() => {
@@ -80,7 +89,7 @@ export const FinanceMainPage = () => {
   }, [tax?.tax]);
 
   return (
-    <Main title={`Финансы`} light backSubmit={onSubmit}>
+    <Main title={`Финансы`} light backSubmit={handleFileUpload}>
       <DatePicker
         singleItem={true}
         title='Время рассылки'
@@ -96,7 +105,6 @@ export const FinanceMainPage = () => {
           marginTop: px(4),
         }}
         className='flex flex-col'
-        onSubmit={onSubmit}
       >
         <SettingProfileInfo
           setValues={setFinaceInfo}
@@ -107,9 +115,9 @@ export const FinanceMainPage = () => {
           values={finaceInfo}
           onClick={openPicker}
         />
-        <FileUpload/>
+        <FileUpload selectedFiles={selectedFiles} setSelectedFiles={setSelectedFiles} />
         <Button
-          type='submit'
+          onClick={handleFileUpload}
           borderRadius={0}
           height={60}
           className='w-full focus:outline-none focus:shadow-outline'
@@ -120,6 +128,14 @@ export const FinanceMainPage = () => {
           Добавить
         </Button>
       </form>
+      {error && (
+        <CustomAlert
+          onClickButtonSubmit={handleCloseAlert}
+          single
+          title={'Размер файла не должен превышать 5 Мбайт'}
+          buttonRightText={'Ок'}
+        />
+      )}
     </Main>
   );
 };

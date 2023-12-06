@@ -106,6 +106,8 @@ import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 import { ReactComponent as classHand } from './icons/class-hand.svg';
 import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
+import { ReactComponent as closeRed } from './icons/close-red.svg';
+import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -212,7 +214,9 @@ const sprite = {
   [TypesIcon.AVATARCAMERA]:avatarCamera,
   [TypesIcon.CLASS]:classHand,
   [TypesIcon.FEEDBACKSTARBORDER]:feedbackStarBorder,
-  [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill
+  [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
+  [TypesIcon.CLOSERED]:closeRed,
+  [TypesIcon.DOCUMENTFINANCE]:documentFinance,
 };
 
 export const Icon = (props) => {
