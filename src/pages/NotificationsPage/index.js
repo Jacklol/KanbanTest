@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { Main } from '../../components';
+import { px } from '../../constants/Px/index';
+
+export const NotificationsPage = () => {
+  const dispatch = useDispatch();
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [show, setShow] = useState(false);
+  const [id, setId] = useState(null);
+  const [error, setError] = useState('');
+
+  const [finaceInfo, setFinaceInfo] = useState({
+    legal_form: '',
+    organization_name: '',
+    tax: '',
+    inn: '',
+    kpp: '',
+    bik: '',
+    payment_account: '',
+  });
+
+  const openPicker = (value) => {
+    setId(value);
+    if (value === 2 || value === 0) {
+      setShow(true);
+    }
+  };
+
+  const [type, setType] = useState({
+    legal_form: '',
+  });
+
+  const [tax, setTax] = useState({
+    tax: '',
+  });
+
+  const handleCloseAlert = () => {
+    setError(false);
+  };
+
+  return (
+    <Main title={`Финансы`} light>
+      <div className='flex'>
+        <div
+          style={{
+            width: px(51),
+            paddingTop: px(5),
+            paddingBottom: px(14),
+          }}
+          className='flex flex-col justify-between'
+        >      
+          <div>
+            <p style={{ fontSize: px(15), lineHeight: px(20) }}>09:20</p>
+          </div>
+          <div>sКнопка</div>
+        </div>
+        <div className='flex flex-1 bg-[#F7F9FC] rounded-[10px]'>
+          <p>
+            Поздравляю! Теперь я часть большого сообщества БРОНИРУЙ и ИГРАЙ. Вместе мы создаем
+            будущее. Как насчет ответить мне в этом чате
+          </p>
+        </div>
+      </div>
+    </Main>
+  );
+};

@@ -51,6 +51,7 @@ import { StatisticPage } from './StatisticPage';
 import { CashPage } from './CashPage';
 import { AboutPage } from './AboutPage';
 import { FeedbackPage } from './FeedbackPage';
+import { NotificationsPage } from './NotificationsPage';
 
 export const Router = () => (
   <StateProvider>
@@ -102,7 +103,7 @@ export const Router = () => (
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
       <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
-      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage/>} />
+      <Route path={routes.notifications} element={<NotificationsPage/>} />
       <Route path={routes.statistic} element={<StatisticPage/>} />
       <Route path={routes.cash} element={<CashPage/>} />
       <Route path={routes.about} element={<AboutPage/>} />

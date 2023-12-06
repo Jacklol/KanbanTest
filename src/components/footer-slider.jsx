@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -8,17 +8,17 @@ import { px } from '../constants/Px';
 import {  Pagination } from 'swiper/modules';
 
 export const FooterSlider = ({slides,cards,slidesPerView,gap,loop,pagination}) => {
-
-
+  const [activeIndex, setActiveIndex] = useState(0);
+console.log('activeIndex')
   return (
     <Swiper
       className={`swiper-wrapper ${cards ? 'pagination' : ''}`}
       slidesPerView={slidesPerView}
       spaceBetween={gap}
       loop={loop}
-      pagination={ pagination }
       modules={[Pagination]}
       pagination={pagination &&{ clickable:true}}
+      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
     >
       {cards
         ? slides.map((item) => (
