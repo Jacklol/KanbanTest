@@ -48,5 +48,7 @@ export const routes = {
   statistic:'/statistic',
   cash:'/cash',
   about:'/about',
-  feedback:'/feedback'
+  feedback:'/feedback',
+  objectCreateFeedback:'/object-create-feedback',
+  objectFeedback:'/object-feedback',
 };

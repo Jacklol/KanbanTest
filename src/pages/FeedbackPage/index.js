@@ -19,7 +19,6 @@ export const FeedbackPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const arr = Array(5).fill(null)
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -32,7 +31,7 @@ export const FeedbackPage = () => {
    <Main feedback title='Отзыв' fontSize={32} lineHeight={43} light navigatePatch='/about' >
 
      <div className='flex flex-row justify-center items-center' style={{marginTop:px(18),marginBottom:px(18),gap:px(10)}}>
-       {arr.map(()=>(         <FeedbackStar estimate={estimate} setEstimate={setEstimate} />
+       {[1,2,3,4,5]?.map((e)=>(         <FeedbackStar starId={e} selectedStar={estimate} setSelectedStar={setEstimate} />
        ))}
        </div>
      <textarea

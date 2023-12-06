@@ -16,7 +16,6 @@ export const FooterSlider = ({slides,cards,slidesPerView,gap,loop,pagination}) =
       slidesPerView={slidesPerView}
       spaceBetween={gap}
       loop={loop}
-      pagination={ pagination }
       modules={[Pagination]}
       pagination={pagination &&{ clickable:true}}
     >

@@ -51,6 +51,8 @@ import { StatisticPage } from './StatisticPage';
 import { CashPage } from './CashPage';
 import { AboutPage } from './AboutPage';
 import { FeedbackPage } from './FeedbackPage';
+import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 
 export const Router = () => (
   <StateProvider>
@@ -107,6 +109,8 @@ export const Router = () => (
       <Route path={routes.cash} element={<CashPage/>} />
       <Route path={routes.about} element={<AboutPage/>} />
       <Route path={routes.feedback} element={<FeedbackPage/>} />
+      <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage/>} />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage/>} />
     </Routes>
   </StateProvider>
 );

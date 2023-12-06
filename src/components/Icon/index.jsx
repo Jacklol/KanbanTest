@@ -108,6 +108,9 @@ import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-bord
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
+import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
+import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
+
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -217,6 +220,8 @@ const sprite = {
   [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
+  [TypesIcon.PLUSFORBUTTON]:plusForButton,
+  [TypesIcon.MINUSFORBUTTON]:minusForButton
 };
 
 export const Icon = (props) => {
