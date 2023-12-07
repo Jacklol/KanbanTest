@@ -4,15 +4,17 @@ import Card from './card';
 import { useDispatch, useSelector } from 'react-redux';
 import { getFavourites, addFavourites, deleteFavourites } from '../actions/favourites';
 import { favouritesSelector } from '../selectors/favourites';
+import { authSelector } from '../selectors/auth';
 
 export const FavouritesCards = () => {
   const dispatch = useDispatch();
   const cards = useSelector(favouritesSelector);
+  const auth = useSelector(authSelector);
 
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    dispatch(getFavourites());
+    if (auth) dispatch(getFavourites());
   }, []);
 
   /* useEffect(() => {

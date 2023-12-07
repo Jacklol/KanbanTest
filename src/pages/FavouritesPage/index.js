@@ -9,6 +9,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useSelector } from 'react-redux';
 import { favouritesSelector } from '../../selectors/favourites';
+import { authSelector } from '../../selectors/auth';
 
 export const FavouritesPage = () => {
   const navigate = useNavigate();
@@ -16,6 +17,7 @@ export const FavouritesPage = () => {
   const [scrollActive, setScrollActive] = useState(false);
   const prevScrollTop = useRef(0);
   const cards = useSelector(favouritesSelector);
+  const auth = useSelector(authSelector);
 
   const handleNavigateMap = () => {
     navigate('/map');
@@ -41,6 +43,10 @@ export const FavouritesPage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!auth) navigate('/login');
+  }, [])
 
   return (
     <>
