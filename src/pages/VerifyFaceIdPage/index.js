@@ -2,7 +2,8 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete, signupBiometric, signupChallenge } from '../../actions/auth';
+import { authCodeDelete, signupBiometric,  } from '../../actions/auth';
+import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
@@ -28,14 +29,14 @@ export const VerifyFaceIdPage = () => {
 
   const genKey = async () => {
     try {
-      let { payload } = await dispatch(signupChallenge(cbor.encode({})));
-
-      const parsedOptions = await cbor.decodeFirstSync(payload?.data);
-
+      let res= await signupChallenge(cbor.encode({}))
+      console.log('RES',res)
+      const parsedOptions = await cbor.decodeFirstSync(res?.data);
+      console.log('parsedOptions',parsedOptions)
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-
+      console.log('credential',credential)
       await dispatch(
         signupBiometric(
           cbor.encode({

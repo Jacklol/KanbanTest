@@ -2,7 +2,7 @@ import cbor from 'cbor';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { loginBiometric, loginChallenge, loginCode } from '../../actions/auth';
+import { loginBiometric, loginCode } from '../../actions/auth';
 import { HeaderColorBack } from '../../components';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
@@ -10,6 +10,7 @@ import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
+import { loginChallenge } from '../../api/auth';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -67,18 +68,22 @@ export const FaceIdPage = () => {
 
   const loginByKey = async (e) => {
     try {
-      let credentialRequestOptions = await dispatch(
+      let credentialRequestOptions = await 
         loginChallenge(
           cbor.encode({
             biometricToken: isBiometric,
           }),
-        ),
-      );
+        )
 
-      const parsedOptions = cbor.decodeFirstSync(credentialRequestOptions?.payload?.data);
+        console.log('credentialRequestOptions', credentialRequestOptions);
+    
+
+      const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
+      console.log('parsedOptions', parsedOptions);
       let credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
+      console.log('credential', credential);
       const { payload } = await dispatch(
         loginBiometric(
           cbor.encode({
