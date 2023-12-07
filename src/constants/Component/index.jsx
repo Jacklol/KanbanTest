@@ -389,9 +389,9 @@ export const settingsProfilePagePlaceholderOthers = [
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = [
-  'Номер телефона',
-  'Номер телефона',
-  'Номер телефона',
+  'Ссылка',
+  'Ссылка',
+  'Ссылка',
 ];
 
 export const timeDateSendingNotification = {
