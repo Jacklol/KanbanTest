@@ -5,21 +5,21 @@ import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon } from '../../components/Icon';
+import { addObjectFeedback } from '../../actions/event-review';
 
 export const ObjectCreateFeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
   const [estimate, setEstimate] = useState({
-    serviceEstimate: 0,
+    guaranteesEstimate: 0,
     cleaningEstimate: 0,
     silenceEstimate: 0,
-    guardEstimate: 0,
-    attendanceEstimate: 0,
+    rulesEstimate: 0,
+    paymentEstimate: 0,
   });
 
   const entriesEstimate = Object.entries(estimate);
-
 
   const commonEstimate = Math.round(
     entriesEstimate
@@ -31,10 +31,7 @@ export const ObjectCreateFeedbackPage = () => {
       }) / 5,
   );
 
-
-
-
-  const [feedback, setFeedback] = useState({goodFeedback:'',badFeedback:''});
+  const [feedback, setFeedback] = useState({ goodFeedback: '', badFeedback: '' });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -42,25 +39,29 @@ export const ObjectCreateFeedbackPage = () => {
 
   const arr = [1, 2, 3, 4, 5];
 
-  // const onSubmit = (e) => {
-  //   e.preventDefault();
-  //   try {
-  //     dispatch(addFeedback({ rating: estimate, text: feedback }));
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
-
-
+  const onSubmit = (e) => {
+    e.preventDefault();
+    try {
+      dispatch(addObjectFeedback({ guarantees: estimate.guaranteesEstimate,
+        cleanliness: estimate.cleaningEstimate,
+        silence:estimate.silenceEstimate,
+        rules:estimate.rulesEstimate,
+        payment:estimate.paymentEstimate,
+        positiveText:feedback.goodFeedback,
+        negativeText:feedback.badFeedback,
+        eventId:6}));
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const criterion = [
-    { id: 1, objectKey: 'serviceEstimate', title: 'Сервис' },
+    { id: 1, objectKey: 'guaranteesEstimate', title: 'Гарантии' },
     { id: 2, objectKey: 'cleaningEstimate', title: 'Чистота' },
     { id: 3, objectKey: 'silenceEstimate', title: 'Тишина' },
-    { id: 4, objectKey: 'guardEstimate', title: 'Охрана' },
-    { id: 5, objectKey: 'attendanceEstimate', title: 'Услуги' },
+    { id: 4, objectKey: 'rulesEstimate', title: 'Правила' },
+    { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
   ];
 
-  console.log(feedback);
 
   const feedbackButtonIcons = [
     {
@@ -79,7 +80,7 @@ export const ObjectCreateFeedbackPage = () => {
       viewBox: '0 0 16.5 1',
       title: 'Что вас огорчило?',
     },
-  ]
+  ];
   return (
     <Main
       feedback
@@ -122,12 +123,10 @@ export const ObjectCreateFeedbackPage = () => {
               style={{ gap: px(17), marginBottom: px(10), marginTop: px(20) }}
             >
               <div
-                className=' font-[100] flex justify-center items-center text-lg rounded-[50%] border-solid border-[1px] border-black '
+                className='  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black '
                 style={{
                   height: px(31),
                   width: px(31),
-                  fontSize: px(40),
-                  lineHeight: px(48),
                 }}
               >
                 <Icon
@@ -150,8 +149,12 @@ export const ObjectCreateFeedbackPage = () => {
                 paddingLeft: px(20),
               }}
               placeholder='Ваш отзыв...'
-              value={item.id===1?feedback.goodFeedback:feedback.badFeedback}
-              onChange={(e) => item.id===1?setFeedback({...feedback,goodFeedback:e.target.value}):setFeedback({...feedback,badFeedback:e.target.value})}
+              value={item.id === 1 ? feedback.goodFeedback : feedback.badFeedback}
+              onChange={(e) =>
+                item.id === 1
+                  ? setFeedback({ ...feedback, goodFeedback: e.target.value })
+                  : setFeedback({ ...feedback, badFeedback: e.target.value })
+              }
             />
           </>
         ))}
@@ -164,8 +167,8 @@ export const ObjectCreateFeedbackPage = () => {
         fontSize={24}
         lineHeight={32}
         height={60}
-        disabled={!(Object.values(estimate).every(num => num > 0))}
-        // onClick={onSubmit}
+        disabled={!Object.values(estimate).every((num) => num > 0)}
+         onClick={onSubmit}
       >
         Отправить
       </Button>

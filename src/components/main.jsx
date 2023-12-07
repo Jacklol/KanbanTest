@@ -63,7 +63,7 @@ export const Main = ({
           </div>
           <div
             style={{
-              padding: `${px(19)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: `${withBanner?px(10):px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&

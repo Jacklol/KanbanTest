@@ -1,41 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
-import { Banner, Button, FeedbackStar, Main } from '../../components';
+import { Banner, Button, FeedbackComponent, FeedbackStar, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { TypesIcon } from '../../types/TypesIcon';
-import { Icon } from '../../components/Icon';
-import user from '../../assets/images/jonnyDeph.jpg';
+
 
 export const ObjectFeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
-  const [estimate, setEstimate] = useState({
-    serviceEstimate: 0,
-    cleaningEstimate: 0,
-    silenceEstimate: 0,
-    guardEstimate: 0,
-    attendanceEstimate: 0,
-  });
-
-  const entriesEstimate = Object.entries(estimate);
-
-
-  const commonEstimate = Math.round(
-    entriesEstimate
-      ?.map(([key, value], index) => {
-        return value;
-      })
-      .reduce((pred, next) => {
-        return pred + next;
-      }) / 5,
-  );
 
 
 
 
-  const [feedback, setFeedback] = useState({goodFeedback:'',badFeedback:''});
+
+
+  const [seeAllFeedback,setSeeAllFeedback] = useState(false)
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -46,12 +26,48 @@ export const ObjectFeedbackPage = () => {
   // const onSubmit = (e) => {
   //   e.preventDefault();
   //   try {
-  //     dispatch(addFeedback({ rating: estimate, text: feedback }));
+  //     dispatch(addObjectFeedback({ rating: estimate, text: feedback }));
   //   } catch (error) {
   //     console.log(error);
   //   }
   // };
 
+ const feedback =  [
+    {
+      feedback: [
+        {
+          id:1,
+          badFeedback:
+            'Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не достаточно любезны…далее',
+          goodFeedback:
+            'Очень хорошая еда. Игра шикарная. Чисто. Персонал вежливый. Сервис отличный. Рекомендую всем…далее',
+        },
+      ],
+    },
+    {
+
+      feedback: [
+        {
+          id:2,
+          badFeedback:
+            'Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не достаточно любезны…далее',
+          goodFeedback:
+            'Очень хорошая еда. Игра шикарная. Чисто. Персонал вежливый. Сервис отличный. Рекомендую всем…далее',
+        },
+      ],
+    },
+    {
+      feedback: [
+        {
+          id:3,
+          badFeedback:
+            'Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не достаточно любезны…далее',
+          goodFeedback:
+            'Очень хорошая еда. Игра шикарная. Чисто. Персонал вежливый. Сервис отличный. Рекомендую всем…далее',
+        },
+      ],
+    },
+  ]
 
   const criterion = [
     { id: 1, objectKey: 'serviceEstimate', title: 'Сервис' },
@@ -62,6 +78,18 @@ export const ObjectFeedbackPage = () => {
   ];
 
   console.log(feedback);
+
+  const test = {
+    serviceEstimate: 1,
+    cleaningEstimate: 5,
+    silenceEstimate: 4,
+    guardEstimate: 3,
+    attendanceEstimate: 2,
+  }
+
+
+
+  const all = 2
 
   return (
     <Main
@@ -74,23 +102,23 @@ export const ObjectFeedbackPage = () => {
       withUserId
       withBanner
     >
-      <div className='flex flex-column' style={{ gap: px(10), marginTop: px(36) }}>
+      <div
+        className='flex flex-column '
+        style={{ gap: px(10), marginTop: px(36), marginBottom: px(20) }}
+      >
         {criterion.map((item) => (
           <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
             <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
               {item.title}
             </p>
-            <div
-              className='flex flex-row justify-center items-center'
-              style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
-            >
+            <div className='flex flex-row justify-center items-center' style={{ gap: px(10) }}>
               {arr.map((e) => (
                 <FeedbackStar
                   starId={e}
                   objectKey={item.objectKey}
-                  estimate={estimate}
-                  setEstimate={setEstimate}
-                  createObjectFeedback
+                  objectFeedback
+                  test={test}
+
                 />
               ))}
             </div>
@@ -98,104 +126,25 @@ export const ObjectFeedbackPage = () => {
         ))}
       </div>
 
-      <div className='flex flex-column '>
-        {[
-          {
-            id: 1,
-            iconType: TypesIcon.PLUSFORBUTTON,
-            iconWidth: px(16.971),
-            iconHeight: px(16.971),
-            viewBox: '0 0 16.971 16.971',
-            title: 'Что вам понравилось?',
-          },
-          {
-            id: 2,
-            iconType: TypesIcon.MINUSFORBUTTON,
-            iconWidth: px(16.5),
-            iconHeight: px(1),
-            viewBox: '0 0 16.5 1',
-            title: 'Что вас огорчило?',
-          },
-        ].map((item) => (
-          <>
-            <div
-              className='flex flex-row items-center'
-              style={{ gap: px(17), marginBottom: px(10), marginTop: px(20) }}
-            >
-              <div
-                className=' font-[100] flex justify-center items-center text-lg rounded-[50%] border-solid border-[1px] border-black '
-                style={{
-                  height: px(31),
-                  width: px(31),
-                  fontSize: px(40),
-                  lineHeight: px(48),
-                }}
-              >
-                <Icon
-                  type={item.iconType}
-                  viewBox={item.viewBox}
-                  width={item.iconWidth}
-                  height={item.iconHeight}
-                />
-              </div>
-              <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {item.title}
-              </p>
-            </div>
-            <div
-              className='flex flex-row'
-              style={{
-                paddingBottom: px(10),
-                gap: px(10),
-              }}
-            >
-              <img
-                className='rounded-[50%]'
-                src={user}
-                alt='user'
-                style={{
-                  height: px(60),
-                  width: px(60),
-                }}
-              />
-              <div>
-                <p
-                  className='font-normal'
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                >
-                  Григорий Отрепьев
-                </p>
-                <div className='flex flex-row'><p
-                  className='font-normal'
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                >
-                  09:03
-                </p>
-                  <p
-                    className='font-normal'
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                    }}
-                  >
-                   21 сентября
-                  </p>
-                </div>
-                <div></div>
-                <p>отзыв</p>
-                <p>спасибо за отзыв</p>
-              </div>
-            </div>
-          </>
-        ))}
+      <div style={{ marginBottom: px(10) }}>
+        {feedback.map((item) => {
+          return seeAllFeedback?
+         <FeedbackComponent feedback={item.feedback} all={all} countFeedback={feedback.length} />:
+           ( item?.feedback[0].id === 1  &&  <FeedbackComponent feedback={item.feedback} all={all} countFeedback={feedback.length} />)
+        })}
       </div>
 
+      {(feedback.length>1 && !seeAllFeedback)  && <Button
+        className='border-solid border-black border-[1px] m-auto '
+        marginTop={20}
+        fontSize={20}
+        lineHeight={26}
+        bgColor={'transparent'}
+        color={'#000'}
+        onClick={()=>setSeeAllFeedback(true)}
+      >
+        Посмотреть все
+      </Button>}
 
     </Main>
   );

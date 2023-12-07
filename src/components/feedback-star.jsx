@@ -11,6 +11,8 @@ export const FeedbackStar = ({
   starId,
   selectedStar,
   setSelectedStar,
+  objectFeedback,
+  test,
 }) => {
   const appEstimate = () => {
     if (starId === selectedStar) setSelectedStar((selectedStar) => selectedStar - 1);
@@ -32,9 +34,16 @@ export const FeedbackStar = ({
     ? 'FEEDBACKSTARFILL'
     : 'FEEDBACKSTARBORDER';
 
+  const objectFeedbackBgStar =
+    objectFeedback && (starId <= test[objectKey] ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
   return (
-    <div onClick={createObjectFeedback ? objectEstimate : appEstimate}>
-      <Icon type={TypesIcon[starBg]} width={px(31)} height={px(31)} viewBox={'0 0 31 31'} />
+    <div onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}>
+      <Icon
+        type={TypesIcon[objectFeedback ? objectFeedbackBgStar : starBg]}
+        width={px(31)}
+        height={px(31)}
+        viewBox={'0 0 31 31'}
+      />
     </div>
   );
 };
