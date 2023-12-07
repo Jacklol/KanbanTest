@@ -55,8 +55,8 @@ export const NotificationsPage = () => {
         setShowAdd={setShowAdd}
       />
       <main>
-        <FooterSlider gap={10} cards>
-          <SwiperSlide
+        <FooterSlider  slidesPerView={3} gap={10} cards>
+          {/* <SwiperSlide
             style={{
               width: px(64),
               height: px(38),
@@ -75,7 +75,7 @@ export const NotificationsPage = () => {
                 Все
               </p>
             </div>
-          </SwiperSlide>
+          </SwiperSlide> */}
           {cardTypesPageCardData.map((item, index) => (
             <SwiperSlide key={item?.id} className='swiper-slide'>
               <div
