@@ -50,4 +50,5 @@ export const routes = {
   about:'/about',
   feedback:'/feedback',
   notifications:'/notifications',
+  object:'/object',
 };
