@@ -5,6 +5,7 @@ import boomImage from '@assets/images/boom.png';
 import cocktailImage from '@assets/images/cocktail.png';
 import icecreamImage from '@assets/images/icecream.png';
 import hero from '@assets/images/hero.png';
+import game from '@assets/images/game.png';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -30,7 +31,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
 
-
 export const ObjectPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -48,6 +48,7 @@ export const ObjectPage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [tab, setTab] = useState('Описание');
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -61,13 +62,13 @@ export const ObjectPage = () => {
   };
 
   const dispatch = useDispatch();
-  const isSubscribed = useSelector(subscribeSelector)
+  const isSubscribed = useSelector(subscribeSelector);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    dispatch(addSubscription({ email: subscription }))
-    setIsChecked(isSubscribed)
+    dispatch(addSubscription({ email: subscription }));
+    setIsChecked(isSubscribed);
     // fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
     //   .then((response) => {
     //     if (response.status === 409) {
@@ -143,8 +144,6 @@ export const ObjectPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
- 
-
   return (
     <>
       <div className='global-container'>
@@ -160,27 +159,132 @@ export const ObjectPage = () => {
           setShowAdd={setShowAdd}
         />
         <main>
-          <div className='relative'>
-            <div className="h-[183px]">
-              <img src={hero} alt='heroImage' className='object-contain'/>
+          <div className='relative mb-[65px]'>
+            <div className='h-[183px]'>
+              <img src={hero} alt='heroImage' className='object-contain' />
             </div>
-            <div className='absolute bottom-[-65px] left-[95px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'>
-
+            <div className='absolute bottom-[-65px] left-[95px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'></div>
+          </div>
+          <p className='text-center text-[20px] leading-[26px] font-normal'>Cколково гольф клуб</p>
+          <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
+            <span>Россия</span>
+            <span>/</span>
+            <span>Московская область</span>
+          </p>
+          <div className='flex justify-center mb-[20px] text-[20px] leading-[26px] font-normal text-[#39CA1C]'>
+            <div></div>
+            <p className='mr-[10px]'>10</p>
+            <p>Отзывов</p>
+          </div>
+          <div>
+            <div
+              className='container scroll-tabs flex items-center justify-start gap-[10px] overflow-x-auto'
+              style={{ scrollbarWidth: 'none' }}
+            >
+              <button
+                onClick={() => setTab('Описание')}
+                type='button'
+                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+              >
+                Описание
+              </button>
+              <button
+                onClick={() => setTab('Предложения')}
+                type='button'
+                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+              >
+                Предложения
+              </button>
+              <button
+                type='button'
+                onClick={() => setTab('Галерея')}
+                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+              >
+                Галерея
+              </button>
+              <button
+                type='button'
+                onClick={() => setTab('Новости')}
+                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+              >
+                Новости
+              </button>
+              <button
+                type='button'
+                onClick={() => setTab('Условия и правила')}
+                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px] w-[213px]`}
+                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+              >
+                Условия&nbsp;и&nbsp;правила
+              </button>
+            </div>
+            <div>
+              {tab === 'Описание' && (
+                <div className='container'>
+                  <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
+                  <p className=' mb-[20px] text-[20px] leading-[26px]'>
+                    Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не
+                    достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот раз.
+                    При заселении были не достаточно любезны…д. Долго происходил заезд. Не так
+                    вкусно готовили в этот раз. При заселении были не достаточно любезны…д
+                  </p>
+                </div>
+              )}
+              {(tab === 'Описание' || tab === 'Предложения') && (
+                <div className='container'>
+                  <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
+                  <div className='grid grid-cols-2 gap-[8px] mb-[20px]'>
+                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                      <div>
+                        <img src={game} alt='Игра' className='w-full h-[110px]' />
+                      </div>
+                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        Игра
+                      </p>
+                    </div>
+                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                      <div>
+                        <img src={game} alt='Игра' className='w-full h-[110px]' />
+                      </div>
+                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        Отдых
+                      </p>
+                    </div>
+                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                      <div>
+                        <img src={game} alt='Игра' className='w-full h-[110px]' />
+                      </div>
+                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        Услуги
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {(tab === 'Описание' || tab === 'Галерея') && (
+                <div>
+                  <p className='mb-[9px] text-[32px] leading-[43px]'>Галерея</p>
+                  <Slider
+                    images={[
+                      { type: 'image', src: sliderImage1 },
+                      { type: 'image', src: sliderImage2 },
+                      { type: 'image', src: sliderImage3 },
+                      { type: 'image', src: sliderImage4 },
+                      { type: 'youtube', src: '/video-example.mp4' },
+                      { type: 'image', src: sliderImage5 },
+                    ]}
+                    setShowSearch={setShowSearch}
+                  />
+                </div>
+              )}
             </div>
           </div>
-          <Slider
-            images={[
-              { type: 'image', src: sliderImage1 },
-              { type: 'image', src: sliderImage2 },
-              { type: 'image', src: sliderImage3 },
-              { type: 'image', src: sliderImage4 },
-              { type: 'youtube', src: '/video-example.mp4' },
-              { type: 'image', src: sliderImage5 },
-            ]}
-            setShowSearch={setShowSearch}
-          />
 
-          <section>
+          {/* <section>
             <div className='container'>
               <h1
                 style={{
@@ -224,8 +328,7 @@ export const ObjectPage = () => {
                 style={{
                   marginBottom: px(10),
                   marginRight: px(0),
-                  marginLeft:px(-5)
-
+                  marginLeft: px(-5),
                 }}
                 className='row '
               >
@@ -247,7 +350,6 @@ export const ObjectPage = () => {
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
-
             }}
             className='bg-green '
           >
@@ -271,16 +373,10 @@ export const ObjectPage = () => {
                   className='m-auto whitespace-nowrap'
                   style={{
                     marginTop: px(2),
-                    width:px(156),
+                    width: px(156),
                   }}
                 >
-                  <Button
-
-                    onClick={() => setShowAllEventsCards(true)}
-
-                  >
-                    Показать все
-                  </Button>
+                  <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
                 </div>
               )}
             </div>
@@ -296,16 +392,15 @@ export const ObjectPage = () => {
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
-
             }}
             className='bg-green'
           >
-            <div className='container ' >
+            <div className='container '>
               <p
                 style={{
                   marginBottom: px(10),
-                  fontSize:px(20),
-                  lineHeight:px(25)
+                  fontSize: px(20),
+                  lineHeight: px(25),
                 }}
                 className='text-center font-normal'
               >
@@ -315,10 +410,13 @@ export const ObjectPage = () => {
                   рассылку
                 </strong>
               </p>
-              <p className='text-center font-light' style={{
-                fontSize:px(20),
-                lineHeight:px(25)
-              }}>
+              <p
+                className='text-center font-light'
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(25),
+                }}
+              >
                 Следите за последними новостями о компаниях и продуктах из мира гольфа
                 <br />и получите скидку 15%
               </p>
@@ -345,17 +443,20 @@ export const ObjectPage = () => {
                   link='политики конфиденциальности'
                   subLabel=' и даю согласие на обработку персональных данных'
                 />
-                <div className='m-auto' style={{
-                  width:px(183),
-                }}>
+                <div
+                  className='m-auto'
+                  style={{
+                    width: px(183),
+                  }}
+                >
                   <Button
                     marginTop={20}
                     bgColorHover={'#0a84fe'}
                     type='submit'
-                     disabled={!isChecked || !isValidEmail || !subscription}
+                    disabled={!isChecked || !isValidEmail || !subscription}
                     className='flex flex-row '
                     style={{
-                      gap:px(9.6)
+                      gap: px(9.6),
                     }}
                   >
                     <Icon
@@ -364,19 +465,18 @@ export const ObjectPage = () => {
                       height={px(12.929)}
                       viewBox={'0 0 19.393 12.929'}
                     />
-                  Подписаться
+                    Подписаться
                   </Button>
                 </div>
-
               </form>
             </div>
           </section>
           <section className='home__ad home__ad--3 ip-0'>
             <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-          </section>
+          </section> */}
         </main>
-        <Footer />
-        <ScrollUpToTopArrow
+        {/* <Footer /> */}
+        {/* <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
         />
@@ -401,7 +501,7 @@ export const ObjectPage = () => {
               </div>
             </div>
           </DraggableModal>
-        )}
+        )} */}
       </div>
     </>
   );
