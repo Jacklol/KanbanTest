@@ -36,9 +36,11 @@ const valuesEntries = Object.entries(valuesObj)
           return (
             <div  onClick={onClick?()=>{
                 onClick(index)
-              }:()=>{}}>
-            <StyledInput
+              }:()=>{}}
               key={key}
+              >
+            <StyledInput
+       
               phoneInput={key==='phone'}
               title={titles ? titles[index] : null}
               navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
