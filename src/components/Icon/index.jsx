@@ -228,7 +228,7 @@ const sprite = {
   [TypesIcon.PLUSFORBUTTON]:plusForButton,
   [TypesIcon.MINUSFORBUTTON]:minusForButton,
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
-  [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill
+  [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
   [TypesIcon.INFO]:info,
 };
 
