@@ -108,6 +108,7 @@ export const AddCardPage = () => {
               placeholder={addCardPageOptions[0]?.placeholder}
               textOpacity={50}
               placeholderOpacity={50}
+
             />
           </div>
         )}
@@ -130,6 +131,7 @@ export const AddCardPage = () => {
                   placeholder={item?.placeholder}
                   textOpacity={50}
                   placeholderOpacity={50}
+                  bigTitle={item?.id===2}
                 />
               </div>
             ),

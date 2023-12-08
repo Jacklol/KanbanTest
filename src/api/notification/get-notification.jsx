@@ -1,9 +1,10 @@
 import { request } from '@/helpers/api/request';
 
-export const getHistory = async () => {
+export const getNotification = async (data) => {
   const response = await request({
-    url: `history`,
+    url: `notification/test-select`,
     method: 'GET',
+    data
   });
 
   return response;

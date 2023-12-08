@@ -18,7 +18,7 @@ export const MobilePage = () => {
   }, [pathname]);
 
   return (
-    <Main title='Мобильная версия' light>
+    <Main title='Мобильная версия' light navigatePatch={'/user-profile'}>
       <div
         style={{
           paddingTop: `${px(22)}`,
@@ -31,7 +31,7 @@ export const MobilePage = () => {
               paddingBottom: item.paddingBottom,
             }}
             key={item.id}
-            onClick={item.id == 1 ? () => navigeRoute(item?.link) : null}
+            onClick={()=>navigeRoute(item?.link)}
           >
             {item?.iconName && (
               <div

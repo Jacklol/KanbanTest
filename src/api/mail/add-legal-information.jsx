@@ -1,8 +1,8 @@
 import { request } from '@/helpers/api/request';
 
-export const addHistory = async (data) => {
+export const addLegalInformation = async (data) => {
   const response = await request({
-    url: `history`,
+    url: `mail/legal-information`,
     method: 'POST',
     data
   });

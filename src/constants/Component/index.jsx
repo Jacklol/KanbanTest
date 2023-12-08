@@ -35,10 +35,10 @@ export const changeCodePageConstant = [
 export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const appealsPage = [
-  { id: 1, title: 'Финансовый отдел' },
-  { id: 2, title: 'Отдел бронирования' },
-  { id: 3, title: 'Отдел претензий' },
-  { id: 4, title: 'Как улучшить' },
+  { id: 1, title: 'Финансовый отдел', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 2, title: 'Отдел бронирования', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 3, title: 'Отдел претензий', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 4, title: 'Как улучшить', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
 ];
 
 export const addCardPageOptions = [
@@ -154,7 +154,7 @@ export const mobilePageLinks = [
     width: 24.78,
     height: 29.05,
     viewBox: '0 0 26.128 30.074',
-    link: 'privacy',
+    link: './privacy',
     paddingBottom: px(18),
   },
   {
@@ -164,7 +164,7 @@ export const mobilePageLinks = [
     width: 27.15,
     height: 27.15,
     viewBox: '0 0 27.145 27.145',
-    link: 'verify-face-id',
+    link: './statistic',
     paddingBottom: px(42.4),
   },
   {
@@ -174,7 +174,7 @@ export const mobilePageLinks = [
     width: 27.19,
     height: 28.08,
     viewBox: '0 0 27.194 28.078',
-    link: 'notification',
+    link: './cash',
     paddingBottom: px(41.9),
   },
   {
@@ -184,7 +184,7 @@ export const mobilePageLinks = [
     width: 25.84,
     height: 23.22,
     viewBox: '0 0 25.843 23.218',
-    link: 'settings-profile',
+    link: './about',
     paddingBottom: px(0),
   },
 ];
@@ -396,7 +396,11 @@ export const settingsProfilePagePlaceholderOthers = [
 
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
-export const settingsProfilePagePlaceholderNetwork = ['Ссылка', 'Ссылка', 'Ссылка'];
+export const settingsProfilePagePlaceholderNetwork = [
+  'Номер телефона',
+  'Номер телефона',
+  'Номер телефона',
+];
 
 export const timeDateSendingNotification = {
   hour: [
@@ -877,7 +881,7 @@ export const cardTypesPageCardData = [
     cardType: 'Classic',
   },
   {
-    id: 3,
+    id: 2,
     bgColor: 'transparent',
     textColor: '#000',
     percent: '15',
@@ -895,60 +899,7 @@ export const cardTypesPageCardData = [
     cardType: '',
   },
 
-  {
-    id: 1,
-    bgImg: landRover,
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: 'Classic',
-  },
-  {
-    id: 3,
-    bgColor: 'transparent',
-    textColor: '#000',
-    percent: '15',
-    ownerName: '',
-    cardNumber: '',
-    cardType: 'Льготник',
-  },
-  {
-    id: 3,
-    bgColor: 'red',
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: '',
-  },
-  {
-    id: 1,
-    bgImg: landRover,
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: 'Classic',
-  },
-  {
-    id: 3,
-    bgColor: 'transparent',
-    textColor: '#000',
-    percent: '15',
-    ownerName: '',
-    cardNumber: '',
-    cardType: 'Льготник',
-  },
-  {
-    id: 3,
-    bgColor: 'red',
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: '',
-  },
+ 
 ];
 export const addLoyalCardPageLabels = [
   { id: 1, label: 'Имя карты', value: 'Classic', isDropdownIcon: false },
@@ -1031,7 +982,34 @@ export const pickerTitleAddLoyalCardPage = [
 ];
 
 export const settingsProfile = [
-  { id: 1, social: 'whatsappLink' },
+  { id: 1, social: 'whatsupLink' },
   { id: 2, social: 'telegramLink' },
   { id: 3, social: 'viberLink' },
 ];
+
+export const financePlaceholder = [
+  'ОПФ',
+  'Наименование',
+  'Налоговый режим',
+  'ИНН',
+  'КПП (при наличии)',
+  'БИК',
+  'Р/с',
+];
+
+export const financePlaceholderInfo = [
+  'ООО, ИП, АО, ...',
+  'Название, ФИО',
+  'Выбрать',
+  'ХХХХХХХХХХ',
+  'ХХХХХХХХХХ',
+  'ХХХХХХХХХХ',
+  'Номер счета',
+];
+export const organization = {
+  legal_form: ['НПД', 'ИП', 'ООО', 'АО', 'Физическое лицо', 'Самозанятый'],
+};
+
+export const nalog = {
+  tax: ['НПД', 'УСН', 'УСХН', 'ПСН'],
+};

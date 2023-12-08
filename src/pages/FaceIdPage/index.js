@@ -1,22 +1,18 @@
+import cbor from 'cbor';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { loginBiometric, loginCode } from '../../actions/auth';
+import { loginBiometric, loginChallenge, loginCode } from '../../actions/auth';
+import { HeaderColorBack } from '../../components';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
-import cbor from 'cbor';
-import axios from 'axios';
-import { HeaderColorBack } from '../../components';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
-  const axiosInstance = axios.create({
-    withCredentials: true,
-  });
 
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -60,41 +56,30 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
-          console.log('payload?.status ', payload);
+
           payload?.status === 201 ? navigate('/user-profile') : setError(true);
         }
 
         fetchData();
-      } catch (error) {
-        console.log('errror');
-      }
+      } catch (error) {}
     }
   }, [code, dispatch]);
 
   const loginByKey = async (e) => {
     try {
-      const credentialRequestOptions = await axiosInstance.post(
-        'http://localhost:3001/api/auth/login/challenge',
-        cbor.encode({
-          biometricToken: isBiometric,
-        }),
-        {
-          headers: {
-            'content-type': 'application/cbor',
-            Accept: 'application/cbor',
-          },
-          responseType: 'arraybuffer',
-        },
-        {
-          biometricToken: isBiometric,
-        },
+      let credentialRequestOptions = await dispatch(
+        loginChallenge(
+          cbor.encode({
+            biometricToken: isBiometric,
+          }),
+        ),
       );
-      console.log(credentialRequestOptions);
-      const parsedOptions = cbor.decodeFirstSync(credentialRequestOptions.data);
+
+      const parsedOptions = cbor.decodeFirstSync(credentialRequestOptions?.payload?.data);
       let credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
-      await dispatch(
+      const { payload } = await dispatch(
         loginBiometric(
           cbor.encode({
             biometricToken: isBiometric,
@@ -109,6 +94,7 @@ export const FaceIdPage = () => {
           }),
         ),
       );
+      payload?.status === 201 && navigate('/user-profile');
     } catch (error) {}
   };
 
@@ -119,137 +105,137 @@ export const FaceIdPage = () => {
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
-          <HeaderColorBack onClick={handleClose}/>
-          <div
+        <HeaderColorBack onClick={handleClose} />
+        <div
+          style={{
+            padding: `${px(0)}  ${px(15)}`,
+          }}
+        >
+          <p
             style={{
-              padding: `${px(0)}  ${px(15)}`,
+              fontSize: `${px(32)}`,
+              lineHeight: ` ${px(43)}`,
+              paddingTop: `${px(20)}`,
+            }}
+            className='font-light text-[#000000] text-center'
+          >
+            {greeting}
+          </p>
+
+          <div
+            className='flex flex-row justify-center'
+            style={{
+              gap: `${px(19.2)}`,
+              paddingTop: `${px(16)}`,
+              paddingBottom: `${px(23.5)}`,
             }}
           >
-            <p
-              style={{
-                fontSize: `${px(32)}`,
-                lineHeight: ` ${px(43)}`,
-                paddingTop: `${px(20)}`,
-              }}
-              className='font-light text-[#000000] text-center'
-            >
-              {greeting}
-            </p>
-
-            <div
-              className='flex flex-row justify-center'
-              style={{
-                gap: `${px(19.2)}`,
-                paddingTop: `${px(16)}`,
-                paddingBottom: `${px(23.5)}`,
-              }}
-            >
-              {[0, 1, 2, 3].map((index) => {
-                return <FaceIdDot key={index} error={error} code={code} index={index} />;
-              })}
-            </div>
-
-            <div
-              className='grid justify-items-center'
-              style={{
-                gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
-                gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
-
-                padding: `0 ${px(43)} 0 ${px(46)}`,
-                rowGap: `${px(9)}`,
-                columnGap: ` ${px(64)}`,
-              }}
-            >
-              {faceIdPageConstant.map((item) =>
-                10 > item.id && item.id !== '0' ? (
-                  <div
-                    className='font-normal flex flex-row justify-stretch '
-                    style={{
-                      fontSize: `${px(42)}`,
-                      lineHeight: `${px(55)}`,
-                      padding: 0,
-                    }}
-                    key={item?.id}
-                    onClick={() => {
-                      !item?.isText && !item?.isIcon && handleChangeCode(item?.value);
-                    }}
-                  >
-                    {item.value}
-                  </div>
-                ) : (
-                  <div>
-                    {item?.isText ? (
-                      <div
-                        onClick={() => {
-                          navigate('/login');
-                        }}
-                        className='flex flex-column'
-                        style={{
-                          height: `${px(70)}`,
-                          width: `${px(56)}`,
-                        }}
-                      >
-                        {item.value.split(' ').map((item) => {
-                          return (
-                            <p
-                              className='text-[#000000] opacity-30 text-center'
-                              style={{
-                                fontSize: `${px(20)}`,
-                                lineHeight: `${px(22)}`,
-                              }}
-                            >
-                              {item}
-                            </p>
-                          );
-                        })}
-                      </div>
-                    ) : item?.isIcon && code?.length === 0 ? (
-                      <Icon
-                        type={`${TypesIcon[item.value]}`}
-                        viewBox='0 0 40 40'
-                        width={px(43)}
-                        height={px(43)}
-                        style={{
-                          marginTop: `${px(16)}`,
-                        }}
-                        onClick={(e) => loginByKey(e)}
-                      />
-                    ) : item?.isIcon && code?.length !== 0 ? (
-                      <Icon
-                        type={TypesIcon.DELETECODE}
-                        viewBox='0 0 40 40'
-                        width={px(41)}
-                        height={px(41)}
-                        style={{
-                          marginTop: `${px(17)}`,
-                        }}
-                        onClick={() => {
-                          setCode(code.slice(0, -1));
-                          setError(false);
-                        }}
-                      />
-                    ) : (
-                      <div
-                        style={{
-                          fontSize: `${px(42)}`,
-                          lineHeight: `${px(55)}`,
-                          paddingTop: `${px(8.5)}`,
-                          paddingLeft: `${px(50)}`,
-                          paddingRight: `${px(50)}`,
-                          fontWeight: 400,
-                        }}
-                        onClick={() => {
-                          item?.id === '0' && handleChangeCode(item?.value);
-                        }}
-                      >
-                        {item.value}
-                      </div>
-                    )}
-                  </div>
-                ),
-              )}
-            </div>
+            {[0, 1, 2, 3].map((index) => {
+              return <FaceIdDot key={index} error={error} code={code} index={index} />;
+            })}
           </div>
+
+          <div
+            className='grid justify-items-center'
+            style={{
+              gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
+              gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
+
+              padding: `0 ${px(43)} 0 ${px(46)}`,
+              rowGap: `${px(9)}`,
+              columnGap: ` ${px(64)}`,
+            }}
+          >
+            {faceIdPageConstant.map((item) =>
+              10 > item.id && item.id !== '0' ? (
+                <div
+                  className='font-normal flex flex-row justify-stretch '
+                  style={{
+                    fontSize: `${px(42)}`,
+                    lineHeight: `${px(55)}`,
+                    padding: 0,
+                  }}
+                  key={item?.id}
+                  onClick={() => {
+                    !item?.isText && !item?.isIcon && handleChangeCode(item?.value);
+                  }}
+                >
+                  {item.value}
+                </div>
+              ) : (
+                <div>
+                  {item?.isText ? (
+                    <div
+                      onClick={() => {
+                        navigate('/login');
+                      }}
+                      className='flex flex-column'
+                      style={{
+                        height: `${px(70)}`,
+                        width: `${px(56)}`,
+                      }}
+                    >
+                      {item.value.split(' ').map((item) => {
+                        return (
+                          <p
+                            className='text-[#000000] opacity-30 text-center'
+                            style={{
+                              fontSize: `${px(20)}`,
+                              lineHeight: `${px(22)}`,
+                            }}
+                          >
+                            {item}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  ) : item?.isIcon && code?.length === 0 ? (
+                    <Icon
+                      type={`${TypesIcon[item.value]}`}
+                      viewBox='0 0 40 40'
+                      width={px(43)}
+                      height={px(43)}
+                      style={{
+                        marginTop: `${px(16)}`,
+                      }}
+                      onClick={(e) => loginByKey(e)}
+                    />
+                  ) : item?.isIcon && code?.length !== 0 ? (
+                    <Icon
+                      type={TypesIcon.DELETECODE}
+                      viewBox='0 0 40 40'
+                      width={px(41)}
+                      height={px(41)}
+                      style={{
+                        marginTop: `${px(17)}`,
+                      }}
+                      onClick={() => {
+                        setCode(code.slice(0, -1));
+                        setError(false);
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        fontSize: `${px(42)}`,
+                        lineHeight: `${px(55)}`,
+                        paddingTop: `${px(8.5)}`,
+                        paddingLeft: `${px(50)}`,
+                        paddingRight: `${px(50)}`,
+                        fontWeight: 400,
+                      }}
+                      onClick={() => {
+                        item?.id === '0' && handleChangeCode(item?.value);
+                      }}
+                    >
+                      {item.value}
+                    </div>
+                  )}
+                </div>
+              ),
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

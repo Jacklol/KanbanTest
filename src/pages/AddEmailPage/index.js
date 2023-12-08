@@ -3,6 +3,7 @@ import { Button, Input, Registration } from '../../components';
 import { regexEmail } from './../../constants/Component/index';
 import { useDispatch } from 'react-redux';
 import { emailEnd, emailStart } from '../../actions/profile';
+import { px } from '../../constants/Px';
 
 export const AddEmailPage = () => {
   const dispatch = useDispatch();
@@ -47,11 +48,15 @@ export const AddEmailPage = () => {
       <form onSubmit={onSubmit}>
         <div className='reg'>
           <Input
-            placeholder='Введите e-mail'
-            className={`${!isValidEmail && 'error'}`}
+            placeholder='Электронная почта'
+            className={`${!isValidEmail && 'error'} font-normal`}
             onChange={(e) => handleChangeEmail(e.target.value)}
             value={email}
             disabled={isCode}
+            style={{
+              fontSize:px(22),
+              lineHeight:px(29)
+            }}
           />
         </div>
 
@@ -67,18 +72,28 @@ export const AddEmailPage = () => {
               value={code}
               pattern='\d{4}'
               required
+
             />
           </div>
         )}
+        {isCode && <p className='font-normal' style={{
+          fontSize:px(15),
+          lineHeight:px(20),
+          marginTop:px(10),
+          marginBottom:px(20),
+          paddingLeft:px(18)
+        }}>Введите код из 4-х цифр,<br/> отправленный вам на почту</p>}
 
         <Button
           type='submit'
           className='border-solid border-[#dddddd] border-[1px] w-full '
           borderRadius={0}
           height={60}
+          fontSize={24}
+          lineHeight={32}
           disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
         >
-          Зарегистрироваться
+          {isCode?'Подтвердить':'Зарегистрировать'}
         </Button>
       </form>
     </Registration>

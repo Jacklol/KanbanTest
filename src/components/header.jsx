@@ -8,20 +8,33 @@ import { refresh } from '../actions/auth/thunks/refresh';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { px } from '../constants/Px';
+import { profileSelector } from '../selectors/profile';
+import { getProfile } from '../actions/profile';
+
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, firstLetter }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
+  const profile = useSelector(profileSelector);
+
   const isBiometric = useSelector(isBiometricSelector);
 
   const isCode = useSelector(isCodeSelector);
+  
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   useEffect(() => {
     dispatch(refresh());
   }, []);
+
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
 
 
   return (
@@ -114,7 +127,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               className='navbar-item__link'
               to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {firstLetter ? (
+              {profile?.id ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className='border-solid border-black rounded-[50%] border-opacity-50 border-[1px] flex items-center justify-center'
@@ -123,7 +136,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                     className='font-light text-black'
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {firstLetter}
+                    {profile?.name?.charAt(0)?.toUpperCase()}
                   </p>
                 </div>
               ) : (

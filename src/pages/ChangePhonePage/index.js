@@ -29,7 +29,6 @@ export const ChangePhonePage = () => {
           phone: phone,
         }),
       );
-      console.log('payload', payload);
       payload?.status === 200 && navigate('/verify-face-id');
     } catch (error) {}
   };
