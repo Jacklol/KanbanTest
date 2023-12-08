@@ -188,6 +188,7 @@ export const FinanceMainPage = () => {
             className='flex flex-col'
           >
             <SettingProfileInfo
+            isBorder={true}
               setValues={setFinaceInfo}
               placeholders={financePlaceholderInfo}
               titles={financePlaceholder}
