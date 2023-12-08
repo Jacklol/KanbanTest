@@ -7,13 +7,21 @@ export const getFormatDate = (dateStr, isHours) => {
     const year = date?.getFullYear()?.toString();
     const hours = date?.getHours()?.toString()?.padStart(2, '0');
     const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
-    if(!isHours){
+    if (!isHours) {
       return `${day}.${month}.${year} ${hours}:${minutes}`;
-    }else{
+    } else {
       return `${day}.${month}.${year}`;
     }
-
   } else {
     return;
   }
+};
+
+export const getFormatDateHours = (dateStr) => {
+  const date = new Date(dateStr);
+
+  const hours = date?.getHours()?.toString()?.padStart(2, '0');
+  const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
+
+  return `${hours}:${minutes}`;
 };

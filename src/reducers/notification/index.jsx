@@ -10,5 +10,7 @@ export const notification = createReducer({}, (builder) => {
       id: index+1,
       name: item.eventName,
     })),
+    offers: payload?.data?.all?.filter((item)=> item?.notificationType !== 'DEFAULT') || [],
+    
   }));
 });

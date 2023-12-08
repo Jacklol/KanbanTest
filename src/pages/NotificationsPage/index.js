@@ -10,7 +10,10 @@ import {
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
+  offersSelector,
 } from '../../selectors/notification';
+import user from '../../assets/images/jonnyDeph.jpg';
+import { getFormatDateHours } from '../../constants/Function';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -20,19 +23,18 @@ export const NotificationsPage = () => {
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
   const eventName = useSelector(eventNameSelector);
-
-  
+  const offers = useSelector(offersSelector);
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
   const [eventId, setEventId] = useState(0);
-  console.log('events');
-  console.log(eventId);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
 
   const handleChangeId = (id) => {
     setId(id);
+    setEventId(0);
   };
 
   const handleChangeEventId = (eventId) => {
@@ -45,11 +47,21 @@ export const NotificationsPage = () => {
 
   useEffect(() => {
     dispatch(getNotification());
-    // dispatch(addNotification());
-    // dispatch(addNotificationEvent());
+    if (data?.length < 50) {
+      dispatch(addNotification());
+      dispatch(addNotificationEvent());
+    }
   }, []);
 
-  
+  useEffect(() => {
+    if (id === 1) {
+      if (events?.length) {
+        eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications);
+      }
+    } else {
+      setData(offers);
+    }
+  }, [eventId, events, id, notification, offers]);
 
   return (
     <div className='global-container'>
@@ -68,12 +80,13 @@ export const NotificationsPage = () => {
       />
       <main
         style={{
-          padding: `${px(11)} ${px(0)} ${px(60)} ${px(15)}`,
+          padding: `${px(11)} ${px(0)} ${px(60)} ${px(0)}`,
         }}
       >
         <div
           style={{
             gap: px(10),
+            paddingLeft: px(15),
           }}
           className='flex '
         >
@@ -107,6 +120,7 @@ export const NotificationsPage = () => {
           style={{
             paddingTop: px(20),
             paddingBottom: px(22),
+            paddingLeft: px(15),
           }}
           ref={paymentMethodsRef}
         >
@@ -123,7 +137,8 @@ export const NotificationsPage = () => {
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
-
+                  color: eventId === 0 && '#FFFFFF',
+                  background: eventId === 0 && '#000000',
                   borderRadius: px(50),
                   height: px(38),
                   paddingLeft: px(15),
@@ -139,6 +154,9 @@ export const NotificationsPage = () => {
                 style={{
                   width: px(153),
                   height: px(38),
+                  color: eventId === item?.id && '#FFFFFF',
+                  background: eventId === item?.id && '#000000',
+                  borderRadius: px(50),
                 }}
                 onClick={() => handleChangeEventId(item?.id)}
               >
@@ -159,12 +177,19 @@ export const NotificationsPage = () => {
             ))}
           </FooterSlider>
         </div>
-        {eventId === 0
-          &&notification?.map((item) => (
+        <div
+          style={{
+            gap: px(10),
+          }}
+          className='flex flex-col'
+        >
+          {!!data?.length ? (
+            data?.map((item) => (
               <div
                 key={item?.id}
                 style={{
                   paddingRight: px(15),
+                  paddingLeft: px(15),
                 }}
                 className='flex'
               >
@@ -177,7 +202,15 @@ export const NotificationsPage = () => {
                   className='flex flex-col justify-between'
                 >
                   <div>
-                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>09:20</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        color: item?.isRead ? '#000000' : '#FF0A0A',
+                      }}
+                    >
+                      {getFormatDateHours(item?.createdAt)}
+                    </p>
                   </div>
                   <img
                     alt='avatar'
@@ -186,7 +219,7 @@ export const NotificationsPage = () => {
                       height: px(40),
                       borderRadius: px(40),
                     }}
-                    // src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                    src={user}
                   />
                 </div>
                 <div
@@ -198,7 +231,21 @@ export const NotificationsPage = () => {
                   <p>{item?.content}</p>
                 </div>
               </div>
-            ))}
+            ))
+          ) : (
+            <div>
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className='font-normal opacity-50 whitespace-pre-wrap text-center'
+              >
+                {`По вашему запросу ничего\nне найдено`}
+              </p>
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );
