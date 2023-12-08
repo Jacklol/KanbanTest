@@ -105,7 +105,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           </Map>
         </YMaps>
         {selectedCard && (
-          <div className='fixed   top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 transform flex'>
+          <div className='fixed   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform flex'>
             <div>
               <RoundedButton
                 bgColor='#FF0A0A'

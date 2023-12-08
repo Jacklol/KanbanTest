@@ -5,7 +5,7 @@ import { getNotification } from '../../actions/notification/thunks/get-notificat
 export const notification = createReducer({}, (builder) => {
   builder.addCase(getNotification.fulfilled, (state, { payload }) => ({
     ...state,
-    notification: payload?.data ,
-
+    notification: payload?.data?.all,
+    events: payload?.data?.events,
   }));
 });

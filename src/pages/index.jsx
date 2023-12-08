@@ -1,58 +1,58 @@
 import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { AboutPage } from './AboutPage';
+import { AccountControl } from './AccountControlPage';
+import { AddCardPage } from './AddCardPage';
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
+import { AddLoyalCardPage } from './AddLoyalCardPage';
 import { AppealsPage } from './AppealsPage';
+import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { BlockedPage } from './BlockedPage';
+import { CardsTypesPage } from './CardsTypesPage';
+import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
+import { ClubCardsPage } from './ClubCardsPage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
+import { DeleteAccountPage } from './DeleteAccountPage';
 import { FaceIdPage } from './FaceIdPage';
 import { FavouritesPage } from './FavouritesPage';
+import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
+import { FinanceMainPage } from './FinanceMainPage';
 import { History } from './History';
+import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
 import { ItemFilterPage } from './ItemFilterPage';
 import { LoginPage } from './LoginPage';
 import { MapPage } from './MapPage';
+import { MobilePage } from './MobilePage';
 import { Notification } from './Notification';
 import { NotificationDevices } from './Notification-devices';
 import { NotificationDevicesList } from './NotificationDevicesList';
 import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
+import { NotificationsPage } from './NotificationsPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
+import { PresentCardPage } from './PresentCardPage';
 import { PrivacyPage } from './PrivacyPage';
 import { ProfilePage } from './ProfilePage';
+import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
+import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { SMSPage } from './SMSPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
+import { SortPage } from './SortPage';
+import { StatisticPage } from './StatisticPage';
+import { Test } from './Test';
+import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { MobilePage } from './MobilePage';
-import { Test } from './Test';
-import { AccountControl } from './AccountControlPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
-import { DeleteAccountPage } from './DeleteAccountPage';
-import { TranslationOfficePage } from './TranslationOfficePage';
-import { HolidayPage } from './HolidayPage';
-import { RegistrationObjectPage } from './RegistrationObjectPage';
-import { ClubCardsPage } from './ClubCardsPage';
-import { SortPage } from './SortPage';
-import { CardsTypesPage } from './CardsTypesPage';
-import { PresentCardPage } from './PresentCardPage';
-import { AddLoyalCardPage } from './AddLoyalCardPage';
-import { FinanceMainPage } from './FinanceMainPage';
-import { StatisticPage } from './StatisticPage';
-import { CashPage } from './CashPage';
-import { AboutPage } from './AboutPage';
-import { FeedbackPage } from './FeedbackPage';
-import { NotificationsPage } from './NotificationsPage';
+import { DemandPage } from './DemandPage';
 
 export const Router = () => (
   <StateProvider>
@@ -90,8 +90,8 @@ export const Router = () => (
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCardPage />} />
-      <Route path={routes.finance} element={<FinancePage />} />
-      <Route path={routes.financeMain} element={<FinanceMainPage />} />
+
+      <Route path={routes.finance} element={<FinanceMainPage />} />
       <Route path={routes.mobile} element={<MobilePage />} />
       <Route path={routes.accountControl} element={<AccountControl />} />
       <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
@@ -111,6 +111,7 @@ export const Router = () => (
       <Route path={routes.cash} element={<CashPage/>} />
       <Route path={routes.about} element={<AboutPage/>} />
       <Route path={routes.feedback} element={<FeedbackPage/>} />
+      <Route path={routes.demand} element={<DemandPage/>} />
     </Routes>
   </StateProvider>
 );

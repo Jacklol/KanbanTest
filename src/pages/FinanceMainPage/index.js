@@ -1,7 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { addLegalInformation } from '../../actions/mail/thunks';
-import { Button, CustomAlert, DatePicker, Main } from '../../components';
+import {
+  Button,
+  CustomAlert,
+  DatePicker,
+  HeaderColorBack,
+  Main,
+  MapButton,
+  RoundedButton,
+  SettingsButton,
+} from '../../components';
 import SettingProfileInfo from '../../components/setting-profile-info';
 import {
   financePlaceholder,
@@ -11,14 +20,30 @@ import {
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import FileUpload from '../../components/ file-upload';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
+import { useLocation, useNavigate } from 'react-router';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const prevScrollTop = useRef(0);
+
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [scrollActive, setScrollActive] = useState(true);
+  const [type, setType] = useState({
+    legal_form: '',
+  });
+  const [tax, setTax] = useState({
+    tax: '',
+  });
+  const handleCloseAlert = () => {
+    setError(false);
+  };
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
   const [error, setError] = useState(false);
-
   const [finaceInfo, setFinaceInfo] = useState({
     legal_form: '',
     organization_name: '',
@@ -28,6 +53,8 @@ export const FinanceMainPage = () => {
     bik: '',
     payment_account: '',
   });
+  console.log(!Object?.values(finaceInfo)?.every((value) => value === ''));
+  console.log(!!selectedFiles?.length);
 
   const handleFileUpload = (event) => {
     event?.preventDefault();
@@ -58,16 +85,21 @@ export const FinanceMainPage = () => {
     }
   };
 
-  const [type, setType] = useState({
-    legal_form: '',
-  });
+  const handleRemoveAll = () => {
+    setFinaceInfo({
+      legal_form: '',
+      organization_name: '',
+      tax: '',
+      inn: '',
+      kpp: '',
+      bik: '',
+      payment_account: '',
+    });
+    setSelectedFiles([]);
+  };
 
-  const [tax, setTax] = useState({
-    tax: '',
-  });
-
-  const handleCloseAlert = () => {
-    setError(false);
+  const handleNavigateInfo = () => {
+    navigate('/demand');
   };
 
   useEffect(() => {
@@ -88,65 +120,136 @@ export const FinanceMainPage = () => {
     }
   }, [tax?.tax]);
 
-  return (
-    <Main title={`Финансы`} light >
-      <DatePicker
-        singleItem={true}
-        title='Время рассылки'
-        setShow={setShow}
-        show={show}
-        data={id === 0 ? organization : nalog}
-        setPickerValue={id === 0 ? setType : setTax}
-        pickerValue={id === 0 ? type : tax}
-        buttonTitle='Применить'
-      />
-      <form
-        style={{
-          marginTop: px(4),
-        }}
-        className='flex flex-col'
-      >
-        <SettingProfileInfo
-          setValues={setFinaceInfo}
-          placeholders={financePlaceholderInfo}
-          titles={financePlaceholder}
-          valuesObj={finaceInfo}
-          isMarginBottom
-          values={finaceInfo}
-          onClick={openPicker}
-        />
-        <FileUpload selectedFiles={selectedFiles} setSelectedFiles={setSelectedFiles} />
-        <Button
-          onClick={handleFileUpload}
-          borderRadius={0}
-          height={60}
-          className='w-full focus:outline-none focus:shadow-outline'
-          style={{
-            padding: `0 ${px(17)}`,
-          }}
-          disabled={
-            selectedFiles?.length === 0 ||
-            finaceInfo?.legal_form === '' ||
-            finaceInfo.bik === '' ||
-            finaceInfo.inn === '' ||
-            finaceInfo.kpp === '' ||
-            finaceInfo.payment_account === '' ||
-            finaceInfo.tax === '' ||
-            finaceInfo.organization_name === ''
+  useEffect(() => {
+    const handleScroll = () => {
+      const element = document.getElementById('scroll');
+      const scrollTop = element.scrollTop;
+      const height = element.scrollHeight - element.clientHeight - 150;
 
-          }
+      if (scrollTop > height || scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+    };
+
+    const element = document.getElementById('scroll');
+    element.addEventListener('scroll', handleScroll);
+    return () => element.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <div className='search-menu-item-filter-container'>
+      <HeaderColorBack onClick={() => {}} />
+      <div id='scroll' className='search-menu-item-filter-overflow '>
+        <div
+          style={{
+            padding: `${px(0)} ${px(12)} ${px(18)} ${px(15)}`,
+          }}
+          className='flex flex-col'
         >
-          Добавить
-        </Button>
-      </form>
-      {error && (
-        <CustomAlert
-          onClickButtonSubmit={handleCloseAlert}
-          single
-          title={'Размер файла не должен превышать 2 Мегабайта'}
-          buttonRightText={'Ок'}
-        />
-      )}
-    </Main>
+          <p
+            style={{
+              fontSize: px(32),
+              lineHeight: px(43),
+            }}
+            className={`font-light text-[#000000] whitespace-pre-wrap `}
+          >
+            Финансы
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className={`font-normal text-[#000000]`}
+          >
+            Добавьте организацию и банковские реквизиты для приема платежей за ваши услуги и товары
+          </p>
+
+          <DatePicker
+            singleItem={true}
+            title='Время рассылки'
+            setShow={setShow}
+            show={show}
+            data={id === 0 ? organization : nalog}
+            setPickerValue={id === 0 ? setType : setTax}
+            pickerValue={id === 0 ? type : tax}
+            buttonTitle='Применить'
+          />
+          <form
+            style={{
+              paddingBottom: px(65),
+            }}
+            className='flex flex-col'
+          >
+            <SettingProfileInfo
+            isBorder={true}
+              setValues={setFinaceInfo}
+              placeholders={financePlaceholderInfo}
+              titles={financePlaceholder}
+              valuesObj={finaceInfo}
+              isMarginBottom
+              values={finaceInfo}
+              onClick={openPicker}
+            />
+            <FileUpload selectedFiles={selectedFiles} setSelectedFiles={setSelectedFiles} />
+            <Button
+              onClick={handleFileUpload}
+              borderRadius={0}
+              height={60}
+              className='w-full focus:outline-none focus:shadow-outline'
+              style={{
+                padding: `0 ${px(17)}`,
+              }}
+              disabled={
+                selectedFiles?.length === 0 ||
+                finaceInfo?.legal_form === '' ||
+                finaceInfo.bik === '' ||
+                finaceInfo.inn === '' ||
+                finaceInfo.kpp === '' ||
+                finaceInfo.payment_account === '' ||
+                finaceInfo.tax === '' ||
+                finaceInfo.organization_name === ''
+              }
+            >
+              Добавить
+            </Button>
+            <div
+              className={`bottom_overlay-buttons ${
+                scrollActive ? 'scroll-active' : 'scroll-no-active'
+              }`}
+            >
+              <RoundedButton onClick={handleNavigateInfo} bgShadow>
+                <Icon type={TypesIcon.INFO} viewBox='0 0 17 50' width={px(17)} height={px(50)} />
+              </RoundedButton>
+              {(!Object?.values(finaceInfo)?.every((value) => value === '') ||
+                !!selectedFiles?.length) && (
+                  <RoundedButton onClick={handleRemoveAll} bgShadow>
+                    <Icon
+                      type={TypesIcon.ROUNDEDRETURN}
+                      viewBox='0 0 28.451 26.164'
+                      width={px(28.451)}
+                      height={px(26.164)}
+                    />
+                  </RoundedButton>
+                )}
+            </div>
+            {error && (
+              <CustomAlert
+                onClickButtonSubmit={handleCloseAlert}
+                single
+                title={'Размер файла не должен превышать 2 Мегабайта'}
+                buttonRightText={'Ок'}
+              />
+            )}
+          </form>
+        </div>
+      </div>
+    </div>
   );
 };
