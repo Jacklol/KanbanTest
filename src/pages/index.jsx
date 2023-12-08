@@ -51,6 +51,7 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { DemandPage } from './DemandPage';
 
 export const Router = () => (
   <StateProvider>
@@ -107,6 +108,7 @@ export const Router = () => (
       <Route path={routes.cash} element={<CashPage/>} />
       <Route path={routes.about} element={<AboutPage/>} />
       <Route path={routes.feedback} element={<FeedbackPage/>} />
+      <Route path={routes.demand} element={<DemandPage/>} />
     </Routes>
   </StateProvider>
 );
