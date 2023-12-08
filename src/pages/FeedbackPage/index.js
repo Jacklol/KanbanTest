@@ -47,7 +47,7 @@ export const FeedbackPage = () => {
         value={feedback}
        onChange={(e)=>setFeedback(e.target.value)}
      />
-     <Button className='w-full' borderRadius={0} fontSize={24} lineHeight={32} height={60} onClick={onSubmit}>Отправить</Button>
+     <Button disabled={!feedback} className='w-full' borderRadius={0} fontSize={24} lineHeight={32} height={60} onClick={onSubmit}>Отправить</Button>
      </Main>
 
   );

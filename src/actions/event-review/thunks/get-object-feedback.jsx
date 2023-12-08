@@ -3,7 +3,7 @@ import { createRequest } from '@/helpers/api/createRequest';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 
-export const GET_OBJECT_FEEDBACK = 'appeal/addObjectFeedback';
+export const GET_OBJECT_FEEDBACK = 'event-review/getObjectFeedback';
 
 
 export const getObjectFeedback = createAsyncThunk(

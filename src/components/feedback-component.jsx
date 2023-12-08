@@ -3,55 +3,63 @@ import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import user from '../assets/images/jonnyDeph.jpg';
 import { TypesIcon } from '../types/TypesIcon';
+import FeedbackStar from './feedback-star';
+import { feedbackComponentCriterion, feedbackComponentFeedbackTitles } from '../constants/Component';
+import { getFormatDate } from '../constants/Function';
 
-export const FeedbackComponent = ({
-  feedback,
-  all,
-                                    countFeedback
-}) => {
+export const FeedbackComponent = ({ data }) => {
 
-  const feedbackTitles=[
-    {
-      id: 1,
-      iconType: TypesIcon.PLUSFORBUTTON,
-      iconWidth: px(16.971),
-      iconHeight: px(16.971),
-      viewBox: '0 0 16.971 16.971',
-      title: 'Что вам понравилось?',
-      objKey:'goodFeedback'
-    },
-    {
-      id: 2,
-      iconType: TypesIcon.MINUSFORBUTTON,
-      iconWidth: px(16.5),
-      iconHeight: px(1),
-      viewBox: '0 0 16.5 1',
-      title: 'Что вас огорчило?',
-      objKey: 'badFeedback'
-    },
-  ]
+  const arr = [1, 2, 3, 4, 5];
+
+  const time = getFormatDate(data.createdAt,false , true).split(' ')[2]
+
+const getGate = getFormatDate(data.createdAt,false , true).split(' ')
+
+  const date = getGate[0][0]==='0'?getGate[0][1]+`\n`+getGate[1]:
+    getGate[0]+`\n`+getGate[1]
 
   return (
     <>
-      <div
-        className='flex flex-column'
-        style={{  marginBottom: px(10) }}
-      >
+      <div className='flex flex-column ' style={{ marginBottom: px(10), paddingTop:px(17) }}>
+        <div
+          className='flex flex-column '
+          style={{ gap: px(10), marginBottom: px(20) }}
+        >
+          {feedbackComponentCriterion.map((item) => (
+            <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
+              <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+                {item.title}
+              </p>
+              <div className='flex flex-row justify-center items-center' style={{ gap: px(10) }}>
+                {arr.map((e) => (
+                  <FeedbackStar
+                    starId={e}
+                    objectKey={item.objectKey}
+                    objectFeedback
+                    feedbackEstimate={data}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
         <div
           className='flex flex-row'
           style={{
             gap: px(10),
           }}
         >
-          <div style={{paddingTop:px(7)}}><img
-            className='rounded-[50%]'
-            src={user}
-            alt='user'
-            style={{
-              height: px(60),
-              width: px(60),
-            }}
-          /></div>
+          <div style={{ paddingTop: px(7) }}>
+            <img
+              className='rounded-[50%]'
+              src={user}
+              alt='user'
+              style={{
+                height: px(60),
+                width: px(60),
+              }}
+            />
+          </div>
 
           <div>
             <p
@@ -62,9 +70,12 @@ export const FeedbackComponent = ({
                 marginBottom: px(1),
               }}
             >
-              Марина М.
+              {data.profile.name}
             </p>
-            <div className='flex flex-row items-center' style={{ gap: px(10), marginBottom: px(6) }}>
+            <div
+              className='flex flex-row items-center'
+              style={{ gap: px(10), marginBottom: px(6) }}
+            >
               <p
                 className='font-normal'
                 style={{
@@ -72,7 +83,7 @@ export const FeedbackComponent = ({
                   lineHeight: px(20),
                 }}
               >
-                09:03
+                {time}
               </p>
               <p
                 className='font-normal'
@@ -81,13 +92,17 @@ export const FeedbackComponent = ({
                   lineHeight: px(20),
                 }}
               >
-                21 сентября
+                {date}
               </p>
             </div>
             <div className='flex flex-row' style={{ gap: px(4.7) }}>
-              {[1, 2, 3, 4, 5].map((e) => (
+              {arr.map((e) => (
                 <Icon
-                  type={all>=e?TypesIcon.LITTLEFEEDBACKSTARFILL:TypesIcon.LITTLEFEEDBACKSTARBORDER}
+                  type={
+                    data?.totalRating >= e
+                      ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                      : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                  }
                   width={px(15)}
                   height={px(16)}
                   viewBox={'0 0 15 16'}
@@ -97,9 +112,12 @@ export const FeedbackComponent = ({
           </div>
         </div>
 
-        {feedbackTitles.map((item)=>(
+        {feedbackComponentFeedbackTitles.map((item) => (
           <>
-            <div className='flex flex-row items-center' style={{gap:px(17),marginBottom:px(8),marginTop:px(10)}}>
+            <div
+              className='flex flex-row items-center'
+              style={{ gap: px(17), marginBottom: px(8), marginTop: px(10) }}
+            >
               <div
                 className='  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black '
                 style={{
@@ -107,28 +125,25 @@ export const FeedbackComponent = ({
                   width: px(31),
                 }}
               >
-
-                <Icon type={item.iconType} viewBox={item.viewBox} width={item.iconWidth} height={item.iconHeight} />
+                <Icon
+                  type={item.iconType}
+                  viewBox={item.viewBox}
+                  width={item.iconWidth}
+                  height={item.iconHeight}
+                />
               </div>
               <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
                 {item.title}
               </p>
-
             </div>
 
-
-
-            {
-              feedback.map((e)=>( <p className='font-light' style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {e[item.objKey]}</p>))
-            }
-
+            {data && (
+              <p className='font-light' style={{ fontSize: px(20), lineHeight: px(26) }}>
+                {data[item.objKey]}
+              </p>
+            )}
           </>
-
         ))}
-
-
-
       </div>
     </>
   );
