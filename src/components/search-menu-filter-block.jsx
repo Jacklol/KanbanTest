@@ -5,6 +5,8 @@ import { StateContext } from "./state-provider"
 import { px } from "../constants/Px"
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
+import { LOGOUT } from '../actions/auth';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     const { selectedOptions, setSelectedOptions } = useContext(StateContext);
@@ -27,6 +29,22 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     }
 
 
+    const clean = (e)=>{
+        let newArr = [];
+        const arr =[]
+
+        e?.map((el)=>{ arr.push(el.value) })
+
+        selectedOptions?.map((elem)=>{
+            !arr.includes(elem) && newArr.push(elem)
+        })
+        setSelectedOptions(newArr)
+
+
+    }
+
+
+
     return (
         <>
             {filter.type === "checkbox" ? (
@@ -37,7 +55,8 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
                             className={`search-menu-filter-block-reset ${
                                 selectedOptions?.length > 0 ? "" : "disable"
                             }`}
-                            onClick={() => setSelectedOptions([])}
+                            // onClick={() => setSelectedOptions([])}
+                          onClick={()=>clean(filter.options)}
                         >
                             сбросить
                         </div>
