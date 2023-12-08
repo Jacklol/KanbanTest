@@ -389,9 +389,9 @@ export const settingsProfilePagePlaceholderOthers = [
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = [
-  'Номер телефона',
-  'Номер телефона',
-  'Номер телефона',
+  'Ссылка',
+  'Ссылка',
+  'Ссылка',
 ];
 
 export const timeDateSendingNotification = {
@@ -606,7 +606,7 @@ export const menuComponentMenuItems = [
     viewBox: '0 0 28.214 28.214',
     link: '/user-profile',
   },
-  { icon: TypesIcon.STAR, width: px(27.5), height: px(26.233), viewBox: '0 0 27.5 26.233' },
+  { icon: TypesIcon.STAR, width: px(27.5), height: px(26.233), viewBox: '0 0 27.5 26.233', link: '/favourites', },
   {
     icon: TypesIcon.PENSIL,
     title: 'дневник',

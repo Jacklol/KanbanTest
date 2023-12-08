@@ -14,7 +14,9 @@ export const StyledInput = ({
   textOpacity,
   placeholderOpacity,
   disabled,
-  phoneInput, bigTitle
+  phoneInput,
+  bigTitle,
+  isBorder,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -24,7 +26,7 @@ export const StyledInput = ({
   return (
     <div
       className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
-        isFocus ? 'border-[1px]' : value ? 'border-0' : 'border-[1px]'
+        isFocus ? 'border-[1px]' : value&&!isBorder ? 'border-0' : 'border-[1px]'
       }`}
       style={{
         height: `${px(60)}`,
@@ -43,7 +45,7 @@ export const StyledInput = ({
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
-            marginRight:bigTitle && px(-18)
+            marginRight: bigTitle && px(-18),
           }}
         >
           {title}

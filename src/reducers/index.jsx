@@ -9,6 +9,7 @@ import { modals } from './modal';
 import { event } from './event';
 import { isSubscription } from './subscription';
 import { searchedValue } from './search';
+import { favourites } from './favourites';
 import { visit } from './visit';
 import { notification } from './notification';
 import { eventReview } from './event-review';
@@ -35,9 +36,9 @@ export const createRootReducer = () => {
     event,
     isSubscription,
     searchedValue,
+    notification,
+    favourites,
     eventReview,
-    notification
-
   });
 
   return (state, action) => {

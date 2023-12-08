@@ -7,6 +7,7 @@ import Banner from './banner';
 
 export const Main = ({
   registration,
+  isIconRegistretion,
   title,
   children,
   navigatePatch,
@@ -43,7 +44,7 @@ export const Main = ({
           <div
             style={{
               top: px(20),
-              left: `${(!registration && !feedback) && px(15)}`,
+              left: `${!registration && !feedback && px(15)}`,
               right: `${(registration || feedback) && px(28)}`,
             }}
             className='absolute bg-[#fff] cursor-pointer'
@@ -87,12 +88,14 @@ export const Main = ({
                   }}
                   className='flex justify-center items-center'
                 >
-                  <Icon
-                    type={TypesIcon.HUMAN}
-                    viewBox='0 0 24.98 24.98'
-                    width={px(24.98)}
-                    height={px(24.98)}
-                  />
+                  {!isIconRegistretion && (
+                    <Icon
+                      type={TypesIcon.HUMAN}
+                      viewBox='0 0 24.98 24.98'
+                      width={px(24.98)}
+                      height={px(24.98)}
+                    />
+                  )}
                   <p
                     style={{
                       fontSize: px(fontSize || 32),

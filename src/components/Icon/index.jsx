@@ -114,6 +114,7 @@ import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
 
+import { ReactComponent as info } from './icons/info.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -228,6 +229,7 @@ const sprite = {
   [TypesIcon.MINUSFORBUTTON]:minusForButton,
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
   [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill
+  [TypesIcon.INFO]:info,
 };
 
 export const Icon = (props) => {
