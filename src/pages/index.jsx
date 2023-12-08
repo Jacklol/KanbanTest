@@ -17,6 +17,7 @@ import { ClubCardsPage } from './ClubCardsPage';
 import ConfidentialInfoPage from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { FaceIdPage } from './FaceIdPage';
+import { FavouritesPage } from './FavouritesPage';
 import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
 import { FinanceMainPage } from './FinanceMainPage';
@@ -103,6 +104,8 @@ export const Router = () => (
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
       <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
+      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage/>} />
+      <Route path={routes.favourites} element={<FavouritesPage/>} />
       <Route path={routes.notifications} element={<NotificationsPage/>} />
       <Route path={routes.statistic} element={<StatisticPage/>} />
       <Route path={routes.cash} element={<CashPage/>} />
