@@ -35,10 +35,10 @@ export const changeCodePageConstant = [
 export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const appealsPage = [
-  { id: 1, title: 'Финансовый отдел' },
-  { id: 2, title: 'Отдел бронирования' },
-  { id: 3, title: 'Отдел претензий' },
-  { id: 4, title: 'Как улучшить' },
+  { id: 1, title: 'Финансовый отдел', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 2, title: 'Отдел бронирования', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 3, title: 'Отдел претензий', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  { id: 4, title: 'Как улучшить', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
 ];
 
 export const addCardPageOptions = [
@@ -873,7 +873,7 @@ export const cardTypesPageCardData = [
     cardType: 'Classic',
   },
   {
-    id: 3,
+    id: 2,
     bgColor: 'transparent',
     textColor: '#000',
     percent: '15',
@@ -891,60 +891,7 @@ export const cardTypesPageCardData = [
     cardType: '',
   },
 
-  {
-    id: 1,
-    bgImg: landRover,
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: 'Classic',
-  },
-  {
-    id: 3,
-    bgColor: 'transparent',
-    textColor: '#000',
-    percent: '15',
-    ownerName: '',
-    cardNumber: '',
-    cardType: 'Льготник',
-  },
-  {
-    id: 3,
-    bgColor: 'red',
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: '',
-  },
-  {
-    id: 1,
-    bgImg: landRover,
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: 'Classic',
-  },
-  {
-    id: 3,
-    bgColor: 'transparent',
-    textColor: '#000',
-    percent: '15',
-    ownerName: '',
-    cardNumber: '',
-    cardType: 'Льготник',
-  },
-  {
-    id: 3,
-    bgColor: 'red',
-    textColor: '#fff',
-    percent: '15',
-    ownerName: 'Имя владельца',
-    cardNumber: '00/00',
-    cardType: '',
-  },
+ 
 ];
 export const addLoyalCardPageLabels = [
   { id: 1, label: 'Имя карты', value: 'Classic', isDropdownIcon: false },

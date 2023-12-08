@@ -10,6 +10,7 @@ import { event } from './event';
 import { isSubscription } from './subscription';
 import { searchedValue } from './search';
 import { visit } from './visit';
+import { notification } from './notification';
 import { eventReview } from './event-review';
 
 const persistConfig = {
@@ -34,8 +35,6 @@ export const createRootReducer = () => {
     event,
     isSubscription,
     searchedValue,
-    eventReview
-
 
   });
 

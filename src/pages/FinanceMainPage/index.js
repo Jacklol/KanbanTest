@@ -17,7 +17,7 @@ export const FinanceMainPage = () => {
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(false);
 
   const [finaceInfo, setFinaceInfo] = useState({
     legal_form: '',
@@ -35,8 +35,8 @@ export const FinanceMainPage = () => {
     const formData = new FormData();
     for (let i = 0; i < selectedFiles.length; i++) {
       const file = selectedFiles[i];
-      if (file.size > 5 * 1024 * 1024) {
-        setError('Размер файла не должен превышать 5 Мбайт');
+      if (file.size > 2 * 1024 * 1024) {
+        setError(true);
         return;
       }
       formData.append('files', file);
@@ -143,7 +143,7 @@ export const FinanceMainPage = () => {
         <CustomAlert
           onClickButtonSubmit={handleCloseAlert}
           single
-          title={'Размер файла не должен превышать 5 Мбайт'}
+          title={'Размер файла не должен превышать 2 Мегабайта'}
           buttonRightText={'Ок'}
         />
       )}

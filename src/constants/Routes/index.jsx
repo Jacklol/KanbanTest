@@ -48,6 +48,7 @@ export const routes = {
   statistic:'/statistic',
   cash:'/cash',
   about:'/about',
+  notifications:'/notifications',
   feedback:'/feedback',
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
