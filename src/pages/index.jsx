@@ -110,6 +110,9 @@ export const Router = () => (
       <Route path={routes.cash} element={<CashPage/>} />
       <Route path={routes.about} element={<AboutPage/>} />
       <Route path={routes.feedback} element={<FeedbackPage/>} />
+      <Route path={routes.notifications} element={<NotificationsPage/>} />
+      <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage/>} />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage/>} />
     </Routes>
   </StateProvider>
 );

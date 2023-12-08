@@ -9,13 +9,14 @@ import { getObjectFeedback } from '../../actions/event-review';
 export const ObjectFeedbackPage = () => {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
-  const data = useSelector(feedbackSelector);
+
 
   const [seeAllFeedback, setSeeAllFeedback] = useState(false);
-
+  const data = useSelector(feedbackSelector);
   useEffect(()=>{
     dispatch(getObjectFeedback({ id: 13 }))
   },[])
+
 
   useEffect(() => {
     window.scrollTo(0, 0);

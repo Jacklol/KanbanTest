@@ -35,6 +35,8 @@ export const createRootReducer = () => {
     event,
     isSubscription,
     searchedValue,
+    eventReview,
+    notification
 
   });
 

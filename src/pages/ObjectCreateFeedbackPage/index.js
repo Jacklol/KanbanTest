@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon } from '../../components/Icon';
 import { addObjectFeedback } from '../../actions/event-review';
+import { createFeedbackPageCriterion, createFeedbackPageFeedbackButtonIcons } from '../../constants/Component';
 
 export const ObjectCreateFeedbackPage = () => {
   const { pathname } = useLocation();
@@ -19,17 +20,7 @@ export const ObjectCreateFeedbackPage = () => {
     paymentEstimate: 0,
   });
 
-  const entriesEstimate = Object.entries(estimate);
 
-  const commonEstimate = Math.round(
-    entriesEstimate
-      ?.map(([key, value], index) => {
-        return value;
-      })
-      .reduce((pred, next) => {
-        return pred + next;
-      }) / 5,
-  );
 
   const [feedback, setFeedback] = useState({ goodFeedback: '', badFeedback: '' });
 
@@ -49,38 +40,12 @@ export const ObjectCreateFeedbackPage = () => {
         payment:estimate.paymentEstimate,
         positiveText:feedback.goodFeedback,
         negativeText:feedback.badFeedback,
-        eventId:13}));
+        eventId:14}));
     } catch (error) {
       console.log(error);
     }
   };
-  const criterion = [
-    { id: 1, objectKey: 'guaranteesEstimate', title: 'Гарантии' },
-    { id: 2, objectKey: 'cleaningEstimate', title: 'Чистота' },
-    { id: 3, objectKey: 'silenceEstimate', title: 'Тишина' },
-    { id: 4, objectKey: 'rulesEstimate', title: 'Правила' },
-    { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
-  ];
 
-
-  const feedbackButtonIcons = [
-    {
-      id: 1,
-      iconType: TypesIcon.PLUSFORBUTTON,
-      iconWidth: px(16.971),
-      iconHeight: px(16.971),
-      viewBox: '0 0 16.971 16.971',
-      title: 'Что вам понравилось?',
-    },
-    {
-      id: 2,
-      iconType: TypesIcon.MINUSFORBUTTON,
-      iconWidth: px(16.5),
-      iconHeight: px(1),
-      viewBox: '0 0 16.5 1',
-      title: 'Что вас огорчило?',
-    },
-  ];
   return (
     <Main
       feedback
@@ -92,7 +57,7 @@ export const ObjectCreateFeedbackPage = () => {
       withUserId
     >
       <div className='flex flex-column' style={{ gap: px(10), marginTop: px(36) }}>
-        {criterion.map((item) => (
+        {createFeedbackPageCriterion.map((item) => (
           <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
             <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
               {item.title}
@@ -116,7 +81,7 @@ export const ObjectCreateFeedbackPage = () => {
       </div>
 
       <div className='flex flex-column '>
-        {feedbackButtonIcons.map((item) => (
+        {createFeedbackPageFeedbackButtonIcons.map((item) => (
           <>
             <div
               className='flex flex-row items-center'

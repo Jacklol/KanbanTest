@@ -7,6 +7,5 @@ export const getObjectFeedback = async (data) => {
     method: 'GET',
     params: { eventId: data.id },
   });
-
   return response;
 };

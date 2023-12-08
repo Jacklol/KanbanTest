@@ -1050,3 +1050,31 @@ export const userCardMonthDate =
     'Ноября',
     'Декабря',
   ]
+
+export const createFeedbackPageCriterion = [
+  { id: 1, objectKey: 'guaranteesEstimate', title: 'Гарантии' },
+  { id: 2, objectKey: 'cleaningEstimate', title: 'Чистота' },
+  { id: 3, objectKey: 'silenceEstimate', title: 'Тишина' },
+  { id: 4, objectKey: 'rulesEstimate', title: 'Правила' },
+  { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
+];
+
+
+export const createFeedbackPageFeedbackButtonIcons = [
+  {
+    id: 1,
+    iconType: TypesIcon.PLUSFORBUTTON,
+    iconWidth: px(16.971),
+    iconHeight: px(16.971),
+    viewBox: '0 0 16.971 16.971',
+    title: 'Что вам понравилось?',
+  },
+  {
+    id: 2,
+    iconType: TypesIcon.MINUSFORBUTTON,
+    iconWidth: px(16.5),
+    iconHeight: px(1),
+    viewBox: '0 0 16.5 1',
+    title: 'Что вас огорчило?',
+  },
+];
