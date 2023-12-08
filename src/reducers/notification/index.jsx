@@ -7,7 +7,7 @@ export const notification = createReducer({}, (builder) => {
     notification: payload?.data?.all,
     events: payload?.data?.events,
     eventName: payload?.data?.events?.map((item, index) => ({
-      id: index + 1,
+      id: index+1,
       name: item.eventName,
     })),
   }));

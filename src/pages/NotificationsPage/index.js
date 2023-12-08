@@ -6,8 +6,11 @@ import { addNotification, addNotificationEvent, getNotification } from '../../ac
 import { Banner, FooterSlider, Header } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px/index';
-import { eventNameSelector, notificationEventsSelector, notificationSelector } from '../../selectors/notification';
-
+import {
+  eventNameSelector,
+  notificationEventsSelector,
+  notificationSelector,
+} from '../../selectors/notification';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -15,15 +18,16 @@ export const NotificationsPage = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   const paymentMethodsRef = useRef(null);
   const events = useSelector(notificationEventsSelector);
-  const notification =  useSelector(notificationSelector);
-  const eventName =  useSelector(eventNameSelector);
-  console.log('test', notification, events)
+  const notification = useSelector(notificationSelector);
+  const eventName = useSelector(eventNameSelector);
 
+  
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
   const [eventId, setEventId] = useState(0);
-  console.log('eventId', eventId);
+  console.log('events');
+  console.log(eventId);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
 
@@ -46,7 +50,6 @@ export const NotificationsPage = () => {
   }, []);
 
   
-
 
   return (
     <div className='global-container'>
@@ -108,36 +111,36 @@ export const NotificationsPage = () => {
           ref={paymentMethodsRef}
         >
           <FooterSlider slidesPerView='auto' gap={10}>
-          <SwiperSlide
-                key={0}
+            <SwiperSlide
+              key={0}
+              style={{
+                width: px(60),
+                height: px(38),
+              }}
+              onClick={() => handleChangeEventId(0)}
+            >
+              <div
                 style={{
-                  width: px(60),
-                  height: px(38),
-                }}
-                onClick={()=>  handleChangeEventId(0)}
-              >
-                <div
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
+                  fontSize: px(20),
+                  lineHeight: px(26),
 
-                    borderRadius: px(50),
-                    height: px(38),
-                    paddingLeft: px(15),
-                  }}
-                  className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
-                >
-                    Все
-                </div>
-              </SwiperSlide>
+                  borderRadius: px(50),
+                  height: px(38),
+                  paddingLeft: px(15),
+                }}
+                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
+              >
+                Все
+              </div>
+            </SwiperSlide>
             {eventName?.map((item) => (
               <SwiperSlide
                 key={item?.id}
                 style={{
-                  width:  px(153),
+                  width: px(153),
                   height: px(38),
                 }}
-              onClick={()=>  handleChangeEventId(item?.id)}
+                onClick={() => handleChangeEventId(item?.id)}
               >
                 <div
                   style={{
@@ -156,45 +159,46 @@ export const NotificationsPage = () => {
             ))}
           </FooterSlider>
         </div>
-        {eventId === 0&&notification?.map((item)=>
-        <div 
-        key={item?.id}
-        style={{
-          paddingRight: px(15),
-        }} className='flex'>
-          <div
-            style={{
-              width: px(51),
-              paddingTop: px(5),
-              paddingBottom: px(14),
-            }}
-            className='flex flex-col justify-between'
-          >
-            <div>
-              <p style={{ fontSize: px(15), lineHeight: px(20) }}>09:20</p>
-            </div>
-            <img
-              alt='avatar'
-              style={{
-                width: px(40),
-                height: px(40),
-                borderRadius: px(40),
-              }}
-              // src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
-            />
-          </div>
-          <div
-            style={{
-              paddingLeft: px(10),
-            }}
-            className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-          >
-            <p>
-              {item?.content}
-            </p>
-         
-          </div>
-        </div>)}
+        {eventId === 0
+          &&notification?.map((item) => (
+              <div
+                key={item?.id}
+                style={{
+                  paddingRight: px(15),
+                }}
+                className='flex'
+              >
+                <div
+                  style={{
+                    width: px(51),
+                    paddingTop: px(5),
+                    paddingBottom: px(14),
+                  }}
+                  className='flex flex-col justify-between'
+                >
+                  <div>
+                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>09:20</p>
+                  </div>
+                  <img
+                    alt='avatar'
+                    style={{
+                      width: px(40),
+                      height: px(40),
+                      borderRadius: px(40),
+                    }}
+                    // src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                  />
+                </div>
+                <div
+                  style={{
+                    paddingLeft: px(10),
+                  }}
+                  className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                >
+                  <p>{item?.content}</p>
+                </div>
+              </div>
+            ))}
       </main>
     </div>
   );
