@@ -15,8 +15,11 @@ import {
   getDaysInMonth,
   timeDate,
 } from '../../constants/Component';
+import { useDispatch } from 'react-redux';
+import { addAdmin } from '../../api/event-admin/add-admin';
 
 export const TransferPage = () => {
+  const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   const [show, setShow] = useState(false);
@@ -63,6 +66,12 @@ export const TransferPage = () => {
   const changeHandler = (e) => {
     setValue(e.target.value);
   };
+
+  const handleSubmit = () => {
+    /* dispatch(addAdmin({adminID: value})); */
+    setConfirm(false);
+    setSubmit(true);
+  }
 
   return (
     <Main
@@ -334,10 +343,7 @@ export const TransferPage = () => {
       )}
       {confirm && (
         <CustomAlert
-          onClickButtonSubmit={() => {
-            setConfirm(false);
-            setSubmit(true);
-          }}
+          onClickButtonSubmit={handleSubmit}
           onClickButtonClose={() => setConfirm(false)}
           /* title={'Временно заблокировать кабинет??'} */
           buttonLeftText={'Отмена'}
@@ -393,8 +399,8 @@ export const TransferPage = () => {
       )}
       {submit && (
         <CustomAlert
-          /* onClickButtonSubmit={() => setConfirm(false)}  */
-          onClickButtonClose={() => setConfirm(false)}
+          onClickButtonSubmit={() => setSubmit(false)} 
+          /* onClickButtonClose={() => setSubmit(false)} */
           title={'Временно'}
           single
           buttonRightText={'Ок'}
