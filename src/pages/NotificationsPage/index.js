@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
 import { addNotification, addNotificationEvent, getNotification } from '../../actions/notification';
-import { Banner, FooterSlider, Header } from '../../components';
+import { Banner, FooterSlider, Header, HeaderWithSearch } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px/index';
 import {
@@ -22,6 +22,7 @@ export const NotificationsPage = () => {
   const paymentMethodsRef = useRef(null);
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
+  console.log('notification массив всех сообщений')
   const eventName = useSelector(eventNameSelector);
   const offers = useSelector(offersSelector);
 
@@ -40,7 +41,6 @@ export const NotificationsPage = () => {
   const handleChangeEventId = (eventId) => {
     setEventId(eventId);
   };
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -67,7 +67,7 @@ export const NotificationsPage = () => {
     <div className='global-container'>
       {!menuToggleOpen && <Banner />}
 
-      <Header
+      <HeaderWithSearch
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
         showFilter={showFilter}
