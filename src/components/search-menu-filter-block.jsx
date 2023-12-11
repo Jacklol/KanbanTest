@@ -29,7 +29,7 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
     }
 
 
-    const clean = (e)=>{
+    const cleanOptions = (e)=>{
         let newArr = [];
         const arr =[]
 
@@ -55,8 +55,7 @@ export const SearchMenuFilterBlock = ({ filter, onChange, position }) => {
                             className={`search-menu-filter-block-reset ${
                                 selectedOptions?.length > 0 ? "" : "disable"
                             }`}
-                            // onClick={() => setSelectedOptions([])}
-                          onClick={()=>clean(filter.options)}
+                          onClick={()=>cleanOptions(filter.options)}
                         >
                             сбросить
                         </div>
