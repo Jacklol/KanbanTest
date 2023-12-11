@@ -27,37 +27,35 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
   }
 
   useEffect(() => {
-    if(phone){
-      if(phone?.substring(0,2)==='+3'){
-        setCountry(countryData[1])
+    if (phone) {
+      if (phone?.substring(0, 2) === '+3') {
+        setCountry(countryData[1]);
       }
-      if(phone?.substring(0,2)==='+7'){
-        setCountry(countryData[0])
+      if (phone?.substring(0, 2) === '+7') {
+        setCountry(countryData[0]);
       }
-    }
-    else setPhone(country.phoneCode);
+    } else setPhone(country.phoneCode);
   }, []);
 
   return (
     <>
       <div
         className={`w-full box-content relative  ${
-          !disabled&& isSelectOpen
+          !disabled && isSelectOpen
             ? 'border-none'
             : error
-            ? 'border-[2px] rounded border-solid border-[red]'
+            ? 'border-[1px]  border-solid border-[red]'
             : isFocus
-            ? 'border-[2px] rounded border-solid border-black'
-            : 'border-[1px] border-solid border-[#DDDDDD]'
+            ? 'border-[1px]  border-solid border-[rgb(0,0,0,0.3)]'
+            : 'border-[1px] border-solid border-[rgb(0,0,0,0.3)]'
         }`}
         style={{
           height: px(60),
-          marginBottom: !disabled&&isSelectOpen ? px(0) : px(10),
+          marginBottom: !disabled && isSelectOpen ? px(0) : px(10),
         }}
       >
         <div
           className={`absolute  flex flex-row justify-between items-center  left-0 top-0 bottom-0 w-full `}
-
         >
           <div
             className=' flex flex-row items-center'
@@ -88,7 +86,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           />
         </div>
       </div>
-      {isSelectOpen&& !disabled && (
+      {isSelectOpen && !disabled && (
         <div className='relative bg-[green]  z-[1000] h-[0px]'>
           <div
             className=' flex flex-column  overflow-y-scroll absolute w-full '
@@ -98,7 +96,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           >
             {countryData.map((item) => (
               <div
-              key={item?.id}
+                key={item?.id}
                 className=' bg-white  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
                 onClick={() => setSelectedCountry(item)}
                 style={{
