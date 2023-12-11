@@ -2,8 +2,6 @@ import { Button, DatePicker, HeaderColorBack } from '../../components';
 import FooterDropdown from '../../components/footer-dropdown';
 import React, { useState } from 'react';
 import { px } from '../../constants/Px';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
 import AddLoyalCard from '../../components/add-loyal-card';
 import {

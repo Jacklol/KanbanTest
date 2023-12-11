@@ -1005,3 +1005,76 @@ export const organization = {
 export const nalog = {
   tax: ['НПД', 'УСН', 'УСХН', 'ПСН'],
 };
+
+export const feedbackComponentFeedbackTitles = [
+  {
+    id: 1,
+    iconType: TypesIcon.PLUSFORBUTTON,
+    iconWidth: px(16.971),
+    iconHeight: px(16.971),
+    viewBox: '0 0 16.971 16.971',
+    title: 'Что вам понравилось?',
+    objKey: 'positiveText',
+  },
+  {
+    id: 2,
+    iconType: TypesIcon.MINUSFORBUTTON,
+    iconWidth: px(16.5),
+    iconHeight: px(1),
+    viewBox: '0 0 16.5 1',
+    title: 'Что вас огорчило?',
+    objKey: 'negativeText',
+  },
+];
+
+export const feedbackComponentCriterion = [
+  { id: 1, objectKey: 'guarantees', title: 'Гарантии' },
+  { id: 2, objectKey: 'cleanliness', title: 'Чистота' },
+  { id: 3, objectKey: 'silence', title: 'Тишина' },
+  { id: 4, objectKey: 'rules', title: 'Правила' },
+  { id: 5, objectKey: 'payment', title: 'Оплата' },
+];
+
+export const userCardMonthDate =
+  [
+    'Января',
+    'Февраля',
+    'Марта',
+    'Апреля',
+    'Мая',
+    'Июня',
+    'Июля',
+    'Августа',
+    'Сентября',
+    'Октября',
+    'Ноября',
+    'Декабря',
+  ]
+
+export const createFeedbackPageCriterion = [
+  { id: 1, objectKey: 'guaranteesEstimate', title: 'Гарантии' },
+  { id: 2, objectKey: 'cleaningEstimate', title: 'Чистота' },
+  { id: 3, objectKey: 'silenceEstimate', title: 'Тишина' },
+  { id: 4, objectKey: 'rulesEstimate', title: 'Правила' },
+  { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
+];
+
+
+export const createFeedbackPageFeedbackButtonIcons = [
+  {
+    id: 1,
+    iconType: TypesIcon.PLUSFORBUTTON,
+    iconWidth: px(16.971),
+    iconHeight: px(16.971),
+    viewBox: '0 0 16.971 16.971',
+    title: 'Что вам понравилось?',
+  },
+  {
+    id: 2,
+    iconType: TypesIcon.MINUSFORBUTTON,
+    iconWidth: px(16.5),
+    iconHeight: px(1),
+    viewBox: '0 0 16.5 1',
+    title: 'Что вас огорчило?',
+  },
+];

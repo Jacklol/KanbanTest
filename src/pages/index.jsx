@@ -53,6 +53,8 @@ import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DemandPage } from './DemandPage';
+import { ObjectFeedbackPage } from './ObjectFeedbackPage';
+import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
 
 export const Router = () => (
   <StateProvider>
@@ -90,7 +92,6 @@ export const Router = () => (
       <Route path={routes.addEmail} element={<AddEmailPage />} />
       <Route path={routes.appeals} element={<AppealsPage />} />
       <Route path={routes.addCard} element={<AddCardPage />} />
-
       <Route path={routes.finance} element={<FinanceMainPage />} />
       <Route path={routes.mobile} element={<MobilePage />} />
       <Route path={routes.accountControl} element={<AccountControl />} />
@@ -104,14 +105,17 @@ export const Router = () => (
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
       <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
-      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage/>} />
-      <Route path={routes.favourites} element={<FavouritesPage/>} />
-      <Route path={routes.notifications} element={<NotificationsPage/>} />
-      <Route path={routes.statistic} element={<StatisticPage/>} />
-      <Route path={routes.cash} element={<CashPage/>} />
-      <Route path={routes.about} element={<AboutPage/>} />
-      <Route path={routes.feedback} element={<FeedbackPage/>} />
-      <Route path={routes.demand} element={<DemandPage/>} />
+      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
+      <Route path={routes.favourites} element={<FavouritesPage />} />
+      <Route path={routes.notifications} element={<NotificationsPage />} />
+      <Route path={routes.statistic} element={<StatisticPage />} />
+      <Route path={routes.cash} element={<CashPage />} />
+      <Route path={routes.about} element={<AboutPage />} />
+      <Route path={routes.feedback} element={<FeedbackPage />} />
+      <Route path={routes.notifications} element={<NotificationsPage />} />
+      <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage />} />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
+      <Route path={routes.demand} element={<DemandPage />} />
     </Routes>
   </StateProvider>
 );
