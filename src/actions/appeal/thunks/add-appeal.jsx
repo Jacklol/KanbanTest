@@ -3,7 +3,7 @@ import { createRequest } from '@/helpers/api/createRequest';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { addModal } from '../../modal/addModal';
 
-export const ADD_APPEAL = 'appeal/addFeedback';
+export const ADD_APPEAL = 'appeal/addObjectFeedback';
 
 const onSuccess = () => async (dispatch) => {
     dispatch(
