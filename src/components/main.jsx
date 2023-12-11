@@ -3,6 +3,7 @@ import { TypesIcon } from '@/types/TypesIcon';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { px } from './../constants/Px';
 import { useEffect } from 'react';
+import Banner from './banner';
 
 export const Main = ({
   registration,
@@ -17,6 +18,8 @@ export const Main = ({
   fontSize,
   backSubmit,
   feedback,
+                       withUserId,
+                       withBanner
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -36,6 +39,9 @@ export const Main = ({
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
         <div className='home-add-popup-content'>
+          {withUserId && <div style={{top:px(22)}} className='absolute left-0 right-0 flex flex-row justify-center items-center'>
+            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>ID 484949</p></div> }
+          {withBanner && <Banner/>}
           <div
             style={{
               top: px(20),
@@ -45,6 +51,7 @@ export const Main = ({
             className='absolute bg-[#fff] cursor-pointer'
             onClick={handleNavigateBack}
           >
+
             {registration || feedback ? (
               <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
             ) : (
@@ -58,7 +65,7 @@ export const Main = ({
           </div>
           <div
             style={{
-              padding: `${px(19)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: `${withBanner?px(10):px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&

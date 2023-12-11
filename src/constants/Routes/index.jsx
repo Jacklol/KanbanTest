@@ -50,7 +50,9 @@ export const routes = {
   statistic:'/statistic',
   cash:'/cash',
   about:'/about',
-  feedback:'/feedback',
   notifications:'/notifications',
+  feedback:'/feedback',
+  objectCreateFeedback:'/object-create-feedback',
+  objectFeedback:'/object-feedback',
   demand:'/demand',
 };
