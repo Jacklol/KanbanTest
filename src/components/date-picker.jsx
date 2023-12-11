@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
-import { px } from '../constants/Px';
+import { numberPx, px } from '../constants/Px';
 import Button from './button';
 import DraggableModal from './draggable-modal';
 import { getData } from '../constants/Component';
+import { StateContext } from './state-provider';
 
 export const DatePicker = ({
   show,
@@ -16,7 +17,17 @@ export const DatePicker = ({
   buttonTitle,
   singleItem,
 }) => {
+  const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <DraggableModal
@@ -33,6 +44,9 @@ export const DatePicker = ({
             marginTop: px(2),
             marginBottom: px(12),
           }}
+          onPointerDown={(e) => {
+              dragControls.start(e);
+            }}
           className='font-light text-center'
         >
           {title}
@@ -46,11 +60,12 @@ export const DatePicker = ({
       >
         <Picker
           style={{
-            height: px(215),
+       
             display: 'flex',
             justifyContent: 'space-between',
           }}
-          itemHeight={43}
+          itemHeight={numberPx(43)}
+          height={numberPx(216)}
           value={pickerValue}
           onChange={setPickerValue}
         >
@@ -60,7 +75,7 @@ export const DatePicker = ({
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems:
+                  alignItems: 
                     singleItem || index === 1 ? 'center' : index === 0 ? 'start' : index === 2,
                 }}
                 key={name}
@@ -103,7 +118,7 @@ export const DatePicker = ({
         {buttonTitle && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
-            marginTop={69}
+            marginTop={63}
             height={60}
             borderRadius={0}
             onClick={() => {

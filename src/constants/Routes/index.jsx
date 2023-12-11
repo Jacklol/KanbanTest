@@ -46,9 +46,11 @@ export const routes = {
   presentCard:'present-card',
   addLoyalCard:'/add-loyal-card',
   transfer: '/transfer',
+  favourites:'/favourites',
   statistic:'/statistic',
   cash:'/cash',
   about:'/about',
   feedback:'/feedback',
   notifications:'/notifications',
+  demand:'/demand',
 };
