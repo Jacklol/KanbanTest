@@ -4,6 +4,7 @@ import ad5Image from '@assets/images/ad-5.png';
 import boomImage from '@assets/images/boom.png';
 import cocktailImage from '@assets/images/cocktail.png';
 import icecreamImage from '@assets/images/icecream.png';
+import glory from '@assets/images/glory.png';
 import hero from '@assets/images/hero.png';
 import game from '@assets/images/game.png';
 import {
@@ -13,7 +14,18 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
-import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
+import {
+  Button,
+  Checkbox,
+  Footer,
+  Header,
+  ImageBlock,
+  Input,
+  Slider,
+  SliderNews,
+  Tabs,
+} from '@components';
+import { Map, Placemark, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
@@ -30,6 +42,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
+import { RoundedButton, YandexMap } from '../../components';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -160,10 +173,13 @@ export const ObjectPage = () => {
         />
         <main>
           <div className='relative mb-[65px]'>
-            <div className='h-[183px]'>
-              <img src={hero} alt='heroImage' className='object-contain' />
+            <div className=''>
+              <img src={hero} alt='heroImage' className='w-full' />
             </div>
-            <div className='absolute bottom-[-65px] left-[95px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'></div>
+            <div
+              className='absolute bottom-[-65px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'
+              style={{ left: 'calc(50% - 65px)' }}
+            ></div>
           </div>
           <p className='text-center text-[20px] leading-[26px] font-normal'>Cколково гольф клуб</p>
           <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
@@ -176,7 +192,290 @@ export const ObjectPage = () => {
             <p className='mr-[10px]'>10</p>
             <p>Отзывов</p>
           </div>
-          <div>
+          <div className='flex justify-center items-center gap-[10px] mb-[20px]'>
+            <button className='flex h-[50px] bg-white text-[20px] font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'>
+              <span className='flex items-center pr-[9px] pl-[13px] h-full bg-[#0A84FE]'>
+                <Icon
+                  type={TypesIcon.CHAIR}
+                  width={px(24.1)}
+                  height={px(26.8)}
+                  viewBox={'0 0 24.1 26.8'}
+                />
+              </span>
+              <span className='pr-[5px] pl-[10px]'>Бронировать</span>
+            </button>
+            <div>
+              <RoundedButton
+                style={{
+                  position: 'relative',
+                  margin: 'auto',
+                }}
+                bgColor='white'
+                bgShadow
+                /* onClick={handleNavigateLogin} */
+              >
+                <Icon
+                  type={TypesIcon.STAR}
+                  width={px(27.5)}
+                  height={px(26.233)}
+                  viewBox={'0 0 27.5 26.233'}
+                />
+              </RoundedButton>
+            </div>
+          </div>
+
+          <Tabs
+            tabsArray={[
+              {
+                title: 'Описание',
+                body: (
+                  <div className='container'>
+                    <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
+                    <p className=' mb-[27px] text-[20px] leading-[26px]'>
+                      Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были
+                      не достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот
+                      раз. При заселении были не достаточно любезны…д. Долго происходил заезд. Не
+                      так вкусно готовили в этот раз. При заселении были не достаточно любезны…д
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                title: 'Предложения',
+                body: (
+                  <div className='container'>
+                    <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
+                    <div className='grid grid-cols-2 gap-[8px] mb-[22px]'>
+                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                        <div>
+                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                        </div>
+                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                          Игра
+                        </p>
+                      </div>
+                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                        <div>
+                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                        </div>
+                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                          Отдых
+                        </p>
+                      </div>
+                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                        <div>
+                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                        </div>
+                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                          Услуги
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: 'Галерея',
+                body: (
+                  <div className='mb-[20px]'>
+                    <p
+                      className='container text-[32px] leading-[43px]'
+                      style={{ marginBottom: '9px' }}
+                    >
+                      Галерея
+                    </p>
+                    <Slider
+                      images={[
+                        { type: 'image', src: sliderImage1 },
+                        { type: 'image', src: sliderImage2 },
+                        { type: 'image', src: sliderImage3 },
+                        { type: 'image', src: sliderImage4 },
+                        { type: 'youtube', src: '/video-example.mp4' },
+                        { type: 'image', src: sliderImage5 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: 'Новости',
+                body: (
+                  <div style={{ marginBottom: '20px' }}>
+                    <p
+                      className='container text-[32px] leading-[43px]'
+                      style={{ marginBottom: '9px' }}
+                    >
+                      Новости
+                    </p>
+                    <SliderNews
+                      images={[
+                        { type: 'image', src: sliderImage1 },
+                        { type: 'image', src: sliderImage2 },
+                        { type: 'image', src: sliderImage3 },
+                        { type: 'image', src: sliderImage4 },
+                        { type: 'image', src: sliderImage5 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: 'Условия и правила',
+                body: (
+                  <div className='container' style={{ marginBottom: '20px' }}>
+                    <p
+                      className='text-[20px] leading-[26px] font-normal'
+                      style={{ marginBottom: '10px' }}
+                    >
+                      Посещение Гольф-Клуба:
+                    </p>
+                    <div className='pr-[2px]'>
+                      <p className='text-[15px] leading-[20px]'>
+                        - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
+                        Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
+                      </p>
+                      <p className='text-[15px] leading-[20px]'>
+                        - Члены Клуба и Гости обязаны соблюдать чистоту во всех помещениях. Гости
+                        несут материальную ответственность.
+                      </p>
+                      <p className='text-[15px] leading-[20px]'>
+                        - В связи с тем, что гольф-курорт находится в лесной зоне, и на его
+                        территории встречаются различные животные, такие как косули, лоси, зайцы,
+                        лисы, а порой и змеи, игроки и Гости Клуба должны соблюдать осторожность.
+                      </p>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: 'Карты, Схемы',
+                body: <div className='container' style={{ marginBottom: '20px' }}></div>,
+              },
+              {
+                title: 'Статистика',
+                body: (
+                  <div className='container' style={{ marginBottom: '20px' }}>
+                    <div
+                      className='w-[250px] h-[250px] rounded-[50%] bg-[#A1C935]'
+                      style={{ margin: '0 auto 20px auto' }}
+                    ></div>
+                    <p className='mb-[28px] text-center text-[15px] leading-[20px] font-normal'>
+                      Аналитика. Опыт. Исследования
+                    </p>
+                    <p className='text-center text-[15px] text-[#0A84FE] leading-[20px] font-normal'>
+                      Доступна в Текущих и Прошлых Бронях
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                title: 'Зал славы',
+                body: (
+                  <div className='container' style={{ marginBottom: '20px' }}>
+                    <img src={glory} alt='glory' />
+                  </div>
+                ),
+              },
+              {
+                title: 'Контакты',
+                body: (
+                  <div style={{ marginBottom: '20px' }} className='relative w-full h-[290px]'>
+                    <YMaps className='w-full h-[290px]' style={{ height: '290px' }}>
+                      <div style={{ height: '290px' }}>
+                        <Map
+                          style={{ height: '290px' }}
+                          defaultState={{
+                            center: [52.444_136_902_138_254, 31.001_421_387_878_644],
+                            zoom: 8,
+                          }}
+                        ></Map>
+                      </div>
+                    </YMaps>
+                    <div className='absolute flex gap-[10px] top-[116px]' style={{left: 'calc(50% - 115px)'}}>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                          /* onClick={handleNavigateLogin} */
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                          /* onClick={handleNavigateLogin} */
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                          /* onClick={handleNavigateLogin} */
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                          /* onClick={handleNavigateLogin} */
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div>
+                    </div>
+                  </div>
+                ),
+              },
+            ]}
+          />
+
+          {/* <div>
             <div
               className='container scroll-tabs flex items-center justify-start gap-[10px] overflow-x-auto'
               style={{ scrollbarWidth: 'none' }}
@@ -184,40 +483,65 @@ export const ObjectPage = () => {
               <button
                 onClick={() => setTab('Описание')}
                 type='button'
-                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+                className={`${
+                  tab === 'Описание' ? 'bg-black text-white' : 'border-[black-300] text-black-500'
+                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{
+                  border: '1px solid rgba(0, 0, 0, 0.30)',
+                  color: `${tab === 'Описание' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
+                }}
               >
                 Описание
               </button>
               <button
                 onClick={() => setTab('Предложения')}
                 type='button'
-                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+                className={`${
+                  tab === 'Предложения' ? 'bg-black text-white' : 'border-[black-300]'
+                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{
+                  border: '1px solid rgba(0, 0, 0, 0.30)',
+                  color: `${tab === 'Предложения' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
+                }}
               >
                 Предложения
               </button>
               <button
                 type='button'
                 onClick={() => setTab('Галерея')}
-                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+                className={`${
+                  tab === 'Галерея' ? 'bg-black text-white' : 'border-[black-300]'
+                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{
+                  border: '1px solid rgba(0, 0, 0, 0.30)',
+                  color: `${tab === 'Галерея' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
+                }}
               >
                 Галерея
               </button>
               <button
                 type='button'
                 onClick={() => setTab('Новости')}
-                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+                className={`${
+                  tab === 'Новости' ? 'bg-black text-white' : 'border-[black-300]'
+                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{
+                  border: '1px solid rgba(0, 0, 0, 0.30)',
+                  color: `${tab === 'Новости' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
+                }}
               >
                 Новости
               </button>
               <button
                 type='button'
                 onClick={() => setTab('Условия и правила')}
-                className={`text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px] w-[213px]`}
-                style={{ border: '1px solid rgba(0, 0, 0, 0.30)' }}
+                className={`${
+                  tab === 'Условия и правила' ? 'bg-black text-white' : 'border-[black-300]'
+                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
+                style={{
+                  border: '1px solid rgba(0, 0, 0, 0.30)',
+                  color: `${tab === 'Условия и правила' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
+                }}
               >
                 Условия&nbsp;и&nbsp;правила
               </button>
@@ -226,7 +550,7 @@ export const ObjectPage = () => {
               {tab === 'Описание' && (
                 <div className='container'>
                   <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
-                  <p className=' mb-[20px] text-[20px] leading-[26px]'>
+                  <p className=' mb-[27px] text-[20px] leading-[26px]'>
                     Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не
                     достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот раз.
                     При заселении были не достаточно любезны…д. Долго происходил заезд. Не так
@@ -237,7 +561,7 @@ export const ObjectPage = () => {
               {(tab === 'Описание' || tab === 'Предложения') && (
                 <div className='container'>
                   <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
-                  <div className='grid grid-cols-2 gap-[8px] mb-[20px]'>
+                  <div className='grid grid-cols-2 gap-[8px] mb-[22px]'>
                     <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
                       <div>
                         <img src={game} alt='Игра' className='w-full h-[110px]' />
@@ -267,7 +591,12 @@ export const ObjectPage = () => {
               )}
               {(tab === 'Описание' || tab === 'Галерея') && (
                 <div>
-                  <p className='mb-[9px] text-[32px] leading-[43px]'>Галерея</p>
+                  <p
+                    className='container text-[32px] leading-[43px]'
+                    style={{ marginBottom: '9px' }}
+                  >
+                    Галерея
+                  </p>
                   <Slider
                     images={[
                       { type: 'image', src: sliderImage1 },
@@ -278,11 +607,34 @@ export const ObjectPage = () => {
                       { type: 'image', src: sliderImage5 },
                     ]}
                     setShowSearch={setShowSearch}
+                    sliderInRegistrationCard
+                  />
+                </div>
+              )}
+
+              {(tab === 'Описание' || tab === 'Новости') && (
+                <div>
+                  <p
+                    className='container text-[32px] leading-[43px]'
+                    style={{ marginBottom: '9px' }}
+                  >
+                    Галерея
+                  </p>
+                  <SliderNews
+                    images={[
+                      { type: 'image', src: sliderImage1 },
+                      { type: 'image', src: sliderImage2 },
+                      { type: 'image', src: sliderImage3 },
+                      { type: 'image', src: sliderImage4 },
+                      { type: 'image', src: sliderImage5 },
+                    ]}
+                    setShowSearch={setShowSearch}
+                    sliderInRegistrationCard
                   />
                 </div>
               )}
             </div>
-          </div>
+          </div> */}
 
           {/* <section>
             <div className='container'>

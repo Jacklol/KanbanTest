@@ -12,6 +12,7 @@ export { RoundedButton } from './rounded-button';
 export { ScrollUpToTopArrow } from './scroll-up-to-top';
 export { SettingsButton } from './settings-button';
 export { Slider } from './slider';
+export { SliderNews } from './slider-news';
 export { Button } from './button';
 export { Checkbox } from './checkbox';
 export { SearchInput } from './search-input';
@@ -52,3 +53,4 @@ export {AddLoyalCardPageClientsService} from './add-loyal-card-page-clients-serv
 export {HeaderColorBack} from './header-colorback'
 export {FeedbackStar} from './feedback-star'
 export {SettingProfileComponent} from './setting-profile-component'
+export {Tabs} from './tabs'
