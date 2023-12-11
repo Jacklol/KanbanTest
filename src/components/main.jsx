@@ -16,6 +16,7 @@ export const Main = ({
   fontSize,
   backSubmit,
   feedback,
+  paddingBottom,
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -34,7 +35,7 @@ export const Main = ({
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
-        <div className='home-add-popup-content'>
+        <div className={`home-add-popup-content ${paddingBottom ? 'pb-[80px]' : ''}`}>
           <div
             style={{
               top: px(20),
