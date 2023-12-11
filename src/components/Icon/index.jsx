@@ -109,6 +109,7 @@ import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.s
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 import { ReactComponent as chair } from './icons/chair.svg';
+import { ReactComponent as direction } from './icons/direction.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -219,6 +220,7 @@ const sprite = {
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
   [TypesIcon.CHAIR]:chair,
+  [TypesIcon.DIRECTION]:direction,
 };
 
 export const Icon = (props) => {

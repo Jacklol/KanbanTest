@@ -1,9 +1,7 @@
-import ad2Image from '@assets/images/ad-2.png';
-import ad3Image from '@assets/images/ad-3.png';
-import ad5Image from '@assets/images/ad-5.png';
-import boomImage from '@assets/images/boom.png';
-import cocktailImage from '@assets/images/cocktail.png';
-import icecreamImage from '@assets/images/icecream.png';
+import map1 from '@assets/images/apples-maps.png';
+import map2 from '@assets/images/yandex-nav.png';
+import map3 from '@assets/images/yandex-maps.png';
+import map4 from '@assets/images/google-maps.png';
 import glory from '@assets/images/glory.png';
 import hero from '@assets/images/hero.png';
 import game from '@assets/images/game.png';
@@ -15,25 +13,15 @@ import {
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
 import {
-  Button,
-  Checkbox,
-  Footer,
   Header,
-  ImageBlock,
-  Input,
   Slider,
   SliderNews,
   Tabs,
 } from '@components';
-import { Map, Placemark, YMaps } from 'react-yandex-maps';
+import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
-import { MapButton } from '@components/map-btn';
-import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import SettingsButton from '@components/settings-button';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Banner from '../../components/banner';
-import EventsCards from '../../components/events-cards';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { regexEmail } from './../../constants/Component/index';
@@ -42,7 +30,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
-import { RoundedButton, YandexMap } from '../../components';
+import { RoundedButton } from '../../components';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -61,7 +49,6 @@ export const ObjectPage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
-  const [tab, setTab] = useState('Описание');
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -82,24 +69,6 @@ export const ObjectPage = () => {
 
     dispatch(addSubscription({ email: subscription }));
     setIsChecked(isSubscribed);
-    // fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
-    //   .then((response) => {
-    //     if (response.status === 409) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 421) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 400) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 201) {
-    //       setIsChecked(false);
-    //     } else {
-    //       setIsChecked(false);
-    //     }
-    //     return response.json();
-    //   })
-    //   .catch((error) => {
-    //     setIsChecked(false);
-    //   });
   };
 
   const handleChangeEmail = (e) => {
@@ -160,17 +129,19 @@ export const ObjectPage = () => {
   return (
     <>
       <div className='global-container'>
-        <Header
-          menuToggleOpen={menuToggleOpen}
-          setMenuToggleOpen={setMenuToggleOpen}
-          showFilter={showFilter}
-          setShowFilter={setShowFilter}
-          showSearch={showSearch}
-          setShowSearch={setShowSearch}
-          toggleLockClass={toggleLockClass}
-          showAdd={showAdd}
-          setShowAdd={setShowAdd}
-        />
+        {!showAdPopup && (
+          <Header
+            menuToggleOpen={menuToggleOpen}
+            setMenuToggleOpen={setMenuToggleOpen}
+            showFilter={showFilter}
+            setShowFilter={setShowFilter}
+            showSearch={showSearch}
+            setShowSearch={setShowSearch}
+            toggleLockClass={toggleLockClass}
+            showAdd={showAdd}
+            setShowAdd={setShowAdd}
+          />
+        )}
         <main>
           <div className='relative mb-[65px]'>
             <div className=''>
@@ -392,11 +363,15 @@ export const ObjectPage = () => {
                             center: [52.444_136_902_138_254, 31.001_421_387_878_644],
                             zoom: 8,
                           }}
+                          behaviors={{ disable: ['drag'] }}
                         ></Map>
                       </div>
                     </YMaps>
-                    <div className='absolute flex gap-[10px] top-[116px]' style={{left: 'calc(50% - 115px)'}}>
-                      <div>
+                    <div
+                      className='absolute flex gap-[10px] top-[116px]'
+                      style={{ left: 'calc(50% - 85px)' }}
+                    >
+                      {/* <div>
                         <RoundedButton
                           style={{
                             position: 'relative',
@@ -404,13 +379,30 @@ export const ObjectPage = () => {
                           }}
                           bgColor='white'
                           bgShadow
-                          /* onClick={handleNavigateLogin} */
                         >
                           <Icon
                             type={TypesIcon.STAR}
                             width={px(27.5)}
                             height={px(26.233)}
                             viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div> */}
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='#0A84FE'
+                          bgShadow
+                          /* onClick={handleNavigateLogin} */
+                        >
+                          <Icon
+                            type={TypesIcon.CHAIR}
+                            width={px(24.1)}
+                            height={px(26.8)}
+                            viewBox={'0 0 24.1 26.8'}
                           />
                         </RoundedButton>
                       </div>
@@ -422,13 +414,13 @@ export const ObjectPage = () => {
                           }}
                           bgColor='white'
                           bgShadow
-                          /* onClick={handleNavigateLogin} */
+                          onClick={() => setShowAdPopup(true)}
                         >
                           <Icon
-                            type={TypesIcon.STAR}
-                            width={px(27.5)}
-                            height={px(26.233)}
-                            viewBox={'0 0 27.5 26.233'}
+                            type={TypesIcon.DIRECTION}
+                            width={px(23.4)}
+                            height={px(23.4)}
+                            viewBox={'0 0 23.4 23.4'}
                           />
                         </RoundedButton>
                       </div>
@@ -440,25 +432,7 @@ export const ObjectPage = () => {
                           }}
                           bgColor='white'
                           bgShadow
-                          /* onClick={handleNavigateLogin} */
-                        >
-                          <Icon
-                            type={TypesIcon.STAR}
-                            width={px(27.5)}
-                            height={px(26.233)}
-                            viewBox={'0 0 27.5 26.233'}
-                          />
-                        </RoundedButton>
-                      </div>
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor='white'
-                          bgShadow
-                          /* onClick={handleNavigateLogin} */
+                          /* onClick={setShowAdPopup} */
                         >
                           <Icon
                             type={TypesIcon.STAR}
@@ -474,360 +448,8 @@ export const ObjectPage = () => {
               },
             ]}
           />
-
-          {/* <div>
-            <div
-              className='container scroll-tabs flex items-center justify-start gap-[10px] overflow-x-auto'
-              style={{ scrollbarWidth: 'none' }}
-            >
-              <button
-                onClick={() => setTab('Описание')}
-                type='button'
-                className={`${
-                  tab === 'Описание' ? 'bg-black text-white' : 'border-[black-300] text-black-500'
-                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{
-                  border: '1px solid rgba(0, 0, 0, 0.30)',
-                  color: `${tab === 'Описание' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
-                }}
-              >
-                Описание
-              </button>
-              <button
-                onClick={() => setTab('Предложения')}
-                type='button'
-                className={`${
-                  tab === 'Предложения' ? 'bg-black text-white' : 'border-[black-300]'
-                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{
-                  border: '1px solid rgba(0, 0, 0, 0.30)',
-                  color: `${tab === 'Предложения' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
-                }}
-              >
-                Предложения
-              </button>
-              <button
-                type='button'
-                onClick={() => setTab('Галерея')}
-                className={`${
-                  tab === 'Галерея' ? 'bg-black text-white' : 'border-[black-300]'
-                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{
-                  border: '1px solid rgba(0, 0, 0, 0.30)',
-                  color: `${tab === 'Галерея' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
-                }}
-              >
-                Галерея
-              </button>
-              <button
-                type='button'
-                onClick={() => setTab('Новости')}
-                className={`${
-                  tab === 'Новости' ? 'bg-black text-white' : 'border-[black-300]'
-                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{
-                  border: '1px solid rgba(0, 0, 0, 0.30)',
-                  color: `${tab === 'Новости' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
-                }}
-              >
-                Новости
-              </button>
-              <button
-                type='button'
-                onClick={() => setTab('Условия и правила')}
-                className={`${
-                  tab === 'Условия и правила' ? 'bg-black text-white' : 'border-[black-300]'
-                } text-[20px] leading-[26px] font-normal px-[15px] py-[6px] rounded-[100px]`}
-                style={{
-                  border: '1px solid rgba(0, 0, 0, 0.30)',
-                  color: `${tab === 'Условия и правила' ? 'white' : 'rgba(0, 0, 0, 0.5)'}`,
-                }}
-              >
-                Условия&nbsp;и&nbsp;правила
-              </button>
-            </div>
-            <div>
-              {tab === 'Описание' && (
-                <div className='container'>
-                  <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
-                  <p className=' mb-[27px] text-[20px] leading-[26px]'>
-                    Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были не
-                    достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот раз.
-                    При заселении были не достаточно любезны…д. Долго происходил заезд. Не так
-                    вкусно готовили в этот раз. При заселении были не достаточно любезны…д
-                  </p>
-                </div>
-              )}
-              {(tab === 'Описание' || tab === 'Предложения') && (
-                <div className='container'>
-                  <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
-                  <div className='grid grid-cols-2 gap-[8px] mb-[22px]'>
-                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
-                      <div>
-                        <img src={game} alt='Игра' className='w-full h-[110px]' />
-                      </div>
-                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
-                        Игра
-                      </p>
-                    </div>
-                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
-                      <div>
-                        <img src={game} alt='Игра' className='w-full h-[110px]' />
-                      </div>
-                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
-                        Отдых
-                      </p>
-                    </div>
-                    <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
-                      <div>
-                        <img src={game} alt='Игра' className='w-full h-[110px]' />
-                      </div>
-                      <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
-                        Услуги
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-              {(tab === 'Описание' || tab === 'Галерея') && (
-                <div>
-                  <p
-                    className='container text-[32px] leading-[43px]'
-                    style={{ marginBottom: '9px' }}
-                  >
-                    Галерея
-                  </p>
-                  <Slider
-                    images={[
-                      { type: 'image', src: sliderImage1 },
-                      { type: 'image', src: sliderImage2 },
-                      { type: 'image', src: sliderImage3 },
-                      { type: 'image', src: sliderImage4 },
-                      { type: 'youtube', src: '/video-example.mp4' },
-                      { type: 'image', src: sliderImage5 },
-                    ]}
-                    setShowSearch={setShowSearch}
-                    sliderInRegistrationCard
-                  />
-                </div>
-              )}
-
-              {(tab === 'Описание' || tab === 'Новости') && (
-                <div>
-                  <p
-                    className='container text-[32px] leading-[43px]'
-                    style={{ marginBottom: '9px' }}
-                  >
-                    Галерея
-                  </p>
-                  <SliderNews
-                    images={[
-                      { type: 'image', src: sliderImage1 },
-                      { type: 'image', src: sliderImage2 },
-                      { type: 'image', src: sliderImage3 },
-                      { type: 'image', src: sliderImage4 },
-                      { type: 'image', src: sliderImage5 },
-                    ]}
-                    setShowSearch={setShowSearch}
-                    sliderInRegistrationCard
-                  />
-                </div>
-              )}
-            </div>
-          </div> */}
-
-          {/* <section>
-            <div className='container'>
-              <h1
-                style={{
-                  marginTop: px(10),
-                }}
-                className='home_page_main-title'
-              >
-                Стань членом
-                <br />
-                клуба
-                <br />
-                БРОНИРУЙ и
-                <br />
-                ИГРАЙ
-              </h1>
-              <h2
-                style={{
-                  marginTop: px(5),
-                }}
-                className='home_page_main-title'
-              >
-                Создай профиль члена клуба и
-                <br />
-                получи доступ к лучшим
-                <br />
-                услугам, источникам
-              </h2>
-            </div>
-          </section>
-
-          <section>
-            <div className='container'>
-              <ImageBlock
-                style={{
-                  marginTop: px(25),
-                  marginBottom: px(10),
-                }}
-                src={boomImage}
-              />
-              <div
-                style={{
-                  marginBottom: px(10),
-                  marginRight: px(0),
-                  marginLeft: px(-5),
-                }}
-                className='row '
-              >
-                <div className='col '>
-                  <ImageBlock src={icecreamImage} />
-                </div>
-                <div className='col'>
-                  <ImageBlock
-                    video
-                    videoId='4YxkN_e3MjA'
-                    src={cocktailImage}
-                    adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-            }}
-            className='bg-green '
-          >
-            <div className='container'>
-              <h2
-                style={{
-                  marginBottom: px(20),
-                }}
-                className='h1'
-              >
-                Заголовок
-              </h2>
-              <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
-                <EventsCards
-                  setShowAllEventsCards={setShowAllEventsCards}
-                  showAllEventsCards={showAllEventsCards}
-                />
-              </div>
-              {!showAllEventsCards && (
-                <div
-                  className='m-auto whitespace-nowrap'
-                  style={{
-                    marginTop: px(2),
-                    width: px(156),
-                  }}
-                >
-                  <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
-                </div>
-              )}
-            </div>
-          </section>
-          <section className='home__ad home__ad--2'>
-            <div className='container'>
-              <Link to='https://https://yudginstudio.by'>
-                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
-              </Link>
-            </div>
-          </section>
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-            }}
-            className='bg-green'
-          >
-            <div className='container '>
-              <p
-                style={{
-                  marginBottom: px(10),
-                  fontSize: px(20),
-                  lineHeight: px(25),
-                }}
-                className='text-center font-normal'
-              >
-                <strong>
-                  Подпишитесь на нашу
-                  <br />
-                  рассылку
-                </strong>
-              </p>
-              <p
-                className='text-center font-light'
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(25),
-                }}
-              >
-                Следите за последними новостями о компаниях и продуктах из мира гольфа
-                <br />и получите скидку 15%
-              </p>
-              <form onSubmit={handleSubmit}>
-                <Input
-                  style={{
-                    marginTop: px(10),
-                    marginBottom: px(25),
-                  }}
-                  className={`${!isValidEmail && 'error'}`}
-                  placeholder='E-mail'
-                  onChange={(e) => handleChangeEmail(e.target.value)}
-                  value={subscription}
-                />
-
-                <Checkbox
-                  onChange={(e) => setIsChecked(e.target.checked)}
-                  checked={isChecked}
-                  isChecked={isChecked}
-                  style={{
-                    marginBottom: px(20),
-                  }}
-                  label='Принимаю условия<br>'
-                  link='политики конфиденциальности'
-                  subLabel=' и даю согласие на обработку персональных данных'
-                />
-                <div
-                  className='m-auto'
-                  style={{
-                    width: px(183),
-                  }}
-                >
-                  <Button
-                    marginTop={20}
-                    bgColorHover={'#0a84fe'}
-                    type='submit'
-                    disabled={!isChecked || !isValidEmail || !subscription}
-                    className='flex flex-row '
-                    style={{
-                      gap: px(9.6),
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.MAILSUBSCRIBE}
-                      width={px(19.393)}
-                      height={px(12.929)}
-                      viewBox={'0 0 19.393 12.929'}
-                    />
-                    Подписаться
-                  </Button>
-                </div>
-              </form>
-            </div>
-          </section>
-          <section className='home__ad home__ad--3 ip-0'>
-            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-          </section> */}
         </main>
-        {/* <Footer /> */}
+
         {/* <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
@@ -855,6 +477,48 @@ export const ObjectPage = () => {
           </DraggableModal>
         )} */}
       </div>
+
+      {showAdPopup && (
+        <DraggableModal
+          setShowAdPopup={setShowAdPopup}
+          toggleLockClass={toggleLockClass}
+          show={showAdPopup}
+          onClose={() => {
+            setShowAdPopup(false);
+          }}
+        >
+          <div>
+            <p className='text-center mb-[20px] pt-[5px] pb-[12px] border-b-[1px] border-b-[#B1B1B1]'>
+              Проложить маршрут
+            </p>
+            <div className='container'>
+              <p className='mb-[40px] pl-[2px] pr-[1px] text-[20px] leading-[26px] font-normal text-center'>
+                Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+              </p>
+              <div className='flex justify-center gap-[13px] mb-[5px]'>
+                <div>
+                  <img src={map1} alt='apple-maps' />
+                </div>
+                <div>
+                  <img src={map2} alt='yandex-nav' />
+                </div>
+                <div>
+                  <img src={map3} alt='yandex-maps' />
+                </div>
+                <div>
+                  <img src={map4} alt='google-maps' />
+                </div>
+              </div>
+              <div className='flex justify-center'>
+                <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>Apple Maps</p>
+                <p className='w-[76px] mr-[2px] text-[15px] leading-[20px] text-center font-normal'>Яндекс Навигатор</p>
+                <p className='w-[61px] mr-[14px] text-[15px] leading-[20px] text-center font-normal'>Яндекс Карты</p>
+                <p className='w-[55px] text-[15px] leading-[20px] text-center font-normal'>Google Maps</p>
+              </div>
+            </div>
+          </div>
+        </DraggableModal>
+      )}
     </>
   );
 };
