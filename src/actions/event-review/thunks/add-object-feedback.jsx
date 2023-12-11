@@ -6,23 +6,21 @@ import { addModal } from '../../modal/addModal';
 export const ADD_OBJECT_FEEDBACK = 'appeal/addObjectFeedback';
 
 const onSuccess = () => async (dispatch) => {
-    dispatch(
-        addModal({
-          id: 17,
-          data: {
-            title: 'Спасибо за оценку',
-         buttonLeftText: 'Ok',
-            single: true,
-        
-          },
-          path: 'object-create-feedback'
-        }),
-      );
- 
-  };
+  dispatch(
+    addModal({
+      id: 17,
+      data: {
+        title: 'Спасибо за оценку',
+        buttonLeftText: 'Ok',
+        single: true,
+      },
+      path: 'object-create-feedback',
+    }),
+  );
+};
 
 export const addObjectFeedback = createAsyncThunk(
-    ADD_OBJECT_FEEDBACK,
+  ADD_OBJECT_FEEDBACK,
   createRequest({
     type: ADD_OBJECT_FEEDBACK,
     loader: (data) => authApi.addObjectFeedback(data),

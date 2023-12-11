@@ -4,27 +4,26 @@ import { Icon } from './Icon';
 import user from '../assets/images/jonnyDeph.jpg';
 import { TypesIcon } from '../types/TypesIcon';
 import FeedbackStar from './feedback-star';
-import { feedbackComponentCriterion, feedbackComponentFeedbackTitles } from '../constants/Component';
+import {
+  feedbackComponentCriterion,
+  feedbackComponentFeedbackTitles,
+} from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 
 export const FeedbackComponent = ({ data }) => {
-
   const arr = [1, 2, 3, 4, 5];
 
-  const time = getFormatDate(data.createdAt,false , true).split(' ')[2]
+  const time = getFormatDate(data.createdAt, false, true).split(' ')[2];
 
-const getGate = getFormatDate(data.createdAt,false , true).split(' ')
+  const getGate = getFormatDate(data.createdAt, false, true).split(' ');
 
-  const date = getGate[0][0]==='0'?getGate[0][1]+`\n`+getGate[1]:
-    getGate[0]+`\n`+getGate[1]
+  const date =
+    getGate[0][0] === '0' ? getGate[0][1] + `\n` + getGate[1] : getGate[0] + `\n` + getGate[1];
 
   return (
     <>
-      <div className='flex flex-column ' style={{ marginBottom: px(10), paddingTop:px(17) }}>
-        <div
-          className='flex flex-column '
-          style={{ gap: px(10), marginBottom: px(20) }}
-        >
+      <div className='flex flex-column ' style={{ marginBottom: px(10), paddingTop: px(17) }}>
+        <div className='flex flex-column ' style={{ gap: px(10), marginBottom: px(20) }}>
           {feedbackComponentCriterion.map((item) => (
             <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
               <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>

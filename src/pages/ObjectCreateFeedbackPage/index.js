@@ -6,7 +6,10 @@ import { useDispatch } from 'react-redux';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon } from '../../components/Icon';
 import { addObjectFeedback } from '../../actions/event-review';
-import { createFeedbackPageCriterion, createFeedbackPageFeedbackButtonIcons } from '../../constants/Component';
+import {
+  createFeedbackPageCriterion,
+  createFeedbackPageFeedbackButtonIcons,
+} from '../../constants/Component';
 
 export const ObjectCreateFeedbackPage = () => {
   const { pathname } = useLocation();
@@ -20,8 +23,6 @@ export const ObjectCreateFeedbackPage = () => {
     paymentEstimate: 0,
   });
 
-
-
   const [feedback, setFeedback] = useState({ goodFeedback: '', badFeedback: '' });
 
   useEffect(() => {
@@ -33,14 +34,18 @@ export const ObjectCreateFeedbackPage = () => {
   const onSubmit = (e) => {
     e.preventDefault();
     try {
-      dispatch(addObjectFeedback({ guarantees: estimate.guaranteesEstimate,
-        cleanliness: estimate.cleaningEstimate,
-        silence:estimate.silenceEstimate,
-        rules:estimate.rulesEstimate,
-        payment:estimate.paymentEstimate,
-        positiveText:feedback.goodFeedback,
-        negativeText:feedback.badFeedback,
-        eventId:14}));
+      dispatch(
+        addObjectFeedback({
+          guarantees: estimate.guaranteesEstimate,
+          cleanliness: estimate.cleaningEstimate,
+          silence: estimate.silenceEstimate,
+          rules: estimate.rulesEstimate,
+          payment: estimate.paymentEstimate,
+          positiveText: feedback.goodFeedback,
+          negativeText: feedback.badFeedback,
+          eventId: 14,
+        }),
+      );
     } catch (error) {
       console.log(error);
     }
@@ -133,7 +138,7 @@ export const ObjectCreateFeedbackPage = () => {
         lineHeight={32}
         height={60}
         disabled={!Object.values(estimate).every((num) => num > 0)}
-         onClick={onSubmit}
+        onClick={onSubmit}
       >
         Отправить
       </Button>
