@@ -17,8 +17,9 @@ export const Main = ({
   fontSize,
   backSubmit,
   feedback,
-                       withUserId,
-                       withBanner
+  paddingBottom,
+  withUserId,
+  withBanner
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -37,7 +38,7 @@ export const Main = ({
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
-        <div className='home-add-popup-content'>
+        <div className={`home-add-popup-content ${paddingBottom ? 'pb-[80px]' : ''}`}>
           {withUserId && <div style={{top:px(22)}} className='absolute left-0 right-0 flex flex-row justify-center items-center'>
             <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>ID 484949</p></div> }
           {withBanner && <Banner/>}
