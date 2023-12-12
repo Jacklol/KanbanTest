@@ -108,6 +108,10 @@ import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-bord
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
+import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as adminControl } from './icons/admin-control.svg';
+import { ReactComponent as unlock } from './icons/unlock.svg';
+import { ReactComponent as trash } from './icons/trash.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -217,6 +221,10 @@ const sprite = {
   [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
+  [TypesIcon.ADMINLIST]:adminList,
+  [TypesIcon.ADMINCONTROL]:adminControl,
+  [TypesIcon.UNLOCK]:unlock,
+  [TypesIcon.TRASH]:trash,
 };
 
 export const Icon = (props) => {
