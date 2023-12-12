@@ -110,6 +110,10 @@ import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.s
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 import { ReactComponent as info } from './icons/info.svg';
+import { ReactComponent as confirm } from './icons/confirm.svg';
+import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as phone } from './icons/phone.svg';
+import { ReactComponent as resize } from './icons/resize.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -221,6 +225,10 @@ const sprite = {
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
   [TypesIcon.INFO]:info,
+  [TypesIcon.CONFIRM]:confirm,
+  [TypesIcon.FIRST]:first,
+  [TypesIcon.PHONE]:phone,
+  [TypesIcon.RESIZE]:resize,
 };
 
 export const Icon = (props) => {
