@@ -14,7 +14,6 @@ import { cardsSelector } from '../selectors/event';
 import { locationEvent } from '../actions/event';
 import { HeaderColorBack } from './header-colorback';
 
-
 export const SearchMenuItemFilter = ({
   selectedItem,
   setResultsListItems,
@@ -30,9 +29,8 @@ export const SearchMenuItemFilter = ({
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
   const [scrollActive, setScrollActive] = useState(false);
   const dispatch = useDispatch();
-  const fetchedData = useSelector(cardsSelector)
+  const fetchedData = useSelector(cardsSelector);
 
-  
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -65,10 +63,9 @@ export const SearchMenuItemFilter = ({
     });
   }, [position]);
 
-
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0, take: 100, where: filterTotalOptions }))
-    setResultsListItems(fetchedData)
+    dispatch(locationEvent({ skip: 0, take: 100, where: filterTotalOptions }));
+    setResultsListItems(fetchedData);
     // fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
     //   .then((response) => {
     //     if (!response.ok) {
@@ -105,35 +102,44 @@ export const SearchMenuItemFilter = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      const element = document.getElementById("scroll");
+      const element = document.getElementById('scroll');
       const scrollTop = element.scrollTop;
       const height = element.scrollHeight - element.clientHeight - 110;
 
-      if (scrollTop >height || scrollTop > prevScrollTop.current) {
+      if (scrollTop > height || scrollTop > prevScrollTop.current) {
         setScrollActive(false);
       } else if (scrollTop < prevScrollTop.current) {
         setScrollActive(true);
       }
-      prevScrollTop.current = scrollTop;     
+      prevScrollTop.current = scrollTop;
     };
-    
-    const element = document.getElementById("scroll");
+
+    const element = document.getElementById('scroll');
     element.addEventListener('scroll', handleScroll);
     return () => element.removeEventListener('scroll', handleScroll);
   }, []);
 
-
   return (
     <div className='search-menu-item-filter-container'>
-      <HeaderColorBack onClick={handleNavigate}/>
-      <div      id="scroll" className='search-menu-item-filter-overflow '>
-        <div className='search-menu-item-filter-content'>
-          <p     style={{
+      <HeaderColorBack onClick={handleNavigate} />
+      <div id='scroll' className='search-menu-item-filter-overflow '>
+        <div
+          className='search-menu-item-filter-content'
+          style={{
+            paddingBottom: px(80),
+          }}
+        >
+          <p
+            style={{
               paddingTop: px(20),
               width: px(210),
               fontSize: px(32),
               lineHeight: px(32),
-            }} className='font-light'>{selectedItem?.title}</p>
+            }}
+            className='font-light'
+          >
+            {selectedItem?.title}
+          </p>
           {position && (
             <div className='search-menu-item-filter-horiz-slider'>
               <div className='search-menu-item-filter-horiz-slider-data'>
@@ -180,13 +186,13 @@ export const SearchMenuItemFilter = ({
               );
             })}
             <div
-       
               style={{
                 gap: `${px(10)}`,
                 bottom: px(-8),
-            
               }}
-              className={`${ !scrollActive&&  'opacity-0 overflow-hidden'} fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center`}
+              className={`${
+                !scrollActive && 'opacity-0 overflow-hidden'
+              } fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center`}
             >
               {!!selectedOptions?.length && (
                 <RoundedButton onClick={handleClear} bgShadow>
@@ -208,8 +214,14 @@ export const SearchMenuItemFilter = ({
               </RoundedButton>
             </div>
           </div>
-          <div >
-            <Button marginTop={0} borderRadius={0} height={60} onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
+          <div>
+            <Button
+              marginTop={0}
+              borderRadius={0}
+              height={60}
+              onClick={() => setResultsListOpen(true)}
+              disabled={!isFiltersSelected}
+            >
               Применить
             </Button>
           </div>
