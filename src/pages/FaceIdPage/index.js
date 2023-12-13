@@ -33,13 +33,14 @@ export const FaceIdPage = () => {
   };
 
   const onClickButtonClose = () => {
-    navigate('/login');
-  };
-
-  const onClickButtonSubmit = () => {
     setErrorCount(0);
     setError(false);
     setCode('');
+   
+  };
+
+  const onClickButtonSubmit = () => {
+    navigate('/login');
   };
 
   const handleClose = () => {
