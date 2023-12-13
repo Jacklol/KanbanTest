@@ -75,7 +75,7 @@ export const AddCodePage = () => {
         }}
       >
         {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot key={index} isChangeCode error={false} code={code} index={index} />;
+          return <FaceIdDot key={index}  code={code} index={index} />;
         })}
       </div>
       <div className='flex justify-center'>
