@@ -112,6 +112,7 @@ import { ReactComponent as adminList } from './icons/admin-list.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as unlock } from './icons/unlock.svg';
 import { ReactComponent as trash } from './icons/trash.svg';
+import { ReactComponent as locker } from './icons/locker.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -225,6 +226,7 @@ const sprite = {
   [TypesIcon.ADMINCONTROL]:adminControl,
   [TypesIcon.UNLOCK]:unlock,
   [TypesIcon.TRASH]:trash,
+  [TypesIcon.LOCKER]:locker,
 };
 
 export const Icon = (props) => {

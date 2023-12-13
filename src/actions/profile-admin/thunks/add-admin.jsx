@@ -1,31 +1,45 @@
-import * as authApi from '@/api/appeal';
+import * as profileAdminApi from '@/api/profile-admin';
 import { createRequest } from '@/helpers/api/createRequest';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { addModal } from '../../modal/addModal';
+import { addModal } from '@/actions/modal';
 
-export const ADD_APPEAL = 'appeal/addFeedback';
+export const ADD_ADMIN = 'profile-admin/addAdmin';
 
-const onSuccess = () => async (dispatch) => {
-    dispatch(
-        addModal({
-          id: 7,
-          data: {
-            title: 'Ваше обращение успешно отправлено.Ответ придет на почту в течении 24 часов',
-         buttonLeftText: 'Ok',
-            single: true,
-        
-          },
-          path: 'user-profile'
-        }),
-      );
- 
-  };
+const onFail = (error) => async (dispatch) => {
+  if (error) {
+    await dispatch(
+      addModal({
+        id: 2,
+        data: {
+          title: 'Такой пользователь не зарегистрирован. Вы можете пригласить его к управлению',
+          buttonLeftText: 'Ok',
+          single: true,
+        },
+      }),
+    );
+  }
+};
 
-export const addAppeal = createAsyncThunk(
-    ADD_APPEAL,
+const onSuccess =  (data) => async (dispatch) => {
+  await dispatch(
+    addModal({
+      id: 2,
+      data: {
+        title: `Администратор ${data} успешно добавлен`,
+        buttonLeftText: 'Ok',
+        single: true,
+      },
+    }),
+  );
+
+};
+
+export const addAdmin = createAsyncThunk(
+  ADD_ADMIN,
   createRequest({
-    type: ADD_APPEAL,
-    loader: (data) => authApi.addAppeal(data),
-    onSuccess,
+    type: ADD_ADMIN,
+    loader: (data) => profileAdminApi.addAdmin(data),
+    onFail,
+    onSuccess: (data) => onSuccess(data.data.name),
   }),
 );

@@ -5,13 +5,24 @@ import user from '../assets/images/jonnyDeph.jpg';
 import { TypesIcon } from '../types/TypesIcon';
 import Switch from '../components/switch';
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { blockAdmin } from '../actions/profile-admin';
 
-export const AdminManager = ({ className, style }) => {
+export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
+  const dispatch = useDispatch();
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
 
   const handleControl = () => {
     setControl(!control);
+  };
+
+  const handleLock = () => {
+    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }));
+  }
+  
+  const handleUnlock = () => {
+    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'PENDING' }));
   }
 
   return (
@@ -40,7 +51,7 @@ export const AdminManager = ({ className, style }) => {
               lineHeight: px(26),
             }}
           >
-            Григорий Отрепьев
+            {admin.name}
           </p>
           <p
             className='font-normal'
@@ -49,7 +60,7 @@ export const AdminManager = ({ className, style }) => {
               lineHeight: px(20),
             }}
           >
-            ID: 75847575
+            ID: {admin.adminId}
           </p>
           <p
             className='font-normal'
@@ -86,16 +97,35 @@ export const AdminManager = ({ className, style }) => {
             fill={`${control ? 'white' : '#0a84fe'}`}
           />
         </RoundedButton>
+        {admin.status === 'PENDING' ? (
+          <RoundedButton
+            onClick={handleLock}
+            bgShadow
+            style={{
+              height: px(60),
+              width: px(60),
+            }}
+          >
+            <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox='0 0 21 28' />
+          </RoundedButton>
+        ) : (
+          <RoundedButton
+            onClick={handleUnlock}
+            bgShadow
+            style={{
+              backgroundColor: '#F81902',
+              height: px(60),
+              width: px(60),
+            }}
+          >
+            <Icon type={TypesIcon.LOCKER} width={px(21)} height={px(28)} viewBox='0 0 21 28' />
+          </RoundedButton>
+        )}
         <RoundedButton
-          bgShadow
-          style={{
-            height: px(60),
-            width: px(60),
+          onClick={() => {
+            deleteAdmin(true);
+            getId(admin.id);
           }}
-        >
-          <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox='0 0 21 28' />
-        </RoundedButton>
-        <RoundedButton
           bgShadow
           style={{
             height: px(60),

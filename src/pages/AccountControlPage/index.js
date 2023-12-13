@@ -1,15 +1,22 @@
-import { Main, RoundedButton, AdminManager } from '../../components';
+import { Main, RoundedButton, AdminManager, CustomAlert } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { accountControlPageIcons as icons } from '../../constants/Component';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { adminsSelector } from '../../selectors/profile-admin';
+import { getAdmins, deleteAdmin } from '../../actions/profile-admin';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
+  const [adminId, setAdminId] = useState();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [deleteReq, setDeleteReq] = useState(false);
+  const admins = useSelector(adminsSelector);
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
@@ -18,6 +25,14 @@ export const AccountControl = () => {
   const addAdmin = () => {
     navigate('/add-administrator');
   };
+
+  const removeAdmin = () => {
+    dispatch(deleteAdmin({ profileAdminId: adminId }));
+  }
+
+  useEffect(() => {
+    dispatch(getAdmins());
+  }, []);
 
   return (
     <Main title='Управление кабинетом' light lineHeight={32}>
@@ -167,8 +182,11 @@ export const AccountControl = () => {
             </div>
             <p className='text-[20px] leading-[26px] font-normal'>Администраторы</p>
           </div>
-          {[{ name: 'Петя Васечкин' }, { name: 'Вася Петров' }].map((item, index, array) => (
+          {admins?.map((item, index, array) => (
             <AdminManager
+              deleteAdmin={setDeleteReq}
+              getId = {setAdminId}
+              admin={item}
               key={item.name}
               className={index === array.length - 1 ? 'mb-[22px]' : 'mb-[33.5px] pb-[45.5px]'}
               style={{
@@ -178,6 +196,29 @@ export const AccountControl = () => {
           ))}
         </>
       )}
+      {deleteReq && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            removeAdmin();
+            setDeleteReq(false);
+          }}
+          onClickButtonClose={() => setDeleteReq(false)}
+          title={'Вы уверены, что хотите удалить администратора'}
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Удалить'}
+        >
+        </CustomAlert>
+      )}
+      {/* {submit && (
+        <CustomAlert
+          onClickButtonSubmit={() => setSubmit(false)} 
+          
+          title={'Временно'}
+          single
+          buttonRightText={'Ок'}
+        />
+      )} */}
+
     </Main>
   );
 };

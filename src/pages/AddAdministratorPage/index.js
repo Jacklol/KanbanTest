@@ -1,8 +1,11 @@
 import { Button, Main } from '../../components';
 import { useState } from 'react';
 import StyledInput from '../../components/styled-input';
+import { useDispatch } from 'react-redux';
+import { addAdmin } from '../../actions/profile-admin';
 
 export const AddAdministratorPage = () => {
+  const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
 
@@ -12,6 +15,12 @@ export const AddAdministratorPage = () => {
 
   const changeRoomHandler = (e) => {
     setRoomValue(e.target.value);
+  };
+
+  const addAdministrator = async () => {
+    dispatch(addAdmin({ name: nameValue, adminId: +roomValue }));
+    setNameValue('');
+    setRoomValue('');
   };
 
   return (
@@ -37,7 +46,7 @@ export const AddAdministratorPage = () => {
             isSettingsProfilePage
           />
         </div>
-        <Button height={60} borderRadius={0} className='w-full'>
+        <Button height={60} borderRadius={0} className='w-full' onClick={addAdministrator}>
           Отправить на заверение
         </Button>
       </div>

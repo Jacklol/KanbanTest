@@ -11,6 +11,7 @@ import { isSubscription } from './subscription';
 import { searchedValue } from './search';
 import { visit } from './visit';
 import { notification } from './notification';
+import { profileAdmin } from './profile-admin';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -35,7 +36,7 @@ export const createRootReducer = () => {
     event,
     isSubscription,
     searchedValue,
-
+    profileAdmin,
   });
 
   return (state, action) => {

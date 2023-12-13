@@ -109,4 +109,5 @@ export const TypesIcon = {
   ADMINCONTROL: 'ADMINCONTROL',
   UNLOCK: 'UNLOCK',
   TRASH: 'TRASH',
+  LOCKER: 'LOCKER',
 };
