@@ -52,4 +52,6 @@ export {AddLoyalCardPageClientsService} from './add-loyal-card-page-clients-serv
 export {HeaderColorBack} from './header-colorback'
 export {FeedbackStar} from './feedback-star'
 export {SettingProfileComponent} from './setting-profile-component'
+export {HeaderWithSearch} from './header-with-search'
+export {Pagination} from './pagination'
 export {FeedbackComponent} from './feedback-component'
