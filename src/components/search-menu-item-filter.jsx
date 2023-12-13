@@ -122,12 +122,12 @@ export const SearchMenuItemFilter = ({
   return (
     <div className='search-menu-item-filter-container'>
       <HeaderColorBack onClick={handleNavigate} />
-      <div id='scroll' className='search-menu-item-filter-overflow '>
+      <div id='scroll' className='search-menu-item-filter-overflow ' style={{
+        paddingBottom: px(80),
+      }}>
         <div
           className='search-menu-item-filter-content'
-          style={{
-            paddingBottom: px(80),
-          }}
+
         >
           <p
             style={{

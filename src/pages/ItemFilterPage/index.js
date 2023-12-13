@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
 import { useLocation } from 'react-router-dom';
@@ -10,6 +10,13 @@ export const ItemFilterPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+
+    document.documentElement.classList.add("lock")
+  }, [])
+
+
   return (
     <div className="global-container">
       <main>
