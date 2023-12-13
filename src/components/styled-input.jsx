@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { px } from '../constants/Px';
 import InputMask from 'react-input-mask';
+import { regexEmail, timeDate } from '../constants/Component';
+import InputWithDataPicker from './input-with-dataPicker';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -17,17 +19,31 @@ export const StyledInput = ({
   phoneInput,
   bigTitle,
   isBorder,
+  bluePlaceholder,
+  options,
+  country,
+  id,
+  withDatePicker,
+  openPicker,
+  timePhone,
+  endTimePhone,
+  letEmailValidation,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
-
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
+  const [isValidEmail, setIsValidEmail] = useState(true);
 
   return (
     <div
-      className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
-        isFocus ? 'border-[1px]' : value&&!isBorder ? 'border-0' : 'border-[1px]'
-      }`}
+      className={` flex flex-column min-w-full ${
+        !isValidEmail
+          ? 'border-solid border-[2px] border-[red]'
+          : `border-solid  border-black border-opacity-30 ${
+              isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
+            }`
+      }
+       `}
       style={{
         height: `${px(60)}`,
         padding: isSettingsProfilePage
@@ -37,9 +53,9 @@ export const StyledInput = ({
       }}
       onClick={navigate}
     >
-      {!isSettingsProfilePage && (
+      {!isSettingsProfilePage && !withDatePicker ? (
         <p
-          className={`text-black font-normal  ${
+          className={`text-[black] font-normal  ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
           }`}
           style={{
@@ -50,10 +66,37 @@ export const StyledInput = ({
         >
           {title}
         </p>
+      ) : (
+        !isSettingsProfilePage &&
+        withDatePicker && (
+          <div
+            className='flex flex-row w-full items-center'
+            style={{ gap: px(20), marginRight: bigTitle && withDatePicker && px(-18) }}
+          >
+            <p
+              className={`text-[black] font-normal`}
+              style={{
+                lineHeight: `${px(26)}`,
+                fontSize: `${px(20)}`,
+              }}
+            >
+              {title}
+            </p>
+            <InputWithDataPicker
+              id={id}
+              openPicker={openPicker}
+              endTimePhone={endTimePhone}
+              timePhone={timePhone}
+            />
+          </div>
+        )
       )}
+
       {phoneInput ? (
         <InputMask
-          mask={value === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
+          mask={
+            value === '+7' || country !== 'Беларусь' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'
+          }
           className={`focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
           } placeholder:text-black  min-w-full`}
@@ -69,18 +112,58 @@ export const StyledInput = ({
           onFocus={onFocus}
           onBlur={onBlur}
         />
-      ) : (
-        <input
+      ) : options ? (
+        <select
           value={value}
           onChange={(e) => onChange(e, title)}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
+            opacity: 0.5,
+            marginLeft: px(-4),
+          }}
+          className={`focus:outline-0 font-normal  min-w-full `}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          disabled={navigate || disabled ? true : false}
+        >
+          <option className='text-[black]' selected>
+            Выбор из списка
+          </option>
+          {options?.map((e) => (
+            <option className='text-[black]' value={e}>
+              {e}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <input
+          value={value}
+          onChange={
+            letEmailValidation
+              ? (e) => {
+                  onChange(e, title);
+                  setIsValidEmail(regexEmail.test(e.target.value));
+                }
+              : (e) => {
+                  onChange(e, title);
+                }
+          }
+          style={{
+            lineHeight: `${px(26)}`,
+            fontSize: `${px(20)}`,
+            height: `${px(26)}`,
           }}
           className={`focus:outline-0 font-normal  ${
-            placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } placeholder:text-black  min-w-full`}
+            bluePlaceholder
+              ? ''
+              : placeholderOpacity
+              ? `placeholder:opacity-50`
+              : 'placeholder:opacity-30'
+          }  ${
+            bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'
+          } min-w-full `}
           placeholder={placeholder}
           onFocus={onFocus}
           onBlur={onBlur}

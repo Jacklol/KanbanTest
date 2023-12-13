@@ -54,4 +54,5 @@ export const routes = {
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
   demand:'/demand',
+  objectDescription:'/object-description'
 };
