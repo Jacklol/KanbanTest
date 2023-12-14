@@ -12,7 +12,6 @@ import { StateContext } from './state-provider';
 import Pagination from './pagination';
 import getCroppedImg from '../constants/Images';
 
-
 const array = [
   {
     id: 0,
@@ -158,7 +157,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
   const inputRef = useRef(null);
   const [filesSrc, setFilesSrc] = useState(null);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [croppedAreaPixels, setcroppedAreaPixels] =useState(null)
+  const [croppedAreaPixels, setcroppedAreaPixels] = useState(null);
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState(null);
   const [slideIndex, setslideIndex] = useState(index || 0);
@@ -167,7 +166,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
-    console.log('test2222')
+    console.log('test2222');
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -205,47 +204,31 @@ export const StyledAvatar = ({ handleClose, index }) => {
     setDisabled(true);
   };
 
-
-
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
-
-
-
 
   //handle save
   const handleSave = async (e) => {
     e.preventDefault();
 
     try {
-      const croppedImage = await getCroppedImg(
-        filesSrc?.url,
-        croppedAreaPixels
-      );
-      console.log("donee", { croppedImage });
+      const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels);
+      console.log('donee', { croppedImage });
       setCroppedImage(croppedImage);
-      console.log('croppedImage', croppedImage)
+      console.log('croppedImage', croppedImage);
       const formDateFile = new FormData();
 
       formDateFile.append('files', croppedImage);
       formDateFile.append('files', croppedImage);
       dispatch(profileAvatar(formDateFile));
-      setCroppedImage(null)
-      setCrop({ x: 0, y: 0 })
-      setFilesSrc(null)
-      setCroppedImage(null)
+      setCroppedImage(null);
+      setCrop({ x: 0, y: 0 });
+      setFilesSrc(null);
+      setCroppedImage(null);
     } catch (e) {
       console.error(e);
     }
-  
-    
-
-
-
-
-   
-
 
     dispatch(getProfile());
     handleClose();
@@ -254,6 +237,8 @@ export const StyledAvatar = ({ handleClose, index }) => {
   };
 
   const handleDeletePhoto = (e) => {
+    setCroppedImage(null);
+    setCrop({ x: 0, y: 0 });
     setFilesSrc(null);
     setDisabled(false);
   };
@@ -339,7 +324,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
           className='relative bg-[#0A84FE4D] overflow-y-scroll  '
           key={slideIndex}
         >
-          {/* {!filesSrc && (
+          {!filesSrc && (
             <div
               style={{
                 width: px(array?.[slideIndex]?.cropWidth),
@@ -350,10 +335,10 @@ export const StyledAvatar = ({ handleClose, index }) => {
             >
               <Icon type={TypesIcon.RESIZE} viewBox='0 0 70 70' width={px(70)} height={px(70)} />
             </div>
-          )} */}
+          )}
 
           <Cropper
-                    key={slideIndex}
+            key={slideIndex}
             // ref={cropRef}
             image={filesSrc?.url}
             crop={crop}
@@ -366,15 +351,10 @@ export const StyledAvatar = ({ handleClose, index }) => {
                 boxShadow: 'none',
                 background: '#ffffff80',
                 border: 'none',
-
-              
               },
             }}
-
             restrictPosition={false}
             cropSize={{
-
-    
               width: numberPx(204),
               height: numberPx(204),
             }}
