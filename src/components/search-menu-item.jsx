@@ -12,14 +12,15 @@ export const SearchMenuItem = ({
   handleMenuItemClick,
   index,
   selectedPreferences,
+  selectedItem,
 }) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const handleSearchMenuItemClick = () => {
     if (isCountry) {
-        navigate('/preferences')
+      navigate('/preferences');
     } else if (handleMenuItemClick) {
       handleMenuItemClick(index);
-      navigate('/item-filter')
+      navigate('/item-filter', { state: { selectedItem: selectedItem } });
     }
   };
 
@@ -45,9 +46,7 @@ export const SearchMenuItem = ({
         </>
       )}
       <h3 className={`search-menu-item-title ${strong ? 'strong' : ''}`}>
-        {title
-          ? `${title}`
-          : `${selectedPreferences.country} / ${selectedPreferences.currency}`}
+        {title ? `${title}` : `${selectedPreferences.country} / ${selectedPreferences.currency}`}
       </h3>
     </div>
   );
