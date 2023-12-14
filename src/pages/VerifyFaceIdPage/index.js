@@ -2,8 +2,8 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete, signupBiometric,  } from '../../actions/auth';
-import { signupChallenge } from '../../api/auth';
+import { authCodeDelete  } from '../../actions/auth';
+import { signupBiometric, signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
@@ -37,8 +37,8 @@ export const VerifyFaceIdPage = () => {
         publicKey: parsedOptions,
       });
       console.log('credential',credential)
-      await dispatch(
-        signupBiometric(
+
+      const ressignupBiometric= await  signupBiometric(
           cbor.encode({
             rawId: credential.rawId,
             type: credential.type,
@@ -47,8 +47,9 @@ export const VerifyFaceIdPage = () => {
               clientDataJSON: credential.response.clientDataJSON,
             },
           }),
-        ),
-      );
+        )
+        console.log('ressignupBiometric', ressignupBiometric)
+      
     } catch (error) {
       setError(true);
     }
