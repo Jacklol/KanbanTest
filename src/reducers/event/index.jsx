@@ -14,6 +14,6 @@ export const event = createReducer({}, (builder) => {
 export const eventObject = createReducer({}, (builder) => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
-    ob: payload,
+    object: payload?.data,
   }));
 });
