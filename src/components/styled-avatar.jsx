@@ -213,8 +213,8 @@ export const StyledAvatar = ({ handleClose, index }) => {
     console.log('cropRef.current', cropRef.current);
 
     const formDateFile = new FormData();
-    formDateFile.append('files', croppedImage, 'image.png');
-    formDateFile.append('files', croppedImage, 'image.png');
+    formDateFile.append('files',filesSrc?.file);
+    formDateFile.append('files', filesSrc?.file);
 
     dispatch(profileAvatar(formDateFile));
     dispatch(getProfile());
