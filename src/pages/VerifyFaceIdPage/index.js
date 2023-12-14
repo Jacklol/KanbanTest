@@ -51,6 +51,7 @@ export const VerifyFaceIdPage = () => {
         console.log('ressignupBiometric', ressignupBiometric)
       
     } catch (error) {
+      console.log(error)
       setError(true);
     }
   };
