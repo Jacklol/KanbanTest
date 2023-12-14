@@ -123,6 +123,7 @@ export const SearchMenuItemFilter = ({
       <div
         style={{
           paddingTop: px(80),
+          paddingBottom:px(22)
         }}
       >
         <div className='search-menu-item-filter-content'>
