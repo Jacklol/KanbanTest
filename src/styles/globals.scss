@@ -15,6 +15,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: #fff;
+  overflow-x: hidden;
 }
 
 main {
@@ -44,3 +45,9 @@ main {
   align-items: center;
   justify-content: center;
 }
+
+.swiper-zoom-container{
+  display: flex;
+      align-items: center;
+      justify-content: center;
+  }
