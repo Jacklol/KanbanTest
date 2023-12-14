@@ -13,6 +13,7 @@ import { favourites } from './favourites';
 import { visit } from './visit';
 import { notification } from './notification';
 import { eventReview } from './event-review';
+import {eventObject} from './event'
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -39,6 +40,8 @@ export const createRootReducer = () => {
     notification,
     favourites,
     eventReview,
+    eventObject
+
   });
 
   return (state, action) => {

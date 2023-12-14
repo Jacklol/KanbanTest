@@ -2,21 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   DatePicker,
   HeaderColorBack,
-  ObjectDescriptionTextarea,
-  ObjectDescriptionTitles,
-  Slider,
 } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
-import StyledInput from '../../components/styled-input';
 import RoundedButton from '../../components/rounded-button';
 import { useLocation } from 'react-router';
 import {
   objectDescriptionPageData,
-  objectDescriptionPageInputs,
-  objectDescriptionPageSliders,
-  objectDescriptionPageTextareaSizes,
   timeDate,
 } from '../../constants/Component';
 import ObjectNameObjectDescriptionPage from '../../components/object-name-object-description-page';
@@ -24,6 +17,9 @@ import GalleryObjectDescriptionPage from '../../components/gallery-object-descri
 import RulesObjectDescriptionPage from '../../components/rules-object-description-page';
 import MapsObjectDescriptionPage from '../../components/maps-object-description-page';
 import ContactsObjectDescriptionPage from '../../components/contacts-object-description-page';
+import { useDispatch, useSelector } from 'react-redux';
+import { eventObjectSelector } from '../../selectors/event';
+import { getEvent } from '../../actions/event';
 
 export const ObjectDescriptionPage = () => {
   const [inputsData, setInputsData] = useState(objectDescriptionPageData);
@@ -32,6 +28,7 @@ export const ObjectDescriptionPage = () => {
   const [scrollActive, setScrollActive] = useState(true);
   const [show, setShow] = useState(false);
   const [id, setId] = useState(null);
+  const dispatch = useDispatch();
 
   const [timePhone1, setTimePhone1] = useState({
     hour: 'Время.',
@@ -48,6 +45,22 @@ export const ObjectDescriptionPage = () => {
   });
 
   const [isPeriod, setIsPeriod] = useState('');
+
+
+
+  const p = useSelector(eventObjectSelector);
+
+
+
+  console.log(p);
+
+useEffect(()=>{dispatch(getEvent({id:16}))
+  console.log('jhbjhh')},[p?.id])
+
+
+
+
+
 
   const handleClear = () => {
     setInputsData(objectDescriptionPageData);
@@ -98,6 +111,14 @@ export const ObjectDescriptionPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+
+  // async function y (){
+  //   const response = await axios.get(`http://localhost:3001/api/event/${16}`)
+  //   console.log(response);
+  // }
+  //
+  // y()
 
   return (
     <div className='search-menu-item-filter-container'>

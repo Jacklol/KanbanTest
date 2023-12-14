@@ -1,4 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
+import { getEvent } from '../../actions/event';
 import { locationEvent } from '../../actions/event';
 
 
@@ -7,5 +8,12 @@ export const event = createReducer({}, (builder) => {
   builder.addCase(locationEvent.fulfilled, (state, { payload }) => ({
     ...state,
     cards: payload?.data?.data,
+  }));
+});
+
+export const eventObject = createReducer({}, (builder) => {
+  builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
+    ...state,
+    ob: payload,
   }));
 });
