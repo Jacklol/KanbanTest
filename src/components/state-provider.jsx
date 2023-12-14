@@ -15,6 +15,7 @@ export const StateProvider = ({ children }) => {
     iconUrl: '/russia.png',
   });
   const [selectedOptions, setSelectedOptions] = useState([])
+  const [selectedOptionsTitle,setSelectedOptionsTitle] = useState([])
   const [showSearch, setShowSearch] = useState(false);
   const dragControls = useDragControls()
   const [selectedItem, setSelectedItem] = useState(null);
@@ -41,6 +42,8 @@ export const StateProvider = ({ children }) => {
         dragControls,
         setSelectedOptions,
         selectedOptions,
+        selectedOptionsTitle,
+        setSelectedOptionsTitle
 
    
       }}

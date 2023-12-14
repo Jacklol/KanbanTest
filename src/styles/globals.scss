@@ -3,6 +3,9 @@
 * {
   box-sizing: border-box;
 }
+*:disabled{
+  background: transparent;
+}
 
 html {
   display: flex;
