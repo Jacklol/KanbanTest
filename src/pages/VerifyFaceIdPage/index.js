@@ -33,23 +33,24 @@ export const VerifyFaceIdPage = () => {
       let res = await signupChallenge(cbor.encode({}));
       console.log('RES', res);
       const parsedOptions = await cbor.decodeFirstSync(res?.data);
-      console.log('parsedOptions', parsedOptions);
+
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
       console.log('credential', credential);
-
-      const ressignupBiometric = await signupBiometric(
-        cbor.encode({
-          rawId: credential.rawId,
-          type: credential.type,
-          response: {
-            attestationObject: credential.response.attestationObject,
-            clientDataJSON: credential.response.clientDataJSON,
-          },
-        }),
-      );
-      console.log('ressignupBiometric', ressignupBiometric);
+      setTimeout(async () => {
+        const ressignupBiometric = await signupBiometric(
+          cbor.encode({
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              attestationObject: credential.response.attestationObject,
+              clientDataJSON: credential.response.clientDataJSON,
+            },
+          }),
+        );
+        console.log('ressignupBiometric', ressignupBiometric);
+      }, 3000);
     } catch (error) {
       console.log(error);
       setError(true);
