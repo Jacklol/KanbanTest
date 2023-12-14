@@ -22,7 +22,6 @@ export const NotificationsPage = () => {
   const paymentMethodsRef = useRef(null);
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
-  console.log('notification массив всех сообщений')
   const eventName = useSelector(eventNameSelector);
   const offers = useSelector(offersSelector);
 
