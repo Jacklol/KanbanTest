@@ -7,5 +7,6 @@ export const notification = createReducer({}, (builder) => {
     ...state,
     notification: payload?.data?.all,
     events: payload?.data?.events,
+    eventName: Array.from(new Set (payload?.data?.events?.map(item => item?.eventName)))
   }));
 });

@@ -8,12 +8,27 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import Input from './input';
 
-export const HeaderWithSearch = () => {
+export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
 
   const profile = useSelector(profileSelector);
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+
+  const closeSearch = () => {
+    setSearchValue('');
+    setSearchReq('');
+    setSearch(false);
+  };
+
+  const handleKeyPress = (event) => {
+    if (event.key === 'Escape') {
+      setSearchValue('');
+    }
+    if (event.key === 'Enter') {
+      setSearchReq(searchValue);
+    }
+  };
 
   useEffect(() => {
     dispatch(refresh());
@@ -67,9 +82,10 @@ export const HeaderWithSearch = () => {
             {search && (
               <input
                 placeholder='Искать...'
-                className='w-full'
+                className='header__input w-full'
                 style={{ height: px(36), fontSize: px(20), lineHeight: px(26) }}
                 value={searchValue}
+                onKeyDown={handleKeyPress}
                 onChange={(e) => {
                   setSearchValue(e.target.value);
                 }}
@@ -96,6 +112,7 @@ export const HeaderWithSearch = () => {
             <div
               style={{ height: px(38), width: px(40) }}
               className='flex items-center justify-center'
+              onClick={closeSearch}
             >
               <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
             </div>

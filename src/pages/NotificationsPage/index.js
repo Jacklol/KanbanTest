@@ -22,9 +22,9 @@ export const NotificationsPage = () => {
   const paymentMethodsRef = useRef(null);
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
-  console.log('notification массив всех сообщений')
   const eventName = useSelector(eventNameSelector);
   const offers = useSelector(offersSelector);
+  const [searchReq, setSearchReq] = useState('');
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
@@ -32,7 +32,7 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
-
+  console.log(data)
   const handleChangeId = (id) => {
     setId(id);
     setEventId(0);
@@ -47,17 +47,18 @@ export const NotificationsPage = () => {
 
   useEffect(() => {
     dispatch(getNotification());
-    if (data?.length < 50) {
+    /* if (data?.length < 50) {
       dispatch(addNotification());
       dispatch(addNotificationEvent());
-    }
+    } */
   }, []);
 
   useEffect(() => {
     if (id === 1) {
-      if (events?.length) {
-        eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications);
-      }
+      /* if (events?.length) { */
+      /* eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications); */
+      eventId === 0 ? setData(notification) : setData(events?.filter(ev => ev?.eventName === eventId).notifications);
+      /* } */
     } else {
       setData(offers);
     }
@@ -77,6 +78,7 @@ export const NotificationsPage = () => {
         // toggleLockClass={toggleLockClass}
         showAdd={showAdd}
         setShowAdd={setShowAdd}
+        setSearchReq={setSearchReq}
       />
       <main
         style={{
@@ -148,17 +150,19 @@ export const NotificationsPage = () => {
                 Все
               </div>
             </SwiperSlide>
-            {eventName?.map((item) => (
+            {eventName?.map((item, index) => (
               <SwiperSlide
                 key={item?.id}
                 style={{
                   width: px(153),
                   height: px(38),
-                  color: eventId === item?.id && '#FFFFFF',
-                  background: eventId === item?.id && '#000000',
+                  color: eventId === item ? '#FFFFFF' : '#000000',
+                  background: eventId === item ? '#000000' : '#FFFFFF',
                   borderRadius: px(50),
                 }}
-                onClick={() => handleChangeEventId(item?.id)}
+                onClick={() => {
+                  console.log(index + 1)
+                  handleChangeEventId(item)}}
               >
                 <div
                   style={{
@@ -171,7 +175,7 @@ export const NotificationsPage = () => {
                   }}
                   className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
                 >
-                  {item?.name?.length > 8 ? `${item.name?.substring(0, 8)}...` : item?.name}
+                  {item?.length > 8 ? `${item.substring(0, 8)}...` : item}
                 </div>
               </SwiperSlide>
             ))}
@@ -184,54 +188,56 @@ export const NotificationsPage = () => {
           className='flex flex-col'
         >
           {!!data?.length ? (
-            data?.map((item) => (
-              <div
-                key={item?.id}
-                style={{
-                  paddingRight: px(15),
-                  paddingLeft: px(15),
-                }}
-                className='flex'
-              >
+            data
+              ?.filter((item) => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
+              .map((item) => (
                 <div
+                  key={item?.id}
                   style={{
-                    width: px(51),
-                    paddingTop: px(5),
-                    paddingBottom: px(14),
+                    paddingRight: px(15),
+                    paddingLeft: px(15),
                   }}
-                  className='flex flex-col justify-between'
+                  className='flex'
                 >
-                  <div>
-                    <p
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                        color: item?.isRead ? '#000000' : '#FF0A0A',
-                      }}
-                    >
-                      {getFormatDateHours(item?.createdAt)}
-                    </p>
-                  </div>
-                  <img
-                    alt='avatar'
+                  <div
                     style={{
-                      width: px(40),
-                      height: px(40),
-                      borderRadius: px(40),
+                      width: px(51),
+                      paddingTop: px(5),
+                      paddingBottom: px(14),
                     }}
-                    src={user}
-                  />
+                    className='flex flex-col justify-between'
+                  >
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          color: item?.isRead ? '#000000' : '#FF0A0A',
+                        }}
+                      >
+                        {getFormatDateHours(item?.createdAt)}
+                      </p>
+                    </div>
+                    <img
+                      alt='avatar'
+                      style={{
+                        width: px(40),
+                        height: px(40),
+                        borderRadius: px(40),
+                      }}
+                      src={user}
+                    />
+                  </div>
+                  <div
+                    style={{
+                      paddingLeft: px(10),
+                    }}
+                    className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                  >
+                    <p>{item?.content}</p>
+                  </div>
                 </div>
-                <div
-                  style={{
-                    paddingLeft: px(10),
-                  }}
-                  className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-                >
-                  <p>{item?.content}</p>
-                </div>
-              </div>
-            ))
+              ))
           ) : (
             <div>
               <p
@@ -250,4 +256,3 @@ export const NotificationsPage = () => {
     </div>
   );
 };
-
