@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -11,6 +11,7 @@ import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 import Pagination from './pagination';
 import getCroppedImg from '../constants/Images';
+
 
 const array = [
   {
@@ -157,6 +158,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
   const inputRef = useRef(null);
   const [filesSrc, setFilesSrc] = useState(null);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [croppedAreaPixels, setcroppedAreaPixels] =useState(null)
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState(null);
   const [slideIndex, setslideIndex] = useState(index || 0);
@@ -165,6 +167,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
+    console.log('test2222')
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -202,21 +205,48 @@ export const StyledAvatar = ({ handleClose, index }) => {
     setDisabled(true);
   };
 
-  const handleCropComplete = async (croppedArea, croppedAreaPixels) => {
-    const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels);
-    console.log('croppedImage', croppedImage);
-    setCroppedImage(croppedImage);
-  };
+
+
+  const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
+    setcroppedAreaPixels(croppedAreaPixels);
+  }, []);
+
+
+
 
   //handle save
-  const handleSave = async () => {
-    console.log('cropRef.current', cropRef.current);
+  const handleSave = async (e) => {
+    e.preventDefault();
 
-    const formDateFile = new FormData();
-    formDateFile.append('files',filesSrc?.file);
-    formDateFile.append('files', filesSrc?.file);
+    try {
+      const croppedImage = await getCroppedImg(
+        filesSrc?.url,
+        croppedAreaPixels
+      );
+      console.log("donee", { croppedImage });
+      setCroppedImage(croppedImage);
+      console.log('croppedImage', croppedImage)
+      const formDateFile = new FormData();
 
-    dispatch(profileAvatar(formDateFile));
+      formDateFile.append('files', croppedImage);
+      formDateFile.append('files', croppedImage);
+      dispatch(profileAvatar(formDateFile));
+      setCroppedImage(null)
+      setCrop({ x: 0, y: 0 })
+      setFilesSrc(null)
+      setCroppedImage(null)
+    } catch (e) {
+      console.error(e);
+    }
+  
+    
+
+
+
+
+   
+
+
     dispatch(getProfile());
     handleClose();
 
@@ -303,13 +333,13 @@ export const StyledAvatar = ({ handleClose, index }) => {
         </div>
         <div
           style={{
-            width: px(array?.[slideIndex]?.width),
-            height: px(array?.[slideIndex]?.height),
+            width: '320px',
+            height: '304px',
           }}
-          className='relative bg-[#0A84FE4D] '
+          className='relative bg-[#0A84FE4D] overflow-y-scroll  '
           key={slideIndex}
         >
-          {!filesSrc && (
+          {/* {!filesSrc && (
             <div
               style={{
                 width: px(array?.[slideIndex]?.cropWidth),
@@ -320,10 +350,11 @@ export const StyledAvatar = ({ handleClose, index }) => {
             >
               <Icon type={TypesIcon.RESIZE} viewBox='0 0 70 70' width={px(70)} height={px(70)} />
             </div>
-          )}
+          )} */}
 
           <Cropper
-            ref={cropRef}
+                    key={slideIndex}
+            // ref={cropRef}
             image={filesSrc?.url}
             crop={crop}
             zoom={zoom}
@@ -339,13 +370,13 @@ export const StyledAvatar = ({ handleClose, index }) => {
               
               },
             }}
-            cropShape ='round'
+
             restrictPosition={false}
             cropSize={{
 
-              borderRadius: numberPx(array?.[slideIndex]?.borderRadius),
-              width: numberPx(array?.[slideIndex]?.cropWidth),
-              height: numberPx(array?.[slideIndex]?.cropHeight),
+    
+              width: numberPx(204),
+              height: numberPx(204),
             }}
             showGrid={false}
           />
