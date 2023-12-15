@@ -92,8 +92,7 @@ export const LoginPage = () => {
         />
         {isSendPhone && (
           <div className='number'>
-            <Input className='border-solid border-[#dddddd] ' style={{
-              borderWidth: px(1),
+            <Input style={{
               borderRadius: px(0),
               margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
             }} placeholder='Ввести код…' onChange={handleChangeCode} value={code} />

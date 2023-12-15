@@ -214,14 +214,6 @@ export const blockTheAccountPageTimeData = [
   },
 ];
 
-export const transferTheAccountPageTimeData = {
-  title: 'Начало периода',
-  data: [
-    { id: 1, subTitle: 'Время' },
-    { id: 2, subTitle: 'Дата' },
-  ],
-};
-
 export const selectionsDate = {
   month: [
     'Январь',
@@ -397,9 +389,9 @@ export const settingsProfilePagePlaceholderOthers = [
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = [
-  'Ссылка',
-  'Ссылка',
-  'Ссылка',
+  'https://',
+  'https://',
+  'https://',
 ];
 
 export const timeDateSendingNotification = {

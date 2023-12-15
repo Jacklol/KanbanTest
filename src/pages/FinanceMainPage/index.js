@@ -53,8 +53,7 @@ export const FinanceMainPage = () => {
     bik: '',
     payment_account: '',
   });
-  console.log(!Object?.values(finaceInfo)?.every((value) => value === ''));
-  console.log(!!selectedFiles?.length);
+
 
   const handleFileUpload = (event) => {
     event?.preventDefault();
