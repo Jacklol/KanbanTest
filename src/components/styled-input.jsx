@@ -14,7 +14,9 @@ export const StyledInput = ({
   textOpacity,
   placeholderOpacity,
   disabled,
-  phoneInput, bigTitle
+  phoneInput,
+  bigTitle,
+  isBorder,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -24,7 +26,7 @@ export const StyledInput = ({
   return (
     <div
       className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
-        isFocus ? 'border-[1px]' : value ? 'border-0' : 'border-[1px]'
+        isFocus ? 'border-[1px]' : value&&!isBorder ? 'border-0' : 'border-[1px]'
       }`}
       style={{
         height: `${px(60)}`,
@@ -43,7 +45,7 @@ export const StyledInput = ({
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
-            marginRight:bigTitle && px(-18)
+            marginRight: bigTitle && px(-18),
           }}
         >
           {title}
@@ -51,10 +53,10 @@ export const StyledInput = ({
       )}
       {phoneInput ? (
         <InputMask
-          mask={value === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
+          mask={value[1] === '7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
           className={`focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } placeholder:text-black  min-w-full`}
+          } placeholder:text-black  min-w-full `}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,

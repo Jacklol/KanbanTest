@@ -1,26 +1,52 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 
-export const FeedbackStar = ({estimate,setEstimate}) => {
+export const FeedbackStar = ({
+  estimate,
+  setEstimate,
+  createObjectFeedback,
+  objectKey,
+  starId,
+  selectedStar,
+  setSelectedStar,
+  objectFeedback,
+  feedbackEstimate,
+}) => {
+  const appEstimate = () => {
+    if (starId === selectedStar) setSelectedStar((selectedStar) => selectedStar - 1);
+    else setSelectedStar(starId);
+  };
 
-  const [bg, setBg] = useState(false)
-
-  const appEstimate =()=>{
-    if(!bg){
-      setBg(!bg)
-      setEstimate( estimate=>estimate + 1)
-        }
-    if(bg ){
-      setBg(!bg)
-      setEstimate(estimate=>estimate-1)
+  const objectEstimate = () => {
+    if (starId === estimate[objectKey]) {
+      setEstimate({ ...estimate, [objectKey]: starId - 1 });
+    } else {
+      setEstimate({ ...estimate, [objectKey]: starId });
     }
-  }
-  const starBg = bg?'FEEDBACKSTARFILL':'FEEDBACKSTARBORDER'
-  return (
-    <div onClick={appEstimate}><Icon type={TypesIcon[starBg]} width={px(31)} height={px(31)} viewBox={'0 0 31 31'}/></div>
+  };
+  const starBg = createObjectFeedback
+    ? starId <= estimate[objectKey]
+      ? 'FEEDBACKSTARFILL'
+      : 'FEEDBACKSTARBORDER'
+    : starId <= selectedStar
+    ? 'FEEDBACKSTARFILL'
+    : 'FEEDBACKSTARBORDER';
 
+  const objectFeedbackBgStar =
+    objectFeedback &&
+    feedbackEstimate &&
+    (starId <= feedbackEstimate[objectKey] ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
+  return (
+    <div onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}>
+      <Icon
+        type={TypesIcon[objectFeedback ? objectFeedbackBgStar : starBg]}
+        width={px(31)}
+        height={px(31)}
+        viewBox={'0 0 31 31'}
+      />
+    </div>
   );
 };
 

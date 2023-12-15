@@ -5,9 +5,9 @@ import FooterDropdown from '../../components/footer-dropdown';
 import LoyalCard from '../../components/loyal-card';
 import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { SwiperSlide } from 'swiper/react';
 
 export const CardsTypesPage = () => {
-
   const navigate = useNavigate();
   const handleNavigateBack = () => {
     navigate(-1);
@@ -15,7 +15,7 @@ export const CardsTypesPage = () => {
 
   return (
     <div className='global-container '>
-      <HeaderColorBack onClick={handleNavigateBack}/>
+      <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
           style={{
@@ -45,25 +45,28 @@ export const CardsTypesPage = () => {
             padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
           }}
         >
-          <FooterSlider
-            loop
-            slidesPerView={2}
-            gap={20}
-            cards
-            pagination
-            slides={cardTypesPageCardData.map((item) => (
-              <LoyalCard
-              key={item?.id}
-                color={item?.textColor}
-               bgColor={item?.bgColor}
-                bgImg={item?.bgImg}
-                cardNumber={item?.cardNumber}
-                ownerName={item?.ownerName}
-                cardType={item?.cardType}
-                percent={item?.percent}
-              />
+          <FooterSlider slidesPerView={2} gap={20} cards pagination>
+            {cardTypesPageCardData.map((item) => (
+              <SwiperSlide key={item?.id} className='swiper-slide'>
+                <div
+                  style={{
+                    width: px(135),
+                    height: px(100),
+                  }}
+                >
+                  <LoyalCard
+                    color={item?.textColor}
+                    bgColor={item?.bgColor}
+                    bgImg={item?.bgImg}
+                    cardNumber={item?.cardNumber}
+                    ownerName={item?.ownerName}
+                    cardType={item?.cardType}
+                    percent={item?.percent}
+                  />
+                </div>
+              </SwiperSlide>
             ))}
-          />
+          </FooterSlider>
         </div>
 
         <div
@@ -85,8 +88,8 @@ export const CardsTypesPage = () => {
               fill={'black'}
               paddingTop={item.paddingTop || 24}
               paddingBottom={item.paddingBottom || 26}
-              borderBottom={ true}
-              borderTop={ false}
+              borderBottom={true}
+              borderTop={false}
               fontSize={15}
               lineHeight={20}
             />

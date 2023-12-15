@@ -11,6 +11,7 @@ import {
   footerProjectXOptions,
 } from '../constants/Component';
 import { Link, useLocation } from 'react-router-dom';
+import { SwiperSlide } from 'swiper/react';
 
 export const Footer = () => {
   const { pathname } = useLocation();
@@ -70,7 +71,20 @@ export const Footer = () => {
             <p>Безопасные покупки</p>
           </div>
           <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
-            <FooterSlider slides={footerCardsSliderIcons} slidesPerView={3} gap={15} />
+            <FooterSlider slidesPerView={3} gap={15}>
+              {footerCardsSliderIcons.map((item) => (
+                <SwiperSlide key={item?.id} className='swiper-slide'>
+                  <div className={`footer__payment-methods-images-img ${item?.className}`}>
+                    <Icon
+                      type={item?.type}
+                      width={item?.width}
+                      height={item?.height}
+                      viewBox={item?.viewBox}
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </FooterSlider>
           </div>
         </div>
         <div className='footer__copyright'>

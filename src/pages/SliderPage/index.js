@@ -69,19 +69,9 @@ export const SliderPage = () => {
           <div className='home_page-hero-popup-overflow'>
             <div className='search-menu-item-preferences-close' onClick={closePopup}>
               {screenWidthVertical ? (
-                <Icon
-                type={TypesIcon.CROSS}
-                width={px(17)}
-                height={px(17)}
-                viewBox={'0 0 17 17'}
-                />
+                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
               ) : (
-                <Icon
-                  type={TypesIcon.CROSS}
-                  width={px(17)}
-                  height={px(17)}
-                  viewBox={'0 0 17 17'}
-                />
+                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
               )}
             </div>
 
@@ -92,7 +82,7 @@ export const SliderPage = () => {
                 {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
                   spaceBetween={0}
-                  modules={[Navigation, Pagination,Zoom]}
+                  modules={[Navigation, Pagination, Zoom]}
                   pagination={{ clickable: true }}
                   navigation={{
                     prevEl: '.popup-arrow-prev',
@@ -104,15 +94,18 @@ export const SliderPage = () => {
                 >
                   {state.map((img, i) => (
                     <SwiperSlide key={i}>
-                      <div className="swiper-zoom-container">
-                      {img.type === 'image' ? (
-                        <img src={img.src} className='slider__image' alt={`slider-${i}`} />
-                      ) : img.type === 'youtube' ? (
-                        <div className='swiper-youtube'>
-                          <StyledVideo src={img.src} />
-                        </div>
-                      ) : null}
-                        </div>
+                      <div
+                        className='swiper-zoom-container'
+                        style={{ height: screenWidthHorizontal && '100%' }}
+                      >
+                        {img.type === 'image' ? (
+                          <img src={img.src} className='slider__image' alt={`slider-${i}`} />
+                        ) : img.type === 'youtube' ? (
+                          <div className='swiper-youtube' style={{ height: screenWidthHorizontal && '100%' }}>
+                            <StyledVideo src={img.src} />
+                          </div>
+                        ) : null}
+                      </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
