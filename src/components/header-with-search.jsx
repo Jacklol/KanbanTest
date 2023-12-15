@@ -6,10 +6,11 @@ import { px } from '../constants/Px';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import Input from './input';
+import { useNavigate } from 'react-router';
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate(); 
 
   const profile = useSelector(profileSelector);
   const [search, setSearch] = useState(false);
@@ -19,6 +20,10 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     setSearchValue('');
     setSearchReq('');
     setSearch(false);
+  };
+
+  const handleClose = () => {
+    navigate(-1);
   };
 
   const handleKeyPress = (event) => {
@@ -48,7 +53,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     <header className='header'>
       <nav className='header__navbar navbar'>
         <div className='flex items-center'>
-          <div>
+          <div onClick={handleClose}>
             <Icon
               type={TypesIcon.COLORBACK}
               viewBox='0 0 11.61 19.762'
@@ -98,7 +103,6 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                 paddingRight: px(24),
               }}
             >
-              {/* <div>15</div> */}
               <Icon
                 type={TypesIcon.HEADERBELL}
                 width={px(19.901)}
