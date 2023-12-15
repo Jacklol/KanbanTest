@@ -74,9 +74,9 @@ export const AddCodePage = () => {
           paddingBottom: `${px(23.5)}`,
         }}
       >
-        {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot key={index}  code={code} index={index} />;
-        })}
+        {Array?.from({ length: 4 }, (_, index) => (
+          <FaceIdDot key={index} code={code} index={index} />
+        ))}
       </div>
       <div className='flex justify-center'>
         <div

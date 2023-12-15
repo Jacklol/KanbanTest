@@ -160,8 +160,7 @@ export const FaceIdPage = () => {
               paddingBottom: `${px(23.5)}`,
             }}
           >
-            {[0, 1, 2, 3].map((index) => {
-              return (
+       {Array?.from({ length: 4 }, (_, index) => (
                 <FaceIdDot
                   confrirm={confrirm}
                   key={index}
@@ -169,8 +168,7 @@ export const FaceIdPage = () => {
                   code={code}
                   index={index}
                 />
-              );
-            })}
+           ))}
           </div>
 
           <div
