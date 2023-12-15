@@ -143,21 +143,29 @@ export const SettingProfileComponent = ({ profile }) => {
   };
 
   return (
-    <div className='h-[100vh]'>
+    <>
       <div
-        className='w-full flex flex-column justify-center '
+        className='w-full '
         style={{
           height: px(60),
-          paddingLeft: px(15),
         }}
       >
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(19.76)}
+        <div
+          className=' cursor-pointer flex flex-column justify-center'
+          style={{
+            height: px(60),
+            width: px(60),
+            paddingLeft: px(15),
+          }}
           onClick={handleNavigateBack}
-        />
+        >
+          <Icon
+            type={TypesIcon.COLORBACK}
+            viewBox='0 0 11.6 19.76'
+            width={px(11.6)}
+            height={px(19.76)}
+          />
+        </div>
       </div>
       <main
         style={{
@@ -488,7 +496,7 @@ export const SettingProfileComponent = ({ profile }) => {
           <Footer />
         </div>
       </main>
-    </div>
+    </>
   );
 };
 

@@ -25,7 +25,7 @@ export const StyledInput = ({
 
   return (
     <div
-      className={`border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
+      className={` border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
         isFocus ? 'border-[1px]' : value&&!isBorder ? 'border-0' : 'border-[1px]'
       }`}
       style={{

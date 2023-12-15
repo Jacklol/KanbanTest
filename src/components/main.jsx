@@ -19,7 +19,7 @@ export const Main = ({
   feedback,
   paddingBottom,
   withUserId,
-  withBanner
+  withBanner,
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -38,34 +38,47 @@ export const Main = ({
   return (
     <div className='home-add-popup-container'>
       <div className='home-add-popup-container-overflow'>
-        <div className={`home-add-popup-content ${paddingBottom ? 'pb-[80px]' : ''}`}>
-          {withUserId && <div style={{top:px(22)}} className='absolute left-0 right-0 flex flex-row justify-center items-center'>
-            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>ID 484949</p></div> }
-          {withBanner && <Banner/>}
+        <div className={`  home-add-popup-content ${paddingBottom ? 'pb-[80px]' : ''}`}>
+          {withUserId && (
+            <div
+              style={{ top: px(22) }}
+              className='absolute left-0 right-0 flex flex-row justify-center items-center'
+            >
+              <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+                ID 484949
+              </p>
+            </div>
+          )}
+          {withBanner && <Banner />}
+
           <div
-            style={{
-              top: px(20),
-              left: `${!registration && !feedback && px(15)}`,
-              right: `${(registration || feedback) && px(28)}`,
-            }}
-            className='absolute bg-[#fff] cursor-pointer'
+            className=' absolute top-0 right-0  '
+            style={{ height: px(60), width: px(60) }}
             onClick={handleNavigateBack}
           >
-
-            {registration || feedback ? (
-              <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
-            ) : (
-              <Icon
-                type={TypesIcon.COLORBACK}
-                viewBox='0 0 11.6 19.76'
-                width={px(11.6)}
-                height={px(19.76)}
-              />
-            )}
+            <div
+              style={{
+                marginTop: px(19),
+                marginLeft: `${!registration && !feedback && px(15)}`,
+                marginRight: `${(registration || feedback) && px(28)}`,
+              }}
+              className=' bg-[#fff] cursor-pointer  flex justify-end '
+            >
+              {registration || feedback ? (
+                <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
+              ) : (
+                <Icon
+                  type={TypesIcon.COLORBACK}
+                  viewBox='0 0 11.6 19.76'
+                  width={px(11.6)}
+                  height={px(19.76)}
+                />
+              )}
+            </div>
           </div>
           <div
             style={{
-              padding: `${withBanner?px(10):px(19)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: `${withBanner ? px(10) : px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&
