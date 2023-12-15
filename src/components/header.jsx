@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
+import { getProfile } from '../actions/profile';
+import { px } from '../constants/Px';
 import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
-import DraggableModal from './draggable-modal';
-import Search from './search';
-import { refresh } from '../actions/auth/thunks/refresh';
+import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { px } from '../constants/Px';
-import { profileSelector } from '../selectors/profile';
-import { getProfile } from '../actions/profile';
+import DraggableModal from './draggable-modal';
+import Search from './search';
 
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, firstLetter }) => {
@@ -24,10 +23,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-
-  useEffect(() => {
-    dispatch(refresh());
-  }, []);
 
   useEffect(() => {
     if (!profile?.id) {

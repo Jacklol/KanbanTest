@@ -44,7 +44,7 @@ export const FaceIdPage = () => {
   };
 
   const handleClose = () => {
-    navigate('/user-profile');
+    navigate('/login');
   };
 
   const loginByKey = async (e) => {

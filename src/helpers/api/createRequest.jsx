@@ -1,12 +1,8 @@
 import { addLoader, updateLoader } from '@/actions/loaders';
-import { getApiPath } from '@/helpers/api/request';
-import { getSessionFromStorage, removeSessionFromStorage, setSessionToStorageWithNewRefreshToken } from '@/helpers/auth/session';
 import { selectLoadersByName } from '@/selectors/loaders';
-import  StatusCode  from '@/types/Errors';
-import  {LoaderState}  from '@/types/Loaders/LoaderState';
-import axios from 'axios';
-
-
+import StatusCode from '@/types/Errors';
+import { LoaderState } from '@/types/Loaders/LoaderState';
+import { refresh } from '../../api/auth';
 
 // eslint-disable-next-line import/no-mutable-exports
 export let createRequest = ({
@@ -35,46 +31,27 @@ export let createRequest = ({
         } catch (err) {
             const typedError = err;
             const isAuthorizeError = typedError.statusCode === StatusCode.UNAUTHORIZED;
-            const {
-                accessToken,
-                refreshToken: token,
-            } = getSessionFromStorage() || {};
+   
 
             if (isAuthorizeError) {
+
+              await refresh();
+       
                 try {
                     const result = await loader(arg, thunkAPI);
                     thunkAPI.dispatch(updateLoader(type, LoaderState.FULFILLED));
+                   
+          
                     return thunkAPI.fulfillWithValue(result);
                 } catch (e) {
                     if (onFail) {
-       
+                        console.log('4qrararrar')
+             
+                   
                         thunkAPI.dispatch(onFail(typedError));
                     }
 
-                    if (accessToken && token) {
-                        const headers = {};
-                        if (typeof window !== 'undefined') {
-                            const mindboxDeviceUUID = localStorage.getItem('mindboxDeviceUUID');
-                            if (mindboxDeviceUUID) {
-                                headers['device-uuid'] = mindboxDeviceUUID;
-                            }
-                        }
-
-                        axios.post(`${getApiPath()}/api/auth/refresh`, {
-                            refreshToken: token,
-                        }, {
-                            headers,
-                        })
-                            .then(response => {
-                                setSessionToStorageWithNewRefreshToken(response.data);
-                                document.location.reload();
-                                document.cookie = `accessToken =${response.data?.accessToken}; path=/;`;
-                            })
-                            .catch(error => {                             
-                                removeSessionFromStorage();
-                                document.location.reload();
-                            });
-                    }
+                   
 
                     return thunkAPI.rejectWithValue(e);
                 }
