@@ -55,67 +55,389 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { RootRouter } from './RootRouter';
 
 export const Router = () => (
   <StateProvider>
     <Routes>
       <Route path='/' element={<HomePage />} />
-      <Route path={routes.profile} element={<ProfilePage />} />
+      <Route
+        path={routes.profile}
+        element={
+          <RootRouter>
+            <ProfilePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.blocked}
+        element={
+          <RootRouter>
+            <BlockedPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.registrationObject}
+        element={
+          <RootRouter>
+            <RegistrationObjectPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.userProfile}
+        element={
+          <RootRouter>
+            <UserProfile />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.userAccount}
+        element={
+          <RootRouter>
+            <UserAccount />
+          </RootRouter>
+        }
+      />
+
+      <Route path={routes.openSoon} element={<OpenSoonPage />} />
+
+      <Route
+        path={routes.sms}
+        element={
+          <RootRouter>
+            <SMSPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.verifyFaceId}
+        element={
+          <RootRouter>
+            <VerifyFaceIdPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.deleteAccountPage}
+        element={
+          <RootRouter>
+            <DeleteAccountPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.history}
+        element={
+          <RootRouter>
+            <History />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.notification}
+        element={
+          <RootRouter>
+            <Notification />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.confidentialInfo}
+        element={
+          <RootRouter>
+            <ConfidentialInfoPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.settingsProfile}
+        element={
+          <RootRouter>
+            <SettingsProfilePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.changePhone}
+        element={
+          <RootRouter>
+            <ChangePhonePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addCode}
+        element={
+          <RootRouter>
+            <AddCodePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notificationDevices}
+        element={
+          <RootRouter>
+            <NotificationDevices />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notificationDevicesList}
+        element={
+          <RootRouter>
+            <NotificationDevicesList />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notificationPushCodes}
+        element={
+          <RootRouter>
+            <NotificationPushCodes />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notificationSendingTime}
+        element={
+          <RootRouter>
+            <NotificationSendingTime />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addEmail}
+        element={
+          <RootRouter>
+            <AddEmailPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.appeals}
+        element={
+          <RootRouter>
+            <AppealsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addCard}
+        element={
+          <RootRouter>
+            <AddCardPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.finance}
+        element={
+          <RootRouter>
+            <FinanceMainPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.mobile}
+        element={
+          <RootRouter>
+            <MobilePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.accountControl}
+        element={
+          <RootRouter>
+            <AccountControl />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.blockTheAccount}
+        element={
+          <RootRouter>
+            <BlockTheAccountPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.rulesAndConditions}
+        element={
+          <RootRouter>
+            <RulesAndConditionsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.translationOffice}
+        element={
+          <RootRouter>
+            <TranslationOfficePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.holiday}
+        element={
+          <RootRouter>
+            <HolidayPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.clubCards}
+        element={
+          <RootRouter>
+            <ClubCardsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.sort}
+        element={
+          <RootRouter>
+            <SortPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.presentCard}
+        element={
+          <RootRouter>
+            <PresentCardPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.test}
+        element={
+          <RootRouter>
+            <Test />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addLoyalCard}
+        element={
+          <RootRouter>
+            <AddLoyalCardPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.cardTypes}
+        element={
+          <RootRouter>
+            <CardsTypesPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addLoyalCard}
+        element={
+          <RootRouter>
+            <AddLoyalCardPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.favourites}
+        element={
+          <RootRouter>
+            <FavouritesPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notifications}
+        element={
+          <RootRouter>
+            <NotificationsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.statistic}
+        element={
+          <RootRouter>
+            <StatisticPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.cash}
+        element={
+          <RootRouter>
+            <CashPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.about}
+        element={
+          <RootRouter>
+            <AboutPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.feedback}
+        element={
+          <RootRouter>
+            <FeedbackPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.notifications}
+        element={
+          <RootRouter>
+            <NotificationsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.objectCreateFeedback}
+        element={
+          <RootRouter>
+            <ObjectCreateFeedbackPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.objectFeedback}
+        element={
+          <RootRouter>
+            <ObjectFeedbackPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.demand}
+        element={
+          <RootRouter>
+            <DemandPage />
+          </RootRouter>
+        }
+      />
+      <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
-      <Route path={routes.blocked} element={<BlockedPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
-      <Route path={routes.registrationObject} element={<RegistrationObjectPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
-      <Route path={routes.userProfile} element={<UserProfile />} />
-      <Route path={routes.slider} element={<SliderPage />} />
-      <Route path={routes.userProfile} element={<UserProfile />} />
-      <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.userAccount} element={<UserAccount />} />
-      <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={routes.openSoon} element={<OpenSoonPage />} />
-      <Route path={routes.filter} element={<FilterPage />} />
-      <Route path={routes.sms} element={<SMSPage />} />
-      <Route path={routes.verifyFaceId} element={<VerifyFaceIdPage />} />
-      <Route path={routes.deleteAccountPage} element={<DeleteAccountPage />} />
-      <Route path={routes.history} element={<History />} />
-      <Route path={routes.notification} element={<Notification />} />
-      <Route path={routes.confidentialInfo} element={<ConfidentialInfoPage />} />
-      <Route path={routes.settingsProfile} element={<SettingsProfilePage />} />
-      <Route path={routes.changePhone} element={<ChangePhonePage />} />
-      <Route path={routes.addCode} element={<AddCodePage />} />
-      <Route path={routes.notificationDevices} element={<NotificationDevices />} />
-      <Route path={routes.notificationDevicesList} element={<NotificationDevicesList />} />
-      <Route path={routes.notificationPushCodes} element={<NotificationPushCodes />} />
-      <Route path={routes.notificationSendingTime} element={<NotificationSendingTime />} />
-      <Route path={routes.addEmail} element={<AddEmailPage />} />
-      <Route path={routes.appeals} element={<AppealsPage />} />
-      <Route path={routes.addCard} element={<AddCardPage />} />
-      <Route path={routes.finance} element={<FinanceMainPage />} />
-      <Route path={routes.mobile} element={<MobilePage />} />
-      <Route path={routes.accountControl} element={<AccountControl />} />
-      <Route path={routes.blockTheAccount} element={<BlockTheAccountPage />} />
-      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
-      <Route path={routes.translationOffice} element={<TranslationOfficePage />} />
-      <Route path={routes.holiday} element={<HolidayPage />} />
-      <Route path={routes.clubCards} element={<ClubCardsPage />} />
-      <Route path={routes.sort} element={<SortPage />} />
-      <Route path={routes.presentCard} element={<PresentCardPage />} />
-      <Route path={routes.test} element={<Test />} />
-      <Route path={routes.cardTypes} element={<CardsTypesPage />} />
-      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
-      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
-      <Route path={routes.favourites} element={<FavouritesPage />} />
-      <Route path={routes.notifications} element={<NotificationsPage />} />
-      <Route path={routes.statistic} element={<StatisticPage />} />
-      <Route path={routes.cash} element={<CashPage />} />
-      <Route path={routes.about} element={<AboutPage />} />
-      <Route path={routes.feedback} element={<FeedbackPage />} />
-      <Route path={routes.notifications} element={<NotificationsPage />} />
-      <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage />} />
-      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
-      <Route path={routes.demand} element={<DemandPage />} />
+      <Route path={routes.preferences} element={<PreferencesPage />} />
+      <Route path={routes.slider} element={<SliderPage />} />
+      <Route path={routes.privacy} element={<PrivacyPage />} />
     </Routes>
   </StateProvider>
 );

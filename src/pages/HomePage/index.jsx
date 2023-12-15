@@ -35,6 +35,7 @@ import { getProfile } from '../../actions/profile';
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
 
