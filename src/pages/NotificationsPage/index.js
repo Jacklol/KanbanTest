@@ -32,7 +32,6 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
-  console.log(data)
   const handleChangeId = (id) => {
     setId(id);
     setEventId(0);
@@ -57,7 +56,7 @@ export const NotificationsPage = () => {
     if (id === 1) {
       /* if (events?.length) { */
       /* eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications); */
-      eventId === 0 ? setData(notification) : setData(events?.filter(ev => ev?.eventName === eventId).notifications);
+      eventId === 0 ? setData(notification) : setData(events?.filter(ev => ev?.eventName === eventId)[0].notifications);
       /* } */
     } else {
       setData(offers);
@@ -161,7 +160,6 @@ export const NotificationsPage = () => {
                   borderRadius: px(50),
                 }}
                 onClick={() => {
-                  console.log(index + 1)
                   handleChangeEventId(item)}}
               >
                 <div
