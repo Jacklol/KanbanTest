@@ -6,15 +6,16 @@ import ObjectDescriptionTitles from './object-description-titles';
 export const MapsObjectDescriptionPage = () => {
   return (
     <>
-      <ObjectDescriptionTitles
-        text={'Дополнительные материалы\nулучшат привлекательность и сервис'}
-        title={'Карты. Схемы. …'}
-        titleLineHeight={43}
-      />
+      <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+        <ObjectDescriptionTitles
+          text={'Дополнительные материалы\nулучшат привлекательность и сервис'}
+          title={'Карты. Схемы. …'}
+          titleLineHeight={43}
+        />
+      </div>
+
       <div
         style={{
-          marginRight: px(-15),
-          marginLeft: px(-15),
           marginTop: px(20),
           marginBottom: px(40),
         }}

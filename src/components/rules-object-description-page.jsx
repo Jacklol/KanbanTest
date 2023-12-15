@@ -2,10 +2,22 @@ import React from 'react';
 import { objectDescriptionPageTextareaSizes } from '../constants/Component';
 import ObjectDescriptionTitles from './object-description-titles';
 import ObjectDescriptionTextarea from './object-description-textarea';
+import { px } from '../constants/Px';
 
-const RulesObjectDescriptionPage = ({inputsData,setInputsData}) => {
+const RulesObjectDescriptionPage = ({inputsData,setInputsData,update}) => {
+
+  const handleInputChange = (key, value) => {
+    setInputsData((prevInputs) => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+
+    update();
+
+  };
+
   return (
-    <>
+    <div style={{paddingRight:px(15),paddingLeft:px(15)}}>
       <ObjectDescriptionTitles
         top={40}
         text={'Необходимые нормативы\nповедения на вашем объекте'}
@@ -16,9 +28,11 @@ const RulesObjectDescriptionPage = ({inputsData,setInputsData}) => {
       <ObjectDescriptionTextarea
         objectStyles={objectDescriptionPageTextareaSizes[2]}
         value={inputsData.objectRules}
-        setValue={(e) => setInputsData({ ...inputsData, objectRules: e.target.value })}
+        setValue={handleInputChange}
+        objectKey={'objectRules'}
+
       />
-    </>
+    </div>
   );
 };
 

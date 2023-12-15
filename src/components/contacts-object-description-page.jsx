@@ -1,6 +1,6 @@
 import React from 'react';
 import { px } from '../constants/Px';
-import { objectDescriptionPageInputs, timeDate } from '../constants/Component';
+import { objectDescriptionPageInputs } from '../constants/Component';
 import StyledInput from './styled-input';
 import ObjectDescriptionTitles from './object-description-titles';
 
@@ -14,7 +14,7 @@ export const ContactsObjectDescriptionPage = ({
   endTimePhone2,
 }) => {
   return (
-    <>
+    <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
       <ObjectDescriptionTitles
         titleLineHeight={43}
         text={'Необходимые нормативы\nповедения на вашем объекте'}
@@ -36,7 +36,9 @@ export const ContactsObjectDescriptionPage = ({
             country={inputsData.country || 'Россия'}
             phoneInput={elem.phoneInput || false}
             value={inputsData[elem?.objKey]}
-            onChange={(e) => handleInputChange(elem.objKey, e.target.value)}
+            onChange={(e) => {
+              handleInputChange(elem.objKey, e.target.value);
+            }}
             options={elem.options}
             bluePlaceholder={elem.bluePlaceholder || false}
             bigTitle={elem.bigTitle || false}
@@ -57,7 +59,7 @@ export const ContactsObjectDescriptionPage = ({
           />
         ))}
       </form>
-    </>
+    </div>
   );
 };
 

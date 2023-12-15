@@ -1,7 +1,7 @@
 import React from 'react';
 import { px } from '../constants/Px';
 
-export const ObjectDescriptionTextarea = ({objectStyles,value,setValue}) => {
+export const ObjectDescriptionTextarea = ({objectStyles,value,setValue,objectKey}) => {
   const handleKeyDown = (event) => {
     if (event.keyCode === 13) {
       event.preventDefault();
@@ -25,7 +25,7 @@ export const ObjectDescriptionTextarea = ({objectStyles,value,setValue}) => {
         </p>
         <textarea
           value={value}
-          onChange={setValue}
+          onChange={(e)=>setValue(objectKey,e.target.value)}
           onKeyDown={objectStyles.objectName && handleKeyDown}
           placeholder={objectStyles.placeholder}
           className={`focus:outline-none w-full ${objectStyles.textareaLight?'font-light':'font-normal'}  placeholder:text-[rgb(0,0,0,0.5)] resize-none`}

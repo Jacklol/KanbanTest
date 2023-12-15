@@ -120,19 +120,19 @@ export const StyledInput = ({
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
-            opacity: 0.5,
             marginLeft: px(-4),
+            opacity: (value === 'Выбор из списка' || value === '') && 0.5,
           }}
           className={`focus:outline-0 font-normal  min-w-full `}
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
         >
-          <option className='text-[black]' selected>
+          <option value={'Выбор из списка'} selected>
             Выбор из списка
           </option>
           {options?.map((e) => (
-            <option className='text-[black]' value={e}>
+            <option className='text-[black] ' value={e}>
               {e}
             </option>
           ))}

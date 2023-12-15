@@ -3,9 +3,17 @@ import { px } from '../constants/Px';
 import { objectDescriptionPageTextareaSizes } from '../constants/Component';
 import ObjectDescriptionTextarea from './object-description-textarea';
 
-export const ObjectNameObjectDescriptionPage = ({inputsData,setInputsData}) => {
+export const ObjectNameObjectDescriptionPage = ({inputsData,setInputsData,update}) => {
+
+  const handleInputChange = (key, value) => {
+    setInputsData((prevInputs) => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+    update();
+  };
   return (
-    <>
+    <div style={{paddingRight:px(15),paddingLeft:px(15)}}>
       <p
         style={{
           fontSize: px(32),
@@ -22,15 +30,17 @@ export const ObjectNameObjectDescriptionPage = ({inputsData,setInputsData}) => {
       <ObjectDescriptionTextarea
         objectStyles={objectDescriptionPageTextareaSizes[0]}
         value={inputsData.objectName}
-        setValue={(e) => setInputsData({ ...inputsData, objectName: e.target.value })}
+        setValue={handleInputChange}
+        objectKey={'objectName'}
       />
 
       <ObjectDescriptionTextarea
         objectStyles={objectDescriptionPageTextareaSizes[1]}
         value={inputsData.objectDescription}
-        setValue={(e) => setInputsData({ ...inputsData, objectDescription: e.target.value })}
+        setValue={handleInputChange}
+        objectKey={'objectDescription'}
       />
-    </>
+    </div>
   );
 };
 

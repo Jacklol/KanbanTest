@@ -8,31 +8,36 @@ import Slider from './slider';
 export const GalleryObjectDescriptionPage = () => {
   return (
     <>
-      <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
-        Логотип. Открытка, …
-      </p>
-      <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
-        Редактируйте по вашему усмотрению
-      </p>
+      <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+        <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+          Логотип. Открытка, …
+        </p>
+        <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+          Редактируйте по вашему усмотрению
+        </p>
+      </div>
 
       {objectDescriptionPageSliders.map((item) => (
         <>
-          <div
-            className='flex flex-row items-center'
-            style={{ gap: px(16.86), marginTop: px(item.top), marginBottom: px(item.bottom) }}
-          >
-            <Icon
-              type={TypesIcon.GALLERY}
-              viewBox={'0 0 26.827 24'}
-              width={px(31.14)}
-              height={px(27.74)}
-            />
+          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+            <div
+              className='flex flex-row items-center'
+              style={{ gap: px(16.86), marginTop: px(item.top), marginBottom: px(item.bottom) }}
+            >
+              <Icon
+                type={TypesIcon.GALLERY}
+                viewBox={'0 0 26.827 24'}
+                width={px(31.14)}
+                height={px(27.74)}
+              />
 
-            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
-              {item.title}
-            </p>
+              <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+                {item.title}
+              </p>
+            </div>
           </div>
-          <div style={{ marginRight: px(-15), marginLeft: px(-15) }}>
+
+          <div className='w-full '>
             <Slider images={item.images} sliderInRegistrationCard />
           </div>
         </>

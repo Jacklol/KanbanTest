@@ -1137,7 +1137,7 @@ export const objectDescriptionPageData = {
   whatsApp: '',
   telegram: '',
   viber: '',
-  geo: '',
+  geo: [],
   network: '',
   webPage1: '',
   webPage2: '',
@@ -1258,3 +1258,4 @@ export const objectDescriptionPageSliders = [
     ],
   },
 ];
+
