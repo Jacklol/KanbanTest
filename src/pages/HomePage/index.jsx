@@ -28,6 +28,8 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
+import { profileSelector } from '../../selectors/profile';
+import { getProfile } from '../../actions/profile';
 
 
 export const HomePage = () => {
@@ -35,6 +37,8 @@ export const HomePage = () => {
   const { pathname } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
+
+  const profile = useSelector(profileSelector);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -67,24 +71,7 @@ export const HomePage = () => {
 
     dispatch(addSubscription({ email: subscription }))
     setIsChecked(isSubscribed)
-    // fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
-    //   .then((response) => {
-    //     if (response.status === 409) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 421) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 400) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 201) {
-    //       setIsChecked(false);
-    //     } else {
-    //       setIsChecked(false);
-    //     }
-    //     return response.json();
-    //   })
-    //   .catch((error) => {
-    //     setIsChecked(false);
-    //   });
+   
   };
 
   const handleChangeEmail = (e) => {
@@ -139,6 +126,12 @@ export const HomePage = () => {
   }, [isLocked]);
 
   useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
@@ -158,6 +151,7 @@ export const HomePage = () => {
           toggleLockClass={toggleLockClass}
           showAdd={showAdd}
           setShowAdd={setShowAdd}
+          profile={profile}
         />
         <main>
           <Slider
