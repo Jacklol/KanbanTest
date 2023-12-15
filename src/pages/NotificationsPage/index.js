@@ -181,10 +181,14 @@ export const NotificationsPage = () => {
         </div>
         <div
           style={{
+            position: 'relative',
             gap: px(10),
           }}
           className='flex flex-col'
         >
+          {/* <div style={{position: 'sticky', top: '60px'}}>
+            Today
+          </div> */}
           {!!data?.length ? (
             data
               ?.filter((item) => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
