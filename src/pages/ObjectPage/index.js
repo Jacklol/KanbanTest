@@ -12,12 +12,7 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
-import {
-  Header,
-  Slider,
-  SliderNews,
-  Tabs,
-} from '@components';
+import { Header, Slider, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -31,6 +26,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
 import { RoundedButton } from '../../components';
+import { eventSelector } from '../../selectors/event';
+import { getEvent } from '../../actions/event';
+/* import { addFavourites, deleteFavourites } from '../../actions/favourites'; */
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -63,6 +61,7 @@ export const ObjectPage = () => {
 
   const dispatch = useDispatch();
   const isSubscribed = useSelector(subscribeSelector);
+  const event = useSelector(eventSelector);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -70,6 +69,10 @@ export const ObjectPage = () => {
     dispatch(addSubscription({ email: subscription }));
     setIsChecked(isSubscribed);
   };
+
+  /* const handleFavourites = () => {
+    dispatch(addFavourites(event))
+  } */
 
   const handleChangeEmail = (e) => {
     setSubscription(e);
@@ -126,6 +129,10 @@ export const ObjectPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    dispatch(getEvent({ id: 12 }));
+  }, []);
+
   return (
     <>
       <div className='global-container'>
@@ -152,7 +159,7 @@ export const ObjectPage = () => {
               style={{ left: 'calc(50% - 65px)' }}
             ></div>
           </div>
-          <p className='text-center text-[20px] leading-[26px] font-normal'>Cколково гольф клуб</p>
+          <p className='text-center text-[20px] leading-[26px] font-normal'>{event?.name || ''}</p>
           <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
             <span>Россия</span>
             <span>/</span>
@@ -163,9 +170,15 @@ export const ObjectPage = () => {
             <p className='mr-[10px]'>10</p>
             <p>Отзывов</p>
           </div>
-          <div className='flex justify-center items-center gap-[10px] mb-[20px]'>
-            <button className='flex h-[50px] bg-white text-[20px] font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'>
-              <span className='flex items-center pr-[9px] pl-[13px] h-full bg-[#0A84FE]'>
+          <div className='flex justify-center items-center mb-[20px]' style={{ gap: px(10) }}>
+            <button
+              className='flex bg-white font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'
+              style={{ height: px(50), fontSize: px(20) }}
+            >
+              <span
+                className='flex items-center h-full bg-[#0A84FE]'
+                style={{ paddingRight: px(9), paddingLeft: px(13) }}
+              >
                 <Icon
                   type={TypesIcon.CHAIR}
                   width={px(24.1)}
@@ -173,7 +186,7 @@ export const ObjectPage = () => {
                   viewBox={'0 0 24.1 26.8'}
                 />
               </span>
-              <span className='pr-[5px] pl-[10px]'>Бронировать</span>
+              <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
             </button>
             <div>
               <RoundedButton
@@ -216,28 +229,61 @@ export const ObjectPage = () => {
                 body: (
                   <div className='container'>
                     <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
-                    <div className='grid grid-cols-2 gap-[8px] mb-[22px]'>
-                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                    <div className='grid grid-cols-2 mb-[22px]' style={{ gap: px(8) }}>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        style={{ height: px(192), width: px(141) }}
+                      >
                         <div>
-                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
                         </div>
-                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
                           Игра
                         </p>
                       </div>
-                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        style={{ height: px(192), width: px(141) }}
+                      >
                         <div>
-                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
                         </div>
-                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
                           Отдых
                         </p>
                       </div>
-                      <div className='w-[141px] h-[192px] rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        style={{ height: px(192), width: px(141) }}
+                      >
                         <div>
-                          <img src={game} alt='Игра' className='w-full h-[110px]' />
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
                         </div>
-                        <p className='pt-[20px] text-center text-[15px] leading-[20px] font-normal'>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
                           Услуги
                         </p>
                       </div>
@@ -331,8 +377,8 @@ export const ObjectPage = () => {
                 body: (
                   <div className='container' style={{ marginBottom: '20px' }}>
                     <div
-                      className='w-[250px] h-[250px] rounded-[50%] bg-[#A1C935]'
-                      style={{ margin: '0 auto 20px auto' }}
+                      className='rounded-[50%] bg-[#A1C935]'
+                      style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
                     ></div>
                     <p className='mb-[28px] text-center text-[15px] leading-[20px] font-normal'>
                       Аналитика. Опыт. Исследования
@@ -346,7 +392,7 @@ export const ObjectPage = () => {
               {
                 title: 'Зал славы',
                 body: (
-                  <div className='container' style={{ marginBottom: '20px' }}>
+                  <div className='container' style={{ marginBottom: px(20) }}>
                     <img src={glory} alt='glory' />
                   </div>
                 ),
@@ -354,11 +400,11 @@ export const ObjectPage = () => {
               {
                 title: 'Контакты',
                 body: (
-                  <div style={{ marginBottom: '20px' }} className='relative w-full h-[290px]'>
-                    <YMaps className='w-full h-[290px]' style={{ height: '290px' }}>
-                      <div style={{ height: '290px' }}>
+                  <div style={{ marginBottom: px(20), height: px(290) }} className='relative w-full'>
+                    <YMaps className='w-full' style={{ height: px(290) }}>
+                      <div style={{ height: px(290) }}>
                         <Map
-                          style={{ height: '290px' }}
+                          style={{ height: px(290) }}
                           defaultState={{
                             center: [52.444_136_902_138_254, 31.001_421_387_878_644],
                             zoom: 8,
@@ -368,8 +414,8 @@ export const ObjectPage = () => {
                       </div>
                     </YMaps>
                     <div
-                      className='absolute flex gap-[10px] top-[116px]'
-                      style={{ left: 'calc(50% - 85px)' }}
+                      className='absolute flex'
+                      style={{ left: px(75), gap: px(10), top: px(116) }}
                     >
                       {/* <div>
                         <RoundedButton
@@ -510,10 +556,18 @@ export const ObjectPage = () => {
                 </div>
               </div>
               <div className='flex justify-center'>
-                <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>Apple Maps</p>
-                <p className='w-[76px] mr-[2px] text-[15px] leading-[20px] text-center font-normal'>Яндекс Навигатор</p>
-                <p className='w-[61px] mr-[14px] text-[15px] leading-[20px] text-center font-normal'>Яндекс Карты</p>
-                <p className='w-[55px] text-[15px] leading-[20px] text-center font-normal'>Google Maps</p>
+                <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>
+                  Apple Maps
+                </p>
+                <p className='w-[76px] mr-[2px] text-[15px] leading-[20px] text-center font-normal'>
+                  Яндекс Навигатор
+                </p>
+                <p className='w-[61px] mr-[14px] text-[15px] leading-[20px] text-center font-normal'>
+                  Яндекс Карты
+                </p>
+                <p className='w-[55px] text-[15px] leading-[20px] text-center font-normal'>
+                  Google Maps
+                </p>
               </div>
             </div>
           </div>
