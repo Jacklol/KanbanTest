@@ -25,6 +25,7 @@ export const NotificationsPage = () => {
   const eventName = useSelector(eventNameSelector);
   const offers = useSelector(offersSelector);
   const [searchReq, setSearchReq] = useState('');
+  const [scrolling, setScrolling] = useState(false);
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
@@ -56,12 +57,24 @@ export const NotificationsPage = () => {
     if (id === 1) {
       /* if (events?.length) { */
       /* eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications); */
-      eventId === 0 ? setData(notification) : setData(events?.filter(ev => ev?.eventName === eventId)[0].notifications);
+      eventId === 0
+        ? setData(notification)
+        : setData(events?.filter((ev) => ev?.eventName === eventId)[0].notifications);
       /* } */
     } else {
       setData(offers);
     }
   }, [eventId, events, id, notification, offers]);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolling(window.scrollY > 191);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
     <div className='global-container'>
@@ -160,7 +173,8 @@ export const NotificationsPage = () => {
                   borderRadius: px(50),
                 }}
                 onClick={() => {
-                  handleChangeEventId(item)}}
+                  handleChangeEventId(item);
+                }}
               >
                 <div
                   style={{
@@ -182,77 +196,78 @@ export const NotificationsPage = () => {
         <div
           style={{
             position: 'relative',
-            gap: px(10),
           }}
-          className='flex flex-col'
         >
-          {/* <div style={{position: 'sticky', top: '60px'}}>
-            Today
-          </div> */}
-          {!!data?.length ? (
-            data
-              ?.filter((item) => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
-              .map((item) => (
-                <div
-                  key={item?.id}
-                  style={{
-                    paddingRight: px(15),
-                    paddingLeft: px(15),
-                  }}
-                  className='flex'
-                >
+          {scrolling && <div className='flex justify-center z-50' style={{position: 'sticky', top: px(69), color: 'rgba(255, 0, 0, 0.5)'}}>
+            <p className='px-[15px] py-[5px] text-[15px] leading-[20px] font-bold z-50 bg-white rounded-[50px] shadow-[0px_3px_6px_0_rgba(0,0,0,0.3)]'>{`Сегодня`}</p>
+            
+          </div>}
+          <div className={`relative flex flex-col gap-[10px] ${scrolling ? 'top-[-30px]' : '' }`}>
+            {!!data?.length ? (
+              data
+                ?.filter((item) => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
+                .map((item) => (
                   <div
+                    key={item?.id}
                     style={{
-                      width: px(51),
-                      paddingTop: px(5),
-                      paddingBottom: px(14),
+                      paddingRight: px(15),
+                      paddingLeft: px(15),
                     }}
-                    className='flex flex-col justify-between'
+                    className='flex'
                   >
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          color: item?.isRead ? '#000000' : '#FF0A0A',
-                        }}
-                      >
-                        {getFormatDateHours(item?.createdAt)}
-                      </p>
-                    </div>
-                    <img
-                      alt='avatar'
+                    <div
                       style={{
-                        width: px(40),
-                        height: px(40),
-                        borderRadius: px(40),
+                        width: px(51),
+                        paddingTop: px(5),
+                        paddingBottom: px(14),
                       }}
-                      src={user}
-                    />
+                      className='flex flex-col justify-between'
+                    >
+                      <div>
+                        <p
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            color: item?.isRead ? '#000000' : '#FF0A0A',
+                          }}
+                        >
+                          {getFormatDateHours(item?.createdAt)}
+                        </p>
+                      </div>
+                      <img
+                        alt='avatar'
+                        style={{
+                          width: px(40),
+                          height: px(40),
+                          borderRadius: px(40),
+                        }}
+                        src={user}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        paddingLeft: px(10),
+                      }}
+                      className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                    >
+                      <p>{item?.content}</p>
+                    </div>
                   </div>
-                  <div
-                    style={{
-                      paddingLeft: px(10),
-                    }}
-                    className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-                  >
-                    <p>{item?.content}</p>
-                  </div>
-                </div>
-              ))
-          ) : (
-            <div>
-              <p
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                className='font-normal opacity-50 whitespace-pre-wrap text-center'
-              >
-                {`По вашему запросу ничего\nне найдено`}
-              </p>
-            </div>
-          )}
+                ))
+            ) : (
+              <div>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  className='font-normal opacity-50 whitespace-pre-wrap text-center'
+                >
+                  {`По вашему запросу ничего\nне найдено`}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </main>
     </div>
