@@ -33,7 +33,7 @@ export const VerifyFaceIdPage = () => {
       let res = await signupChallenge(cbor.encode({}));
       console.log('RES', res);
       const parsedOptions = await cbor.decodeFirstSync(res?.data);
-      console.log('parsedOptions', parsedOptions);
+
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
