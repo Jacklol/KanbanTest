@@ -1,4 +1,7 @@
-export const getFormatDate = (dateStr) => {
+import {  userCardMonthDate } from '../Component';
+
+export const getFormatDate = (dateStr, isHours,feedback) => {
+
   if (dateStr) {
     const date = new Date(dateStr);
 
@@ -7,8 +10,19 @@ export const getFormatDate = (dateStr) => {
     const year = date?.getFullYear()?.toString();
     const hours = date?.getHours()?.toString()?.padStart(2, '0');
     const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
+    if(!isHours && !feedback){
+      return `${day}.${month}.${year} ${hours}:${minutes}`;
+    }
+    else if (feedback){
+const isMonth = userCardMonthDate[month-1]
 
-    return `${day}.${month}.${year} ${hours}:${minutes}`;
+      return `${day} ${isMonth} ${hours}:${minutes}`
+    }
+
+    else{
+      return` ${day}.${month}.${year}`;
+    }
+
   } else {
     return;
   }

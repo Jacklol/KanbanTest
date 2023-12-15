@@ -2,21 +2,18 @@ import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { authCodeDelete, signupBiometric,  } from '../../actions/auth';
+import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
-
-import axios from 'axios';
 const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const axiosInstance = axios.create({
-    withCredentials: true,
-  });
+
   const [toggle, setToggle] = useState(false);
   const [error, setError] = useState(false);
 
@@ -32,24 +29,14 @@ export const VerifyFaceIdPage = () => {
 
   const genKey = async () => {
     try {
-      let credentialCreationOptions = await axiosInstance.post(
-        'http://localhost:3001/api/auth/signup/challenge',
-        cbor.encode(),
-        {
-          headers: {
-            'content-type': 'application/cbor',
-            Accept: 'application/cbor',
-          },
-          responseType: 'arraybuffer',
-        },
-      );
-
-      const parsedOptions = cbor.decodeFirstSync(credentialCreationOptions.data);
-
+      let res= await signupChallenge(cbor.encode({}))
+      console.log('RES',res)
+      const parsedOptions = await cbor.decodeFirstSync(res?.data);
+      console.log('parsedOptions',parsedOptions)
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-
+      console.log('credential',credential)
       await dispatch(
         signupBiometric(
           cbor.encode({
@@ -82,7 +69,7 @@ export const VerifyFaceIdPage = () => {
   }, [pathname]);
 
   return (
-    <Main navigatePatch='/user-profile' title='Вход и Надежность' light lineHeight={32}>
+    <Main navigatePatch='/user-profile' title='Вход и Надежность' light lineHeight={32} paddingBottom>
       <div
         style={{
           marginTop: px(15),

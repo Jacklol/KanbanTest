@@ -9,6 +9,9 @@ import { TypesIcon } from '../types/TypesIcon';
 import { locationEvent } from '../actions/event';
 import { useDispatch, useSelector } from 'react-redux';
 import { cardsSelector } from '../selectors/event';
+import { getFavourites, addFavourites, deleteFavourites } from '../actions/favourites';
+import { authSelector } from '../selectors/auth';
+import { favouritesSelector } from '../selectors/favourites';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -16,6 +19,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const [selectedCard, setSelectedCard] = useState(null);
   const [showPopup, SetShowPopup] = useState(false);
   const [size, setSize] = useState({});
+
+  const auth = useSelector(authSelector);
+  const favouritesCards = useSelector(favouritesSelector);
 
   const resizeHandler = () => {
     setSize(window.screen.height);
@@ -36,14 +42,26 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     dispatch(locationEvent({ skip: 0 }))
   }, []);
 
+  useEffect(() => {
+    if (auth) dispatch(getFavourites());
+  }, []);
 
   const handleClose = () => {
     navigate(-1);
   };
 
   const handleNavigateLogin = () => {
-    navigate('/login');
+    if (!auth) navigate('/login');
+    else {
+      if (favouritesCards?.some(item => item.eventId === selectedCard.id)) dispatch(
+        deleteFavourites({id: selectedCard.id}),
+      );
+      else dispatch(
+        addFavourites({...selectedCard, eventId: selectedCard.id}),
+      );
+    }
   };
+
   return (
     <div className='map-container'>
       <div className='return-button-fixed' onClick={handleClose}>
@@ -87,7 +105,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           </Map>
         </YMaps>
         {selectedCard && (
-          <div className='fixed   top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 transform flex'>
+          <div className='fixed   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform flex'>
             <div>
               <RoundedButton
                 bgColor='#FF0A0A'
@@ -124,7 +142,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 position: 'relative',
                 margin: 'auto',
                 marginTop: px(16),
-              }} bgColor='white' bgShadow onClick={handleNavigateLogin}>
+              }} bgColor={favouritesCards?.some(item => item.eventId === selectedCard.id) ? '#39CA1C' : 'white'} bgShadow onClick={handleNavigateLogin}>
                 <Icon
                   type={TypesIcon.STAR}
                   width={px(27.5)}

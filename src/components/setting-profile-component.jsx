@@ -33,6 +33,7 @@ import { addAchievement } from '../actions/achievement';
 import Slider from './slider';
 import RoundedButton from './rounded-button';
 import Footer from './footer';
+import { getFormatDate } from '../constants/Function';
 
 export const SettingProfileComponent = ({ profile }) => {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ export const SettingProfileComponent = ({ profile }) => {
   const [inputOthers, setInputOthers] = useState({
     other1: '',
     other2: '',
-    data: '',
+    data: getFormatDate(profile?.departure?.createdAt, true),
     number: profile?.socials?.id ? `ID: ${profile?.socials?.id} ` : 'ID:',
   });
 
