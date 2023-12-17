@@ -9,7 +9,7 @@ import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 
-export const HomeAddPopup = ({ children, search, path }) => {
+export const HomeAddPopup = ({ children, search, path, book }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { setShowSearch } = useContext(StateContext);
@@ -46,7 +46,7 @@ export const HomeAddPopup = ({ children, search, path }) => {
                 <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
               </Link>
             </div>
-            <div className='home-add-popup-content-desc line-clamp-3'>{children}</div>
+            <div className={`${book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc'} line-clamp-3`}>{children}</div>
 
             <div className='home-add-popup-search-btn-container'>
               {search && (

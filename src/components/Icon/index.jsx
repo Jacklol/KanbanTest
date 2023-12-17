@@ -115,6 +115,8 @@ import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
+import { ReactComponent as registration } from './icons/registration.svg';
+import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 
 import { ReactComponent as info } from './icons/info.svg';
 
@@ -198,6 +200,7 @@ const sprite = {
   [TypesIcon.SETTINGS]: settings,
   [TypesIcon.PENSIL]: pensil,
   [TypesIcon.LAMP]: lamp,
+  [TypesIcon.LAMPBLUE]: lampBlue,
   [TypesIcon.DOTSMORE]: dotsMore,
   [TypesIcon.BOOKING]: booking,
   [TypesIcon.VKONTAKTE]: vk,
@@ -234,6 +237,7 @@ const sprite = {
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
   [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
   [TypesIcon.INFO]:info,
+  [TypesIcon.REGISTRATION]:registration,
 };
 
 export const Icon = (props) => {

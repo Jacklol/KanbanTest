@@ -15,76 +15,53 @@ import {
 import { Header, Slider, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-import { regexEmail } from './../../constants/Component/index';
 import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
-import { subscribeSelector } from '../../selectors/subscription';
-import { addSubscription } from '../../actions/subscription';
 import { RoundedButton } from '../../components';
 import { eventSelector } from '../../selectors/event';
 import { getEvent } from '../../actions/event';
-/* import { addFavourites, deleteFavourites } from '../../actions/favourites'; */
+import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import { authSelector } from '../../selectors/auth';
+import { favouritesSelector } from '../../selectors/favourites';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
-  const prevScrollTop = useRef(0);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  const [scrollActive, setScrollActive] = useState(false);
-  const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const [subscription, setSubscription] = useState('');
-  const [isValidEmail, setIsValidEmail] = useState(true);
-  const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const auth = useSelector(authSelector);
+  const favouritesCards = useSelector(favouritesSelector);
+  const dispatch = useDispatch();
+  const event = useSelector(eventSelector);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
 
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+  const handleFavourites = () => {
+    if (!auth) navigate('/login');
+    else {
+      if (favouritesCards?.some((item) => item.eventId === event.id))
+        dispatch(deleteFavourites({ id: event.id }), console.log('del'));
+      else dispatch(addFavourites({ ...event, eventId: event.id }), console.log('add'));
+    }
   };
 
-  const dispatch = useDispatch();
-  const isSubscribed = useSelector(subscribeSelector);
-  const event = useSelector(eventSelector);
+  const openBooking = () => {
+    navigate('/booking');
+  }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    dispatch(addSubscription({ email: subscription }));
-    setIsChecked(isSubscribed);
-  };
-
-  /* const handleFavourites = () => {
-    dispatch(addFavourites(event))
-  } */
-
-  const handleChangeEmail = (e) => {
-    setSubscription(e);
-
-    setIsValidEmail(regexEmail.test(e));
-  };
-
-  const handleNavigateMap = () => {
-    navigate('/map');
-  };
-
-  useEffect(() => {
+  /* useEffect(() => {
     const handleScroll = () => {
       const scrollTop = document.documentElement.scrollTop;
       if (scrollTop > prevScrollTop.current) {
@@ -99,7 +76,7 @@ export const ObjectPage = () => {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, []); */
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -109,28 +86,15 @@ export const ObjectPage = () => {
   }, []);
 
   useEffect(() => {
-    if (subscription.trim() === '') {
-      setIsChecked(false);
-    }
-  }, [subscription]);
-
-  useEffect(() => {
-    if (isLocked) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-    return () => {
-      document.documentElement.classList.remove('lock');
-    };
-  }, [isLocked]);
-
-  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     dispatch(getEvent({ id: 12 }));
+  }, []); */
+
+  useEffect(() => {
+    if (auth) dispatch(getFavourites());
   }, []);
 
   return (
@@ -174,6 +138,7 @@ export const ObjectPage = () => {
             <button
               className='flex bg-white font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'
               style={{ height: px(50), fontSize: px(20) }}
+              onClick={openBooking}
             >
               <span
                 className='flex items-center h-full bg-[#0A84FE]'
@@ -194,9 +159,11 @@ export const ObjectPage = () => {
                   position: 'relative',
                   margin: 'auto',
                 }}
-                bgColor='white'
+                bgColor={
+                  favouritesCards?.some((item) => item.eventId === event.id) ? '#39CA1C' : 'white'
+                }
                 bgShadow
-                /* onClick={handleNavigateLogin} */
+                onClick={handleFavourites}
               >
                 <Icon
                   type={TypesIcon.STAR}
@@ -400,7 +367,10 @@ export const ObjectPage = () => {
               {
                 title: 'Контакты',
                 body: (
-                  <div style={{ marginBottom: px(20), height: px(290) }} className='relative w-full'>
+                  <div
+                    style={{ marginBottom: px(20), height: px(290) }}
+                    className='relative w-full'
+                  >
                     <YMaps className='w-full' style={{ height: px(290) }}>
                       <div style={{ height: px(290) }}>
                         <Map
@@ -442,7 +412,7 @@ export const ObjectPage = () => {
                           }}
                           bgColor='#0A84FE'
                           bgShadow
-                          /* onClick={handleNavigateLogin} */
+                          onClick={openBooking}
                         >
                           <Icon
                             type={TypesIcon.CHAIR}
@@ -478,7 +448,7 @@ export const ObjectPage = () => {
                           }}
                           bgColor='white'
                           bgShadow
-                          /* onClick={setShowAdPopup} */
+                          onClick={handleFavourites}
                         >
                           <Icon
                             type={TypesIcon.STAR}

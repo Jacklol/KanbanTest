@@ -3,8 +3,9 @@ import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
 import Card from './card';
 import { useDispatch, useSelector } from 'react-redux';
-import { locationEvent } from '../actions/event';
+import { getEvent, locationEvent } from '../actions/event';
 import { cardsSelector } from '../selectors/event';
+import { useNavigate } from 'react-router';
 
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
@@ -14,7 +15,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
   ];
-
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector)
 
@@ -73,6 +74,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
+                  dispatch(getEvent({ id: item?.id }))
                 }}
               >
                 <Card
@@ -124,6 +126,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               <div
                 onClick={(e) => {
                   setSelectedCard(item);
+                  dispatch(getEvent({ id: item?.id }))
                 }}
                 key={item?.id || key}
               >

@@ -21,7 +21,7 @@ export const Card = ({
 }) => {
   const navigate = useNavigate();
   const handleClick = () => {
-    blocked === 'BLOCKED' && navigate('/open-soon');
+    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate('/object');
   };
 
   return (

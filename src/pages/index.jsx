@@ -52,28 +52,11 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { MobilePage } from './MobilePage';
-import { Test } from './Test';
-import { AccountControl } from './AccountControlPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
-import { DeleteAccountPage } from './DeleteAccountPage';
-import { TranslationOfficePage } from './TranslationOfficePage';
-import { HolidayPage } from './HolidayPage';
-import { RegistrationObjectPage } from './RegistrationObjectPage';
-import { ClubCardsPage } from './ClubCardsPage';
-import { SortPage } from './SortPage';
-import { CardsTypesPage } from './CardsTypesPage';
-import { PresentCardPage } from './PresentCardPage';
-import { AddLoyalCardPage } from './AddLoyalCardPage';
-import { FinanceMainPage } from './FinanceMainPage';
-import { StatisticPage } from './StatisticPage';
-import { CashPage } from './CashPage';
-import { AboutPage } from './AboutPage';
-import { FeedbackPage } from './FeedbackPage';
-import { NotificationsPage } from './NotificationsPage';
+import { ObjectPage } from './ObjectPage';
+import { DemandPage } from './DemandPage';
+import { ObjectFeedbackPage } from './ObjectFeedbackPage';
+import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { BookingPage } from './BookingPage';
 
 export const Router = () => (
   <StateProvider>
@@ -124,11 +107,29 @@ export const Router = () => (
       <Route path={routes.test} element={<Test />} />
       <Route path={routes.cardTypes} element={<CardsTypesPage />} />
       <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
-      <Route path={routes.notifications} element={<NotificationsPage/>} />
-      <Route path={routes.statistic} element={<StatisticPage/>} />
-      <Route path={routes.cash} element={<CashPage/>} />
-      <Route path={routes.about} element={<AboutPage/>} />
-      <Route path={routes.feedback} element={<FeedbackPage/>} />
+      <Route path={routes.addLoyalCard} element={<AddLoyalCardPage />} />
+      <Route path={routes.favourites} element={<FavouritesPage />} />
+      <Route path={routes.notifications} element={<NotificationsPage />} />
+      <Route path={routes.statistic} element={<StatisticPage />} />
+      <Route path={routes.cash} element={<CashPage />} />
+      <Route path={routes.about} element={<AboutPage />} />
+      <Route path={routes.feedback} element={<FeedbackPage />} />
+      <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage />} />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
+      <Route path={routes.demand} element={<DemandPage />} />
+      <Route path={routes.object} element={<ObjectPage />} />
+      <Route path={routes.booking} element={<BookingPage />} />
     </Routes>
   </StateProvider>
 );
+
+
+
+
+
+
+
+
+
+
+
