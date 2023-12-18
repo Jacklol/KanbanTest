@@ -172,7 +172,7 @@ export const FinanceMainPage = () => {
 
           <DatePicker
             singleItem={true}
-            title='Время рассылки'
+            title={id === 0 ? 'Выбор ОПФ':'Налоговый режим'}
             setShow={setShow}
             show={show}
             data={id === 0 ? organization : nalog}
