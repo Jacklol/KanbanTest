@@ -40,7 +40,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
   return (
     <>
       <div
-        className={`w-full box-content relative  ${
+        className={`w-full    ${
           !disabled && isSelectOpen
             ? 'border-none'
             : error
@@ -55,7 +55,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
         }}
       >
         <div
-          className={`absolute  flex flex-row justify-between items-center  left-0 top-0 bottom-0 w-full `}
+          className={` flex flex-row justify-between items-center  w-full `}
         >
           <div
             className=' flex flex-row items-center'
@@ -76,7 +76,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
             style={{
               fontSize: px(22),
               lineHeight: px(29),
-              height: px(60),
+              height: px(58),
             }}
             disabled={disabled}
             onChange={(e) => handleChangePhone(e)}

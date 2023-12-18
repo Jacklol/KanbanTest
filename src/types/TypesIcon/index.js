@@ -115,5 +115,4 @@ export const TypesIcon = {
   FIRST: 'FIRST',
   PHONE: 'PHONE',
   RESIZE: 'RESIZE',
-
 };

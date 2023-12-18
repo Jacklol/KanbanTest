@@ -238,7 +238,6 @@ const sprite = {
   [TypesIcon.FIRST]:first,
   [TypesIcon.PHONE]:phone,
   [TypesIcon.RESIZE]:resize,
-
 };
 
 export const Icon = (props) => {
