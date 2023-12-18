@@ -34,8 +34,13 @@ export let createRequest = ({
    
 
             if (isAuthorizeError) {
+                try {
+                    await refresh();
+                } catch (error) {
 
-              await refresh();
+                }
+
+          
        
                 try {
                     const result = await loader(arg, thunkAPI);
