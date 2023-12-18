@@ -1212,3 +1212,11 @@ export const styledAvatar = [
     viewBox: '0 0 70 70',
   },
 ];
+
+export const transferTheAccountPageTimeData = {
+  title: 'Начало периода',
+  data: [
+    { id: 1, subTitle: 'Время' },
+    { id: 2, subTitle: 'Дата' },
+  ],
+};

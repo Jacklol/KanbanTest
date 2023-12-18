@@ -1,22 +1,14 @@
 import React, { useState } from 'react';
-import { Main, Button, DatePicker, CustomAlert } from '../../components';
-import { appealsPage } from '../../constants/Component';
-import { px } from '../../constants/Px';
+import { useDispatch } from 'react-redux';
+import user from '../../assets/images/jonnyDeph.jpg';
+import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Icon } from '../../components/Icon';
 import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
-import user from '../../assets/images/jonnyDeph.jpg';
-import { accountControlPageIcons as icons } from '../../constants/Component';
+import { appealsPage, getDaysInMonth, selectionsDate, timeDate, transferTheAccountPageTimeData } from '../../constants/Component';
+import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import {
-  transferTheAccountPageTimeData,
-  selectionsDate,
-  getDaysInMonth,
-  timeDate,
-} from '../../constants/Component';
-import { useDispatch } from 'react-redux';
-import { addAdmin } from '../../api/event-admin/add-admin';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();

@@ -52,32 +52,10 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { MobilePage } from './MobilePage';
-import { Test } from './Test';
-import { AccountControl } from './AccountControlPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
-import { DeleteAccountPage } from './DeleteAccountPage';
-import { TranslationOfficePage } from './TranslationOfficePage';
-import { HolidayPage } from './HolidayPage';
-import { RegistrationObjectPage } from './RegistrationObjectPage';
-import { ClubCardsPage } from './ClubCardsPage';
-import { SortPage } from './SortPage';
-import { CardsTypesPage } from './CardsTypesPage';
-import { PresentCardPage } from './PresentCardPage';
-import { AddLoyalCardPage } from './AddLoyalCardPage';
-import { TransferPage } from './TransferPage';
-import { FinanceMainPage } from './FinanceMainPage';
-import { StatisticPage } from './StatisticPage';
-import { CashPage } from './CashPage';
-import { AboutPage } from './AboutPage';
-import { FeedbackPage } from './FeedbackPage';
-import { NotificationsPage } from './NotificationsPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { TransferPage } from './TransferPage';
 
 export const Router = () => (
   <StateProvider>
