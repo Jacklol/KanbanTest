@@ -69,14 +69,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.blocked}
-        element={
-          <RootRouter>
-            <BlockedPage />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.blocked} element={<BlockedPage />} />
       <Route
         path={routes.registrationObject}
         element={

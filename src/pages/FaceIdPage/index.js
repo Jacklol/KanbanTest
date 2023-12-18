@@ -36,7 +36,6 @@ export const FaceIdPage = () => {
     setErrorCount(0);
     setError(false);
     setCode('');
-   
   };
 
   const onClickButtonSubmit = () => {
@@ -105,13 +104,14 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
+          console.log('payload233', payload?.data);
           if (payload?.status === 201) {
             setConfirm(true);
             setTimeout(() => {
               navigate('/user-profile');
             }, 1000);
-          }else if(payload?.status === 404){
-            navigate('/blocked');
+          } else if (payload?.data?.reason === 'Too many failing attempts') {
+            navigate('/blocked', { state: { time: payload?.data?.blockTime } });
           } else if (errorCount === 1) {
             setError(true);
             setErrorCount((prew) => prew + 1);
@@ -162,15 +162,9 @@ export const FaceIdPage = () => {
               paddingBottom: `${px(23.5)}`,
             }}
           >
-       {Array?.from({ length: 4 }, (_, index) => (
-                <FaceIdDot
-                  confrirm={confrirm}
-                  key={index}
-                  error={error}
-                  code={code}
-                  index={index}
-                />
-           ))}
+            {Array?.from({ length: 4 }, (_, index) => (
+              <FaceIdDot confrirm={confrirm} key={index} error={error} code={code} index={index} />
+            ))}
           </div>
 
           <div
