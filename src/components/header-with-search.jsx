@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { refresh } from '../actions/auth/thunks/refresh';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import Input from './input';
 
 export const HeaderWithSearch = () => {
   const dispatch = useDispatch();
@@ -14,10 +12,6 @@ export const HeaderWithSearch = () => {
   const profile = useSelector(profileSelector);
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-
-  useEffect(() => {
-    dispatch(refresh());
-  }, []);
 
   useEffect(() => {
     if (!profile?.id) {
