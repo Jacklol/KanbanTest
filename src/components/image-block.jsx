@@ -4,13 +4,18 @@ import { Icon } from './Icon';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 
-export const ImageBlock = ({ className, video, src, videoId, adLink, ...props }) => {
+export const ImageBlock = ({ className, video,noVideo, src, videoId, adLink, ...props }) => {
   const [videoActive, setVideoActive] = useState(false);
 
   return (
     <>
       <div {...props} className={`image-block ${className || ''}`}>
         {!video && <img className='image-block__image' alt='block' src={src} />}
+        {noVideo && (
+          <div className=' image-block__play-button video'>
+            <Icon viewBox='0 0 50 50' width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
+          </div>
+        )}
         {video && (
           <div className='image-block__image__video-add' onClick={() => setVideoActive(true)}>
             {!videoActive && (

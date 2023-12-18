@@ -52,15 +52,18 @@ export const Main = ({
           {withBanner && <Banner />}
 
           <div
-            className=' absolute top-0 right-0  '
-            style={{ height: px(60), width: px(60) }}
+            className=' absolute top-0'
+            style={{ height: px(60), width: px(60),
+            right:`${(registration || feedback) && px(0)}`,
+            left:`${(!registration && !feedback) && px(0)}`}}
             onClick={handleNavigateBack}
           >
             <div
               style={{
                 marginTop: px(19),
-                marginLeft: `${!registration && !feedback && px(15)}`,
+                marginLeft: `${(!registration && !feedback) && px(15)}`,
                 marginRight: `${(registration || feedback) && px(28)}`,
+                justifyContent: (!registration && !feedback)?'start':'end'
               }}
               className=' bg-[#fff] cursor-pointer  flex justify-end '
             >
