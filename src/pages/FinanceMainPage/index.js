@@ -1,16 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
 import { addLegalInformation } from '../../actions/mail/thunks';
 import {
   Button,
   CustomAlert,
   DatePicker,
   HeaderColorBack,
-  Main,
-  MapButton,
-  RoundedButton,
-  SettingsButton,
+  RoundedButton
 } from '../../components';
+import FileUpload from '../../components/ file-upload';
+import { Icon } from '../../components/Icon';
 import SettingProfileInfo from '../../components/setting-profile-info';
 import {
   financePlaceholder,
@@ -19,15 +19,12 @@ import {
   organization,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import FileUpload from '../../components/ file-upload';
-import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
-import { useLocation, useNavigate } from 'react-router';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const prevScrollTop = useRef(0);
 
   const [selectedFiles, setSelectedFiles] = useState([]);
@@ -54,6 +51,9 @@ export const FinanceMainPage = () => {
     payment_account: '',
   });
 
+  const handleNavigateBack = () => {
+    navigate(state?.prevPath);
+  };
 
   const handleFileUpload = (event) => {
     event?.preventDefault();
@@ -143,7 +143,7 @@ export const FinanceMainPage = () => {
   }, [pathname]);
   return (
     <div className='search-menu-item-filter-container'>
-      <HeaderColorBack onClick={() => {}} />
+      <HeaderColorBack onClick={handleNavigateBack} />
       <div id='scroll' className='search-menu-item-filter-overflow '>
         <div
           style={{
