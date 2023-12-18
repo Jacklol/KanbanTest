@@ -116,7 +116,7 @@ export const ObjectPage = () => {
         <main>
           <div className='relative mb-[65px]'>
             <div className=''>
-              <img src={hero} alt='heroImage' className='w-full' />
+              <img src={event?.image} alt='heroImage' className='w-full' />
             </div>
             <div
               className='absolute bottom-[-65px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'
@@ -125,9 +125,9 @@ export const ObjectPage = () => {
           </div>
           <p className='text-center text-[20px] leading-[26px] font-normal'>{event?.name || ''}</p>
           <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
-            <span>Россия</span>
+            <span>{event?.EventContact?.country || ''}</span>
             <span>/</span>
-            <span>Московская область</span>
+            <span>{event?.address || ''}</span>
           </p>
           <div className='flex justify-center mb-[20px] text-[20px] leading-[26px] font-normal text-[#39CA1C]'>
             <div></div>
@@ -376,7 +376,7 @@ export const ObjectPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [52.444_136_902_138_254, 31.001_421_387_878_644],
+                            center: [event?.EventContact?.coordinates[0], event?.EventContact?.coordinates[1]],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
