@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginBiometric, loginCode } from '../../actions/auth';
-import { HeaderColorBack } from '../../components';
+import { CustomAlert, HeaderColorBack } from '../../components';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
@@ -23,19 +23,8 @@ export const FaceIdPage = () => {
   const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
   const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const date = new Date();
-    const hour = date.getHours();
-
-    if (hour >= 6 && hour < 12) {
-      setGreeting('Доброе утро!');
-    } else if (hour >= 12 && hour < 18) {
-      setGreeting('Добрый день!');
-    } else {
-      setGreeting('Добрый вечер!');
-    }
-  }, []);
+  const [confrirm, setConfirm] = useState(false);
+  const [errorCount, setErrorCount] = useState(0);
 
   const handleChangeCode = (value) => {
     if (code?.length < 4) {
@@ -43,40 +32,30 @@ export const FaceIdPage = () => {
     }
   };
 
+  const onClickButtonClose = () => {
+    setErrorCount(0);
+    setError(false);
+    setCode('');
+   
+  };
+
+  const onClickButtonSubmit = () => {
+    navigate('/login');
+  };
+
   const handleClose = () => {
     navigate('/user-profile');
   };
 
-  useEffect(() => {
-    if (code?.length === 4) {
-      try {
-        async function fetchData() {
-          const { payload } = await dispatch(
-            loginCode({
-              authCode: code,
-              codeToken: isCode,
-            }),
-          );
-
-          payload?.status === 201 ? navigate('/user-profile') : setError(true);
-        }
-
-        fetchData();
-      } catch (error) {}
-    }
-  }, [code, dispatch]);
-
   const loginByKey = async (e) => {
     try {
-      let credentialRequestOptions = await 
-        loginChallenge(
-          cbor.encode({
-            biometricToken: isBiometric,
-          }),
-        )
+      let credentialRequestOptions = await loginChallenge(
+        cbor.encode({
+          biometricToken: isBiometric,
+        }),
+      );
 
-        console.log('credentialRequestOptions', credentialRequestOptions);
-    
+      console.log('credentialRequestOptions', credentialRequestOptions);
 
       const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
       console.log('parsedOptions', parsedOptions);
@@ -102,6 +81,52 @@ export const FaceIdPage = () => {
       payload?.status === 201 && navigate('/user-profile');
     } catch (error) {}
   };
+
+  useEffect(() => {
+    const date = new Date();
+    const hour = date.getHours();
+
+    if (hour >= 6 && hour < 12) {
+      setGreeting('Доброе утро!');
+    } else if (hour >= 12 && hour < 18) {
+      setGreeting('Добрый день!');
+    } else {
+      setGreeting('Добрый вечер!');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (code?.length === 4) {
+      try {
+        async function fetchData() {
+          const { payload } = await dispatch(
+            loginCode({
+              authCode: code,
+              codeToken: isCode,
+            }),
+          );
+          if (payload?.status === 201) {
+            setConfirm(true);
+            setTimeout(() => {
+              navigate('/user-profile');
+            }, 1000);
+          } else if (errorCount === 2) {
+            setError(true);
+            setErrorCount((prew) => prew + 1);
+          } else {
+            setError(true);
+            setErrorCount((prew) => prew + 1);
+            setTimeout(() => {
+              setError(false);
+              setCode('');
+            }, 1000);
+          }
+        }
+
+        fetchData();
+      } catch (error) {}
+    }
+  }, [code, dispatch]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -135,9 +160,15 @@ export const FaceIdPage = () => {
               paddingBottom: `${px(23.5)}`,
             }}
           >
-            {[0, 1, 2, 3].map((index) => {
-              return <FaceIdDot key={index} error={error} code={code} index={index} />;
-            })}
+       {Array?.from({ length: 4 }, (_, index) => (
+                <FaceIdDot
+                  confrirm={confrirm}
+                  key={index}
+                  error={error}
+                  code={code}
+                  index={index}
+                />
+           ))}
           </div>
 
           <div
@@ -242,6 +273,18 @@ export const FaceIdPage = () => {
           </div>
         </div>
       </div>
+      {code.length === 4 && errorCount === 3 && (
+        <CustomAlert
+          single
+          title={
+            'Забыли код доступа?Нажмите кнопку выйти, чтобы сбросить код доступа  и создать новый'
+          }
+          onClickButtonSubmit={onClickButtonSubmit}
+          onClickButtonClose={onClickButtonClose}
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Выйти'}
+        />
+      )}
     </div>
   );
 };

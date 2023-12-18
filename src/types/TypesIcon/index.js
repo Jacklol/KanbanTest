@@ -115,4 +115,8 @@ export const TypesIcon = {
   INFO: 'INFO',
   REGISTRATION: 'REGISTRATION',
   LAMPBLUE: 'LAMPBLUE',
+  CONFIRM: 'CONFIRM',
+  FIRST: 'FIRST',
+  PHONE: 'PHONE',
+  RESIZE: 'RESIZE',
 };

@@ -96,12 +96,12 @@ export const SliderPage = () => {
                     <SwiperSlide key={i}>
                       <div
                         className='swiper-zoom-container'
-                        style={{ height: screenWidthHorizontal && '100vh' }}
+                        style={{ height: screenWidthHorizontal && '100%' }}
                       >
                         {img.type === 'image' ? (
                           <img src={img.src} className='slider__image' alt={`slider-${i}`} />
                         ) : img.type === 'youtube' ? (
-                          <div className='swiper-youtube' style={{ height: screenWidthHorizontal && '100vh' }}>
+                          <div className='swiper-youtube' style={{ height: screenWidthHorizontal && '100%' }}>
                             <StyledVideo src={img.src} />
                           </div>
                         ) : null}

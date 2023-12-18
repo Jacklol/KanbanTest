@@ -6,8 +6,8 @@ import { Pagination } from 'swiper/modules';
 import { Swiper } from 'swiper/react';
 
 export const FooterSlider = ({ cards, slidesPerView, gap, loop, pagination, children }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  console.log('activeIndex', activeIndex);
+
+
   return (
     <Swiper
       className={`swiper-wrapper ${cards ? 'pagination' : ''}`}
@@ -16,7 +16,7 @@ export const FooterSlider = ({ cards, slidesPerView, gap, loop, pagination, chil
       loop={loop}
       modules={[Pagination]}
       pagination={pagination && { clickable: true }}
-      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
+
     >
       {children}
     </Swiper>

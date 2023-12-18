@@ -119,6 +119,10 @@ import { ReactComponent as registration } from './icons/registration.svg';
 import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 
 import { ReactComponent as info } from './icons/info.svg';
+import { ReactComponent as confirm } from './icons/confirm.svg';
+import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as phone } from './icons/phone.svg';
+import { ReactComponent as resize } from './icons/resize.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -238,6 +242,10 @@ const sprite = {
   [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
   [TypesIcon.INFO]:info,
   [TypesIcon.REGISTRATION]:registration,
+  [TypesIcon.CONFIRM]:confirm,
+  [TypesIcon.FIRST]:first,
+  [TypesIcon.PHONE]:phone,
+  [TypesIcon.RESIZE]:resize,
 };
 
 export const Icon = (props) => {
