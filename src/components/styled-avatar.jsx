@@ -152,7 +152,7 @@ export const StyledAvatar = ({ index }) => {
             slideIndex !== 9 ? 'justify-between' : 'justify-center'
           }  w-full`}
         >
-          {slideIndex !== 9 && (
+          {slideIndex !== 9&& slideIndex !== 0   (
             <Icon
               type={TypesIcon.ARROWLEFT}
               viewBox='0 0 21 14'
