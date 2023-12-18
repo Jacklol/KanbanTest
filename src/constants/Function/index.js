@@ -20,7 +20,7 @@ const isMonth = userCardMonthDate[month-1]
     }
 
     else{
-      return` ${day}.${month}.${year}`;
+      return`${day}.${month}.${year}`;
     }
   } else {
     return;

@@ -2,18 +2,19 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
-import { addNotification, addNotificationEvent, getNotification } from '../../actions/notification';
-import { Banner, FooterSlider, Header, HeaderWithSearch } from '../../components';
+import { getNotification } from '../../actions/notification';
+import { Banner, FooterSlider, HeaderWithSearch, DateContainer } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px/index';
 import {
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
+  eventDateSelector,
   offersSelector,
 } from '../../selectors/notification';
 import user from '../../assets/images/jonnyDeph.jpg';
-import { getFormatDateHours } from '../../constants/Function';
+import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -23,9 +24,9 @@ export const NotificationsPage = () => {
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
   const eventName = useSelector(eventNameSelector);
+  const eventDate = useSelector(eventDateSelector);
   const offers = useSelector(offersSelector);
   const [searchReq, setSearchReq] = useState('');
-  const [scrolling, setScrolling] = useState(false);
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
@@ -45,36 +46,21 @@ export const NotificationsPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  console.log(eventDate);
+
   useEffect(() => {
     dispatch(getNotification());
-    /* if (data?.length < 50) {
-      dispatch(addNotification());
-      dispatch(addNotificationEvent());
-    } */
   }, []);
 
   useEffect(() => {
     if (id === 1) {
-      /* if (events?.length) { */
-      /* eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications); */
       eventId === 0
         ? setData(notification)
         : setData(events?.filter((ev) => ev?.eventName === eventId)[0].notifications);
-      /* } */
     } else {
       setData(offers);
     }
   }, [eventId, events, id, notification, offers]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolling(window.scrollY > 191);
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   return (
     <div className='global-container'>
@@ -87,7 +73,6 @@ export const NotificationsPage = () => {
         setShowFilter={setShowFilter}
         showSearch={showSearch}
         setShowSearch={setShowSearch}
-        // toggleLockClass={toggleLockClass}
         showAdd={showAdd}
         setShowAdd={setShowAdd}
         setSearchReq={setSearchReq}
@@ -198,62 +183,72 @@ export const NotificationsPage = () => {
             position: 'relative',
           }}
         >
-          {scrolling && <div className='flex justify-center z-50' style={{position: 'sticky', top: px(69), color: 'rgba(255, 0, 0, 0.5)'}}>
-            <p className='px-[15px] py-[5px] text-[15px] leading-[20px] font-bold z-50 bg-white rounded-[50px] shadow-[0px_3px_6px_0_rgba(0,0,0,0.3)]'>{`Сегодня`}</p>
-            
-          </div>}
-          <div className={`relative flex flex-col gap-[10px] ${scrolling ? 'top-[-30px]' : '' }`}>
+          <div className={`relative flex flex-col gap-[10px]`}>
             {!!data?.length ? (
-              data
-                ?.filter((item) => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
-                .map((item) => (
-                  <div
-                    key={item?.id}
-                    style={{
-                      paddingRight: px(15),
-                      paddingLeft: px(15),
-                    }}
-                    className='flex'
-                  >
-                    <div
-                      style={{
-                        width: px(51),
-                        paddingTop: px(5),
-                        paddingBottom: px(14),
-                      }}
-                      className='flex flex-col justify-between'
-                    >
-                      <div>
-                        <p
+              eventDate.map((itemDate) => (
+                <div
+                  style={{
+                    position: 'relative',
+                  }}
+                >
+                  <DateContainer itemDate={itemDate}/>
+                  <div className={`relative flex flex-col gap-[10px]`}>
+                    {data
+                      ?.filter((item) =>
+                        item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                      )
+                      ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                      ?.map((item) => (
+                        <div
+                          key={item?.id}
                           style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            color: item?.isRead ? '#000000' : '#FF0A0A',
+                            paddingRight: px(15),
+                            paddingLeft: px(15),
                           }}
+                          className='flex'
                         >
-                          {getFormatDateHours(item?.createdAt)}
-                        </p>
-                      </div>
-                      <img
-                        alt='avatar'
-                        style={{
-                          width: px(40),
-                          height: px(40),
-                          borderRadius: px(40),
-                        }}
-                        src={user}
-                      />
-                    </div>
-                    <div
-                      style={{
-                        paddingLeft: px(10),
-                      }}
-                      className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-                    >
-                      <p>{item?.content}</p>
-                    </div>
+                          <div
+                            style={{
+                              width: px(51),
+                              paddingTop: px(5),
+                              paddingBottom: px(14),
+                            }}
+                            className='flex flex-col justify-between'
+                          >
+                            <div>
+                              <p
+                                style={{
+                                  fontSize: px(15),
+                                  lineHeight: px(20),
+                                  color: item?.isRead ? '#000000' : '#FF0A0A',
+                                }}
+                              >
+                                {getFormatDateHours(item?.createdAt)}
+                              </p>
+                            </div>
+                            <img
+                              alt='avatar'
+                              style={{
+                                width: px(40),
+                                height: px(40),
+                                borderRadius: px(40),
+                              }}
+                              src={user}
+                            />
+                          </div>
+                          <div
+                            style={{
+                              paddingLeft: px(10),
+                            }}
+                            className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                          >
+                            <p>{item?.content}</p>
+                          </div>
+                        </div>
+                      ))}
                   </div>
-                ))
+                </div>
+              ))
             ) : (
               <div>
                 <p
