@@ -110,7 +110,9 @@ export const FaceIdPage = () => {
             setTimeout(() => {
               navigate('/user-profile');
             }, 1000);
-          } else if (errorCount === 2) {
+          }else if(payload?.status === 404){
+            navigate('/blocked');
+          } else if (errorCount === 1) {
             setError(true);
             setErrorCount((prew) => prew + 1);
           } else {
@@ -273,7 +275,7 @@ export const FaceIdPage = () => {
           </div>
         </div>
       </div>
-      {code.length === 4 && errorCount === 3 && (
+      {code.length === 4 && errorCount === 2 && (
         <CustomAlert
           single
           title={

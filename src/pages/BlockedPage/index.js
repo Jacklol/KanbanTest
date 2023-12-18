@@ -1,9 +1,9 @@
 import { TypesIcon } from '@/types/TypesIcon';
-import { Link, useLocation } from 'react-router-dom';
-import { Icon } from '../../components/Icon';
 import { useEffect } from 'react';
-import { Button, HeaderColorBack } from '../../components';
 import { useNavigate } from 'react-router';
+import { useLocation } from 'react-router-dom';
+import { Button, HeaderColorBack } from '../../components';
+import { Icon } from '../../components/Icon';
 
 export const BlockedPage = () => {
   const navigate = useNavigate();
