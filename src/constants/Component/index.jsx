@@ -578,7 +578,7 @@ export const UserProfilePageMenuOptions = [
     width: 28.98,
     height: 26.08,
     viewBox: '0 0 30.48 27.582',
-    link: 'translation-office',
+    link: 'transfer',
     bottom: px(25),
   },
   {
