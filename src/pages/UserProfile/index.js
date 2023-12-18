@@ -21,8 +21,8 @@ export const UserProfile = () => {
   const profile = useSelector(profileSelector);
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch } = useContext(StateContext);
-  const [show, setShow] = useState(false);
+  const { showSearch, setShowSearch, handleClose,  handleShow ,show} = useContext(StateContext);
+
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -33,14 +33,6 @@ export const UserProfile = () => {
 
   const navigeRoute = (link) => {
     navigate(`/${link}`);
-  };
-
-  const handleShow = () => {
-    setShow(true);
-  };
-
-  const handleClose = () => {
-    setShow(false);
   };
 
   useEffect(() => {
@@ -66,13 +58,12 @@ export const UserProfile = () => {
     }
   }, [profile?.id]);
 
-
   return (
     <div className='h-[100vh]'>
-      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch}/>}
+      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar handleClose={handleClose} />
+          <StyledAvatar  index={0}/>
         </DraggableModal>
       </div>
       <main>
@@ -117,7 +108,7 @@ export const UserProfile = () => {
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
-                height:px(70)
+                height: px(70),
               }}
               key={item.id}
               onClick={() => navigeRoute(item?.link)}
@@ -195,7 +186,7 @@ export const UserProfile = () => {
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop:  px(22),
+                      paddingTop: px(22),
                       paddingBottom: px(22),
                       paddingLeft: `${px(18)}`,
                     }}
