@@ -28,6 +28,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 
 export const HomePage = () => {
@@ -142,7 +143,9 @@ export const HomePage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
- 
+  useEffect(() => {
+    showSearch ? disableBodyScroll(document.querySelector('body')) : enableBodyScroll(document.querySelector('body'))
+  }, [showSearch])
 
   return (
     <>
