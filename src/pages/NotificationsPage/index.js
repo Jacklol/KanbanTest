@@ -34,6 +34,7 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
+
   const handleChangeId = (id) => {
     setId(id);
     setEventId(0);
@@ -191,7 +192,7 @@ export const NotificationsPage = () => {
                     position: 'relative',
                   }}
                 >
-                  <DateContainer itemDate={itemDate}/>
+                  <DateContainer itemDate={itemDate} />
                   <div className={`relative flex flex-col gap-[10px]`}>
                     {data
                       ?.filter((item) =>
