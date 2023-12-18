@@ -226,8 +226,7 @@ export const HomePage = () => {
                 </div>
                 <div className='col'>
                   <ImageBlock
-                    noVideo
-                    videoId='4YxkN_e3MjA'
+                    video
                     src={cocktailImage}
                     adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
                   />
