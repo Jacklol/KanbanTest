@@ -29,6 +29,7 @@ const onSuccess =  (data) => async (dispatch) => {
         buttonLeftText: 'Ok',
         single: true,
       },
+      path: 'account-control'
     }),
   );
 

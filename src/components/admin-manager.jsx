@@ -14,11 +14,13 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [control, setControl] = useState(false);
 
   const handleControl = () => {
-    setControl(!control);
+    if (admin.status === 'PENDING') setControl(!control);
   };
 
   const handleLock = () => {
     dispatch(blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }));
+    setControl(false);
+    setToggle(false);
   }
   
   const handleUnlock = () => {
@@ -86,7 +88,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           style={{
             height: px(60),
             width: px(60),
-            backgroundColor: `${control ? '#39CA1C' : 'white'}`,
+            backgroundColor: `${control && admin.status === 'PENDING' ? '#39CA1C' : 'white'}`,
           }}
         >
           <Icon
@@ -94,7 +96,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             width={px(28.47)}
             height={px(28.47)}
             viewBox='0 0 28.47 28.47'
-            fill={`${control ? 'white' : '#0a84fe'}`}
+            fill={`${control && admin.status === 'PENDING' ? 'white' : '#0a84fe'}`}
           />
         </RoundedButton>
         {admin.status === 'PENDING' ? (
@@ -135,7 +137,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox='0 0 20.5 25.2' />
         </RoundedButton>
       </div>
-      {control && (
+      {control && admin.status === 'PENDING' && (
         <div>
           <p className='text-[20px] leading-[26px] font-normal pl-[48px]'>Доступ к управлению</p>
           <p className='text-[15px] leading-[20px] font-normal pl-[49px] mb-[24px]'>
