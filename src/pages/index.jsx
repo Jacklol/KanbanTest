@@ -423,6 +423,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
+       <Route
+        path={routes.transfer}
+        element={
+          <RootRouter>
+            <TransferPage />
+          </RootRouter>
+        }
+      />
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />

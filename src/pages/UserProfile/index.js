@@ -31,7 +31,7 @@ export const UserProfile = () => {
   };
 
   const navigeRoute = (link) => {
-    navigate(`/${link}`);
+    navigate(`/${link}`, {state: {prevPath: pathname}});
   };
 
   useEffect(() => {
