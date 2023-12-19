@@ -12,6 +12,7 @@ export const AddEmailPage = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [isValidCode, setIsValidCode] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChangeEmail = (e) => {
     setEmail(e);
@@ -27,22 +28,22 @@ export const AddEmailPage = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       if (!isCode) {
         const { payload } = await dispatch(emailStart({ email: email }));
+        setIsLoading(false);
         /*       payload?.status === 201 && setIsCode(true); */
         setIsCode(true);
         /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
       } else {
         const { payload } = await dispatch(emailEnd({ email: email, code: code }));
-        
+        setIsLoading(false);
       }
     } catch (error) {
-      
     }
-  }; 
+  };
 
-  
   return (
     <Registration title='Регистрация' navigatePatch='/settings-profile'>
       <form onSubmit={onSubmit}>
@@ -54,8 +55,8 @@ export const AddEmailPage = () => {
             value={email}
             disabled={isCode}
             style={{
-              fontSize:px(22),
-              lineHeight:px(29)
+              fontSize: px(22),
+              lineHeight: px(29),
             }}
           />
         </div>
@@ -72,17 +73,24 @@ export const AddEmailPage = () => {
               value={code}
               pattern='\d{4}'
               required
-
             />
           </div>
         )}
-        {isCode && <p className='font-normal' style={{
-          fontSize:px(15),
-          lineHeight:px(20),
-          marginTop:px(10),
-          marginBottom:px(20),
-          paddingLeft:px(18)
-        }}>Введите код из 4-х цифр,<br/> отправленный вам на почту</p>}
+        {isCode && (
+          <p
+            className='font-normal'
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              marginTop: px(10),
+              marginBottom: px(20),
+              paddingLeft: px(18),
+            }}
+          >
+            Введите код из 4-х цифр,
+            <br /> отправленный вам на почту
+          </p>
+        )}
 
         <Button
           type='submit'
@@ -91,9 +99,9 @@ export const AddEmailPage = () => {
           height={60}
           fontSize={24}
           lineHeight={32}
-          disabled={!isCode? !isValidEmail || !email  : !code|| !isValidCode}
+          disabled={!isCode ? !isValidEmail || !email || isLoading : !code || !isValidCode}
         >
-          {isCode?'Подтвердить':'Зарегистрировать'}
+          {isCode ? 'Подтвердить' : 'Зарегистрировать'}
         </Button>
       </form>
     </Registration>

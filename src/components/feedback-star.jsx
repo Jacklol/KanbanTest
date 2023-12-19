@@ -14,6 +14,14 @@ export const FeedbackStar = ({
   objectFeedback,
   feedbackEstimate,
 }) => {
+  const feedbackRound = (categoryName) => {
+    let sum = 0;
+    feedbackEstimate?.map((item) => {
+      sum += item[categoryName];
+    });
+    return Math.round(sum / feedbackEstimate?.length);
+  };
+
   const appEstimate = () => {
     if (starId === selectedStar) setSelectedStar((selectedStar) => selectedStar - 1);
     else setSelectedStar(starId);
@@ -37,7 +45,7 @@ export const FeedbackStar = ({
   const objectFeedbackBgStar =
     objectFeedback &&
     feedbackEstimate &&
-    (starId <= feedbackEstimate[objectKey] ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
+    (starId <= feedbackRound(objectKey) ? 'FEEDBACKSTARFILL' : 'FEEDBACKSTARBORDER');
   return (
     <div onClick={objectFeedback ? null : createObjectFeedback ? objectEstimate : appEstimate}>
       <Icon

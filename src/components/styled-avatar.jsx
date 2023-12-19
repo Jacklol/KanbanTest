@@ -3,19 +3,18 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { getProfile, profileAvatar } from '../actions/profile';
-
+import { styledAvatar } from '../constants/Component';
+import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import Pagination from './pagination';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
-import Pagination from './pagination';
-import getCroppedImg, { getClear } from '../constants/Images';
-import { styledAvatar } from '../constants/Component';
 
 // Container
-export const StyledAvatar = ({ handleClose, index }) => {
-  const { dragControls } = useContext(StateContext);
+export const StyledAvatar = ({ index }) => {
+  const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -33,8 +32,6 @@ export const StyledAvatar = ({ handleClose, index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
-
-  
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -118,7 +115,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
   };
 
   const handleNavigate = () => {
-    navigate('/demand');
+    navigate('/demand', { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -135,7 +132,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-
+console.log(slideIndex);
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -155,7 +152,8 @@ export const StyledAvatar = ({ handleClose, index }) => {
             slideIndex !== 9 ? 'justify-between' : 'justify-center'
           }  w-full`}
         >
-          {slideIndex !== 9 && (
+        <div>
+          {(slideIndex !== 9 && slideIndex !== 0) && (
             <Icon
               type={TypesIcon.ARROWLEFT}
               viewBox='0 0 21 14'
@@ -165,6 +163,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
               onClick={!disabled ? changeSlideIndexMinus : null}
             />
           )}
+          </div>
           <div>
             <p
               className={`text-center font-light w-full`}
