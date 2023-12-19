@@ -151,7 +151,7 @@ export const VerifyFaceIdPage = () => {
           <CustomAlert
             onClickButtonSubmit={onClickButtonSubmit}
             single
-            title={'Проверте настройки WebAuth'}
+            title={'Проверьте настройки WebAuth'}
             buttonRightText={'Ок'}
           />
         )}
