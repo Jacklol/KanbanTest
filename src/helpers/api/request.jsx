@@ -3,21 +3,14 @@ import axios from 'axios';
 import { config } from '../../config';
 import { ServerRequestError } from './errors';
 
-import { authRefresh } from '../../api/auth';
-
-let refreshing = false;
-
 export const axiosInstance = axios.create({
   withCredentials: true,
- 
 });
-
 
 export const getApiPath = () => {
   const { baseUrl } = config;
   return `${baseUrl}`;
 };
-
 
 export const request = async ({
   headers = {},
@@ -28,43 +21,23 @@ export const request = async ({
   responseType,
   onUploadProgress,
 }) => {
- 
   const options = {
     headers,
     method,
     params,
     responseType,
     data,
-    onUploadProgress,  
+    onUploadProgress,
     url: `${getApiPath()}/${url}`,
   };
 
   try {
-    return await axiosInstance(options)
+    return await axiosInstance(options);
   } catch (error) {
     const typedError = error;
 
-    if (error?.response?.status === 401) {
-
-      if (!refreshing) {
-        refreshing = true;
-        try {
-         await authRefresh()
-
-        } catch (error) {
-   
-        } 
-       
-       
-      }
-  }
-
-/*     throwNetworkError(typedError); */
-
-    const {
-      message,
-      response: { status = StatusCode.INTERNAL_SERVER_ERROR } = {},
-    } = typedError || {};
+    const { message, response: { status = StatusCode.INTERNAL_SERVER_ERROR } = {} } =
+      typedError || {};
 
     throw new ServerRequestError(message, status, typedError?.response?.data);
   }

@@ -36,7 +36,6 @@ export const FaceIdPage = () => {
     setErrorCount(0);
     setError(false);
     setCode('');
-   
   };
 
   const onClickButtonSubmit = () => {
@@ -44,7 +43,7 @@ export const FaceIdPage = () => {
   };
 
   const handleClose = () => {
-    navigate('/user-profile');
+    navigate('/login');
   };
 
   const loginByKey = async (e) => {
@@ -105,12 +104,15 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
+          console.log('payload233', payload?.data);
           if (payload?.status === 201) {
             setConfirm(true);
             setTimeout(() => {
               navigate('/user-profile');
             }, 1000);
-          } else if (errorCount === 2) {
+          } else if (payload?.data?.reason === 'Too many failing attempts') {
+            navigate('/blocked', { state: { time: payload?.data?.blockTime } });
+          } else if (errorCount === 1) {
             setError(true);
             setErrorCount((prew) => prew + 1);
           } else {
@@ -147,7 +149,7 @@ export const FaceIdPage = () => {
               lineHeight: ` ${px(43)}`,
               paddingTop: `${px(20)}`,
             }}
-            className='font-light text-[#000000] text-center'
+            className='font-light text-[#000000] text-center cursor-pointer'
           >
             {greeting}
           </p>
@@ -160,17 +162,9 @@ export const FaceIdPage = () => {
               paddingBottom: `${px(23.5)}`,
             }}
           >
-            {[0, 1, 2, 3].map((index) => {
-              return (
-                <FaceIdDot
-                  confrirm={confrirm}
-                  key={index}
-                  error={error}
-                  code={code}
-                  index={index}
-                />
-              );
-            })}
+            {Array?.from({ length: 4 }, (_, index) => (
+              <FaceIdDot confrirm={confrirm} key={index} error={error} code={code} index={index} />
+            ))}
           </div>
 
           <div
@@ -187,7 +181,7 @@ export const FaceIdPage = () => {
             {faceIdPageConstant.map((item) =>
               10 > item.id && item.id !== '0' ? (
                 <div
-                  className='font-normal flex flex-row justify-stretch '
+                  className='font-normal flex flex-row justify-stretch cursor-pointer'
                   style={{
                     fontSize: `${px(42)}`,
                     lineHeight: `${px(55)}`,
@@ -216,7 +210,7 @@ export const FaceIdPage = () => {
                       {item.value.split(' ').map((item) => {
                         return (
                           <p
-                            className='text-[#000000] opacity-30 text-center'
+                            className='text-[#000000] opacity-30 text-center cursor-pointer'
                             style={{
                               fontSize: `${px(20)}`,
                               lineHeight: `${px(22)}`,
@@ -236,6 +230,7 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(16)}`,
                       }}
+                      className='cursor-pointer'
                       onClick={(e) => loginByKey(e)}
                     />
                   ) : item?.isIcon && code?.length !== 0 ? (
@@ -247,6 +242,7 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(17)}`,
                       }}
+                      className='cursor-pointer'
                       onClick={() => {
                         setCode(code.slice(0, -1));
                         setError(false);
@@ -262,6 +258,7 @@ export const FaceIdPage = () => {
                         paddingRight: `${px(50)}`,
                         fontWeight: 400,
                       }}
+                      className='cursor-pointer'
                       onClick={() => {
                         item?.id === '0' && handleChangeCode(item?.value);
                       }}
@@ -275,7 +272,7 @@ export const FaceIdPage = () => {
           </div>
         </div>
       </div>
-      {code.length === 4 && errorCount === 3 && (
+      {code.length === 4 && errorCount === 2 && (
         <CustomAlert
           single
           title={

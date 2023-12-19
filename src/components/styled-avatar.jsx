@@ -3,152 +3,18 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { getProfile, profileAvatar } from '../actions/profile';
-
+import { styledAvatar } from '../constants/Component';
+import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import Pagination from './pagination';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
-import Pagination from './pagination';
-import getCroppedImg from '../constants/Images';
-
-const array = [
-  {
-    id: 0,
-    title: 'Аватар',
-    width: 320,
-    height: 304,
-    cropWidth: 204,
-    cropHeight: 204,
-    borderRadius: 204,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 1,
-    title: 'Логотип',
-    width: 320,
-    height: 304,
-    cropWidth: 130,
-    cropHeight: 130,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 2,
-    title: 'Открытка',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 3,
-    title: 'Обложка',
-    width: 320,
-    height: 304,
-    cropWidth: 320,
-    cropHeight: 183,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 4,
-    title: 'Предложения. Игра',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 5,
-    title: 'Предложения. Отдых',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 6,
-    title: 'Предложения. Услуги ',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-
-  {
-    id: 7,
-    title: '  Карты. Схемы',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 216,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 8,
-    title: 'Новости',
-    width: 320,
-    height: 304,
-    cropWidth: 270,
-    cropHeight: 290,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 9,
-    title: 'Галерея',
-    width: 320,
-    height: 304,
-    cropWidth: 320,
-    cropHeight: 290,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-];
 
 // Container
-export const StyledAvatar = ({ handleClose, index }) => {
-  const { dragControls } = useContext(StateContext);
+export const StyledAvatar = ({ index }) => {
+  const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -166,7 +32,6 @@ export const StyledAvatar = ({ handleClose, index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
-    console.log('test2222');
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -211,17 +76,24 @@ export const StyledAvatar = ({ handleClose, index }) => {
   //handle save
   const handleSave = async (e) => {
     e.preventDefault();
-
+    // const clearFormDateFile = new FormData();
+    // const clear = await getClear(filesSrc?.url, croppedAreaPixels, 0);
+    // clearFormDateFile.append('files', clear);
+    // clearFormDateFile.append('files', clear);
+    // dispatch(profileAvatar(clearFormDateFile));
     try {
-      const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels);
-      console.log('donee', { croppedImage });
-      setCroppedImage(croppedImage);
-      console.log('croppedImage', croppedImage);
       const formDateFile = new FormData();
 
-      formDateFile.append('files', croppedImage);
-      formDateFile.append('files', croppedImage);
-      dispatch(profileAvatar(formDateFile));
+      const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
+
+      setCroppedImage(croppedImage);
+      if (slideIndex === 0) {
+        formDateFile.append('files', croppedImage);
+        formDateFile.append('files', croppedImage);
+        dispatch(profileAvatar(formDateFile));
+        handleClose();
+      }
+
       setCroppedImage(null);
       setCrop({ x: 0, y: 0 });
       setFilesSrc(null);
@@ -231,7 +103,6 @@ export const StyledAvatar = ({ handleClose, index }) => {
     }
 
     dispatch(getProfile());
-    handleClose();
 
     setDisabled(false);
   };
@@ -244,7 +115,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
   };
 
   const handleNavigate = () => {
-    navigate('/demand');
+    navigate('/demand', { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -261,7 +132,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-
+console.log(slideIndex);
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -281,7 +152,8 @@ export const StyledAvatar = ({ handleClose, index }) => {
             slideIndex !== 9 ? 'justify-between' : 'justify-center'
           }  w-full`}
         >
-          {slideIndex !== 9 && (
+        <div>
+          {(slideIndex !== 9 && slideIndex !== 0) && (
             <Icon
               type={TypesIcon.ARROWLEFT}
               viewBox='0 0 21 14'
@@ -291,6 +163,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
               onClick={!disabled ? changeSlideIndexMinus : null}
             />
           )}
+          </div>
           <div>
             <p
               className={`text-center font-light w-full`}
@@ -302,7 +175,7 @@ export const StyledAvatar = ({ handleClose, index }) => {
                 dragControls.start(e);
               }}
             >
-              {array?.[slideIndex]?.title}
+              {styledAvatar?.[slideIndex]?.title}
             </p>
           </div>
           {slideIndex !== 9 && (
@@ -327,9 +200,9 @@ export const StyledAvatar = ({ handleClose, index }) => {
           {!filesSrc && (
             <div
               style={{
-                width: px(array?.[slideIndex]?.cropWidth),
-                height: px(array?.[slideIndex]?.cropHeight),
-                borderRadius: px(array?.[slideIndex]?.borderRadius),
+                width: px(styledAvatar?.[slideIndex]?.cropWidth),
+                height: px(styledAvatar?.[slideIndex]?.cropHeight),
+                borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
               }}
               className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform  bg-[#FFFFFF] opacity-30 flex items-center justify-center'
             >
@@ -339,31 +212,33 @@ export const StyledAvatar = ({ handleClose, index }) => {
 
           <Cropper
             key={slideIndex}
-            // ref={cropRef}
+            imageRef={cropRef}
             image={filesSrc?.url}
             crop={crop}
             zoom={zoom}
             onCropChange={setCrop}
             onCropComplete={handleCropComplete}
             onZoomChange={setZoom}
+            cropShape={slideIndex === 0 ? 'round' : 'rect'}
             style={{
               cropAreaStyle: {
                 boxShadow: 'none',
                 background: '#ffffff80',
                 border: 'none',
+                borderRadius: numberPx(styledAvatar?.[slideIndex]?.borderRadius),
               },
             }}
             restrictPosition={false}
             cropSize={{
-              width: numberPx(204),
-              height: numberPx(204),
+              width: numberPx(styledAvatar?.[slideIndex]?.cropWidth),
+              height: numberPx(styledAvatar?.[slideIndex]?.cropHeight),
             }}
             showGrid={false}
           />
         </div>
       </div>
       <div>
-        <Pagination size={array?.length} activIndex={slideIndex} />
+        <Pagination size={styledAvatar?.length} activIndex={slideIndex} />
         <>
           <div
             className=' flex flex-row justify-center items-center'
