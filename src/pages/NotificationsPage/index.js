@@ -155,6 +155,7 @@ export const NotificationsPage = () => {
                   color: eventId === item ? '#FFFFFF' : '#000000',
                   background: eventId === item ? '#000000' : '#FFFFFF',
                   borderRadius: px(50),
+                  cursor: 'pointer',
                 }}
                 onClick={() => {
                   handleChangeEventId(item);
