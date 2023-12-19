@@ -1,20 +1,22 @@
 import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete } from '../../actions/auth';
-import { signupBiometric, signupChallenge } from '../../api/auth';
+import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { isBiometricSelector } from '../../selectors/auth';
 const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const isBiometric = useSelector(isBiometricSelector);
 
-  const [toggle, setToggle] = useState(false);
+  const [toggle, setToggle] = useState(isBiometric || false);
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
@@ -39,17 +41,19 @@ export const VerifyFaceIdPage = () => {
       });
       console.log('credential', credential);
       setTimeout(async () => {
-        const ressignupBiometric = await signupBiometric(
-          cbor.encode({
-            rawId: credential.rawId,
-            type: credential.type,
-            response: {
-              attestationObject: credential.response.attestationObject,
-              clientDataJSON: credential.response.clientDataJSON,
-            },
-          }),
+       const res= await dispatch(
+            signupBiometric(
+            cbor.encode({
+              rawId: credential.rawId,
+              type: credential.type,
+              response: {
+                attestationObject: credential.response.attestationObject,
+                clientDataJSON: credential.response.clientDataJSON,
+              },
+            }),
+          ),
         );
-        console.log('ressignupBiometric', ressignupBiometric);
+        console.log('ressignupBiometric', res);
       }, 3000);
     } catch (error) {
       console.log(error);
