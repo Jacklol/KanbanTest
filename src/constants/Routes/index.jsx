@@ -1,3 +1,5 @@
+import { Distribution } from '../../pages/DistributionPage';
+
 export const routes = {
   login: '/login',
   privacy: '/privacy',
@@ -54,4 +56,5 @@ export const routes = {
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
   demand:'/demand',
+  distribution:'/distribution'
 };

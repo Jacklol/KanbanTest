@@ -8,7 +8,6 @@ import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   selectionsDate,
-  blockTheAccountPageTimeData as timeData,
   timeDate,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';

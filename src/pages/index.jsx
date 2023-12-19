@@ -55,6 +55,7 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { Distribution } from './DistributionPage';
 
 export const Router = () => (
   <StateProvider>
@@ -116,6 +117,7 @@ export const Router = () => (
       <Route path={routes.objectCreateFeedback} element={<ObjectCreateFeedbackPage />} />
       <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route path={routes.demand} element={<DemandPage />} />
+      <Route path={routes.distribution} element={<Distribution/>}/>
     </Routes>
   </StateProvider>
 );

@@ -1,30 +1,32 @@
 import { useDragControls } from 'framer-motion';
 import { createContext, useState } from 'react';
+import { getFormatDateDayMonthYear } from '../constants/Function';
 
 export const StateContext = createContext();
 
 export const StateProvider = ({ children }) => {
-
-
-
-
   const [selectedPreferences, setSelectedPreferences] = useState({
     country: 'Россия',
     currency: 'рубль',
     svgUrl: 'FLAGRUSSIAN',
     iconUrl: '/russia.png',
   });
-  const [selectedOptions, setSelectedOptions] = useState([])
-  const [selectedOptionsTitle,setSelectedOptionsTitle] = useState([])
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [selectedOptionsTitle, setSelectedOptionsTitle] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
-  const dragControls = useDragControls()
+  const dragControls = useDragControls();
   const [selectedItem, setSelectedItem] = useState(null);
   const [resultsListItems, setResultsListItems] = useState([]);
-  const [resultsListOpen, setResultsListOpen] = useState(false)
-
-
-
-
+  const [resultsListOpen, setResultsListOpen] = useState(false);
+  const [bookingCopyPeriod, setBookingCopyPeriod] = useState({
+    booking: getFormatDateDayMonthYear(),
+  });
+  const [statisticCopyPeriod, setStatisticCopyPeriod] = useState({
+    statistic: getFormatDateDayMonthYear(),
+  });
+  const [supposeCopyPeriod, setSupposeCopyPeriod] = useState({
+    statistic: getFormatDateDayMonthYear(),
+  });
 
   return (
     <StateContext.Provider
@@ -43,9 +45,13 @@ export const StateProvider = ({ children }) => {
         setSelectedOptions,
         selectedOptions,
         selectedOptionsTitle,
-        setSelectedOptionsTitle
-
-   
+        setSelectedOptionsTitle,
+        bookingCopyPeriod,
+        setBookingCopyPeriod,
+        statisticCopyPeriod,
+        setStatisticCopyPeriod,
+        supposeCopyPeriod,
+        setSupposeCopyPeriod,
       }}
     >
       {children}
