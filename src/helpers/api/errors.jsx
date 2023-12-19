@@ -50,10 +50,10 @@ export const throwNetworkError = (error) => {
     notifyError('Профиль еще не зарегистрирован');
   }
   if (error?.response?.data?.message === "phone must be a valid phone number") {
-    notifyError('Проверте правильность введенного номера телефона');
+    notifyError('Проверьте правильность введенного номера телефона');
   }
   if (error?.response?.data?.message === "Verification Codes doesn`t match") {
-    notifyError('Проверте правильность введенного  проверочного кода');
+    notifyError('Проверьте правильность введенного  проверочного кода');
   } 
   if (error?.response?.data?.message  ==="Profile with given number already exist") {
     

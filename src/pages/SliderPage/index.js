@@ -67,15 +67,17 @@ export const SliderPage = () => {
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className='home_page-hero-popup-overflow'>
-            <div className='search-menu-item-preferences-close' onClick={closePopup}>
-              {screenWidthVertical ? (
-                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
-              ) : (
-                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
-              )}
-            </div>
-
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
+              <div
+                className={
+                  screenWidthHorizontal
+                    ? 'search-menu-item-preferences-closeHorizontal'
+                    : 'search-menu-item-preferences-close'
+                }
+                onClick={closePopup}
+              >
+                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
+              </div>
               <div
                 className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
               >
@@ -101,7 +103,10 @@ export const SliderPage = () => {
                         {img.type === 'image' ? (
                           <img src={img.src} className='slider__image' alt={`slider-${i}`} />
                         ) : img.type === 'youtube' ? (
-                          <div className='swiper-youtube' style={{ height: screenWidthHorizontal && '100%' }}>
+                          <div
+                            className='swiper-youtube'
+                            style={{ height: screenWidthHorizontal && '100%' }}
+                          >
                             <StyledVideo src={img.src} />
                           </div>
                         ) : null}
@@ -109,8 +114,21 @@ export const SliderPage = () => {
                     </SwiperSlide>
                   ))}
                 </Swiper>
-                <div className='swiper-button-prev popup-arrow-prev' />
-                <div className='swiper-button-next popup-arrow-next' />
+                <div
+                  className='swiper-button-prev popup-arrow-prev  '
+                  style={{
+                    height: '100%',
+                    marginTop: px(0),
+                  }}
+                />
+
+                <div
+                  className='swiper-button-next popup-arrow-next'
+                  style={{
+                    height: '100%',
+                    marginTop: px(0),
+                  }}
+                />
               </div>
             </div>
           </div>

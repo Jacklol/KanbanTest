@@ -9,7 +9,7 @@ export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   const [telegramLink, setTelegramLink] = useState({});
-  const [selectedMessager, setSelectedMessager] = useState('telegram')
+  const [selectedMessager, setSelectedMessager] = useState('')
 
   function select(e) {
     appealsPage.map((elem) => {
@@ -143,7 +143,8 @@ export const AppealsPage = () => {
               fontWeight: '400',
               background: '#0a84fe',
             }}
-            className='w-full'
+            disabled={!selectedMessager}
+            className={`w-fullC ${ !selectedMessager&&'opacity-50'} `}
           >
             Перейти для отправки
           </a>

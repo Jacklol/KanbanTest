@@ -10,7 +10,7 @@ export const Checkboxes = ({ checkboxes, handleInputChange }) => {
           key={key}
           value={checkboxes?.[key]}
           onClick={() => handleInputChange(key, !checkboxes?.[key])}
-          className={`${
+          className={` cursor-pointer ${
             checkboxes?.[key] ? 'bg-[#0a84fe]' : 'bg-white border-solid border-[1px] border-[#000]'
           }`}
           style={{
