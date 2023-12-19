@@ -578,7 +578,7 @@ export const UserProfilePageMenuOptions = [
     width: 28.98,
     height: 26.08,
     viewBox: '0 0 30.48 27.582',
-    link: 'translation-office',
+    link: 'transfer',
     bottom: px(25),
   },
   {
@@ -1212,3 +1212,11 @@ export const styledAvatar = [
     viewBox: '0 0 70 70',
   },
 ];
+
+export const transferTheAccountPageTimeData = {
+  title: 'Начало периода',
+  data: [
+    { id: 1, subTitle: 'Время' },
+    { id: 2, subTitle: 'Дата' },
+  ],
+};

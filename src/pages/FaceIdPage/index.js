@@ -149,7 +149,7 @@ export const FaceIdPage = () => {
               lineHeight: ` ${px(43)}`,
               paddingTop: `${px(20)}`,
             }}
-            className='font-light text-[#000000] text-center'
+            className='font-light text-[#000000] text-center cursor-pointer'
           >
             {greeting}
           </p>
@@ -181,7 +181,7 @@ export const FaceIdPage = () => {
             {faceIdPageConstant.map((item) =>
               10 > item.id && item.id !== '0' ? (
                 <div
-                  className='font-normal flex flex-row justify-stretch '
+                  className='font-normal flex flex-row justify-stretch cursor-pointer'
                   style={{
                     fontSize: `${px(42)}`,
                     lineHeight: `${px(55)}`,
@@ -210,7 +210,7 @@ export const FaceIdPage = () => {
                       {item.value.split(' ').map((item) => {
                         return (
                           <p
-                            className='text-[#000000] opacity-30 text-center'
+                            className='text-[#000000] opacity-30 text-center cursor-pointer'
                             style={{
                               fontSize: `${px(20)}`,
                               lineHeight: `${px(22)}`,
@@ -230,6 +230,7 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(16)}`,
                       }}
+                      className='cursor-pointer'
                       onClick={(e) => loginByKey(e)}
                     />
                   ) : item?.isIcon && code?.length !== 0 ? (
@@ -241,6 +242,7 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(17)}`,
                       }}
+                      className='cursor-pointer'
                       onClick={() => {
                         setCode(code.slice(0, -1));
                         setError(false);
@@ -256,6 +258,7 @@ export const FaceIdPage = () => {
                         paddingRight: `${px(50)}`,
                         fontWeight: 400,
                       }}
+                      className='cursor-pointer'
                       onClick={() => {
                         item?.id === '0' && handleChangeCode(item?.value);
                       }}

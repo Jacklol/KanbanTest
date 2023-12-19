@@ -1,16 +1,22 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
-import { useEffect } from 'react';
 
 export const DemandPage = () => {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <Main title='Требования' light registration isIconRegistretion>
+    <Main
+      title='Требования'
+      light
+      registration
+      isIconRegistretion
+      navigatePatch={`${state?.prevPath}`}
+    >
       <div
         style={{
           gap: px(27),

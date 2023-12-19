@@ -55,6 +55,7 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
 
 export const Router = () => (

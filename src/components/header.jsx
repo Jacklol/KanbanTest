@@ -1,21 +1,32 @@
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
+import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import DraggableModal from './draggable-modal';
 import Search from './search';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, profile }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, firstLetter }) => {
+  const dispatch = useDispatch();
+  const { pathname, state } = useLocation();
   const navigate = useNavigate();
+
   const auth = useSelector(authSelector);
- 
+  const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
 
   return (
     <header className='header'>
@@ -38,6 +49,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               </div>
             </div>
           </li>
+
           {!auth && (
             <Link className='text-black' to='/'>
               <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>
@@ -59,7 +71,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <li
               className='navbar__item navbar-item'
               onClick={() => {
-                navigate('/user-account');
+                navigate(pathname === '/user-account' ? `${state?.prevPath}` : '/user-account', {
+                  state: { prevPath: pathname },
+                });
               }}
             >
               <div className='navbar-item__link'>

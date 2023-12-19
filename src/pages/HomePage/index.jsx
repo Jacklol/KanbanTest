@@ -223,12 +223,11 @@ export const HomePage = () => {
                   <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>
-                  <ImageBlock
+                <ImageBlock
                     video
-                    videoId='4YxkN_e3MjA'
                     src={cocktailImage}
                     adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
-                  />
+                  />        
                 </div>
               </div>
             </div>
