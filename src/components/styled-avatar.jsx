@@ -31,7 +31,8 @@ export const StyledAvatar = ({ index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
-    console.log('test2222');
+
+  
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;

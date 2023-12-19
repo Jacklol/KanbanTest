@@ -1,13 +1,14 @@
-import React from 'react';
-import { RedirectWithQuery } from '../components';
-import { routes } from '../constants/Routes';
+import { useSelector } from 'react-redux';
+import { useLocation, Navigate } from 'react-router-dom';
+import { authSelector } from '../selectors/auth';
 
-export const RootRouter = () => {
-  /*   const activeUser = useTypeSelector(selectActiveUser);
-  const breakingPath = useSelector(selectBreakingPath);
-  const initialPath = useSelector(selectInitialPath);
- */
-  const toProfileRoute = breakingPath || initialPath || `/users`;
+export function RootRouter({ children }) {
+  const auth = useSelector(authSelector);
+  let location = useLocation();
 
-  return <RedirectWithQuery to={activeUser?.user?.id? toProfileRoute: routes.login} />;
-};
+  if (!auth) {
+    return <Navigate to='/login' state={{ from: location }} replace />;
+  } else {
+    return children;
+  }
+}

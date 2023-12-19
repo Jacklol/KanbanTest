@@ -52,11 +52,13 @@ export const Main = ({
           {withBanner && <Banner />}
 
           <div
-            className=' absolute top-0'
-            style={{ height: px(60), width: px(60),
-            right:`${(registration || feedback) && px(0)}`,
-            left:`${(!registration && !feedback) && px(0)}`}}
-            onClick={handleNavigateBack}
+            style={{
+              top: px(20),
+              left: `${!registration && !feedback && px(15)}`,
+              right: `${(registration || feedback) && px(28)}`,
+            }}
+            className='absolute bg-[#fff] cursor-pointer'
+            onClick={()=>handleNavigateBack()}
           >
             <div
               style={{

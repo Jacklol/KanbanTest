@@ -54,6 +54,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>
             </Link>
           )}
+          {!auth && (
+            <Link className='text-black' to='/'>
+              <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>
+            </Link>
+          )}
           {auth && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link' to='/'>

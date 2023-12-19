@@ -46,14 +46,19 @@ export const FavouritesPage = () => {
 
   useEffect(() => {
     if (!auth) navigate('/login');
-  }, [])
+  }, []);
 
   return (
     <>
-      <div className='home-add-popup-container' style={{ height: '60px' }}>
+      <div className='home-add-popup-container' style={{ height: px(60) }}>
         <div className='home-add-popup-container-overflow'>
           <div className='home-add-popup-content'>
-            <p className='absolute top-[21px] text-center w-full leading-[27px]'>Избранное</p>
+            <p
+              className='absolute text-center w-full leading-[27px]'
+              style={{ top: px(21) }}
+            >
+              Избранное
+            </p>
             <div className='search-menu-item-preferences-close' onClick={handleNavigateBack}>
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
             </div>
@@ -66,21 +71,29 @@ export const FavouritesPage = () => {
           paddingTop: px(80),
           paddingBottom: px(20),
           zIndex: 5,
-          width: '100vw',
+          minWidth: px(320),
+          /* width: '100vw', */
         }}
         className={cards?.length > 0 ? 'bg-green z-[5]' : 'bg-white z-[5]'}
       >
-        {cards?.length === 0 && <div className='container' style={{width: '100%',}}>
-            <p className='text-center text-[20px] leading-[27px] font-normal' style={{color: 'rgba(0, 0, 0, 0.5)',}}>Ничего не найдено</p>
-          </div>}
-        <div className='container' style={{width: '100%',}}>
+        {cards?.length === 0 && (
+          <div className='container' style={{ width: '100%' }}>
+            <p
+              className='text-center text-[20px] leading-[27px] font-normal'
+              style={{ color: 'rgba(0, 0, 0, 0.5)' }}
+            >
+              Ничего не найдено
+            </p>
+          </div>
+        )}
+        <div className='container' style={{ width: '100%' }}>
           <div className={`row events-cards-container show-all`}>
             <FavouritesCards />
           </div>
         </div>
       </section>
       <div
-        style={{bottom: '54px'}}
+        style={{ bottom: '54px' }}
         className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
       >
         <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
