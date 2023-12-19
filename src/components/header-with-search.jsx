@@ -32,6 +32,9 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     if (event.key === 'Enter') {
       setSearchReq(searchValue);
     }
+    if (event.key === 'Backspace') {
+      if (searchValue.length) setSearchReq(searchValue.slice(0, -1));
+    }
   };
 
   useEffect(() => {
@@ -39,6 +42,10 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    if (searchValue?.length >= 3) setSearchReq(searchValue);
+  }, [searchValue])
 
   const handleChangeSearch = () => {
     setSearch(true);
@@ -48,7 +55,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     <header className='header'>
       <nav className='header__navbar navbar'>
         <div className='flex items-center'>
-          <div onClick={handleClose}>
+          <div onClick={handleClose} className='cursor-pointer'>
             <Icon
               type={TypesIcon.COLORBACK}
               viewBox='0 0 11.61 19.762'
@@ -70,7 +77,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
             className={`${
               search &&
               'flex items-center border-solid border-black  border-opacity-30 border-[1px]'
-            } `}
+            } cursor-pointer`}
             onClick={handleChangeSearch}
           >
             <Icon
@@ -94,6 +101,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
           </div>
           {!search && (
             <div
+              className='cursor-pointer'
               style={{
                 paddingRight: px(24),
               }}
@@ -110,7 +118,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
           {search ? (
             <div
               style={{ height: px(38), width: px(40) }}
-              className='flex items-center justify-center'
+              className='flex items-center justify-center cursor-pointer'
               onClick={closeSearch}
             >
               <Icon type={TypesIcon.CLOSE} viewBox='0 0 17 17' width={px(17)} height={px(17)} />
@@ -119,7 +127,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
             <div>
               <div
                 style={{ height: px(40), width: px(40) }}
-                className='border-solid border-black rounded-[50%] border-opacity-50 border-[1px] flex items-center justify-center'
+                className='border-solid border-black rounded-[50%] border-opacity-50 border-[1px] flex items-center justify-center cursor-pointer'
               >
                 <p
                   className='font-light text-black'

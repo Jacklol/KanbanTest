@@ -47,8 +47,6 @@ export const NotificationsPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  console.log(eventDate);
-
   useEffect(() => {
     dispatch(getNotification());
   }, []);
@@ -143,7 +141,7 @@ export const NotificationsPage = () => {
                   height: px(38),
                   paddingLeft: px(15),
                 }}
-                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
+                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointer'
               >
                 Все
               </div>
@@ -171,7 +169,7 @@ export const NotificationsPage = () => {
                     height: px(38),
                     paddingLeft: px(15),
                   }}
-                  className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
+                  className='flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointers'
                 >
                   {item?.length > 8 ? `${item.substring(0, 8)}...` : item}
                 </div>
@@ -192,62 +190,85 @@ export const NotificationsPage = () => {
                     position: 'relative',
                   }}
                 >
-                  <DateContainer itemDate={itemDate} />
-                  <div className={`relative flex flex-col gap-[10px]`}>
-                    {data
-                      ?.filter((item) =>
-                        item?.content.toLowerCase().includes(searchReq.toLowerCase()),
-                      )
-                      ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
-                      ?.map((item) => (
-                        <div
-                          key={item?.id}
-                          style={{
-                            paddingRight: px(15),
-                            paddingLeft: px(15),
-                          }}
-                          className='flex'
-                        >
-                          <div
-                            style={{
-                              width: px(51),
-                              paddingTop: px(5),
-                              paddingBottom: px(14),
-                            }}
-                            className='flex flex-col justify-between'
-                          >
-                            <div>
-                              <p
-                                style={{
-                                  fontSize: px(15),
-                                  lineHeight: px(20),
-                                  color: item?.isRead ? '#000000' : '#FF0A0A',
-                                }}
-                              >
-                                {getFormatDateHours(item?.createdAt)}
-                              </p>
-                            </div>
-                            <img
-                              alt='avatar'
+                  {data
+                    ?.filter((item) =>
+                      item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                    )
+                    ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                    .length > 0 ? (
+                    <>
+                      <DateContainer itemDate={itemDate} />
+                      <div className={`relative flex flex-col gap-[10px]`}>
+                        {data
+                          ?.filter((item) =>
+                            item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                          )
+                          ?.filter(
+                            (item) => getFormatDate(item?.createdAt, true).trim() === itemDate,
+                          )
+                          ?.map((item) => (
+                            <div
+                              key={item?.id}
                               style={{
-                                width: px(40),
-                                height: px(40),
-                                borderRadius: px(40),
+                                paddingRight: px(15),
+                                paddingLeft: px(15),
                               }}
-                              src={user}
-                            />
-                          </div>
-                          <div
-                            style={{
-                              paddingLeft: px(10),
-                            }}
-                            className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-                          >
-                            <p>{item?.content}</p>
-                          </div>
-                        </div>
-                      ))}
-                  </div>
+                              className='flex'
+                            >
+                              <div
+                                style={{
+                                  width: px(51),
+                                  paddingTop: px(5),
+                                  paddingBottom: px(14),
+                                }}
+                                className='flex flex-col justify-between'
+                              >
+                                <div>
+                                  <p
+                                    style={{
+                                      fontSize: px(15),
+                                      lineHeight: px(20),
+                                      color: item?.isRead ? '#000000' : '#FF0A0A',
+                                    }}
+                                  >
+                                    {getFormatDateHours(item?.createdAt)}
+                                  </p>
+                                </div>
+                                <img
+                                  alt='avatar'
+                                  style={{
+                                    width: px(40),
+                                    height: px(40),
+                                    borderRadius: px(40),
+                                  }}
+                                  src={user}
+                                />
+                              </div>
+                              <div
+                                style={{
+                                  paddingLeft: px(10),
+                                }}
+                                className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                              >
+                                <p>{item?.content}</p>
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                        className='font-normal opacity-50 whitespace-pre-wrap text-center'
+                      >
+                        {`По вашему запросу ничего\nне найдено`}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ))
             ) : (

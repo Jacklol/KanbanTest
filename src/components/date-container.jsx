@@ -12,7 +12,6 @@ export const DateContainer = ({ itemDate }) => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolling(ref.current.offsetTop > 0);
-      console.log(ref.current.offsetTop);
     };
 
     handleScroll();
@@ -25,7 +24,7 @@ export const DateContainer = ({ itemDate }) => {
   return (
     <div
       ref={ref}
-      className='flex justify-center z-50'
+      className='flex justify-center z-50 duration-300'
       style={{
         position: 'sticky',
         top: px(69),
@@ -35,7 +34,7 @@ export const DateContainer = ({ itemDate }) => {
       <p
         className={`${
           scrolling ? 'shadow-[0px_3px_6px_0_rgba(0,0,0,0.3)]' : ''
-        } mb-[10px] px-[15px] py-[5px] text-[15px] leading-[20px] font-bold z-50 bg-white rounded-[50px]`}
+        } mb-[10px] px-[15px] py-[5px] text-[15px] leading-[20px] font-bold z-50 bg-white rounded-[50px] duration-300`}
       >{`${
         formatDate === itemDate
           ? 'Сегодня, ' +
