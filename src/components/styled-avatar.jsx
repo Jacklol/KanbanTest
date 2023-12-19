@@ -115,7 +115,7 @@ export const StyledAvatar = ({ index }) => {
   };
 
   const handleNavigate = () => {
-    navigate('/demand');
+    navigate('/demand', { state: { prevPath: pathname } });
   };
 
   useEffect(() => {

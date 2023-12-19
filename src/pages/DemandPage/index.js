@@ -6,6 +6,7 @@ import { px } from '../../constants/Px';
 export const DemandPage = () => {
   const { pathname, state } = useLocation();
 
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
