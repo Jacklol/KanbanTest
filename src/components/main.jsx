@@ -49,7 +49,7 @@ export const Main = ({
               right: `${(registration || feedback) && px(28)}`,
             }}
             className='absolute bg-[#fff] cursor-pointer'
-            onClick={handleNavigateBack}
+            onClick={()=>handleNavigateBack()}
           >
 
             {registration || feedback ? (
