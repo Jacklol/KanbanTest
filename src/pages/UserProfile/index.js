@@ -62,9 +62,10 @@ export const UserProfile = () => {
     <div className='h-[100vh]'>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
-        <DraggableModal show={show} onClose={handleClose}>
+      {show&& <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar  index={0}/>
-        </DraggableModal>
+        </DraggableModal>}
+       
       </div>
       <main>
         <div
