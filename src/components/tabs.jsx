@@ -1,6 +1,6 @@
 import {  useState } from 'react';
 import { px } from '../constants/Px';
-import { AnimatePresence, motion, useAnimation } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 export const Tabs = ({ tabsArray }) => {
   const [tab, setTab] = useState(tabsArray[0].title);
@@ -8,12 +8,12 @@ export const Tabs = ({ tabsArray }) => {
   return (
     <div>
       <div
-        className='container scroll-tabs overflow-x-auto'
-        style={{ scrollbarWidth: 'none' }}
+        className='container overflow-x-hidden'
+        style={{ scrollbarWidth: 'none', marginBottom: px(20) }}
       >
         <motion.div drag='x' dragConstraints={{
                     right: 0,
-                    left: -1063,
+                    left: -1061,
                 }} className='flex items-center justify-start gap-[10px]'>
         {tabsArray?.map(tabsItem => <button
           onClick={() => setTab(tabsItem?.title)}

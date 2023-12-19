@@ -16,7 +16,7 @@ import { Header, Slider, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
 import { useContext, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
@@ -32,6 +32,7 @@ import { favouritesSelector } from '../../selectors/favourites';
 export const ObjectPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { id } = useParams()
   const { showSearch, setShowSearch } = useContext(StateContext);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -96,6 +97,10 @@ export const ObjectPage = () => {
   useEffect(() => {
     if (auth) dispatch(getFavourites());
   }, []);
+
+  useEffect(() => {
+    dispatch(getEvent({ id: id }))
+  }, [id]);
 
   return (
     <>
@@ -198,7 +203,7 @@ export const ObjectPage = () => {
                     <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
                     <div className='grid grid-cols-2 mb-[22px]' style={{ gap: px(8) }}>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
@@ -217,7 +222,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
@@ -236,7 +241,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden'
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>

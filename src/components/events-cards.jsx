@@ -74,10 +74,10 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
-                  dispatch(getEvent({ id: item?.id }))
                 }}
               >
                 <Card
+                  id={item?.id}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
@@ -126,11 +126,11 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               <div
                 onClick={(e) => {
                   setSelectedCard(item);
-                  dispatch(getEvent({ id: item?.id }))
                 }}
                 key={item?.id || key}
               >
                 <Card
+                  id={item?.id}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}

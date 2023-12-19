@@ -15,13 +15,14 @@ export const Card = ({
   address,
   outlined,
   link,
+  id,
   blocked,
   setShowPopup,
   ...props
 }) => {
   const navigate = useNavigate();
-  const handleClick = () => {
-    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate('/object');
+  const handleClick = (id) => {
+    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate('/object/' + id);
   };
 
   return (
@@ -42,7 +43,7 @@ export const Card = ({
         <div
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
-          onClick={handleClick}
+          onClick={() => handleClick(id)}
         >
           <div
             style={{
