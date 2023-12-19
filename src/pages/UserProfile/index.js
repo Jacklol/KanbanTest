@@ -21,8 +21,7 @@ export const UserProfile = () => {
   const profile = useSelector(profileSelector);
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, handleClose,  handleShow ,show} = useContext(StateContext);
-
+  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -32,7 +31,7 @@ export const UserProfile = () => {
   };
 
   const navigeRoute = (link) => {
-    navigate(`/${link}`,  { state: { prevPath: pathname } });
+    navigate(`/${link}`);
   };
 
   useEffect(() => {
@@ -60,12 +59,11 @@ export const UserProfile = () => {
 
   return (
     <div className='h-[100vh]'>
-      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
+      {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
-      {show&& <DraggableModal show={show} onClose={handleClose}>
+        <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar  index={0}/>
-        </DraggableModal>}
-       
+        </DraggableModal>
       </div>
       <main>
         <div

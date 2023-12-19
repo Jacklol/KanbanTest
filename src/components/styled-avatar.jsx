@@ -12,8 +12,9 @@ import Pagination from './pagination';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 
+// Container
 export const StyledAvatar = ({ index }) => {
-  const { dragControls, handleClose } = useContext(StateContext);
+  const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -31,8 +32,6 @@ export const StyledAvatar = ({ index }) => {
 
   // handle Change
   const handleImgChange = (e) => {
-
-  
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -116,7 +115,7 @@ export const StyledAvatar = ({ index }) => {
   };
 
   const handleNavigate = () => {
-    navigate('/demand', { state: { prevPath: pathname } });
+    navigate('/demand');
   };
 
   useEffect(() => {
@@ -133,7 +132,7 @@ export const StyledAvatar = ({ index }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-
+console.log(slideIndex);
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -153,7 +152,8 @@ export const StyledAvatar = ({ index }) => {
             slideIndex !== 9 ? 'justify-between' : 'justify-center'
           }  w-full`}
         >
-          {slideIndex !== 9&& slideIndex !== 0   (
+        <div>
+          {(slideIndex !== 9 && slideIndex !== 0) && (
             <Icon
               type={TypesIcon.ARROWLEFT}
               viewBox='0 0 21 14'
@@ -163,6 +163,7 @@ export const StyledAvatar = ({ index }) => {
               onClick={!disabled ? changeSlideIndexMinus : null}
             />
           )}
+          </div>
           <div>
             <p
               className={`text-center font-light w-full`}
