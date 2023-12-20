@@ -5,6 +5,8 @@ import map4 from '@assets/images/google-maps.png';
 import glory from '@assets/images/glory.png';
 import hero from '@assets/images/hero.png';
 import game from '@assets/images/game.png';
+import im1 from '@assets/images/im1.png';
+import im2 from '@assets/images/im2.png';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -12,7 +14,7 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
-import { Header, Slider, SliderNews, Tabs } from '@components';
+import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
 import { useContext, useEffect, useState } from 'react';
@@ -32,7 +34,7 @@ import { favouritesSelector } from '../../selectors/favourites';
 export const ObjectPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { id } = useParams()
+  const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
@@ -60,7 +62,7 @@ export const ObjectPage = () => {
 
   const openBooking = () => {
     navigate('/booking');
-  }
+  };
 
   /* useEffect(() => {
     const handleScroll = () => {
@@ -99,7 +101,7 @@ export const ObjectPage = () => {
   }, []);
 
   useEffect(() => {
-    dispatch(getEvent({ id: id }))
+    dispatch(getEvent({ id: id }));
   }, [id]);
 
   return (
@@ -342,7 +344,21 @@ export const ObjectPage = () => {
               },
               {
                 title: 'Карты, Схемы',
-                body: <div className='container' style={{ marginBottom: '20px' }}></div>,
+                body: (
+                  <div className='container' style={{ marginBottom: '40px' }}>
+                    <SliderMaps
+                      images={[
+                        { type: 'image', src: im1 },
+                        { type: 'image', src: im2 },
+                        { type: 'image', src: im1 },
+                        { type: 'image', src: im2 },
+                        { type: 'image', src: im1 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
               },
               {
                 title: 'Статистика',
@@ -365,7 +381,7 @@ export const ObjectPage = () => {
                 title: 'Зал славы',
                 body: (
                   <div className='container' style={{ marginBottom: px(20) }}>
-                    <img src={glory} alt='glory' />
+                    <img src={glory} alt='glory' style={{ width: '100%' }} />
                   </div>
                 ),
               },
@@ -381,7 +397,10 @@ export const ObjectPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [event?.EventContact?.coordinates[0], event?.EventContact?.coordinates[1]],
+                            center: [
+                              event?.EventContact?.coordinates[0],
+                              event?.EventContact?.coordinates[1],
+                            ],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}

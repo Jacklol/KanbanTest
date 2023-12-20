@@ -61,7 +61,7 @@ export const SliderNews = ({ images, setShowSearch, sliderInRegistrationCard }) 
       slidesPerView={1.103}
       spaceBetween={10}
       centeredSlides={true}
-      className={`home_page-hero   ${
+      className={`home_page-hero ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}

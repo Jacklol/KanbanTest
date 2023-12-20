@@ -164,6 +164,14 @@
                   height: 100%;
                 }
               }
+              & .slider__image_maps {
+                width: px(141);
+                height: px(215);
+                object-fit: contain;
+                @media (max-height: 526px) {
+                  height: 100%;
+                }
+              }
               & .swiper-youtube {
                 display: flex;
                 align-items: center;
