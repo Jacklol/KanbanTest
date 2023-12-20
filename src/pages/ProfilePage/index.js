@@ -164,7 +164,7 @@ export const ProfilePage = () => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
-                paddingTop: px(20),
+                marginTop: px(20),
 
               }}
               className='font-normal  text-[#0A84FE]'
