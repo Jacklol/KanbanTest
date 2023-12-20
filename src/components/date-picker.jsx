@@ -17,52 +17,52 @@ export const DatePicker = ({
   title,
   buttonTitle,
   singleItem,
-  isDocumentType,
-  isDatePeriod,
-  date,
-  documentTupe,
-  id,
-  onClick,
-  changeDocumentTupe,
+  // isDocumentType,
+  // isDatePeriod,
+  // date,
+  // documentTupe,
+  // id,
+  // onClick,
+  // changeDocumentTupe,
 }) => {
-  // const current = new Date();
-  // const currentYear = current.getFullYear();
-  // const currentMonth = current.getMonth();
-  // const currentDay = current.getDate();
+  const current = new Date();
+  const currentYear = current.getFullYear();
+  const currentMonth = current.getMonth();
+  const currentDay = current.getDate();
 
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  // const [documentTupe, setDocumentTupe] = useState('');
-  // const [date, setDate] = useState({
-  //   startDate: {
-  //     day: `${currentDay}` || '1',
-  //     month: selectionsDate?.month[currentMonth] || 'Январь',
-  //     year: `${currentYear}` || '2023',
-  //   },
-  //   endDate: {
-  //     day: `${currentDay}` || '1',
-  //     month: selectionsDate?.month[currentMonth] || 'Январь',
-  //     year: `${currentYear}` || '2023',
-  //   },
-  // });
+  const [documentTupe, setDocumentTupe] = useState('');
+  const [date, setDate] = useState({
+    startDate: {
+      day: `${currentDay}` || '1',
+      month: selectionsDate?.month[currentMonth] || 'Январь',
+      year: `${currentYear}` || '2023',
+    },
+    endDate: {
+      day: `${currentDay}` || '1',
+      month: selectionsDate?.month[currentMonth] || 'Январь',
+      year: `${currentYear}` || '2023',
+    },
+  });
 
-  // const [id, setId] = useState(0);
+  const [id, setId] = useState(0);
 
-  // const onClick = (value, isButton) => {
-  //   if (id === 1) {
-  //     setDate({ ...date, endDate: value });
-  //     setId(0);
-  //     isButton && setShow(false);
-  //   } else {
-  //     setDate({ ...date, startDate: value });
-  //     setId(1);
-  //   }
-  // };
+  const onClick = (value, isButton) => {
+    if (id === 1) {
+      setDate({ ...date, endDate: value });
+      setId(0);
+      isButton && setShow(false);
+    } else {
+      setDate({ ...date, startDate: value });
+      setId(1);
+    }
+  };
 
-  // const changeDocumentTupe = (value) => {
-  //   setDocumentTupe(value);
-  // };
+  const changeDocumentTupe = (value) => {
+    setDocumentTupe(value);
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -159,7 +159,7 @@ export const DatePicker = ({
             );
           })}
         </Picker>
-        {isDocumentType && (
+        {false && (
           <div
             style={{
               gap: px(10),
@@ -188,7 +188,7 @@ export const DatePicker = ({
           </div>
         )}
 
-        {isDatePeriod && (
+        {true && (
           <div
             style={{
               gap: px(10),
@@ -231,7 +231,7 @@ export const DatePicker = ({
           </div>
         )}
 
-        {buttonTitle && !isDatePeriod && (
+        {/* {buttonTitle && !isDatePeriod && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
             marginTop={63}
@@ -243,11 +243,11 @@ export const DatePicker = ({
           >
             Применить
           </Button>
-        )}
-        {buttonTitle && isDatePeriod && (
+        )} */}
+        {buttonTitle && true && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
-            marginTop={isDatePeriod || isDocumentType ? 10 : 63}
+            // marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
             onClick={() => {
