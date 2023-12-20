@@ -116,7 +116,8 @@ export const SearchMenuItemFilter = ({
 
   return (
     <div className='global-container'>
-      <div className=' fixed top-0 right-0 z-10 bg-white w-full'>
+      <main>
+      <div className=' fixed top-0 z-10 bg-white '>
         <HeaderColorBack onClick={handleNavigate} />
       </div>
 
@@ -224,6 +225,7 @@ export const SearchMenuItemFilter = ({
           <div></div>
         </div>
       </div>
+      </main>
     </div>
   );
 };
