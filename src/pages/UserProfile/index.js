@@ -99,7 +99,7 @@ export const UserProfile = () => {
         >
           {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center  ${
+              className={`flex flex-row items-center cursor-pointer  ${
                 item.id === UserProfilePageMenuOptions.length
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
