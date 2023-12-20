@@ -29,6 +29,14 @@ export const RangeSlider = ({
 
   /* const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`; */
 
+  useEffect(() => {
+    const handleResize = () => {
+      setTrackWidth(parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <div className='range-slider__holder'>
       <input type='hidden' name='slider' value={value} />
