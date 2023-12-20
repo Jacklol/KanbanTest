@@ -6,7 +6,13 @@ import { Icon } from '../../components/Icon';
 import Checkbox from '../../components/checkbox';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
-import { appealsPage, getDaysInMonth, selectionsDate, timeDate, transferTheAccountPageTimeData } from '../../constants/Component';
+import {
+  appealsPage,
+  getDaysInMonth,
+  selectionsDate,
+  timeDate,
+  transferTheAccountPageTimeData,
+} from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -63,7 +69,7 @@ export const TransferPage = () => {
     /* dispatch(addAdmin({adminID: value})); */
     setConfirm(false);
     setSubmit(true);
-  }
+  };
 
   return (
     <Main
@@ -391,7 +397,7 @@ export const TransferPage = () => {
       )}
       {submit && (
         <CustomAlert
-          onClickButtonSubmit={() => setSubmit(false)} 
+          onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
           title={'Временно'}
           single
