@@ -1,7 +1,6 @@
 import { useDragControls } from 'framer-motion';
 import { createContext, useState } from 'react';
 
-
 export const StateContext = createContext();
 
 export const StateProvider = ({ children }) => {
@@ -19,13 +18,13 @@ export const StateProvider = ({ children }) => {
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false);
   const [bookingCopyPeriod, setBookingCopyPeriod] = useState({
-    booking: 'Каждые 12 ч.',
+    distribution: 'Каждые 12 часов',
   });
   const [statisticCopyPeriod, setStatisticCopyPeriod] = useState({
-    statistic: 'Каждые 12 ч.',
+    distribution: 'Каждые 12 часов',
   });
   const [suggestionCopyPeriod, setSuggestionCopyPeriod] = useState({
-    statistic: 'Каждые 12 ч.',
+    distribution: 'Каждые 12 часов',
   });
   const [show, setShow] = useState(false);
   const handleShow = () => {
@@ -62,7 +61,7 @@ export const StateProvider = ({ children }) => {
         setSuggestionCopyPeriod,
         handleShow,
         show,
-        handleClose
+        handleClose,
       }}
     >
       {children}

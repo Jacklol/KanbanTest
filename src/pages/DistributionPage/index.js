@@ -1,4 +1,4 @@
-import { bookingDistributionPage, statisticDistributionPage } from '../../constants/Component';
+import { bookingDistributionPage } from '../../constants/Component';
 import { useEffect, useState } from 'react';
 import DistributionPageComponent from '../../components/distribution-page-component';
 import { useLocation } from 'react-router';
@@ -12,6 +12,7 @@ export const Distribution = () => {
   const { statisticCopyPeriod, setStatisticCopyPeriod } = useContext(StateContext);
   const { suggestionCopyPeriod, setSuggestionCopyPeriod } = useContext(StateContext);
 
+  console.log(bookingCopyPeriod);
   const { state } = useLocation();
   const [isSendBookingCopy, setIsSendBookingCopy] = useState(false);
   const [isSendStatisticCopy, setIsSendStatisticCopy] = useState(false);
@@ -20,7 +21,7 @@ export const Distribution = () => {
   const [isSendStatisticCopyIfNo, setIsSendStatisticCopyIfNo] = useState(false);
   const [isSendSuggestionCopyIfNo, setIsSendSuggestionCopyIfNo] = useState(false);
   const [timeBooking, setTimeBooking] = useState({
-    hour:  '06:00',
+    hour: '06:00',
   });
   const [timeStatistic, setTimeStatistic] = useState({
     hour: '06:00',
@@ -32,7 +33,6 @@ export const Distribution = () => {
   const stateCollection = [
     {
       id: 1,
-      datePickerTitle: 'Период',
       pageTitle: 'Бронирования.\n' + 'Рассылка копий',
       pageSubtitle:
         'Дополнительная уверенность в ваших\n' +
@@ -47,17 +47,16 @@ export const Distribution = () => {
       setTime: setTimeBooking,
       period: bookingCopyPeriod,
       setPeriod: setBookingCopyPeriod,
-      periodValue: bookingCopyPeriod.booking,
+      periodValue: bookingCopyPeriod.distribution,
     },
     {
       id: 2,
-      datePickerTitle: 'Период. Формат файла',
       pageTitle: 'Статистика.\n' + 'Рассылка копий',
       pageSubtitle:
         'Дополнительная уверенность в ваших\n' +
         'Финансах и Показателях. Отправляйте \n' +
         'копии на свою электронную почту',
-      datePickerData:  bookingDistributionPage,
+      datePickerData: bookingDistributionPage,
       toggle: isSendStatisticCopy,
       setToggle: setIsSendStatisticCopy,
       toggleNo: isSendStatisticCopyIfNo,
@@ -66,15 +65,14 @@ export const Distribution = () => {
       setTime: setTimeStatistic,
       period: statisticCopyPeriod,
       setPeriod: setStatisticCopyPeriod,
-      periodValue: statisticCopyPeriod.statistic,
+      periodValue: statisticCopyPeriod.distribution,
     },
     {
       id: 3,
       pageTitle: 'Предложения.\n' + 'Рассылка копий',
       pageSubtitle:
         'Контролируйте в единой таблице информацию по тарифам, условиям, ценам и допускам',
-      datePickerTitle: 'Период. Формат файла',
-      datePickerData:  bookingDistributionPage,
+      datePickerData: bookingDistributionPage,
       toggle: isSendSuggestionCopy,
       setToggle: setIsSendSuggestionCopy,
       toggleNo: isSendSuggestionCopyIfNo,
@@ -83,7 +81,7 @@ export const Distribution = () => {
       setTime: setTimeSuggestion,
       period: suggestionCopyPeriod,
       setPeriod: setSuggestionCopyPeriod,
-      periodValue: suggestionCopyPeriod.statistic,
+      periodValue: suggestionCopyPeriod.distribution,
     },
   ];
 
@@ -98,7 +96,7 @@ export const Distribution = () => {
     <>
       <DistributionPageComponent
         title={stateCollection[isPageIndex].pageTitle}
-        dataPickerTitle={stateCollection[isPageIndex].datePickerTitle}
+        dataPickerTitle={'Период'}
         dataPickerData={stateCollection[isPageIndex].datePickerData}
         setPickerValue={stateCollection[isPageIndex].setPeriod}
         setTime={stateCollection[isPageIndex].setTime}

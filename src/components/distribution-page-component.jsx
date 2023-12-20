@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import {
-  distributionPageShortTitle,
-  timeDate,
-} from '../constants/Component';
+import { distributionPageShortTitle, timeDate } from '../constants/Component';
 import { px } from '../constants/Px';
 import Switch from './switch';
 import { Main } from './main';
@@ -26,7 +23,6 @@ export const DistributionPageComponent = ({
 }) => {
   const [dataPickerId, setDataPickerId] = useState(0);
   const [show, setShow] = useState(false);
-
   const distributionPageDatePickersData = [
     { id: 0, title: 'Стартовое время', data: time.hour },
     { id: 1, title: 'Период', data: distributionPageShortTitle[period] || period },
@@ -36,7 +32,7 @@ export const DistributionPageComponent = ({
     { id: 2, label: 'Не отправлять если нет', state: toggleNo, setState: setToggleNo },
   ];
   return (
-    <Main title={title} fontSize={32} lineHeight={32} light>
+    <Main title={title} fontSize={32} lineHeight={32} light navigatePatch={'/notification'}>
       <DatePicker
         singleItem={true}
         title={dataPickerId === 0 ? 'Время' : dataPickerTitle}

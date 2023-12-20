@@ -1236,7 +1236,7 @@ export const styledAvatar = [
 ];
 
 export const bookingDistributionPage = {
-  booking: ['После события', 'Каждые 12 часов', 'Ежедневно', 'Еженедельно'],
+  distribution: ['После события', 'Каждые 12 часов', 'Ежедневно', 'Еженедельно'],
 };
 
 export const statisticDistributionPage = {

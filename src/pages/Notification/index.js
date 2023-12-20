@@ -83,7 +83,7 @@ export const Notification = () => {
                 item.id !== 1 && (
                   <div
                     key={item.id}
-                    className='flex  items-center'
+                    className='flex  items-center cursor-pointer'
                     onClick={() => {
                       navigateTo(
                         item.navigatePatch,
@@ -130,10 +130,10 @@ export const Notification = () => {
                             }}
                           >
                             {item.id === 2
-                              ? bookingCopyPeriod.booking
+                              ? bookingCopyPeriod.distribution
                               : item.id === 3
-                              ? statisticCopyPeriod.statistic
-                              : suggestionCopyPeriod.statistic}
+                              ? statisticCopyPeriod.distribution
+                              : suggestionCopyPeriod.distribution}
                           </p>
                         )
                       ) : (

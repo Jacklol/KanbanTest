@@ -1,13 +1,11 @@
 import React from 'react';
 import { px } from '../constants/Px';
 
-export const DistributionPageDatePickers = ({id,data,setDataPickerId,setShow}) => {
-
+export const DistributionPageDatePickers = ({ id, data, setDataPickerId, setShow }) => {
   const openPicker = (value) => {
     setDataPickerId(value);
     setShow(true);
   };
-
 
   return (
     <div className='flex flex-column'>
