@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
+import { px } from '../constants/Px';
 
 const mapRange = (value, inMin, inMax, outMin, outMax) => {
   return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
@@ -26,7 +27,7 @@ export const RangeSlider = ({
 
   const marks = useMemo(() => [...new Set([min, ...defaultMarks, max])], [defaultMarks, max, min]);
 
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  /* const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`; */
 
   return (
     <div className='range-slider__holder'>
@@ -39,7 +40,7 @@ export const RangeSlider = ({
             style={{
               position: 'absolute',
               left: px(7.5),
-              top: px(-2.0),
+              top: px(-5),
               transform: `translateX(${mapRange(mark, min, max, 0, trackWidth)}px)`,
             }}
           />
