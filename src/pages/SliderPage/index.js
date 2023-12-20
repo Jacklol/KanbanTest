@@ -69,15 +69,29 @@ export const SliderPage = () => {
           <div className='home_page-hero-popup-overflow'>
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
               <div
-                className={
-                  screenWidthHorizontal
-                    ? 'search-menu-item-preferences-closeHorizontal'
-                    : 'search-menu-item-preferences-close'
-                }
+                className='absolute top-0 right-0 '
+                style={{
+                  height: !screenWidthHorizontal && px(50),
+                  width: !screenWidthHorizontal && px(50),
+                }}
                 onClick={closePopup}
               >
-                <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
+                <div
+                  className={`${
+                    screenWidthHorizontal
+                      ? 'search-menu-item-preferences-closeHorizontal'
+                      : 'search-menu-item-preferences-close'
+                  }`}
+                >
+                  <Icon
+                    type={TypesIcon.CROSS}
+                    width={px(17)}
+                    height={px(17)}
+                    viewBox={'0 0 17 17'}
+                  />
+                </div>
               </div>
+
               <div
                 className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
               >
@@ -117,16 +131,16 @@ export const SliderPage = () => {
                 <div
                   className='swiper-button-prev popup-arrow-prev  '
                   style={{
-                    height: '100%',
                     marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
                   }}
                 />
 
                 <div
-                  className='swiper-button-next popup-arrow-next'
+                  className='swiper-button-next popup-arrow-next '
                   style={{
-                    height: '100%',
                     marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
                   }}
                 />
               </div>

@@ -58,7 +58,7 @@ export const UserProfile = () => {
   }, [profile?.id]);
 
   return (
-    <div className='h-[100vh]'>
+    <div >
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>

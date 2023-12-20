@@ -143,7 +143,7 @@ console.log(slideIndex);
 
   return (
     <>
-      <div className='flex flex-column justify-center items-center w-full'>
+      <div className='flex flex-column justify-center items-center w-full '>
         <div
           style={{
             padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
