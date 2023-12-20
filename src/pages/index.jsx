@@ -263,14 +263,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.rulesAndConditions}
-        element={
-          <RootRouter>
-            <RulesAndConditionsPage />
-          </RootRouter>
-        }
-      />
+
       <Route
         path={routes.translationOffice}
         element={
@@ -423,7 +416,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-       <Route
+      <Route
         path={routes.transfer}
         element={
           <RootRouter>
@@ -440,6 +433,7 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
+      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
   </StateProvider>
 );
