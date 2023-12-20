@@ -200,7 +200,6 @@ export const StyledAvatar = ({ index }) => {
               style={{
                 width: '320px',
                 height: '304px',
-                zIndex: -100,
               }}
               className='relative bg-[#0A84FE4D] overflow-y-scroll  '
               key={slideIndex}
