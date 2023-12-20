@@ -39,3 +39,16 @@ export const getFormatDateDayMonthYear = () => {
 
   return ` ${day}.${month}.${year}`;
 };
+
+
+export const  getMinutesString = (minutes) => {
+  const lastDigit = minutes % 10;
+  if (lastDigit === 1 && minutes !== 11) {
+    return 'минуту';
+  } else if ([2, 3, 4].includes(lastDigit) && ![12, 13, 14].includes(minutes)) {
+    return 'минуты';
+  } else {
+    return 'минут';
+  }
+
+};

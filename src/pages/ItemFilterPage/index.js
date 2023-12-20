@@ -16,7 +16,7 @@ export const ItemFilterPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  
   return (
     <div className='global-container'>
       <main>

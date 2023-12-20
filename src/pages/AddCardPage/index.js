@@ -69,10 +69,11 @@ export const AddCardPage = () => {
               style={{
                 height: px(70),
               }}
+                 onClick={() => setIsOpen(!isOpen)}
             >
               <div
                 className=' font-[100] flex justify-center items-center text-lg rounded-[50%] border-solid border-[1px] border-black border-opacity-30'
-                onClick={() => setIsOpen(!isOpen)}
+             
                 style={{
                   height: px(31),
                   width: px(31),

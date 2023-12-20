@@ -27,6 +27,14 @@ export const StateProvider = ({ children }) => {
   const [supposeCopyPeriod, setSupposeCopyPeriod] = useState({
     statistic: getFormatDateDayMonthYear(),
   });
+  const [show, setShow] = useState(false);
+  const handleShow = () => {
+    setShow(true);
+  };
+
+  const handleClose = () => {
+    setShow(false);
+  };
 
   return (
     <StateContext.Provider
@@ -52,6 +60,9 @@ export const StateProvider = ({ children }) => {
         setStatisticCopyPeriod,
         supposeCopyPeriod,
         setSupposeCopyPeriod,
+        handleShow,
+        show,
+        handleClose
       }}
     >
       {children}

@@ -10,7 +10,7 @@ const onFail = (error) => async (dispatch) => {
     addModal({
       id: 12,
       data: {
-        title: 'Проверте правильность введенных данных',
+        title: 'Проверьте правильность введенных данных',
         buttonLeftText: 'Ok',
         single: true,
       },
