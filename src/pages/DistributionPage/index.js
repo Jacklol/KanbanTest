@@ -10,25 +10,23 @@ export const Distribution = () => {
 
   const { bookingCopyPeriod, setBookingCopyPeriod } = useContext(StateContext);
   const { statisticCopyPeriod, setStatisticCopyPeriod } = useContext(StateContext);
-  const { supposeCopyPeriod, setSupposeCopyPeriod } = useContext(StateContext);
+  const { suggestionCopyPeriod, setSuggestionCopyPeriod } = useContext(StateContext);
 
   const { state } = useLocation();
-  const date = new Date();
-  const hour = date?.getHours();
   const [isSendBookingCopy, setIsSendBookingCopy] = useState(false);
   const [isSendStatisticCopy, setIsSendStatisticCopy] = useState(false);
-  const [isSendSupposeCopy, setIsSendSupposeCopy] = useState(false);
+  const [isSendSuggestionCopy, setIsSendSuggestionCopy] = useState(false);
   const [isSendBookingCopyIfNo, setIsSendBookingCopyIfNo] = useState(false);
   const [isSendStatisticCopyIfNo, setIsSendStatisticCopyIfNo] = useState(false);
-  const [isSendSupposeCopyIfNo, setIsSendSupposeCopyIfNo] = useState(false);
+  const [isSendSuggestionCopyIfNo, setIsSendSuggestionCopyIfNo] = useState(false);
   const [timeBooking, setTimeBooking] = useState({
-    hour: `${hour}:00` || '1',
+    hour:  '06:00',
   });
   const [timeStatistic, setTimeStatistic] = useState({
-    hour: `${hour}:00` || '1',
+    hour: '06:00',
   });
-  const [timeSuppose, setTimeSuppose] = useState({
-    hour: `${hour}:00` || '1',
+  const [timeSuggestion, setTimeSuggestion] = useState({
+    hour: '06:00',
   });
 
   const stateCollection = [
@@ -59,7 +57,7 @@ export const Distribution = () => {
         'Дополнительная уверенность в ваших\n' +
         'Финансах и Показателях. Отправляйте \n' +
         'копии на свою электронную почту',
-      datePickerData: statisticDistributionPage,
+      datePickerData:  bookingDistributionPage,
       toggle: isSendStatisticCopy,
       setToggle: setIsSendStatisticCopy,
       toggleNo: isSendStatisticCopyIfNo,
@@ -76,16 +74,16 @@ export const Distribution = () => {
       pageSubtitle:
         'Контролируйте в единой таблице информацию по тарифам, условиям, ценам и допускам',
       datePickerTitle: 'Период. Формат файла',
-      datePickerData: statisticDistributionPage,
-      toggle: isSendSupposeCopy,
-      setToggle: setIsSendSupposeCopy,
-      toggleNo: isSendSupposeCopyIfNo,
-      setToggleNo: setIsSendSupposeCopyIfNo,
-      time: timeSuppose,
-      setTime: setTimeSuppose,
-      period: supposeCopyPeriod,
-      setPeriod: setSupposeCopyPeriod,
-      periodValue: supposeCopyPeriod.statistic,
+      datePickerData:  bookingDistributionPage,
+      toggle: isSendSuggestionCopy,
+      setToggle: setIsSendSuggestionCopy,
+      toggleNo: isSendSuggestionCopyIfNo,
+      setToggleNo: setIsSendSuggestionCopyIfNo,
+      time: timeSuggestion,
+      setTime: setTimeSuggestion,
+      period: suggestionCopyPeriod,
+      setPeriod: setSuggestionCopyPeriod,
+      periodValue: suggestionCopyPeriod.statistic,
     },
   ];
 

@@ -1,6 +1,6 @@
 import { useDragControls } from 'framer-motion';
 import { createContext, useState } from 'react';
-import { getFormatDateDayMonthYear } from '../constants/Function';
+
 
 export const StateContext = createContext();
 
@@ -19,13 +19,13 @@ export const StateProvider = ({ children }) => {
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false);
   const [bookingCopyPeriod, setBookingCopyPeriod] = useState({
-    booking: getFormatDateDayMonthYear(),
+    booking: 'Каждые 12 ч.',
   });
   const [statisticCopyPeriod, setStatisticCopyPeriod] = useState({
-    statistic: getFormatDateDayMonthYear(),
+    statistic: 'Каждые 12 ч.',
   });
-  const [supposeCopyPeriod, setSupposeCopyPeriod] = useState({
-    statistic: getFormatDateDayMonthYear(),
+  const [suggestionCopyPeriod, setSuggestionCopyPeriod] = useState({
+    statistic: 'Каждые 12 ч.',
   });
   const [show, setShow] = useState(false);
   const handleShow = () => {
@@ -58,8 +58,8 @@ export const StateProvider = ({ children }) => {
         setBookingCopyPeriod,
         statisticCopyPeriod,
         setStatisticCopyPeriod,
-        supposeCopyPeriod,
-        setSupposeCopyPeriod,
+        suggestionCopyPeriod,
+        setSuggestionCopyPeriod,
         handleShow,
         show,
         handleClose

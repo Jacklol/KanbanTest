@@ -18,7 +18,7 @@ export const Notification = () => {
 
   const { bookingCopyPeriod } = useContext(StateContext);
   const { statisticCopyPeriod } = useContext(StateContext);
-  const { supposeCopyPeriod } = useContext(StateContext);
+  const { suggestionCopyPeriod } = useContext(StateContext);
 
   const navigateTo = (link, id) => {
     navigate(link, {
@@ -133,7 +133,7 @@ export const Notification = () => {
                               ? bookingCopyPeriod.booking
                               : item.id === 3
                               ? statisticCopyPeriod.statistic
-                              : supposeCopyPeriod.statistic}
+                              : suggestionCopyPeriod.statistic}
                           </p>
                         )
                       ) : (
