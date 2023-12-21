@@ -93,7 +93,7 @@ export const ObjectPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (auth) dispatch(getFavourites());
+    dispatch(getFavourites());
   }, []);
 
   useEffect(() => {
@@ -161,6 +161,7 @@ export const ObjectPage = () => {
                 style={{
                   position: 'relative',
                   margin: 'auto',
+                  cursor: auth ? 'pointer' : 'default'
                 }}
                 bgColor={
                   favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
@@ -313,7 +314,7 @@ export const ObjectPage = () => {
               {
                 title: 'Условия и правила',
                 body: (
-                  <div className='container' style={{ marginBottom: '20px' }}>
+                  <div className='container' style={{ marginBottom: px(20) }}>
                     <p
                       className='text-[20px] leading-[26px] font-normal'
                       style={{ marginBottom: '10px' }}
@@ -341,7 +342,7 @@ export const ObjectPage = () => {
               {
                 title: 'Карты, Схемы',
                 body: (
-                  <div className='container' style={{ marginBottom: '40px' }}>
+                  <div className='container' style={{ marginBottom: px(40) }}>
                     <SliderMaps
                       images={[
                         { type: 'image', src: im1 },
@@ -359,7 +360,7 @@ export const ObjectPage = () => {
               {
                 title: 'Статистика',
                 body: (
-                  <div className='container' style={{ marginBottom: '20px' }}>
+                  <div className='container' style={{ marginBottom: px(20) }}>
                     <div
                       className='rounded-[50%] bg-[#A1C935]'
                       style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
