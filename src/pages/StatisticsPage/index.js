@@ -5,7 +5,7 @@ import { useLocation } from 'react-router';
 import { useContext } from 'react';
 import { StateContext } from '../../components/state-provider';
 
-export const Distribution = () => {
+export const StatisticsPage = () => {
   const [isPageIndex, setIsPageIndex] = useState(0);
 
   const { bookingCopyPeriod, setBookingCopyPeriod } = useContext(StateContext);
