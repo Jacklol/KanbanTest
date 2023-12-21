@@ -53,9 +53,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const handleNavigateLogin = () => {
     if (!auth) navigate('/login');
     else {
-      if (favouritesCards?.some((item) => item.eventId === selectedCard.id))
-        dispatch(deleteFavourites({ id: selectedCard.id }));
-      else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard.id }));
+      if (favouritesCards?.some((item) => item?.eventId === selectedCard?.id))
+        dispatch(deleteFavourites({ id: selectedCard?.id }));
+      else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard?.id }));
     }
   };
 
@@ -126,6 +126,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 />
               </RoundedButton>
               <Card
+                id={selectedCard?.id}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
                 addressTitle={selectedCard?.region}
@@ -142,7 +143,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   marginTop: px(16),
                 }}
                 bgColor={
-                  favouritesCards?.some((item) => item.eventId === selectedCard.id)
+                  favouritesCards?.some((item) => item?.eventId === selectedCard?.id)
                     ? '#39CA1C'
                     : 'white'
                 }

@@ -54,9 +54,9 @@ export const ObjectPage = () => {
   const handleFavourites = () => {
     if (!auth) navigate('/login');
     else {
-      if (favouritesCards?.some((item) => item.eventId === event.id))
-        dispatch(deleteFavourites({ id: event.id }), console.log('del'));
-      else dispatch(addFavourites({ ...event, eventId: event.id }), console.log('add'));
+      if (favouritesCards?.some((item) => item?.eventId === event?.id))
+        dispatch(deleteFavourites({ id: event?.id }), console.log('del'));
+      else dispatch(addFavourites({ ...event, eventId: event?.id }), console.log('add'));
     }
   };
 
@@ -91,10 +91,6 @@ export const ObjectPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  /* useEffect(() => {
-    dispatch(getEvent({ id: 12 }));
-  }, []); */
 
   useEffect(() => {
     if (auth) dispatch(getFavourites());
@@ -167,7 +163,7 @@ export const ObjectPage = () => {
                   margin: 'auto',
                 }}
                 bgColor={
-                  favouritesCards?.some((item) => item.eventId === event.id) ? '#39CA1C' : 'white'
+                  favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
                 }
                 bgShadow
                 onClick={handleFavourites}
@@ -398,8 +394,8 @@ export const ObjectPage = () => {
                           style={{ height: px(290) }}
                           defaultState={{
                             center: [
-                              event?.EventContact?.coordinates[0],
-                              event?.EventContact?.coordinates[1],
+                              event?.coordinates[0],
+                              event?.coordinates[1],
                             ],
                             zoom: 8,
                           }}

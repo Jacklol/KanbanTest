@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/scss';
 import { HeroSearch } from './hero-search';
@@ -73,6 +73,7 @@ export const SliderMaps = ({ images, setShowSearch, sliderInRegistrationCard }) 
         <SwiperSlide key={i}>
           {img.type === 'image' ? (
             <img
+              style={{ width: '100%' }}
               src={img.src}
               className='sliderMaps__image_maps'
               alt={`slider-${i}`}

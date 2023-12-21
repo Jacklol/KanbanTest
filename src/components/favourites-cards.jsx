@@ -67,6 +67,7 @@ export const FavouritesCards = () => {
             }}
           >
             <Card
+              id={cards[0]?.event?.id}
               title={cards[0]?.event.name}
               blocked={cards[0].event.status}
               addressTitle={cards[0]?.event.region}
@@ -92,6 +93,7 @@ export const FavouritesCards = () => {
                   }}
                 >
                   <Card
+                  id={item?.event?.id}
                     title={item?.event.name}
                     blocked={item.event.status}
                     addressTitle={item?.event.region}
@@ -121,6 +123,7 @@ export const FavouritesCards = () => {
                   key={item?.id || key}
                 >
                   <Card
+                    id={item?.event?.id}
                     title={item?.event.name}
                     blocked={item.event.status}
                     addressTitle={item?.event.region}
