@@ -25,8 +25,8 @@ export const DatePicker = ({
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return (
@@ -45,8 +45,8 @@ export const DatePicker = ({
             marginBottom: px(12),
           }}
           onPointerDown={(e) => {
-              dragControls.start(e);
-            }}
+            dragControls.start(e);
+          }}
           className='font-light text-center'
         >
           {title}
@@ -60,7 +60,6 @@ export const DatePicker = ({
       >
         <Picker
           style={{
-       
             display: 'flex',
             justifyContent: 'space-between',
           }}
@@ -75,7 +74,7 @@ export const DatePicker = ({
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems: 
+                  alignItems:
                     singleItem || index === 1 ? 'center' : index === 0 ? 'start' : index === 2,
                 }}
                 key={name}

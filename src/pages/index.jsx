@@ -55,6 +55,7 @@ import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { Distribution } from './DistributionPage';
 import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
 
@@ -440,6 +441,7 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
+      <Route path={routes.distribution} element={<Distribution/>}/>
     </Routes>
   </StateProvider>
 );
