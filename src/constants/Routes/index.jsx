@@ -53,6 +53,7 @@ export const routes = {
   cash:'/cash',
   about:'/about',
   notifications:'/notifications',
+  addAdministrator:'/add-administrator',
   feedback:'/feedback',
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
