@@ -111,6 +111,11 @@ import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 import { ReactComponent as chair } from './icons/chair.svg';
 import { ReactComponent as direction } from './icons/direction.svg';
+import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as adminControl } from './icons/admin-control.svg';
+import { ReactComponent as unlock } from './icons/unlock.svg';
+import { ReactComponent as trash } from './icons/trash.svg';
+import { ReactComponent as locker } from './icons/locker.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
@@ -236,6 +241,11 @@ const sprite = {
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
   [TypesIcon.CHAIR]:chair,
   [TypesIcon.DIRECTION]:direction,
+  [TypesIcon.ADMINLIST]:adminList,
+  [TypesIcon.ADMINCONTROL]:adminControl,
+  [TypesIcon.UNLOCK]:unlock,
+  [TypesIcon.TRASH]:trash,
+  [TypesIcon.LOCKER]:locker,
   [TypesIcon.PLUSFORBUTTON]:plusForButton,
   [TypesIcon.MINUSFORBUTTON]:minusForButton,
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
