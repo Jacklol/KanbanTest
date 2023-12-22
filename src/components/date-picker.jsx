@@ -5,6 +5,7 @@ import { numberPx, px } from '../constants/Px';
 import Button from './button';
 import DraggableModal from './draggable-modal';
 import { StateContext } from './state-provider';
+import { saveEmptyFile } from '../constants/Function';
 
 export const DatePicker = ({
   show,
@@ -27,6 +28,7 @@ export const DatePicker = ({
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [type, setType] = useState('');
 
   useEffect(() => {
     const handleResize = () => {
@@ -35,14 +37,23 @@ export const DatePicker = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-  console.log('picker', pickerValue);
 
   const handleClick = () => {
-    isDatePeriod
-      ? onClick(pickerValue, true)
-      : isDocumentType && pickerValue?.statistic === 'Выбрать период'
-      ? setDataPickerId((prev) => prev + 1)
-      : setShow(false);
+    if (isDatePeriod) {
+      id === 1&&saveEmptyFile(type);
+      onClick(pickerValue, true);
+
+      id===1&&setShow(false);
+    } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
+      setType(pickerValue?.documentType);
+      setDataPickerId((prev) => prev + 1);
+    } else if (isDocumentType) {
+      saveEmptyFile(pickerValue?.documentType);
+      setShow(false);
+    } else {
+      setShow(false);
+    }
+
   };
 
   return (
