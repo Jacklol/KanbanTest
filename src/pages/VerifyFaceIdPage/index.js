@@ -29,7 +29,7 @@ export const VerifyFaceIdPage = () => {
     }
   };
 
-  const genKey = async (e) => {
+  const genKey = async e => {
     e.preventDefault();
     try {
       let res = await signupChallenge(cbor.encode({}));
@@ -38,18 +38,18 @@ export const VerifyFaceIdPage = () => {
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-      setTimeout(async () => {
-        await signupBiometric(
-          cbor.encode({
-            rawId: credential.rawId,
-            type: credential.type,
-            response: {
-              attestationObject: credential.response.attestationObject,
-              clientDataJSON: credential.response.clientDataJSON,
-            },
-          }),
-        );
-      }, 3000);
+
+      const response = await signupBiometric(
+        cbor.encode({
+          rawId: credential.rawId,
+          type: credential.type,
+          response: {
+            attestationObject: credential.response.attestationObject,
+            clientDataJSON: credential.response.clientDataJSON,
+          },
+        }),
+      );
+      console.log('response biometric', response);
     } catch (error) {
       setError(true);
     }
@@ -65,8 +65,8 @@ export const VerifyFaceIdPage = () => {
 
   return (
     <Main
-      navigatePatch='/user-profile'
-      title='Вход и Надежность'
+      navigatePatch="/user-profile"
+      title="Вход и Надежность"
       light
       lineHeight={32}
       paddingBottom
@@ -76,20 +76,20 @@ export const VerifyFaceIdPage = () => {
           marginTop: px(15),
           marginBottom: px(22),
         }}
-        className='flex  items-center justify-between'
+        className="flex  items-center justify-between"
       >
         <div
           style={{
             width: px(218),
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
           <p
             style={{
               fontSize: px(20),
               lineHeight: px(26),
             }}
-            className='font-normal'
+            className="font-normal"
           >
             Использовать Touch ID
           </p>
@@ -98,13 +98,13 @@ export const VerifyFaceIdPage = () => {
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className='opacity-80 font-normal'
+            className="font-normal opacity-80"
           >
             Для входа и подтверждения операций
           </p>
         </div>
         <div
-          onClick={(e) => {
+          onClick={e => {
             !toggle && genKey(e);
           }}
         >
@@ -116,12 +116,12 @@ export const VerifyFaceIdPage = () => {
         style={{
           gap: px(41),
         }}
-        className='flex flex-col'
+        className="flex flex-col"
       >
-        {verifyFaceId.map((item) => (
+        {verifyFaceId.map(item => (
           <div
             key={item.id}
-            className='flex items-center'
+            className="flex items-center"
             onClick={() => {
               handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
             }}
@@ -138,7 +138,7 @@ export const VerifyFaceIdPage = () => {
                 height={item.height}
               />
             </div>
-            <p className='font-normal'>{item.title}</p>
+            <p className="font-normal">{item.title}</p>
           </div>
         ))}
         {error && (
