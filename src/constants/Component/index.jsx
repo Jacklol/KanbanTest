@@ -1111,11 +1111,10 @@ export const styledAvatar = [
     cropHeight: 204,
     borderRadius: 204,
     types: 'RESIZE',
-    type: 'LOGO',
+    type: 'AVATAR',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
-    // LOGO, POSTCARD, BANNER, GAME, RECREATION, SERVICE, GALLERY, SCHEMA
   },
   {
     id: 1,
@@ -1140,6 +1139,7 @@ export const styledAvatar = [
     cropHeight: 110,
     borderRadius: 0,
     types: 'RESIZE',
+    type: 'POSTCARD',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
@@ -1153,6 +1153,7 @@ export const styledAvatar = [
     cropHeight: 183,
     borderRadius: 0,
     types: 'RESIZE',
+    type: 'BANNER',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
@@ -1166,6 +1167,7 @@ export const styledAvatar = [
     cropHeight: 110,
     borderRadius: 15,
     types: 'RESIZE',
+    type: 'GAME',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
@@ -1219,6 +1221,7 @@ export const styledAvatar = [
     cropHeight: 290,
     borderRadius: 0,
     types: 'RESIZE',
+    type: 'NEWS',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
@@ -1232,6 +1235,7 @@ export const styledAvatar = [
     cropHeight: 290,
     borderRadius: 15,
     types: 'RESIZE',
+    type: 'GALLERY',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
@@ -1252,13 +1256,12 @@ export const statisticDistributionPage = {
   ],
 };
 
-
 export const distributionPageShortTitle = {
-  'После события':'После собы...',
-  'Каждые 12 часов':'Каждые 12 ч',
-  'Ежедневно':'Ежедневно',
-  'Еженедельно':'Еженедельно',
-}
+  'После события': 'После собы...',
+  'Каждые 12 часов': 'Каждые 12 ч',
+  Ежедневно: 'Ежедневно',
+  Еженедельно: 'Еженедельно',
+};
 
 export const transferTheAccountPageTimeData = {
   title: 'Начало периода',

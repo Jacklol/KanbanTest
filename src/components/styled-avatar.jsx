@@ -13,7 +13,7 @@ import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 
 // Container
-export const StyledAvatar = ({ index }) => {
+export const StyledAvatar = ({ index, eventId }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -90,6 +90,16 @@ export const StyledAvatar = ({ index }) => {
       if (slideIndex === 0) {
         formDateFile.append('files', croppedImage);
         formDateFile.append('files', croppedImage);
+        dispatch(profileAvatar(formDateFile));
+        handleClose();
+      }
+      if (slideIndex === 1&& eventId) {
+        formDateFile.append('eventId', eventId);
+        formDateFile.append('type', eventId);
+
+        formDateFile.append('file', croppedImage);
+
+        // formDateFile.append('files', croppedImage);
         dispatch(profileAvatar(formDateFile));
         handleClose();
       }
