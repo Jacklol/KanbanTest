@@ -432,6 +432,19 @@ export const Router = () => (
           </RootRouter>
         }
       />
+
+      <Route
+        path={routes.distribution}
+        element={
+          <RootRouter>
+            <Distribution/>
+          </RootRouter>
+        }
+      />
+
+
+
+
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
@@ -441,7 +454,6 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.distribution} element={<Distribution/>}/>
     </Routes>
   </StateProvider>
 );

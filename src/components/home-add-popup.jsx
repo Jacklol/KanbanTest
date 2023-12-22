@@ -2,7 +2,6 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import ad4Image from '../assets/images/ad-4.png';
-import CloseArrowSvg from '../assets/svgs/close-arrow';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 import { Icon } from './Icon';

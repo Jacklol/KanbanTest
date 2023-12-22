@@ -132,7 +132,7 @@ export const StyledAvatar = ({ index }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-console.log(slideIndex);
+
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -152,17 +152,17 @@ console.log(slideIndex);
             slideIndex !== 9 ? 'justify-between' : 'justify-center'
           }  w-full`}
         >
-        <div>
-          {(slideIndex !== 9 && slideIndex !== 0) && (
-            <Icon
-              type={TypesIcon.ARROWLEFT}
-              viewBox='0 0 21 14'
-              width={px(21)}
-              height={px(14)}
-              className={`${disabled && 'opacity-30'}`}
-              onClick={!disabled ? changeSlideIndexMinus : null}
-            />
-          )}
+          <div>
+            {slideIndex !== 9 && slideIndex !== 0 && (
+              <Icon
+                type={TypesIcon.ARROWLEFT}
+                viewBox='0 0 21 14'
+                width={px(21)}
+                height={px(14)}
+                className={`${disabled && 'opacity-30'} cursor-pointer`}
+                onClick={!disabled ? changeSlideIndexMinus : null}
+              />
+            )}
           </div>
           <div>
             <p
@@ -184,7 +184,7 @@ console.log(slideIndex);
               viewBox='0 0 21 14'
               width={px(21)}
               height={px(14)}
-              className={`${disabled && 'opacity-30'}`}
+              className={`${disabled && 'opacity-30'} cursor-pointer`}
               onClick={!disabled ? changeSlideIndexPlus : null}
             />
           )}
@@ -252,7 +252,14 @@ console.log(slideIndex);
               }}
               className='flex items-center'
             >
-              <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
+              <RoundedButton
+                onClick={handleSave}
+                bgShadow
+                disabled={!filesSrc}
+                style={{
+                  cursor: !filesSrc && 'default',
+                }}
+              >
                 <Icon
                   type={TypesIcon.CONFIRM}
                   viewBox='0 0 19.59 24.806'
@@ -294,7 +301,14 @@ console.log(slideIndex);
                   />
                 </RoundedButton>
               )}
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+              <RoundedButton
+                onClick={() => handleDeletePhoto()}
+                bgShadow
+                disabled={!filesSrc}
+                style={{
+                  cursor: !filesSrc && 'default',
+                }}
+              >
                 <Icon
                   type={TypesIcon.SMALLBASKET}
                   viewBox='0 0 20.5 25.231'

@@ -41,7 +41,7 @@ export const Card = ({
       ) : (
         <div
           {...props}
-          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
+          className={ `cursor-pointer card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
           onClick={handleClick}
         >
           <div

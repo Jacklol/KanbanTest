@@ -8,7 +8,6 @@ import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { isBiometricSelector } from '../../selectors/auth';
 const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
@@ -34,13 +33,11 @@ export const VerifyFaceIdPage = () => {
     e.preventDefault();
     try {
       let res = await signupChallenge(cbor.encode({}));
-      console.log('RES', res);
       const parsedOptions = await cbor.decodeFirstSync(res?.data);
 
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-      console.log('credential', credential);
       setTimeout(async () => {
         await signupBiometric(
           cbor.encode({
@@ -54,7 +51,6 @@ export const VerifyFaceIdPage = () => {
         );
       }, 3000);
     } catch (error) {
-      console.log(error);
       setError(true);
     }
   };

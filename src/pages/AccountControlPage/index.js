@@ -2,7 +2,7 @@ import { Main, RoundedButton } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import user from '../../assets/images/jonnyDeph.jpg';
-import { accountControlPageIcons as icons } from '../../constants/Component';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const AccountControl = () => {
   return (
@@ -80,25 +80,28 @@ export const AccountControl = () => {
           gap: px(10),
         }}
       >
-        <RoundedButton bgShadow style={{
-          height:px(60),
-          width: px(60)
-        }}>
-            <Icon
-              type={icons[2].type}
-              width={px(icons[2].width)}
-              height={px(icons[2].height)}
-              viewBox={icons[2].viewBox}
-            />
+        <RoundedButton
+          bgShadow
+          style={{
+            height: px(60),
+            width: px(60),
+          }}
+        >
+          <Icon
+            type={TypesIcon.PEOPLES}
+            width={px(39.58)}
+            height={px(25.131)}
+            viewBox={'0 0 39.58 25.131'}
+          />
         </RoundedButton>
-        <RoundedButton bgShadow style={{
-          height:px(60),
-          width: px(60)
-        }}>
-          <div
-            className=' w-full relative   '
-
-          >
+        <RoundedButton
+          bgShadow
+          style={{
+            height: px(60),
+            width: px(60),
+          }}
+        >
+          <div className=' w-full relative   '>
             <div
               className=' absolute flex justify-center items-center'
               style={{
@@ -108,10 +111,10 @@ export const AccountControl = () => {
               }}
             >
               <Icon
-                type={icons[1].type}
-                width={px(icons[1].width)}
-                height={px(icons[1].height)}
-                viewBox={icons[1].viewBox}
+                type={TypesIcon.PLUS}
+                width={px(19.785)}
+                height={px(19.785)}
+                viewBox={'0 0 19.785 19.785'}
               />
             </div>
             <div
@@ -123,10 +126,10 @@ export const AccountControl = () => {
               }}
             >
               <Icon
-                type={icons[0].type}
-                width={px(icons[0].width)}
-                height={px(icons[0].height)}
-                viewBox={icons[0].viewBox}
+                type={TypesIcon.PERSON}
+                width={px(20.226)}
+                height={px(23.012)}
+                viewBox={'0 0 20.226 23.012'}
               />
             </div>
           </div>

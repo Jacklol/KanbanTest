@@ -55,10 +55,10 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
         }}
       >
         <div
-          className={` flex flex-row justify-between items-center  w-full `}
+          className={` flex flex-row justify-between items-center  w-full  cursor-pointer `}
         >
           <div
-            className=' flex flex-row items-center'
+            className=' flex flex-row items-center '
             style={{
               paddingLeft: px(10),
               columnGap: px(10),
@@ -97,7 +97,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
             {countryData.map((item) => (
               <div
                 key={item?.id}
-                className=' bg-white  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
+                className=' bg-white cursor-pointer  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
                 onClick={() => setSelectedCountry(item)}
                 style={{
                   height: px(70),

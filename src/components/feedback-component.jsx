@@ -3,9 +3,7 @@ import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import user from '../assets/images/jonnyDeph.jpg';
 import { TypesIcon } from '../types/TypesIcon';
-import FeedbackStar from './feedback-star';
 import {
-  feedbackComponentCriterion,
   feedbackComponentFeedbackTitles,
 } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';

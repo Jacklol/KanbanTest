@@ -31,7 +31,7 @@ export const UserProfile = () => {
   };
 
   const navigeRoute = (link) => {
-    navigate(`/${link}`, {state: {prevPath: pathname}});
+    navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -58,17 +58,17 @@ export const UserProfile = () => {
   }, [profile?.id]);
 
   return (
-    <div className='h-[100vh]'>
+    <div >
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar  index={0}/>
+          <StyledAvatar index={0} />
         </DraggableModal>
       </div>
       <main>
         <div
           onClick={handleShow}
-          className='  flex flex-col items-center '
+          className='  flex flex-col items-center  '
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
@@ -82,7 +82,13 @@ export const UserProfile = () => {
               src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
             />
           ) : (
-            <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+            <Icon
+              className='cursor-pointer'
+              width={px(40)}
+              height={px(40)}
+              viewBox='0 0 40 40'
+              type={'USERPHOTO'}
+            />
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
