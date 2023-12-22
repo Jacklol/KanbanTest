@@ -466,8 +466,11 @@ export const ObjectPage = () => {
                           style={{
                             position: 'relative',
                             margin: 'auto',
+                            cursor: auth ? 'pointer' : 'default'
                           }}
-                          bgColor='white'
+                          bgColor={
+                            favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                          }
                           bgShadow
                           onClick={handleFavourites}
                         >
