@@ -2,7 +2,8 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
-import { getProfile, profileAvatar } from '../actions/profile';
+import { addAttachment } from '../actions/attachment/thunks/add-attachment';
+import { getProfile } from '../actions/profile';
 import { styledAvatar } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -12,7 +13,7 @@ import Pagination from './pagination';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 
-// Container
+
 export const StyledAvatar = ({ index, eventId }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
@@ -30,7 +31,6 @@ export const StyledAvatar = ({ index, eventId }) => {
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
 
-  // handle Change
   const handleImgChange = (e) => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
@@ -40,16 +40,6 @@ export const StyledAvatar = ({ index, eventId }) => {
           const file = files.item(i);
 
           if (file) {
-            /*         if (file.size > maxFileSize) {
-              setError('Твои файлы превысили разрешенный размер в 250MB');
-              return;
-            }
-  
-            if (!acceptFileType.includes(file.type.split('/')[1])) {
-              setError('Твой тип файлов не может быть загружен');
-              return;
-            } */
-
             const reader = new FileReader();
 
             reader.onload = (ev) => {
@@ -73,36 +63,27 @@ export const StyledAvatar = ({ index, eventId }) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
 
-  //handle save
   const handleSave = async (e) => {
     e.preventDefault();
-    // const clearFormDateFile = new FormData();
-    // const clear = await getClear(filesSrc?.url, croppedAreaPixels, 0);
-    // clearFormDateFile.append('files', clear);
-    // clearFormDateFile.append('files', clear);
-    // dispatch(profileAvatar(clearFormDateFile));
     try {
       const formDateFile = new FormData();
 
       const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImage);
-      if (slideIndex === 0) {
-        formDateFile.append('files', croppedImage);
-        formDateFile.append('files', croppedImage);
-        dispatch(profileAvatar(formDateFile));
-        handleClose();
-      }
-      if (slideIndex === 1&& eventId) {
-        formDateFile.append('eventId', eventId);
-        formDateFile.append('type', eventId);
-
+      // if (slideIndex === 0) {
+      //   formDateFile.append('files', croppedImage);
+      //   formDateFile.append('files', croppedImage);
+      //   dispatch(profileAvatar(formDateFile));
+      //   handleClose();
+      // }
+      // if (slideIndex === 1 && eventId) {
+        formDateFile.append('eventId', 17);
+        formDateFile.append('type', 'LOGO');
         formDateFile.append('file', croppedImage);
-
-        // formDateFile.append('files', croppedImage);
-        dispatch(profileAvatar(formDateFile));
+        dispatch(addAttachment(formDateFile));
         handleClose();
-      }
+      // }
 
       setCroppedImage(null);
       setCrop({ x: 0, y: 0 });
@@ -131,6 +112,7 @@ export const StyledAvatar = ({ index, eventId }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   const changeSlideIndexPlus = () => {
     if (slideIndex < 9) {
       setslideIndex(slideIndex + 1);
@@ -142,7 +124,7 @@ export const StyledAvatar = ({ index, eventId }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-  console.log(slideIndex);
+
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -152,112 +134,110 @@ export const StyledAvatar = ({ index, eventId }) => {
   }, []);
 
   return (
-    <>
-      <div className='search'>
-        <div
-          className='search-container-overflow'
-          style={{
-            paddingBottom: px(80),
-          }}
-        >
-          <div className='flex flex-column justify-center items-center w-full'>
-            <div
-              style={{
-                padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
-              }}
-              className={`flex items-center ${
-                slideIndex !== 9 ? 'justify-between' : 'justify-center'
-              }  w-full`}
-            >
-              <div>
-                {slideIndex !== 9 && slideIndex !== 0 && (
-                  <Icon
-                    type={TypesIcon.ARROWLEFT}
-                    viewBox='0 0 21 14'
-                    width={px(21)}
-                    height={px(14)}
-                    className={`${disabled && 'opacity-30'}`}
-                    onClick={!disabled ? changeSlideIndexMinus : null}
-                  />
-                )}
-              </div>
-              <div>
-                <p
-                  className={`text-center font-light w-full`}
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                  onPointerDown={(e) => {
-                    dragControls.start(e);
-                  }}
-                >
-                  {styledAvatar?.[slideIndex]?.title}
-                </p>
-              </div>
-              {slideIndex !== 9 && (
+    <div className='search'>
+      <div
+        className='search-container-overflow'
+        style={{
+          paddingBottom: px(80),
+        }}
+      >
+        <div className='flex flex-column justify-center items-center w-full'>
+          <div
+            style={{
+              padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
+            }}
+            className={`flex items-center ${
+              slideIndex !== 9 ? 'justify-between' : 'justify-center'
+            }  w-full`}
+          >
+            <div>
+              {slideIndex !== 9 && slideIndex !== 0 && (
                 <Icon
-                  type={TypesIcon.ARROWRIGHT}
+                  type={TypesIcon.ARROWLEFT}
                   viewBox='0 0 21 14'
                   width={px(21)}
                   height={px(14)}
                   className={`${disabled && 'opacity-30'}`}
-                  onClick={!disabled ? changeSlideIndexPlus : null}
+                  onClick={!disabled ? changeSlideIndexMinus : null}
                 />
               )}
             </div>
-            <div
-              style={{
-                width: '320px',
-                height: '304px',
-              }}
-              className='relative bg-[#0A84FE4D] overflow-y-scroll  '
-              key={slideIndex}
-            >
-              {!filesSrc && (
-                <div
-                  style={{
-                    width: px(styledAvatar?.[slideIndex]?.cropWidth),
-                    height: px(styledAvatar?.[slideIndex]?.cropHeight),
-                    borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
-                  }}
-                  className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform  bg-[#FFFFFF] opacity-30 flex items-center justify-center'
-                >
-                  <Icon
-                    type={TypesIcon.RESIZE}
-                    viewBox='0 0 70 70'
-                    width={px(70)}
-                    height={px(70)}
-                  />
-                </div>
-              )}
-
-              <Cropper
-                key={slideIndex}
-                imageRef={cropRef}
-                image={filesSrc?.url}
-                crop={crop}
-                zoom={zoom}
-                onCropChange={setCrop}
-                onCropComplete={handleCropComplete}
-                onZoomChange={setZoom}
-                cropShape={slideIndex === 0 ? 'round' : 'rect'}
+            <div>
+              <p
+                className={`text-center font-light w-full`}
                 style={{
-                  cropAreaStyle: {
-                    boxShadow: 'none',
-                    background: '#ffffff80',
-                    border: 'none',
-                    borderRadius: numberPx(styledAvatar?.[slideIndex]?.borderRadius),
-                  },
+                  fontSize: px(20),
+                  lineHeight: px(26),
                 }}
-                restrictPosition={false}
-                cropSize={{
-                  width: numberPx(styledAvatar?.[slideIndex]?.cropWidth),
-                  height: numberPx(styledAvatar?.[slideIndex]?.cropHeight),
+                onPointerDown={(e) => {
+                  dragControls.start(e);
                 }}
-                showGrid={false}
-              />
+              >
+                {styledAvatar?.[slideIndex]?.title}
+              </p>
             </div>
+            {slideIndex !== 9 && (
+              <Icon
+                type={TypesIcon.ARROWRIGHT}
+                viewBox='0 0 21 14'
+                width={px(21)}
+                height={px(14)}
+                className={`${disabled && 'opacity-30'}`}
+                onClick={!disabled ? changeSlideIndexPlus : null}
+              />
+            )}
+          </div>
+          <div
+            style={{
+              width: '320px',
+              height: '304px',
+            }}
+            className='relative bg-[#0A84FE4D] overflow-y-scroll  '
+            key={slideIndex}
+          >
+            {!filesSrc && (
+              <div
+                style={{
+                  width: px(styledAvatar?.[slideIndex]?.cropWidth),
+                  height: px(styledAvatar?.[slideIndex]?.cropHeight),
+                  borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
+                }}
+                className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform  bg-[#FFFFFF] opacity-30 flex items-center justify-center'
+              >
+                <Icon
+                  type={TypesIcon.RESIZE}
+                  viewBox='0 0 70 70'
+                  width={px(70)}
+                  height={px(70)}
+                />
+              </div>
+            )}
+
+            <Cropper
+              key={slideIndex}
+              imageRef={cropRef}
+              image={filesSrc?.url}
+              crop={crop}
+              zoom={zoom}
+              onCropChange={setCrop}
+              onCropComplete={handleCropComplete}
+              onZoomChange={setZoom}
+              cropShape={slideIndex === 0 ? 'round' : 'rect'}
+              style={{
+                cropAreaStyle: {
+                  boxShadow: 'none',
+                  background: '#ffffff80',
+                  border: 'none',
+                  borderRadius: numberPx(styledAvatar?.[slideIndex]?.borderRadius),
+                },
+              }}
+              restrictPosition={false}
+              cropSize={{
+                width: numberPx(styledAvatar?.[slideIndex]?.cropWidth),
+                height: numberPx(styledAvatar?.[slideIndex]?.cropHeight),
+              }}
+              showGrid={false}
+            />
           </div>
           <div>
             <Pagination size={styledAvatar?.length} activIndex={slideIndex} />
@@ -335,7 +315,7 @@ export const StyledAvatar = ({ index, eventId }) => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
