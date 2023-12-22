@@ -33,11 +33,13 @@ export const VerifyFaceIdPage = () => {
     e.preventDefault();
     try {
       let res = await signupChallenge(cbor.encode({}));
+      console.log(res,'res');
       const parsedOptions = await cbor.decodeFirstSync(res?.data);
-
+      console.log(parsedOptions, 'parsedOptions');
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
+      console.log(credential, 'credential');
 
       const response = await signupBiometric(
         cbor.encode({
@@ -51,7 +53,8 @@ export const VerifyFaceIdPage = () => {
       );
       console.log('response biometric', response);
     } catch (error) {
-      setError(true);
+      console.log(error, 'error');
+      // setError(true);
     }
   };
   const onClickButtonSubmit = () => {
