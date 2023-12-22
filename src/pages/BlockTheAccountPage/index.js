@@ -8,7 +8,6 @@ import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
   selectionsDate,
-  blockTheAccountPageTimeData as timeData,
   timeDate,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
@@ -185,7 +184,7 @@ export const BlockTheAccountPage = () => {
             paddingLeft: px(36),
           }}
         >
-          <Switch disabled={!value} toggle={toggle} setToggle={setToggle} />
+          <Switch  toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
       {isChecked && (

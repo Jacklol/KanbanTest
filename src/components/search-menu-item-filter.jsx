@@ -42,7 +42,7 @@ export const SearchMenuItemFilter = ({
     service: [],
     gameType: 'sport',
     location: {
-      preferredDistance: 200,
+      preferredDistance: 2000,
       currentLat: position ? position?.latitude : 0,
       currentLon: position ? position?.longitude : 0,
     },
@@ -99,7 +99,7 @@ export const SearchMenuItemFilter = ({
 
   const handleClear = () => {
     setSelectedOptions([]);
-    setSelectedOptionsTitle([])
+    setSelectedOptionsTitle([]);
   };
 
   function scrollHandler() {
@@ -111,20 +111,18 @@ export const SearchMenuItemFilter = ({
     setScrollValue(window.scrollY);
   }
 
-
   window.addEventListener('scroll', scrollHandler);
 
   return (
     <div className='global-container'>
-      <main>
-      <div className=' fixed top-0 z-10 bg-white '>
+      <div className='fixed top-0 right-0 z-10 bg-white w-full'>
         <HeaderColorBack onClick={handleNavigate} />
       </div>
 
       <div
         style={{
           paddingTop: px(80),
-          paddingBottom:px(22)
+          paddingBottom: px(22),
         }}
       >
         <div className='search-menu-item-filter-content'>
@@ -145,14 +143,14 @@ export const SearchMenuItemFilter = ({
                 <span>км</span>
               </div>
               <div>
-                <p>{resultsListItems?.data?.length}</p>
+                <p>{fetchedData?.length}</p>
                 <span>шт.</span>
               </div>
             </div>
             <RangeSlider
               min={0}
-              marks={[500]}
-              max={600}
+              marks={[1000]}
+              max={2000}
               value={filterTotalOptions?.location?.preferredDistance}
               onChange={(preferredDistance) =>
                 setFilterTotalOptions({
@@ -225,7 +223,6 @@ export const SearchMenuItemFilter = ({
           <div></div>
         </div>
       </div>
-      </main>
     </div>
   );
 };

@@ -158,17 +158,20 @@ export const HomePage = () => {
           profile={profile}
         />
         <main>
-          <Slider
-            images={[
-              { type: 'image', src: sliderImage1 },
-              { type: 'image', src: sliderImage2 },
-              { type: 'image', src: sliderImage3 },
-              { type: 'image', src: sliderImage4 },
-              { type: 'youtube', src: '/video-example.mp4' },
-              { type: 'image', src: sliderImage5 },
-            ]}
-            setShowSearch={setShowSearch}
-          />
+          <div className='cursor-pointer'>
+            <Slider
+              images={[
+                { type: 'image', src: sliderImage1 },
+                { type: 'image', src: sliderImage2 },
+                { type: 'image', src: sliderImage3 },
+                { type: 'image', src: sliderImage4 },
+                { type: 'youtube', src: '/video-example.mp4' },
+                { type: 'image', src: sliderImage5 },
+              ]}
+              setShowSearch={setShowSearch}
+            />
+          </div>
+
 
           <section>
             <div className='container'>
@@ -204,6 +207,7 @@ export const HomePage = () => {
           <section>
             <div className='container'>
               <ImageBlock
+                className='cursor-pointer'
                 style={{
                   marginTop: px(25),
                   marginBottom: px(10),
@@ -219,7 +223,7 @@ export const HomePage = () => {
                 }}
                 className='row '
               >
-                <div className='col '>
+                <div className='col cursor-pointer  '>
                   <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>
@@ -275,7 +279,7 @@ export const HomePage = () => {
             </div>
           </section>
           <section className='home__ad home__ad--2'>
-            <div className='container'>
+            <div className='container '>
               <Link to='https://https://yudginstudio.by'>
                 <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
@@ -360,7 +364,7 @@ export const HomePage = () => {
               </form>
             </div>
           </section>
-          <section className='home__ad home__ad--3 ip-0'>
+          <section className='home__ad home__ad--3 ip-0 cursor-pointer'>
             <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
           </section>
         </main>

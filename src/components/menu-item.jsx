@@ -14,8 +14,12 @@ export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, 
   }, [pathname]);
   return (
     <>
-      <div className='menu__item' onClick={navigateTo}>
-        <div className='menu__item-container'>
+      <div
+        className={` flex flex-cols justify-center items-center bg-[white] rounded-[100%]
+      ${(iconType || title) && ' cursor-pointer'}`}
+        onClick={navigateTo}
+      >
+        <div>
           {iconType && (
             <Icon type={iconType} width={iconWidth} height={iconHeight} viewBox={iconViewBox} />
           )}

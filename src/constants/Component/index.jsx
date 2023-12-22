@@ -35,10 +35,34 @@ export const changeCodePageConstant = [
 export const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const appealsPage = [
-  { id: 1, title: 'Финансовый отдел', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
-  { id: 2, title: 'Отдел бронирования', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
-  { id: 3, title: 'Отдел претензий', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
-  { id: 4, title: 'Как улучшить', telegram: 'https://t.me/shama_nchez', viber: 'viber://chat?number=+375297347320', whatsapp: 'https://wa.me/+79235678910' },
+  {
+    id: 1,
+    title: 'Финансовый отдел',
+    telegram: 'https://t.me/shama_nchez',
+    viber: 'viber://chat?number=+375297347320',
+    whatsapp: 'https://wa.me/+79235678910',
+  },
+  {
+    id: 2,
+    title: 'Отдел бронирования',
+    telegram: 'https://t.me/shama_nchez',
+    viber: 'viber://chat?number=+375297347320',
+    whatsapp: 'https://wa.me/+79235678910',
+  },
+  {
+    id: 3,
+    title: 'Отдел претензий',
+    telegram: 'https://t.me/shama_nchez',
+    viber: 'viber://chat?number=+375297347320',
+    whatsapp: 'https://wa.me/+79235678910',
+  },
+  {
+    id: 4,
+    title: 'Как улучшить',
+    telegram: 'https://t.me/shama_nchez',
+    viber: 'viber://chat?number=+375297347320',
+    whatsapp: 'https://wa.me/+79235678910',
+  },
 ];
 
 export const addCardPageOptions = [
@@ -114,7 +138,7 @@ export const notificationPageLinks = [
     width: px(24.128),
     height: px(26.848),
     viewBox: '0 0 24.128 26.848',
-    navigatePatch: '/sms',
+    navigatePatch: '/distribution',
   },
   {
     id: 3,
@@ -124,7 +148,7 @@ export const notificationPageLinks = [
     width: px(24.324),
     height: px(26.848),
     viewBox: '0 0 24.324 26.848',
-    navigatePatch: '/sms',
+    navigatePatch: '/notification/statistics',
   },
   {
     id: 4,
@@ -134,7 +158,7 @@ export const notificationPageLinks = [
     width: px(26.596),
     height: px(29.892),
     viewBox: '0 0 26.596 29.892',
-    navigatePatch: '/sms',
+    navigatePatch: '/distribution',
   },
 ];
 
@@ -189,11 +213,6 @@ export const mobilePageLinks = [
   },
 ];
 
-export const accountControlPageIcons = [
-  { id: 1, type: 'PERSON', wight: 23.32, height: 20.01, viewBox: '0 0 20.226 23.012' },
-  { id: 2, type: 'PLUS', wight: 19.78, height: 19.78, viewBox: '0 0 19.785 19.785' },
-  { id: 3, type: 'PEOPLES', wight: 39.58, height: 25.13, viewBox: '0 0 39.58 25.131' },
-];
 
 export const blockTheAccountPageTimeData = [
   {
@@ -388,11 +407,7 @@ export const settingsProfilePagePlaceholderOthers = [
 
 export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
 
-export const settingsProfilePagePlaceholderNetwork = [
-  'https://',
-  'https://',
-  'https://',
-];
+export const settingsProfilePagePlaceholderNetwork = ['https://', 'https://', 'https://'];
 
 export const timeDateSendingNotification = {
   hour: [
@@ -606,7 +621,13 @@ export const menuComponentMenuItems = [
     viewBox: '0 0 28.214 28.214',
     link: '/user-profile',
   },
-  { icon: TypesIcon.STAR, width: px(27.5), height: px(26.233), viewBox: '0 0 27.5 26.233', link: '/favourites', },
+  {
+    icon: TypesIcon.STAR,
+    width: px(27.5),
+    height: px(26.233),
+    viewBox: '0 0 27.5 26.233',
+    link: '/favourites',
+  },
   {
     icon: TypesIcon.PENSIL,
     title: 'дневник',
@@ -890,8 +911,6 @@ export const cardTypesPageCardData = [
     cardNumber: '00/00',
     cardType: '',
   },
-
- 
 ];
 export const addLoyalCardPageLabels = [
   { id: 1, label: 'Имя карты', value: 'Classic', isDropdownIcon: false },
@@ -1035,21 +1054,20 @@ export const feedbackComponentCriterion = [
   { id: 5, objectKey: 'payment', title: 'Оплата' },
 ];
 
-export const userCardMonthDate =
-  [
-    'Января',
-    'Февраля',
-    'Марта',
-    'Апреля',
-    'Мая',
-    'Июня',
-    'Июля',
-    'Августа',
-    'Сентября',
-    'Октября',
-    'Ноября',
-    'Декабря',
-  ]
+export const userCardMonthDate = [
+  'Января',
+  'Февраля',
+  'Марта',
+  'Апреля',
+  'Мая',
+  'Июня',
+  'Июля',
+  'Августа',
+  'Сентября',
+  'Октября',
+  'Ноября',
+  'Декабря',
+];
 
 export const createFeedbackPageCriterion = [
   { id: 1, objectKey: 'guaranteesEstimate', title: 'Гарантии' },
@@ -1058,7 +1076,6 @@ export const createFeedbackPageCriterion = [
   { id: 4, objectKey: 'rulesEstimate', title: 'Правила' },
   { id: 5, objectKey: 'paymentEstimate', title: 'Оплата' },
 ];
-
 
 export const createFeedbackPageFeedbackButtonIcons = [
   {
@@ -1212,6 +1229,35 @@ export const styledAvatar = [
     viewBox: '0 0 70 70',
   },
 ];
+
+export const bookingDistributionPage = {
+  distribution: ['После события', 'Каждые 12 часов', 'Ежедневно', 'Еженедельно'],
+};
+
+export const statisticDistributionPage = {
+  statistic: [
+    'Прошлая неделя',
+    'Прошлый месяц',
+    'Выбрать период',
+    'Текущий месяц',
+    'Прошлый квартал',
+  ],
+};
+
+export const statisticsExtractsPage = {
+  'Прошлая неделя': 'Прошл.нед.',
+  'Прошлый месяц': 'Прошл.мес.',
+  'Выбрать период': 'Выбрать период',
+  'Текущий месяц': 'Т.мес.',
+  'Прошлый квартал': 'Прошл.кв.',
+};
+
+export const distributionPageShortTitle = {
+  'После события': 'После собы...',
+  'Каждые 12 часов': 'Каждые 12 ч',
+  Ежедневно: 'Ежедневно',
+  Еженедельно: 'Еженедельно',
+};
 
 export const transferTheAccountPageTimeData = {
   title: 'Начало периода',

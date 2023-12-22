@@ -17,6 +17,15 @@ export const StateProvider = ({ children }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [resultsListItems, setResultsListItems] = useState([]);
   const [resultsListOpen, setResultsListOpen] = useState(false);
+  const [bookingCopyPeriod, setBookingCopyPeriod] = useState({
+    distribution: 'Каждые 12 часов',
+  });
+  const [statisticCopyPeriod, setStatisticCopyPeriod] = useState({
+    distribution: 'Каждые 12 часов',
+  });
+  const [suggestionCopyPeriod, setSuggestionCopyPeriod] = useState({
+    distribution: 'Каждые 12 часов',
+  });
   const [show, setShow] = useState(false);
   const handleShow = () => {
     setShow(true);
@@ -44,9 +53,15 @@ export const StateProvider = ({ children }) => {
         selectedOptions,
         selectedOptionsTitle,
         setSelectedOptionsTitle,
+        bookingCopyPeriod,
+        setBookingCopyPeriod,
+        statisticCopyPeriod,
+        setStatisticCopyPeriod,
+        suggestionCopyPeriod,
+        setSuggestionCopyPeriod,
         handleShow,
         show,
-        handleClose
+        handleClose,
       }}
     >
       {children}

@@ -1,5 +1,6 @@
 import { userCardMonthDate } from '../Component';
-
+import * as XLSX from 'xlsx'
+import { jsPDF } from "jspdf";
 export const getFormatDate = (dateStr, isHours, feedback) => {
   if (dateStr) {
     const date = new Date(dateStr);
@@ -13,9 +14,10 @@ export const getFormatDate = (dateStr, isHours, feedback) => {
       return `${day}.${month}.${year} ${hours}:${minutes}`;
     } else if (feedback) {
       const isMonth = userCardMonthDate[month - 1];
+
       return `${day} ${isMonth} ${hours}:${minutes}`;
     } else {
-      return ` ${day}.${month}.${year}`;
+      return `${day}.${month}.${year}`;
     }
   } else {
     return;
@@ -31,8 +33,16 @@ export const getFormatDateHours = (dateStr) => {
   return `${hours}:${minutes}`;
 };
 
+export const getFormatDateDayMonthYear = () => {
+  const date = new Date();
+  const day = date?.getDate()?.toString()?.padStart(2, '0');
+  const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
+  const year = date?.getFullYear()?.toString();
 
-export const  getMinutesString = (minutes) => {
+  return ` ${day}.${month}.${year}`;
+};
+
+export const getMinutesString = (minutes) => {
   const lastDigit = minutes % 10;
   if (lastDigit === 1 && minutes !== 11) {
     return 'минуту';
@@ -41,5 +51,25 @@ export const  getMinutesString = (minutes) => {
   } else {
     return 'минут';
   }
+};
 
+export  const saveEmptyFile = (fileType) => {
+  if (fileType === 'EXCEL') {
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet([]);
+    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+    XLSX.writeFile(wb, 'empty.xlsx');
+  } else if (fileType === 'PDF') {
+    const doc = new jsPDF();
+    doc.save('empty.pdf');
+  } else if (fileType === 'TXT (1C)') {
+    const text = '';
+    const filename = 'empty.txt';
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+  }
 };

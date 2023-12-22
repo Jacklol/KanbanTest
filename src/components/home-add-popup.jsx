@@ -2,14 +2,13 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import ad4Image from '../assets/images/ad-4.png';
-import CloseArrowSvg from '../assets/svgs/close-arrow';
 import RoundedButton from './rounded-button';
 import { StateContext } from './state-provider';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
 
-export const HomeAddPopup = ({ children, search, path }) => {
+export const HomeAddPopup = ({ children, search, path, book }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { setShowSearch } = useContext(StateContext);
@@ -46,7 +45,7 @@ export const HomeAddPopup = ({ children, search, path }) => {
                 <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
               </Link>
             </div>
-            <div className='home-add-popup-content-desc line-clamp-3'>{children}</div>
+            <div className={`${book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc'} line-clamp-3`}>{children}</div>
 
             <div className='home-add-popup-search-btn-container'>
               {search && (

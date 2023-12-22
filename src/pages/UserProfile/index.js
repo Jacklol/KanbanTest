@@ -11,6 +11,7 @@ import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { getProfile } from '../../actions/profile';
 import { StateContext } from '../../components/state-provider';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -31,7 +32,7 @@ export const UserProfile = () => {
   };
 
   const navigeRoute = (link) => {
-    navigate(`/${link}`, {state: {prevPath: pathname}});
+    navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -57,18 +58,24 @@ export const UserProfile = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    (show || showSearch)
+      ? disableBodyScroll(document.querySelector('body'))
+      : enableBodyScroll(document.querySelector('body'));
+  }, [show,showSearch]);
+
   return (
-    <div >
+    <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar  index={0}/>
+          <StyledAvatar index={0} />
         </DraggableModal>
       </div>
       <main>
         <div
           onClick={handleShow}
-          className='  flex flex-col items-center '
+          className='  flex flex-col items-center cursor-pointer '
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
@@ -82,7 +89,13 @@ export const UserProfile = () => {
               src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
             />
           ) : (
-            <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+            <Icon
+              className='cursor-pointer'
+              width={px(40)}
+              height={px(40)}
+              viewBox='0 0 40 40'
+              type={'USERPHOTO'}
+            />
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>

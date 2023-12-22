@@ -32,9 +32,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
-          <li className='navbar__item navbar-item '>
+          <li
+            className='navbar__item navbar-item '
+            style={{ marginRight: px(6), marginLeft: px(-6) }}
+          >
             <div
-              className='navbar-item__link search'
+              className='navbar-item__link '
               onClick={() => {
                 setShowSearch(true);
               }}
@@ -71,9 +74,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <li
               className='navbar__item navbar-item'
               onClick={() => {
-                navigate(pathname === '/user-account' ? `${state?.prevPath}` : '/user-account', {
-                  state: { prevPath: pathname },
-                });
+                navigate(
+                  pathname === '/user-account'
+                    ? `${state?.prevPath ? state?.prevPath : `/user-account`}`
+                    : '/user-account',
+                  {
+                    state: { prevPath: pathname },
+                  },
+                );
               }}
             >
               <div className='navbar-item__link'>

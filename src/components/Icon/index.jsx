@@ -109,10 +109,19 @@ import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-bord
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
+import { ReactComponent as chair } from './icons/chair.svg';
+import { ReactComponent as direction } from './icons/direction.svg';
+import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as adminControl } from './icons/admin-control.svg';
+import { ReactComponent as unlock } from './icons/unlock.svg';
+import { ReactComponent as trash } from './icons/trash.svg';
+import { ReactComponent as locker } from './icons/locker.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
+import { ReactComponent as registration } from './icons/registration.svg';
+import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as confirm } from './icons/confirm.svg';
@@ -200,6 +209,7 @@ const sprite = {
   [TypesIcon.SETTINGS]: settings,
   [TypesIcon.PENSIL]: pensil,
   [TypesIcon.LAMP]: lamp,
+  [TypesIcon.LAMPBLUE]: lampBlue,
   [TypesIcon.DOTSMORE]: dotsMore,
   [TypesIcon.BOOKING]: booking,
   [TypesIcon.VKONTAKTE]: vk,
@@ -229,11 +239,19 @@ const sprite = {
   [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
+  [TypesIcon.CHAIR]:chair,
+  [TypesIcon.DIRECTION]:direction,
+  [TypesIcon.ADMINLIST]:adminList,
+  [TypesIcon.ADMINCONTROL]:adminControl,
+  [TypesIcon.UNLOCK]:unlock,
+  [TypesIcon.TRASH]:trash,
+  [TypesIcon.LOCKER]:locker,
   [TypesIcon.PLUSFORBUTTON]:plusForButton,
   [TypesIcon.MINUSFORBUTTON]:minusForButton,
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
   [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
   [TypesIcon.INFO]:info,
+  [TypesIcon.REGISTRATION]:registration,
   [TypesIcon.CONFIRM]:confirm,
   [TypesIcon.FIRST]:first,
   [TypesIcon.PHONE]:phone,

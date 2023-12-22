@@ -8,4 +8,8 @@ export const favourites = createReducer({}, (builder) => {
     ...state,
     favourites: payload?.data,
   }));
+  builder.addCase(getFavourites.rejected, (state, { payload }) => ({
+    ...state,
+    favourites: [],
+  }));
 });

@@ -20,9 +20,7 @@ export const FeedbackPage = () => {
     e.preventDefault();
     try {
       dispatch(addFeedback({ rating: estimate, text: feedback }));
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (
@@ -32,7 +30,7 @@ export const FeedbackPage = () => {
         style={{ marginTop: px(18), marginBottom: px(18), gap: px(10) }}
       >
         {[1, 2, 3, 4, 5]?.map((e) => (
-          <FeedbackStar starId={e} selectedStar={estimate} setSelectedStar={setEstimate} />
+          <FeedbackStar key={e} starId={e} selectedStar={estimate} setSelectedStar={setEstimate} />
         ))}
       </div>
       <textarea
