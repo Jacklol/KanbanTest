@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
-
-import { getData, selectionsDate } from '../constants/Component';
+import { getData } from '../constants/Component';
 import { numberPx, px } from '../constants/Px';
 import Button from './button';
 import DraggableModal from './draggable-modal';
@@ -20,49 +19,14 @@ export const DatePicker = ({
   isDocumentType,
   isDatePeriod,
   date,
-  documentTupe,
   id,
   onClick,
-  changeDocumentTupe,
+  changeDocumentType,
+  setDataPickerId,
 }) => {
-  // const current = new Date();
-  // const currentYear = current.getFullYear();
-  // const currentMonth = current.getMonth();
-  // const currentDay = current.getDate();
-
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  // const [documentTupe, setDocumentTupe] = useState('');
-  // const [date, setDate] = useState({
-  //   startDate: {
-  //     day: `${currentDay}` || '1',
-  //     month: selectionsDate?.month[currentMonth] || 'Январь',
-  //     year: `${currentYear}` || '2023',
-  //   },
-  //   endDate: {
-  //     day: `${currentDay}` || '1',
-  //     month: selectionsDate?.month[currentMonth] || 'Январь',
-  //     year: `${currentYear}` || '2023',
-  //   },
-  // });
-
-  // const [id, setId] = useState(0);
-
-  // const onClick = (value, isButton) => {
-  //   if (id === 1) {
-  //     setDate({ ...date, endDate: value });
-  //     setId(0);
-  //     isButton && setShow(false);
-  //   } else {
-  //     setDate({ ...date, startDate: value });
-  //     setId(1);
-  //   }
-  // };
-
-  // const changeDocumentTupe = (value) => {
-  //   setDocumentTupe(value);
-  // };
 
   useEffect(() => {
     const handleResize = () => {
@@ -71,8 +35,15 @@ export const DatePicker = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+  console.log('picker', pickerValue);
 
-  const test = ['TXT (1C)', 'EXCEL', 'PDF'];
+  const handleClick = () => {
+    isDatePeriod
+      ? onClick(pickerValue, true)
+      : isDocumentType && pickerValue?.statistic === 'Выбрать период'
+      ? setDataPickerId((prev) => prev + 1)
+      : setShow(false);
+  };
 
   return (
     <DraggableModal
@@ -167,7 +138,7 @@ export const DatePicker = ({
             }}
             className='flex'
           >
-            {test.map((item) => (
+            {['TXT (1C)', 'EXCEL', 'PDF'].map((item) => (
               <div
                 style={{
                   height: px(40),
@@ -175,10 +146,10 @@ export const DatePicker = ({
                   lineHeight: px(26),
                 }}
                 className={`flex border-solid border-[1px] ${
-                  item === documentTupe ? 'border-[#0A84FE]' : 'border-black'
+                  item === pickerValue?.documentType ? 'border-[#0A84FE]' : 'border-black'
                 } border-opacity-30 w-full items-center justify-center font-normal`}
                 onClick={() => {
-                  changeDocumentTupe(item);
+                  changeDocumentType(item);
                 }}
                 key={item}
               >
@@ -217,42 +188,23 @@ export const DatePicker = ({
                     } ${pickerValue?.month?.substring(0, 3)?.toLowerCase()} ${pickerValue?.year}`
                   : index === 0
                   ? `${
-                      +date?.startDate?.day < 10 ? '0' + date?.startDate?.day : date?.startDate?.day
-                    } ${date?.startDate?.month?.substring(0, 3)?.toLowerCase()} ${
-                      date?.startDate?.year
-                    }`
+                      +date?.start?.day < 10 ? '0' + date?.start?.day : date?.start?.day
+                    } ${date?.start?.month?.substring(0, 3)?.toLowerCase()} ${date?.start?.year}`
                   : `${
-                      +date?.endDate?.day < 10 ? '0' + date?.endDate?.day : date?.endDate?.day
-                    } ${date?.endDate?.month?.substring(0, 3)?.toLowerCase()} ${
-                      date?.endDate?.year
-                    }`}
+                      +date?.end?.day < 10 ? date?.end?.day && '0' + date?.end?.day : date?.end?.day
+                    } ${date?.end?.month?.substring(0, 3)?.toLowerCase()} ${date?.end?.year}`}
               </div>
             ))}
           </div>
         )}
 
-        {buttonTitle && !isDatePeriod && (
-          <Button
-            className='border-solid border-[#dddddd] border-[1px] w-full'
-            marginTop={63}
-            height={60}
-            borderRadius={0}
-            onClick={() => {
-              setShow(false);
-            }}
-          >
-            Применить
-          </Button>
-        )}
-        {buttonTitle && isDatePeriod && (
+        {buttonTitle && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
             marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              onClick(pickerValue, true);
-            }}
+            onClick={handleClick}
           >
             Применить
           </Button>
