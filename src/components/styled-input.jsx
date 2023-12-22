@@ -17,6 +17,7 @@ export const StyledInput = ({
   phoneInput,
   bigTitle,
   isBorder,
+  cursorPointer,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -26,7 +27,7 @@ export const StyledInput = ({
   return (
     <div
       className={` border-solid  border-black border-opacity-30 flex flex-column min-w-full ${
-        isFocus ? 'border-[1px]' : value&&!isBorder ? 'border-0' : 'border-[1px]'
+        isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
       }`}
       style={{
         height: `${px(60)}`,
@@ -78,7 +79,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`focus:outline-0 font-normal  ${
+          className={`${cursorPointer && 'cursor-pointer'}  focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
           } placeholder:text-black  min-w-full`}
           placeholder={placeholder}

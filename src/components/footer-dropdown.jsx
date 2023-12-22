@@ -21,7 +21,8 @@ export const FooterDropdown = ({
   fontSize,
   lineHeight,
   children,
-  onClick
+  onClick,
+  noOpenOption,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,7 +45,7 @@ export const FooterDropdown = ({
         borderBottom: !borderBottom && 0,
         borderColor: 'rgb(0,0,0,0.3)',
       }}
-      onClick={onClick}
+      onClick={noOpenOption ? (onClick ? onClick : null) : handleClose}
     >
       <div className={` dropdown-header ${isOpen && 'active'}`}>
         {label && (
@@ -60,7 +61,7 @@ export const FooterDropdown = ({
         )}
 
         {footerIcon || isDropdownIcon ? (
-          <div className='footer-dropdown-svg' onClick={handleClose}>
+          <div className='footer-dropdown-svg'>
             {footerIcon ? (
               <Icon
                 type={TypesIcon.DROPDOWN}
@@ -85,29 +86,31 @@ export const FooterDropdown = ({
           </p>
         )}
       </div>
-      {isOpen && ( children?
-          children:
-        <>
-        <ul className='dropdown-options'>
-          {options?.map((option, key) => (
-            <a href={option?.link} key={key}>
-              <li
-                key={option?.value}
-                onClick={() => handleOptionClick(option)}
-                className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
-                style={{
-                  fontSize: fontSize && px(fontSize),
-                  lineHeight: lineHeight && px(lineHeight),
-                }}
-              >
-                {option.label}
-              </li>
-            </a>
-          ))}
-        </ul>
-        {children}
-</>
-      )}
+      {isOpen &&
+        (children ? (
+          children
+        ) : (
+          <>
+            <ul className='dropdown-options'>
+              {options?.map((option, key) => (
+                <a href={option?.link} key={key}>
+                  <li
+                    key={option?.value}
+                    onClick={() => handleOptionClick(option)}
+                    className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
+                    style={{
+                      fontSize: fontSize && px(fontSize),
+                      lineHeight: lineHeight && px(lineHeight),
+                    }}
+                  >
+                    {option.label}
+                  </li>
+                </a>
+              ))}
+            </ul>
+            {children}
+          </>
+        ))}
     </div>
   );
 };

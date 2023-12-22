@@ -44,7 +44,7 @@ export const Footer = () => {
           <h2>Подпишитесь на нас</h2>
           <div className='footer__follow-us-links'>
             {footerNetworkIcons.map((item) => (
-              <a href={item.href} target='_blank' rel='noreferrer'>
+              <a href={item.href} target='_blank' rel='noreferrer' key={item.id}>
                 <Icon
                   type={item.type}
                   width={item.width}

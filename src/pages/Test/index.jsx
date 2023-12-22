@@ -1,13 +1,8 @@
 import React, { useState } from 'react';
-import DraggableModal from '../../components/draggable-modal';
-import { RegistrationCardModal } from '../../components/registration-card-modal';
-import PhoneInput from '../../components/phoneInput';
-import { Navigation, Pagination, Scrollbar } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import FooterDropdown from '../../components/footer-dropdown';
-import { px } from '../../constants/Px';
+
 
 
 export const Test = () => {
