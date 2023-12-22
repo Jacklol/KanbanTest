@@ -54,14 +54,14 @@ export const FaceIdPage = () => {
         }),
       );
 
-      console.log('credentialRequestOptions', credentialRequestOptions);
+
 
       const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
-      console.log('parsedOptions', parsedOptions);
+
       let credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
-      console.log('credential', credential);
+
       const { payload } = await dispatch(
         loginBiometric(
           cbor.encode({
@@ -104,7 +104,7 @@ export const FaceIdPage = () => {
               codeToken: isCode,
             }),
           );
-          console.log('payload233', payload?.data);
+
           if (payload?.status === 201) {
             setConfirm(true);
             setTimeout(() => {

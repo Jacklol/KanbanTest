@@ -20,7 +20,7 @@ export const UserAccount = () => {
   return (
     <div className='global-container'>
       <main>
-        <div className='bg-[white] h-screen'>
+        <div className='bg-[white]'>
           <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
           <Menu />
         </div>

@@ -32,9 +32,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     <header className='header'>
       <nav className='header__navbar navbar'>
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
-          <li className='navbar__item navbar-item '>
+          <li
+            className='navbar__item navbar-item '
+            style={{ marginRight: px(6), marginLeft: px(-6) }}
+          >
             <div
-              className='navbar-item__link search'
+              className='navbar-item__link '
               onClick={() => {
                 setShowSearch(true);
               }}

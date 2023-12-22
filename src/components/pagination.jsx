@@ -21,7 +21,7 @@ export const Pagination = ({ size, activIndex }) => {
             transition: 'all 0.3s',
         
           }}
-          className={`${
+          className={` ${
             activIndex !== i ? 'rounded-full border-solid border-[1px] border-[#000000]': 'rounded-full'
           } `}
         />

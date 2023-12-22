@@ -148,7 +148,7 @@ export const notificationPageLinks = [
     width: px(24.324),
     height: px(26.848),
     viewBox: '0 0 24.324 26.848',
-    navigatePatch: '/distribution',
+    navigatePatch: '/notification/statistics',
   },
   {
     id: 4,
@@ -213,11 +213,6 @@ export const mobilePageLinks = [
   },
 ];
 
-export const accountControlPageIcons = [
-  { id: 1, type: 'PERSON', wight: 23.32, height: 20.01, viewBox: '0 0 20.226 23.012' },
-  { id: 2, type: 'PLUS', wight: 19.78, height: 19.78, viewBox: '0 0 19.785 19.785' },
-  { id: 3, type: 'PEOPLES', wight: 39.58, height: 25.13, viewBox: '0 0 39.58 25.131' },
-];
 
 export const blockTheAccountPageTimeData = [
   {
@@ -1249,13 +1244,20 @@ export const statisticDistributionPage = {
   ],
 };
 
+export const statisticsExtractsPage = {
+  'Прошлая неделя': 'Прошл.нед.',
+  'Прошлый месяц': 'Прошл.мес.',
+  'Выбрать период': 'Выбрать период',
+  'Текущий месяц': 'Т.мес.',
+  'Прошлый квартал': 'Прошл.кв.',
+};
 
 export const distributionPageShortTitle = {
-  'После события':'После собы...',
-  'Каждые 12 часов':'Каждые 12 ч',
-  'Ежедневно':'Ежедневно',
-  'Еженедельно':'Еженедельно',
-}
+  'После события': 'После собы...',
+  'Каждые 12 часов': 'Каждые 12 ч',
+  Ежедневно: 'Ежедневно',
+  Еженедельно: 'Еженедельно',
+};
 
 export const transferTheAccountPageTimeData = {
   title: 'Начало периода',

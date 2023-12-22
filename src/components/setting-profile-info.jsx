@@ -34,7 +34,7 @@ export const SettingProfileInfo = ({
       <div className='min-w-full '>
         {valuesEntries.map(([key, value], index) => {
           return (
-            <div
+            <div className={`${index === 3 && 'cursor-pointer'}`}
               onClick={
                 navigateChangeEmail && index === 3 ? navigateChangeEmail:
                 (onClick
@@ -47,6 +47,7 @@ export const SettingProfileInfo = ({
             >
               <StyledInput
                 isBorder={isBorder}
+                cursorPointer={index === 3}
                 phoneInput={key === 'phone'}
                 title={titles ? titles[index] : null}
                 isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
