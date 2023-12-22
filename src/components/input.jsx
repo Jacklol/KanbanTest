@@ -1,17 +1,15 @@
-import React from "react"
+import React from 'react';
 
-export const Input = ({ onChange, className,style, ...props }) => {
-    return (
-        <input
-            {...props}
-            className={`input ${className}`}
-            readOnly={props.readOnly ? true : false}
-            onChange={onChange}
-            style={{
-                ...style
-            }}
-        />
-    )
-}
+export const Input = ({ onChange, className, style, ...properties }) => (
+  <input
+    {...properties}
+    className={`input ${className}`}
+    readOnly
+    onChange={onChange}
+    style={{
+      ...style,
+    }}
+  />
+);
 
-export default Input
+export default Input;
