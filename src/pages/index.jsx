@@ -63,6 +63,7 @@ import { Distribution } from './DistributionPage';
 import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
 import { StatisticsExtractsPage } from './StatisticsExtractsPage';
+import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 
 export const Router = () => (
   <StateProvider>
@@ -82,6 +83,30 @@ export const Router = () => (
         element={
           <RootRouter>
             <RegistrationObjectPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.addLoyalCard}
+        element={
+          <RootRouter>
+            <AddLoyalCardPage/>
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.finance}
+        element={
+          <RootRouter>
+            <FinancePage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.objectDescription}
+        element={
+          <RootRouter>
+            <ObjectDescriptionPage/>
           </RootRouter>
         }
       />

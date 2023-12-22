@@ -61,4 +61,5 @@ export const routes = {
   distribution:'/distribution',
   notificationStatistics: '/notification/statistics',
   booking:'/booking',
+  objectDescription:'/object-description'
 };
