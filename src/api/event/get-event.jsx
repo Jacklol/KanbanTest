@@ -1,9 +1,10 @@
 import { request } from '@/helpers/api/request';
 
-export const getEvent = async (data) => {
+export const getEvent = async ({ id }) => {
   const response = await request({
-    url: `event/${data.id}`,
+    url: `event/${id}`,
     method: 'GET',
   });
+
   return response;
 };

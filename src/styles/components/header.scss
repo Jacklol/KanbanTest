@@ -8,6 +8,10 @@
   display: flex;
   align-items: center;
   z-index: 100;
+  
+  &__input:focus {
+    outline: none !important;
+  }
 }
 
 .navbar {

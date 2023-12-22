@@ -52,6 +52,21 @@
         height: px(50);
       }
     }
+    &-book {
+      padding: 0 px(20) px(5) px(21);
+      p {
+        font-size: px(20);
+        font-weight: 400;
+        line-height: px(26);
+        color: rgba(0, 0, 0, 0.5);
+        text-align: center;
+      }
+
+      & .home-add-popup-search-btn {
+        width: px(50);
+        height: px(50);
+      }
+    }
   }
   &-search-btn {
     &-container {

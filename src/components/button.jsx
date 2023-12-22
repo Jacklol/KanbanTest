@@ -43,6 +43,7 @@ export const Button = ({
         color: color ? `${color}` : '#fff',
         background:bgColor!==undefined? `${bgColor}`: '#0a84fe',
         opacity:disabled?bgOpacityDisabled? bgOpacityDisabled: 0.5:null,
+        cursor: disabled && 'default',
         ...style
       }}
       onClick={onClick}

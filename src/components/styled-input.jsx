@@ -28,6 +28,7 @@ export const StyledInput = ({
   timePhone,
   endTimePhone,
   letEmailValidation,
+  cursorPointer,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -99,7 +100,7 @@ export const StyledInput = ({
           }
           className={`focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } placeholder:text-black  min-w-full`}
+          } placeholder:text-black  min-w-full `}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -155,7 +156,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`focus:outline-0 font-normal  ${
+          className={`${cursorPointer && 'cursor-pointer'} focus:outline-0 font-normal  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity

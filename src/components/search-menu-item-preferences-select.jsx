@@ -45,12 +45,7 @@ export const SearchMenuItemPreferencesSelect = ({
           )}
           {arrowDown && (
             <div className={`arrow-down ${isOpen ? 'open' : ''}`}>
-              <Icon
-                type={TypesIcon.ARROWDOWN}
-                width={px(8)}
-                height={px(6)}
-                viewBox={'0 0 8 6'}
-              />
+              <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
             </div>
           )}
         </div>
@@ -83,42 +78,6 @@ export const SearchMenuItemPreferencesSelect = ({
           </div>
 
           <div className='search-menu-item-preferences-options-overflow'>
-            {options.map((option, index) => (
-              <SearchMenuItemPreferencesOption
-                key={index}
-                option={option}
-                setSelectedOption={setSelectedOption}
-                onSelect={() => {
-                  onSelect(option);
-                  setSelectedOption(option);
-                  setIsOpen(false);
-                }}
-              />
-            ))}
-            {options.map((option, index) => (
-              <SearchMenuItemPreferencesOption
-                key={index}
-                option={option}
-                setSelectedOption={setSelectedOption}
-                onSelect={() => {
-                  onSelect(option);
-                  setSelectedOption(option);
-                  setIsOpen(false);
-                }}
-              />
-            ))}
-            {options.map((option, index) => (
-              <SearchMenuItemPreferencesOption
-                key={index}
-                option={option}
-                setSelectedOption={setSelectedOption}
-                onSelect={() => {
-                  onSelect(option);
-                  setSelectedOption(option);
-                  setIsOpen(false);
-                }}
-              />
-            ))}{' '}
             {options.map((option, index) => (
               <SearchMenuItemPreferencesOption
                 key={index}

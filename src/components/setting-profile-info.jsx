@@ -31,24 +31,25 @@ export const SettingProfileInfo = ({
       }}
       className='flex flex-col '
     >
-      <div className='min-w-full'>
+      <div className='min-w-full '>
         {valuesEntries.map(([key, value], index) => {
           return (
-            <div
+            <div className={`${index === 3 && 'cursor-pointer'}`}
               onClick={
-                onClick
+                navigateChangeEmail && index === 3 ? navigateChangeEmail:
+                (onClick
                   ? () => {
                       onClick(index);
                     }
-                  : () => {}
+                  : () => {})
               }
               key={key}
             >
               <StyledInput
                 isBorder={isBorder}
+                cursorPointer={index === 3}
                 phoneInput={key === 'phone'}
                 title={titles ? titles[index] : null}
-                navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
                 isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
                 placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
                 value={

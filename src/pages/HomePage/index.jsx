@@ -28,13 +28,19 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { subscribeSelector } from '../../selectors/subscription';
 import { addSubscription } from '../../actions/subscription';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
+import { profileSelector } from '../../selectors/profile';
+import { getProfile } from '../../actions/profile';
 
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
+
+  const profile = useSelector(profileSelector);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -67,24 +73,7 @@ export const HomePage = () => {
 
     dispatch(addSubscription({ email: subscription }))
     setIsChecked(isSubscribed)
-    // fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
-    //   .then((response) => {
-    //     if (response.status === 409) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 421) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 400) {
-    //       setIsChecked(false);
-    //     } else if (response.status === 201) {
-    //       setIsChecked(false);
-    //     } else {
-    //       setIsChecked(false);
-    //     }
-    //     return response.json();
-    //   })
-    //   .catch((error) => {
-    //     setIsChecked(false);
-    //   });
+   
   };
 
   const handleChangeEmail = (e) => {
@@ -139,10 +128,18 @@ export const HomePage = () => {
   }, [isLocked]);
 
   useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
- 
+  useEffect(() => {
+    showSearch ? disableBodyScroll(document.querySelector('body')) : enableBodyScroll(document.querySelector('body'))
+  }, [showSearch])
 
   return (
     <>
@@ -158,19 +155,23 @@ export const HomePage = () => {
           toggleLockClass={toggleLockClass}
           showAdd={showAdd}
           setShowAdd={setShowAdd}
+          profile={profile}
         />
         <main>
-          <Slider
-            images={[
-              { type: 'image', src: sliderImage1 },
-              { type: 'image', src: sliderImage2 },
-              { type: 'image', src: sliderImage3 },
-              { type: 'image', src: sliderImage4 },
-              { type: 'youtube', src: '/video-example.mp4' },
-              { type: 'image', src: sliderImage5 },
-            ]}
-            setShowSearch={setShowSearch}
-          />
+          <div className='cursor-pointer'>
+            <Slider
+              images={[
+                { type: 'image', src: sliderImage1 },
+                { type: 'image', src: sliderImage2 },
+                { type: 'image', src: sliderImage3 },
+                { type: 'image', src: sliderImage4 },
+                { type: 'youtube', src: '/video-example.mp4' },
+                { type: 'image', src: sliderImage5 },
+              ]}
+              setShowSearch={setShowSearch}
+            />
+          </div>
+
 
           <section>
             <div className='container'>
@@ -206,6 +207,7 @@ export const HomePage = () => {
           <section>
             <div className='container'>
               <ImageBlock
+                className='cursor-pointer'
                 style={{
                   marginTop: px(25),
                   marginBottom: px(10),
@@ -221,16 +223,15 @@ export const HomePage = () => {
                 }}
                 className='row '
               >
-                <div className='col '>
+                <div className='col cursor-pointer  '>
                   <ImageBlock src={icecreamImage} />
                 </div>
                 <div className='col'>
-                  <ImageBlock
+                <ImageBlock
                     video
-                    videoId='4YxkN_e3MjA'
                     src={cocktailImage}
                     adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
-                  />
+                  />        
                 </div>
               </div>
             </div>
@@ -278,7 +279,7 @@ export const HomePage = () => {
             </div>
           </section>
           <section className='home__ad home__ad--2'>
-            <div className='container'>
+            <div className='container '>
               <Link to='https://https://yudginstudio.by'>
                 <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
@@ -363,7 +364,7 @@ export const HomePage = () => {
               </form>
             </div>
           </section>
-          <section className='home__ad home__ad--3 ip-0'>
+          <section className='home__ad home__ad--3 ip-0 cursor-pointer'>
             <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
           </section>
         </main>

@@ -3,16 +3,13 @@ import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import user from '../assets/images/jonnyDeph.jpg';
 import { TypesIcon } from '../types/TypesIcon';
-import FeedbackStar from './feedback-star';
 import {
-  feedbackComponentCriterion,
   feedbackComponentFeedbackTitles,
 } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 
 export const FeedbackComponent = ({ data }) => {
   const arr = [1, 2, 3, 4, 5];
-
   const time = getFormatDate(data.createdAt, false, true).split(' ')[2];
 
   const getGate = getFormatDate(data.createdAt, false, true).split(' ');
@@ -22,26 +19,7 @@ export const FeedbackComponent = ({ data }) => {
 
   return (
     <>
-      <div className='flex flex-column ' style={{ marginBottom: px(10), paddingTop: px(17) }}>
-        <div className='flex flex-column ' style={{ gap: px(10), marginBottom: px(20) }}>
-          {feedbackComponentCriterion.map((item) => (
-            <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
-              <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
-                {item.title}
-              </p>
-              <div className='flex flex-row justify-center items-center' style={{ gap: px(10) }}>
-                {arr.map((e) => (
-                  <FeedbackStar
-                    starId={e}
-                    objectKey={item.objectKey}
-                    objectFeedback
-                    feedbackEstimate={data}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className='flex flex-column ' style={{ marginBottom: px(10) }}>
         <div
           className='flex flex-row'
           style={{
@@ -110,40 +88,39 @@ export const FeedbackComponent = ({ data }) => {
             </div>
           </div>
         </div>
-
-        {feedbackComponentFeedbackTitles.map((item) => (
-          <>
-            <div
-              className='flex flex-row items-center'
-              style={{ gap: px(17), marginBottom: px(8), marginTop: px(10) }}
-            >
+          {feedbackComponentFeedbackTitles.map((item) => (
+            < >
               <div
-                className='  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black '
-                style={{
-                  height: px(31),
-                  width: px(31),
-                }}
+                className='flex flex-row items-center'
+                style={{ gap: px(10), marginBottom: px(8), marginTop: px(10) }}
               >
-                <Icon
-                  type={item.iconType}
-                  viewBox={item.viewBox}
-                  width={item.iconWidth}
-                  height={item.iconHeight}
-                />
+                <div
+                  className='  flex justify-center items-center rounded-[50%] border-solid border-[1px] border-black '
+                  style={{
+                    height: px(31),
+                    width: px(31),
+                  }}
+                >
+                  <Icon
+                    type={item.iconType}
+                    viewBox={item.viewBox}
+                    width={item.iconWidth}
+                    height={item.iconHeight}
+                  />
+                </div>
+                <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+                  {item.title}
+                </p>
               </div>
-              <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {item.title}
-              </p>
-            </div>
 
-            {data && (
-              <p className='font-light' style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {data[item.objKey]}
-              </p>
-            )}
-          </>
-        ))}
-      </div>
+              {data && (
+                <p className='font-light' style={{ fontSize: px(20), lineHeight: px(26) }}>
+                  {data[item.objKey]}
+                </p>
+              )}
+            </ >
+          ))}
+        </div>
     </>
   );
 };

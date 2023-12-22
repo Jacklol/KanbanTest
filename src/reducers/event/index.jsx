@@ -9,6 +9,10 @@ export const event = createReducer({}, (builder) => {
     ...state,
     cards: payload?.data?.data,
   }));
+  builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
+    ...state,
+    event: payload?.data,
+  }));
 });
 
 export const eventObject = createReducer({}, (builder) => {

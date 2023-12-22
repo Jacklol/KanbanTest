@@ -7,7 +7,8 @@ import AddLoyalCard from '../../components/add-loyal-card';
 import {
   addLoyalCardPageLabels,
   kindAddLoyalCardPage,
-  nameAddLoyalCardPage, pickerTitleAddLoyalCardPage,
+  nameAddLoyalCardPage,
+  pickerTitleAddLoyalCardPage,
   statusAddLoyalCardPage,
   typeAddLoyalCardPage,
   validityAddLoyalCardPage,
@@ -34,14 +35,12 @@ export const AddLoyalCardPage = () => {
     setShow(true);
   };
 
-
-
   return (
     <div className='global-container '>
       <DatePicker
         singleItem={true}
         title={pickerTitleAddLoyalCardPage.map((item) => {
-          return (item.id === id) && item.title
+          return item.id === id && item.title;
         })}
         setShow={setShow}
         show={show}
@@ -54,8 +53,7 @@ export const AddLoyalCardPage = () => {
             ? typeAddLoyalCardPage
             : id === 5
             ? statusAddLoyalCardPage
-            : id === 6
-            && validityAddLoyalCardPage
+            : id === 6 && validityAddLoyalCardPage
         }
         setPickerValue={
           id === 1
@@ -66,25 +64,22 @@ export const AddLoyalCardPage = () => {
             ? setCardType
             : id === 5
             ? setCardStatus
-            : id === 6
-            && setValidity
+            : id === 6 && setValidity
         }
         pickerValue={
           id === 1
             ? cardName
             : id === 2
-              ? cardKind
-              : id === 3
-                ? cardType
-                : id === 5
-                  ? cardStatus
-                  : id === 6
-                  && validity
-
+            ? cardKind
+            : id === 3
+            ? cardType
+            : id === 5
+            ? cardStatus
+            : id === 6 && validity
         }
         buttonTitle='Применить'
       />
-      <HeaderColorBack onClick={handleNavigateBack}/>
+      <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
           style={{
@@ -127,6 +122,7 @@ export const AddLoyalCardPage = () => {
                     ? () => openPicker(item.id)
                     : null
                 }
+                noOpenOption={item.id < 7}
                 label={item?.label}
                 isDropdownIcon={item?.isDropdownIcon}
                 color={'#000'}
@@ -157,9 +153,9 @@ export const AddLoyalCardPage = () => {
               >
                 {item?.id === 10 ? (
                   <AddLoyalCardPageTextarea />
-                ) : (item?.id === 12) &&
-                  <AddLoyalCardPageClientsService />
-                }
+                ) : (
+                  item?.id === 12 && <AddLoyalCardPageClientsService />
+                )}
               </FooterDropdown>
             ) : (
               <div

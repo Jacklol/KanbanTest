@@ -1,0 +1,572 @@
+import map1 from '@assets/images/apples-maps.png';
+import map2 from '@assets/images/yandex-nav.png';
+import map3 from '@assets/images/yandex-maps.png';
+import map4 from '@assets/images/google-maps.png';
+import glory from '@assets/images/glory.png';
+import hero from '@assets/images/hero.png';
+import game from '@assets/images/game.png';
+import im1 from '@assets/images/im1.png';
+import im2 from '@assets/images/im2.png';
+import {
+  default as sliderImage1,
+  default as sliderImage2,
+  default as sliderImage3,
+  default as sliderImage4,
+  default as sliderImage5,
+} from '@assets/images/slider/1.png';
+import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { Map, YMaps } from 'react-yandex-maps';
+import DraggableModal from '@components/draggable-modal';
+import { useContext, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { StateContext } from '../../components/state-provider';
+import { px } from '../../constants/Px';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
+import { useDispatch, useSelector } from 'react-redux';
+import { RoundedButton } from '../../components';
+import { eventSelector } from '../../selectors/event';
+import { getEvent } from '../../actions/event';
+import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import { authSelector } from '../../selectors/auth';
+import { favouritesSelector } from '../../selectors/favourites';
+
+export const ObjectPage = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { id } = useParams();
+  const { showSearch, setShowSearch } = useContext(StateContext);
+
+  const [showAdPopup, setShowAdPopup] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
+  const auth = useSelector(authSelector);
+  const favouritesCards = useSelector(favouritesSelector);
+  const dispatch = useDispatch();
+  const event = useSelector(eventSelector);
+
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
+
+  const handleFavourites = () => {
+    if (!auth) navigate('/login');
+    else {
+      if (favouritesCards?.some((item) => item?.eventId === event?.id))
+        dispatch(deleteFavourites({ id: event?.id }), console.log('del'));
+      else dispatch(addFavourites({ ...event, eventId: event?.id }), console.log('add'));
+    }
+  };
+
+  const openBooking = () => {
+    navigate('/booking');
+  };
+
+  /* useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      if (scrollTop > prevScrollTop.current) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []); */
+
+  useEffect(() => {
+    if (window.location.hash === '#ad') {
+      toggleLockClass();
+      setShowAdPopup(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    dispatch(getFavourites());
+  }, []);
+
+  useEffect(() => {
+    dispatch(getEvent({ id: id }));
+  }, [id]);
+
+  return (
+    <>
+      <div className='global-container'>
+        {!showAdPopup && (
+          <Header
+            menuToggleOpen={menuToggleOpen}
+            setMenuToggleOpen={setMenuToggleOpen}
+            showFilter={showFilter}
+            setShowFilter={setShowFilter}
+            showSearch={showSearch}
+            setShowSearch={setShowSearch}
+            toggleLockClass={toggleLockClass}
+            showAdd={showAdd}
+            setShowAdd={setShowAdd}
+          />
+        )}
+        <main>
+          <div className='relative mb-[65px]'>
+            <div className=''>
+              <img src={event?.image} alt='heroImage' className='w-full' />
+            </div>
+            <div
+              className='absolute bottom-[-65px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'
+              style={{ left: 'calc(50% - 65px)' }}
+            ></div>
+          </div>
+          <p className='text-center text-[20px] leading-[26px] font-normal'>{event?.name || ''}</p>
+          <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
+            <span>{event?.EventContact?.country || ''}</span>
+            <span>/</span>
+            <span>{event?.address || ''}</span>
+          </p>
+          <div className='flex justify-center mb-[20px] text-[20px] leading-[26px] font-normal text-[#39CA1C]'>
+            <div></div>
+            <p className='mr-[10px]'>10</p>
+            <p>Отзывов</p>
+          </div>
+          <div className='flex justify-center items-center mb-[20px]' style={{ gap: px(10) }}>
+            <button
+              className='flex bg-white font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'
+              style={{ height: px(50), fontSize: px(20) }}
+              onClick={openBooking}
+            >
+              <span
+                className='flex items-center h-full bg-[#0A84FE]'
+                style={{ paddingRight: px(9), paddingLeft: px(13) }}
+              >
+                <Icon
+                  type={TypesIcon.CHAIR}
+                  width={px(24.1)}
+                  height={px(26.8)}
+                  viewBox={'0 0 24.1 26.8'}
+                />
+              </span>
+              <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
+            </button>
+            <div>
+              <RoundedButton
+                style={{
+                  position: 'relative',
+                  margin: 'auto',
+                  cursor: auth ? 'pointer' : 'default'
+                }}
+                bgColor={
+                  favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                }
+                bgShadow
+                onClick={handleFavourites}
+              >
+                <Icon
+                  type={TypesIcon.STAR}
+                  width={px(27.5)}
+                  height={px(26.233)}
+                  viewBox={'0 0 27.5 26.233'}
+                />
+              </RoundedButton>
+            </div>
+          </div>
+
+          <Tabs
+            tabsArray={[
+              {
+                title: 'Описание',
+                body: (
+                  <div className='container'>
+                    <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
+                    <p className=' mb-[27px] text-[20px] leading-[26px]'>
+                      Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были
+                      не достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот
+                      раз. При заселении были не достаточно любезны…д. Долго происходил заезд. Не
+                      так вкусно готовили в этот раз. При заселении были не достаточно любезны…д
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                title: 'Предложения',
+                body: (
+                  <div className='container'>
+                    <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
+                    <div className='grid grid-cols-2 mb-[22px]' style={{ gap: px(8) }}>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
+                        style={{ height: px(192), width: px(141) }}
+                      >
+                        <div>
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
+                        </div>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
+                          Игра
+                        </p>
+                      </div>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
+                        style={{ height: px(192), width: px(141) }}
+                      >
+                        <div>
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
+                        </div>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
+                          Отдых
+                        </p>
+                      </div>
+                      <div
+                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
+                        style={{ height: px(192), width: px(141) }}
+                      >
+                        <div>
+                          <img
+                            src={game}
+                            alt='Игра'
+                            className='w-full'
+                            style={{ height: px(110) }}
+                          />
+                        </div>
+                        <p
+                          className='text-center font-normal'
+                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
+                        >
+                          Услуги
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: 'Галерея',
+                body: (
+                  <div className='mb-[20px]'>
+                    <p
+                      className='container text-[32px] leading-[43px]'
+                      style={{ marginBottom: '9px' }}
+                    >
+                      Галерея
+                    </p>
+                    <Slider
+                      images={[
+                        { type: 'image', src: sliderImage1 },
+                        { type: 'image', src: sliderImage2 },
+                        { type: 'image', src: sliderImage3 },
+                        { type: 'image', src: sliderImage4 },
+                        { type: 'youtube', src: '/video-example.mp4' },
+                        { type: 'image', src: sliderImage5 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: 'Новости',
+                body: (
+                  <div style={{ marginBottom: '20px' }}>
+                    <p
+                      className='container text-[32px] leading-[43px]'
+                      style={{ marginBottom: '9px' }}
+                    >
+                      Новости
+                    </p>
+                    <SliderNews
+                      images={[
+                        { type: 'image', src: sliderImage1 },
+                        { type: 'image', src: sliderImage2 },
+                        { type: 'image', src: sliderImage3 },
+                        { type: 'image', src: sliderImage4 },
+                        { type: 'image', src: sliderImage5 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: 'Условия и правила',
+                body: (
+                  <div className='container' style={{ marginBottom: px(20) }}>
+                    <p
+                      className='text-[20px] leading-[26px] font-normal'
+                      style={{ marginBottom: '10px' }}
+                    >
+                      Посещение Гольф-Клуба:
+                    </p>
+                    <div className='pr-[2px]'>
+                      <p className='text-[15px] leading-[20px]'>
+                        - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
+                        Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
+                      </p>
+                      <p className='text-[15px] leading-[20px]'>
+                        - Члены Клуба и Гости обязаны соблюдать чистоту во всех помещениях. Гости
+                        несут материальную ответственность.
+                      </p>
+                      <p className='text-[15px] leading-[20px]'>
+                        - В связи с тем, что гольф-курорт находится в лесной зоне, и на его
+                        территории встречаются различные животные, такие как косули, лоси, зайцы,
+                        лисы, а порой и змеи, игроки и Гости Клуба должны соблюдать осторожность.
+                      </p>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: 'Карты, Схемы',
+                body: (
+                  <div className='container' style={{ marginBottom: px(40) }}>
+                    <SliderMaps
+                      images={[
+                        { type: 'image', src: im1 },
+                        { type: 'image', src: im2 },
+                        { type: 'image', src: im1 },
+                        { type: 'image', src: im2 },
+                        { type: 'image', src: im1 },
+                      ]}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: 'Статистика',
+                body: (
+                  <div className='container' style={{ marginBottom: px(20) }}>
+                    <div
+                      className='rounded-[50%] bg-[#A1C935]'
+                      style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
+                    ></div>
+                    <p className='mb-[28px] text-center text-[15px] leading-[20px] font-normal'>
+                      Аналитика. Опыт. Исследования
+                    </p>
+                    <p className='text-center text-[15px] text-[#0A84FE] leading-[20px] font-normal'>
+                      Доступна в Текущих и Прошлых Бронях
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                title: 'Зал славы',
+                body: (
+                  <div className='container' style={{ marginBottom: px(20) }}>
+                    <img src={glory} alt='glory' style={{ width: '100%' }} />
+                  </div>
+                ),
+              },
+              {
+                title: 'Контакты',
+                body: (
+                  <div
+                    style={{ marginBottom: px(20), height: px(290) }}
+                    className='relative w-full'
+                  >
+                    <YMaps className='w-full' style={{ height: px(290) }}>
+                      <div style={{ height: px(290) }}>
+                        <Map
+                          style={{ height: px(290) }}
+                          defaultState={{
+                            center: [
+                              event?.coordinates[0],
+                              event?.coordinates[1],
+                            ],
+                            zoom: 8,
+                          }}
+                          behaviors={{ disable: ['drag'] }}
+                        ></Map>
+                      </div>
+                    </YMaps>
+                    <div
+                      className='absolute flex'
+                      style={{ left: px(75), gap: px(10), top: px(116) }}
+                    >
+                      {/* <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div> */}
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='#0A84FE'
+                          bgShadow
+                          onClick={openBooking}
+                        >
+                          <Icon
+                            type={TypesIcon.CHAIR}
+                            width={px(24.1)}
+                            height={px(26.8)}
+                            viewBox={'0 0 24.1 26.8'}
+                          />
+                        </RoundedButton>
+                      </div>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                          }}
+                          bgColor='white'
+                          bgShadow
+                          onClick={() => setShowAdPopup(true)}
+                        >
+                          <Icon
+                            type={TypesIcon.DIRECTION}
+                            width={px(23.4)}
+                            height={px(23.4)}
+                            viewBox={'0 0 23.4 23.4'}
+                          />
+                        </RoundedButton>
+                      </div>
+                      <div>
+                        <RoundedButton
+                          style={{
+                            position: 'relative',
+                            margin: 'auto',
+                            cursor: auth ? 'pointer' : 'default'
+                          }}
+                          bgColor={
+                            favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                          }
+                          bgShadow
+                          onClick={handleFavourites}
+                        >
+                          <Icon
+                            type={TypesIcon.STAR}
+                            width={px(27.5)}
+                            height={px(26.233)}
+                            viewBox={'0 0 27.5 26.233'}
+                          />
+                        </RoundedButton>
+                      </div>
+                    </div>
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </main>
+
+        {/* <ScrollUpToTopArrow
+          scrollActive={scrollActiveBottom}
+          handleScrollToTop={handleScrollToTop}
+        />
+        <div
+          className={`bottom_overlay-buttons ${
+            scrollActive ? 'scroll-active' : 'scroll-no-active'
+          }`}
+        >
+          <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
+          <MapButton onClick={handleNavigateMap} />
+        </div>
+
+        {showAdPopup && (
+          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
+            <div className='home__ad-container-overflow'>
+              <div className='home__ad home__ad--5'>
+                <div className='container'>
+                  <Link to='https://yudginstudio.by'>
+                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </DraggableModal>
+        )} */}
+      </div>
+
+      {showAdPopup && (
+        <DraggableModal
+          setShowAdPopup={setShowAdPopup}
+          toggleLockClass={toggleLockClass}
+          show={showAdPopup}
+          onClose={() => {
+            setShowAdPopup(false);
+          }}
+        >
+          <div>
+            <p className='text-center mb-[20px] pt-[5px] pb-[12px] border-b-[1px] border-b-[#B1B1B1]'>
+              Проложить маршрут
+            </p>
+            <div className='container'>
+              <p className='mb-[40px] pl-[2px] pr-[1px] text-[20px] leading-[26px] font-normal text-center'>
+                Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+              </p>
+              <div className='flex justify-center gap-[13px] mb-[5px]'>
+                <div>
+                  <img src={map1} alt='apple-maps' />
+                </div>
+                <div>
+                  <img src={map2} alt='yandex-nav' />
+                </div>
+                <div>
+                  <img src={map3} alt='yandex-maps' />
+                </div>
+                <div>
+                  <img src={map4} alt='google-maps' />
+                </div>
+              </div>
+              <div className='flex justify-center'>
+                <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>
+                  Apple Maps
+                </p>
+                <p className='w-[76px] mr-[2px] text-[15px] leading-[20px] text-center font-normal'>
+                  Яндекс Навигатор
+                </p>
+                <p className='w-[61px] mr-[14px] text-[15px] leading-[20px] text-center font-normal'>
+                  Яндекс Карты
+                </p>
+                <p className='w-[55px] text-[15px] leading-[20px] text-center font-normal'>
+                  Google Maps
+                </p>
+              </div>
+            </div>
+          </div>
+        </DraggableModal>
+      )}
+    </>
+  );
+};

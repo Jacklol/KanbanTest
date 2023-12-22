@@ -11,6 +11,7 @@ import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { getProfile } from '../../actions/profile';
 import { StateContext } from '../../components/state-provider';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -21,8 +22,7 @@ export const UserProfile = () => {
   const profile = useSelector(profileSelector);
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch } = useContext(StateContext);
-  const [show, setShow] = useState(false);
+  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -32,15 +32,7 @@ export const UserProfile = () => {
   };
 
   const navigeRoute = (link) => {
-    navigate(`/${link}`);
-  };
-
-  const handleShow = () => {
-    setShow(true);
-  };
-
-  const handleClose = () => {
-    setShow(false);
+    navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
@@ -66,19 +58,24 @@ export const UserProfile = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    (show || showSearch)
+      ? disableBodyScroll(document.querySelector('body'))
+      : enableBodyScroll(document.querySelector('body'));
+  }, [show,showSearch]);
 
   return (
-    <div className='h-[100vh]'>
-      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch}/>}
+    <div>
+      {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar handleClose={handleClose} />
+          <StyledAvatar index={0} />
         </DraggableModal>
       </div>
       <main>
         <div
           onClick={handleShow}
-          className='  flex flex-col items-center '
+          className='  flex flex-col items-center cursor-pointer '
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
@@ -92,7 +89,13 @@ export const UserProfile = () => {
               src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
             />
           ) : (
-            <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+            <Icon
+              className='cursor-pointer'
+              width={px(40)}
+              height={px(40)}
+              viewBox='0 0 40 40'
+              type={'USERPHOTO'}
+            />
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
@@ -109,7 +112,7 @@ export const UserProfile = () => {
         >
           {UserProfilePageMenuOptions?.map((item) => (
             <div
-              className={`flex flex-row items-center  ${
+              className={`flex flex-row items-center cursor-pointer  ${
                 item.id === UserProfilePageMenuOptions.length
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
@@ -117,7 +120,7 @@ export const UserProfile = () => {
               style={{
                 paddingTop: `${px(19)}`,
                 paddingBottom: item.bottom,
-                height:px(70)
+                height: px(70),
               }}
               key={item.id}
               onClick={() => navigeRoute(item?.link)}
@@ -195,7 +198,7 @@ export const UserProfile = () => {
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
-                      paddingTop:  px(22),
+                      paddingTop: px(22),
                       paddingBottom: px(22),
                       paddingLeft: `${px(18)}`,
                     }}

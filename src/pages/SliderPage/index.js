@@ -67,32 +67,38 @@ export const SliderPage = () => {
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className='home_page-hero-popup-overflow'>
-            <div className='search-menu-item-preferences-close' onClick={closePopup}>
-              {screenWidthVertical ? (
-                <Icon
-                type={TypesIcon.CROSS}
-                width={px(17)}
-                height={px(17)}
-                viewBox={'0 0 17 17'}
-                />
-              ) : (
-                <Icon
-                  type={TypesIcon.CROSS}
-                  width={px(17)}
-                  height={px(17)}
-                  viewBox={'0 0 17 17'}
-                />
-              )}
-            </div>
-
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
+              <div
+                className='absolute top-0 right-0 '
+                style={{
+                  height: !screenWidthHorizontal && px(50),
+                  width: !screenWidthHorizontal && px(50),
+                }}
+                onClick={closePopup}
+              >
+                <div
+                  className={`${
+                    screenWidthHorizontal
+                      ? 'search-menu-item-preferences-closeHorizontal'
+                      : 'search-menu-item-preferences-close'
+                  }`}
+                >
+                  <Icon
+                    type={TypesIcon.CROSS}
+                    width={px(17)}
+                    height={px(17)}
+                    viewBox={'0 0 17 17'}
+                  />
+                </div>
+              </div>
+
               <div
                 className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
               >
                 {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
                   spaceBetween={0}
-                  modules={[Navigation, Pagination,Zoom]}
+                  modules={[Navigation, Pagination, Zoom]}
                   pagination={{ clickable: true }}
                   navigation={{
                     prevEl: '.popup-arrow-prev',
@@ -104,20 +110,39 @@ export const SliderPage = () => {
                 >
                   {state.map((img, i) => (
                     <SwiperSlide key={i}>
-                      <div className="swiper-zoom-container">
-                      {img.type === 'image' ? (
-                        <img src={img.src} className='slider__image' alt={`slider-${i}`} />
-                      ) : img.type === 'youtube' ? (
-                        <div className='swiper-youtube'>
-                          <StyledVideo src={img.src} />
-                        </div>
-                      ) : null}
-                        </div>
+                      <div
+                        className='swiper-zoom-container'
+                        style={{ height: screenWidthHorizontal && '100%' }}
+                      >
+                        {img.type === 'image' ? (
+                          <img src={img.src} className='slider__image' alt={`slider-${i}`} />
+                        ) : img.type === 'youtube' ? (
+                          <div
+                            className='swiper-youtube'
+                            style={{ height: screenWidthHorizontal && '100%' }}
+                          >
+                            <StyledVideo src={img.src} />
+                          </div>
+                        ) : null}
+                      </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
-                <div className='swiper-button-prev popup-arrow-prev' />
-                <div className='swiper-button-next popup-arrow-next' />
+                <div
+                  className='swiper-button-prev popup-arrow-prev  '
+                  style={{
+                    marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
+                  }}
+                />
+
+                <div
+                  className='swiper-button-next popup-arrow-next '
+                  style={{
+                    marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
+                  }}
+                />
               </div>
             </div>
           </div>

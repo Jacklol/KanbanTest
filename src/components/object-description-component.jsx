@@ -251,7 +251,7 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
         }
         buttonTitle='Применить'
       />
-      <div className='bg-[white] fixed top-0 right-0 z-10 w-full'>
+      <div className='fixed top-0 w-full z-10 bg-[white]'>
         <HeaderColorBack onClick={() => {}} />
       </div>
 

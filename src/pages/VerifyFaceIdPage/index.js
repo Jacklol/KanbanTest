@@ -1,8 +1,9 @@
 import { Icon } from '@/components/Icon';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete, signupBiometric,  } from '../../actions/auth';
+import { authCodeDelete } from '../../actions/auth';
+import { signupBiometric } from '../../api/auth';
 import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { verifyFaceId } from '../../constants/Component';
@@ -13,6 +14,7 @@ export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  // const isBiometric = useSelector(isBiometricSelector);
 
   const [toggle, setToggle] = useState(false);
   const [error, setError] = useState(false);
@@ -27,18 +29,17 @@ export const VerifyFaceIdPage = () => {
     }
   };
 
-  const genKey = async () => {
+  const genKey = async (e) => {
+    e.preventDefault();
     try {
-      let res= await signupChallenge(cbor.encode({}))
-      console.log('RES',res)
+      let res = await signupChallenge(cbor.encode({}));
       const parsedOptions = await cbor.decodeFirstSync(res?.data);
-      console.log('parsedOptions',parsedOptions)
+
       let credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-      console.log('credential',credential)
-      await dispatch(
-        signupBiometric(
+      setTimeout(async () => {
+        await signupBiometric(
           cbor.encode({
             rawId: credential.rawId,
             type: credential.type,
@@ -47,8 +48,8 @@ export const VerifyFaceIdPage = () => {
               clientDataJSON: credential.response.clientDataJSON,
             },
           }),
-        ),
-      );
+        );
+      }, 3000);
     } catch (error) {
       setError(true);
     }
@@ -59,17 +60,17 @@ export const VerifyFaceIdPage = () => {
   };
 
   useEffect(() => {
-    if (toggle) {
-      genKey();
-    }
-  }, [toggle]);
-
-  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <Main navigatePatch='/user-profile' title='Вход и Надежность' light lineHeight={32}>
+    <Main
+      navigatePatch='/user-profile'
+      title='Вход и Надежность'
+      light
+      lineHeight={32}
+      paddingBottom
+    >
       <div
         style={{
           marginTop: px(15),
@@ -102,7 +103,11 @@ export const VerifyFaceIdPage = () => {
             Для входа и подтверждения операций
           </p>
         </div>
-        <div>
+        <div
+          onClick={(e) => {
+            !toggle && genKey(e);
+          }}
+        >
           <Switch toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
@@ -140,7 +145,7 @@ export const VerifyFaceIdPage = () => {
           <CustomAlert
             onClickButtonSubmit={onClickButtonSubmit}
             single
-            title={'Проверте настройки WebAuth'}
+            title={'Проверьте настройки WebAuth'}
             buttonRightText={'Ок'}
           />
         )}
