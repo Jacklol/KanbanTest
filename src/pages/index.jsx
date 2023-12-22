@@ -3,7 +3,6 @@ import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
-import { AddCardPage } from './AddCardPage';
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
 import { AddLoyalCardPage } from './AddLoyalCardPage';
@@ -52,6 +51,9 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { AddCardPage } from './AddCardPage';
+import { FinancePage } from './FinancePage';
+import { AddAdministratorPage } from './AddAdministratorPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
@@ -321,14 +323,6 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.addLoyalCard}
-        element={
-          <RootRouter>
-            <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
         path={routes.cardTypes}
         element={
           <RootRouter>
@@ -393,14 +387,6 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.notifications}
-        element={
-          <RootRouter>
-            <NotificationsPage />
-          </RootRouter>
-        }
-      />
-      <Route
         path={routes.objectCreateFeedback}
         element={
           <RootRouter>
@@ -451,6 +437,7 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+      <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />

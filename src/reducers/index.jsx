@@ -12,6 +12,7 @@ import { searchedValue } from './search';
 import { favourites } from './favourites';
 import { visit } from './visit';
 import { notification } from './notification';
+import { profileAdmin } from './profile-admin';
 import { eventReview } from './event-review';
 
 const persistConfig = {
@@ -36,6 +37,7 @@ export const createRootReducer = () => {
     event,
     isSubscription,
     searchedValue,
+    profileAdmin,
     notification,
     favourites,
     eventReview,
