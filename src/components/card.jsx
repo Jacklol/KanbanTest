@@ -42,7 +42,7 @@ export const Card = ({
       ) : (
         <div
           {...props}
-          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
+          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card cursor-pointer`}
           onClick={() => handleClick(id)}
         >
           <div
