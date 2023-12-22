@@ -11,6 +11,7 @@ export const Modals = () => {
   const modalWidth = reference.current?.offsetWidth || 0;
 
   if (modals?.length === 0) {
+    // eslint-disable-next-line unicorn/no-null
     return null;
   }
 
@@ -27,6 +28,5 @@ export const Modals = () => {
     </div>
   );
 };
-
 
 export default Modals;
