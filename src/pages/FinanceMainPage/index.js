@@ -141,6 +141,7 @@ export const FinanceMainPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <div className='search-menu-item-filter-container'>
       <HeaderColorBack onClick={handleNavigateBack} />

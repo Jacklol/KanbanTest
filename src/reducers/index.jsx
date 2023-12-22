@@ -14,6 +14,8 @@ import { visit } from './visit';
 import { notification } from './notification';
 import { profileAdmin } from './profile-admin';
 import { eventReview } from './event-review';
+import {eventObject} from './event'
+import { contacts} from './contacts';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -41,13 +43,16 @@ export const createRootReducer = () => {
     notification,
     favourites,
     eventReview,
+    eventObject,
+    contacts,
+
+
   });
 
   return (state, action) => {
 /*     const realState = 'auth/logout'
       ? getClearState(state, action.payload)
       : state; */
-
     return reducers(state, action);
   };
 };

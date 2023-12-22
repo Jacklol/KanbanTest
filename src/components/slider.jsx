@@ -5,6 +5,10 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/scss';
 import { HeroSearch } from './hero-search';
 import StyledVideo from './styled-video';
+import { px } from '../constants/Px';
+import RoundedButton from './rounded-button';
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
 
 
 export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
@@ -92,7 +96,15 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
             <div className='swiper-youtube'>
               <StyledVideo src={img.src} />
             </div>
-          ) : null}
+          ) : img.type === 'blueBg'?(<div className='bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290)}} ><RoundedButton bgShadow>
+            <Icon
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton></div>):null}
         </SwiperSlide>
       ))}
 
