@@ -148,7 +148,7 @@ export const notificationPageLinks = [
     width: px(24.324),
     height: px(26.848),
     viewBox: '0 0 24.324 26.848',
-    navigatePatch: '/distribution',
+    navigatePatch: '/notification/statistics',
   },
   {
     id: 4,
