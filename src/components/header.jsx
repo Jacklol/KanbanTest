@@ -71,9 +71,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <li
               className='navbar__item navbar-item'
               onClick={() => {
-                navigate(pathname === '/user-account' ? `${state?.prevPath}` : '/user-account', {
-                  state: { prevPath: pathname },
-                });
+                navigate(
+                  pathname === '/user-account'
+                    ? `${state?.prevPath ? state?.prevPath : `/user-account`}`
+                    : '/user-account',
+                  {
+                    state: { prevPath: pathname },
+                  },
+                );
               }}
             >
               <div className='navbar-item__link'>

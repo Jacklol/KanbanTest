@@ -2,6 +2,7 @@ import { useContext, useEffect } from 'react';
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
 import { useLocation } from 'react-router-dom';
+import { enableBodyScroll } from 'body-scroll-lock';
 
 export const ItemFilterPage = () => {
   const {   setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen} = useContext(StateContext);
@@ -10,6 +11,10 @@ export const ItemFilterPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    enableBodyScroll(document.querySelector('body'))
+  }, [])
   
   return (
     <div className='global-container'>
