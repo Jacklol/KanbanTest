@@ -2,7 +2,6 @@ import { Main, RoundedButton, AdminManager, CustomAlert } from '../../components
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import user from '../../assets/images/jonnyDeph.jpg';
-import { accountControlPageIcons as icons } from '../../constants/Component';
 import { useEffect, useState } from 'react';
 import { TypesIcon } from '../../types/TypesIcon';
 import { useNavigate } from 'react-router';
@@ -121,10 +120,10 @@ export const AccountControl = () => {
         >
           <Icon
             fill={`${showAdmins ? 'white' : 'black'}`}
-            type={icons[2].type}
-            width={px(icons[2].width)}
-            height={px(icons[2].height)}
-            viewBox={icons[2].viewBox}
+            type={TypesIcon.PEOPLES}
+            width={px(39.58)}
+            height={px(25.131)}
+            viewBox={'0 0 39.58 25.131'}
           />
         </RoundedButton>
         <RoundedButton
@@ -145,10 +144,10 @@ export const AccountControl = () => {
               }}
             >
               <Icon
-                type={icons[1].type}
-                width={px(icons[1].width)}
-                height={px(icons[1].height)}
-                viewBox={icons[1].viewBox}
+                type={TypesIcon.PLUS}
+                width={px(19.785)}
+                height={px(19.785)}
+                viewBox={'0 0 19.785 19.785'}
               />
             </div>
             <div
@@ -160,10 +159,10 @@ export const AccountControl = () => {
               }}
             >
               <Icon
-                type={icons[0].type}
-                width={px(icons[0].width)}
-                height={px(icons[0].height)}
-                viewBox={icons[0].viewBox}
+                type={TypesIcon.PERSON}
+                width={px(20.226)}
+                height={px(23.012)}
+                viewBox={'0 0 20.226 23.012'}
               />
             </div>
           </div>
@@ -211,8 +210,8 @@ export const AccountControl = () => {
       )}
       {/* {submit && (
         <CustomAlert
-          onClickButtonSubmit={() => setSubmit(false)} 
-          
+          onClickButtonSubmit={() => setSubmit(false)}
+
           title={'Временно'}
           single
           buttonRightText={'Ок'}

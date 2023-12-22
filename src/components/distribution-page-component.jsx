@@ -48,8 +48,8 @@ export const DistributionPageComponent = ({
         {subtitle}
       </p>
       <div className='flex flex-column' style={{ marginTop: px(36), gap: px(39) }}>
-        {distributionPageToggleData.map((elem) => (
-          <div className='flex flex-row justify-between items-center'>
+        {distributionPageToggleData?.map((elem) => (
+          <div className='flex flex-row justify-between items-center' key={elem.id}>
             <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
               {elem.label}
             </p>
@@ -59,8 +59,9 @@ export const DistributionPageComponent = ({
       </div>
 
       <div className='flex flex-row justify-between items-center' style={{ marginTop: px(22) }}>
-        {distributionPageDatePickersData.map((item) => (
+        {distributionPageDatePickersData?.map((item) => (
           <DistributionPageDatePickers
+            key={item.id}
             id={item.id}
             data={item.data}
             setDataPickerId={setDataPickerId}

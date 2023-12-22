@@ -89,7 +89,13 @@ export const UserProfile = () => {
               src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
             />
           ) : (
-            <Icon width={px(40)} height={px(40)} viewBox='0 0 40 40' type={'USERPHOTO'} />
+            <Icon
+              className='cursor-pointer'
+              width={px(40)}
+              height={px(40)}
+              viewBox='0 0 40 40'
+              type={'USERPHOTO'}
+            />
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>

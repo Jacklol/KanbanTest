@@ -3,7 +3,6 @@ import { useLocation } from 'react-router';
 import { Button, FeedbackStar, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
-import { TypesIcon } from '../../types/TypesIcon';
 import { Icon } from '../../components/Icon';
 import { addObjectFeedback } from '../../actions/event-review';
 import {
@@ -47,7 +46,7 @@ export const ObjectCreateFeedbackPage = () => {
         }),
       );
     } catch (error) {
-      console.log(error);
+
     }
   };
 

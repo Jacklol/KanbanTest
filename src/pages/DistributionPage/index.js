@@ -12,7 +12,7 @@ export const Distribution = () => {
   const { statisticCopyPeriod, setStatisticCopyPeriod } = useContext(StateContext);
   const { suggestionCopyPeriod, setSuggestionCopyPeriod } = useContext(StateContext);
 
-  console.log(bookingCopyPeriod);
+
   const { state } = useLocation();
   const [isSendBookingCopy, setIsSendBookingCopy] = useState(false);
   const [isSendStatisticCopy, setIsSendStatisticCopy] = useState(false);

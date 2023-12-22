@@ -5,8 +5,7 @@ import { StateContext } from './state-provider';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
-import { LOGOUT } from '../actions/auth';
-import { log } from '@craco/craco/dist/lib/logger';
+
 
 export const SearchMenuFilterBlock = ({
   filter,
