@@ -1111,9 +1111,11 @@ export const styledAvatar = [
     cropHeight: 204,
     borderRadius: 204,
     types: 'RESIZE',
+    type: 'LOGO',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
+    // LOGO, POSTCARD, BANNER, GAME, RECREATION, SERVICE, GALLERY, SCHEMA
   },
   {
     id: 1,
@@ -1124,6 +1126,7 @@ export const styledAvatar = [
     cropHeight: 130,
     borderRadius: 15,
     types: 'RESIZE',
+    type: 'LOGO',
     widthIcon: 70,
     heightIcon: 70,
     viewBox: '0 0 70 70',
