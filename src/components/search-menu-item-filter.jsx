@@ -47,7 +47,7 @@ export const SearchMenuItemFilter = ({
       currentLon: position ? position?.longitude : 0,
     },
   });
-
+  console.log(position);
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
@@ -115,7 +115,7 @@ export const SearchMenuItemFilter = ({
 
   return (
     <div className='global-container'>
-      <div className='fixed top-0 right-0 z-10 bg-white w-full'>
+      <div className='fixed top-0 w-full z-10 bg-[white]'>
         <HeaderColorBack onClick={handleNavigate} />
       </div>
 

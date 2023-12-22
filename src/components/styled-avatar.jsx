@@ -124,7 +124,7 @@ export const StyledAvatar = ({ index, eventId }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-
+console.log(slideIndex);
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -134,37 +134,91 @@ export const StyledAvatar = ({ index, eventId }) => {
   }, []);
 
   return (
-    <div className='search'>
-      <div
-        className='search-container-overflow'
-        style={{
-          paddingBottom: px(80),
-        }}
-      >
-        <div className='flex flex-column justify-center items-center w-full'>
-          <div
-            style={{
-              padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
-            }}
-            className={`flex items-center ${
-              slideIndex !== 9 ? 'justify-between' : 'justify-center'
-            }  w-full`}
-          >
-            <div>
-              {slideIndex !== 9 && slideIndex !== 0 && (
-                <Icon
-                  type={TypesIcon.ARROWLEFT}
-                  viewBox='0 0 21 14'
-                  width={px(21)}
-                  height={px(14)}
-                  className={`${disabled && 'opacity-30'}`}
-                  onClick={!disabled ? changeSlideIndexMinus : null}
-                />
-              )}
+    <>
+      <div className='search'>
+        <div
+          className='search-container-overflow'
+          style={{
+            paddingBottom: px(80),
+          }}
+        >
+          <div className='flex flex-column justify-center items-center w-full'>
+        <div
+          style={{
+            padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
+          }}
+          className={`flex items-center ${
+            slideIndex !== 9 ? 'justify-between' : 'justify-center'
+          }  w-full`}
+        >
+        <div>
+          {(slideIndex !== 9 && slideIndex !== 0) && (
+            <Icon
+              type={TypesIcon.ARROWLEFT}
+              viewBox='0 0 21 14'
+              width={px(21)}
+              height={px(14)}
+              className={`${disabled && 'opacity-30'}`}
+              onClick={!disabled ? changeSlideIndexMinus : null}
+            />
+          )}
+          </div>
+          <div>
+            <p
+              className={`text-center font-light w-full`}
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              onPointerDown={(e) => {
+                dragControls.start(e);
+              }}
+            >
+              {styledAvatar?.[slideIndex]?.title}
+            </p>
+          </div>
+          {slideIndex !== 9 && (
+            <Icon
+              type={TypesIcon.ARROWRIGHT}
+              viewBox='0 0 21 14'
+              width={px(21)}
+              height={px(14)}
+              className={`${disabled && 'opacity-30'}`}
+              onClick={!disabled ? changeSlideIndexPlus : null}
+            />
+          )}
+        </div>
+        <div
+          style={{
+            width: '320px',
+            height: '304px',
+          }}
+          className='relative bg-[#0A84FE4D] overflow-y-scroll  '
+          key={slideIndex}
+        >
+          {!filesSrc && (
+            <div
+              style={{
+                width: px(styledAvatar?.[slideIndex]?.cropWidth),
+                height: px(styledAvatar?.[slideIndex]?.cropHeight),
+                borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
+              }}
+              className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform  bg-[#FFFFFF] opacity-30 flex items-center justify-center'
+            >
+              <Icon type={TypesIcon.RESIZE} viewBox='0 0 70 70' width={px(70)} height={px(70)} />
             </div>
-            <div>
-              <p
-                className={`text-center font-light w-full`}
+          )}
+
+              <Cropper
+                key={slideIndex}
+                imageRef={cropRef}
+                image={filesSrc?.url}
+                crop={crop}
+                zoom={zoom}
+                onCropChange={setCrop}
+                onCropComplete={handleCropComplete}
+                onZoomChange={setZoom}
+                cropShape={slideIndex === 0 ? 'round' : 'rect'}
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
@@ -314,8 +368,8 @@ export const StyledAvatar = ({ index, eventId }) => {
             </>
           </div>
         </div>
-      </div>
-    </div>
+          </div>
+    </>
   );
 };
 
