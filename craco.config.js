@@ -1,17 +1,16 @@
-  
 const path = require(`path`);
-const NodePolyfillPlugin = require("node-polyfill-webpack-plugin")
+const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
+
 module.exports = {
   webpack: {
     configure: webpackConfig => {
       const scopePluginIndex = webpackConfig.resolve.plugins.findIndex(
-        ({ constructor }) => constructor && constructor.name === 'ModuleScopePlugin'
+        ({ constructor }) => constructor && constructor.name === 'ModuleScopePlugin',
       );
 
       webpackConfig.resolve.plugins.splice(scopePluginIndex, 1);
       return webpackConfig;
     },
-
 
     alias: {
       '@': path.resolve(__dirname, 'src/'),
@@ -30,8 +29,6 @@ module.exports = {
       '@styles': path.resolve(__dirname, 'src/styles'),
       '@types': path.resolve(__dirname, 'src/types'),
     },
-    plugins: [
-      new NodePolyfillPlugin()
-  ]
+    plugins: [new NodePolyfillPlugin()],
   },
 };
