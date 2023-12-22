@@ -67,22 +67,22 @@ export const Distribution = () => {
       setPeriod: setStatisticCopyPeriod,
       periodValue: statisticCopyPeriod.distribution,
     },
-    {
-      id: 3,
-      pageTitle: 'Предложения.\n' + 'Рассылка копий',
-      pageSubtitle:
-        'Контролируйте в единой таблице информацию по тарифам, условиям, ценам и допускам',
-      datePickerData: bookingDistributionPage,
-      toggle: isSendSuggestionCopy,
-      setToggle: setIsSendSuggestionCopy,
-      toggleNo: isSendSuggestionCopyIfNo,
-      setToggleNo: setIsSendSuggestionCopyIfNo,
-      time: timeSuggestion,
-      setTime: setTimeSuggestion,
-      period: suggestionCopyPeriod,
-      setPeriod: setSuggestionCopyPeriod,
-      periodValue: suggestionCopyPeriod.distribution,
-    },
+    // {
+    //   id: 3,
+    //   pageTitle: 'Предложения.\n' + 'Рассылка копий',
+    //   pageSubtitle:
+    //     'Контролируйте в единой таблице информацию по тарифам, условиям, ценам и допускам',
+    //   datePickerData: bookingDistributionPage,
+    //   toggle: isSendSuggestionCopy,
+    //   setToggle: setIsSendSuggestionCopy,
+    //   toggleNo: isSendSuggestionCopyIfNo,
+    //   setToggleNo: setIsSendSuggestionCopyIfNo,
+    //   time: timeSuggestion,
+    //   setTime: setTimeSuggestion,
+    //   period: suggestionCopyPeriod,
+    //   setPeriod: setSuggestionCopyPeriod,
+    //   periodValue: suggestionCopyPeriod.distribution,
+    // },
   ];
 
   useEffect(() => {

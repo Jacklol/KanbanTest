@@ -62,6 +62,7 @@ import { AddAdministratorPage } from './AddAdministratorPage';
 import { Distribution } from './DistributionPage';
 import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
+import { StatisticsExtractsPage } from './StatisticsExtractsPage';
 
 export const Router = () => (
   <StateProvider>
@@ -405,6 +406,15 @@ export const Router = () => (
           </RootRouter>
         }
       />
+      <Route
+        path={routes.notificationStatistics}
+        element={
+          <RootRouter>
+            <StatisticsExtractsPage />
+          </RootRouter>
+        }
+      />
+
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
@@ -417,8 +427,8 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
+      <Route path={routes.distribution} element={<Distribution />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
-      <Route path={routes.distribution} element={<Distribution/>}/>
     </Routes>
   </StateProvider>
 );
