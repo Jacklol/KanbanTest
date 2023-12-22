@@ -51,12 +51,14 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { AddAdministratorPage } from './AddAdministratorPage';
+import { ObjectPage } from './ObjectPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { BookingPage } from './BookingPage';
+import { AddCardPage } from './AddCardPage';
+import { FinancePage } from './FinancePage';
+import { AddAdministratorPage } from './AddAdministratorPage';
 import { Distribution } from './DistributionPage';
 import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
@@ -331,14 +333,6 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.addLoyalCard}
-        element={
-          <RootRouter>
-            <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
         path={routes.favourites}
         element={
           <RootRouter>
@@ -424,6 +418,8 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+      <Route path={`${routes.object}/:id`} element={<ObjectPage />} />
+      <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
@@ -432,3 +428,14 @@ export const Router = () => (
     </Routes>
   </StateProvider>
 );
+
+
+
+
+
+
+
+
+
+
+
