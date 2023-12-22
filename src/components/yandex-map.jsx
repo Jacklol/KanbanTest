@@ -36,10 +36,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   }, [window.screen.height]);
 
   const dispatch = useDispatch();
-  const cards = useSelector(cardsSelector)
+  const cards = useSelector(cardsSelector);
 
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0 }))
+    dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   useEffect(() => {
@@ -53,12 +53,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const handleNavigateLogin = () => {
     if (!auth) navigate('/login');
     else {
-      if (favouritesCards?.some(item => item.eventId === selectedCard.id)) dispatch(
-        deleteFavourites({id: selectedCard.id}),
-      );
-      else dispatch(
-        addFavourites({...selectedCard, eventId: selectedCard.id}),
-      );
+      if (favouritesCards?.some((item) => item?.eventId === selectedCard?.id))
+        dispatch(deleteFavourites({ id: selectedCard?.id }));
+      else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard?.id }));
     }
   };
 
@@ -121,28 +118,38 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 onClick={() => setSelectedCard(null)}
               >
                 <Icon
-                type={TypesIcon.CLOSE}
-                fill={'#fff'}
-                width={px(17)}
-                height={px(17)}
-                viewBox={'0 0 17 17'}
+                  type={TypesIcon.CLOSE}
+                  fill={'#fff'}
+                  width={px(17)}
+                  height={px(17)}
+                  viewBox={'0 0 17 17'}
                 />
               </RoundedButton>
               <Card
+                id={selectedCard?.id}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
                 addressTitle={selectedCard?.region}
                 address={selectedCard?.address}
                 image={selectedCard?.image}
-                className="w-full"
-                  outlined
+                className='w-full'
+                outlined
                 setShowPopup={SetShowPopup}
               />
-              <RoundedButton style={{
-                position: 'relative',
-                margin: 'auto',
-                marginTop: px(16),
-              }} bgColor={favouritesCards?.some(item => item.eventId === selectedCard.id) ? '#39CA1C' : 'white'} bgShadow onClick={handleNavigateLogin}>
+              <RoundedButton
+                style={{
+                  position: 'relative',
+                  margin: 'auto',
+                  marginTop: px(16),
+                }}
+                bgColor={
+                  favouritesCards?.some((item) => item?.eventId === selectedCard?.id)
+                    ? '#39CA1C'
+                    : 'white'
+                }
+                bgShadow
+                onClick={handleNavigateLogin}
+              >
                 <Icon
                   type={TypesIcon.STAR}
                   width={px(27.5)}

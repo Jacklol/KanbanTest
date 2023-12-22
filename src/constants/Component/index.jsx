@@ -148,7 +148,7 @@ export const notificationPageLinks = [
     width: px(24.324),
     height: px(26.848),
     viewBox: '0 0 24.324 26.848',
-    navigatePatch: '/distribution',
+    navigatePatch: '/notification/statistics',
   },
   {
     id: 4,
@@ -1254,6 +1254,14 @@ export const statisticDistributionPage = {
     'Текущий месяц',
     'Прошлый квартал',
   ],
+};
+
+export const statisticsExtractsPage = {
+  'Прошлая неделя': 'Прошл.нед.',
+  'Прошлый месяц': 'Прошл.мес.',
+  'Выбрать период': 'Выбрать период',
+  'Текущий месяц': 'Т.мес.',
+  'Прошлый квартал': 'Прошл.кв.',
 };
 
 export const distributionPageShortTitle = {

@@ -51,15 +51,18 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { AddAdministratorPage } from './AddAdministratorPage';
+import { ObjectPage } from './ObjectPage';
 import { DemandPage } from './DemandPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { BookingPage } from './BookingPage';
+import { AddCardPage } from './AddCardPage';
+import { FinancePage } from './FinancePage';
+import { AddAdministratorPage } from './AddAdministratorPage';
 import { Distribution } from './DistributionPage';
 import { TransferPage } from './TransferPage';
 import { RootRouter } from './RootRouter';
+import { StatisticsExtractsPage } from './StatisticsExtractsPage';
 
 export const Router = () => (
   <StateProvider>
@@ -266,14 +269,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.rulesAndConditions}
-        element={
-          <RootRouter>
-            <RulesAndConditionsPage />
-          </RootRouter>
-        }
-      />
+
       <Route
         path={routes.translationOffice}
         element={
@@ -327,14 +323,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <CardsTypesPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.addLoyalCard}
-        element={
-          <RootRouter>
-            <AddLoyalCardPage />
           </RootRouter>
         }
       />
@@ -410,7 +398,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-       <Route
+      <Route
         path={routes.transfer}
         element={
           <RootRouter>
@@ -418,17 +406,40 @@ export const Router = () => (
           </RootRouter>
         }
       />
+      <Route
+        path={routes.notificationStatistics}
+        element={
+          <RootRouter>
+            <StatisticsExtractsPage />
+          </RootRouter>
+        }
+      />
+
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
+      <Route path={`${routes.object}/:id`} element={<ObjectPage />} />
+      <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.distribution} element={<Distribution/>}/>
+      <Route path={routes.distribution} element={<Distribution />} />
+      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
   </StateProvider>
 );
+
+
+
+
+
+
+
+
+
+
+
