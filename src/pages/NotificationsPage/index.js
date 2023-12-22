@@ -2,18 +2,19 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
-import { addNotification, addNotificationEvent, getNotification } from '../../actions/notification';
-import { Banner, FooterSlider, Header, HeaderWithSearch } from '../../components';
+import { getNotification } from '../../actions/notification';
+import { Banner, FooterSlider, HeaderWithSearch, DateContainer } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px/index';
 import {
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
+  eventDateSelector,
   offersSelector,
 } from '../../selectors/notification';
 import user from '../../assets/images/jonnyDeph.jpg';
-import { getFormatDateHours } from '../../constants/Function';
+import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -23,7 +24,9 @@ export const NotificationsPage = () => {
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
   const eventName = useSelector(eventNameSelector);
+  const eventDate = useSelector(eventDateSelector);
   const offers = useSelector(offersSelector);
+  const [searchReq, setSearchReq] = useState('');
 
   const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
@@ -46,17 +49,13 @@ export const NotificationsPage = () => {
 
   useEffect(() => {
     dispatch(getNotification());
-    if (data?.length < 50) {
-      dispatch(addNotification());
-      dispatch(addNotificationEvent());
-    }
   }, []);
 
   useEffect(() => {
     if (id === 1) {
-      if (events?.length) {
-        eventId === 0 ? setData(notification) : setData(events?.[eventId]?.notifications);
-      }
+      eventId === 0
+        ? setData(notification)
+        : setData(events?.filter((ev) => ev?.eventName === eventId)[0].notifications);
     } else {
       setData(offers);
     }
@@ -73,9 +72,9 @@ export const NotificationsPage = () => {
         setShowFilter={setShowFilter}
         showSearch={showSearch}
         setShowSearch={setShowSearch}
-        // toggleLockClass={toggleLockClass}
         showAdd={showAdd}
         setShowAdd={setShowAdd}
+        setSearchReq={setSearchReq}
       />
       <main
         style={{
@@ -142,22 +141,25 @@ export const NotificationsPage = () => {
                   height: px(38),
                   paddingLeft: px(15),
                 }}
-                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
+                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointer'
               >
                 Все
               </div>
             </SwiperSlide>
-            {eventName?.map((item) => (
+            {eventName?.map((item, index) => (
               <SwiperSlide
                 key={item?.id}
                 style={{
                   width: px(153),
                   height: px(38),
-                  color: eventId === item?.id && '#FFFFFF',
-                  background: eventId === item?.id && '#000000',
+                  color: eventId === item ? '#FFFFFF' : '#000000',
+                  background: eventId === item ? '#000000' : '#FFFFFF',
                   borderRadius: px(50),
+                  cursor: 'pointer',
                 }}
-                onClick={() => handleChangeEventId(item?.id)}
+                onClick={() => {
+                  handleChangeEventId(item);
+                }}
               >
                 <div
                   style={{
@@ -168,9 +170,9 @@ export const NotificationsPage = () => {
                     height: px(38),
                     paddingLeft: px(15),
                   }}
-                  className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal'
+                  className='flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointers'
                 >
-                  {item?.name?.length > 8 ? `${item.name?.substring(0, 8)}...` : item?.name}
+                  {item?.length > 8 ? `${item.substring(0, 8)}...` : item}
                 </div>
               </SwiperSlide>
             ))}
@@ -178,72 +180,112 @@ export const NotificationsPage = () => {
         </div>
         <div
           style={{
-            gap: px(10),
+            position: 'relative',
           }}
-          className='flex flex-col'
         >
-          {!!data?.length ? (
-            data?.map((item) => (
-              <div
-                key={item?.id}
-                style={{
-                  paddingRight: px(15),
-                  paddingLeft: px(15),
-                }}
-                className='flex'
-              >
+          <div className={`relative flex flex-col gap-[10px]`}>
+            {!!data?.length ? (
+              eventDate.map((itemDate) => (
                 <div
                   style={{
-                    width: px(51),
-                    paddingTop: px(5),
-                    paddingBottom: px(14),
+                    position: 'relative',
                   }}
-                  className='flex flex-col justify-between'
                 >
-                  <div>
-                    <p
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                        color: item?.isRead ? '#000000' : '#FF0A0A',
-                      }}
-                    >
-                      {getFormatDateHours(item?.createdAt)}
-                    </p>
-                  </div>
-                  <img
-                    alt='avatar'
-                    style={{
-                      width: px(40),
-                      height: px(40),
-                      borderRadius: px(40),
-                    }}
-                    src={user}
-                  />
+                  {data
+                    ?.filter((item) =>
+                      item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                    )
+                    ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                    .length > 0 ? (
+                    <>
+                      <DateContainer itemDate={itemDate} />
+                      <div className={`relative flex flex-col gap-[10px]`}>
+                        {data
+                          ?.filter((item) =>
+                            item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                          )
+                          ?.filter(
+                            (item) => getFormatDate(item?.createdAt, true).trim() === itemDate,
+                          )
+                          ?.map((item) => (
+                            <div
+                              key={item?.id}
+                              style={{
+                                paddingRight: px(15),
+                                paddingLeft: px(15),
+                              }}
+                              className='flex'
+                            >
+                              <div
+                                style={{
+                                  width: px(51),
+                                  paddingTop: px(5),
+                                  paddingBottom: px(14),
+                                }}
+                                className='flex flex-col justify-between'
+                              >
+                                <div>
+                                  <p
+                                    style={{
+                                      fontSize: px(15),
+                                      lineHeight: px(20),
+                                      color: item?.isRead ? '#000000' : '#FF0A0A',
+                                    }}
+                                  >
+                                    {getFormatDateHours(item?.createdAt)}
+                                  </p>
+                                </div>
+                                <img
+                                  alt='avatar'
+                                  style={{
+                                    width: px(40),
+                                    height: px(40),
+                                    borderRadius: px(40),
+                                  }}
+                                  src={user}
+                                />
+                              </div>
+                              <div
+                                style={{
+                                  paddingLeft: px(10),
+                                }}
+                                className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                              >
+                                <p>{item?.content}</p>
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                        className='font-normal opacity-50 whitespace-pre-wrap text-center'
+                      >
+                        {`По вашему запросу ничего\nне найдено`}
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div
+              ))
+            ) : (
+              <div>
+                <p
                   style={{
-                    paddingLeft: px(10),
+                    fontSize: px(20),
+                    lineHeight: px(26),
                   }}
-                  className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                  className='font-normal opacity-50 whitespace-pre-wrap text-center'
                 >
-                  <p>{item?.content}</p>
-                </div>
+                  {`По вашему запросу ничего\nне найдено`}
+                </p>
               </div>
-            ))
-          ) : (
-            <div>
-              <p
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                className='font-normal opacity-50 whitespace-pre-wrap text-center'
-              >
-                {`По вашему запросу ничего\nне найдено`}
-              </p>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </main>
     </div>
