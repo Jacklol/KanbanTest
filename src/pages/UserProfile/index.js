@@ -11,6 +11,7 @@ import ad2Image from '../../assets/images/ad-2.png';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { getProfile } from '../../actions/profile';
 import { StateContext } from '../../components/state-provider';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -57,8 +58,14 @@ export const UserProfile = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    (show || showSearch)
+      ? disableBodyScroll(document.querySelector('body'))
+      : enableBodyScroll(document.querySelector('body'));
+  }, [show,showSearch]);
+
   return (
-    <div >
+    <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
@@ -68,7 +75,7 @@ export const UserProfile = () => {
       <main>
         <div
           onClick={handleShow}
-          className='  flex flex-col items-center  '
+          className='  flex flex-col items-center cursor-pointer '
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (

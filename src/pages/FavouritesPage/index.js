@@ -51,7 +51,7 @@ export const FavouritesPage = () => {
   return (
     <>
       <div className='home-add-popup-container' style={{ height: px(60) }}>
-        <div className='home-add-popup-container-overflow'>
+        <div className='home-add-popup-container-overflow' style={{ height: px(60) }}>
           <div className='home-add-popup-content'>
             <p
               className='absolute text-center w-full leading-[27px]'

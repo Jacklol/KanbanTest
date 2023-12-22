@@ -1,4 +1,3 @@
-import { Distribution } from '../../pages/DistributionPage';
 
 export const routes = {
   login: '/login',
@@ -53,10 +52,13 @@ export const routes = {
   cash:'/cash',
   about:'/about',
   notifications:'/notifications',
+  object:'/object',
   addAdministrator:'/add-administrator',
   feedback:'/feedback',
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
   demand:'/demand',
-  distribution:'/distribution'
+  distribution:'/distribution',
+  notificationStatistics: '/notification/statistics',
+  booking:'/booking',
 };

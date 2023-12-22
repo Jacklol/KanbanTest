@@ -1,10 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
+import { getData } from '../constants/Component';
 import { numberPx, px } from '../constants/Px';
 import Button from './button';
 import DraggableModal from './draggable-modal';
-import { getData } from '../constants/Component';
 import { StateContext } from './state-provider';
+import { saveEmptyFile } from '../constants/Function';
 
 export const DatePicker = ({
   show,
@@ -16,10 +17,18 @@ export const DatePicker = ({
   title,
   buttonTitle,
   singleItem,
+  isDocumentType,
+  isDatePeriod,
+  date,
+  id,
+  onClick,
+  changeDocumentType,
+  setDataPickerId,
 }) => {
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [type, setType] = useState('');
 
   useEffect(() => {
     const handleResize = () => {
@@ -28,6 +37,24 @@ export const DatePicker = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const handleClick = () => {
+    if (isDatePeriod) {
+      id === 1&&saveEmptyFile(type);
+      onClick(pickerValue, true);
+
+      id===1&&setShow(false);
+    } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
+      setType(pickerValue?.documentType);
+      setDataPickerId((prev) => prev + 1);
+    } else if (isDocumentType) {
+      saveEmptyFile(pickerValue?.documentType);
+      setShow(false);
+    } else {
+      setShow(false);
+    }
+
+  };
 
   return (
     <DraggableModal
@@ -114,15 +141,81 @@ export const DatePicker = ({
             );
           })}
         </Picker>
+        {isDocumentType && (
+          <div
+            style={{
+              gap: px(10),
+              marginTop: px(13),
+            }}
+            className='flex'
+          >
+            {['TXT (1C)', 'EXCEL', 'PDF'].map((item) => (
+              <div
+                style={{
+                  height: px(40),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className={`flex border-solid border-[1px] ${
+                  item === pickerValue?.documentType ? 'border-[#0A84FE]' : 'border-black'
+                } border-opacity-30 w-full items-center justify-center font-normal`}
+                onClick={() => {
+                  changeDocumentType(item);
+                }}
+                key={item}
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {isDatePeriod && (
+          <div
+            style={{
+              gap: px(10),
+              marginTop: px(13),
+            }}
+            className='flex'
+          >
+            {Array?.from({ length: 2 }, (_, index) => (
+              <div
+                style={{
+                  height: px(40),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className={`flex border-solid border-[1px] ${
+                  id === index ? 'border-[#0A84FE]' : 'border-black'
+                } border-opacity-30 w-full items-center justify-center font-normal`}
+                onClick={() => {
+                  onClick(pickerValue);
+                }}
+                key={index}
+              >
+                {index === id
+                  ? `${
+                      +pickerValue?.day < 10 ? '0' + pickerValue?.day : pickerValue?.day
+                    } ${pickerValue?.month?.substring(0, 3)?.toLowerCase()} ${pickerValue?.year}`
+                  : index === 0
+                  ? `${
+                      +date?.start?.day < 10 ? '0' + date?.start?.day : date?.start?.day
+                    } ${date?.start?.month?.substring(0, 3)?.toLowerCase()} ${date?.start?.year}`
+                  : `${
+                      +date?.end?.day < 10 ? date?.end?.day && '0' + date?.end?.day : date?.end?.day
+                    } ${date?.end?.month?.substring(0, 3)?.toLowerCase()} ${date?.end?.year}`}
+              </div>
+            ))}
+          </div>
+        )}
+
         {buttonTitle && (
           <Button
             className='border-solid border-[#dddddd] border-[1px] w-full'
-            marginTop={63}
+            marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              setShow(false);
-            }}
+            onClick={handleClick}
           >
             Применить
           </Button>
