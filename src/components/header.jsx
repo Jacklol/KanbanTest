@@ -1,41 +1,32 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { getProfile } from '../actions/profile';
+import { px } from '../constants/Px';
 import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
-import DraggableModal from './draggable-modal';
-import Search from './search';
-import { refresh } from '../actions/auth/thunks/refresh';
+import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { px } from '../constants/Px';
-import { profileSelector } from '../selectors/profile';
-import { getProfile } from '../actions/profile';
-
+import DraggableModal from './draggable-modal';
+import Search from './search';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, firstLetter }) => {
   const dispatch = useDispatch();
+  const { pathname, state } = useLocation();
   const navigate = useNavigate();
+
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
-
   const isBiometric = useSelector(isBiometricSelector);
-
   const isCode = useSelector(isCodeSelector);
-  
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-
-  useEffect(() => {
-    dispatch(refresh());
-  }, []);
 
   useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
   }, [profile?.id]);
-
-
 
   return (
     <header className='header'>
@@ -59,7 +50,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             </div>
           </li>
 
-          {!auth && <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>}
+          {!auth && (
+            <Link className='text-black' to='/'>
+              <p className='navbar__item-text whitespace-nowrap'>бронируй и играй</p>
+            </Link>
+          )}
           {auth && (
             <li className='navbar__item navbar-item'>
               <Link className='navbar-item__link' to='/'>
@@ -76,7 +71,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
             <li
               className='navbar__item navbar-item'
               onClick={() => {
-                navigate('/user-account');
+                navigate(
+                  pathname === '/user-account'
+                    ? `${state?.prevPath ? state?.prevPath : `/user-account`}`
+                    : '/user-account',
+                  {
+                    state: { prevPath: pathname },
+                  },
+                );
               }}
             >
               <div className='navbar-item__link'>

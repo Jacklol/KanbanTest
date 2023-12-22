@@ -34,6 +34,7 @@ import Slider from './slider';
 import RoundedButton from './rounded-button';
 import Footer from './footer';
 import { getFormatDate } from '../constants/Function';
+import Checkboxes from './checkboxes';
 
 export const SettingProfileComponent = ({ profile }) => {
   const navigate = useNavigate();
@@ -75,6 +76,19 @@ export const SettingProfileComponent = ({ profile }) => {
     viberLink: profile?.socials?.viberLink,
   });
 
+  const [checkboxes, setCheckboxes] = useState({
+    whatsupLinkVisible: profile?.socials?.whatsupLinkVisible,
+    telegramLinkVisible: profile?.socials?.telegramLinkVisible,
+    viberLinkVisible: profile?.socials?.viberLinkVisible,
+  });
+
+  const handleInputChange = (key, value) => {
+    setCheckboxes((prevInputs) => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+  };
+
   const onSubmitProfile = async () => {
     try {
       await dispatch(
@@ -100,10 +114,14 @@ export const SettingProfileComponent = ({ profile }) => {
       await dispatch(
         profileSocials({
           whatsappLink: inputNetwork?.whatsupLink,
+          whatsappLinkVisible: checkboxes?.whatsupLinkVisible,
           telegramLink: inputNetwork?.telegramLink,
+          telegramLinkVisible: checkboxes?.telegramLinkVisible,
           viberLink: inputNetwork?.viberLink,
+          viberLinkVisible: checkboxes?.viberLinkVisible,
         }),
       );
+
       await dispatch(
         addAchievement({
           club: inputSport?.club,
@@ -124,35 +142,30 @@ export const SettingProfileComponent = ({ profile }) => {
     navigate('/user-profile');
   };
 
-  const networkRedirect = (id, item) => {
-    const value =
-      id !== 2 && inputNetwork[item?.social] && inputNetwork[item?.social][0] === '+'
-        ? inputNetwork[item?.social]?.split('')?.slice(1)?.join('')
-        : inputNetwork[item?.social];
-
-    return id === 1
-      ? `https://api.whatsapp.com/send/?phone=${value}&text&type=phone_number&app_absent=0`
-      : id === 2
-      ? `https://t.me/${value}`
-      : id === 3 && `https://msng.link/o?${value}=vi`;
-  };
-
   return (
-    <div className='h-[100vh]'>
+    <>
       <div
-        className='w-full flex flex-column justify-center '
+        className='w-full '
         style={{
           height: px(60),
-          paddingLeft: px(15),
         }}
       >
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(19.76)}
+        <div
+          className=' cursor-pointer flex flex-column justify-center'
+          style={{
+            height: px(60),
+            width: px(60),
+            paddingLeft: px(15),
+          }}
           onClick={handleNavigateBack}
-        />
+        >
+          <Icon
+            type={TypesIcon.COLORBACK}
+            viewBox='0 0 11.6 19.76'
+            width={px(11.6)}
+            height={px(19.76)}
+          />
+        </div>
       </div>
       <main
         style={{
@@ -456,24 +469,7 @@ export const SettingProfileComponent = ({ profile }) => {
                 gap: px(53),
               }}
             >
-              {settingsProfile.map((item) => {
-                return (
-                  <Link
-                    key={item?.id}
-                    to={networkRedirect(item?.id, item)}
-                    className={`${
-                      inputNetwork[item] != ''
-                        ? 'bg-[#0a84fe]'
-                        : 'bg-white border-solid border-[1px] border-[#000]'
-                    }`}
-                    style={{
-                      width: px(17),
-                      height: px(17),
-                      marginLeft: px(10),
-                    }}
-                  />
-                );
-              })}
+              <Checkboxes handleInputChange={handleInputChange} checkboxes={checkboxes} />
             </div>
           </div>
         </div>
@@ -500,7 +496,7 @@ export const SettingProfileComponent = ({ profile }) => {
           <Footer />
         </div>
       </main>
-    </div>
+    </>
   );
 };
 

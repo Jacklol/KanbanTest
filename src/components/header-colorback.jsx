@@ -5,7 +5,7 @@ import { TypesIcon } from '../types/TypesIcon';
 
 export const HeaderColorBack = ({onClick}) => {
   return (
-    <div style={{padding:`${px(20)} ${px(0)} ${px(20)} ${px(15)}`}} onClick={onClick}>
+    <div className='cursor-pointer' style={{padding:`${px(20)} ${px(0)} ${px(20)} ${px(15)}`}} onClick={onClick}>
       <Icon
         type={TypesIcon.COLORBACK}
         viewBox='0 0 11.6 19.76'

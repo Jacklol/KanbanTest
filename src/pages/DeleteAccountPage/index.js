@@ -4,6 +4,7 @@ import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
 import { deleteProfile } from '../../actions/profile';
+import { deleteEvent } from '../../actions/event';
 
 export const DeleteAccountPage = () => {
   const dispatch = useDispatch();
@@ -11,18 +12,18 @@ export const DeleteAccountPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [futureDate, setFutureDate] = useState(new Date());
 
+  const handleClose = () => {
+    setShowAlert(false);
+  };
   const handleOpen = () => {
     setShowAlert(true);
   };
 
-  const handleClose = () => {
-    setShowAlert(!showAlert);
-  };
-
   const Submit = async () => {
     try {
-      await dispatch(deleteProfile());
-      navigate('/');
+      dispatch(deleteEvent({id: 5}));
+      handleClose()
+      // navigate('/');
     } catch (error) {}
   };
 
@@ -48,7 +49,7 @@ export const DeleteAccountPage = () => {
 
       <Button style={{
         padding: `0 ${px(17)}`,
-      }} className='focus:outline-none focus:shadow-outline w-full ' bgColor={'#fd0303'} height={60} marginTop={36}  borderRadius={0}>
+      }} onClick={handleOpen} className='focus:outline-none focus:shadow-outline w-full ' bgColor={'#fd0303'} height={60} marginTop={36}  borderRadius={0}>
         Удалить
       </Button>
 
@@ -56,7 +57,7 @@ export const DeleteAccountPage = () => {
         <CustomAlert
           onClickButtonSubmit={Submit}
           onClickButtonClose={handleClose}
-          title={`Ваша страница удалена.Вы можете отменить операцию до: ${futureDate.toLocaleString(
+          title={`Ваша страница будет удалена.Вы можете отменить операцию до: ${futureDate.toLocaleString(
             'ru',
             { hour: 'numeric', minute: 'numeric' },
           )} ${futureDate.toLocaleString('ru', {

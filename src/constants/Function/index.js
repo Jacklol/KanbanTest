@@ -20,10 +20,40 @@ const isMonth = userCardMonthDate[month-1]
     }
 
     else{
-      return` ${day}.${month}.${year}`;
+      return`${day}.${month}.${year}`;
     }
-
   } else {
     return;
   }
+};
+
+export const getFormatDateHours = (dateStr) => {
+  const date = new Date(dateStr);
+
+  const hours = date?.getHours()?.toString()?.padStart(2, '0');
+  const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
+
+  return `${hours}:${minutes}`;
+};
+
+export const getFormatDateDayMonthYear = () => {
+  const date = new Date();
+  const day = date?.getDate()?.toString()?.padStart(2, '0');
+  const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
+  const year = date?.getFullYear()?.toString();
+
+  return ` ${day}.${month}.${year}`;
+};
+
+
+export const  getMinutesString = (minutes) => {
+  const lastDigit = minutes % 10;
+  if (lastDigit === 1 && minutes !== 11) {
+    return 'минуту';
+  } else if ([2, 3, 4].includes(lastDigit) && ![12, 13, 14].includes(minutes)) {
+    return 'минуты';
+  } else {
+    return 'минут';
+  }
+
 };

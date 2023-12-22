@@ -46,9 +46,15 @@ export const ProfilePage = () => {
 
   const PROFILE = [
     { id: 1, name: profile?.name, iconName: '' },
-    /*     { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-    { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-    { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' }, */
+    //   { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+    // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+    // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
   ];
 
   const onClickButtonSubmit = async () => {
@@ -80,9 +86,8 @@ export const ProfilePage = () => {
 
       <main>
         <div
-          className='h-screen'
           style={{
-            padding: `${px(10)} ${px(15)} ${px(33)} ${px(15)}`,
+            padding: `${px(10)} ${px(15)} ${px(80)} ${px(15)}`,
           }}
         >
           {PROFILE.map((item) => (
@@ -159,7 +164,8 @@ export const ProfilePage = () => {
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
-                paddingTop: px(20),
+                marginTop: px(20),
+
               }}
               className='font-normal  text-[#0A84FE]'
             >

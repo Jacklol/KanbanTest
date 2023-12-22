@@ -31,16 +31,17 @@ export const SettingProfileInfo = ({
       }}
       className='flex flex-col '
     >
-      <div className='min-w-full'>
+      <div className='min-w-full '>
         {valuesEntries.map(([key, value], index) => {
           return (
             <div
               onClick={
-                onClick
+                navigateChangeEmail && index === 3 ? navigateChangeEmail:
+                (onClick
                   ? () => {
                       onClick(index);
                     }
-                  : () => {}
+                  : () => {})
               }
               key={key}
             >
@@ -48,7 +49,6 @@ export const SettingProfileInfo = ({
                 isBorder={isBorder}
                 phoneInput={key === 'phone'}
                 title={titles ? titles[index] : null}
-                navigate={navigateChangeEmail && index === 3 ? navigateChangeEmail : null}
                 isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
                 placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
                 value={

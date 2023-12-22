@@ -5,6 +5,7 @@ import Button from './button';
 
 export const CustomAlert = ({
   title,
+  children,
   onClickButtonSubmit,
   onClickButtonClose,
   buttonLeftText,
@@ -42,7 +43,7 @@ export const CustomAlert = ({
                 {title}
               </p>
             )}
-
+            {children}
           <div className='flex flex-row'>
             {buttonLeftText && (
 

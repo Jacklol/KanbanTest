@@ -74,9 +74,9 @@ export const AddCodePage = () => {
           paddingBottom: `${px(23.5)}`,
         }}
       >
-        {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot key={index} isChangeCode error={false} code={code} index={index} />;
-        })}
+        {Array?.from({ length: 4 }, (_, index) => (
+          <FaceIdDot key={index} code={code} index={index} />
+        ))}
       </div>
       <div className='flex justify-center'>
         <div
@@ -92,7 +92,7 @@ export const AddCodePage = () => {
           {changeCodePageConstant.map((item) =>
             10 > item.id && item.id !== '0' ? (
               <div
-                className='font-normal flex flex-row justify-stretch '
+                className='font-normal flex flex-row justify-stretch cursor-pointer'
                 style={{
                   fontSize: `${px(42)}`,
                   lineHeight: `${px(55)}`,
@@ -142,6 +142,7 @@ export const AddCodePage = () => {
                       viewBox='0 0 34.876 23.251'
                       width={px(34.876)}
                       height={px(23.251)}
+                      className='cursor-pointer'
                       onClick={() => {
                         setCode(code.slice(0, -1));
                       }}
@@ -155,6 +156,7 @@ export const AddCodePage = () => {
                       lineHeight: `${px(55)}`,
                       fontWeight: 400,
                     }}
+                    className='cursor-pointer'
                     onClick={() => {
                       item?.id === '0' && handleChangeCode(item?.value);
                     }}

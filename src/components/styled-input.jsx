@@ -94,12 +94,10 @@ export const StyledInput = ({
 
       {phoneInput ? (
         <InputMask
-          mask={
-            value === '+7' || country !== 'Беларусь' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'
-          }
+          mask={value[1] === '7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
           className={`focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } placeholder:text-black  min-w-full`}
+          } placeholder:text-black  min-w-full `}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,

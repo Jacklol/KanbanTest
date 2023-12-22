@@ -109,12 +109,21 @@ import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-bord
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
 import { ReactComponent as closeRed } from './icons/close-red.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
+import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as adminControl } from './icons/admin-control.svg';
+import { ReactComponent as unlock } from './icons/unlock.svg';
+import { ReactComponent as trash } from './icons/trash.svg';
+import { ReactComponent as locker } from './icons/locker.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
 
 import { ReactComponent as info } from './icons/info.svg';
+import { ReactComponent as confirm } from './icons/confirm.svg';
+import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as phone } from './icons/phone.svg';
+import { ReactComponent as resize } from './icons/resize.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -225,11 +234,20 @@ const sprite = {
   [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
   [TypesIcon.CLOSERED]:closeRed,
   [TypesIcon.DOCUMENTFINANCE]:documentFinance,
+  [TypesIcon.ADMINLIST]:adminList,
+  [TypesIcon.ADMINCONTROL]:adminControl,
+  [TypesIcon.UNLOCK]:unlock,
+  [TypesIcon.TRASH]:trash,
+  [TypesIcon.LOCKER]:locker,
   [TypesIcon.PLUSFORBUTTON]:plusForButton,
   [TypesIcon.MINUSFORBUTTON]:minusForButton,
   [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
   [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
   [TypesIcon.INFO]:info,
+  [TypesIcon.CONFIRM]:confirm,
+  [TypesIcon.FIRST]:first,
+  [TypesIcon.PHONE]:phone,
+  [TypesIcon.RESIZE]:resize,
 };
 
 export const Icon = (props) => {

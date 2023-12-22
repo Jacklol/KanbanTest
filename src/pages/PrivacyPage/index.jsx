@@ -33,7 +33,7 @@ export const PrivacyPage = () => {
           />
         </div>
 
-        <div className='bg-white h-screen' style={{
+        <div className='bg-white' style={{
           padding: `${px(20)} ${px(12)} ${px(0)} ${px(15)}`,
         }}>
           <h1 className='text-start font-light' style={{

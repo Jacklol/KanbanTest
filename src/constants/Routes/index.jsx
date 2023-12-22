@@ -1,3 +1,5 @@
+import { Distribution } from '../../pages/DistributionPage';
+
 export const routes = {
   login: '/login',
   privacy: '/privacy',
@@ -45,14 +47,17 @@ export const routes = {
   cardTypes:'card-types',
   presentCard:'present-card',
   addLoyalCard:'/add-loyal-card',
+  transfer: '/transfer',
   favourites:'/favourites',
   statistic:'/statistic',
   cash:'/cash',
   about:'/about',
   notifications:'/notifications',
+  addAdministrator:'/add-administrator',
   feedback:'/feedback',
   objectCreateFeedback:'/object-create-feedback',
   objectFeedback:'/object-feedback',
   demand:'/demand',
-  objectDescription:'/object-description'
+  objectDescription:'/object-description',
+  distribution:'/distribution'
 };

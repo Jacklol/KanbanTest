@@ -5,6 +5,8 @@ import { px } from '../../constants/Px';
 import { useDispatch, useSelector } from 'react-redux';
 import { feedbackSelector } from '../../selectors/event-review';
 import { getObjectFeedback } from '../../actions/event-review';
+import { feedbackComponentCriterion } from '../../constants/Component';
+import FeedbackStar from '../../components/feedback-star';
 
 export const ObjectFeedbackPage = () => {
   const { pathname } = useLocation();
@@ -13,12 +15,14 @@ export const ObjectFeedbackPage = () => {
   const [seeAllFeedback, setSeeAllFeedback] = useState(false);
   const data = useSelector(feedbackSelector);
   useEffect(() => {
-    dispatch(getObjectFeedback({ id: 13 }));
+    dispatch(getObjectFeedback({ id: 14 }));
   }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const arr = [1, 2, 3, 4, 5];
 
   return (
     <Main
@@ -31,7 +35,26 @@ export const ObjectFeedbackPage = () => {
       withUserId
       withBanner
     >
-      <div style={{ marginTop: px(19) }}>
+      <div className='flex flex-column ' style={{ gap: px(10), marginTop: px(36) }}>
+        {feedbackComponentCriterion.map((item) => (
+          <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
+            <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+              {item.title}
+            </p>
+            <div className='flex flex-row justify-center items-center' style={{ gap: px(10) }}>
+              {arr.map((e) => (
+                <FeedbackStar
+                  starId={e}
+                  objectKey={item.objectKey}
+                  objectFeedback
+                  feedbackEstimate={data}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: px(20) }}>
         {seeAllFeedback
           ? data?.map((item) => {
               if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
@@ -43,7 +66,7 @@ export const ObjectFeedbackPage = () => {
         {data?.length > 1 && !seeAllFeedback && (
           <Button
             className='border-solid border-black border-[1px] m-auto '
-            marginTop={20}
+            marginTop={12}
             fontSize={20}
             lineHeight={26}
             bgColor={'transparent'}
