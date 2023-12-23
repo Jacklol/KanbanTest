@@ -1,23 +1,35 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getProfile } from '../../actions/profile';
 
+import { addEvent } from '../../actions/event';
+import { getProfile } from '../../actions/profile';
 import { Button, Input, Main } from '../../components';
+import { PhoneInput } from '../../components/phoneInput';
+import { regexPhone } from '../../constants/Component';
 import { profileSelector } from '../../selectors/profile';
-import PhoneInput from '../../components/phoneInput';
-import { addEvent } from './../../actions/event';
 
 export const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
 
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [isValidPhone, setIsValidPhone] = useState(true);
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const onSubmit = async event_ => {
+    event_.preventDefault();
     try {
       await dispatch(addEvent({ name }));
-    } catch (error) {}
+    } catch {
+      console.log('RegistrationObjectPage');
+    }
+  };
+
+  const handleChangePhone = e => {
+    const input = e.target.value.replaceAll(/\D/g, '');
+    setIsValidPhone(regexPhone.test(input));
+
+    setPhone(e.target.value);
   };
 
   useEffect(() => {
@@ -27,21 +39,27 @@ export const RegistrationObjectPage = () => {
   }, [profile?.id]);
 
   return (
-    <Main light registration title='Регистрация' navigatePatch='/'>
+    <Main light registration title="Регистрация" navigatePatch="/">
       <form onSubmit={onSubmit}>
-        <div className='reg'>
+        <div className="reg">
           <Input
-            placeholder='Введите название'
-            onChange={(e) => setName(e.target.value)}
+            placeholder="Введите название"
+            onChange={event => setName(event.target.value)}
             value={name}
           />
         </div>
-        <PhoneInput phone={'+375292222273'} disabled />
+
+        <PhoneInput
+          error={!isValidPhone}
+          setPhone={setPhone}
+          handleChangePhone={event => handleChangePhone(event)}
+          phone={phone}
+        />
 
         <Button
-          type='submit'
+          type="submit"
           disabled={!name}
-          className='border-solid border-[#dddddd] border-[1px] w-full'
+          className="w-full border-[1px] border-solid border-[#dddddd]"
           height={60}
           borderRadius={0}
           marginBottom={75}
