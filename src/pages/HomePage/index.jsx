@@ -280,7 +280,7 @@ export const HomePage = () => {
           </section>
           <section className='home__ad home__ad--2'>
             <div className='container '>
-              <Link to='https://https://yudginstudio.by'>
+              <Link to='https://https://yudginstudio.by' target="_blank">
                 <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
               </Link>
             </div>
@@ -387,7 +387,7 @@ export const HomePage = () => {
             <div className='home__ad-container-overflow'>
               <div className='home__ad home__ad--5'>
                 <div className='container'>
-                  <Link to='https://yudginstudio.by'>
+                  <Link to='https://yudginstudio.by' target="_blank">
                     <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
                   </Link>
                 </div>
