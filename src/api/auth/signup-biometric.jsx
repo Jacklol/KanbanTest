@@ -8,6 +8,7 @@ export const signupBiometric = async (data) => {
       'content-type': 'application/cbor',
       Accept: 'application/cbor',
     },
+    responseType: 'arraybuffer',
     data,
   });  
   return response;
