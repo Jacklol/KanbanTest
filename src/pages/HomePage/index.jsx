@@ -89,9 +89,9 @@ export const HomePage = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = document.documentElement.scrollTop;
-      if (scrollTop > prevScrollTop.current) {
+      if (scrollTop > prevScrollTop.current + 3) {
         setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
+      } else if (scrollTop < prevScrollTop.current - 1) {
         setScrollActive(true);
       }
       prevScrollTop.current = scrollTop;
