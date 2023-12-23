@@ -25,11 +25,11 @@ export const RegistrationObjectPage = () => {
     }
   };
 
-  const handleChangePhone = e => {
-    const input = e.target.value.replaceAll(/\D/g, '');
+  const handleChangePhone = event => {
+    const input = event.target.value.replaceAll(/\D/g, '');
     setIsValidPhone(regexPhone.test(input));
 
-    setPhone(e.target.value);
+    setPhone(event.target.value);
   };
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export const RegistrationObjectPage = () => {
         </div>
 
         <PhoneInput
-          error={!isValidPhone}
+          error={!isValidPhone || phone.length < 5}
           setPhone={setPhone}
           handleChangePhone={event => handleChangePhone(event)}
           phone={phone}
