@@ -34,7 +34,6 @@ export const StyledInput = ({
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
-
   return (
     <div
       className={` flex flex-column min-w-full ${
@@ -96,7 +95,8 @@ export const StyledInput = ({
       {phoneInput ? (
         <InputMask
           mask={
-            value === '+7' || country !== 'Беларусь' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'
+          country ? (country !== 'Беларусь'?'+7 (999) 999-99-99' : '+375 (99) 999-99-99')
+            :(value[1] === '7'? '+7 (999) 999-99-99' : '+375 (99) 999-99-99')
           }
           className={`focus:outline-0 font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
