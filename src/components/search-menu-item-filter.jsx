@@ -47,7 +47,7 @@ export const SearchMenuItemFilter = ({
       currentLon: position ? position?.longitude : 0,
     },
   });
-  console.log(position);
+
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
@@ -186,7 +186,10 @@ export const SearchMenuItemFilter = ({
               marginTop={0}
               borderRadius={0}
               height={60}
-              onClick={() => setResultsListOpen(true)}
+              onClick={() => {
+                setResultsListOpen(true);
+                handleNavigate();
+              }}
               disabled={!isFiltersSelected}
             >
               Применить
