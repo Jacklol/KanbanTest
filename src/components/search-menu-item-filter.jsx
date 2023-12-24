@@ -47,7 +47,7 @@ export const SearchMenuItemFilter = ({
       currentLon: position ? position?.longitude : 0,
     },
   });
-  console.log(position);
+
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);

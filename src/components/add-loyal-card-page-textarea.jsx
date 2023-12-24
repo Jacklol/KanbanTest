@@ -3,7 +3,7 @@ import { px } from '../constants/Px';
 
 export const AddLoyalCardPageTextarea = () => {
   return (
-    <textarea placeholder='Вставьте текст или напишите... ' className=' focus:outline-none resize-none border-solid border-black border-b-[0px] border-opacity-30 border-[1px] w-full' style={{
+    <textarea placeholder='Вставьте текст или напишите... ' className=' focus:outline-none outline-none resize-none border-solid border-black border-b-[0px] border-opacity-30 border-[1px] w-full' style={{
       height:px(140),
       marginTop:px(2),
       marginBottom:px(-22),

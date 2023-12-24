@@ -28,7 +28,7 @@ export const ObjectDescriptionTextarea = ({objectStyles,value,setValue,objectKey
           onChange={(e)=>setValue(objectKey,e.target.value)}
           onKeyDown={objectStyles.objectName && handleKeyDown}
           placeholder={objectStyles.placeholder}
-          className={`focus:outline-none w-full ${objectStyles.textareaLight?'font-light':'font-normal'}  placeholder:text-[rgb(0,0,0,0.5)] resize-none`}
+          className={`focus:outline-none outline-none w-full ${objectStyles.textareaLight?'font-light':'font-normal'}  placeholder:text-[rgb(0,0,0,0.5)] resize-none`}
           style={{ height: px(objectStyles.textareaHeight), fontSize: px(20), lineHeight: px(26) }}
         />
       </div>
