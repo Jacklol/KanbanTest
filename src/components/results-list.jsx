@@ -1,9 +1,10 @@
 import React, { useContext } from 'react';
+
+import { px } from '../constants/Px';
 import { ResultsListItem } from './results-list-item';
-import RoundedReturn from './rounded-return';
+import { RoundedReturn } from './rounded-return';
 import SearchInputResultsNoItem from './search-input-results-no-item';
 import { StateContext } from './state-provider';
-import { px } from '../constants/Px';
 
 export const ResultsList = ({
   /* resultsListItems, */
@@ -18,7 +19,7 @@ export const ResultsList = ({
   return (
     <div className="results-list-container-overflow">
       <div className="results-list-container">
-        <div className="close-popup-line" onClick={() => setResultsListOpen(false)}>
+        <div className="close-popup-line" onClick={() => setResultsListOpen(false)} aria-hidden>
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="4" viewBox="0 0 30 4">
             <line
               id="Линия_141"
@@ -29,20 +30,18 @@ export const ResultsList = ({
               stroke="#000"
               strokeWidth="4"
               opacity="0.298"
-            ></line>
+            />
           </svg>
         </div>
         <div className="results-list-content">
           {resultsListItems?.length === 0 ? (
             <SearchInputResultsNoItem />
           ) : (
-            resultsListItems?.map((resultsListItem, key) => {
-              return (
-                <div key={key} style={{marginBottom: px(17)}}>
-                  <ResultsListItem resultsListItem={resultsListItem} />
-                </div>
-              );
-            })
+            resultsListItems?.map(resultsListItem => (
+              <div key={`result-${resultsListItem.id}`} style={{ marginBottom: px(17) }}>
+                <ResultsListItem resultsListItem={resultsListItem} />
+              </div>
+            ))
           )}
           <RoundedReturn setSearchInputOpen={setResultsListOpen} />
         </div>
