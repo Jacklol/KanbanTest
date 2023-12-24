@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import { Button, CustomAlert, Input, Main } from '../../components';
-import Checkbox from '../../components/checkbox';
-import PhoneInput from '../../components/phoneInput';
+import { Checkbox } from '../../components/checkbox';
+import { PhoneInput } from '../../components/phoneInput';
 import { regexPhone } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
@@ -18,77 +19,91 @@ export const RegistrationPage = () => {
   const [code, setCode] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [isCode, setIsCode] = useState(false);
-  const [isValidCode, setIsValidCode] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
   const [time, setTime] = useState(0);
 
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
 
-  const handleChangePhone = (e) => {
-    let input = e.target.value.replace(/\D/g, '');
+  const handleChangePhone = event => {
+    const input = event.target.value.replaceAll(/\D/g, '');
     setIsValidPhone(regexPhone.test(input));
 
-    setPhone(e.target.value);
+    setPhone(event.target.value);
   };
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  // eslint-disable-next-line sonarjs/cognitive-complexity
+  const onSubmit = async event => {
+    event.preventDefault();
     try {
-      if (!isCode) {
-        const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, '')}`, name }));
-        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
-
-        if (payload?.statusCode === 403) {
-          const { payload } = await dispatch(
-            signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, '')}` }),
-          );
-          payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
-          payload?.status === 201 && setIsCode(true);
-        } else {
-          payload?.status === 201 && setIsCode(true);
-        }
-      } else {
-        const { payload } = await dispatch(verify({ phone: `+${phone.replace(/\D/g, '')}`, code }));
-
-        payload?.status === 201 && setShowAlert(true);
-      }
-    } catch (error) {}
-  };
-
-  const handleReSend = async (e) => {
-    e.preventDefault();
-    try {
-      const { payload } = await dispatch(signUp({ phone: `+${phone.replace(/\D/g, '')}`, name }));
-      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
-
-      if (payload?.statusCode === 403) {
+      if (isCode) {
         const { payload } = await dispatch(
-          signUpCodeRefresh({ phone: `+${phone.replace(/\D/g, '')}` }),
+          verify({ phone: `+${phone.replaceAll(/\D/g, '')}`, code }),
         );
-        payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`);
+      } else {
+        const { payload } = await dispatch(
+          signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name }),
+        );
+        if (payload?.data?.verificationCode) {
+          alert(`Ваш код ${payload?.data?.verificationCode}`);
+        }
+        if (payload?.statusCode === 403) {
+          const response = await dispatch(
+            signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
+          );
+          if (response?.payload?.status === 201) {
+            setIsCode(true);
+          }
+          if (payload?.data?.verificationCode) {
+            alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
+          }
+        } else if (payload?.status === 201) {
+          setIsCode(true);
+        }
       }
-    } catch (error) {}
+    } catch {
+      console.log('error signUp');
+    }
   };
 
-  const handleChangeCode = (e) => {
-    let valid = e.target.value?.length === 4;
-    setIsValidCode(valid);
-    setCode(e.target.value);
+  const handleReSend = async event => {
+    event.preventDefault();
+    try {
+      const { payload } = await dispatch(
+        signUp({ phone: `+${phone.replaceAll(/\D/g, '')}`, name }),
+      );
+      if (payload?.data?.verificationCode) {
+        alert(`Ваш код ${payload?.data?.verificationCode}`);
+      }
+      if (payload?.statusCode === 403) {
+        const response = await dispatch(
+          signUpCodeRefresh({ phone: `+${phone.replaceAll(/\D/g, '')}` }),
+        );
+        if (response?.payload?.data?.verificationCode) {
+          alert(`Ваш код ${response?.payload?.data?.verificationCode}`);
+        }
+      }
+    } catch {
+      console.log('error signUp');
+    }
+  };
+
+  const formattedSeconds = seconds > 10 ? seconds : `0${seconds}`;
+
+  const handleChangeCode = event => {
+    const newValue = event.target.value.replaceAll(/\D/g, ''); // удаляем все, кроме цифр
+    if (newValue.length <= 4) {
+      setCode(newValue);
+    }
   };
 
   const navigateSms = () => {
     navigate('/sms');
   };
 
-  const onClickButtonSubmit = () => {
-    setShowAlert(false);
-    navigate('/settings-profile');
-  };
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setTime((prevTime) => prevTime - 1);
+      setTime(previousTime => previousTime - 1);
     }, 1000);
 
     if (time === 0) {
@@ -103,21 +118,27 @@ export const RegistrationPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    showAlert
-      ? document.body.classList.add('overflow-hidden')
-      : document.body.classList.remove('overflow-hidden');
+    const overflowClass = 'overflow-hidden';
 
-    return () => document.body.classList.remove('overflow-hidden');
+    if (showAlert) {
+      document.body.classList.add(overflowClass);
+    } else {
+      document.body.classList.remove(overflowClass);
+    }
+
+    return () => {
+      document.body.classList.remove(overflowClass);
+    };
   }, [showAlert]);
 
   return (
-    <Main light registration title='Регистрация' navigatePatch='/'>
+    <Main light registration title="Регистрация" navigatePatch="/">
       <form onSubmit={onSubmit}>
         {!isCode && (
-          <div className='reg'>
+          <div className="reg">
             <Input
-              placeholder='Введите имя'
-              onChange={(e) => setName(e.target.value)}
+              placeholder="Введите имя"
+              onChange={event => setName(event.target.value)}
               value={name}
             />
           </div>
@@ -125,20 +146,24 @@ export const RegistrationPage = () => {
         <PhoneInput
           error={!isValidPhone}
           setPhone={setPhone}
-          handleChangePhone={(e) => handleChangePhone(e)}
+          handleChangePhone={event => handleChangePhone(event)}
           phone={phone}
           disabled={isCode}
         />
         {isCode && (
-          <div className='number'>
+          <div className="number">
             <Input
-              type='text'
-              inputmode='numeric'
-              autocomplete='one-time-code'
-              placeholder='Ввести код…'
+              style={{
+                borderRadius: px(0),
+                margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
+              }}
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="Ввести код…"
               onChange={handleChangeCode}
               value={code}
-              pattern='\d{4}'
+              pattern="\d{4}"
               required
             />
           </div>
@@ -152,21 +177,21 @@ export const RegistrationPage = () => {
           >
             <Checkbox
               checkboxRegistrationPage
-              onChange={(e) => setIsChecked(e.target.checked)}
+              onChange={event => setIsChecked(event.target.checked)}
               checked={isChecked}
               isChecked={isChecked}
-              link='Согласие  на обработку данных'
+              link="Согласие  на обработку данных"
             />
           </div>
         )}
         <Button
-          type='submit'
+          type="submit"
           disabled={
-            !isCode
-              ? !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
-              : !code || !isValidCode
+            isCode
+              ? code?.length < 4
+              : !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
           }
-          className='border-solid border-[#dddddd] border-[1px] w-full'
+          className="w-full border-[1px] border-solid border-[#dddddd]"
           height={60}
           borderRadius={0}
           marginBottom={89}
@@ -175,61 +200,57 @@ export const RegistrationPage = () => {
         </Button>
         {isCode &&
           (time > 0 ? (
-            <div className='flex justify-between item-center'>
+            <div className="item-center flex justify-between">
               <p
                 style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
+                  fontSize: `${px(15)}`,
+                  lineHeight: `${px(20)}`,
                 }}
-              >{` ${minutes}:${seconds < 10 ? '0' + `${seconds}` : seconds}`}</p>
+              >{` ${minutes}:${formattedSeconds}`}</p>
               <div
-                className='text-[#ff0a0a] font-normal'
+                className="font-normal text-[#ff0a0a]"
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                 }}
                 onClick={navigateSms}
+                onKeyDown={navigateSms}
               >
                 Не приходит SMS
               </div>
             </div>
           ) : (
-            <div className='flex justify-between'>
-
+            <div className="flex justify-between">
               <div
-                className='text-[#0a84fe] font-normal'
+                className="font-normal text-[#0a84fe]"
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
                 }}
-                onClick={(e) => {
-                  handleReSend(e);
+                onClick={event => {
+                  handleReSend(event);
+                  setTime(120);
+                }}
+                onKeyDown={event => {
+                  handleReSend(event);
                   setTime(120);
                 }}
               >
                 Отправить повторно
               </div>
               <div
-                className='text-[#ff0a0a]  font-normal'
+                className="font-normal  text-[#ff0a0a]"
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
                 }}
                 onClick={navigateSms}
+                onKeyDown={navigateSms}
               >
                 Не приходит SMS
               </div>
             </div>
           ))}
-
-        {showAlert && (
-          <CustomAlert
-            onClickButtonSubmit={onClickButtonSubmit}
-            single
-            title={'Регистрация прошла успешно.'}
-            buttonRightText={'Ок'}
-          />
-        )}
       </form>
     </Main>
   );
