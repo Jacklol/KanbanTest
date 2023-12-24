@@ -42,7 +42,7 @@ export const StatisticsExtractsPage = () => {
     },
   });
 
-  console.log(date, 'date');
+
   const [startDate, setStartDate] = useState({
     day: `${currentDay}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',

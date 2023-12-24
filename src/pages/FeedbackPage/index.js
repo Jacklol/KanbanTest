@@ -34,7 +34,7 @@ export const FeedbackPage = () => {
         ))}
       </div>
       <textarea
-        className='border-solid border-[1px] border-black border-opacity-30 w-full resize-none font-normal placeholder:text-black placeholder:opacity-50'
+        className='outline-none border-solid border-[1px] border-black border-opacity-30 w-full resize-none font-normal placeholder:text-black placeholder:opacity-50'
         style={{
           height: px(151),
           fontSize: px(20),
