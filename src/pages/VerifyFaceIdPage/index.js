@@ -1,13 +1,14 @@
-import { Icon } from '@/components/Icon';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authCodeDelete } from '../../actions/auth';
-import { signupBiometric } from '../../api/auth';
+
+import { authCodeDelete, signupBiometric } from '../../actions/auth';
 import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
+import { Icon } from '../../components/Icon';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
+
 const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
@@ -20,46 +21,56 @@ export const VerifyFaceIdPage = () => {
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
-    if (!deleteCode) {
-      navigate(`/${patch}`);
-    } else {
+    if (deleteCode) {
       try {
         dispatch(authCodeDelete());
-      } catch (error) {}
+      } catch {
+        console.log('error authCodeDelete');
+      }
+    } else {
+      navigate(`/${patch}`);
     }
   };
 
-  const genKey = async e => {
-    e.preventDefault();
+  const genKey = async event => {
+    event.preventDefault();
     try {
-      let res = await signupChallenge(cbor.encode({}));
-      console.log(res,'res');
-      const parsedOptions = await cbor.decodeFirstSync(res?.data);
+      const response = await signupChallenge(cbor.encode({}));
+      console.log(response, 'res');
+      const parsedOptions = await cbor.decodeFirstSync(response?.data);
       console.log(parsedOptions, 'parsedOptions');
-      let credential = await navigator.credentials.create({
+      const credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
       console.log(credential, 'credential');
 
-      const response = await signupBiometric(
-        cbor.encode({
-          rawId: credential.rawId,
-          type: credential.type,
-          response: {
-            attestationObject: credential.response.attestationObject,
-            clientDataJSON: credential.response.clientDataJSON,
-          },
-        }),
+      const responseBiometric = await dispatch(
+        signupBiometric(
+          cbor.encode({
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              attestationObject: credential.response.attestationObject,
+              clientDataJSON: credential.response.clientDataJSON,
+            },
+          }),
+        ),
       );
-      console.log('response biometric', response);
-    } catch (error) {
+      console.log('response biometric', responseBiometric);
+    } catch {
       console.log(error, 'error');
       // setError(true);
     }
   };
+
   const onClickButtonSubmit = () => {
     setToggle(false);
     setError(false);
+  };
+  const onClickToggle = event => {
+    if (!toggle) {
+      genKey(event);
+    }
   };
 
   useEffect(() => {
@@ -107,8 +118,11 @@ export const VerifyFaceIdPage = () => {
           </p>
         </div>
         <div
-          onClick={e => {
-            !toggle && genKey(e);
+          onClick={event => {
+            onClickToggle(event);
+          }}
+          onKeyDown={event => {
+            onClickToggle(event);
           }}
         >
           <Switch toggle={toggle} setToggle={setToggle} />
@@ -126,6 +140,9 @@ export const VerifyFaceIdPage = () => {
             key={item.id}
             className="flex items-center"
             onClick={() => {
+              handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
+            }}
+            onKeyDown={() => {
               handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
             }}
           >
@@ -148,8 +165,8 @@ export const VerifyFaceIdPage = () => {
           <CustomAlert
             onClickButtonSubmit={onClickButtonSubmit}
             single
-            title={'Проверьте настройки WebAuth'}
-            buttonRightText={'Ок'}
+            title="Проверьте настройки WebAuth"
+            buttonRightText="Ок"
           />
         )}
       </div>
