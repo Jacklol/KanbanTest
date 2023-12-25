@@ -1,23 +1,43 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import { Icon } from '../../components/Icon';
 import ItemWithIcon from '../../components/item-with-icon';
-import { notificationPageLinks as arrayLinks} from '../../constants/Component'
-import {notificationPageBlockTitles as notificationData} from '../../constants/Component'
-
-
+import { notificationPageLinks as arrayLinks } from '../../constants/Component';
+import { notificationPageBlockTitles as notificationData } from '../../constants/Component';
+import { useNavigate } from 'react-router';
+import { StateContext } from '../../components/state-provider';
 
 export const Notification = () => {
+  const navigate = useNavigate();
   const [showAlert, setShowAlert] = useState(false);
 
+  const navigateNotificationDevices = () => {
+    navigate('/notification-devices');
+  };
+
+  const { bookingCopyPeriod } = useContext(StateContext);
+  const { statisticCopyPeriod } = useContext(StateContext);
+  const { suggestionCopyPeriod } = useContext(StateContext);
+
+  const navigateTo = (link, id) => {
+    navigate(link, {
+      state: {
+        data: {
+          id: id,
+        },
+      },
+    });
+  };
+
   return (
-    <Main title='Уведомления'>
+    <Main title='Уведомления' light lineHeight={32} navigatePatch={'/user-profile'}>
       <div
         style={{
           marginTop: px(9),
         }}
-        className='flex  items-center'
+        className='flex  items-center '
+        onClick={navigateNotificationDevices}
       >
         <div
           style={{
@@ -37,7 +57,8 @@ export const Notification = () => {
           }}
           className='flex flex-col '
         >
-          <p className='font-normal'
+          <p
+            className='font-normal  '
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -49,18 +70,27 @@ export const Notification = () => {
       </div>
       {notificationData?.map((element) => (
         <>
-          <ItemWithIcon title={element.title} />
+          <ItemWithIcon title={element.title} marginTop={20} />
           <div
             key={element.id}
             style={{
               gap: px(24),
             }}
-            className='flex flex-col'
+            className='flex flex-col '
           >
             {arrayLinks?.map(
               (item) =>
                 item.id !== 1 && (
-                  <div key={item.id} className='flex  items-center'>
+                  <div
+                    key={item.id}
+                    className='flex  items-center cursor-pointer'
+                    onClick={() => {
+                      navigateTo(
+                        item.navigatePatch,
+                        item.id === 2 ? 'booking' : item.id === 3 ? 'statistic' : 'suppose',
+                      );
+                    }}
+                  >
                     <div
                       style={{
                         width: px(48),
@@ -77,10 +107,11 @@ export const Notification = () => {
                       style={{
                         width: px(181),
                       }}
-                      className='flex flex-col'
+                      className='flex flex-col '
                     >
                       {item.title && (
-                        <p className='font-normal'
+                        <p
+                          className='font-normal '
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),
@@ -91,17 +122,23 @@ export const Notification = () => {
                       )}
                       {element.id == 1 ? (
                         item.subTitle && (
-                          <p className='font-normal'
+                          <p
+                            className='font-normal'
                             style={{
                               fontSize: px(15),
                               lineHeight: px(20),
                             }}
                           >
-                            {item.subTitle}
+                            {item.id === 2
+                              ? bookingCopyPeriod.distribution
+                              : item.id === 3
+                              ? statisticCopyPeriod.distribution
+                              : suggestionCopyPeriod.distribution}
                           </p>
                         )
                       ) : (
-                        <p className='font-normal'
+                        <p
+                          className='font-normal'
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),

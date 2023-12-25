@@ -1,77 +1,113 @@
-import { useState } from 'react';
-import { Input, Registration, StyledButton } from '../../components';
-import { regexEmail } from './../../constants/Component/index';
+import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { emailStart } from '../../api/profile';
+
+import { emailEnd, emailStart } from '../../actions/profile';
+import { Button, Input, Registration } from '../../components';
+import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 
 export const AddEmailPage = () => {
   const dispatch = useDispatch();
+  const [isCode, setIsCode] = useState(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [isValidCode, setIsValidCode] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const [isSend, setiSend] = useState(false);
+  const handleChangeEmail = event => {
+    setEmail(event);
 
-  const handleChangeEmail = (e) => {
-    setEmail(e);
-
-    setIsValidEmail(regexEmail.test(e));
+    setIsValidEmail(regexEmail.test(event));
   };
 
-  const handleChangeCode = (e) => {
-    /*     let valid = e.target.value?.length === 4; */
-    /*    setIsValidCode(valid); */
-    setCode(e);
+  const handleChangeCode = event => {
+    const newValue = event.target.value.replaceAll(/\D/g, ''); // удаляем все, кроме цифр
+    if (newValue.length <= 4) {
+      setCode(newValue);
+    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const onSubmit = async event => {
+    event.preventDefault();
+    setIsLoading(true);
     try {
-      /*   const { payload } = await dispatch(emailStart({ email, code: '' })); */
-
-      /*       payload?.status === 201 && */
-      setiSend(true);
-    } catch (error) {}
+      if (isCode) {
+        const { payload } = await dispatch(emailEnd({ email, code }));
+        setIsLoading(false);
+      } else {
+        const { payload } = await dispatch(emailStart({ email }));
+        setIsLoading(false);
+        /*       payload?.status === 201 && setIsCode(true); */
+        setIsCode(true);
+        /*      payload?.data?.verificationCode && alert(`Ваш код ${payload?.data?.verificationCode}`); */
+      }
+    } catch {
+      console.log('error emailEnd');
+    }
   };
 
   return (
-    <Registration title='Регистрация' navigatePatch='/settings-profile'>
-      <form className='reg'>
-        <Input
-          type='email'
-          className={`${!isValidEmail && 'error'}`}
-          placeholder='Введите email...'
-          onChange={(e) => handleChangeEmail(e.target.value)}
-          value={email}
-        />
-        {isSend && (
+    <Registration title="Регистрация" navigatePatch="/settings-profile">
+      <form onSubmit={onSubmit}>
+        <div className="reg">
           <Input
-            type='text'
-            className={`${!isValidCode && 'error'}`}
-            placeholder='Введите код'
-            onChange={(e) => handleChangeCode(e.target.value)}
-            value={code}
+            placeholder="Электронная почта"
+            className={`${!isValidEmail && 'error'} font-normal`}
+            onChange={event => handleChangeEmail(event.target.value)}
+            value={email}
+            disabled={isCode}
+            style={{
+              fontSize: px(22),
+              lineHeight: px(29),
+            }}
           />
+        </div>
+
+        {isCode && (
+          <div className="number">
+            <Input
+              style={{
+                borderRadius: px(0),
+                margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
+              }}
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="Ввести код…"
+              onChange={event => handleChangeCode(event)}
+              value={code}
+              pattern="\d{4}"
+              required
+            />
+          </div>
         )}
-        {isSend && (
+        {isCode && (
           <p
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
-              padding: `${px(10)} ${px(0)} ${px(20)} ${px(18)}`,
-              
+              marginTop: px(10),
+              marginBottom: px(20),
+              paddingLeft: px(18),
             }}
-            className='opacity-100 font-normal'
           >
-            Введите код из 4-х цифр, отправленный вам на почту
+            Введите код из 4-х цифр,
+            <br /> отправленный вам на почту
           </p>
         )}
 
-        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
-          {!isSend ? 'Отправить' : 'Сохранить'}
-        </StyledButton>
+        <Button
+          type="submit"
+          className="w-full border-[1px] border-solid border-[#dddddd] "
+          borderRadius={0}
+          height={60}
+          fontSize={24}
+          lineHeight={32}
+          disabled={isCode ? code?.length < 4 : !isValidEmail || !email || isLoading}
+        >
+          {isCode ? 'Подтвердить' : 'Зарегистрировать'}
+        </Button>
       </form>
     </Registration>
   );

@@ -1,8 +1,11 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { StyledVideo } from '../../components';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
+import { px } from '../../constants/Px';
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -64,52 +67,38 @@ export const SliderPage = () => {
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className='home_page-hero-popup-overflow'>
-            <div className='search-menu-item-preferences-close' onClick={closePopup}>
-              {screenWidthVertical ? (
-                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
-                  <g id='cancel' transform='translate(-2209 1344.999)'>
-                    <g
-                      id='Сгруппировать_39'
-                      data-name='Сгруппировать 39'
-                      transform='translate(2209 -1344.999)'
-                    >
-                      <path
-                        id='Контур_32'
-                        data-name='Контур 32'
-                        d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                        transform='translate(0 -0.001)'
-                      ></path>
-                    </g>
-                  </g>
-                </svg>
-              ) : (
-                <svg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'>
-                  <g id='cancel' transform='translate(-2209 1344.999)'>
-                    <g
-                      id='Сгруппировать_39'
-                      data-name='Сгруппировать 39'
-                      transform='translate(2209 -1344.999)'
-                    >
-                      <path
-                        id='Контур_32'
-                        data-name='Контур 32'
-                        d='M9.439,8.5l7.366-7.366A.664.664,0,1,0,15.866.2L8.5,7.562,1.133.2a.664.664,0,1,0-.939.939L7.561,8.5.194,15.867a.664.664,0,0,0,.939.939L8.5,9.44l7.366,7.366a.664.664,0,0,0,.939-.939Z'
-                        transform='translate(0 -0.001)'
-                      ></path>
-                    </g>
-                  </g>
-                </svg>
-              )}
-            </div>
-
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
+              <div
+                className='absolute top-0 right-0 '
+                style={{
+                  height: !screenWidthHorizontal && px(50),
+                  width: !screenWidthHorizontal && px(50),
+                }}
+                onClick={closePopup}
+              >
+                <div
+                  className={`${
+                    screenWidthHorizontal
+                      ? 'search-menu-item-preferences-closeHorizontal'
+                      : 'search-menu-item-preferences-close'
+                  }`}
+                >
+                  <Icon
+                    type={TypesIcon.CROSS}
+                    width={px(17)}
+                    height={px(17)}
+                    viewBox={'0 0 17 17'}
+                  />
+                </div>
+              </div>
+
               <div
                 className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
               >
                 {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
                 <Swiper
                   spaceBetween={0}
-                  modules={[Navigation, Pagination]}
+                  modules={[Navigation, Pagination, Zoom]}
                   pagination={{ clickable: true }}
                   navigation={{
                     prevEl: '.popup-arrow-prev',
@@ -117,21 +106,43 @@ export const SliderPage = () => {
                   }}
                   className='home_page-hero horizontal'
                   ref={sliderRef}
+                  zoom={true}
                 >
                   {state.map((img, i) => (
                     <SwiperSlide key={i}>
-                      {img.type === 'image' ? (
-                        <img src={img.src} className='slider__image' alt={`slider-${i}`} />
-                      ) : img.type === 'youtube' ? (
-                        <div className='swiper-youtube'>
-                          <StyledVideo src={img.src} />
-                        </div>
-                      ) : null}
+                      <div
+                        className='swiper-zoom-container'
+                        style={{ height: screenWidthHorizontal && '100%' }}
+                      >
+                        {img.type === 'image' ? (
+                          <img src={img.src} className='slider__image' alt={`slider-${i}`} />
+                        ) : img.type === 'youtube' ? (
+                          <div
+                            className='swiper-youtube'
+                            style={{ height: screenWidthHorizontal && '100%' }}
+                          >
+                            <StyledVideo src={img.src} />
+                          </div>
+                        ) : null}
+                      </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
-                <div className='swiper-button-prev popup-arrow-prev' />
-                <div className='swiper-button-next popup-arrow-next' />
+                <div
+                  className='swiper-button-prev popup-arrow-prev  '
+                  style={{
+                    marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
+                  }}
+                />
+
+                <div
+                  className='swiper-button-next popup-arrow-next '
+                  style={{
+                    marginTop: px(0),
+                    top: !screenWidthHorizontal && '65%',
+                  }}
+                />
               </div>
             </div>
           </div>

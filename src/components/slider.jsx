@@ -5,8 +5,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/scss';
 import { HeroSearch } from './hero-search';
 import StyledVideo from './styled-video';
+import { px } from '../constants/Px';
+import RoundedButton from './rounded-button';
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
 
-export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistrationCard }) => {
+
+export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -14,6 +19,7 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [screenHeight, setScreenHeight] = useState(window.innerHeight);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const sliderRef = useRef(null);
 
@@ -71,10 +77,11 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
               nextEl: '.popup-arrow-next',
             }
       }
-      className={`home_page-hero  ${
+      className={`home_page-hero   ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}
+      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
     >
       {images.map((img, i) => (
         <SwiperSlide key={i}>
@@ -83,20 +90,32 @@ export const Slider = ({ images, setShowSearch, youtubeSrc, sliderInRegistration
               src={img.src}
               className='slider__image'
               alt={`slider-${i}`}
-              onClick={() => openPopup(i)}
+              onClick={sliderInRegistrationCard?null:() => openPopup(i)}
             />
           ) : img.type === 'youtube' ? (
             <div className='swiper-youtube'>
               <StyledVideo src={img.src} />
             </div>
-          ) : null}
+          ) : img.type === 'blueBg'?(<div className='bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290)}} ><RoundedButton bgShadow>
+            <Icon
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton></div>):null}
         </SwiperSlide>
       ))}
 
       <>
         <div className='swiper-button-prev' />
         <div className='swiper-button-next' />
-        {!sliderInRegistrationCard && <HeroSearch setShowSearch={setShowSearch} />}
+        {!sliderInRegistrationCard ? (
+          activeIndex === 0 ? (
+            <HeroSearch setShowSearch={setShowSearch} />
+          ) : null
+        ) : null}
       </>
     </Swiper>
   );

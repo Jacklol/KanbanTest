@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { profileAuthCode } from '../../actions/profile';
+
 import { CustomAlert, Main } from '../../components';
-import { ButtonCastom } from '../../components/ButtonCastom';
 
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { changeCodePageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { TypesButton } from '../../types/TypesButton';
+
 import { TypesIcon } from '../../types/TypesIcon';
+import { authCodeUpdate } from '../../actions/auth';
 
 export const AddCodePage = () => {
   const dispatch = useDispatch();
@@ -34,7 +34,7 @@ export const AddCodePage = () => {
     if (code === confirm) {
       try {
         dispatch(
-          profileAuthCode({
+          authCodeUpdate({
             authCode: confirm,
           }),
         );
@@ -74,9 +74,9 @@ export const AddCodePage = () => {
           paddingBottom: `${px(23.5)}`,
         }}
       >
-        {[0, 1, 2, 3].map((index) => {
-          return <FaceIdDot key={index} isChangeCode error={false} code={code} index={index} />;
-        })}
+        {Array?.from({ length: 4 }, (_, index) => (
+          <FaceIdDot key={index} code={code} index={index} />
+        ))}
       </div>
       <div className='flex justify-center'>
         <div
@@ -91,11 +91,8 @@ export const AddCodePage = () => {
         >
           {changeCodePageConstant.map((item) =>
             10 > item.id && item.id !== '0' ? (
-              <ButtonCastom
-                typeButton={TypesButton.NOCOLOR}
-                type='submit'
-                formId='form-add-address'
-                className='font-normal flex flex-row justify-stretch '
+              <div
+                className='font-normal flex flex-row justify-stretch cursor-pointer'
                 style={{
                   fontSize: `${px(42)}`,
                   lineHeight: `${px(55)}`,
@@ -107,7 +104,7 @@ export const AddCodePage = () => {
                 }}
               >
                 {item.value}
-              </ButtonCastom>
+              </div>
             ) : (
               <div key={item?.id} className='flex items-center'>
                 {item?.isText ? (
@@ -145,6 +142,7 @@ export const AddCodePage = () => {
                       viewBox='0 0 34.876 23.251'
                       width={px(34.876)}
                       height={px(23.251)}
+                      className='cursor-pointer'
                       onClick={() => {
                         setCode(code.slice(0, -1));
                       }}
@@ -157,6 +155,10 @@ export const AddCodePage = () => {
                       fontSize: `${px(42)}`,
                       lineHeight: `${px(55)}`,
                       fontWeight: 400,
+                    }}
+                    className='cursor-pointer'
+                    onClick={() => {
+                      item?.id === '0' && handleChangeCode(item?.value);
                     }}
                   >
                     {item.value}

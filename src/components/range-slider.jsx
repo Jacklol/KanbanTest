@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
+import { px } from '../constants/Px';
 
 const mapRange = (value, inMin, inMax, outMin, outMax) => {
   return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
@@ -7,9 +8,9 @@ const mapRange = (value, inMin, inMax, outMin, outMax) => {
 
 export const RangeSlider = ({
   min = 0,
-  max = 1000,
-  snapRange = 200,
-  value: defaultValue = 0,
+  max = 10000,
+  snapRange = 30,
+  value: defaultValue = 10000,
   onChange,
   marks: defaultMarks,
 }) => {
@@ -20,48 +21,43 @@ export const RangeSlider = ({
 
   useEffect(() => {
     if (constraintsRef?.current) {
-      setTrackWidth(
-        parseFloat(
-          getComputedStyle?.(constraintsRef?.current, ':before')?.width
-        )
-      );
+      setTrackWidth(parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width));
     }
   }, []);
 
-  const marks = useMemo(
-    () => [...new Set([min, ...defaultMarks, max])],
-    [defaultMarks, max, min]
-  );
+  const marks = useMemo(() => [...new Set([min, ...defaultMarks, max])], [defaultMarks, max, min]);
 
-  const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
+  /* const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`; */
+
+  useEffect(() => {
+    const handleResize = () => {
+      setTrackWidth(parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
-    <div className="range-slider__holder">
-      <input type="hidden" name="slider" value={value} />
-      <motion.div className="range-slider__track" ref={constraintsRef}>
+    <div className='range-slider__holder'>
+      <input type='hidden' name='slider' value={value} />
+      <motion.div className='range-slider__track' ref={constraintsRef}>
         {marks?.map((mark) => (
           <div
-            className="range-slider__mark"
+            className='range-slider__mark'
             key={mark}
             style={{
               position: 'absolute',
               left: px(7.5),
-              top: px(-3.5),
-              transform: `translateX(${mapRange(
-                mark,
-                min,
-                max,
-                0,
-                trackWidth
-              )}px)`,
+              top: px(-5),
+              transform: `translateX(${mapRange(mark, min, max, 0, trackWidth)}px)`,
             }}
           />
         ))}
-        <div className="range-slider__knob range-slider__knob--grey" />
+        <div className='range-slider__knob range-slider__knob--grey' />
         {trackWidth && (
           <motion.div
-            className="range-slider__knob"
-            drag="x"
+            className='range-slider__knob'
+            drag='x'
             initial={{
               x: mapRange(defaultValue, min, max, 0, trackWidth),
             }}
@@ -73,9 +69,7 @@ export const RangeSlider = ({
                   delta: Math.abs(value - mark),
                   point: mark,
                 }))
-                .reduce((prev, curr) =>
-                  prev?.delta < curr?.delta ? prev : curr
-                );
+                .reduce((prev, curr) => (prev?.delta < curr?.delta ? prev : curr));
 
               if (delta < snapRange) {
                 const x = mapRange(point, min, max, 0, trackWidth);
@@ -83,20 +77,19 @@ export const RangeSlider = ({
                   x,
                 });
                 const mapped = mapRange(x, 0, trackWidth, min, max);
-                const newValue = Math.round(
-                  mapped < min ? min : mapped > max ? max : mapped
-                );
-                setValue(newValue);
-                return onChange(newValue);
+                const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
+                const returnedValue = newValue < 8400 ? Math.round(newValue / 8.535) : newValue < 9000 ? 1000 : 10000;
+                setValue(returnedValue);
+                return onChange(returnedValue);
               }
 
               return onChange(value);
             }}
             onDrag={(event, info) => {
               const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
-              setValue(
-                Math.round(mapped < min ? min : mapped > max ? max : mapped)
-              );
+              const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
+              const returnedValue = newValue < 8535 ? Math.round(newValue / 8.535) : newValue < 9000 ? 8535 : 10000;
+              setValue(returnedValue);
             }}
             dragConstraints={constraintsRef}
           />

@@ -1,71 +1,71 @@
 import { useState } from 'react';
-import { Input, Main, StyledButton } from '../../components';
-import { px } from '../../constants/Px';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+import { updateProfile } from '../../actions/profile';
+import { Button, Main } from '../../components';
+import PhoneInput from '../../components/phoneInput';
+import { px } from '../../constants/Px';
 
 export const ChangePhonePage = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isValidPhone, setIsValidPhone] = useState(true);
   const [phone, setPhone] = useState('');
-  const [code, setCode] = useState('');
-  const [isSendPhone, setIsSendPhone] = useState(false);
-  const [isValidCode, setIsValidCode] = useState(true);
 
   const handleChangePhone = (e) => {
+    let input = e.target.value.replace(/\D/g, '');
     const regex =
       /^((8|\+374|\+994|\+995|\+375|\+7|\+380|\+38|\+996|\+998|\+993)[\- ]?)?\(?\d{3,5}\)?[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}[\- ]?\d{1}(([\- ]?\d{1})?[\- ]?\d{1})?$/;
-    setIsValidPhone(regex.test(phone));
+    setIsValidPhone(regex.test(input));
     setPhone(e.target.value);
-  };
-
-  const handleChangeCode = (e) => {
-    let valid = e.target.value?.length === 4;
-    setIsValidCode(valid);
-    setCode(e.target.value);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
-    try {
-/*       e.preventDefault();
-      const { status, data } = await loginStart({ phone });
-      data?.verificationCode&&alert(`Ваш код ${data?.verificationCode}`);
-      status === 201 && setIsSendPhone((prev) => !prev); */
-    } catch (error) {}
 
+    try {
+      const { payload } = await dispatch(
+        updateProfile({
+          phone: phone,
+        }),
+      );
+      payload?.status === 200 && navigate('/verify-face-id');
+    } catch (error) {}
   };
 
   return (
-    <Main
-      title='Единый Аккаунт 
-    для любой среды'
-    >
+    <Main title='Единый Аккаунт для любой среды' light lineHeight={32}>
       <p
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-          marginBottom: px(14),
+          marginBottom: px(16),
         }}
+        className='font-normal'
       >
         Работа с сервисом будет еще удобнее, если Вы заполните все формы
       </p>
 
-      <form className='reg'>
-        <Input
-          type='phone'
-          className={`${!isValidPhone && 'error'}`}
-          placeholder='Введите номер телефона...'
-          onChange={handleChangePhone}
-          value={phone}
+      <form onSubmit={handleSubmit}>
+        <PhoneInput
+          error={!isValidPhone}
+          setPhone={setPhone}
+          handleChangePhone={(e) => handleChangePhone(e)}
+          phone={phone}
         />
-         {isSendPhone && (
-              <Input placeholder='Ввести код…' onChange={handleChangeCode} value={code} />
-            )}
 
-        <StyledButton onClick={handleSubmit} bgColor='bg-[#0A84FE]'>
+        <Button
+          style={{
+            padding: `0 ${px(17)}`,
+          }}
+          className='w-full  focus:outline-none focus:shadow-outline'
+          onClick={handleSubmit}
+          borderRadius={0}
+          height={60}
+          disabled={!isValidPhone || phone?.length < 5}
+        >
           Сохранить
-        </StyledButton>
+        </Button>
       </form>
     </Main>
   );

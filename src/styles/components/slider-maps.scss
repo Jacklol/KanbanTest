@@ -1,0 +1,259 @@
+.sliderMaps {
+  &__image {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.home_page-heroadd {
+  position: relative;
+  max-height: px(310);
+  overflow-y: visible !important;
+  & .swiper-wrapper {
+    & .swiper-slide {
+      & .swiper-youtube {
+        overflow: auto;
+        height: px(310);
+        video {
+          object-fit: cover;
+          height: 100%;
+          width: 100%;
+        }
+    }
+   }
+  }
+  & .swiper-pagination-bullets {
+    position: absolute;
+    bottom: px(-20) !important;
+    gap: px(5) ;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    z-index: 2 ;
+    //left: 50% ;
+    //transform: translateX(-50%);
+    & .swiper-pagination-bullet {
+      cursor: pointer;
+      //display: flex;
+      margin: 0 !important;
+      width: px(6);
+      height: px(6);
+     border-radius: 100%;
+      border: 1px solid black;
+      background-color: #fff ;
+      opacity: 1;
+      transition: all 0.3s;
+      &-active {
+        border: 1px solid #39ca1c;
+        transition: all 0.3s;
+        background-color: #39ca1c ;
+      }
+    }
+  }
+  &-popup {
+    &.horizontal {
+      & .home_page-hero-popup-overflow {
+        & .search-menu-item-preferences-close {
+          svg {
+            g {
+              g {
+                path {
+                  fill: #fff;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    padding-bottom: px(0);
+    & .home_page-hero-popup-overflow {
+      & .search-menu-item-preferences-close {
+        z-index: 10;
+        background-color: transparent;
+      }
+    }
+    &-overflow {
+      width: 100%;
+  
+      overflow-y: auto;
+      position: absolute;
+      margin-right: px(10);
+      background-color: transparent;
+      &::-webkit-scrollbar {
+        width: px(0);
+        background: transparent;
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: px(2);
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: transparent;
+      }
+    }
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    max-width: 768px;
+    transform: translateX(-50%);
+    background-color: #fff;
+    z-index: 100;
+    .close-popup-line {
+      cursor: pointer;
+      width: 100%;
+      height: min(3.125vw, 24px);
+      position: relative;
+      z-index: 32;
+      background-color: #fff;
+      padding-top: min(3.125vw, 24px);
+      padding-bottom: px(10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      svg {
+        position: absolute;
+        z-index: 32;
+        width: min(9.375vw, 72px);
+        height: min(1.25vw, 9.6px);
+        z-index: 32;
+        transform: translateX(-50%);
+      }
+    }
+    &-content {
+      margin-top: px(80);
+      height: 100%;
+      background-color: transparent;
+      h3 {
+        font-weight: 400;
+        padding-bottom: px(24);
+      }
+      &.horizontal {
+        margin-top: 0;
+        background-color: #000;
+        & .search-menu-item-preferences-close {
+          z-index: 121;
+          & .icon {
+            margin: 20px;
+          }
+        }
+        & .swiper {
+          width: calc(100% - px(40));
+          height: 100%;
+          max-height: 100%;
+          & .swiper-wrapper {
+            & .swiper-slide {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              /* overflow: hidden; */
+              & .slider__image {
+                width: px(141);
+                height: px(215);
+                object-fit: contain;
+                @media (max-height: 526px) {
+                  height: 100%;
+                }
+              }
+              & .slider__image_maps {
+                width: px(141);
+                height: px(215);
+                object-fit: contain;
+                @media (max-height: 526px) {
+                  height: 100%;
+                }
+              }
+              & .swiper-youtube {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                object-fit: cover;
+                video {
+                  width: 100%;
+                  max-width: px(280);
+                  height: 100%;
+                  max-height: px(253);
+                }
+              }
+            }
+          }
+        }
+        & .popup-arrow-prev {
+          position: absolute;
+          color: #fff;
+          width: px(15);
+          height: px(15);
+          left: px(2.5);
+          &::after {
+            content: "←";
+            font-size: px(10);
+            line-height: px(10);
+          }
+        }
+        & .popup-arrow-next {
+          position: absolute;
+          color: #fff;
+          width: px(15);
+          height: px(15);
+          right: px(2.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          &::after {
+            content: "→";
+            font-size: px(10);
+            line-height: px(10);
+          }
+        }
+      }
+      h3 {
+        font-size: px(32);
+        line-height: px(43);
+        font-weight: 300;
+        margin-bottom: px(23);
+        padding: 0 px(15);
+      }
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
+.swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: px(25);
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  //transition: all 0.3s;
+  height: 100%;
+}
+
+.swiper-button-next {
+  position: absolute;
+  top: 50%;
+  right: px(0);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: px(25);
+  height: 100%;
+  background-color: transparent;
+  cursor: pointer;
+  color: white;
+  //transition: all 0.3s;
+}

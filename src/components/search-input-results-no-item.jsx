@@ -7,7 +7,7 @@ const SearchInputResultsNoItem = () => {
             <p className='no-items'>Ничего не найдено</p>
             <section className='home__ad home__ad--2'>
                 <div className='container'>
-                    <Link to='https://https://yudginstudio.by'>
+                    <Link to='https://yudginstudio.by' target="_blank">
                         <img
                             src={ad2Image}
                             className='home__ad-image'

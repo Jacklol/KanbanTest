@@ -1,74 +1,61 @@
-import React, { useEffect, useMemo, useState } from "react";
-import cardImage6 from "../assets/images/cards/6.png";
+import React, { useEffect, useMemo, useState } from 'react';
+import cardImage6 from '../assets/images/cards/6.png';
+import { px } from '../constants/Px';
+import Card from './card';
+import { useDispatch, useSelector } from 'react-redux';
+import { getEvent, locationEvent } from '../actions/event';
+import { cardsSelector } from '../selectors/event';
+import { useNavigate } from 'react-router';
 
-import { px } from "../constants/Px";
-import Card from "./card";
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
-    { link: "https://yudginstudio.by", image: cardImage6, type: "ad" },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
   ];
-  const [eventsCards, setEventsCards] = useState([]);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const cards = useSelector(cardsSelector)
 
   const [selectedCard, setSelectedCard] = useState({});
-  const requestObject = {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ skip: 0, take: 8 }),
-  };
+
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("response isn't Ok");
-        }
-        return response.json();
-      })
-      .then(({ data }) => setEventsCards([...data]))
-      .catch((error) => {
-        console.error(error);
-      });
+    dispatch(locationEvent({ skip: 0, take: 8 }))
   }, []);
+
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(() => {
-    return eventsCards
-      .map((eventCard, index) => {
+    return cards
+      ?.map((eventCard, index) => {
         if (index === 2) return [eventCard, advertCards[0]];
         if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
         return eventCard;
       })
       .flat();
-  }, [eventsCards]);
+  }, [cards]);
 
   useEffect(() => {
-    if (formattedEventsCards.length > 8) {
+    if (formattedEventsCards?.length > 8) {
       setShowAllEventsCards(false);
     }
   }, [formattedEventsCards]);
 
   const cardsToDisplay = useMemo(
-    () =>
-      !showAllEventsCards
-        ? formattedEventsCards.slice(0, 8)
-        : formattedEventsCards,
-    [formattedEventsCards, showAllEventsCards]
+    () => (!showAllEventsCards ? formattedEventsCards?.slice(0, 8) : formattedEventsCards),
+    [formattedEventsCards, showAllEventsCards],
   );
 
   return (
     <>
-      <div className="col w-1/2">
+      <div className='col w-1/2'>
         {cardsToDisplay
           ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) => {
-            return item.type === "ad" ? (
-              <div onClick={(e) => setSelectedCard(item)}>
+            return item.type === 'ad' ? (
+              <div    key={item?.id || key} onClick={(e) => setSelectedCard(item)}>
                 <Card
-                  key={ item?.id || key}
                   blocked={item.status}
                   image={item?.image}
                   addressTitle={item?.region}
@@ -76,27 +63,27 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   link={item?.link}
                   fullSize
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
-                  }}        
+                  }}
                   setShowPopup={SetShowPopup}
                 />
               </div>
             ) : (
               <div
+                key={item?.id || key}
                 onClick={(e) => {
-                
                   setSelectedCard(item);
                 }}
               >
                 <Card
-                  key={item?.id || key}
+                  id={item?.id}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -107,20 +94,21 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
       </div>
       <div
         style={{
-              paddingTop: px(20),              
-            }}
-       className="col w-1/2">
+          paddingTop: px(20),
+        }}
+        className='col w-1/2'
+      >
         {cardsToDisplay
           ?.filter((_, index) => index % 2 === 0)
           .map((item, key) => {
-            return item.type === "ad" ? (
+            return item.type === 'ad' ? (
               <div
+                key={item?.id || key}
                 onClick={(e) => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
-                  key={item?.id || key}
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.region}
@@ -128,7 +116,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   title={item?.name}
                   blocked={item.status}
                   fullSize
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -137,18 +125,18 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 onClick={(e) => {
-               
                   setSelectedCard(item);
                 }}
+                key={item?.id || key}
               >
                 <Card
-                  key={item?.id || key}
+                  id={item?.id}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.region}
                   address={item?.address}
                   image={item?.image}
-                  style={{                 
+                  style={{
                     marginBottom: px(8),
                   }}
                   setShowPopup={SetShowPopup}
@@ -156,7 +144,6 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             );
           })}
-       
       </div>
     </>
   );

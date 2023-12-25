@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { px } from '../constants/Px';
-import Input from './input';
+import { numberPx, px } from '../constants/Px';
 import { useDispatch } from 'react-redux';
 import { profileAvatar } from '../actions/profile';
-import ImageBlock from './image-block';
+
 
 export const Avatar = ({ profile }) => {
+
   const dispatch = useDispatch();
   const data = [
     {
@@ -29,7 +29,7 @@ export const Avatar = ({ profile }) => {
   ];
 
   const acceptFileType =
-    'image/*,.png,.jpeg,.ico,.gif,.webp,.svg,.psd,.cdr,.raw,.mp4,.mov,.avi,.wmv,.webm,.mkv,.mpeg-2,.pdf,.edoc';
+    'image/*,.png,.jpeg,.ico,.gif,.webp,telegram.svg,.psd,.cdr,.raw,.mp4,.mov,.avi,.wmv,.webm,.mkv,.mpeg-2,.pdf,.edoc';
   const ref = null;
   const maxFileSize = 250 * 1024 * 1024;
   const [isClick, setIsClick] = useState('');
@@ -83,6 +83,7 @@ export const Avatar = ({ profile }) => {
             paddingTop: px(2),
           }}
         >
+        
           <p
             className='text-center font-light'
             style={{
@@ -95,7 +96,7 @@ export const Avatar = ({ profile }) => {
           <div
             className='w-full border-solid border-black border-opacity-30 border-2  flex items-center justify-center'
             style={{
-              marginTop: px(12),
+              marginTop: px(12), 
               marginBottom: px(10),
               height: px(224),
             }}

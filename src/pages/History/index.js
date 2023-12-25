@@ -1,14 +1,26 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
+import { visitSelector } from '../../selectors/visit';
+import { getVisit } from '../../actions/visit/thunks';
+import { getFormatDate } from '../../constants/Function';
 
 export const History = () => {
+  const dispatch = useDispatch();
+  const visit = useSelector(visitSelector);
+
+  useEffect(() => {
+    dispatch(getVisit());
+  }, []);
+
   return (
-    <Main title='История посещений'>
+    <Main title='История посещен...' light>
       <p
         style={{
           fontSize: px(15),
           lineHeight: px(20),
-          marginBottom: px(10),
+          paddingBottom: px(37),
         }}
         className='font-normal'
       >
@@ -17,53 +29,34 @@ export const History = () => {
       </p>
       <div
         style={{
-          marginTop: px(27),
+          gap: px(27),
         }}
+        className='flex flex-col'
       >
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          Мобильная версия
-        </p>
-        <div className='flex flex-row'>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className='font-normal'
-          >
-            {' 09.06.2021 17:16 | ID: 7579086'}
-          </p>
-        </div>
-      </div>
-      <div
-        style={{
-          marginTop: px(27),
-        }}
-      >
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          Мобильная версия
-        </p>
-        <div className='flex flex-row'>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className='font-normal'
-          >
-            {' 09.06.2021 17:16 | ID: 757944'}
-          </p>
-        </div>
+        {visit?.map((item) => (
+          <div key={item?.id}>
+            <p
+              className='font-normal'
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              Мобильная версия
+            </p>
+            <div className='flex flex-row'>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className='font-normal'
+              >
+                {`${getFormatDate(item?.createdAt)} | ID: ${item?.profileId}`}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </Main>
   );

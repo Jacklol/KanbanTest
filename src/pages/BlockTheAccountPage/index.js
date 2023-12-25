@@ -1,21 +1,132 @@
-import { Main } from '../../components';
-import StyledInput from '../../components/styled-input';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { CustomAlert, DatePicker, Main } from '../../components';
 import Checkbox from '../../components/checkbox';
+import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
+import {
+  blockTheAccountPageTimeData,
+  getDaysInMonth,
+  selectionsDate,
+  timeDate,
+} from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { useState } from 'react';
-import { blockTheAccountPageTimeData as timeData } from '../../constants/Component';
+import { useDispatch } from 'react-redux';
+import { blockEvent } from '../../actions/event';
 
 export const BlockTheAccountPage = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const date = new Date();
+  const hour = date?.getHours();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
+
   const [value, setValue] = useState();
+  const [show, setShow] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
   const [toggle, setToggle] = useState(false);
+  const [id, setId] = useState(null);
+  const [time, setTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+  const [startDate, setStartDate] = useState({
+    day: `${currentDay}` || '1',
+    month: selectionsDate?.month[currentMonth] || 'Январь',
+    year: `${currentYear}` || '2023',
+  });
+
+  const [endTime, setEndTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+  const [endDate, setEndDate] = useState({
+    day: `${currentDay}` || '1',
+    month: selectionsDate?.month[currentMonth] || 'Январь',
+    year: `${currentYear}` || '2023',
+  });
 
   const changeHandler = (e) => {
     setValue(e.target.value);
   };
 
+  const openPicker = (value) => {
+    setId(value);
+    setShow(true);
+  };
+
+  const onClickButtonClose = () => {
+    setToggle(false);
+  };
+
+  const onClickButtonSubmit = () => {
+    dispatch(
+      blockEvent({
+        eventId: 1,
+        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${
+          startDate?.day
+        }T${time?.hour}:00`,
+        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month)}-${
+          endDate?.day
+        }T${endTime?.hour}:00`,
+        blockMessage: value,
+      }),
+    );
+    navigate('/holiday', {
+      state: {
+        time,
+        startDate,
+        endTime,
+        endDate,
+        text: value,
+      },
+    });
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <Main title='Заблокировать кабинет'>
+    <Main title='Заблокировать кабинет' light lineHeight={32}>
+      <DatePicker
+        singleItem={id === 1 || id === 3}
+        title='Календарь'
+        setShow={setShow}
+        show={show}
+        isDate={id === 2 || (id === 4 && true)}
+        data={
+          id === 2 || id === 4
+            ? {
+                ...selectionsDate,
+                day: selectionsDate?.day?.slice(
+                  0,
+                  1 +
+                    getDaysInMonth(
+                      startDate?.year,
+                      selectionsDate?.month?.indexOf(startDate?.month) + 1,
+                    ),
+                ),
+              }
+            : timeDate
+        }
+        setPickerValue={
+          id === 1
+            ? setTime
+            : id === 2
+            ? setStartDate
+            : id === 3
+            ? setEndTime
+            : id === 4
+            ? setEndDate
+            : () => {}
+        }
+        pickerValue={
+          id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
+        }
+        buttonTitle='Применить'
+      />
       <p
         className='font-normal'
         style={{
@@ -32,7 +143,8 @@ export const BlockTheAccountPage = () => {
         }}
       >
         <StyledInput
-          opacityBlockAccountPage
+          textOpacity={50}
+          placeholderOpacity={50}
           title={'Ваша надпись на входе'}
           value={value}
           onChange={(e) => changeHandler(e)}
@@ -66,116 +178,102 @@ export const BlockTheAccountPage = () => {
             Указать период
           </p>
         </div>
-        <Checkbox />
+        <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
         <div
           style={{
             paddingLeft: px(36),
           }}
         >
-          <Switch toggle={toggle} setToggle={setToggle} />
+          <Switch  toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
-      <div
-        className='flex flex-row  '
-        style={{
-          gap: px(36),
-          marginBottom: px(13),
-        }}
-      >
-        {timeData.map((item) => (
-          <>
-            <div>
+      {isChecked && (
+        <div
+          style={{
+            gap: px(14),
+          }}
+          className='flex'
+        >
+          {blockTheAccountPageTimeData.map((item) => (
+            <div key={item?.id} className='flex flex-col'>
               <p
-                className='font-normal opacity-50'
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                 }}
+                className='opacity-50  font-normal'
               >
-                {item.title}
+                {item?.title}
               </p>
-              <div
-                className='flex flex-row'
-                style={{
-                  gap: px(15),
-                }}
-              >
-                <p
-                  className='font-normal opacity-50'
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                >
-                  {item.timeTitle}
-                </p>
-                <p
-                  className='font-normal opacity-50'
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                >
-                  {item.dataTitle}
-                </p>
-              </div>
-            </div>
-          </>
-        ))}
-      </div>
 
-      <div
-        className='flex flex-row'
-        style={{
-          gap: px(14),
-        }}
-      >
-        {timeData.map((item) => (
-          <>
-            <div
-              className='flex flex-row'
-              style={{
-                gap: px(10),
-              }}
-            >
-              <div>
-                <p
-                  className='font-normal'
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                >
-                  {item.time}
-                </p>
-                <hr
-                  className='text-black opacity-30'
-                  style={{
-                    marginTop: px(5),
-                  }}
-                />
-              </div>
-              <div>
-                <p
-                  className='font-normal'
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                >
-                  {item.data}
-                </p>
-                <hr
-                  className='text-black opacity-30'
-                  style={{
-                    marginTop: px(5),
-                  }}
-                />
+              <div
+                style={{
+                  gap: px(10),
+                }}
+                className='flex flex-row'
+              >
+                {item?.data?.map((el) => (
+                  <div key={el?.id}>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        paddingBottom: px(20),
+                      }}
+                      className='font-normal  opacity-50'
+                    >
+                      {el?.subTitle}
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                      className='text-black font-normal'
+                      onClick={() => {
+                        openPicker(el?.id);
+                      }}
+                    >
+                      {el?.id === 1
+                        ? `${time?.hour}`
+                        : el?.id === 3
+                        ? `${endTime?.hour}`
+                        : el?.id === 2
+                        ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                            selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                              ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                              : selectionsDate?.month?.indexOf(startDate?.month) + 1
+                          }.${String(startDate?.year).slice(2, 4)}`
+                        : `${
+                            +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
+                          }.${       selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                              ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                              : selectionsDate?.month?.indexOf(endDate?.month) + 1}.${String(
+                            endDate?.year,
+                          ).slice(2, 4)}`}
+                    </p>
+                    <hr
+                      className='text-black opacity-30'
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
-          </>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
+      {toggle && (
+        <CustomAlert
+          onClickButtonSubmit={onClickButtonSubmit}
+          onClickButtonClose={onClickButtonClose}
+          title={'Временно заблокировать кабинет??'}
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Да'}
+        />
+      )}
     </Main>
   );
 };

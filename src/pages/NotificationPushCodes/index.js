@@ -2,12 +2,15 @@ import { Main } from '../../components';
 import { px } from '../../constants/Px';
 import Switch from '../../components/switch';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 export const NotificationPushCodes = () => {
+  const [toggle, setToggle] = useState(false);
   return (
     <Main title='Push-коды '>
       <div className='flex flex-column '>
         <p
+          className='font-normal'
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -25,6 +28,7 @@ export const NotificationPushCodes = () => {
               }}
             >
               <h1
+                className='font-normal'
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
@@ -35,7 +39,7 @@ export const NotificationPushCodes = () => {
               </h1>
               <Link to={'#'}>
                 <p
-                  className='text-[#0A84FE]'
+                  className='text-[#0A84FE] font-normal'
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -48,6 +52,7 @@ export const NotificationPushCodes = () => {
             <div className='flex flex-row  justify-between items-center'>
               <div className='flex flex-column'>
                 <p
+                  className='font-normal'
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
@@ -56,6 +61,7 @@ export const NotificationPushCodes = () => {
                   Iphone
                 </p>
                 <p
+                  className='font-normal'
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -68,7 +74,7 @@ export const NotificationPushCodes = () => {
                 width:px(51),
                 height:px(31)
               }}>
-                <Switch />
+                <Switch toggle={toggle} setToggle={setToggle}  />
               </div>
             </div>
           </div>

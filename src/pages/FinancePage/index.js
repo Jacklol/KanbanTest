@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
-import { Main, StyledButton, Switch } from '../../components';
+import { Button, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
+import { useNavigate } from 'react-router';
 
 export const FinancePage = () => {
+  const navigate = useNavigate();
   const [toggle, setToggle] = useState(false);
   const [toggleOrganization, setToggleOrganization] = useState(true);
 
+  const handleNavigate = () => {
+    navigate('/finance/main');
+  };
   return (
-    <Main title={`Финансы`}>
+    <Main title={`Финансы`} light lineHeight={32}   navigatePatch='/user-profile'>
       <p
         className='font-normal'
         style={{
@@ -38,7 +43,7 @@ export const FinancePage = () => {
       </div>
       <div
         style={{
-          paddingBottom: px(22),
+          paddingBottom: px(24),
         }}
         className='flex justify-between w-full items-center'
       >
@@ -53,9 +58,17 @@ export const FinancePage = () => {
         </p>
         <Switch toggle={toggleOrganization} setToggle={setToggleOrganization} />
       </div>
-      <StyledButton onClick={()=>{}} bgColor='bg-[#0A84FE]'>
-          {'Продолжить' }
-        </StyledButton>
+      <Button
+        onClick={handleNavigate}
+        borderRadius={0}
+        height={60}
+        className='w-full focus:outline-none focus:shadow-outline'
+        style={{
+          padding: `0 ${px(17)}`,
+        }}
+      >
+        Продолжить
+      </Button>
     </Main>
   );
 };

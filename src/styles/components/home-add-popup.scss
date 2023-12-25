@@ -3,7 +3,7 @@
     position: fixed;
     top: 0;
     background-color: #fff;
-    z-index: 102;
+    z-index: 10;
     max-width: 768px;
     width: 100%;
     left: 50%;
@@ -39,6 +39,21 @@
     }
     &-desc {
       padding: 0 px(42) px(5) px(42);
+      p {
+        font-size: px(20);
+        font-weight: 400;
+        line-height: px(26);
+        color: rgba(0, 0, 0, 0.5);
+        text-align: center;
+      }
+
+      & .home-add-popup-search-btn {
+        width: px(50);
+        height: px(50);
+      }
+    }
+    &-book {
+      padding: 0 px(20) px(5) px(21);
       p {
         font-size: px(20);
         font-weight: 400;

@@ -1,11 +1,23 @@
 import { TypesIcon } from '@/types/TypesIcon';
-import * as S from './styled';
-import { Link, useLocation } from 'react-router-dom';
-import { Icon } from '../../components/Icon';
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router';
+import { useLocation } from 'react-router-dom';
+import { Button, HeaderColorBack } from '../../components';
+import { Icon } from '../../components/Icon';
+import { getMinutesString } from '../../constants/Function';
 
 export const BlockedPage = () => {
-  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { pathname, state } = useLocation();
+  const handleNavigate = () => {
+    navigate('/login');
+  };
+
+  const incomingDate = new Date(state?.time);
+
+  const now = new Date();
+
+  const diffInMinutes = Math.floor((incomingDate - now) / (1000 * 60));
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,38 +30,61 @@ export const BlockedPage = () => {
   return (
     <main>
       <div className='global-container'>
-        <S.StyledContainer>
-          <S.StyledArrowWrapper>
-            <Link to='/login'>
-              <Icon
-                viewBox='0 0 11.6 19.8'
-                width={px(11.6)}
-                height={px(19.8)}
-                type={TypesIcon.BACK}
-              />
-            </Link>
-          </S.StyledArrowWrapper>
+        <div className='flex flex-column min-h-screen h-auto'>
+          <HeaderColorBack onClick={handleNavigate} />
 
-          <S.StyledWrapper>
+          <div
+            className='flex justify-center'
+            style={{
+              padding: `${px(10)} 0 ${px(11.7)} 0`,
+            }}
+          >
             <Icon
               viewBox='0 0 59.3 59.3'
               width={px(59.3)}
               height={px(59.3)}
               type={TypesIcon.REDCLOSE}
             />
-          </S.StyledWrapper>
-          <S.StyledText className='text-center'>
-            Вход временно
-            <br /> заблокирован
-          </S.StyledText>
-          <S.StyledTextBody className='text-center'>
-            Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз <br /> через 5 минут.
-          </S.StyledTextBody>
+          </div>
+          <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
+            <p
+              style={{
+                fontSize: px(32),
+                lineHeight: px(32),
+                marginBottom: px(10),
+              }}
+              className='text-center text-[#000000]  whitespace-pre-wrap font-light'
+            >
+              {`Вход временно\nзаблокирован`}
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className='text-center text-[#000000] font-normal whitespace-pre-wrap'
+            >
+              {`Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз\nчерез ${
+                diffInMinutes > 0 ? diffInMinutes : 0
+              } ${getMinutesString(diffInMinutes)}`}
+            </p>
 
-          <S.StyledButtonReg type='submit' disabled={false}>
-            ОК
-          </S.StyledButtonReg>
-        </S.StyledContainer>
+            <Button
+              style={{
+                padding: `${px(17)} ${px(12)} ${px(17)} ${px(13)}`,
+              }}
+              type='submit'
+              className='border-[1px] border-solid border-[#dddddd] w-full'
+              disabled={false}
+              onClick={handleNavigate}
+              borderRadius={0}
+              marginTop={20}
+              height={60}
+            >
+              Ок
+            </Button>
+          </div>
+        </div>
       </div>
     </main>
   );

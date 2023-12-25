@@ -1,34 +1,11 @@
 import { request } from '@/helpers/api/request';
 
-export const updateProfile = async ({
-  name,
-  status,
-  phone,
-  code,
-  hashedRt,
-  authCode,
-  email,
-  country,
-  town,
-  surname,
-  additionalInformation,
-}) => {
+export const updateProfile = async (data) => {
+
   const response = await request({
     url: `profile`,
-    method: 'PATCH',
-    data: {
-      name,
-      status,
-      phone,
-      code,
-      hashedRt,
-      authCode,
-      email,
-      country,
-      town,
-      surname,
-      additionalInformation,
-    },
+    method: 'PUT',
+    data
   });
 
   return response;

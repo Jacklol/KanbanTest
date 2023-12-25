@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
-import * as S from './styled';
-import CloseArrowSvg from '../../assets/svgs/close-arrow';
 import { useNavigate } from 'react-router';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
+import { Icon } from '../../components/Icon';
 
 export const SMSPage = () => {
   const navigate = useNavigate();
@@ -19,22 +20,47 @@ export const SMSPage = () => {
   return (
     <div className='global-container'>
       <main>
-        <S.StyledContainer>
+        <div className='bg-[white] min-h-screen h-auto flex flex-column' style={{
+          gap: px(36),
+          padding: `${px(79)} ${px(8)} ${px(20)} ${px(15)}`,
+        }}>
           <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
-            <CloseArrowSvg />
+            <Icon
+              type={TypesIcon.CLOSE}
+              width={px(17)}
+              height={px(17)}
+              viewBox={'0 0 17 17'}
+            />
           </div>
           <div>
-            <S.StyledTitle>SMS Код</S.StyledTitle>
-            <S.StyledSubtitle>Важно</S.StyledSubtitle>
-            <S.StyledUpperText>
+            <h1 className='font-light' style={{
+              marginBottom: px(22)
+            }}>SMS Код</h1>
+            <p className='opacity-50 font-normal' style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}>Важно</p>
+            <p className='font-normal' style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              width:px(237),
+            }}>
               - SMS приходит только в странах: Российская Федерация, Республика Армения, Республика
               Беларусь, Республика Казахстан, Кыргызская Республика
-            </S.StyledUpperText>
+            </p>
           </div>
           <div>
-            <S.StyledSubtitle>Не приходит SMS с кодом</S.StyledSubtitle>
-            <S.StyledTextWrapper>
-              <S.StyledText>
+            <p className='opacity-50 font-normal' style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}>Не приходит SMS с кодом</p>
+            <div className='flex flex-column' style={{
+              gap: px(22)
+            }}>
+              <p className='font-normal' style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}>
                 Среди наиболее распространенных причин:
                 <br />
                 - режим полета, активированный на мобильном устройстве;
@@ -48,8 +74,11 @@ export const SMSPage = () => {
                 <br />
                 телефона, код страны или оператора - неполадки или сбой в работе сайта;
                 <br />- …;
-              </S.StyledText>
-              <S.StyledText>
+              </p>
+              <p className='font-normal' style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}>
                 Что можно сделать:
                 <br />
                 1. Проверить наличие свободного места и убедиться в стабильности сигнала сотовой
@@ -65,11 +94,14 @@ export const SMSPage = () => {
                 минут мобильный интернет или Wi-Fi и снова запросить код подтверждения.
                 <br />
                 5. Если перечисленные выше рекомендации не помогли решить проблему, необходимо
-                обратиться в<S.StyledLink to={'#'}> службу поддержки.</S.StyledLink>
-              </S.StyledText>
-            </S.StyledTextWrapper>
+                обратиться в<Link className='text-[#0a84fe] font-normal' to={'#'} style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}> службу поддержки.</Link>
+              </p>
+            </div>
           </div>
-        </S.StyledContainer>
+        </div>
       </main>
     </div>
   );

@@ -1,30 +1,39 @@
-import { useEffect, useRef } from 'react';
+import React, { useState } from 'react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
 
 
 export const Test = () => {
+  const [show, setShow] = useState(false);
+  const [phone, setPhone] = useState('+75297776655');
 
-  const ref = useRef();
+  const options =[{ id: 1, value: 'option1', label: 'Option 1',  },
+    { id: 2, value: 'option2', label: 'Option 2',  },
+    { id: 3, value: 'option3', label: 'Option 3', }]
 
-  useEffect(() => {
-    const rect = ref.current.getBoundingClientRect();
-    console.log(rect);
-  });
+  const labels = [
+    {id:1, label:'Имя карты',value:'Classic'},
+    {id:2, label:'Статус карты',value:'10%'},
+    {id:3, label:'Срок действия',value:'Бессрочно'},
+    {id:4, label:'Условия получения',value:'5000.00'},
+    {id:5, label:'Где применяется',value:'icon',option:options},
+    {id:6, label:'Соглашение',value:'icon',option:options},
+    {id:7, label:'Регламент использования',value:'icon',option:options},
+  ]
+
   return (
     <div className='global-container'>
       <main>
-        <div className='h-screen'>
-          <div className='h-[500px] w-[150px] bg-[red]' >
-          <div className='flex flex-col h-full gap-10 items-stretch justify-stretch relative overflow-y-scroll overflow-x-hidden'>
-            <p className='h-24'>1</p><p className='h-24'>2</p><p className='h-24'>3</p><p className='h-24'>4</p><p className='h-24'>5</p>
-            <p className='h-24'>1</p><p className='h-24'>2</p><p className='h-24'>3</p><p className='h-24'>4</p><p className='h-24'>5</p>
-            <div ref={ref} className='border-[yellow] border-solid border-2 w-[150px] h-16 fixed top-[200px] '></div>
 
 
-          </div>
 
-          </div></div>
 
       </main>
+
+
+
     </div>
   );
 };

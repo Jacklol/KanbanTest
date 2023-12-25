@@ -2,8 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import cardImage from '../assets/images/cards/1.png';
-import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
 export const Card = ({
@@ -15,19 +15,21 @@ export const Card = ({
   address,
   outlined,
   link,
+  id,
   blocked,
   setShowPopup,
   ...props
 }) => {
   const navigate = useNavigate();
-  const handleClick = () => {
-    blocked === 'BLOCKED' && navigate('/open-soon');
+  const handleClick = (id) => {
+    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate('/object/' + id);
   };
 
   return (
     <>
       {link ? (
         <Link
+          target='_blank'
           to={link}
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
@@ -41,24 +43,28 @@ export const Card = ({
       ) : (
         <div
           {...props}
-          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
-          onClick={handleClick}
+          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card cursor-pointer`}
+          onClick={() => handleClick(id)}
         >
           <div
             style={{
-              padding: `${px(20)} ${px(8)} ${px(31)} ${px(9)}`,
+              padding: `${px(21)} ${px(8)} ${px(31)} ${px(9)}`,
               height: px(97),
               lineHeight: px(20),
               textAlign: 'center',
             }}
             className='text-center '
           >
-            {title && <p className={`font-bold opacity-100 line-clamp-2`}>{title}</p>}
+            {title && (
+              <p className={`font-bold opacity-100 line-clamp-2`}>
+                {title?.length > 18 ? `${title.substring(0, 16)}...` : title}
+              </p>
+            )}
           </div>
-          <div  className="relative mx-auto">
+          <div className='relative mx-auto'>
             {blocked !== 'ACTIVE' ? (
               <Icon
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10'
                 viewBox='0 0 68 68'
                 width={px(68)}
                 height={px(68)}
@@ -77,12 +83,26 @@ export const Card = ({
 
           <div
             style={{
-              padding: `${px(10)} ${px(8)} ${px(14)} ${px(9)}`,
+              padding: `${px(14)} ${px(8)} ${px(8)} ${px(8)}`,
             }}
             className='h-full'
           >
-            {<p className='card__address-title line-clamp-2'>{addressTitle}</p>}
-            {<p className='card__address line-clamp-2'>{address}</p>}
+            {
+              <p
+                style={{
+                  paddingBottom: px(2),
+                }}
+                className='card__address-title   line-clamp-2'
+              >
+                {addressTitle?.length > 31 ? `${addressTitle.substring(0, 31)}...` : addressTitle}
+              </p>
+            }
+
+            {
+              <p className='card__address  line-clamp-2'>
+                {address?.length > 35 ? `${address.substring(0, 35)}...` : address}
+              </p>
+            }
           </div>
         </div>
       )}

@@ -9,6 +9,10 @@ import RangeSlider from './range-slider';
 import RoundedButton from './rounded-button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
+import { useDispatch, useSelector } from 'react-redux';
+import { cardsSelector } from '../selectors/event';
+import { locationEvent } from '../actions/event';
+import { HeaderColorBack } from './header-colorback';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -17,14 +21,15 @@ export const SearchMenuItemFilter = ({
   setResultsListOpen,
   setSelectedItem,
 }) => {
-  const prevScrollTop = useRef(0);
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
+  const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
   const { position } = usePosition();
 
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
-  const [scrollActive, setScrollActive] = useState(false);
-  
+  const dispatch = useDispatch();
+  const fetchedData = useSelector(cardsSelector);
+
   const getDefaultStateMapping = () => ({
     discount: [],
     discipline: [],
@@ -37,12 +42,16 @@ export const SearchMenuItemFilter = ({
     service: [],
     gameType: 'sport',
     location: {
-      preferredDistance: 200,
+      preferredDistance: 10000,
       currentLat: position ? position?.latitude : 0,
       currentLon: position ? position?.longitude : 0,
     },
   });
+
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
+  const [scrollValue, setScrollValue] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+
   useEffect(() => {
     setFilterTotalOptions({
       ...filterTotalOptions,
@@ -54,27 +63,23 @@ export const SearchMenuItemFilter = ({
       eventType: selectedItem?.eventType,
     });
   }, [position]);
-  const requestObject = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ skip: 0, take: 100, where: filterTotalOptions }),
-  };
+
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/event`, requestObject)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("response isn't Ok");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setResultsListItems(data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    dispatch(locationEvent({ skip: 0, take: 100, where: filterTotalOptions }));
+    setResultsListItems(fetchedData);
+    // fetch(${process.env.REACT_APP_API_URL}/event, requestObject)
+    //   .then((response) => {
+    //     if (!response.ok) {
+    //       throw new Error("response isn't Ok");
+    //     }
+    //     return response.json();
+    //   })
+    //   .then((data) => {
+    //     setResultsListItems(data);
+    //   })
+    //   .catch((error) => {
+    //     console.error(error);
+    //   });
   }, [filterTotalOptions]);
 
   useEffect(() => {
@@ -94,78 +99,77 @@ export const SearchMenuItemFilter = ({
 
   const handleClear = () => {
     setSelectedOptions([]);
+    setSelectedOptionsTitle([]);
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const element = document.getElementById("scroll");
-      const scrollTop = element.scrollTop;
-      const height = element.scrollHeight - element.clientHeight - 110;
+  function scrollHandler() {
+    if (window.scrollY > scrollValue && scrollValue > 50) {
+      setIsVisible(false);
+    } else {
+      setIsVisible(true);
+    }
+    setScrollValue(window.scrollY);
+  }
 
-      if (scrollTop >height || scrollTop > prevScrollTop.current) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;     
-    };
-    
-    const element = document.getElementById("scroll");
-    element.addEventListener('scroll', handleScroll);
-    return () => element.removeEventListener('scroll', handleScroll);
-  }, []);
-
-
-
-
-
+  window.addEventListener('scroll', scrollHandler);
 
   return (
-    <div className='search-menu-item-filter-container'>
-      <div className='search-menu-item-filter-close' onClick={handleNavigate}>
-        <Icon
-          type={TypesIcon.COLORBACK}
-          viewBox='0 0 11.6 19.76'
-          width={px(11.6)}
-          height={px(17)}
-        />
+    <div className='global-container'>
+      <div className='fixed top-0 w-full z-10 bg-[white]'>
+        <HeaderColorBack onClick={handleNavigate} />
       </div>
-      <div      id="scroll" className='search-menu-item-filter-overflow '>
+
+      <div
+        style={{
+          paddingTop: px(80),
+          paddingBottom: px(22),
+        }}
+      >
         <div className='search-menu-item-filter-content'>
-          <h2>{selectedItem?.title}</h2>
-          {position && (
-            <div className='search-menu-item-filter-horiz-slider'>
-              <div className='search-menu-item-filter-horiz-slider-data'>
-                <div>
-                  <p>{filterTotalOptions?.location?.preferredDistance}</p>
-                  <span>км</span>
-                </div>
-                <div>
-                  <p>{resultsListItems?.data?.length}</p>
-                  <span>шт.</span>
-                </div>
+          <p
+            style={{
+              width: px(210),
+              fontSize: px(32),
+              lineHeight: px(32),
+            }}
+            className='font-light'
+          >
+            {selectedItem?.title}
+          </p>
+          <div className='search-menu-item-filter-horiz-slider'>
+            <div className='search-menu-item-filter-horiz-slider-data'>
+              <div>
+                <p>{filterTotalOptions?.location?.preferredDistance === 10000 ? '\u221E' : filterTotalOptions?.location?.preferredDistance}</p>
+                <span>км</span>
               </div>
-              <RangeSlider
-                min={0}
-                marks={[500]}
-                max={600}
-                value={filterTotalOptions?.location?.preferredDistance}
-                onChange={(preferredDistance) =>
-                  setFilterTotalOptions({
-                    ...filterTotalOptions,
-                    location: {
-                      ...filterTotalOptions?.location,
-                      preferredDistance,
-                    },
-                  })
-                }
-              />
+              <div>
+                <p>{fetchedData?.length}</p>
+                <span>шт.</span>
+              </div>
             </div>
-          )}
+            <RangeSlider
+              min={0}
+              marks={[8535]}
+              max={10000}
+              value={filterTotalOptions?.location?.preferredDistance}
+              onChange={(preferredDistance) =>
+                setFilterTotalOptions({
+                  ...filterTotalOptions,
+                  location: {
+                    ...filterTotalOptions?.location,
+                    preferredDistance,
+                  },
+                })
+              }
+            />
+          </div>
+
           <div className='search-menu-item-filter-items'>
             {selectedItem?.filters?.map((filter) => {
               return (
                 <SearchMenuFilterBlock
+                  selectedOptionsTitle={selectedOptionsTitle}
+                  setSelectedOptionsTitle={setSelectedOptionsTitle}
                   key={filter?.value}
                   filter={filter}
                   onChange={(selected) => {
@@ -178,14 +182,26 @@ export const SearchMenuItemFilter = ({
                 />
               );
             })}
-            <div
-       
-              style={{
-                gap: `${px(10)}`,
-                bottom: px(-8),
-            
+            <Button
+              marginTop={0}
+              borderRadius={0}
+              height={60}
+              onClick={() => {
+                setResultsListOpen(true);
+                handleNavigate();
               }}
-              className={`${ !scrollActive&&  'opacity-0 overflow-hidden'} fixed  left-1/2  z-[1000] -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center`}
+              disabled={!isFiltersSelected}
+            >
+              Применить
+            </Button>
+            <div
+              id='scroll'
+              style={{
+                gap: px(10),
+                bottom: px(-8),
+              }}
+              className={` fixed  left-1/2  z-[1000] transition-all duration-200  -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center
+             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
             >
               {!!selectedOptions?.length && (
                 <RoundedButton onClick={handleClear} bgShadow>
@@ -207,11 +223,7 @@ export const SearchMenuItemFilter = ({
               </RoundedButton>
             </div>
           </div>
-          <div >
-            <Button onClick={() => setResultsListOpen(true)} disabled={!isFiltersSelected}>
-              Применить
-            </Button>
-          </div>
+          <div></div>
         </div>
       </div>
     </div>

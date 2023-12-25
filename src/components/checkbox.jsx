@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 export const Checkbox = ({
   className,
@@ -12,18 +12,29 @@ export const Checkbox = ({
   onClick,
   selectCard,
   checkboxRegistrationPage,
+  value,
+  margin,
   ...props
 }) => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <label className={`checkbox-label ${className || ''}`}>
       <input
         {...props}
         type='checkbox'
         className='checkbox-input'
+        value={value}
         checked={checked}
         onChange={onChange}
       />
-      <span className={`${selectCard ? 'checkbox-select-card' : 'checkbox-custom'}`}></span>
+      <span
+        className={`${
+          selectCard ? 'checkbox-select-card' : `checkbox-custom  ${!margin && 'checkbox-margin'}`
+        }`}
+      ></span>
       {(label || checkboxRegistrationPage) && (
         <div>
           {(label || checkboxRegistrationPage) && (
@@ -36,7 +47,7 @@ export const Checkbox = ({
           )}
           {link && (
             <Link
-              to={checkboxRegistrationPage?'/rules-conditions':'/privacy'}
+              to={checkboxRegistrationPage ? '/rules-conditions' : '/privacy'}
               className={`checkbox-label-${
                 checkboxRegistrationPage ? 'checked' : isChecked ? 'underline' : 'link'
               }`}

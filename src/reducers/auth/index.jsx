@@ -1,25 +1,64 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { loginEnd, logout, verify } from '../../actions/auth/thunks';
-import { clearAuth } from '../../actions/auth/clear-auth';
 
-export const auth = createReducer({}, (builder) => {
+import { clearBiometric } from '../../actions/auth';
+import { clearAuth } from '../../actions/auth/clear-auth';
+import { clearCode } from '../../actions/auth/clear-code';
+import {
+  authCodeDelete,
+  authCodeUpdate,
+  loginBiometric,
+  loginCode,
+  loginEnd,
+  logout,
+  signupBiometric,
+  verify,
+} from '../../actions/auth/thunks';
+
+export const auth = createReducer({}, builder => {
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
     ...state,
-    auth: payload?.status === 201 ? true : false,
+    auth: payload?.status === 201,
     isBiometric: payload?.data?.isBiometric,
-    isCode:  payload?.data?.isCode,
+    isCode: payload?.data?.isCode,
+  }));
+  builder.addCase(loginBiometric.fulfilled, (state, { payload }) => ({
+    ...state,
+    auth: true,
+  }));
+  builder.addCase(loginCode.fulfilled, (state, { payload }) => ({
+    ...state,
+    auth: true,
+  }));
+  builder.addCase(authCodeUpdate.fulfilled, (state, { payload }) => ({
+    ...state,
+    isCode: payload?.data?.isCode,
+  }));
+  builder.addCase(signupBiometric.fulfilled, (state, { payload }) => ({
+    ...state,
+    isBiometric: payload?.data?.isBiometric,
+  }));
+  builder.addCase(authCodeDelete.fulfilled, (state, { payload }) => ({
+    ...state,
+    isCode: undefined,
   }));
   builder.addCase(verify.fulfilled, (state, { payload }) => ({
     ...state,
-    auth: payload?.status === 201 ? true : false,
-
+    auth: payload?.status === 201,
   }));
-    builder.addCase(logout.fulfilled, (state, { payload }) => ({
+  builder.addCase(logout.fulfilled, (state, { payload }) => ({
     ...state,
     auth: false,
   }));
-  builder.addCase(clearAuth, () => ({
+  builder.addCase(clearAuth, state => ({
+    ...state,
     auth: false,
   }));
+  builder.addCase(clearBiometric, state => ({
+    ...state,
+    isBiometric: undefined,
+  }));
+  builder.addCase(clearCode, state => ({
+    ...state,
+    isCode: undefined,
+  }));
 });
-

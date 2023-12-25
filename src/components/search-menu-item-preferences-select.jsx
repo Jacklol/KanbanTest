@@ -1,9 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Select } from './select';
-import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
 import DraggableModal from './draggable-modal';
+import { SearchMenuItemPreferencesOption } from './search-menu-item-preferences-option';
+import { Select } from './select';
 import { StateContext } from './state-provider';
-
+import { Icon } from './Icon';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from '../constants/Px';
 export const SearchMenuItemPreferencesSelect = ({
   title,
   value,
@@ -42,27 +44,9 @@ export const SearchMenuItemPreferencesSelect = ({
             <h3>{selectedCurrency}</h3>
           )}
           {arrowDown && (
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='8'
-              height='6'
-              viewBox='0 0 8 6'
-              className={`arrow-down ${isOpen ? 'open' : ''}`}
-            >
-              <svg
-                xmlns='http://www.w3.org/2000/svg'
-                width='8'
-                height='6'
-                viewBox='0 0 8 6'
-                className={`arrow-down ${isOpen ? 'open' : ''}`}
-              >
-                <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                  <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                    <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
-                  </g>
-                </g>
-              </svg>
-            </svg>
+            <div className={`arrow-down ${isOpen ? 'open' : ''}`}>
+              <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox={'0 0 8 6'} />
+            </div>
           )}
         </div>
       </Select>
@@ -73,46 +57,27 @@ export const SearchMenuItemPreferencesSelect = ({
         }}
       >
         <div className='opened-options'>
-          <div className='search-menu-item-preferences-options-overflow'>
-            <div
-              className=' select search-menu-item-preferences-select'
-              onPointerDown={(e) => {
-                dragControls.start(e);
-              }}
-            >
-              <div className=' search-menu-item-preferences-select-container'>
-                {title && <p>{title}</p>}
-                {selectedCountry ? (
-                  <h3>{selectedCountry}</h3>
-                ) : selectedRegion ? (
-                  <h3>{selectedRegion}</h3>
-                ) : selectedLanguage ? (
-                  <h3>{selectedLanguage}</h3>
-                ) : (
-                  <h3>{selectedCurrency}</h3>
-                )}
-              </div>
-              {arrowDown && (
-                <svg
-                  xmlns='http://www.w3.org/2000/svg'
-                  width='8'
-                  height='6'
-                  viewBox='0 0 8 6'
-                  className='arrow-down'
-                >
-                  <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                    <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                      <path
-                        id='Контур_29'
-                        d='M0,53.333l4,6,4-6Z'
-                        transform='translate(0 -53.333)'
-                      />
-                    </g>
-                  </g>
-                </svg>
+          <div
+            className='start '
+            onPointerDown={(e) => {
+              dragControls.start(e);
+            }}
+          >
+            <div className=' search-menu-item-preferences-select-container'>
+              {title && <p>{title}</p>}
+              {selectedCountry ? (
+                <h3>{selectedCountry}</h3>
+              ) : selectedRegion ? (
+                <h3>{selectedRegion}</h3>
+              ) : selectedLanguage ? (
+                <h3>{selectedLanguage}</h3>
+              ) : (
+                <h3>{selectedCurrency}</h3>
               )}
             </div>
+          </div>
 
+          <div className='search-menu-item-preferences-options-overflow'>
             {options.map((option, index) => (
               <SearchMenuItemPreferencesOption
                 key={index}

@@ -1,22 +1,85 @@
+import cbor from 'cbor';
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ButtonCastom } from '../../components/ButtonCastom';
+import { loginBiometric, loginCode } from '../../actions/auth';
+import { CustomAlert, HeaderColorBack } from '../../components';
 import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { TypesButton } from '../../types/TypesButton';
+import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
+import { loginChallenge } from '../../api/auth';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
-  const [code, setCode] = useState('');
 
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-
+  const isCode = useSelector(isCodeSelector);
+  const isBiometric = useSelector(isBiometricSelector);
+  console.log(isBiometric, 'isBiometric');
+  const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
+  const [confrirm, setConfirm] = useState(false);
+  const [errorCount, setErrorCount] = useState(0);
+
+  const handleChangeCode = (value) => {
+    if (code?.length < 4) {
+      setCode(code + value);
+    }
+  };
+
+  const onClickButtonClose = () => {
+    setErrorCount(0);
+    setError(false);
+    setCode('');
+  };
+
+  const onClickButtonSubmit = () => {
+    navigate('/login');
+  };
+
+  const handleClose = () => {
+    navigate('/login');
+  };
+
+  const loginByKey = async (e) => {
+    try {
+      let credentialRequestOptions = await loginChallenge(
+        cbor.encode({
+          biometricToken: isBiometric,
+        }),
+      );
+
+
+
+      const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
+
+      let credential = await navigator.credentials.get({
+        publicKey: parsedOptions,
+      });
+
+      const { payload } = await dispatch(
+        loginBiometric(
+          cbor.encode({
+            biometricToken: isBiometric,
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              clientDataJSON: credential.response.clientDataJSON,
+              authenticatorData: credential.response.authenticatorData,
+              signature: credential.response.signature,
+              userHandle: credential.response.userHandle,
+            },
+          }),
+        ),
+      );
+      payload?.status === 201 && navigate('/user-profile');
+    } catch (error) {}
+  };
 
   useEffect(() => {
     const date = new Date();
@@ -31,98 +94,62 @@ export const FaceIdPage = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (code?.length === 4) {
+      try {
+        async function fetchData() {
+          const { payload } = await dispatch(
+            loginCode({
+              authCode: code,
+              codeToken: isCode,
+            }),
+          );
 
-  const handleChangeCode = (value) => {
-    if (code?.length < 4) {
-      setCode(code + value);
+          if (payload?.status === 201) {
+            setConfirm(true);
+            setTimeout(() => {
+              navigate('/user-profile');
+            }, 1000);
+          } else if (payload?.data?.reason === 'Too many failing attempts') {
+            navigate('/blocked', { state: { time: payload?.data?.blockTime } });
+          } else if (errorCount === 1) {
+            setError(true);
+            setErrorCount((prew) => prew + 1);
+          } else {
+            setError(true);
+            setErrorCount((prew) => prew + 1);
+            setTimeout(() => {
+              setError(false);
+              setCode('');
+            }, 1000);
+          }
+        }
+
+        fetchData();
+      } catch (error) {}
     }
-  };
-
-  const handleClose = () => {
-    navigate('/user-profile');
-  };
-
-  const handleAddCode = async () => {
-    try {
-  /*     const response = authCode({ authCode: '4444' }); */
-    } catch (error) {}
-  };
-
-  const handleProfile = async (e) => {
-    try {
-      e.preventDefault();
-    
-  
-    } catch (error) {}
-  };
-
-  /*  handleProfile() */
-  /*   handleAddCode() */
-
-  /* const handleSubmit = (e) => {
-  e.preventDefault();
-
-  const requestObject = {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email: ogmprushak@mainStylis.r }),
-  };
-  fetch(`${process.env.REACT_APP_API_URL}/subscription`, requestObject)
-    .then((response) => {
-      if (response.status === 409) {
-        setIsChecked(false);
-      } else if (response.status === 421) {
-        setIsChecked(false);
-      } else if (response.status === 400) {
-        setIsChecked(false);
-      } else if (response.status === 201) {
-        setIsChecked(false);
-      } else {
-        setIsChecked(false);
-      }
-      return response.json();
-    })
-    .catch((error) => {
-      setIsChecked(false);
-    });
-};
-  handleSubmit() */
-
-
-  const { pathname } = useLocation();
+  }, [code, dispatch]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <>
-      <main>
+    <div className='home-add-popup-container'>
+      <div className='home-add-popup-container-overflow'>
+        <HeaderColorBack onClick={handleClose} />
         <div
-          onClick={handleClose}
-          className='bg-[#ffffff]'
           style={{
-            padding: `${px(20)} ${px(15)}`,
+            padding: `${px(0)}  ${px(15)}`,
           }}
         >
-          <Icon
-            type={TypesIcon.COLORBACK}
-            viewBox='0 0 11.6 19.76'
-            width={px(11.6)}
-            height={px(17)}
-          />
-        </div>
-
-        <div className='flex flex-column bg-[#ffffff] min-h-screen h-auto' s>
           <p
             style={{
               fontSize: `${px(32)}`,
               lineHeight: ` ${px(43)}`,
               paddingTop: `${px(20)}`,
             }}
-            className='font-normal text-[#000000] text-center'
+            className='font-light text-[#000000] text-center cursor-pointer'
           >
             {greeting}
           </p>
@@ -135,9 +162,9 @@ export const FaceIdPage = () => {
               paddingBottom: `${px(23.5)}`,
             }}
           >
-            {[0, 1, 2, 3].map((index) => {
-              return <FaceIdDot error={error} code={code} index={index} />;
-            })}
+            {Array?.from({ length: 4 }, (_, index) => (
+              <FaceIdDot confrirm={confrirm} key={index} error={error} code={code} index={index} />
+            ))}
           </div>
 
           <div
@@ -146,18 +173,15 @@ export const FaceIdPage = () => {
               gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
               gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
 
-              padding: `0 ${px(58)} 0 ${px(61)}`,
+              padding: `0 ${px(43)} 0 ${px(46)}`,
               rowGap: `${px(9)}`,
               columnGap: ` ${px(64)}`,
             }}
           >
             {faceIdPageConstant.map((item) =>
               10 > item.id && item.id !== '0' ? (
-                <ButtonCastom
-                  typeButton={TypesButton.NOCOLOR}
-                  type='submit'
-                  formId='form-add-address'
-                  className='font-normal flex flex-row justify-stretch '
+                <div
+                  className='font-normal flex flex-row justify-stretch cursor-pointer'
                   style={{
                     fontSize: `${px(42)}`,
                     lineHeight: `${px(55)}`,
@@ -169,7 +193,7 @@ export const FaceIdPage = () => {
                   }}
                 >
                   {item.value}
-                </ButtonCastom>
+                </div>
               ) : (
                 <div>
                   {item?.isText ? (
@@ -186,7 +210,7 @@ export const FaceIdPage = () => {
                       {item.value.split(' ').map((item) => {
                         return (
                           <p
-                            className='text-[#000000] opacity-30 text-center'
+                            className='text-[#000000] opacity-30 text-center cursor-pointer'
                             style={{
                               fontSize: `${px(20)}`,
                               lineHeight: `${px(22)}`,
@@ -206,9 +230,8 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(16)}`,
                       }}
-                      onClick={() => {
-                        navigate('/face-id');
-                      }}
+                      className='cursor-pointer'
+                      onClick={(e) => loginByKey(e)}
                     />
                   ) : item?.isIcon && code?.length !== 0 ? (
                     <Icon
@@ -219,8 +242,10 @@ export const FaceIdPage = () => {
                       style={{
                         marginTop: `${px(17)}`,
                       }}
+                      className='cursor-pointer'
                       onClick={() => {
                         setCode(code.slice(0, -1));
+                        setError(false);
                       }}
                     />
                   ) : (
@@ -233,6 +258,10 @@ export const FaceIdPage = () => {
                         paddingRight: `${px(50)}`,
                         fontWeight: 400,
                       }}
+                      className='cursor-pointer'
+                      onClick={() => {
+                        item?.id === '0' && handleChangeCode(item?.value);
+                      }}
                     >
                       {item.value}
                     </div>
@@ -242,7 +271,19 @@ export const FaceIdPage = () => {
             )}
           </div>
         </div>
-      </main>
-    </>
+      </div>
+      {code.length === 4 && errorCount === 2 && (
+        <CustomAlert
+          single
+          title={
+            'Забыли код доступа?Нажмите кнопку выйти, чтобы сбросить код доступа  и создать новый'
+          }
+          onClickButtonSubmit={onClickButtonSubmit}
+          onClickButtonClose={onClickButtonClose}
+          buttonLeftText={'Отмена'}
+          buttonRightText={'Выйти'}
+        />
+      )}
+    </div>
   );
 };

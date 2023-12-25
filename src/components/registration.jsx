@@ -1,8 +1,8 @@
 import { Icon } from '@/components/Icon';
-import { TypesIcon } from '@/types/TypesIcon';
 import { useNavigate } from 'react-router-dom';
-import { px } from './../constants/Px';
 import { colors } from '../constants/Colors';
+import { TypesIcon } from '../types/TypesIcon';
+import { px } from './../constants/Px';
 
 export const Registration = ({ title, children, navigatePatch }) => {
   const navigete = useNavigate();
@@ -10,36 +10,29 @@ export const Registration = ({ title, children, navigatePatch }) => {
   const handleNavigateBack = () => {
     navigete(navigatePatch || -1);
   };
-  
 
   return (
-    <div className='global-container'>
-      <main>
-        <div
-          style={{
-            padding: `${px(19)} ${px(15)} ${px(0)} ${px(15)}`,
-            maxWidth: px(768),
-           
-          }}
-          className='w-full  '
-        >
-          <div>
-            <div   style={{
-            paddingRight: px(13),
-           
-          }} className='flex justify-end'>
-              <Icon
-                type={TypesIcon.CLOSE}
-                viewBox='0 0 17 17'
-                width={px(17)}
-                height={px(17)}
-                onClick={handleNavigateBack}
-              />
-            </div>
+    <div className='home-add-popup-container'>
+      <div className='home-add-popup-container-overflow'>
+        <div className='home-add-popup-content'>
+          <div className='search-menu-item-preferences-close'>
+            <Icon
+              type={TypesIcon.CLOSE}
+              viewBox='0 0 17 17'
+              width={px(17)}
+              height={px(17)}
+              onClick={handleNavigateBack}
+            />
+          </div>
+          <div
+            style={{
+              padding: `${px(0)}  ${px(15)}`,
+            }}
+          >
             {title && (
               <div
                 style={{
-                  margin: `${px(43)} ${px(0)} ${px(18)} ${px(0)}`,
+                  margin: `${px(19)} ${px(0)} ${px(18)} ${px(0)}`,
                   gap: px(10),
                 }}
                 className='flex justify-center items-center'
@@ -62,10 +55,11 @@ export const Registration = ({ title, children, navigatePatch }) => {
                 </p>
               </div>
             )}
+
+            {children}
           </div>
-          {children}
         </div>
-      </main>
+      </div>
     </div>
   );
 };

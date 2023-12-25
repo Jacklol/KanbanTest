@@ -1,22 +1,29 @@
-import React, { useEffect } from 'react';
-
+import React, { useContext, useEffect } from 'react';
 import { Header, Menu } from '../../components';
-import { StyledContainer } from './styled';
-import { useLocation } from 'react-router-dom';
+import { StateContext } from '../../components/state-provider';
+import { getProfile } from '../../actions/profile';
+import { useDispatch, useSelector } from 'react-redux';
+import { profileSelector } from '../../selectors/profile';
 
 export const UserAccount = () => {
-  const { pathname } = useLocation();
+  const { showSearch, setShowSearch } = useContext(StateContext);
+  const dispatch = useDispatch();
+
+  const profile = useSelector(profileSelector);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
   return (
-    <div  className="global-container">
+    <div className='global-container'>
       <main>
-        <StyledContainer>
-          <Header />
+        <div className='bg-[white]'>
+          <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
           <Menu />
-        </StyledContainer>
+        </div>
       </main>
     </div>
   );

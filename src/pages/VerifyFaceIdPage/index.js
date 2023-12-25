@@ -1,37 +1,76 @@
-import { Icon } from '@/components/Icon';
-import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { profileAuthCode } from '../../actions/profile';
+
+import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
-import { px } from '../../constants/Px';
+import { Icon } from '../../components/Icon';
 import { verifyFaceId } from '../../constants/Component';
+import { px } from '../../constants/Px';
+
+const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-
-  const [modal, setModal] = useState(false);
-  const [toggle, setToggle] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // const isBiometric = useSelector(isBiometricSelector);
+
+  const [toggle, setToggle] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
-    if (!deleteCode) {
-      navigate(`/${patch}`);
-    } else {
+    if (deleteCode) {
       try {
-        dispatch(
-          profileAuthCode({
-            authCode: '',
+        dispatch(authCodeDelete());
+      } catch {
+        console.log('error authCodeDelete');
+      }
+    } else {
+      navigate(`/${patch}`);
+    }
+  };
+
+  const genKey = async event => {
+    event.preventDefault();
+    try {
+      const response = await signupChallenge(cbor.encode({}));
+      console.log(response, 'res');
+      const parsedOptions = await cbor.decodeFirstSync(response?.data);
+      console.log(parsedOptions, 'parsedOptions');
+      const credential = await navigator.credentials.create({
+        publicKey: parsedOptions,
+      });
+      console.log(credential, 'credential');
+
+      const responseBiometric = await dispatch(
+        signupBiometric(
+          cbor.encode({
+            rawId: credential.rawId,
+            type: credential.type,
+            response: {
+              attestationObject: credential.response.attestationObject,
+              clientDataJSON: credential.response.clientDataJSON,
+            },
           }),
-        );
-        setModal(true);
-      } catch (error) {}
+        ),
+      );
+      console.log('response biometric', responseBiometric);
+    } catch {
+      console.log(error, 'error');
+      // setError(true);
     }
   };
 
   const onClickButtonSubmit = () => {
-    setModal(false);
+    setToggle(false);
+    setError(false);
+  };
+  const onClickToggle = event => {
+    if (!toggle) {
+      genKey(event);
+    }
   };
 
   useEffect(() => {
@@ -39,26 +78,32 @@ export const VerifyFaceIdPage = () => {
   }, [pathname]);
 
   return (
-    <Main navigatePatch='/user-profile' title='Вход и Надежность'>
+    <Main
+      navigatePatch="/user-profile"
+      title="Вход и Надежность"
+      light
+      lineHeight={32}
+      paddingBottom
+    >
       <div
         style={{
           marginTop: px(15),
-          marginBottom: px(23),
-          gap: px(21),
+          marginBottom: px(22),
         }}
-        className='flex  items-center'
+        className="flex  items-center justify-between"
       >
         <div
           style={{
             width: px(218),
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
           <p
             style={{
               fontSize: px(20),
               lineHeight: px(26),
             }}
+            className="font-normal"
           >
             Использовать Touch ID
           </p>
@@ -67,12 +112,19 @@ export const VerifyFaceIdPage = () => {
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className='opacity-80'
+            className="font-normal opacity-80"
           >
             Для входа и подтверждения операций
           </p>
         </div>
-        <div>
+        <div
+          onClick={event => {
+            onClickToggle(event);
+          }}
+          onKeyDown={event => {
+            onClickToggle(event);
+          }}
+        >
           <Switch toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
@@ -81,13 +133,16 @@ export const VerifyFaceIdPage = () => {
         style={{
           gap: px(41),
         }}
-        className='flex flex-col'
+        className="flex flex-col"
       >
-        {verifyFaceId.map((item) => (
+        {verifyFaceId.map(item => (
           <div
             key={item.id}
-            className='flex items-center'
+            className="flex items-center"
             onClick={() => {
+              handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
+            }}
+            onKeyDown={() => {
               handleNavigate({ patch: item.navigatePatch, deleteCode: item?.deleteCode });
             }}
           >
@@ -103,18 +158,18 @@ export const VerifyFaceIdPage = () => {
                 height={item.height}
               />
             </div>
-            <p>{item.title}</p>
+            <p className="font-normal">{item.title}</p>
           </div>
         ))}
+        {error && (
+          <CustomAlert
+            onClickButtonSubmit={onClickButtonSubmit}
+            single
+            title="Проверьте настройки WebAuth"
+            buttonRightText="Ок"
+          />
+        )}
       </div>
-      {modal && (
-        <CustomAlert
-          onClickButtonSubmit={onClickButtonSubmit}
-          single
-          title={`Код доступа удален`}
-          buttonRightText={'Ок'}
-        />
-      )}
     </Main>
   );
 };

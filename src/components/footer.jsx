@@ -1,95 +1,95 @@
 import React, { useEffect, useRef } from 'react';
-import { TelegramSvg } from '../assets/svgs/telegram';
-import { VkontakteSvg } from '../assets/svgs/vkontakte';
-import YoutubeSvg from '../assets/svgs/youtube';
-import FooterDropdown from './footer-dropdown';
-import { FooterProtection } from '../assets/svgs/footer-protection';
-import { JCB } from '../assets/svgs/jcb';
-import Visa from '../assets/svgs/visa';
-import Mastercard from '../assets/svgs/mastercard';
-import { Paypal } from '../assets/svgs/paypal';
-import Mir from '../assets/svgs/mir';
+import { Link, useLocation } from 'react-router-dom';
+// eslint-disable-next-line import/no-unresolved
+import { SwiperSlide } from 'swiper/react';
+
+import {
+  footerAdvertOptions,
+  footerCardsSliderIcons,
+  footerNetworkIcons,
+  footerProjectXOptions,
+} from '../constants/Component';
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { FooterDropdown } from './footer-dropdown';
+import { FooterSlider } from './footer-slider';
+import { Icon } from './Icon';
 
 export const Footer = () => {
-  const projectXOptions = [
-    { id: 1, value: 'option1', label: 'Option 1', link: 'link' },
-    { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
-    { id: 3, value: 'option3', label: 'Option 3', link: 'link' },
-  ];
-  const advertOptions = [
-    {
-      value: 'Скачать MEDIA KIT',
-      label: 'Скачать MEDIA KIT',
-      link: 'link',
-    },
-    {
-      value: 'Разместить рекламу',
-      label: 'Разместить рекламу',
-      link: 'link',
-    },
-  ];
-  const paymentMethodsRef = useRef(null);
-  const handleScrollFooterPayments = (event) => {
+  const { pathname } = useLocation();
+
+  const paymentMethodsReference = useRef(null);
+  const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
     if (delta !== 0) {
-      const currentScrollLeft = paymentMethodsRef.current.scrollLeft;
-      paymentMethodsRef.current.scrollLeft = currentScrollLeft + delta;
+      const currentScrollLeft = paymentMethodsReference.current.scrollLeft;
+      paymentMethodsReference.current.scrollLeft = currentScrollLeft + delta;
     }
   };
   useEffect(() => {
-    const element = paymentMethodsRef.current;
+    const element = paymentMethodsReference.current;
     element.addEventListener('wheel', handleScrollFooterPayments);
 
     return () => {
       element.removeEventListener('wheel', handleScrollFooterPayments);
     };
   }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <footer>
-      <div className='footer__content'>
-        <div className='footer__follow-us'>
+      <div className="footer__content">
+        <div className="footer__follow-us">
           <h2>Подпишитесь на нас</h2>
-          <div className='footer__follow-us-links'>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <TelegramSvg />
-            </a>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <VkontakteSvg />
-            </a>
-            <a href='https:/t.me' target='_blank' rel='noreferrer'>
-              <YoutubeSvg />
-            </a>
+          <div className="footer__follow-us-links">
+            {footerNetworkIcons.map(item => (
+              <a href={item.href} target="_blank" rel="noreferrer" key={item.id}>
+                <Icon
+                  type={item.type}
+                  width={item.width}
+                  height={item.height}
+                  viewBox={item.viewBox}
+                />
+              </a>
+            ))}
           </div>
         </div>
-        <div className='footer__dropdowns'>
-          <FooterDropdown label='Проект X' options={projectXOptions} />
-          <FooterDropdown label='Реклама' options={advertOptions} />
-          <FooterDropdown label='Чат. Обращения' options={projectXOptions} />
+        <div className="footer__dropdowns">
+          <FooterDropdown footerIcon label="Проект X" options={footerProjectXOptions} />
+          <FooterDropdown footerIcon label="Реклама" options={footerAdvertOptions} />
+          <FooterDropdown footerIcon label="Чат. Обращения" options={footerProjectXOptions} />
         </div>
-        <div className='footer__payment-methods'>
-          <div className='footer__payment-methods-protection'>
-            <FooterProtection />
+        <div className="footer__payment-methods">
+          <div className="footer__payment-methods-protection">
+            <Icon
+              type={TypesIcon.WHITELOCK}
+              width={px(16.992)}
+              height={px(22.656)}
+              viewBox="0 0 16.992 22.656"
+            />
             <p>Безопасные покупки</p>
           </div>
-          <div className='footer__payment-methods-images' ref={paymentMethodsRef}>
-            <div className='footer__payment-methods-images-img jcb'>
-              <JCB />
-            </div>
-            <div className='footer__payment-methods-images-img visa'>
-              <Visa />
-            </div>
-            <div className='footer__payment-methods-images-img mastercard'>
-              <Mastercard />
-            </div>
-            <div className='footer__payment-methods-images-img mir'>
-              <Mir />
-            </div>
-            <div className='footer__payment-methods-images-img paypal'>
-              <Paypal />
-            </div>
+          <div className="footer__payment-methods-images" ref={paymentMethodsReference}>
+            <FooterSlider slidesPerView={3} gap={15}>
+              {footerCardsSliderIcons.map(item => (
+                <SwiperSlide key={item?.id} className="swiper-slide">
+                  <div className={`footer__payment-methods-images-img ${item?.className}`}>
+                    <Icon
+                      type={item?.type}
+                      width={item?.width}
+                      height={item?.height}
+                      viewBox={item?.viewBox}
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </FooterSlider>
           </div>
         </div>
-        <div className='footer__copyright'>
+        <div className="footer__copyright">
           <p>
             <span>©2021 Бронируй и Играй.com</span>
             <span>- P.I.V.A It573838756</span>
@@ -97,13 +97,13 @@ export const Footer = () => {
             <span>© Все права защищены</span>
           </p>
         </div>
-        <div className='footer__bottom-links'>
-          <a href='/privacy'>Privacy</a>
-          <a href='/'>Cookies</a>
-          <a href='/'>Terms and conditions</a>
-          <a href='/'>RSS News</a>
-          <a href='/'>of Use</a>
-          <a href='/'>Rss Products</a>
+        <div className="footer__bottom-links">
+          <Link to="/privacy">Privacy</Link>
+          <Link href="/">Cookies</Link>
+          <Link href="/">Terms and conditions</Link>
+          <Link href="/">RSS News</Link>
+          <Link href="/">of Use</Link>
+          <Link href="/">Rss Products</Link>
         </div>
       </div>
     </footer>

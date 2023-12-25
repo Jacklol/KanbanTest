@@ -1,29 +1,33 @@
-import React from "react"
+import React, { useEffect } from 'react';
+import { Icon } from './Icon';
+import { useLocation, useNavigate } from 'react-router';
 
-export const MenuItem = ({ icon, title, link }) => {
-    return (
-        <>
-            {link ? (
-                <a className='menu__item' href={link}>
-                    <div className='menu__item-container'>
-                        {icon && icon}
-                        {title && (
-                            <p dangerouslySetInnerHTML={{ __html: title }} />
-                        )}
-                    </div>
-                </a>
-            ) : (
-                <div className='menu__item'>
-                    <div className='menu__item-container'>
-                        {icon && icon}
-                        {title && (
-                            <p dangerouslySetInnerHTML={{ __html: title }} />
-                        )}
-                    </div>
-                </div>
-            )}
-        </>
-    )
-}
+export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, link }) => {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  function navigateTo() {
+    navigate(link);
+  }
 
-export default MenuItem
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return (
+    <>
+      <div
+        className={` flex flex-cols justify-center items-center bg-[white] rounded-[100%]
+      ${(iconType || title) && ' cursor-pointer'}`}
+        onClick={navigateTo}
+      >
+        <div>
+          {iconType && (
+            <Icon type={iconType} width={iconWidth} height={iconHeight} viewBox={iconViewBox} />
+          )}
+          {title && <p dangerouslySetInnerHTML={{ __html: title }} />}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default MenuItem;

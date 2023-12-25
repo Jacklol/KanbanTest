@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { ReactComponent as Human } from './icons/human.svg';
-import { ReactComponent as Close } from './icons/close.svg';
+import { ReactComponent as close } from './icons/close.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
@@ -15,56 +14,124 @@ import { ReactComponent as touchId } from './icons/touch-id.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
-import {ReactComponent as personalInfo } from './icons/personalInfo.svg'
-import {ReactComponent as security} from './icons/security.svg'
-import {ReactComponent as notification} from './icons/notification.svg'
-import {ReactComponent as control} from './icons/control.svg'
-import {ReactComponent as cards} from './icons/cards.svg'
-import {ReactComponent as finance} from './icons/finance.svg'
-import {ReactComponent as analytics} from './icons/analytics.svg'
-import {ReactComponent as subscriptions} from './icons/subscriptions.svg'
-import {ReactComponent as clubCarts} from './icons/clubCarts.svg'
-import {ReactComponent as sertificate} from './icons/sertificate.svg'
-import {ReactComponent as support} from './icons/support.svg'
-import {ReactComponent as appeals} from './icons/appeals.svg'
-import {ReactComponent as call} from './icons/call.svg'
-import {ReactComponent as mobile} from './icons/mobile.svg'
-import {ReactComponent as block} from './icons/block.svg'
-import {ReactComponent as transfer} from './icons/transfer.svg'
-import {ReactComponent as deleted } from './icons/deleted.svg'
-import {ReactComponent as userPhoto } from './icons/user-photo.svg'
-import {ReactComponent as marker } from './icons/marker.svg'
-import {ReactComponent as deleteCode } from './icons/delete-code.svg'
-import {ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg'
-import {ReactComponent as video } from './icons/video.svg'
-import {ReactComponent as search } from './icons/search.svg'
-import {ReactComponent as changeKey } from './icons/change-key.svg'
-import {ReactComponent as key } from './icons/key.svg'
-import {ReactComponent as roundedReturn } from './icons/rounded-return.svg'
-import {ReactComponent as clock } from './icons/clock.svg'
-import {ReactComponent as bigBasket } from './icons/big-basket.svg'
-import {ReactComponent as passport } from './icons/passport.svg'
-import {ReactComponent as document } from './icons/document.svg'
-import {ReactComponent as home } from './icons/home.svg'
-import {ReactComponent as stats } from './icons/stats.svg'
-import {ReactComponent as games } from './icons/games.svg'
-import {ReactComponent as gallery } from './icons/gallery.svg'
-import {ReactComponent as camera } from './icons/camera.svg'
-import {ReactComponent as arrowLeft } from './icons/arrow-left.svg'
-import {ReactComponent as arrowRight } from './icons/arrow-right.svg'
-import {ReactComponent as mir } from './icons/mir.svg'
-import {ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg'
-import {ReactComponent as chat } from './icons/chat.svg'
-import {ReactComponent as cash } from './icons/cash.svg'
-import {ReactComponent as person } from './icons/person.svg'
-import {ReactComponent as plus } from './icons/plus.svg'
-import {ReactComponent as peoples } from './icons/peoples.svg'
+import { ReactComponent as personalInfo } from './icons/personalInfo.svg';
+import { ReactComponent as security } from './icons/security.svg';
+import { ReactComponent as notification } from './icons/notification.svg';
+import { ReactComponent as control } from './icons/control.svg';
+import { ReactComponent as cards } from './icons/cards.svg';
+import { ReactComponent as finance } from './icons/finance.svg';
+import { ReactComponent as analytics } from './icons/analytics.svg';
+import { ReactComponent as subscriptions } from './icons/subscriptions.svg';
+import { ReactComponent as clubCarts } from './icons/clubCarts.svg';
+import { ReactComponent as sertificate } from './icons/sertificate.svg';
+import { ReactComponent as support } from './icons/support.svg';
+import { ReactComponent as appeals } from './icons/appeals.svg';
+import { ReactComponent as call } from './icons/call.svg';
+import { ReactComponent as mobile } from './icons/mobile.svg';
+import { ReactComponent as block } from './icons/block.svg';
+import { ReactComponent as transfer } from './icons/transfer.svg';
+import { ReactComponent as deleted } from './icons/deleted.svg';
+import { ReactComponent as userPhoto } from './icons/user-photo.svg';
+import { ReactComponent as marker } from './icons/marker.svg';
+import { ReactComponent as deleteCode } from './icons/delete-code.svg';
+import { ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg';
+import { ReactComponent as video } from './icons/video.svg';
+import { ReactComponent as search } from './icons/search.svg';
+import { ReactComponent as changeKey } from './icons/change-key.svg';
+import { ReactComponent as key } from './icons/key.svg';
+import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
+import { ReactComponent as clock } from './icons/clock.svg';
+import { ReactComponent as bigBasket } from './icons/big-basket.svg';
+import { ReactComponent as passport } from './icons/passport.svg';
+import { ReactComponent as document } from './icons/document.svg';
+import { ReactComponent as home } from './icons/home.svg';
+import { ReactComponent as stats } from './icons/stats.svg';
+import { ReactComponent as games } from './icons/games.svg';
+import { ReactComponent as gallery } from './icons/gallery.svg';
+import { ReactComponent as camera } from './icons/camera.svg';
+import { ReactComponent as arrowLeft } from './icons/arrow-left.svg';
+import { ReactComponent as arrowRight } from './icons/arrow-right.svg';
+import { ReactComponent as mir } from './icons/mir.svg';
+import { ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg';
+import { ReactComponent as chat } from './icons/chat.svg';
+import { ReactComponent as cash } from './icons/cash.svg';
+import { ReactComponent as person } from './icons/person.svg';
+import { ReactComponent as plus } from './icons/plus.svg';
+import { ReactComponent as peoples } from './icons/peoples.svg';
+import { ReactComponent as check } from './icons/check.svg';
+import { ReactComponent as numberOne } from './icons/number-one.svg';
+import { ReactComponent as blackSearch } from './icons/black-seach.svg';
+import { ReactComponent as profile } from './icons/profile.svg';
+import { ReactComponent as smallBasket } from './icons/small-basket.svg';
+import { ReactComponent as mail } from './icons/mail.svg';
+import { ReactComponent as reward } from './icons/reward.svg';
+import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
+import { ReactComponent as whiteArrowLeft } from './icons/arrow-left-white.svg';
+import { ReactComponent as whiteArrowRight } from './icons/arrow-right-white.svg';
+import { ReactComponent as telegram } from './icons/telegram.svg';
+import { ReactComponent as viber } from './icons/viber.svg';
+import { ReactComponent as personInCircle } from './icons/person-in-circle.svg';
+import { ReactComponent as whatsup } from './icons/whatsUp.svg';
+import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
+import { ReactComponent as cross } from './icons/cross.svg';
+import { ReactComponent as mailSubscribe } from './icons/mail-subscripe.svg';
+import { ReactComponent as star } from './icons/star.svg';
+import { ReactComponent as seven } from './icons/seven.svg';
+import { ReactComponent as pensil } from './icons/pensil.svg';
+import { ReactComponent as lamp } from './icons/lamp.svg';
+import { ReactComponent as settings } from './icons/settings.svg';
+import { ReactComponent as dotsMore } from './icons/dots-more.svg';
+import { ReactComponent as booking } from './icons/booking.svg';
+import { ReactComponent as vk } from './icons/vkontakte.svg';
+import { ReactComponent as youtube } from './icons/youtube.svg';
+import { ReactComponent as telegramWithoutBg } from './icons/telegram-without-bg.svg';
+import { ReactComponent as dropdown } from './icons/dropdown.svg';
+import { ReactComponent as whiteLock } from './icons/white-lock.svg';
+import { ReactComponent as line } from './icons/line.svg';
+import { ReactComponent as arrowTop } from './icons/arrow-top.svg';
+import { ReactComponent as jcb } from './icons/jcb.svg';
+import { ReactComponent as visa } from './icons/visa.svg';
+import { ReactComponent as mastercard } from './icons/mastercard.svg';
+import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
+import { ReactComponent as paypal } from './icons/paypal.svg';
+import { ReactComponent as education } from './icons/education.svg';
+import { ReactComponent as golf } from './icons/golf.svg';
+import { ReactComponent as tournament } from './icons/tournament.svg';
+import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
+import { ReactComponent as headerBell } from './icons/header-bell.svg';
+import { ReactComponent as headerProfile } from './icons/person-in-circle-header.svg';
+import { ReactComponent as sort } from './icons/sort.svg';
+import { ReactComponent as card } from './icons/card-icon.svg';
+import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
+import { ReactComponent as envelop } from './icons/envelop.svg';
+import { ReactComponent as classHand } from './icons/class-hand.svg';
+import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
+import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
+import { ReactComponent as closeRed } from './icons/close-red.svg';
+import { ReactComponent as documentFinance } from './icons/document-finance.svg';
+import { ReactComponent as chair } from './icons/chair.svg';
+import { ReactComponent as direction } from './icons/direction.svg';
+import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as adminControl } from './icons/admin-control.svg';
+import { ReactComponent as unlock } from './icons/unlock.svg';
+import { ReactComponent as trash } from './icons/trash.svg';
+import { ReactComponent as locker } from './icons/locker.svg';
+import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
+import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
+import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
+import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
+import { ReactComponent as registration } from './icons/registration.svg';
+import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 
-
+import { ReactComponent as info } from './icons/info.svg';
+import { ReactComponent as confirm } from './icons/confirm.svg';
+import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as phone } from './icons/phone.svg';
+import { ReactComponent as resize } from './icons/resize.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
-  [TypesIcon.CLOSE]: Close,
+  [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
   [TypesIcon.REDCLOSE]: redClose,
   [TypesIcon.LOCK]: lock,
@@ -76,7 +143,7 @@ const sprite = {
   [TypesIcon.FLAGBELARUS]: flagBelarus,
   [TypesIcon.TOUCHID]: touchId,
   [TypesIcon.FACEID]: faceId,
-  [TypesIcon.PERSONALINFO]:personalInfo,
+  [TypesIcon.PERSONALINFO]: personalInfo,
   [TypesIcon.SECURITY]: security,
   [TypesIcon.NOTIFICATION]: notification,
   [TypesIcon.CONTROL]: control,
@@ -94,32 +161,101 @@ const sprite = {
   [TypesIcon.TRANSFER]: transfer,
   [TypesIcon.DELETE]: deleted,
   [TypesIcon.USERPHOTO]: userPhoto,
-  [TypesIcon.MARKER]:marker,
-  [TypesIcon.DELETECODE]:deleteCode,
-  [TypesIcon.DELETECODESMALL]:deleteCodeSmall,
-  [TypesIcon.VIDEO]:video,
-  [TypesIcon.SEARCH]:search,
-  [TypesIcon.ROUNDEDRETURN]:roundedReturn,
-  [TypesIcon.CHANGEKEY]:changeKey,
-  [TypesIcon.KEY]:key,
-  [TypesIcon.CLOCK]:clock,
-  [TypesIcon.BIGBASKET]:bigBasket,
-  [TypesIcon.PASSPORT]:passport,
-  [TypesIcon.DOCUMENT]:document,
-  [TypesIcon.HOME]:home,
-  [TypesIcon.STATS]:stats,
-  [TypesIcon.GAMES]:games,
-  [TypesIcon.GALLERY]:gallery,
-  [TypesIcon.CAMERA]:camera,
-  [TypesIcon.ARROWLEFT]:arrowLeft,
-  [TypesIcon.ARROWRIGHT]:arrowRight,
-  [TypesIcon.MIR]:mir,
-  [TypesIcon.KAZAKHSTAN]:kazakhstan,
+  [TypesIcon.MARKER]: marker,
+  [TypesIcon.DELETECODE]: deleteCode,
+  [TypesIcon.DELETECODESMALL]: deleteCodeSmall,
+  [TypesIcon.VIDEO]: video,
+  [TypesIcon.SEARCH]: search,
+  [TypesIcon.ROUNDEDRETURN]: roundedReturn,
+  [TypesIcon.CHANGEKEY]: changeKey,
+  [TypesIcon.KEY]: key,
+  [TypesIcon.CLOCK]: clock,
+  [TypesIcon.BIGBASKET]: bigBasket,
+  [TypesIcon.PASSPORT]: passport,
+  [TypesIcon.DOCUMENT]: document,
+  [TypesIcon.HOME]: home,
+  [TypesIcon.STATS]: stats,
+  [TypesIcon.GAMES]: games,
+  [TypesIcon.GALLERY]: gallery,
+  [TypesIcon.CAMERA]: camera,
+  [TypesIcon.ARROWLEFT]: arrowLeft,
+  [TypesIcon.ARROWRIGHT]: arrowRight,
+  [TypesIcon.MIR]: mir,
+  [TypesIcon.KAZAKHSTAN]: kazakhstan,
   [TypesIcon.CHAT]: chat,
-  [TypesIcon.CASH]:cash,
-  [TypesIcon.PERSON]:person,
-  [TypesIcon.PLUS]:plus,
-  [TypesIcon.PEOPLES]:peoples
+  [TypesIcon.CASH]: cash,
+  [TypesIcon.PERSON]: person,
+  [TypesIcon.PLUS]: plus,
+  [TypesIcon.PEOPLES]: peoples,
+  [TypesIcon.CHECK]: check,
+  [TypesIcon.NUMBERONE]: numberOne,
+  [TypesIcon.BLACKSEARCH]: blackSearch,
+  [TypesIcon.PROFILE]: profile,
+  [TypesIcon.SMALLBASKET]: smallBasket,
+  [TypesIcon.MAIL]: mail,
+  [TypesIcon.REWARD]: reward,
+  [TypesIcon.WHITESEARCH]: whiteSearch,
+  [TypesIcon.ARROWLEFTWHITE]: whiteArrowLeft,
+  [TypesIcon.ARROWRIGHTWHITE]: whiteArrowRight,
+  [TypesIcon.TELEGRAM]: telegram,
+  [TypesIcon.VIBER]: viber,
+  [TypesIcon.PERSONINCIRCLE]: personInCircle,
+  [TypesIcon.WHATSUP]: whatsup,
+  [TypesIcon.ARROWDOWN]: arrowDown,
+  [TypesIcon.CROSS]: cross,
+  [TypesIcon.MAILSUBSCRIBE]: mailSubscribe,
+  [TypesIcon.STAR]: star,
+  [TypesIcon.SEVEN]: seven,
+  [TypesIcon.SETTINGS]: settings,
+  [TypesIcon.PENSIL]: pensil,
+  [TypesIcon.LAMP]: lamp,
+  [TypesIcon.LAMPBLUE]: lampBlue,
+  [TypesIcon.DOTSMORE]: dotsMore,
+  [TypesIcon.BOOKING]: booking,
+  [TypesIcon.VKONTAKTE]: vk,
+  [TypesIcon.YOUTUBE]: youtube,
+  [TypesIcon.TELEGRAMWITHOUTBG]: telegramWithoutBg,
+  [TypesIcon.DROPDOWN]: dropdown,
+  [TypesIcon.WHITELOCK]: whiteLock,
+  [TypesIcon.LINE]: line,
+  [TypesIcon.ARROWTOP]: arrowTop,
+  [TypesIcon.JCB]: jcb,
+  [TypesIcon.VISA]: visa,
+  [TypesIcon.MASTERCARD]: mastercard,
+  [TypesIcon.MIRFOOTER]: mirFooter,
+  [TypesIcon.PAYPAL]: paypal,
+  [TypesIcon.EDUCATION]: education,
+  [TypesIcon.GOLF]: golf,
+  [TypesIcon.TOURNAMENT]: tournament,
+  [TypesIcon.BURGERMENU]: burgerMenu,
+  [TypesIcon.HEADERBELL]: headerBell,
+  [TypesIcon.HEADERPROFILE]: headerProfile,
+  [TypesIcon.SORT]: sort,
+  [TypesIcon.CARD]: card,
+  [TypesIcon.AVATARCAMERA]:avatarCamera,
+  [TypesIcon.ENVELOP]: envelop,
+  [TypesIcon.CLASS]:classHand,
+  [TypesIcon.FEEDBACKSTARBORDER]:feedbackStarBorder,
+  [TypesIcon.FEEDBACKSTARFILL]:feedbackStarFill,
+  [TypesIcon.CLOSERED]:closeRed,
+  [TypesIcon.DOCUMENTFINANCE]:documentFinance,
+  [TypesIcon.CHAIR]:chair,
+  [TypesIcon.DIRECTION]:direction,
+  [TypesIcon.ADMINLIST]:adminList,
+  [TypesIcon.ADMINCONTROL]:adminControl,
+  [TypesIcon.UNLOCK]:unlock,
+  [TypesIcon.TRASH]:trash,
+  [TypesIcon.LOCKER]:locker,
+  [TypesIcon.PLUSFORBUTTON]:plusForButton,
+  [TypesIcon.MINUSFORBUTTON]:minusForButton,
+  [TypesIcon.LITTLEFEEDBACKSTARBORDER]:littleFeedbackStarBorder,
+  [TypesIcon.LITTLEFEEDBACKSTARFILL]:littleFeedbackStarFill,
+  [TypesIcon.INFO]:info,
+  [TypesIcon.REGISTRATION]:registration,
+  [TypesIcon.CONFIRM]:confirm,
+  [TypesIcon.FIRST]:first,
+  [TypesIcon.PHONE]:phone,
+  [TypesIcon.RESIZE]:resize,
 };
 
 export const Icon = (props) => {
@@ -144,7 +280,7 @@ export const Icon = (props) => {
 
   return (
     <IconComponent
-    {...props}
+      {...props}
       onClick={onClick}
       xmlns={xmlns}
       xmlnsXlink={xmlnsXlink}

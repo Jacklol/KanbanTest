@@ -1,9 +1,11 @@
 import React from 'react';
 import { px } from '../constants/Px';
+import Button from './button';
 
 
 export const CustomAlert = ({
   title,
+  children,
   onClickButtonSubmit,
   onClickButtonClose,
   buttonLeftText,
@@ -41,35 +43,18 @@ export const CustomAlert = ({
                 {title}
               </p>
             )}
-
+            {children}
           <div className='flex flex-row'>
             {buttonLeftText && (
-              <button
-                className='w-full border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer'
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  padding: ` 0 ${px(15)}`,
-                  height: px(50),
-                }}
-                onClick={onClickButtonClose}
-              >
+
+              <Button bgColor="#FFFFFF"  color={'#000'} onClick={onClickButtonClose}  style={{padding: ` 0 ${px(15)}`,}} borderRadius={0} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
                 {buttonLeftText}
-              </button>
+              </Button>
             )}
             {buttonRightText && (
-              <button
-                className={`w-full ${single && 'text-[#0A84FE]'}  border-solid border-[#dddddd] border-[1px] font-[400] bg-[#ffff] flex items-center justify-center cursor-pointer`}
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  padding: ` 0 ${px(15)}`,
-                  height: px(50),
-                }}
-                onClick={onClickButtonSubmit}
-              >
+              <Button bgColor="#FFFFFF" borderRadius={0} onClick={onClickButtonSubmit}  style={{padding: ` 0 ${px(15)}`,}}  color={single? '#0A84FE':'#000'} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
                 {buttonRightText}
-              </button>
+              </Button>
             )}
           </div>
         </div>

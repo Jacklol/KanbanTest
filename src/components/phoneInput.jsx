@@ -27,31 +27,38 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
   }
 
   useEffect(() => {
-    setPhone(country.phoneCode);
+    if (phone) {
+      if (phone?.substring(0, 2) === '+3') {
+        setCountry(countryData[1]);
+      }
+      if (phone?.substring(0, 2) === '+7') {
+        setCountry(countryData[0]);
+      }
+    } else setPhone(country.phoneCode);
   }, []);
 
   return (
     <>
       <div
-        className={`w-full   relative box-content ${
-          isSelectOpen
+        className={`w-full    ${
+          !disabled && isSelectOpen
             ? 'border-none'
             : error
-            ? 'border-[2px] rounded border-solid border-[red]'
+            ? 'border-[1px]  border-solid border-[red]'
             : isFocus
-            ? 'border-[2px] rounded border-solid border-black'
-            : 'border-[1px] border-solid border-[#DDDDDD]'
+            ? 'border-[1px]  border-solid border-[rgb(0,0,0,0.3)]'
+            : 'border-[1px] border-solid border-[rgb(0,0,0,0.3)]'
         }`}
         style={{
           height: px(60),
-          marginBottom: isSelectOpen ? px(0) : px(10),
+          marginBottom: !disabled && isSelectOpen ? px(0) : px(10),
         }}
       >
         <div
-          className={`absolute   flex flex-row justify-between items-center top-0 left-0 w-full `}
+          className={` flex flex-row justify-between items-center  w-full  cursor-pointer `}
         >
           <div
-            className=' flex flex-row items-center'
+            className=' flex flex-row items-center '
             style={{
               paddingLeft: px(10),
               columnGap: px(10),
@@ -60,27 +67,16 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
             onClick={() => setIsSelectOpen(!isSelectOpen)}
           >
             <Icon type={country.svg} viewBox='0 0 22 14.667' width={px(30)} height={px(24)} />
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width={px(8)}
-              height={px(5.17)}
-              viewBox='0 0 8 6'
-              className={`arrow-down`}
-            >
-              <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                  <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
-                </g>
-              </g>
-            </svg>
+
+            <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox={'0 0 8 6'} />
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
-            className='w-[90%] outline-none font-normal  '
+            className='w-[90%] outline-none font-normal disabled:bg-[transparent]'
             style={{
               fontSize: px(22),
               lineHeight: px(29),
-              height: px(60),
+              height: px(58),
             }}
             disabled={disabled}
             onChange={(e) => handleChangePhone(e)}
@@ -90,7 +86,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           />
         </div>
       </div>
-      {isSelectOpen && (
+      {isSelectOpen && !disabled && (
         <div className='relative bg-[green]  z-[1000] h-[0px]'>
           <div
             className=' flex flex-column  overflow-y-scroll absolute w-full '
@@ -100,7 +96,8 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           >
             {countryData.map((item) => (
               <div
-                className=' bg-white  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
+                key={item?.id}
+                className=' bg-white cursor-pointer  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
                 onClick={() => setSelectedCountry(item)}
                 style={{
                   height: px(70),

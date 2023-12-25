@@ -1,33 +1,27 @@
-import React from 'react';
-import { useNavigate } from 'react-router';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
-import {mobilePageLinks as mobile} from '../../constants/Component'
+import { mobilePageLinks as mobile } from '../../constants/Component';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
-
+  const { pathname } = useLocation();
 
   const navigeRoute = (link) => {
     navigate(`/${link}`);
   };
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <Main>
-      <p
-        className='font-light'
-        style={{
-          fontSize: `${px(32)}`,
-          lineHeight: `${px(43)}`,
-        }}
-      >
-        Мобильная версия
-      </p>
+    <Main title='Мобильная версия' light navigatePatch={'/user-profile'}>
       <div
         style={{
           paddingTop: `${px(22)}`,
-          paddingBottom: px(35),
         }}
       >
         {mobile?.map((item) => (
@@ -37,7 +31,7 @@ export const MobilePage = () => {
               paddingBottom: item.paddingBottom,
             }}
             key={item.id}
-            onClick={item.id == 1 ? () => navigeRoute(item?.link) : null}
+            onClick={()=>navigeRoute(item?.link)}
           >
             {item?.iconName && (
               <div

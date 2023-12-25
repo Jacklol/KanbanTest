@@ -1,18 +1,26 @@
 import React, { useState } from 'react';
-import { Main } from '../../components';
+import { Checkbox, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';
+import { Icon } from '../../components/Icon';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
+  const [telegramLink, setTelegramLink] = useState({});
+  const [selectedMessager, setSelectedMessager] = useState('')
 
   function select(e) {
     appealsPage.map((elem) => {
-      if (e === elem?.id) setSelectedOption(elem?.title);
+      if (e === elem?.id) {
+        setSelectedOption(elem?.title);
+        setTelegramLink(elem);
+      }
     });
     setIsOpen(false);
   }
+
   function mainSelect() {
     if (isOpen) {
       setSelectedOption(appealsPage[0]?.title);
@@ -21,17 +29,17 @@ export const AppealsPage = () => {
   }
 
   return (
-    <Main title='Обращения'>
+    <Main title='Обращения' light>
       <div
         style={{
-          paddingTop: px(18),
+          paddingTop: px(19),
         }}
       >
         <div
-          className='  flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
+          className='flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
           onClick={mainSelect}
           style={{
-            height: isOpen ? px(65) : px(60),
+            height: isOpen ? px(70) : px(60),
             paddingLeft: px(18),
             paddingRight: px(18),
           }}
@@ -46,19 +54,7 @@ export const AppealsPage = () => {
             {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Создать обращение'}
           </p>
           {!isOpen && (
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='8'
-              height='6'
-              viewBox='0 0 8 6'
-              className={`arrow-down`}
-            >
-              <g id='down-arrow' transform='translate(-2.247 -55.333)'>
-                <g id='Сгруппировать_37' transform='translate(2.247 55.333)'>
-                  <path id='Контур_29' d='M0,53.333l4,6,4-6Z' transform='translate(0 -53.333)' />
-                </g>
-              </g>
-            </svg>
+            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
           )}
         </div>
       </div>
@@ -68,10 +64,10 @@ export const AppealsPage = () => {
             item?.id !== 1 && (
               <div>
                 <div
-                  className=' flex flex-row justify-start items-center border-solid border-[1px] border-black border-opacity-30'
+                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
                   onClick={() => select(item?.id)}
                   style={{
-                    height: item?.id !== appealsPage?.length ? px(70) : px(65),
+                    height: px(70),
                     paddingLeft: px(18),
                     paddingRight: px(18),
                   }}
@@ -91,31 +87,67 @@ export const AppealsPage = () => {
         )}
       {selectedOption && !isOpen && (
         <div
+          className="flex flex-col gap-[10px]"
           style={{
             paddingTop: px(10),
           }}
         >
-          <textarea
-            className='border-solid border-[1px] border-black border-opacity-30 w-full resize-none font-normal'
+          <div className="flex gap-[16.4px]">
+            <div>
+              <Icon width={px(31.6)} height={px(22.2)} viewBox='0 0 31.6 22.2' type={TypesIcon.ENVELOP} />
+            </div>
+            <p className="font-normal">Ваша соц. сеть</p>
+          </div>
+          <div className="flex justify-center gap-[30px]">
+            <div className="flex flex-col items-center gap-[13px]">
+              <div>
+                <Icon width={px(50)} height={px(50)} viewBox='0 0 50 50' type={TypesIcon.WHATSUP} />
+              </div>
+              <div className="pl-[9px]">
+                <Checkbox checked={selectedMessager === 'whatsapp'} onChange={() => setSelectedMessager('whatsapp')} />
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-[12px]">
+              <div>
+                <Icon width={px(51)} height={px(51)} viewBox='0 0 51 51' type={TypesIcon.TELEGRAM} />
+              </div>
+              <div className="pl-[9px]">
+                <Checkbox checked={selectedMessager === 'telegram'} onChange={() => setSelectedMessager('telegram')} />
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-[11px]">
+              <div className="mt-[-2px]">
+                <Icon width={px(50)} height={px(54)} viewBox='0 0 50 54' type={TypesIcon.VIBER} />
+              </div>
+              <div className="pl-[9px]">
+                <Checkbox checked={selectedMessager === 'viber'} onChange={() => setSelectedMessager('viber')} />
+              </div>              
+            </div>
+          </div>
+          <a
+            href={telegramLink[selectedMessager]}
+            target='_blank'
+            rel='noreferrer'
             style={{
-              height: px(130),
-              fontSize: px(20),
-              lineHeight: px(26),
-              paddingLeft: px(10),
-            }}
-            placeholder='Ваше сообщение...'
-          />
-          <button
-            style={{
-              marginTop: px(10),
+              marginTop: '-2px',
+              display: 'block',
               fontSize: px(24),
               lineHeight: px(32),
               height: px(60),
+              paddingTop: px(13),
+              textAlign: 'center',
+              borderRadius: 0,
+              color: '#fff',
+              fontWeight: '400',
+              background: '#0a84fe',
             }}
-            className='w-full bg-[#0A84FE] text-white font-normal'
+            disabled={!selectedMessager}
+            className={`w-fullC ${ !selectedMessager&&'opacity-50'} `}
           >
-            Отправить
-          </button>
+            Перейти для отправки
+          </a>
         </div>
       )}
     </Main>
