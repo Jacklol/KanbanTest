@@ -27,8 +27,6 @@ export const RangeSlider = ({
 
   const marks = useMemo(() => [...new Set([min, ...defaultMarks, max])], [defaultMarks, max, min]);
 
-  /* const px = (size) => `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`; */
-
   useEffect(() => {
     const handleResize = () => {
       setTrackWidth(parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width));
@@ -90,6 +88,7 @@ export const RangeSlider = ({
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
               const returnedValue = newValue < 8535 ? Math.round(newValue / 8.535) : newValue < 9000 ? 8535 : 10000;
               setValue(returnedValue);
+              return onChange(returnedValue === 8535 ? 1000 : returnedValue);
             }}
             dragConstraints={constraintsRef}
           />
