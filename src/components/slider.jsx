@@ -106,7 +106,8 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
               height={px(23.873)}
               fill={'#0A84FE'}
             />
-          </RoundedButton></div>) : (<div className='relative' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
+          </RoundedButton></div>
+          ) : img.type === 'LOGO' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
             <Icon
               onClick={handleShow}
               type={TypesIcon.PENSIL}
@@ -118,7 +119,72 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
           </RoundedButton>
           <img
               src={img.src}
-              className='absolute top-0 left-0 slider__image'
+              className='slider__image'
+              style={{
+                width: px(130),
+                height: px(130),
+                borderRadius: px(15),
+              }}
+              alt={`slider-${i}`}
+            />
+          </div>) : img.type === 'BANNER' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
+            <Icon
+              onClick={handleShow}
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton>
+          <img
+              src={img.src}
+              className='slider__image'
+              style={{
+                width: px(320),
+                height: px(183),
+              }}
+              alt={`slider-${i}`}
+            />
+          </div>) : img.type === 'GAME' || img.type === 'SERVICE' || img.type === 'RECREATION' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
+            <Icon
+              onClick={handleShow}
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton>
+          <img
+              src={img.src}
+              className='slider__image'
+              style={{
+                width: px(141),
+                height: px(110),
+                borderTopLeftRadius: px(15),
+                borderTopRightRadius: px(15),
+              }}
+              alt={`slider-${i}`}
+            />
+          </div>) : (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
+            <Icon
+              onClick={handleShow}
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton>
+          <img
+              src={img.src}
+              className='slider__image'
+              style={{
+                width: px(130),
+                height: px(130),
+                borderRadius: px(15),
+              }}
               alt={`slider-${i}`}
             />
           </div>)}
