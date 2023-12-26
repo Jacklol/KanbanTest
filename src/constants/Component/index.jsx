@@ -138,17 +138,18 @@ export const notificationPageLinks = [
     width: px(24.128),
     height: px(26.848),
     viewBox: '0 0 24.128 26.848',
-    navigatePatch: '/distribution',
+    navigatePatch: '/notification/extract/booking',
   },
   {
     id: 3,
     title: 'Статистика',
+    // eslint-disable-next-line sonarjs/no-duplicate-string
     subTitle: 'Еженедельно',
     iconType: 'STATS',
     width: px(24.324),
     height: px(26.848),
     viewBox: '0 0 24.324 26.848',
-    navigatePatch: '/notification/statistics',
+    navigatePatch: '/notification/extract/statistics',
   },
   {
     id: 4,
@@ -158,7 +159,7 @@ export const notificationPageLinks = [
     width: px(26.596),
     height: px(29.892),
     viewBox: '0 0 26.596 29.892',
-    navigatePatch: '/distribution',
+    navigatePatch: '/notification/extract/offer',
   },
 ];
 
