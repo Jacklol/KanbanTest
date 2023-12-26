@@ -115,7 +115,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/login">
+              <Link className="navbar-item__link notifications" to="/notifications">
                 <span>15</span>
                 <Icon
                   type={TypesIcon.HEADERBELL}
