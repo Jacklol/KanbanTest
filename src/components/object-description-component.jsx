@@ -1,22 +1,24 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { objectDescriptionPageData, test, timeDate } from '../constants/Component';
-import { px } from '../constants/Px';
-import ObjectNameObjectDescriptionPage from './object-name-object-description-page';
-import GalleryObjectDescriptionPage from './gallery-object-description-page';
-import RulesObjectDescriptionPage from './rules-object-description-page';
-import MapsObjectDescriptionPage from './maps-object-description-page';
-import ContactsObjectDescriptionPage from './contacts-object-description-page';
-import RoundedButton from './rounded-button';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import DatePicker from './date-picker';
-import HeaderColorBack from './header-colorback';
-import { updateContacts } from '../actions/contacts';
-import { useDispatch } from 'react-redux';
+/* eslint-disable unicorn/no-null */
 import { debounce } from 'lodash';
-import { updateEvent } from '../actions/event';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
-export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
+import { updateContacts } from '../actions/contacts';
+import { updateEvent } from '../actions/event';
+import { objectDescriptionPageData, timeDate } from '../constants/Component';
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import ContactsObjectDescriptionPage from './contacts-object-description-page';
+import DatePicker from './date-picker';
+import GalleryObjectDescriptionPage from './gallery-object-description-page';
+import HeaderColorBack from './header-colorback';
+import { Icon } from './Icon';
+import MapsObjectDescriptionPage from './maps-object-description-page';
+import ObjectNameObjectDescriptionPage from './object-name-object-description-page';
+import RoundedButton from './rounded-button';
+import RulesObjectDescriptionPage from './rules-object-description-page';
+
+export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, setIndex }) => {
   const dispatch = useDispatch();
   const [id, setId] = useState(null);
   const [isPeriod, setIsPeriod] = useState('');
@@ -58,7 +60,7 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
   });
 
   const updatedData = () => {
-    setInputsData((inputsData) => {
+    setInputsData(inputsData => {
       dispatch(
         updateContacts({
           id: data?.id,
@@ -89,7 +91,7 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
     });
   };
   const updatedNameAndDescription = () => {
-    setInputsData((inputsData) => {
+    setInputsData(inputsData => {
       dispatch(
         updateEvent({
           dataObj: {
@@ -180,12 +182,12 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
 
   const handleInputChange = (key, value) => {
     key === 'geo'
-      ? setInputsData((prevInputs) => ({
-          ...prevInputs,
+      ? setInputsData(previousInputs => ({
+          ...previousInputs,
           [key]: [value],
         }))
-      : setInputsData((prevInputs) => ({
-          ...prevInputs,
+      : setInputsData(previousInputs => ({
+          ...previousInputs,
           [key]: value,
         }));
     update();
@@ -222,8 +224,8 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
   return (
     <div>
       <DatePicker
-        singleItem={true}
-        title='Время. Период'
+        singleItem
+        title="Время. Период"
         setShow={setShow}
         show={show}
         data={timeDate}
@@ -231,27 +233,27 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
           id === 6 && isPeriod === 'start'
             ? setTimePhone1
             : id === 6 && isPeriod === 'end'
-            ? setEndTimePhone1
-            : id === 7 && isPeriod === 'start'
-            ? setTimePhone2
-            : id === 7 && isPeriod === 'end'
-            ? setEndTimePhone2
-            : () => {}
+              ? setEndTimePhone1
+              : id === 7 && isPeriod === 'start'
+                ? setTimePhone2
+                : id === 7 && isPeriod === 'end'
+                  ? setEndTimePhone2
+                  : () => {}
         }
         pickerValue={
           id === 6 && isPeriod === 'start'
             ? timePhone1
             : id === 6 && isPeriod === 'end'
-            ? endTimePhone1
-            : id === 7 && isPeriod === 'start'
-            ? timePhone2
-            : id === 7 && isPeriod === 'end'
-            ? endTimePhone2
-            : ''
+              ? endTimePhone1
+              : id === 7 && isPeriod === 'start'
+                ? timePhone2
+                : id === 7 && isPeriod === 'end'
+                  ? endTimePhone2
+                  : ''
         }
-        buttonTitle='Применить'
+        buttonTitle="Применить"
       />
-      <div className='fixed top-0 w-full z-10 bg-[white]'>
+      <div className="fixed top-0 z-10 w-full bg-[white]">
         <HeaderColorBack onClick={() => {}} />
       </div>
 
@@ -267,7 +269,7 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
           update={updateNameAndDescription}
         />
 
-        <GalleryObjectDescriptionPage />
+        <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />
 
         <RulesObjectDescriptionPage
           setInputsData={setInputsData}
@@ -288,23 +290,21 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
         />
 
         <div
-          id='scroll'
+          id="scroll"
           style={{
             bottom: px(-8),
           }}
-          className={` fixed  left-[51%]  z-[1000] transition-all duration-200  -translate-x-1/2 -translate-y-1/2 transform flex row justify-center items-center
+          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
              ${isVisible ? 'opacity-100' : 'opacity-0'} `}
         >
-          {
-            <RoundedButton onClick={handleClear} bgShadow>
-              <Icon
-                type={TypesIcon.ROUNDEDRETURN}
-                viewBox='0 0 28.451 26.164'
-                width={px(28.451)}
-                height={px(26.164)}
-              />
-            </RoundedButton>
-          }
+          <RoundedButton onClick={handleClear} bgShadow>
+            <Icon
+              type={TypesIcon.ROUNDEDRETURN}
+              viewBox="0 0 28.451 26.164"
+              width={px(28.451)}
+              height={px(26.164)}
+            />
+          </RoundedButton>
         </div>
       </div>
     </div>
