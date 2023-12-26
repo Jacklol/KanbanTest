@@ -1,4 +1,4 @@
-import { request } from '@/helpers/api/request';
+import { request } from '../../helpers/api/request';
 
 export const blockEvent = async (data) => {
   const response = await request({

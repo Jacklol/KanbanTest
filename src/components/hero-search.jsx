@@ -1,14 +1,19 @@
-import React from "react"
-import { Input } from "./input"
-import SearchSvg from "../assets/svgs/search"
+import React from 'react';
+
+import SearchSvg from '../assets/svgs/search';
+import { Input } from './input';
 
 export const HeroSearch = ({ setShowSearch }) => {
-    return (
-        <div className='hero_search' onClick={() => setShowSearch(true)}>
-            <SearchSvg />
-            <Input placeholder='Предпочтения' readOnly />
-        </div>
-    )
-}
+  const handleClick = () => {
+    setShowSearch(true);
+  };
 
-export default HeroSearch
+  return (
+    <div className="hero_search" onClick={handleClick} onKeyDown={handleClick}>
+      <SearchSvg />
+      <Input placeholder="Предпочтения" readOnly />
+    </div>
+  );
+};
+
+export default HeroSearch;
