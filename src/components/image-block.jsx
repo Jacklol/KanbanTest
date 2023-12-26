@@ -14,13 +14,13 @@ export const ImageBlock = ({ className, video, src, adLink, ...properties }) => 
           <img className={`image-block__image video `} alt="block" src={src} />
         </Link>
         {video && (
-          <div className='image-block__image__video-add'>
+          <div className="image-block__image__video-add">
             <Link to={adLink} target="_blank">
-              <img className={`image-block__image video `} alt='block' src={src} />
+              <img className={`image-block__image video `} alt="block" src={src} />
             </Link>
             {video && (
               <Link to={adLink} className={`image-block__play-button video `} target="_blank">
-                <Icon viewBox='0 0 50 50' width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
+                <Icon viewBox="0 0 50 50" width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
               </Link>
             )}
           </div>
