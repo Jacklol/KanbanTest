@@ -7,8 +7,8 @@ export const addAttachment = async (data) => {
       'Content-Type': 'multipart/form-data;',
     },
     method: 'POST',
-    //data: {file, eventId, type},
-    data
+    data,
   });
+
   return response;
 };
