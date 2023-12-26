@@ -9,7 +9,7 @@ const onFail = (error) => async (dispatch) => {
   if (error) {
     await dispatch(
       addModal({
-        id: 2,
+        id: 6,
         data: {
           title: 'Такой пользователь не зарегистрирован. Вы можете пригласить его к управлению',
           buttonLeftText: 'Ok',
@@ -23,7 +23,7 @@ const onFail = (error) => async (dispatch) => {
 const onSuccess =  (data) => async (dispatch) => {
   await dispatch(
     addModal({
-      id: 2,
+      id: 9,
       data: {
         title: `Администратор ${data} успешно добавлен`,
         buttonLeftText: 'Ok',

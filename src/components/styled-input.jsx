@@ -34,7 +34,6 @@ export const StyledInput = ({
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
-
   return (
     <div
       className={` flex flex-column min-w-full ${
@@ -96,9 +95,10 @@ export const StyledInput = ({
       {phoneInput ? (
         <InputMask
           mask={
-            value === '+7' || country !== 'Беларусь' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'
+          country ? (country !== 'Беларусь'?'+7 (999) 999-99-99' : '+375 (99) 999-99-99')
+            :(value[1] === '7'? '+7 (999) 999-99-99' : '+375 (99) 999-99-99')
           }
-          className={`focus:outline-0 font-normal  ${
+          className={`focus:outline-none outline-none font-normal  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
           } placeholder:text-black  min-w-full `}
           style={{
@@ -124,7 +124,7 @@ export const StyledInput = ({
             marginLeft: px(-4),
             opacity: (value === 'Выбор из списка' || value === '') && 0.5,
           }}
-          className={`focus:outline-0 font-normal  min-w-full `}
+          className={`focus:outline-none outline-none font-normal  min-w-full `}
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
@@ -156,7 +156,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`${cursorPointer && 'cursor-pointer'} focus:outline-0 font-normal  ${
+          className={`outline-none ${cursorPointer && 'cursor-pointer'} focus:outline-none font-normal  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity

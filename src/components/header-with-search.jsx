@@ -89,7 +89,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
             {search && (
               <input
                 placeholder='Искать...'
-                className='header__input w-full'
+                className='header__input w-full outline-none'
                 style={{ height: px(36), fontSize: px(20), lineHeight: px(26) }}
                 value={searchValue}
                 onKeyDown={handleKeyPress}

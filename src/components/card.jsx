@@ -29,6 +29,7 @@ export const Card = ({
     <>
       {link ? (
         <Link
+          target='_blank'
           to={link}
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}

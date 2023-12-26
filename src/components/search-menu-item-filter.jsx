@@ -42,12 +42,12 @@ export const SearchMenuItemFilter = ({
     service: [],
     gameType: 'sport',
     location: {
-      preferredDistance: 2000,
+      preferredDistance: 10000,
       currentLat: position ? position?.latitude : 0,
       currentLon: position ? position?.longitude : 0,
     },
   });
-  console.log(position);
+
   const [filterTotalOptions, setFilterTotalOptions] = useState(getDefaultStateMapping);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
@@ -139,7 +139,7 @@ export const SearchMenuItemFilter = ({
           <div className='search-menu-item-filter-horiz-slider'>
             <div className='search-menu-item-filter-horiz-slider-data'>
               <div>
-                <p>{filterTotalOptions?.location?.preferredDistance}</p>
+                <p>{filterTotalOptions?.location?.preferredDistance === 10000 ? '\u221E' : filterTotalOptions?.location?.preferredDistance}</p>
                 <span>км</span>
               </div>
               <div>
@@ -149,8 +149,8 @@ export const SearchMenuItemFilter = ({
             </div>
             <RangeSlider
               min={0}
-              marks={[1000]}
-              max={2000}
+              marks={[8535]}
+              max={10000}
               value={filterTotalOptions?.location?.preferredDistance}
               onChange={(preferredDistance) =>
                 setFilterTotalOptions({
@@ -186,7 +186,10 @@ export const SearchMenuItemFilter = ({
               marginTop={0}
               borderRadius={0}
               height={60}
-              onClick={() => setResultsListOpen(true)}
+              onClick={() => {
+                setResultsListOpen(true);
+                handleNavigate();
+              }}
               disabled={!isFiltersSelected}
             >
               Применить

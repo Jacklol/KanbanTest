@@ -1,4 +1,8 @@
 import { createReducer } from '@reduxjs/toolkit';
+
+import { clearBiometric } from '../../actions/auth';
+import { clearAuth } from '../../actions/auth/clear-auth';
+import { clearCode } from '../../actions/auth/clear-code';
 import {
   authCodeDelete,
   authCodeUpdate,
@@ -9,14 +13,11 @@ import {
   signupBiometric,
   verify,
 } from '../../actions/auth/thunks';
-import { clearAuth } from '../../actions/auth/clear-auth';
-import { clearBiometric } from '../../actions/auth';
-import { clearCode } from '../../actions/auth/clear-code';
 
-export const auth = createReducer({}, (builder) => {
+export const auth = createReducer({}, builder => {
   builder.addCase(loginEnd.fulfilled, (state, { payload }) => ({
     ...state,
-    auth: payload?.status === 201 ? true : false,
+    auth: payload?.status === 201,
     isBiometric: payload?.data?.isBiometric,
     isCode: payload?.data?.isCode,
   }));
@@ -38,26 +39,26 @@ export const auth = createReducer({}, (builder) => {
   }));
   builder.addCase(authCodeDelete.fulfilled, (state, { payload }) => ({
     ...state,
-    isCode: null,
+    isCode: undefined,
   }));
   builder.addCase(verify.fulfilled, (state, { payload }) => ({
     ...state,
-    auth: payload?.status === 201 ? true : false,
+    auth: payload?.status === 201,
   }));
   builder.addCase(logout.fulfilled, (state, { payload }) => ({
     ...state,
     auth: false,
   }));
-  builder.addCase(clearAuth, (state) => ({
+  builder.addCase(clearAuth, state => ({
     ...state,
     auth: false,
   }));
-  builder.addCase(clearBiometric, (state) => ({
+  builder.addCase(clearBiometric, state => ({
     ...state,
-    isBiometric: null,
+    isBiometric: undefined,
   }));
-  builder.addCase(clearCode, (state) => ({
+  builder.addCase(clearCode, state => ({
     ...state,
-    isCode: null,
+    isCode: undefined,
   }));
 });

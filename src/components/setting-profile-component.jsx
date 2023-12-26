@@ -481,7 +481,7 @@ export const SettingProfileComponent = ({ profile }) => {
           }}
         >
           <div className='container'>
-            <Link to='https://https://yudginstudio.by'>
+            <Link to='https://yudginstudio.by' target="_blank">
               <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
             </Link>
           </div>

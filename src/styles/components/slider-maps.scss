@@ -40,8 +40,8 @@
       cursor: pointer;
       //display: flex;
       margin: 0 !important;
-      width: px(10);
-      height: px(10);
+      width: px(6);
+      height: px(6);
      border-radius: 100%;
       border: 1px solid black;
       background-color: #fff ;
@@ -240,7 +240,7 @@
   align-items: center;
   cursor: pointer;
   color: white;
-  transition: all 0.3s;
+  //transition: all 0.3s;
   height: 100%;
 }
 
@@ -255,5 +255,5 @@
   background-color: transparent;
   cursor: pointer;
   color: white;
-  transition: all 0.3s;
+  //transition: all 0.3s;
 }

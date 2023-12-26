@@ -19,7 +19,7 @@ export const FaceIdPage = () => {
   const navigate = useNavigate();
   const isCode = useSelector(isCodeSelector);
   const isBiometric = useSelector(isBiometricSelector);
-
+  console.log(isBiometric, 'isBiometric');
   const [code, setCode] = useState('');
   const [greeting, setGreeting] = useState('');
   const [error, setError] = useState(false);

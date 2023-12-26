@@ -57,7 +57,7 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
             Прикрепить файл
           </p>
           <input
-            className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0'
+            className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0 '
             ref={inputRef}
             id='upload-photo'
             type='file'

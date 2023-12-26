@@ -8,9 +8,9 @@ const mapRange = (value, inMin, inMax, outMin, outMax) => {
 
 export const RangeSlider = ({
   min = 0,
-  max = 2000,
-  snapRange = 20,
-  value: defaultValue = 2000,
+  max = 10000,
+  snapRange = 30,
+  value: defaultValue = 10000,
   onChange,
   marks: defaultMarks,
 }) => {
@@ -78,15 +78,18 @@ export const RangeSlider = ({
                 });
                 const mapped = mapRange(x, 0, trackWidth, min, max);
                 const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
-                setValue(newValue);
-                return onChange(newValue);
+                const returnedValue = newValue < 8400 ? Math.round(newValue / 8.535) : newValue < 9000 ? 1000 : 10000;
+                setValue(returnedValue);
+                return onChange(returnedValue);
               }
 
               return onChange(value);
             }}
             onDrag={(event, info) => {
               const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
-              setValue(Math.round(mapped < min ? min : mapped > max ? max : mapped));
+              const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
+              const returnedValue = newValue < 8535 ? Math.round(newValue / 8.535) : newValue < 9000 ? 8535 : 10000;
+              setValue(returnedValue);
             }}
             dragConstraints={constraintsRef}
           />

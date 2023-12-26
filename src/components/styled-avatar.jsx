@@ -141,7 +141,6 @@ export const StyledAvatar = ({ index, eventId }) => {
       setslideIndex(slideIndex - 1);
     }
   };
-  console.log(slideIndex);
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);

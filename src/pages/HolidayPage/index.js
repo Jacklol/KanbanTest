@@ -1,13 +1,12 @@
-import { HomeAddPopup } from '../../components/home-add-popup';
+import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import { TypesIcon } from '../../types/TypesIcon';
-import { Icon } from '../../components/Icon';
-import { px } from '../../constants/Px';
-import {
-  selectionsDate,
 
-} from '../../constants/Component';
+import { HomeAddPopup } from '../../components/home-add-popup';
+import { Icon } from '../../components/Icon';
+import { selectionsDate } from '../../constants/Component';
+import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
+
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
 
@@ -16,33 +15,36 @@ export const HolidayPage = () => {
   }, [pathname]);
 
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-        <HomeAddPopup path='/user-profile'>
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className='opacity-50 font-normal'
-          >
-            {state?.text}
-          </p>
-
-          <div className={`card__popup`}>
-            <Icon viewBox='0 0 21 28' width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
+        <HomeAddPopup path="/user-profile">
+          {state?.text && (
             <p
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className='opacity-50 font-normal'
+              className="font-normal opacity-50"
             >
-             {`${state?.endTime?.hour} ${state?.endDate?.day}.${selectionsDate?.month?.indexOf(state?.endDate?.month)}.${String(
-                state?.endDate?.year,
-                        ).slice(2, 4)}`}
+              {state?.text}
             </p>
-          </div>
+          )}
+          {state?.endTime?.hour && (
+            <div className="card__popup">
+              <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="font-normal opacity-50"
+              >
+                {`${state?.endTime?.hour} ${state?.endDate?.day}.${selectionsDate?.month?.indexOf(
+                  state?.endDate?.month,
+                )}.${String(state?.endDate?.year).slice(2, 4)}`}
+              </p>
+            </div>
+          )}
         </HomeAddPopup>
       </main>
     </div>
