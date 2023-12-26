@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -9,6 +9,7 @@ import { px } from '../constants/Px';
 import RoundedButton from './rounded-button';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
+import { StateContext } from './state-provider';
 
 
 export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
@@ -20,7 +21,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [screenHeight, setScreenHeight] = useState(window.innerHeight);
   const [activeIndex, setActiveIndex] = useState(0);
-
+  const { showSearch, show, handleClose, handleShow } = useContext(StateContext);
   const sliderRef = useRef(null);
 
   useEffect(() => {
@@ -98,13 +99,29 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
             </div>
           ) : img.type === 'blueBg'?(<div className='bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290)}} ><RoundedButton bgShadow>
             <Icon
+              onClick={handleShow}
               type={TypesIcon.PENSIL}
               viewBox={'0 0 18.51 23.873'}
               width={px(18.51)}
               height={px(23.873)}
               fill={'#0A84FE'}
             />
-          </RoundedButton></div>):null}
+          </RoundedButton></div>) : (<div className='relative' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
+            <Icon
+              onClick={handleShow}
+              type={TypesIcon.PENSIL}
+              viewBox={'0 0 18.51 23.873'}
+              width={px(18.51)}
+              height={px(23.873)}
+              fill={'#0A84FE'}
+            />
+          </RoundedButton>
+          <img
+              src={img.src}
+              className='absolute top-0 left-0 slider__image'
+              alt={`slider-${i}`}
+            />
+          </div>)}
         </SwiperSlide>
       ))}
 

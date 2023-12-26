@@ -71,4 +71,4 @@ export {MapsObjectDescriptionPage} from './maps-object-description-page'
 export {ContactsObjectDescriptionPage} from './contacts-object-description-page'
 export {InputWithDataPicker} from './input-with-dataPicker'
 export {ObjectDescriptionComponent} from './object-description-component'
-
+export { StyledAttachment } from './styled-attachment';
