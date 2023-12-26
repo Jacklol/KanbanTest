@@ -12,6 +12,6 @@ export const signupBiometric = async data => {
 
     data,
   });
-  console.log('signupBiometric', response);
+
   return response;
 };
