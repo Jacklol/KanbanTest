@@ -1,20 +1,22 @@
+/* eslint-disable import/no-named-as-default */
 import React, { useContext, useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { eventObjectSelector } from '../../selectors/get-event';
-import { getEvent } from '../../actions/event';
+import { useLocation, useParams } from 'react-router';
+
 import { getContacts } from '../../actions/contacts';
-import { contactsSelector } from '../../selectors/contacts';
+import { getEvent } from '../../actions/event';
+import { StyledAttachment } from '../../components';
+import DraggableModal from '../../components/draggable-modal';
 import ObjectDescriptionComponent from '../../components/object-description-component';
 import { StateContext } from '../../components/state-provider';
-import DraggableModal from '../../components/draggable-modal';
-import { StyledAttachment } from '../../components';
-import { getAttachment } from '../../actions/attachment';
+import { contactsSelector } from '../../selectors/contacts';
+import { eventObjectSelector } from '../../selectors/get-event';
 
 export const ObjectDescriptionPage = () => {
   const data = useSelector(eventObjectSelector);
   const contacts = useSelector(contactsSelector);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const [index, setIndex] = useState(0);
+  const { show, handleClose } = useContext(StateContext);
 
   const { pathname } = useLocation();
   const { id } = useParams();
@@ -46,15 +48,21 @@ export const ObjectDescriptionPage = () => {
 
   window?.addEventListener('scroll', scrollHandler);
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <main>
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAttachment index={0} data={data} />
-        </DraggableModal>
-      </div>
+        <div>
+          <DraggableModal show={show} onClose={handleClose}>
+            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+          </DraggableModal>
+        </div>
         {data && contacts && (
-          <ObjectDescriptionComponent data={data} contacts={contacts} isVisible={isVisible} />
+          <ObjectDescriptionComponent
+            index={index}
+            data={data}
+            setIndex={setIndex}
+            contacts={contacts}
+            isVisible={isVisible}
+          />
         )}
       </main>
     </div>

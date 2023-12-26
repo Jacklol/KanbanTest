@@ -28,17 +28,18 @@ export const eventObject = createReducer({}, builder => {
           }
         : { id: 1, src: '', type: 'blueBg' },
 
-        payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0]
+      payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0].id,
             src: `https://spx.yudgin.com${
               payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0].imageUrl
             }`,
-            type: payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0].type,
+            type: payload?.data?.EventAttachment?.filter(index => index.type === 'POSTCARD')[0]
+              .type,
           }
         : { id: 2, src: '', type: 'blueBg' },
 
-        payload?.data?.EventAttachment?.filter(index => index.type === 'BANNER')[0]
+      payload?.data?.EventAttachment?.filter(index => index.type === 'BANNER')[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === 'BANNER')[0].id,
             src: `https://spx.yudgin.com${
@@ -48,7 +49,7 @@ export const eventObject = createReducer({}, builder => {
           }
         : { id: 3, src: '', type: 'blueBg' },
 
-        payload?.data?.EventAttachment?.filter(index => index.type === 'GAME')[0]
+      payload?.data?.EventAttachment?.filter(index => index.type === 'GAME')[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === 'GAME')[0].id,
             src: `https://spx.yudgin.com${
@@ -58,17 +59,19 @@ export const eventObject = createReducer({}, builder => {
           }
         : { id: 4, src: '', type: 'blueBg' },
 
-        payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0]
+      payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0].id,
             src: `https://spx.yudgin.com${
-              payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0].imageUrl
+              payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0]
+                .imageUrl
             }`,
-            type: payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0].type,
+            type: payload?.data?.EventAttachment?.filter(index => index.type === 'RECREATION')[0]
+              .type,
           }
         : { id: 5, src: '', type: 'blueBg' },
 
-        payload?.data?.EventAttachment?.filter(index => index.type === 'SERVICE')[0]
+      payload?.data?.EventAttachment?.filter(index => index.type === 'SERVICE')[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === 'SERVICE')[0].id,
             src: `https://spx.yudgin.com${

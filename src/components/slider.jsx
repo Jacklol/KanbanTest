@@ -12,7 +12,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { StateContext } from './state-provider';
 
 
-export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
+export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index, setIndex }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -82,7 +82,9 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}
-      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
+      onRealIndexChange={(element) => {setActiveIndex(element.activeIndex)
+        setIndex(element.activeIndex)
+      }}
     >
       {images.map((img, i) => (
         <SwiperSlide key={i}>
@@ -195,7 +197,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard }) => {
         <div className='swiper-button-prev' />
         <div className='swiper-button-next' />
         {!sliderInRegistrationCard ? (
-          activeIndex === 0 ? (
+          index === 0 ? (
             <HeroSearch setShowSearch={setShowSearch} />
           ) : null
         ) : null}
