@@ -1,25 +1,36 @@
+import React from 'react';
 import { Route, Routes } from 'react-router-dom';
+
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
+import { AddAdministratorPage } from './AddAdministratorPage';
+import { AddCardPage } from './AddCardPage';
 import { AddCodePage } from './AddCodePage';
 import { AddEmailPage } from './AddEmailPage';
 import { AddLoyalCardPage } from './AddLoyalCardPage';
 import { AppealsPage } from './AppealsPage';
-import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { BlockedPage } from './BlockedPage';
+import { BlockTheAccountPage } from './BlockTheAccountPage';
+import { BookingPage } from './BookingPage';
 import { CardsTypesPage } from './CardsTypesPage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ClubCardsPage } from './ClubCardsPage';
-import ConfidentialInfoPage from './ConfigentialInfoPage';
+import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
+import { DemandPage } from './DemandPage';
+import { Distribution } from './DistributionPage';
+import { ExtractBookingPage } from './ExtractBookingPage';
+import { ExtractOfferPage } from './ExtractOfferPage';
+import { ExtractStatisticsPage } from './ExtractStatisticsPage';
 import { FaceIdPage } from './FaceIdPage';
 import { FavouritesPage } from './FavouritesPage';
 import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
 import { FinanceMainPage } from './FinanceMainPage';
+import { FinancePage } from './FinancePage';
 import { History } from './History';
 import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
@@ -33,6 +44,10 @@ import { NotificationDevicesList } from './NotificationDevicesList';
 import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
 import { NotificationsPage } from './NotificationsPage';
+import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
+import { ObjectDescriptionPage } from './ObjectDescriptionPage';
+import { ObjectFeedbackPage } from './ObjectFeedbackPage';
+import { ObjectPage } from './ObjectPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
@@ -40,35 +55,24 @@ import { PrivacyPage } from './PrivacyPage';
 import { ProfilePage } from './ProfilePage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
+import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
-import { SMSPage } from './SMSPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
+import { SMSPage } from './SMSPage';
 import { SortPage } from './SortPage';
 import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
+import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { ObjectPage } from './ObjectPage';
-import { DemandPage } from './DemandPage';
-import { ObjectFeedbackPage } from './ObjectFeedbackPage';
-import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
-import { BookingPage } from './BookingPage';
-import { AddCardPage } from './AddCardPage';
-import { FinancePage } from './FinancePage';
-import { AddAdministratorPage } from './AddAdministratorPage';
-import { Distribution } from './DistributionPage';
-import { TransferPage } from './TransferPage';
-import { RootRouter } from './RootRouter';
-import { StatisticsExtractsPage } from './StatisticsExtractsPage';
-import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 
 export const Router = () => (
   <StateProvider>
     <Routes>
-      <Route path='/' element={<HomePage />} />
+      <Route path="/" element={<HomePage />} />
       <Route
         path={routes.profile}
         element={
@@ -90,7 +94,7 @@ export const Router = () => (
         path={routes.addLoyalCard}
         element={
           <RootRouter>
-            <AddLoyalCardPage/>
+            <AddLoyalCardPage />
           </RootRouter>
         }
       />
@@ -106,7 +110,7 @@ export const Router = () => (
         path={routes.objectDescription}
         element={
           <RootRouter>
-            <ObjectDescriptionPage/>
+            <ObjectDescriptionPage />
           </RootRouter>
         }
       />
@@ -436,18 +440,37 @@ export const Router = () => (
         path={routes.distribution}
         element={
           <RootRouter>
-            <Distribution/>
-             </RootRouter>} />
-
-      <Route
-        path={routes.notificationStatistics}
-        element={
-          <RootRouter>
-            <StatisticsExtractsPage />
+            <Distribution />
           </RootRouter>
         }
       />
 
+      <Route
+        path={routes.notificationExtractBooking}
+        element={
+          <RootRouter>
+            <ExtractBookingPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.notificationExtractStatistics}
+        element={
+          <RootRouter>
+            <ExtractStatisticsPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.notificationExtractOffer}
+        element={
+          <RootRouter>
+            <ExtractOfferPage />
+          </RootRouter>
+        }
+      />
 
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
@@ -465,14 +488,3 @@ export const Router = () => (
     </Routes>
   </StateProvider>
 );
-
-
-
-
-
-
-
-
-
-
-
