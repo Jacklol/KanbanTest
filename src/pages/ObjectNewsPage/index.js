@@ -7,6 +7,8 @@ import { useLocation, useParams } from 'react-router';
 import { getEvent } from '../../actions/event';
 import { addNews } from '../../actions/news';
 import {
+  Button,
+  GalleryObjectDescriptionPage,
   HeaderColorBack,
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
@@ -202,25 +204,63 @@ export const ObjectNewsPage = () => {
         >
           <ObjectNameObjectDescriptionPage
             title={`Новости.\nСобытия. Акции`}
-            subTitle="Создавайте и Привлекайте. Самая важная часть вашего мира "
+            subTitle="Работа с сервисом будет возможна, если Вы заполните все формы"
             setInputsData={setInputsData}
             inputsData={inputsData}
-            data={objectNewsPage?.slice(0, 3)}
+            data={objectNewsPage}
             update={updateNameAndDescription}
           />
+          <GalleryObjectDescriptionPage />
         </div>
-        <PeriodDatepicker
-          time={time}
-          datePickerArray={datePickerArray}
-          startDate={startDate}
-          endTime={endTime}
-          endDate={endDate}
-          openPicker={openPicker}
-          gap={14}
-          show={show}
-          setShow={setShow}
-          id={pickerId}
-        />
+        <div
+          style={{
+            paddingLeft: px(15),
+            paddingRight: px(15),
+            paddingTop: px(17),
+          }}
+        >
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className="font-normal"
+          >
+            Действие новости
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              paddingBottom: px(10),
+            }}
+            className="font-normal"
+          >
+            Активность новости не более 30 дней
+          </p>
+          <PeriodDatepicker
+            time={time}
+            datePickerArray={datePickerArray}
+            startDate={startDate}
+            endTime={endTime}
+            endDate={endDate}
+            openPicker={openPicker}
+            gap={14}
+            show={show}
+            setShow={setShow}
+            id={pickerId}
+            paddingBottom={13}
+          />
+          <Button
+            className="w-full border-[1px] border-solid border-[#dddddd]"
+            marginTop={40}
+            height={60}
+            borderRadius={0}
+            onClick={() => {}}
+          >
+            Применить
+          </Button>
+        </div>
         <div
           id="scroll"
           style={{
