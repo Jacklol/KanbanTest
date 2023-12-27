@@ -1,15 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useLocation } from 'react-router';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { debounce } from 'lodash';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useParams } from 'react-router';
 
 import { getEvent } from '../../actions/event';
-import { PeriodDatepicker } from '../../components';
+import { addNews } from '../../actions/news';
+import { HeaderColorBack, PeriodDatepicker, RoundedButton } from '../../components';
+import { Icon } from '../../components/Icon';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { getMonth } from '../../constants/Function';
+import { px } from '../../constants/Px';
+import { eventObjectSelector } from '../../selectors/get-event';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
+  const { id, index } = useParams();
+  const data = useSelector(eventObjectSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -19,7 +28,7 @@ export const ObjectNewsPage = () => {
 
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-  const [id, setId] = useState(1);
+  const [pickerId, setPickerId] = useState(1);
   const [show, setShow] = useState(false);
   const [time, setTime] = useState({
     hour: `${hour}:00` || '1',
@@ -41,6 +50,14 @@ export const ObjectNewsPage = () => {
     year: `${currentYear}` || '2023  ',
   });
 
+  const [inputsData, setInputsData] = useState({
+    title: data?.title,
+    subtitle: data?.subtitle,
+    body: data?.body,
+    startsAt: data?.startsAt,
+    endsAt: data?.endsAt,
+  });
+
   function scrollHandler() {
     if (window.scrollY > scrollValue && scrollValue > 500) {
       setIsVisible(false);
@@ -51,8 +68,34 @@ export const ObjectNewsPage = () => {
   }
 
   const openPicker = value => {
-    setId(value);
+    setPickerId(value);
     setShow(true);
+  };
+
+  const updatedNameAndDescription = () => {
+    setInputsData(inputData => {
+      dispatch(
+        addNews({
+          eventId: id,
+          title: inputData?.title,
+          subtitle: inputData?.subtitle,
+          body: inputData?.body,
+          startsAt: inputData?.startsAt,
+          endsAt: inputData?.endsAt,
+          files: data?.ball,
+        }),
+      );
+      return inputData;
+    });
+  };
+
+  const updateNameAndDescription = useCallback(
+    debounce(() => updatedNameAndDescription(), 2000),
+    [],
+  );
+
+  const handleClear = () => {
+    setInputsData();
   };
 
   const datePickerArray = [
@@ -100,11 +143,9 @@ export const ObjectNewsPage = () => {
     },
   ];
 
-
-
   useEffect(() => {
-    dispatch(getEvent({ id: 12 }));
-  }, []);
+    dispatch(getEvent({ id }));
+  }, [id]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -115,6 +156,14 @@ export const ObjectNewsPage = () => {
   return (
     <div className="global-container ">
       <main>
+        <div className="fixed top-0 z-10 w-full bg-[white]">
+          <HeaderColorBack onClick={() => {}} />
+        </div>
+        {/* <ObjectNameObjectDescriptionPage
+          setInputsData={setInputsData}
+          inputsData={inputsData}
+          update={updateNameAndDescription}
+        /> */}
         {/* {data && contacts && (
           <ObjectDescriptionComponent data={data} contacts={contacts} isVisible={isVisible} />
         )} */}
@@ -128,8 +177,25 @@ export const ObjectNewsPage = () => {
           gap={14}
           show={show}
           setShow={setShow}
-          id={id}
+          id={pickerId}
         />
+        <div
+          id="scroll"
+          style={{
+            bottom: px(-8),
+          }}
+          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
+             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
+        >
+          <RoundedButton onClick={handleClear} bgShadow>
+            <Icon
+              type={TypesIcon.ROUNDEDRETURN}
+              viewBox="0 0 28.451 26.164"
+              width={px(28.451)}
+              height={px(26.164)}
+            />
+          </RoundedButton>
+        </div>
       </main>
     </div>
   );
