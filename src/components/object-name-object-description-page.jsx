@@ -10,6 +10,7 @@ export const ObjectNameObjectDescriptionPage = ({
   title,
   subTitle,
   data,
+  children,
 }) => {
   const handleInputChange = (key, value) => {
     setInputsData(previousInputs => ({
@@ -27,7 +28,7 @@ export const ObjectNameObjectDescriptionPage = ({
             fontSize: px(32),
             lineHeight: px(32),
           }}
-          className={`font-light `}
+          className="whitespace-pre-wrap  font-light"
         >
           {title}
         </p>
@@ -38,6 +39,7 @@ export const ObjectNameObjectDescriptionPage = ({
         </p>
       )}
 
+      {children}
       {data?.length &&
         data?.map(item => (
           <ObjectDescriptionTextarea

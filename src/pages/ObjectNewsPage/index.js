@@ -6,9 +6,19 @@ import { useLocation, useParams } from 'react-router';
 
 import { getEvent } from '../../actions/event';
 import { addNews } from '../../actions/news';
-import { HeaderColorBack, PeriodDatepicker, RoundedButton } from '../../components';
+import {
+  HeaderColorBack,
+  ObjectNameObjectDescriptionPage,
+  PeriodDatepicker,
+  RoundedButton,
+} from '../../components';
 import { Icon } from '../../components/Icon';
-import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
+import {
+  getDaysInMonth,
+  objectNewsPage,
+  selectionsDate,
+  timeDate,
+} from '../../constants/Component';
 import { getMonth } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { eventObjectSelector } from '../../selectors/get-event';
@@ -95,7 +105,33 @@ export const ObjectNewsPage = () => {
   );
 
   const handleClear = () => {
-    setInputsData();
+    setInputsData({
+      title: '',
+      subtitle: '',
+      body: '',
+      startsAt: '',
+      endsAt: '',
+    });
+
+    setTime({
+      hour: `${hour}:00` || '1',
+    });
+
+    setStartDate({
+      day: `${currentDay}` || '1',
+      month: selectionsDate?.month[currentMonth] || 'Январь',
+      year: `${currentYear}` || '2023',
+    });
+
+    setEndTime({
+      hour: `${hour}:00` || '1',
+    });
+
+    setEndDate({
+      day: `${currentDay}` || '1',
+      month: selectionsDate?.month[currentMonth] || 'Январь',
+      year: `${currentYear}` || '2023  ',
+    });
   };
 
   const datePickerArray = [
@@ -159,14 +195,20 @@ export const ObjectNewsPage = () => {
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack onClick={() => {}} />
         </div>
-        {/* <ObjectNameObjectDescriptionPage
-          setInputsData={setInputsData}
-          inputsData={inputsData}
-          update={updateNameAndDescription}
-        /> */}
-        {/* {data && contacts && (
-          <ObjectDescriptionComponent data={data} contacts={contacts} isVisible={isVisible} />
-        )} */}
+        <div
+          style={{
+            marginTop: px(79),
+          }}
+        >
+          <ObjectNameObjectDescriptionPage
+            title={`Новости.\nСобытия. Акции`}
+            subTitle="Создавайте и Привлекайте. Самая важная часть вашего мира "
+            setInputsData={setInputsData}
+            inputsData={inputsData}
+            data={objectNewsPage?.slice(0, 3)}
+            update={updateNameAndDescription}
+          />
+        </div>
         <PeriodDatepicker
           time={time}
           datePickerArray={datePickerArray}
