@@ -111,10 +111,14 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
             </div>
           ) : img.type === 'blueBg' ? (
             <div
-              className="flex w-full items-center justify-center bg-[#B6DAFD]"
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290) }}
             >
-              <RoundedButton bgShadow>
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
+              >
                 <Icon
                   onClick={handleShow}
                   type={TypesIcon.PENSIL}
@@ -124,6 +128,25 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   fill="#0A84FE"
                 />
               </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
             </div>
           ) : img.type === 'LOGO' ? (
             <div
@@ -133,7 +156,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={() => {
@@ -147,22 +170,25 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   fill="#0A84FE"
                 />
               </RoundedButton>
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(185), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setIndex(emptyIndex)
-                    handleShow()}}
-                  type={TypesIcon.PLUSFORBUTTON}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
               <img
                 src={img.src}
                 className="slider__image"
@@ -182,7 +208,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={handleShow}
@@ -193,6 +219,25 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   fill="#0A84FE"
                 />
               </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
               <img
                 src={img.src}
                 className="slider__image"
@@ -211,7 +256,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={handleShow}
@@ -222,6 +267,25 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   fill="#0A84FE"
                 />
               </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
               <img
                 src={img.src}
                 className="slider__image"
@@ -242,7 +306,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={handleShow}
@@ -253,6 +317,25 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   fill="#0A84FE"
                 />
               </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
               <img
                 src={img.src}
                 className="slider__image"
