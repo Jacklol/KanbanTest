@@ -148,7 +148,7 @@ export const BlockTheAccountPage = () => {
           title={'Ваша надпись на входе'}
           value={value}
           onChange={(e) => changeHandler(e)}
-          placeholder={'Введите текст (не > 60 зн.)'}
+          placeholder={'Введите текст'}
         />
       </div>
 

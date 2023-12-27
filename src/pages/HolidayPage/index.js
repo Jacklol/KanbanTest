@@ -14,20 +14,28 @@ export const HolidayPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+
   return (
     <div className="global-container">
       <main>
-        <HomeAddPopup path="/user-profile">
+        <HomeAddPopup  path="/user-profile">
           {state?.text && (
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-              className="font-normal opacity-50"
-            >
-              {state?.text}
-            </p>
+            <div className='flex justify-center items-center '>
+              <div className='flex flex-column justify-center items-center ' style={{
+                width:px(172),
+              }}> <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  wordBreak:'break-word'
+                }}
+                className="font-normal opacity-50 text-center line-clamp-3 "
+              >
+                {state?.text}
+              </p></div>
+            </div>
+
+
           )}
           {state?.endTime?.hour && (
             <div className="card__popup">
