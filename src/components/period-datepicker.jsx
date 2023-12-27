@@ -13,6 +13,7 @@ export const PeriodDatepicker = ({
   endDate,
   openPicker,
   gap = 14,
+  paddingBottom = 20,
   show,
   setShow,
   id,
@@ -59,7 +60,7 @@ export const PeriodDatepicker = ({
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
-                    paddingBottom: px(20),
+                    paddingBottom: px(paddingBottom),
                   }}
                   className="font-normal  opacity-50"
                 >
