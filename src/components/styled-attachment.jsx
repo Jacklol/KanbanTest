@@ -51,7 +51,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file,
+                file: file,
               }));
             };
 
@@ -101,11 +101,11 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
       if (id) {
         /* formDateFile.append('files', croppedImage); */
-        formDateFile.append('file', croppedImage);
+        formDateFile.append('file', croppedImg);
         dispatch(updateAttachment({ data: formDateFile, id }));
         handleClose();
       } else {
-        formDateFile.append('file', croppedImage);
+        formDateFile.append('file', croppedImg);
         formDateFile.append('eventId', data?.id);
         formDateFile.append('type', type);
         dispatch(addAttachment(formDateFile));

@@ -128,6 +128,7 @@ import { ReactComponent as confirm } from './icons/confirm.svg';
 import { ReactComponent as first } from './icons/first.svg';
 import { ReactComponent as phone } from './icons/phone.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
+import { ReactComponent as addPlus } from './icons/add-plus.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -256,6 +257,7 @@ const sprite = {
   [TypesIcon.FIRST]:first,
   [TypesIcon.PHONE]:phone,
   [TypesIcon.RESIZE]:resize,
+  [TypesIcon.ADDPLUS]: addPlus,
 };
 
 export const Icon = (props) => {

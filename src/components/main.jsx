@@ -20,7 +20,7 @@ export const Main = ({
   paddingBottom,
   withUserId,
   withBanner,
-
+                       titleWidth
 }) => {
   const navigete = useNavigate();
   const { pathname } = useLocation();
@@ -97,6 +97,7 @@ export const Main = ({
                   style={{
                     fontSize: `${px(fontSize || 32)}`,
                     lineHeight: ` ${px(lineHeight || 43)}`,
+                    width: titleWidth && px(289),
                   }}
                   className={`${light ? 'font-light' : 'font-normal'} text-[#000000] ${
                     center && 'text-center'

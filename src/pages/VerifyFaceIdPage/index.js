@@ -82,6 +82,7 @@ export const VerifyFaceIdPage = () => {
       light
       lineHeight={32}
       paddingBottom
+      titleWidth
     >
       <div
         style={{
@@ -100,6 +101,7 @@ export const VerifyFaceIdPage = () => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              width: px(218),
             }}
             className="font-normal"
           >
