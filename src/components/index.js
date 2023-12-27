@@ -69,4 +69,7 @@ export { SliderNews } from './slider-news';
 export { StateProvider } from './state-provider';
 export { StyledAttachment } from './styled-attachment';
 export { StyledAvatar } from './styled-avatar';
+export { StyledVideo } from './styled-video';
+export { Switch } from './switch';
 export { Tabs } from './tabs';
+export { YandexMap } from './yandex-map';
