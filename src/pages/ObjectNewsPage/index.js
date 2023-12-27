@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { debounce } from 'lodash';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useParams } from 'react-router';
 
@@ -13,8 +13,11 @@ import {
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
   RoundedButton,
+  StyledAttachment,
 } from '../../components';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
+import { StateContext } from '../../components/state-provider';
 import {
   getDaysInMonth,
   objectNewsPage,
@@ -29,7 +32,9 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
-  const { id, index } = useParams();
+  const { id } = useParams();
+  const [index, setIndex] = useState(0);
+  const { show, handleClose } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
 
   const date = new Date();
@@ -37,11 +42,11 @@ export const ObjectNewsPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-
+  const 
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [pickerId, setPickerId] = useState(1);
-  const [show, setShow] = useState(false);
+
   const [time, setTime] = useState({
     hour: `${hour}:00` || '1',
   });
@@ -194,6 +199,11 @@ export const ObjectNewsPage = () => {
   return (
     <div className="global-container ">
       <main>
+        <div>
+          <DraggableModal show={show} onClose={handleClose}>
+            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+          </DraggableModal>
+        </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack onClick={() => {}} />
         </div>
