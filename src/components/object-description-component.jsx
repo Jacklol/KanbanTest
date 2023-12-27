@@ -1,14 +1,11 @@
+/* eslint-disable unicorn/no-null */
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateContacts } from '../actions/contacts';
 import { updateEvent } from '../actions/event';
-import {
-  objectDescriptionPageData,
-  objectDescriptionPageTextareaSizes,
-  timeDate
-} from '../constants/Component';
+import { objectDescriptionPageData, timeDate, objectDescriptionPageTextareaSizes } from '../constants/Component';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import ContactsObjectDescriptionPage from './contacts-object-description-page';
@@ -21,7 +18,7 @@ import ObjectNameObjectDescriptionPage from './object-name-object-description-pa
 import RoundedButton from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
 
-export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
+export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, setIndex }) => {
   const dispatch = useDispatch();
   const [id, setId] = useState(null);
   const [isPeriod, setIsPeriod] = useState('');
@@ -275,7 +272,7 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
           update={updateNameAndDescription}
         />
 
-        <GalleryObjectDescriptionPage />
+        <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />
 
         <RulesObjectDescriptionPage
           setInputsData={setInputsData}
