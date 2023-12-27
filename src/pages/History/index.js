@@ -15,7 +15,7 @@ export const History = () => {
   }, []);
 
   return (
-    <Main title='История посещен...' light>
+    <Main title='История посещен...' light paddingBottom>
       <p
         style={{
           fontSize: px(15),

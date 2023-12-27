@@ -6,7 +6,6 @@ import { px } from '../../constants/Px';
 export const DemandPage = () => {
   const { pathname, state } = useLocation();
 
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -17,11 +16,12 @@ export const DemandPage = () => {
       registration
       isIconRegistretion
       navigatePatch={`${state?.prevPath}`}
+      paddingBottom
     >
       <div
         style={{
           gap: px(27),
-          paddingTop: px(12),
+          marginTop: px(4),
         }}
         className='flex flex-col'
       >
