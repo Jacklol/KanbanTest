@@ -1,15 +1,15 @@
 import React, { useContext, useEffect, useState } from "react"
 import { useNavigate } from "react-router"
-import { countriesDataArray } from "../data/countries"
-import Button from "./button"
-import { SearchMenuItemPreferencesSelect } from "./search-menu-item-preferences-select"
-import { StateContext } from "./state-provider"
-import { TypesIcon } from '../types/TypesIcon';
-import { px } from '../constants/Px';
-import { Icon } from './Icon';
+import { useLocation } from 'react-router-dom';
+import { StateContext } from '../../components/state-provider';
+import { countriesDataArray } from '../../data/countries';
+import { SearchMenuItemPreferencesSelect } from '../../components/search-menu-item-preferences-select';
+import { Button } from '../../components';
+import { Main } from '../../components';
 
-export const SearchMenuItemPreferences = () => {
+export const PreferencesPage = () => {
     const navigate = useNavigate()
+    const { pathname } = useLocation();
 
     const {  setSelectedPreferences } = useContext(StateContext);
     const [selectedCountry, setSelectedCountry] = useState(
@@ -37,23 +37,19 @@ export const SearchMenuItemPreferences = () => {
     const handleNavigate =()=> {
         navigate(-1)
     }
-
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
     return (
-        <div className='search-menu-item-preferences'>
-            <div
-                className='search-menu-item-preferences-close'
-                onClick={handleNavigate}
-            >
-                <Icon
-                  type={TypesIcon.CLOSE}
-                  width={px(17)}
-                  height={px(17)}
-                  viewBox={'0 0 17 17'}
-                />
-            </div>
-            <div className='search-menu-item-preferences-overflow'>
-                <div className='search-menu-item-preferences-container'>
-                    <h2>Предпочтения</h2>
+      <Main
+        light
+        title={'Предпочтения'}
+        registration
+        isIconRegistretion
+        navigatePatch={handleNavigate}
+
+      >
+
                     <div className='search-menu-item-preferences-inputs'>
                         <SearchMenuItemPreferencesSelect
                             title='Страна'
@@ -123,10 +119,11 @@ export const SearchMenuItemPreferences = () => {
                     >
                         Применить
                     </Button>
-                </div>
-            </div>
-        </div>
+
+
+
+          </Main>
     )
 }
 
-export default SearchMenuItemPreferences
+export default PreferencesPage
