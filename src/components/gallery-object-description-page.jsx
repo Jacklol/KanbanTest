@@ -2,56 +2,17 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 
 import { px } from '../constants/Px';
-import { eventObjectSelector, imagesObjectSelector } from '../selectors/get-event';
+import { galleryObjectSelector, imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Slider } from './slider';
 
 export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
-  const data = useSelector(eventObjectSelector);
   const images = useSelector(imagesObjectSelector);
+  const gallery = useSelector(galleryObjectSelector);
+  const IMAGES = [images, gallery];
 
   const objectDescriptionPageSliders = [
-    {
-      id: 1,
-      title: ' Логотип. Открытка, …',
-      top: 33,
-      bottom: 26.26,
-      images: [
-        { id: 1, src: '', type: 'blueBg' },
-        { id: 2, src: '', type: 'blueBg' },
-        { id: 3, src: '', type: 'blueBg' },
-        { id: 4, src: '', type: 'blueBg' },
-        { id: 5, src: '', type: 'blueBg' },
-        { id: 6, src: '', type: 'blueBg' },
-      ],
-    },
-  ];
-
-  /* useEffect(() => {
-    const Images = [];
-  
-  Images[0] = data?.EventAttachment?.filter(i => i.type === 'LOGO')[0] ?
-    data?.EventAttachment?.filter(i => i.type === 'LOGO').map(i => ({id: i.id, src: 'https://spx.yudgin.com' + i.imageUrl, type: i.type})) :
-    [{ id: 1, src: '', type: 'blueBg' }];
-    setImg(Images)
-  }, [data]) */
-
-  /* const Images = [];
-  
-  Images[0] = data?.EventAttachment?.filter(i => i.type === 'LOGO')[0] ?
-    data?.EventAttachment?.filter(i => i.type === 'LOGO').map(i => ({id: i.id, src: 'https://spx.yudgin.com' + i.imageUrl, type: i.type})) :
-    { id: 1, src: '', type: 'blueBg' }; */
-
-  /* const data = useSelector(eventObjectSelector);
-
-  const Images = data?.EventAttachment?.map(item => ({
-    id: item.id,
-    src: item.imageUrl,
-    type: item.type,
-  }));
-
-  export const objectDescriptionPageSliders = [
     {
       id: 1,
       title: ' Логотип. Открытка, …',
@@ -72,7 +33,6 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
       top: 26,
       bottom: 23.26,
       images: [
-        // {id:000, src:scr?src:'', type:src?'img':'blueBg'}
         { id: 1, src: '', type: 'blueBg' },
         { id: 2, src: '', type: 'blueBg' },
         { id: 3, src: '', type: 'blueBg' },
@@ -81,7 +41,7 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
         { id: 6, src: '', type: 'blueBg' },
       ],
     },
-  ]; */
+  ];
 
   return (
     <>
@@ -94,7 +54,7 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
         </p>
       </div>
 
-      {objectDescriptionPageSliders.map(item => (
+      {objectDescriptionPageSliders.map((item, ind) => (
         <>
           <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
@@ -115,7 +75,12 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
           </div>
 
           <div className="w-full ">
-            <Slider images={images} sliderInRegistrationCard index={index} setIndex={setIndex} />
+            <Slider
+              images={IMAGES[ind]}
+              sliderInRegistrationCard
+              index={index}
+              setIndex={setIndex}
+            />
           </div>
         </>
       ))}

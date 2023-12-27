@@ -1576,3 +1576,12 @@ export const styledAttachment = [
     viewBox: '0 0 70 70',
   },
 ];
+
+export const objectImageTypeSlider = [
+  'LOGO',
+  'POSTCARD',
+  'BANNER',
+  'GAME',
+  'RECREATION',
+  'SERVICE',
+];
