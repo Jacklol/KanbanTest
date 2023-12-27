@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
 import { getEvent, locationEvent } from '../../actions/event';
@@ -36,5 +37,17 @@ export const eventObject = createReducer({}, builder => {
         type: item?.type,
       }),
     ),
+    emptyIndex: objectImageTypeSlider
+      .map((type, index_) =>
+        payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
+          ? {
+              id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
+              src: `https://spx.yudgin.com${
+                payload?.data?.EventAttachment?.filter(index => index.type === type)[0].imageUrl
+              }`,
+              type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
+            }
+          : undefined,
+    ).indexOf(undefined),
   }));
 });

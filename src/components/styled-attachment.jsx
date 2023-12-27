@@ -22,12 +22,13 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const cropReference = useRef(null);
-  const inputReference = useRef(null);
-  const [filesSource, setFilesSource] = useState(null);
+  const cropRef = useRef(null);
+  const inputRef = useRef(null);
+  const [filesSrc, setFilesSrc] = useState(null);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [croppedAreaPixels, setcroppedAreaPixels] = useState(null);
   const [disabled, setDisabled] = useState(false);
+  const [slideIndex, setslideIndex] = useState(index || 0);
   const [croppedImage, setCroppedImage] = useState(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -35,96 +36,67 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
   // handle Change
   const handleImgChange = event => {
-    if (event?.target?.files[0] && event.target.files) {
+    if (event?.target?.files[0]) {
+      if (event.target.files) {
       const { files } = event.target;
-
       // eslint-disable-next-line no-underscore-dangle
-      for (let index_ = 0; index_ < files.length; index_ + 1) {
-        const file = files.item(index_);
+        for (let index_ = 0; index_ < files.length; index_++) {
+          const file = files.item(index_);
 
-        if (file) {
-          const reader = new FileReader();
+          if (file) {
+            const reader = new FileReader();
 
-          reader.addEventListener('load', event_ => {
-            setFilesSource(previousState => ({
-              ...previousState,
-              [file.name]: String(event_.target?.result) || '',
-              url: String(event_.target?.result) || '',
-              file,
-            }));
-          });
+            reader.onload = (event_) => {
+              setFilesSrc(previousState => ({
+                ...previousState,
+                [file.name]: String(event_.target?.result) || '',
+                url: String(event_.target?.result) || '',
+                file,
+              }));
+            };
 
-          reader.readAsDataURL(file);
+            reader.readAsDataURL(file);
+          }
         }
       }
     }
     setDisabled(true);
   };
 
-  const handleCropComplete = useCallback((croppedArea, area) => {
-    setcroppedAreaPixels(area);
+  const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
+    setcroppedAreaPixels(croppedAreaPixels);
   }, []);
 
-  const handleSave = async event => {
-    event.preventDefault();
+  const handleSave = async event_ => {
+    event_.preventDefault();
 
     try {
       const formDateFile = new FormData();
 
-      const croppedImg = await getCroppedImg(filesSource?.url, croppedAreaPixels, 0);
+      const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImg);
 
       let id;
       let type;
-      switch (index) {
-        case 0: {
-          id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
-          type = 'LOGO';
-
-          break;
-        }
-        case 1: {
-          id = data?.EventAttachment?.filter(item => item.type === 'POSTCARD')[0]?.id;
-          type = 'POSTCARD';
-
-          break;
-        }
-        case 2: {
-          id = data?.EventAttachment?.filter(item => item.type === 'BANNER')[0]?.id;
-          type = 'BANNER';
-
-          break;
-        }
-        case 3: {
-          id = data?.EventAttachment?.filter(item => item.type === 'GAME')[0]?.id;
-          type = 'GAME';
-
-          break;
-        }
-        case 4: {
-          id = data?.EventAttachment?.filter(item => item.type === 'RECREATION')[0]?.id;
-          type = 'RECREATION';
-
-          break;
-        }
-        case 5: {
-          id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
-          type = 'SERVICE';
-
-          break;
-        }
-        case 8: {
-          id = data?.EventAttachment?.filter(item => item.type === 'GALLERY')[0]?.id;
-          type = 'GALLERY';
-
-          break;
-        }
-
-        default: {
-          break;
-        }
-        // No default
+      if (index === 0) {
+        id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+        type = 'LOGO';
+      } else if (index === 1) {
+        id = data?.EventAttachment?.filter(item => item.type === 'POSTCARD')[0]?.id;
+        type = 'POSTCARD';
+      } else if (index === 2) {
+        id = data?.EventAttachment?.filter(item => item.type === 'BANNER')[0]?.id;
+        type = 'BANNER';
+      } else if (index === 3) {
+        id = data?.EventAttachment?.filter(item => item.type === 'GAME')[0]?.id;
+        type = 'GAME';
+      } else if (index === 4) {
+        id = data?.EventAttachment?.filter(item => item.type === 'RECREATION')[0]?.id;
+        type = 'RECREATION';
+      } else if (index === 5) {
+        id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
+        type = 'SERVICE';
       }
 
       if (id) {
@@ -142,7 +114,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
       setCroppedImage(null);
       setCrop({ x: 0, y: 0 });
-      setFilesSource(null);
+      setFilesSrc(null);
       setCroppedImage(null);
     } catch (error) {
       console.error(error);
@@ -154,7 +126,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   const handleDeletePhoto = () => {
     setCroppedImage(null);
     setCrop({ x: 0, y: 0 });
-    setFilesSource(null);
+    setFilesSrc(null);
     setDisabled(false);
   };
 
@@ -250,7 +222,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
             key={index}
           >
-            {!filesSource && !eventObject[index]?.src ? (
+            {!filesSrc && !eventObject[index]?.src ? (
               <div
                 style={{
                   width: px(styledAttachment?.[index]?.cropWidth),
@@ -284,8 +256,8 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
             <Cropper
               key={index}
-              imageRef={cropReference}
-              image={filesSource?.url}
+              imageRef={cropRef}
+              image={filesSrc?.url}
               crop={crop}
               zoom={zoom}
               onCropChange={setCrop}
@@ -323,7 +295,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               }}
               className="flex items-center"
             >
-              <RoundedButton onClick={handleSave} bgShadow disabled={!filesSource}>
+              <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
                 <Icon
                   type={TypesIcon.CONFIRM}
                   viewBox="0 0 19.59 24.806"
@@ -347,7 +319,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 </RoundedButton>
                 <input
                   className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputReference}
+                  ref={inputRef}
                   id="upload-photo"
                   type="file"
                   accept="image/*"
@@ -365,7 +337,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   />
                 </RoundedButton>
               )}
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSource}>
+              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
                 <Icon
                   type={TypesIcon.SMALLBASKET}
                   viewBox="0 0 20.5 25.231"

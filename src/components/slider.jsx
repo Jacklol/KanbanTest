@@ -12,6 +12,8 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 import { StyledVideo } from './styled-video';
+import { useSelector } from 'react-redux';
+import { emptyIndexObjectSelector } from '../selectors/get-event';
 
 export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index, setIndex }) => {
   const navigate = useNavigate();
@@ -24,6 +26,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
   const [activeIndex, setActiveIndex] = useState(0);
   const { showSearch, show, handleClose, handleShow } = useContext(StateContext);
   const sliderReference = useRef(null);
+  const emptyIndex = useSelector(emptyIndexObjectSelector);
 
   useEffect(() => {
     const handleResize = () => {
@@ -133,8 +136,27 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 style={{ top: px(120), left: px(135), zIndex: 5 }}
               >
                 <Icon
-                  onClick={handleShow}
+                  onClick={() => {
+                    setIndex(0);
+                    handleShow();
+                  }}
                   type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(185), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setIndex(emptyIndex)
+                    handleShow()}}
+                  type={TypesIcon.PLUSFORBUTTON}
                   viewBox="0 0 18.51 23.873"
                   width={px(18.51)}
                   height={px(23.873)}

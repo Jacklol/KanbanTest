@@ -8,3 +8,7 @@ export const galleryObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.gallery,
 );
+export const emptyIndexObjectSelector = createSelector(
+  selectRoot,
+  eventObject => eventObject?.emptyIndex,
+);
