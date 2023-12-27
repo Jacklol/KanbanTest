@@ -47,6 +47,7 @@ import { NotificationsPage } from './NotificationsPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
 import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
+import { ObjectNewsPage } from './ObjectNewsPage';
 import { ObjectPage } from './ObjectPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
@@ -468,6 +469,15 @@ export const Router = () => (
         element={
           <RootRouter>
             <ExtractOfferPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.objectNews}
+        element={
+          <RootRouter>
+            <ObjectNewsPage />
           </RootRouter>
         }
       />

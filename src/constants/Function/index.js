@@ -1,6 +1,7 @@
-import { userCardMonthDate } from '../Component';
-import * as XLSX from 'xlsx'
-import { jsPDF } from "jspdf";
+import { selectionsDate, userCardMonthDate } from '../Component';
+import * as XLSX from 'xlsx';
+import { jsPDF } from 'jspdf';
+
 export const getFormatDate = (dateStr, isHours, feedback) => {
   if (dateStr) {
     const date = new Date(dateStr);
@@ -24,7 +25,7 @@ export const getFormatDate = (dateStr, isHours, feedback) => {
   }
 };
 
-export const getFormatDateHours = (dateStr) => {
+export const getFormatDateHours = dateStr => {
   const date = new Date(dateStr);
 
   const hours = date?.getHours()?.toString()?.padStart(2, '0');
@@ -35,14 +36,14 @@ export const getFormatDateHours = (dateStr) => {
 
 export const getFormatDateDayMonthYear = () => {
   const date = new Date();
-  const day = date?.getDate()?.toString()?.padStart(2, '0');
-  const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
-  const year = date?.getFullYear()?.toString();
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear().toString();
 
-  return ` ${day}.${month}.${year}`;
+  return `${day}.${month}.${year}`;
 };
 
-export const getMinutesString = (minutes) => {
+export const getMinutesString = minutes => {
   const lastDigit = minutes % 10;
   if (lastDigit === 1 && minutes !== 11) {
     return 'минуту';
@@ -53,7 +54,7 @@ export const getMinutesString = (minutes) => {
   }
 };
 
-export  const saveEmptyFile = (fileType) => {
+export const saveEmptyFile = fileType => {
   if (fileType === 'EXCEL') {
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet([]);
@@ -72,4 +73,34 @@ export  const saveEmptyFile = (fileType) => {
     link.download = filename;
     link.click();
   }
+};
+
+export const formatDate = dateObject => {
+  const day = dateObject.day < 10 ? `0${dateObject.day}` : dateObject.day;
+  const month = selectionsDate.month.indexOf(dateObject.month) + 1;
+  const monthString = month < 10 ? `0${month}` : month;
+  const year = String(dateObject.year).slice(2, 4);
+
+  return `${day}.${monthString}.${year}`;
+};
+
+export const formatTime = value => {
+  const day = value < 10 ? `0${value}` : value;
+
+  return `${day}`;
+};
+
+export const getPeriod = (id, time, endTime, startDate, endDate) => {
+  const period =
+    id === 1 || id === 3
+      ? formatTime(id === 1 ? time?.hour : endTime?.hour)
+      : formatDate(id === 2 ? startDate : endDate);
+
+  return `${period}`;
+};
+
+export const getMonth = date => {
+  const month = selectionsDate?.month ? selectionsDate.month.indexOf(date) + 1 : undefined;
+
+  return `${month}`;
 };
