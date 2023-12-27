@@ -1,11 +1,14 @@
-/* eslint-disable unicorn/no-null */
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateContacts } from '../actions/contacts';
 import { updateEvent } from '../actions/event';
-import { objectDescriptionPageData, timeDate } from '../constants/Component';
+import {
+  objectDescriptionPageData,
+  objectDescriptionPageTextareaSizes,
+  timeDate
+} from '../constants/Component';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import ContactsObjectDescriptionPage from './contacts-object-description-page';
@@ -18,7 +21,7 @@ import ObjectNameObjectDescriptionPage from './object-name-object-description-pa
 import RoundedButton from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
 
-export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, setIndex }) => {
+export const ObjectDescriptionComponent = ({ data, contacts, isVisible }) => {
   const dispatch = useDispatch();
   const [id, setId] = useState(null);
   const [isPeriod, setIsPeriod] = useState('');
@@ -264,12 +267,15 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, s
         }}
       >
         <ObjectNameObjectDescriptionPage
+          title="Название. Фото. Описание объекта"
+          subTitle="Работа с сервисом будет возможна, если Вы заполните все формы "
           setInputsData={setInputsData}
           inputsData={inputsData}
+          data={objectDescriptionPageTextareaSizes?.slice(0, 2)}
           update={updateNameAndDescription}
         />
 
-        <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />
+        <GalleryObjectDescriptionPage />
 
         <RulesObjectDescriptionPage
           setInputsData={setInputsData}

@@ -214,7 +214,6 @@ export const mobilePageLinks = [
   },
 ];
 
-
 export const blockTheAccountPageTimeData = [
   {
     id: 5,
@@ -769,7 +768,7 @@ export const getDaysInMonth = (year, month) => {
   return new Date(year, month, 0).getDate();
 };
 
-export const getData = (data) => {
+export const getData = data => {
   const date = new Date();
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
@@ -778,8 +777,8 @@ export const getData = (data) => {
   if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     const NewDataYear = {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
-      day: selectionsDate?.day?.filter((item) => +item >= currentDay),
-      year: selectionsDate?.year?.filter((item) => +item >= currentYear),
+      day: selectionsDate?.day?.filter(item => +item >= currentDay),
+      year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
 
     return NewDataYear;
@@ -787,7 +786,7 @@ export const getData = (data) => {
     const NewData = {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
       day: selectionsDate?.day,
-      year: selectionsDate?.year?.filter((item) => +item >= currentYear),
+      year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
     return NewData;
   }
@@ -1275,10 +1274,9 @@ export const transferTheAccountPageTimeData = {
   ],
 };
 
-
 export const objectDescriptionPageTextareaSizes = [
   {
-    id: 1,
+    id: 0,
     placeholder: 'Введите текст',
     title: 'Название',
     textareaHeight: 75,
@@ -1289,9 +1287,10 @@ export const objectDescriptionPageTextareaSizes = [
     paddingTop: 11,
     paddingLeft: 18,
     paddingRight: 18,
+    objectKey: 'objectName',
   },
   {
-    id: 2,
+    id: 1,
     top: 0,
     bottom: 27,
     height: 330,
@@ -1303,9 +1302,10 @@ export const objectDescriptionPageTextareaSizes = [
     placeholder: 'Введите текст',
     textareaHeight: 286,
     textareaLight: true,
+    objectKey: 'objectDescription',
   },
   {
-    id: 3,
+    id: 2,
     textareaHeight: 67,
     textareaLight: true,
     placeholder: 'Введите текст',
@@ -1339,7 +1339,7 @@ export const objectDescriptionPageData = {
   webPage1: '',
   webPage2: '',
   accountId: '',
-}
+};
 export const objectDescriptionPageInputs = [
   {
     id: 1,
