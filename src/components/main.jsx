@@ -37,9 +37,10 @@ export const Main = ({
   }, [pathname]);
 
   return (
-    <div className='home-add-popup-container'>
-      <div className='home-add-popup-container-overflow'>
-        <div className={`  home-add-popup-content ${paddingBottom ? 'pb-[80px]' : ''}`}>
+    <div className='global-container'>
+      <main>
+        <div style={{paddingBottom:paddingBottom && px(80)}}>
+<div className='w-full ' style={{height:px(60)}}>
           {withUserId && (
             <div
               style={{ top: px(22) }}
@@ -84,6 +85,7 @@ export const Main = ({
               )}
             </div>
           </div>
+</div>
           <div
             style={{
               padding: `${withBanner ? px(10) : px(19)} ${px(15)} ${px(18)} ${px(15)}`,
@@ -135,7 +137,7 @@ export const Main = ({
             {children}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };
