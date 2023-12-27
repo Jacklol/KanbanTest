@@ -207,7 +207,7 @@ export const ObjectPage = () => {
                       >
                         <div>
                           <img
-                            src={game}
+                            src={`https://spx.yudgin.com${event?.EventAttachment[1]?.imageUrl}`}
                             alt='Игра'
                             className='w-full'
                             style={{ height: px(110) }}
@@ -226,7 +226,7 @@ export const ObjectPage = () => {
                       >
                         <div>
                           <img
-                            src={game}
+                            src={`https://spx.yudgin.com${event?.EventAttachment[5]?.imageUrl}`}
                             alt='Игра'
                             className='w-full'
                             style={{ height: px(110) }}

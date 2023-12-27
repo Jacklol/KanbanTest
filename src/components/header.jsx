@@ -49,7 +49,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
             className="navbar__item navbar-item "
             style={{ marginRight: px(6), marginLeft: px(-6) }}
           >
-            <div className="navbar-item__link " onClick={handleOpen} onKeyDown={handleOpen}>
+            <div className="navbar-item__link  " onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
                   type={TypesIcon.BLACKSEARCH}
@@ -115,7 +115,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/login">
+              <Link className="navbar-item__link notifications" to="/notifications">
                 <span>15</span>
                 <Icon
                   type={TypesIcon.HEADERBELL}
