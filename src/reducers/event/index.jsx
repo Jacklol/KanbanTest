@@ -18,7 +18,7 @@ export const eventObject = createReducer({}, builder => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
     object: payload?.data,
-    images: objectImageTypeSlider.map(type =>
+    images: objectImageTypeSlider.map((type, index_) =>
       payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
@@ -27,7 +27,7 @@ export const eventObject = createReducer({}, builder => {
             }`,
             type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
           }
-        : { id: 1, src: '', type: 'blueBg' },
+        : { id: index_, src: '', type: 'blueBg' },
     ),
     gallery: payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').map(
       item => ({
