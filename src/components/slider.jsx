@@ -1,16 +1,17 @@
+import 'swiper/scss';
+
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/scss';
-import { HeroSearch } from './hero-search';
-import StyledVideo from './styled-video';
-import { px } from '../constants/Px';
-import RoundedButton from './rounded-button';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { StateContext } from './state-provider';
 
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { HeroSearch } from './hero-search';
+import { Icon } from './Icon';
+import { RoundedButton } from './rounded-button';
+import { StateContext } from './state-provider';
+import { StyledVideo } from './styled-video';
 
 export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index, setIndex }) => {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
   const [screenHeight, setScreenHeight] = useState(window.innerHeight);
   const [activeIndex, setActiveIndex] = useState(0);
   const { showSearch, show, handleClose, handleShow } = useContext(StateContext);
-  const sliderRef = useRef(null);
+  const sliderReference = useRef(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -44,8 +45,12 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
     };
     checkScreenConditions();
 
-    const handleOutsideClick = (e) => {
-      if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
+    const handleOutsideClick = e => {
+      if (
+        sliderReference.current &&
+        !sliderReference.current.contains(e.target) &&
+        isVideoPlaying
+      ) {
         setIsVideoPlaying(false);
       }
     };
@@ -57,7 +62,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
     };
   }, [screenWidth, screenHeight, isVideoPlaying]);
 
-  const openPopup = (index) => {
+  const openPopup = index => {
     setSelectedSlideIndex(index);
     navigate('/slider', { state: images });
   };
@@ -68,138 +73,188 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
       modules={[Navigation, Pagination]}
       pagination={{ clickable: true }}
       navigation={
-        !screenWidthHorizontal
+        screenWidthHorizontal
           ? {
-              prevEl: '.swiper-button-prev',
-              nextEl: '.swiper-button-next',
-            }
-          : {
               prevEl: '.popup-arrow-prev',
               nextEl: '.popup-arrow-next',
+            }
+          : {
+              prevEl: '.swiper-button-prev',
+              nextEl: '.swiper-button-next',
             }
       }
       className={`home_page-hero   ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
-      ref={sliderRef}
-      onRealIndexChange={(element) => {setActiveIndex(element.activeIndex)
-        setIndex(element.activeIndex)
+      ref={sliderReference}
+      onRealIndexChange={element => {
+        setActiveIndex(element.activeIndex);
+        if (index !== null && index !== undefined) setIndex(element.activeIndex);
+        else setActiveIndex(element.activeIndex);
       }}
     >
-      {images.map((img, i) => (
-        <SwiperSlide key={i}>
+      {images.map((img, index_) => (
+        <SwiperSlide key={index_}>
           {img.type === 'image' ? (
             <img
               src={img.src}
-              className='slider__image'
-              alt={`slider-${i}`}
-              onClick={sliderInRegistrationCard?null:() => openPopup(i)}
+              className="slider__image"
+              alt={`slider-${index_}`}
+              onClick={sliderInRegistrationCard ? null : () => openPopup(index_)}
             />
           ) : img.type === 'youtube' ? (
-            <div className='swiper-youtube'>
+            <div className="swiper-youtube">
               <StyledVideo src={img.src} />
             </div>
-          ) : img.type === 'blueBg'?(<div className='bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290)}} ><RoundedButton bgShadow>
-            <Icon
-              onClick={handleShow}
-              type={TypesIcon.PENSIL}
-              viewBox={'0 0 18.51 23.873'}
-              width={px(18.51)}
-              height={px(23.873)}
-              fill={'#0A84FE'}
-            />
-          </RoundedButton></div>
-          ) : img.type === 'LOGO' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
-            <Icon
-              onClick={handleShow}
-              type={TypesIcon.PENSIL}
-              viewBox={'0 0 18.51 23.873'}
-              width={px(18.51)}
-              height={px(23.873)}
-              fill={'#0A84FE'}
-            />
-          </RoundedButton>
-          <img
-              src={img.src}
-              className='slider__image'
-              style={{
-                width: px(130),
-                height: px(130),
-                borderRadius: px(15),
-              }}
-              alt={`slider-${i}`}
-            />
-          </div>) : img.type === 'BANNER' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
-            <Icon
-              onClick={handleShow}
-              type={TypesIcon.PENSIL}
-              viewBox={'0 0 18.51 23.873'}
-              width={px(18.51)}
-              height={px(23.873)}
-              fill={'#0A84FE'}
-            />
-          </RoundedButton>
-          <img
-              src={img.src}
-              className='slider__image'
-              style={{
-                width: px(320),
-                height: px(183),
-              }}
-              alt={`slider-${i}`}
-            />
-          </div>) : img.type === 'GAME' || img.type === 'SERVICE' || img.type === 'RECREATION' ? (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
-            <Icon
-              onClick={handleShow}
-              type={TypesIcon.PENSIL}
-              viewBox={'0 0 18.51 23.873'}
-              width={px(18.51)}
-              height={px(23.873)}
-              fill={'#0A84FE'}
-            />
-          </RoundedButton>
-          <img
-              src={img.src}
-              className='slider__image'
-              style={{
-                width: px(141),
-                height: px(110),
-                borderTopLeftRadius: px(15),
-                borderTopRightRadius: px(15),
-              }}
-              alt={`slider-${i}`}
-            />
-          </div>) : (<div className='relative bg-[#B6DAFD] w-full flex justify-center items-center' style={{height:px(290), width: '100%'}} ><RoundedButton bgShadow className="absolute" style={{top: px(120), left: px(135), zIndex: 5 }}>
-            <Icon
-              onClick={handleShow}
-              type={TypesIcon.PENSIL}
-              viewBox={'0 0 18.51 23.873'}
-              width={px(18.51)}
-              height={px(23.873)}
-              fill={'#0A84FE'}
-            />
-          </RoundedButton>
-          <img
-              src={img.src}
-              className='slider__image'
-              style={{
-                width: px(130),
-                height: px(130),
-                borderRadius: px(15),
-              }}
-              alt={`slider-${i}`}
-            />
-          </div>)}
+          ) : img.type === 'blueBg' ? (
+            <div
+              className="flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290) }}
+            >
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={handleShow}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+            </div>
+          ) : img.type === 'LOGO' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={handleShow}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(130),
+                  height: px(130),
+                  borderRadius: px(15),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'BANNER' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={handleShow}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(320),
+                  height: px(183),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'GAME' || img.type === 'SERVICE' || img.type === 'RECREATION' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={handleShow}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(141),
+                  height: px(110),
+                  borderTopLeftRadius: px(15),
+                  borderTopRightRadius: px(15),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={handleShow}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(130),
+                  height: px(130),
+                  borderRadius: px(15),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          )}
         </SwiperSlide>
       ))}
 
       <>
-        <div className='swiper-button-prev' />
-        <div className='swiper-button-next' />
-        {!sliderInRegistrationCard ? (
-          index === 0 ? (
+        <div className="swiper-button-prev" />
+        <div className="swiper-button-next" />
+        {index !== null && index !== undefined ? (
+          sliderInRegistrationCard ? null : index === 0 ? (
             <HeroSearch setShowSearch={setShowSearch} />
           ) : null
+        ) : sliderInRegistrationCard ? null : activeIndex === 0 ? (
+          <HeroSearch setShowSearch={setShowSearch} />
         ) : null}
       </>
     </Swiper>

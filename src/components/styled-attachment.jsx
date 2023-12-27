@@ -1,19 +1,20 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+/* eslint-disable unicorn/no-null */
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
+import { addAttachment, updateAttachment } from '../actions/attachment';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
+import { imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import Pagination from './pagination';
-import RoundedButton from './rounded-button';
+import { Pagination } from './pagination';
+import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
-import { addAttachment, updateAttachment } from '../actions/attachment';
-import { imagesObjectSelector } from '../selectors/get-event';
 
-// Container
 export const StyledAttachment = ({ index, data, setIndex }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
@@ -32,8 +33,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   const [zoom, setZoom] = useState(1);
   const eventObject = useSelector(imagesObjectSelector);
 
-  console.log(eventObject);
-
   // handle Change
   const handleImgChange = e => {
     if (e?.target?.files[0]) {
@@ -44,16 +43,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
           const file = files.item(i);
 
           if (file) {
-            /*         if (file.size > maxFileSize) {
-              setError('Твои файлы превысили разрешенный размер в 250MB');
-              return;
-            }
-  
-            if (!acceptFileType.includes(file.type.split('/')[1])) {
-              setError('Твой тип файлов не может быть загружен');
-              return;
-            } */
-
             const reader = new FileReader();
 
             reader.onload = ev => {
@@ -77,14 +66,9 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
 
-  //handle save
   const handleSave = async e => {
     e.preventDefault();
-    // const clearFormDateFile = new FormData();
-    // const clear = await getClear(filesSrc?.url, croppedAreaPixels, 0);
-    // clearFormDateFile.append('files', clear);
-    // clearFormDateFile.append('files', clear);
-    // dispatch(profileAvatar(clearFormDateFile));
+
     try {
       const formDateFile = new FormData();
 
@@ -112,6 +96,9 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
       } else if (index === 5) {
         id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
         type = 'SERVICE';
+      } else if (index === 8) {
+        id = data?.EventAttachment?.filter(item => item.type === 'GALLERY')[0]?.id;
+        type = 'GALLERY';
       }
 
       if (id) {
@@ -153,7 +140,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
     window.scrollTo(0, 0);
   }, [pathname]);
   const changeSlideIndexPlus = () => {
-    if (index < 9) {
+    if (index < 8) {
       setIndex(index + 1);
     }
   };
@@ -169,7 +156,11 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
       setWindowWidth(window.innerWidth);
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      setIndex(index);
+    }
+    
   }, []);
 
   return (
@@ -187,11 +178,11 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
               }}
               className={`flex items-center ${
-                index !== 9 ? 'justify-between' : 'justify-center'
+                index !== 8 ? 'justify-between' : 'justify-center'
               }  w-full`}
             >
               <div>
-                {index !== 9 && index !== 0 && (
+                {index !== 8 && index !== 0 && (
                   <Icon
                     type={TypesIcon.ARROWLEFT}
                     viewBox="0 0 21 14"
@@ -216,7 +207,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   {styledAttachment?.[index]?.title}
                 </p>
               </div>
-              {index !== 9 && (
+              {index !== 8 && (
                 <Icon
                   type={TypesIcon.ARROWRIGHT}
                   viewBox="0 0 21 14"
@@ -235,7 +226,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               className="relative overflow-y-scroll bg-[#0A84FE4D]  "
               key={index}
             >
-              {!filesSrc ? (
+              {!filesSrc && !eventObject[index]?.src ? (
                 <div
                   style={{
                     width: px(styledAttachment?.[index]?.cropWidth),
@@ -260,7 +251,14 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   }}
                   className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
                 >
-                  <img src={eventObject[0]?.src} />
+                  <img
+                    src={eventObject[index]?.src}
+                    style={{
+                      width: px(styledAttachment?.[index]?.cropWidth),
+                      height: px(styledAttachment?.[index]?.cropHeight),
+                      borderRadius: px(styledAttachment?.[index]?.borderRadius),
+                    }}
+                  />
                 </div>
               )}
 
@@ -343,7 +341,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                       onChange={handleImgChange}
                     />
                   </label>
-                  {index === 9 && (
+                  {index === 8 && (
                     <RoundedButton onClick={() => {}} bgShadow bgColor={'#39CA1C'} disabled>
                       <Icon
                         type={TypesIcon.FIRST}
