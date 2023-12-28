@@ -38,22 +38,22 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   const handleImgChange = event => {
     if (event?.target?.files[0]) {
       if (event.target.files) {
-      const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+        const { files } = event.target;
+        // eslint-disable-next-line no-underscore-dangle, no-plusplus
         for (let index_ = 0; index_ < files.length; index_++) {
           const file = files.item(index_);
 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = (event_) => {
+            reader.addEventListener('load', event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file: file,
+                file,
               }));
-            };
+            });
 
             reader.readAsDataURL(file);
           }
@@ -63,8 +63,8 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
     setDisabled(true);
   };
 
-  const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setcroppedAreaPixels(croppedAreaPixels);
+  const handleCropComplete = useCallback((croppedArea, croppedAreaPix) => {
+    setcroppedAreaPixels(croppedAreaPix);
   }, []);
 
   const handleSave = async event_ => {
@@ -79,6 +79,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
       let id;
       let type;
+      // eslint-disable-next-line unicorn/prefer-switch
       if (index === 0) {
         id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
         type = 'LOGO';

@@ -15,7 +15,16 @@ import { StyledVideo } from './styled-video';
 import { useSelector } from 'react-redux';
 import { emptyIndexObjectSelector } from '../selectors/get-event';
 
-export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index, setIndex }) => {
+export const Slider = ({
+  images,
+  setShowSearch,
+  sliderInRegistrationCard,
+  index,
+  setIndex,
+  setStyledComponent,
+  gallery,
+  setAddSlide
+}) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -120,7 +129,10 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
-                  onClick={handleShow}
+                  onClick={() => {
+                    handleShow();
+                    gallery ? setStyledComponent('Gallery') : setStyledComponent('Attachment');
+                  }}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
                   width={px(18.51)}
@@ -136,8 +148,10 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 >
                   <Icon
                     onClick={() => {
-                      setIndex(emptyIndex);
+                      /* setIndex(emptyIndex); */
                       handleShow();
+                      setAddSlide(true);
+                      gallery ? setStyledComponent('Gallery') : setStyledComponent('Attachment');
                     }}
                     type={TypesIcon.ADDPLUS}
                     viewBox="0 0 26.95 26.95"
@@ -162,6 +176,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                   onClick={() => {
                     setIndex(0);
                     handleShow();
+                    setStyledComponent('Attachment');
                   }}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
@@ -180,6 +195,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                     onClick={() => {
                       setIndex(emptyIndex);
                       handleShow();
+                      setStyledComponent('Attachment');
                     }}
                     type={TypesIcon.ADDPLUS}
                     viewBox="0 0 26.95 26.95"
@@ -211,7 +227,10 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
-                  onClick={handleShow}
+                  onClick={() => {
+                    handleShow();
+                    setStyledComponent('Attachment');
+                  }}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
                   width={px(18.51)}
@@ -229,6 +248,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                     onClick={() => {
                       setIndex(emptyIndex);
                       handleShow();
+                      setStyledComponent('Attachment');
                     }}
                     type={TypesIcon.ADDPLUS}
                     viewBox="0 0 26.95 26.95"
@@ -259,7 +279,10 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
-                  onClick={handleShow}
+                  onClick={() => {
+                    handleShow();
+                    setStyledComponent('Attachment');
+                  }}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
                   width={px(18.51)}
@@ -277,6 +300,7 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                     onClick={() => {
                       setIndex(emptyIndex);
                       handleShow();
+                      setStyledComponent('Attachment');
                     }}
                     type={TypesIcon.ADDPLUS}
                     viewBox="0 0 26.95 26.95"
@@ -292,6 +316,60 @@ export const Slider = ({ images, setShowSearch, sliderInRegistrationCard, index,
                 style={{
                   width: px(141),
                   height: px(110),
+                  borderTopLeftRadius: px(15),
+                  borderTopRightRadius: px(15),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'GALLERY' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setAddSlide(false);
+                    handleShow();
+                    setStyledComponent('Gallery');
+                  }}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setAddSlide(true);
+                      setIndex(gallery ? index : emptyIndex);
+                      handleShow();
+                      setStyledComponent('Gallery');
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(320),
+                  height: px(290),
                   borderTopLeftRadius: px(15),
                   borderTopRightRadius: px(15),
                 }}

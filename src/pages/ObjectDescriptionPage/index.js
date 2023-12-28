@@ -5,7 +5,7 @@ import { useLocation, useParams } from 'react-router';
 
 import { getContacts } from '../../actions/contacts';
 import { getEvent } from '../../actions/event';
-import { StyledAttachment } from '../../components';
+import { StyledAttachment, StyledGallery } from '../../components';
 import DraggableModal from '../../components/draggable-modal';
 import ObjectDescriptionComponent from '../../components/object-description-component';
 import { StateContext } from '../../components/state-provider';
@@ -16,7 +16,10 @@ export const ObjectDescriptionPage = () => {
   const data = useSelector(eventObjectSelector);
   const contacts = useSelector(contactsSelector);
   const [index, setIndex] = useState(0);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const { show, handleClose } = useContext(StateContext);
+  const [styledComponent, setStyledComponent] = useState('Attachment');
+  const [addSlide, setAddSlide] = useState(false);
 
   const { pathname } = useLocation();
   const { id } = useParams();
@@ -52,7 +55,18 @@ export const ObjectDescriptionPage = () => {
       <main>
         <div>
           <DraggableModal show={show} onClose={handleClose}>
-            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+            {styledComponent === 'Attachment' && (
+              <StyledAttachment index={index} data={data} setIndex={setIndex} />
+            )}
+            {styledComponent === 'Gallery' && (
+              <StyledGallery
+                index={galleryIndex}
+                data={data}
+                setIndex={setGalleryIndex}
+                setAddSlide={setAddSlide}
+                addSlide={addSlide}
+              />
+            )}
           </DraggableModal>
         </div>
         {data && contacts && (
@@ -60,8 +74,13 @@ export const ObjectDescriptionPage = () => {
             index={index}
             data={data}
             setIndex={setIndex}
+            galleryIndex={galleryIndex}
+            setGalleryIndex={setGalleryIndex}
             contacts={contacts}
             isVisible={isVisible}
+            styledComponent={styledComponent}
+            setStyledComponent={setStyledComponent}
+            setAddSlide={setAddSlide}
           />
         )}
       </main>
