@@ -7,54 +7,27 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Slider } from './slider';
 
-export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
+export const GalleryObjectDescription = ({ index, setIndex, title, subTitle, data }) => {
   const images = useSelector(imagesObjectSelector);
   const gallery = useSelector(galleryObjectSelector);
   const IMAGES = [images, gallery];
 
-  const objectDescriptionPageSliders = [
-    {
-      id: 1,
-      title: ' Логотип. Открытка, …',
-      top: 33,
-      bottom: 26.26,
-      images: [
-        { id: 1, src: '', type: 'blueBg' },
-        { id: 2, src: '', type: 'blueBg' },
-        { id: 3, src: '', type: 'blueBg' },
-        { id: 4, src: '', type: 'blueBg' },
-        { id: 5, src: '', type: 'blueBg' },
-        { id: 6, src: '', type: 'blueBg' },
-      ],
-    },
-    {
-      id: 2,
-      title: ' Галерея',
-      top: 26,
-      bottom: 23.26,
-      images: [
-        { id: 1, src: '', type: 'blueBg' },
-        { id: 2, src: '', type: 'blueBg' },
-        { id: 3, src: '', type: 'blueBg' },
-        { id: 4, src: '', type: 'blueBg' },
-        { id: 5, src: '', type: 'blueBg' },
-        { id: 6, src: '', type: 'blueBg' },
-      ],
-    },
-  ];
-
   return (
     <>
       <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
-        <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-          Логотип. Открытка, …
-        </p>
-        <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-          Редактируйте по вашему усмотрению
-        </p>
+        {title && (
+          <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+            {title}
+          </p>
+        )}
+        {subTitle && (
+          <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+            {subTitle}
+          </p>
+        )}
       </div>
 
-      {objectDescriptionPageSliders.map((item, ind) => (
+      {data?.map((item, ind) => (
         <>
           <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
             <div
@@ -76,7 +49,7 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
 
           <div className="w-full ">
             <Slider
-              images={IMAGES[ind]}
+              images={IMAGES?.[ind]}
               sliderInRegistrationCard
               index={index}
               setIndex={setIndex}
@@ -88,4 +61,4 @@ export const GalleryObjectDescriptionPage = ({ index, setIndex }) => {
   );
 };
 
-export default GalleryObjectDescriptionPage;
+export default GalleryObjectDescription;

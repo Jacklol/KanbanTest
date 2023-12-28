@@ -8,7 +8,7 @@ import { getEvent } from '../../actions/event';
 import { addNews } from '../../actions/news';
 import {
   Button,
-  GalleryObjectDescriptionPage,
+  GalleryObjectDescription,
   HeaderColorBack,
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
@@ -42,7 +42,7 @@ export const ObjectNewsPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-  const 
+  const [showPicker, setShowPicker] = useState(false);
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [pickerId, setPickerId] = useState(1);
@@ -86,7 +86,7 @@ export const ObjectNewsPage = () => {
 
   const openPicker = value => {
     setPickerId(value);
-    setShow(true);
+    setShowPicker(true);
   };
 
   const updatedNameAndDescription = () => {
@@ -220,7 +220,7 @@ export const ObjectNewsPage = () => {
             data={objectNewsPage}
             update={updateNameAndDescription}
           />
-          <GalleryObjectDescriptionPage />
+          {/* {data && <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />} */}
         </div>
         <div
           style={{
@@ -256,8 +256,8 @@ export const ObjectNewsPage = () => {
             endDate={endDate}
             openPicker={openPicker}
             gap={14}
-            show={show}
-            setShow={setShow}
+            show={showPicker}
+            setShow={setShowPicker}
             id={pickerId}
             paddingBottom={13}
           />

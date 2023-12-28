@@ -1630,3 +1630,34 @@ export const objectImageTypeSlider = [
   'RECREATION',
   'SERVICE',
 ];
+
+export const galleryObjectDescription = [
+  {
+    id: 1,
+    title: ' Логотип. Открытка, …',
+    top: 33,
+    bottom: 26.26,
+    images: [
+      { id: 1, src: '', type: 'blueBg' },
+      { id: 2, src: '', type: 'blueBg' },
+      { id: 3, src: '', type: 'blueBg' },
+      { id: 4, src: '', type: 'blueBg' },
+      { id: 5, src: '', type: 'blueBg' },
+      { id: 6, src: '', type: 'blueBg' },
+    ],
+  },
+  {
+    id: 2,
+    title: ' Галерея',
+    top: 26,
+    bottom: 23.26,
+    images: [
+      { id: 1, src: '', type: 'blueBg' },
+      { id: 2, src: '', type: 'blueBg' },
+      { id: 3, src: '', type: 'blueBg' },
+      { id: 4, src: '', type: 'blueBg' },
+      { id: 5, src: '', type: 'blueBg' },
+      { id: 6, src: '', type: 'blueBg' },
+    ],
+  },
+];
