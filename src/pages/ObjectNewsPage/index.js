@@ -20,6 +20,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import {
   getDaysInMonth,
+  objectNewsGallery,
   objectNewsPage,
   selectionsDate,
   timeDate,
@@ -212,15 +213,47 @@ export const ObjectNewsPage = () => {
             marginTop: px(79),
           }}
         >
+          <div
+            style={{
+              paddingLeft: px(15),
+              paddingRight: px(15),
+              paddingBottom: px(20),
+            }}
+          >
+            <p
+              style={{
+                fontSize: px(32),
+                lineHeight: px(32),
+              }}
+              className="whitespace-pre-wrap  font-light"
+            >
+              {`Новости.\nСобытия. Акции`}
+            </p>
+
+            <p
+              className="whitespace-pre-wrap  font-normal"
+              style={{ fontSize: px(15), lineHeight: px(20) }}
+            >
+              {`Создавайте и Привлекайте.\nСамая важная часть вашего мира`}
+            </p>
+          </div>
+
+          {data && (
+            <GalleryObjectDescription
+              data={objectNewsGallery}
+              // title=" Логотип. Открытка, … "
+
+              index={index}
+              setIndex={setIndex}
+            />
+          )}
           <ObjectNameObjectDescriptionPage
-            title={`Новости.\nСобытия. Акции`}
-            subTitle="Работа с сервисом будет возможна, если Вы заполните все формы"
+
             setInputsData={setInputsData}
             inputsData={inputsData}
             data={objectNewsPage}
             update={updateNameAndDescription}
           />
-          {/* {data && <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />} */}
         </div>
         <div
           style={{

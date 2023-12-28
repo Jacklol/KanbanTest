@@ -29,23 +29,25 @@ export const GalleryObjectDescription = ({ index, setIndex, title, subTitle, dat
 
       {data?.map((item, ind) => (
         <>
-          <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
-            <div
-              className="flex flex-row items-center"
-              style={{ gap: px(16.86), marginTop: px(item.top), marginBottom: px(item.bottom) }}
-            >
-              <Icon
-                type={TypesIcon.GALLERY}
-                viewBox="0 0 26.827 24"
-                width={px(31.14)}
-                height={px(27.74)}
-              />
+          {item?.title && (
+            <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+              <div
+                className="flex flex-row items-center"
+                style={{ gap: px(16.86), marginTop: px(item.top), marginBottom: px(item.bottom) }}
+              >
+                <Icon
+                  type={TypesIcon.GALLERY}
+                  viewBox="0 0 26.827 24"
+                  width={px(31.14)}
+                  height={px(27.74)}
+                />
 
-              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {item.title}
-              </p>
+                <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+                  {item?.title}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="w-full ">
             <Slider
@@ -55,6 +57,25 @@ export const GalleryObjectDescription = ({ index, setIndex, title, subTitle, dat
               setIndex={setIndex}
             />
           </div>
+          {item?.subTitle && (
+            <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+              <div
+                className="flex flex-row items-center"
+                style={{ gap: px(16.86), marginTop: px(item.top), marginBottom: px(item.bottom) }}
+              >
+                <Icon
+                  type={TypesIcon.GALLERY}
+                  viewBox="0 0 26.827 24"
+                  width={px(31.14)}
+                  height={px(27.74)}
+                />
+
+                <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+                  {item?.subTitle}
+                </p>
+              </div>
+            </div>
+          )}
         </>
       ))}
     </>

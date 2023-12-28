@@ -1661,3 +1661,20 @@ export const galleryObjectDescription = [
     ],
   },
 ];
+
+export const objectNewsGallery = [
+  {
+    id: 1,
+    subTitle: ' Логотип. Открытка, …',
+    top: 33,
+    bottom: 26.26,
+    images: [
+      { id: 1, src: '', type: 'blueBg' },
+      { id: 2, src: '', type: 'blueBg' },
+      { id: 3, src: '', type: 'blueBg' },
+      { id: 4, src: '', type: 'blueBg' },
+      { id: 5, src: '', type: 'blueBg' },
+      { id: 6, src: '', type: 'blueBg' },
+    ],
+  },
+];
