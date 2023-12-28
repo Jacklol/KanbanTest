@@ -11,16 +11,18 @@ import ObjectDescriptionComponent from '../../components/object-description-comp
 import { StateContext } from '../../components/state-provider';
 import { contactsSelector } from '../../selectors/contacts';
 import { eventObjectSelector } from '../../selectors/get-event';
+import { addAttachment, updateAttachment } from '../../actions/attachment';
 
 export const ObjectDescriptionPage = () => {
+  const dispatch = useDispatch();
   const data = useSelector(eventObjectSelector);
+  console.log(data?.id);
   const contacts = useSelector(contactsSelector);
   const [index, setIndex] = useState(0);
   const { show, handleClose } = useContext(StateContext);
 
   const { pathname } = useLocation();
   const { id } = useParams();
-  const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(getEvent({ id }));
@@ -42,6 +44,22 @@ export const ObjectDescriptionPage = () => {
     setScrollValue(window.scrollY);
   }
 
+  const hadleSave = (imageId, croppedImg, type) => {
+    if (imageId) {
+      const formDateFile = new FormData();
+      formDateFile.append('file', croppedImg);
+      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
+      handleClose();
+    } else {
+      const formDateFile = new FormData();
+      formDateFile.append('file', croppedImg);
+      formDateFile.append('eventId', data?.id);
+      formDateFile.append('type', type);
+      dispatch(addAttachment(formDateFile));
+      handleClose();
+    }
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -52,7 +70,12 @@ export const ObjectDescriptionPage = () => {
       <main>
         <div>
           <DraggableModal show={show} onClose={handleClose}>
-            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+            <StyledAttachment
+              index={index}
+              data={data?.EventAttachment}
+              hadleSave={hadleSave}
+              setIndex={setIndex}
+            />
           </DraggableModal>
         </div>
         {data && contacts && (

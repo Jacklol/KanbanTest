@@ -16,7 +16,7 @@ import { Pagination } from './pagination';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledAttachment = ({ index, data, setIndex }) => {
+export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -80,37 +80,52 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
       let id;
       let type;
       if (index === 0) {
-        id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+        id = data?.filter(item => item.type === 'LOGO')[0]?.id;
         type = 'LOGO';
       } else if (index === 1) {
-        id = data?.EventAttachment?.filter(item => item.type === 'POSTCARD')[0]?.id;
+        id = data?.filter(item => item.type === 'POSTCARD')[0]?.id;
         type = 'POSTCARD';
       } else if (index === 2) {
-        id = data?.EventAttachment?.filter(item => item.type === 'BANNER')[0]?.id;
+        id = data?.filter(item => item.type === 'BANNER')[0]?.id;
         type = 'BANNER';
       } else if (index === 3) {
-        id = data?.EventAttachment?.filter(item => item.type === 'GAME')[0]?.id;
+        id = data?.filter(item => item.type === 'GAME')[0]?.id;
         type = 'GAME';
       } else if (index === 4) {
-        id = data?.EventAttachment?.filter(item => item.type === 'RECREATION')[0]?.id;
+        id = data?.filter(item => item.type === 'RECREATION')[0]?.id;
         type = 'RECREATION';
       } else if (index === 5) {
-        id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
+        id = data?.filter(item => item.type === 'SERVICE')[0]?.id;
         type = 'SERVICE';
       }
+      hadleSave(id, croppedImg, type);
+      // const hadleSave = (id, croppedImg, ) => {
+      //   if (id) {
+      //     /* formDateFile.append('files', croppedImage); */
+      //     formDateFile.append('file', croppedImg);
+      //     dispatch(updateAttachment({ data: formDateFile, id }));
+      //     handleClose();
+      //   } else {
+      //     formDateFile.append('file', croppedImg);
+      //     formDateFile.append('eventId', eventId);
+      //     formDateFile.append('type', type);
+      //     dispatch(addAttachment(formDateFile));
+      //     handleClose();
+      //   }
+      // }
 
-      if (id) {
-        /* formDateFile.append('files', croppedImage); */
-        formDateFile.append('file', croppedImg);
-        dispatch(updateAttachment({ data: formDateFile, id }));
-        handleClose();
-      } else {
-        formDateFile.append('file', croppedImg);
-        formDateFile.append('eventId', data?.id);
-        formDateFile.append('type', type);
-        dispatch(addAttachment(formDateFile));
-        handleClose();
-      }
+      // if (id) {
+      //   /* formDateFile.append('files', croppedImage); */
+      //   formDateFile.append('file', croppedImg);
+      //   dispatch(updateAttachment({ data: formDateFile, id }));
+      //   handleClose();
+      // } else {
+      //   formDateFile.append('file', croppedImg);
+      //   formDateFile.append('eventId', eventId);
+      //   formDateFile.append('type', type);
+      //   dispatch(addAttachment(formDateFile));
+      //   handleClose();
+      // }
 
       setCroppedImage(null);
       setCrop({ x: 0, y: 0 });
