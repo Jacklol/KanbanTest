@@ -248,7 +248,6 @@ export const ObjectNewsPage = () => {
             />
           )}
           <ObjectNameObjectDescriptionPage
-
             setInputsData={setInputsData}
             inputsData={inputsData}
             data={objectNewsPage}
