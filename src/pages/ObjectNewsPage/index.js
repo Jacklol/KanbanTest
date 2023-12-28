@@ -25,7 +25,7 @@ import {
   selectionsDate,
   timeDate,
 } from '../../constants/Component';
-import { getMonth } from '../../constants/Function';
+import { getMonth, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { eventObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -75,6 +75,7 @@ export const ObjectNewsPage = () => {
     startsAt: data?.startsAt,
     endsAt: data?.endsAt,
   });
+  console.log(inputsData, 'inputsData');
 
   function scrollHandler() {
     if (window.scrollY > scrollValue && scrollValue > 500) {
@@ -197,12 +198,38 @@ export const ObjectNewsPage = () => {
 
   window?.addEventListener('scroll', scrollHandler);
 
+  const hadleSave = async (imageId, croppedImg, type) => {
+    if (imageId) {
+      const formDateFile = new FormData();
+      formDateFile.append('file', croppedImg);
+      // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
+      handleClose();
+    } else {
+      const formDateFile = new FormData();
+      formDateFile.append('files', croppedImg);
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('subtitle', inputsData?.subtitle);
+      formDateFile.append('body', inputsData?.body);
+      formDateFile.append('startsAt', toISO8601(startDate, time));
+      formDateFile.append('endsAt', toISO8601(endDate, endTime));
+      formDateFile.append('eventId', data?.id);
+      formDateFile.append('type', type);
+      await dispatch(addNews(formDateFile));
+      handleClose();
+    }
+  };
+
   return (
     <div className="global-container ">
       <main>
         <div>
           <DraggableModal show={show} onClose={handleClose}>
-            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+            <StyledAttachment
+              index={index}
+              data={data?.EventNews}
+              hadleSave={hadleSave}
+              setIndex={setIndex}
+            />
           </DraggableModal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
@@ -302,6 +329,36 @@ export const ObjectNewsPage = () => {
           >
             Применить
           </Button>
+          <div
+            style={{
+              marginTop: px(20),
+              paddingBottom: px(80),
+            }}
+            className="flex justify-between"
+          >
+            <div
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="font-normal text-[#0A84FE]"
+              onClick={() => {}}
+              onKeyDown={() => {}}
+            >
+              Продлить
+            </div>
+            <div
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="font-normal text-[#FA0303]"
+              onClick={() => {}}
+              onKeyDown={() => {}}
+            >
+              Удалить новость
+            </div>
+          </div>
         </div>
         <div
           id="scroll"
