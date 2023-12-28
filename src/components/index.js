@@ -19,7 +19,7 @@ export { FeedbackStar } from './feedback-star';
 export { Footer } from './footer';
 export { FooterDropdown } from './footer-dropdown';
 export { FooterSlider } from './footer-slider';
-export { GalleryObjectDescriptionPage } from './gallery-object-description-page';
+export { GalleryObjectDescription } from './gallery-object-description';
 export { Header } from './header';
 export { HeaderColorBack } from './header-colorback';
 export { HeaderWithSearch } from './header-with-search';

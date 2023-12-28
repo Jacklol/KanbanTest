@@ -5,17 +5,22 @@ import { useDispatch } from 'react-redux';
 
 import { updateContacts } from '../actions/contacts';
 import { updateEvent } from '../actions/event';
-import { objectDescriptionPageData, timeDate } from '../constants/Component';
+import {
+  galleryObjectDescription,
+  objectDescriptionPageData,
+  objectDescriptionPageTextareaSizes,
+  timeDate,
+} from '../constants/Component';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import ContactsObjectDescriptionPage from './contacts-object-description-page';
-import DatePicker from './date-picker';
-import GalleryObjectDescriptionPage from './gallery-object-description-page';
-import HeaderColorBack from './header-colorback';
+import { ContactsObjectDescriptionPage } from './contacts-object-description-page';
+import { DatePicker } from './date-picker';
+import { GalleryObjectDescription } from './gallery-object-description';
+import { HeaderColorBack } from './header-colorback';
 import { Icon } from './Icon';
-import MapsObjectDescriptionPage from './maps-object-description-page';
-import ObjectNameObjectDescriptionPage from './object-name-object-description-page';
-import RoundedButton from './rounded-button';
+import { MapsObjectDescriptionPage } from './maps-object-description-page';
+import { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
+import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
 
 export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, setIndex }) => {
@@ -181,20 +186,23 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, s
   };
 
   const handleInputChange = (key, value) => {
-    key === 'geo'
-      ? setInputsData(previousInputs => ({
-          ...previousInputs,
-          [key]: [value],
-        }))
-      : setInputsData(previousInputs => ({
-          ...previousInputs,
-          [key]: value,
-        }));
+    if (key === 'geo') {
+      setInputsData(previousInputs => ({
+        ...previousInputs,
+        [key]: [value],
+      }));
+    } else {
+      setInputsData(previousInputs => ({
+        ...previousInputs,
+        [key]: value,
+      }));
+    }
+
     update();
   };
 
-  const openPicker = (id, label) => {
-    setId(id);
+  const openPicker = (id_, label) => {
+    setId(id_);
     setIsPeriod(label);
     setShow(true);
   };
@@ -218,7 +226,9 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, s
     });
   };
   useEffect(() => {
-    !show && updatedData();
+    if (!show) {
+      updatedData();
+    }
   }, [show]);
 
   return (
@@ -264,12 +274,21 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, s
         }}
       >
         <ObjectNameObjectDescriptionPage
+          title="Название. Фото. Описание объекта"
+          subTitle="Работа с сервисом будет возможна, если Вы заполните все формы "
           setInputsData={setInputsData}
           inputsData={inputsData}
+          data={objectDescriptionPageTextareaSizes?.slice(0, 2)}
           update={updateNameAndDescription}
         />
 
-        <GalleryObjectDescriptionPage index={index} setIndex={setIndex} />
+        <GalleryObjectDescription
+          data={galleryObjectDescription}
+          title=" Логотип. Открытка, … "
+          subTitle="Редактируйте по вашему усмотрению"
+          index={index}
+          setIndex={setIndex}
+        />
 
         <RulesObjectDescriptionPage
           setInputsData={setInputsData}
