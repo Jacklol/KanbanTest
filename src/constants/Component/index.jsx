@@ -1622,6 +1622,20 @@ export const styledAttachment = [
   },
 ];
 
+export const styledGallery = {
+  id: 8,
+  title: 'Галерея',
+  width: 320,
+  height: 304,
+  cropWidth: 320,
+  cropHeight: 290,
+  borderRadius: 0,
+  types: 'RESIZE',
+  widthIcon: 70,
+  heightIcon: 70,
+  viewBox: '0 0 70 70',
+};
+
 export const objectImageTypeSlider = [
   'LOGO',
   'POSTCARD',

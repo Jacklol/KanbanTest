@@ -23,7 +23,18 @@ import { ObjectNameObjectDescriptionPage } from './object-name-object-descriptio
 import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
 
-export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, setIndex }) => {
+export const ObjectDescriptionComponent = ({
+  data,
+  contacts,
+  isVisible,
+  index,
+  setIndex,
+  styledComponent,
+  setStyledComponent,
+  galleryIndex,
+  setGalleryIndex,
+  setAddSlide,
+}) => {
   const dispatch = useDispatch();
   const [id, setId] = useState(null);
   const [isPeriod, setIsPeriod] = useState('');
@@ -288,6 +299,11 @@ export const ObjectDescriptionComponent = ({ data, contacts, isVisible, index, s
           subTitle="Редактируйте по вашему усмотрению"
           index={index}
           setIndex={setIndex}
+          galleryIndex={galleryIndex}
+          setGalleryIndex={setGalleryIndex}
+          styledComponent={styledComponent}
+          setStyledComponent={setStyledComponent}
+          setAddSlide={setAddSlide}
         />
 
         <RulesObjectDescriptionPage

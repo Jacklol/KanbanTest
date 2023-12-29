@@ -7,7 +7,18 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Slider } from './slider';
 
-export const GalleryObjectDescription = ({ index, setIndex, title, subTitle, data }) => {
+export const GalleryObjectDescription = ({
+  index,
+  setIndex,
+  title,
+  subTitle,
+  data,
+  styledComponent,
+  setStyledComponent,
+  galleryIndex,
+  setGalleryIndex,
+  setAddSlide,
+}) => {
   const images = useSelector(imagesObjectSelector);
   const gallery = useSelector(galleryObjectSelector);
   const IMAGES = [images, gallery];
@@ -51,10 +62,13 @@ export const GalleryObjectDescription = ({ index, setIndex, title, subTitle, dat
 
           <div className="w-full ">
             <Slider
-              images={IMAGES?.[ind]}
+              images={IMAGES[ind]}
               sliderInRegistrationCard
-              index={index}
-              setIndex={setIndex}
+              index={ind === 0 ? index : galleryIndex}
+              setIndex={ind === 0 ? setIndex : setGalleryIndex}
+              gallery={ind !== 0}
+              setStyledComponent={setStyledComponent}
+              setAddSlide={setAddSlide}
             />
           </div>
           {item?.subTitle && (
