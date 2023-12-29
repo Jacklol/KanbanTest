@@ -1333,7 +1333,7 @@ export const objectNewsPage = [
     paddingTop: 11,
     paddingLeft: 18,
     paddingRight: 18,
-    objectKey: 'objectName',
+    objectKey: 'title',
   },
   {
     id: 1,
@@ -1347,7 +1347,7 @@ export const objectNewsPage = [
     paddingTop: 11,
     paddingLeft: 18,
     paddingRight: 18,
-    objectKey: 'objectDescription',
+    objectKey: 'subtitle',
   },
   {
     id: 2,
@@ -1361,7 +1361,7 @@ export const objectNewsPage = [
     paddingTop: 11,
     paddingLeft: 18,
     paddingRight: 18,
-    objectKey: 'objectDescription',
+    objectKey: 'body',
   },
 ];
 export const objectDescriptionPageData = {
