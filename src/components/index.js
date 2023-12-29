@@ -30,7 +30,7 @@ export { InputWithDataPicker } from './input-with-dataPicker';
 export { LoyalCard } from './loyal-card';
 export { Main } from './main';
 export { MapButton } from './map-btn';
-export { MapsObjectDescriptionPage } from './maps-object-description-page';
+export { MapsObjectDescription } from './maps-object-description';
 export { Menu } from './menu';
 export { MenuItem } from './menu-item';
 export { ObjectDescriptionComponent } from './object-description-component';

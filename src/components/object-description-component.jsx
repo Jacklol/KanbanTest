@@ -18,7 +18,7 @@ import { DatePicker } from './date-picker';
 import { GalleryObjectDescription } from './gallery-object-description';
 import { HeaderColorBack } from './header-colorback';
 import { Icon } from './Icon';
-import { MapsObjectDescriptionPage } from './maps-object-description-page';
+import { MapsObjectDescription } from './maps-object-description';
 import { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
 import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
@@ -312,7 +312,7 @@ export const ObjectDescriptionComponent = ({
           update={update}
         />
 
-        <MapsObjectDescriptionPage />
+        <MapsObjectDescription />
 
         <ContactsObjectDescriptionPage
           inputsData={inputsData}
