@@ -36,7 +36,7 @@ export const eventObject = createReducer({}, builder => {
         src: `https://spx.yudgin.com${item?.imageUrl}`,
         type: item?.type,
       }),
-    ) : [{ id: 1, src: '', type: 'blueBg' }],
+    ) : [{ id: undefined, src: '', type: 'blueBg' }],
     emptyIndex: objectImageTypeSlider
       .map((type, index_) =>
         payload?.data?.EventAttachment?.filter(index => index.type === type)[0]

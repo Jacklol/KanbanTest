@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
+import { getEvent } from '../actions/event';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -38,22 +39,22 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
   const handleImgChange = event => {
     if (event?.target?.files[0]) {
       if (event.target.files) {
-      const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+        const { files } = event.target;
+        // eslint-disable-next-line no-underscore-dangle, no-plusplus
         for (let index_ = 0; index_ < files.length; index_++) {
           const file = files.item(index_);
 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = (event_) => {
+            reader.addEventListener('load', event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file: file,
+                file,
               }));
-            };
+            });
 
             reader.readAsDataURL(file);
           }
@@ -63,8 +64,8 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
     setDisabled(true);
   };
 
-  const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
-    setcroppedAreaPixels(croppedAreaPixels);
+  const handleCropComplete = useCallback((croppedArea, croppedAreaPix) => {
+    setcroppedAreaPixels(croppedAreaPix);
   }, []);
 
   const handleSave = async event_ => {
@@ -79,6 +80,7 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
 
       let id;
       let type;
+      // eslint-disable-next-line unicorn/prefer-switch
       if (index === 0) {
         id = data?.filter(item => item.type === 'LOGO')[0]?.id;
         type = 'LOGO';
@@ -98,34 +100,27 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
         id = data?.filter(item => item.type === 'SERVICE')[0]?.id;
         type = 'SERVICE';
       }
-      hadleSave(id, croppedImg, type);
-      // const hadleSave = (id, croppedImg, ) => {
-      //   if (id) {
-      //     /* formDateFile.append('files', croppedImage); */
-      //     formDateFile.append('file', croppedImg);
-      //     dispatch(updateAttachment({ data: formDateFile, id }));
-      //     handleClose();
-      //   } else {
-      //     formDateFile.append('file', croppedImg);
-      //     formDateFile.append('eventId', eventId);
-      //     formDateFile.append('type', type);
-      //     dispatch(addAttachment(formDateFile));
-      //     handleClose();
-      //   }
-      // }
 
-      // if (id) {
-      //   /* formDateFile.append('files', croppedImage); */
-      //   formDateFile.append('file', croppedImg);
-      //   dispatch(updateAttachment({ data: formDateFile, id }));
-      //   handleClose();
-      // } else {
-      //   formDateFile.append('file', croppedImg);
-      //   formDateFile.append('eventId', eventId);
-      //   formDateFile.append('type', type);
-      //   dispatch(addAttachment(formDateFile));
-      //   handleClose();
-      // }
+      if (id) {
+        /* formDateFile.append('files', croppedImage); */
+        const upd = async () => {
+          await formDateFile.append('file', croppedImg);
+          await dispatch(updateAttachment({ data: formDateFile, id }));
+        };
+        await upd();
+        dispatch(getEvent({ id: data?.id }));
+        handleClose();
+      } else {
+        const add = async () => {
+          await formDateFile.append('file', croppedImg);
+          await formDateFile.append('eventId', data?.id);
+          await formDateFile.append('type', type);
+          await dispatch(addAttachment(formDateFile));
+        };
+        await add();
+        dispatch(getEvent({ id: data?.id }));
+        handleClose();
+      }
 
       setCroppedImage(null);
       setCrop({ x: 0, y: 0 });

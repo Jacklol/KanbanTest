@@ -68,6 +68,7 @@ export { SliderNews } from './slider-news';
 export { StateProvider } from './state-provider';
 export { StyledAttachment } from './styled-attachment';
 export { StyledAvatar } from './styled-avatar';
+export { StyledGallery } from './styled-gallery';
 export { StyledShema } from './styled-shema';
 export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
