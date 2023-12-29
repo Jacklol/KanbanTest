@@ -6,6 +6,8 @@ import { countriesDataArray } from '../../data/countries';
 import { SearchMenuItemPreferencesSelect } from '../../components/search-menu-item-preferences-select';
 import { Button } from '../../components';
 import { Main } from '../../components';
+import { enableBodyScroll } from 'body-scroll-lock';
+
 
 export const PreferencesPage = () => {
     const navigate = useNavigate()
@@ -34,23 +36,21 @@ export const PreferencesPage = () => {
         setSelectedCurrency(selectedCountryData.currencies[0].name)
     }, [selectedCountry, selectedCountryData])
     
-    const handleNavigate =()=> {
-        navigate(-1)
-    }
+
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [pathname]);
+
+
     return (
+
       <Main
         light
         title={'Предпочтения'}
         registration
         isIconRegistretion
-        navigatePatch={handleNavigate}
-
       >
-
-                    <div className='search-menu-item-preferences-inputs'>
+                    <div className='search-menu-item-preferences-inputs '>
                         <SearchMenuItemPreferencesSelect
                             title='Страна'
 
@@ -123,6 +123,7 @@ export const PreferencesPage = () => {
 
 
           </Main>
+
     )
 }
 

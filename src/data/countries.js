@@ -39,7 +39,7 @@ export const countriesDataArray = [
     {
         countryName: "Казахстан",
         iconUrl: "/belarus.png",
-        svgUrl: "FLAGBELARUS",
+        svgUrl: "KAZAKHSTAN",
         languages: [{ name: "Казахский" }, { name: "Русский" }],
         currencies: [{ name: "BYN" }, { name: "USD" }, { name: "CYN" }],
         regions: [

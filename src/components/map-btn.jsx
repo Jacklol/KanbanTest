@@ -4,7 +4,7 @@ import mapBtnImg from "../assets/images/map-btn-img.png"
 
 export const MapButton = ({ onClick }) => {
     return (
-        <RoundedButton bgColor={onClick?'rgba(255, 255, 255, 0.4)': 'rgba(255, 255, 255, 0.5)'} onClick={onClick} active>
+        <RoundedButton bgColor={onClick?'rgba(255, 255, 255, 0.4)': 'rgba(255, 255, 255, 0.5)'} onClick={onClick} >
 
             <img
                 src={mapBtnImg}
