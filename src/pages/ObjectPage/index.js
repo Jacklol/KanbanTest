@@ -1,10 +1,8 @@
 import map1 from '@assets/images/apples-maps.png';
-import map2 from '@assets/images/yandex-nav.png';
-import map3 from '@assets/images/yandex-maps.png';
-import map4 from '@assets/images/google-maps.png';
-import glory from '@assets/images/glory.png';
-import hero from '@assets/images/hero.png';
 import game from '@assets/images/game.png';
+import glory from '@assets/images/glory.png';
+import map4 from '@assets/images/google-maps.png';
+import hero from '@assets/images/hero.png';
 import im1 from '@assets/images/im1.png';
 import im2 from '@assets/images/im2.png';
 import {
@@ -14,22 +12,25 @@ import {
   default as sliderImage4,
   default as sliderImage5,
 } from '@assets/images/slider/1.png';
+import map3 from '@assets/images/yandex-maps.png';
+import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
-import { Map, YMaps } from 'react-yandex-maps';
 import DraggableModal from '@components/draggable-modal';
-import { useContext, useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { RoundedButton } from '../../components';
-import { eventSelector } from '../../selectors/event';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Map, YMaps } from 'react-yandex-maps';
+
 import { getEvent } from '../../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import { RoundedButton } from '../../components';
+import { Icon } from '../../components/Icon';
+import { StateContext } from '../../components/state-provider';
+import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
+import { eventSelector } from '../../selectors/event';
 import { favouritesSelector } from '../../selectors/favourites';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -119,7 +120,9 @@ export const ObjectPage = () => {
         <main>
           <div className='relative mb-[65px]'>
             <div className=''>
-              <img src={event?.image} alt='heroImage' className='w-full' />
+              {event?.image ? <img src={event?.image} alt='heroImage' className='w-full' /> : <div style={{
+                height: px(183),
+              }}></div>}
             </div>
             <div
               className='absolute bottom-[-65px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'
@@ -185,8 +188,22 @@ export const ObjectPage = () => {
                 title: 'Описание',
                 body: (
                   <div className='container'>
-                    <p className='mb-[9px] text-[32px] leading-[43px]'>Описание</p>
-                    <p className=' mb-[27px] text-[20px] leading-[26px]'>
+                    <p
+                      style={{
+                        marginBottom: px(9),
+                        fontSize: px(32),
+                        lineHeight: px(43),
+                      }}
+                    >
+                      Описание
+                    </p>
+                    <p
+                      style={{
+                        marginBottom: px(27),
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                    >
                       Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были
                       не достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот
                       раз. При заселении были не достаточно любезны…д. Долго происходил заезд. Не
@@ -199,7 +216,15 @@ export const ObjectPage = () => {
                 title: 'Предложения',
                 body: (
                   <div className='container'>
-                    <p className='mb-[9px] text-[32px] leading-[43px]'>Предложения</p>
+                    <p
+                      style={{
+                        marginBottom: px(9),
+                        fontSize: px(32),
+                        lineHeight: px(43),
+                      }}
+                    >
+                      Предложения
+                    </p>
                     <div className='grid grid-cols-2 mb-[22px]' style={{ gap: px(8) }}>
                       <div
                         className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
@@ -267,8 +292,12 @@ export const ObjectPage = () => {
                 body: (
                   <div className='mb-[20px]'>
                     <p
-                      className='container text-[32px] leading-[43px]'
-                      style={{ marginBottom: '9px' }}
+                      className='container'
+                      style={{
+                        marginBottom: px(9),
+                        fontSize: px(32),
+                        lineHeight: px(43),
+                      }}
                     >
                       Галерея
                     </p>
@@ -292,8 +321,12 @@ export const ObjectPage = () => {
                 body: (
                   <div style={{ marginBottom: '20px' }}>
                     <p
-                      className='container text-[32px] leading-[43px]'
-                      style={{ marginBottom: '9px' }}
+                      className='container'
+                      style={{
+                        marginBottom: px(9),
+                        fontSize: px(32),
+                        lineHeight: px(43),
+                      }}
                     >
                       Новости
                     </p>
@@ -316,21 +349,25 @@ export const ObjectPage = () => {
                 body: (
                   <div className='container' style={{ marginBottom: px(20) }}>
                     <p
-                      className='text-[20px] leading-[26px] font-normal'
-                      style={{ marginBottom: '10px' }}
+                      className='font-normal'
+                      style={{
+                        marginBottom: px(10),
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
                     >
                       Посещение Гольф-Клуба:
                     </p>
                     <div className='pr-[2px]'>
-                      <p className='text-[15px] leading-[20px]'>
+                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                         - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
                         Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
                       </p>
-                      <p className='text-[15px] leading-[20px]'>
+                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                         - Члены Клуба и Гости обязаны соблюдать чистоту во всех помещениях. Гости
                         несут материальную ответственность.
                       </p>
-                      <p className='text-[15px] leading-[20px]'>
+                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                         - В связи с тем, что гольф-курорт находится в лесной зоне, и на его
                         территории встречаются различные животные, такие как косули, лоси, зайцы,
                         лисы, а порой и змеи, игроки и Гости Клуба должны соблюдать осторожность.

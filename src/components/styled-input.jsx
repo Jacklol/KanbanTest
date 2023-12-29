@@ -29,6 +29,7 @@ export const StyledInput = ({
   endTimePhone,
   letEmailValidation,
   cursorPointer,
+                              maxlength
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -140,6 +141,7 @@ export const StyledInput = ({
         </select>
       ) : (
         <input
+          maxlength={maxlength}
           value={value}
           onChange={
             letEmailValidation

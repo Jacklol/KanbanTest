@@ -1,3 +1,6 @@
+/* eslint-disable sonarjs/cognitive-complexity */
+/* eslint-disable no-unused-expressions */
+/* eslint-disable unicorn/no-null */
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
@@ -75,8 +78,8 @@ export const Slider = ({
     };
   }, [screenWidth, screenHeight, isVideoPlaying]);
 
-  const openPopup = index => {
-    setSelectedSlideIndex(index);
+  const openPopup = inx => {
+    setSelectedSlideIndex(inx);
     navigate('/slider', { state: images });
   };
 
@@ -107,13 +110,14 @@ export const Slider = ({
       }}
     >
       {images.map((img, index_) => (
-        <SwiperSlide key={index_}>
+        <SwiperSlide key={img.src}>
           {img.type === 'image' ? (
             <img
               src={img.src}
               className="slider__image"
               alt={`slider-${index_}`}
               onClick={sliderInRegistrationCard ? null : () => openPopup(index_)}
+              aria-hidden
             />
           ) : img.type === 'youtube' ? (
             <div className="swiper-youtube">
@@ -213,6 +217,60 @@ export const Slider = ({
                   width: px(130),
                   height: px(130),
                   borderRadius: px(15),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'POSTCARD' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setIndex(1);
+                    handleShow();
+                    setStyledComponent('Attachment');
+                  }}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              {emptyIndex !== -1 && (
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={() => {
+                      setIndex(emptyIndex);
+                      handleShow();
+                      setStyledComponent('Attachment');
+                    }}
+                    type={TypesIcon.ADDPLUS}
+                    viewBox="0 0 26.95 26.95"
+                    width={px(26.95)}
+                    height={px(26.95)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+              )}
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(141),
+                  height: px(110),
+                  borderRadius: px(0),
                 }}
                 alt={`slider-${index_}`}
               />
@@ -348,33 +406,31 @@ export const Slider = ({
                   fill="#0A84FE"
                 />
               </RoundedButton>
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setAddSlide(true);
-                      setIndex(gallery ? index : emptyIndex);
-                      handleShow();
-                      setStyledComponent('Gallery');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(165), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setAddSlide(true);
+                    setIndex(gallery ? index : emptyIndex);
+                    handleShow();
+                    setStyledComponent('Gallery');
+                  }}
+                  type={TypesIcon.ADDPLUS}
+                  viewBox="0 0 26.95 26.95"
+                  width={px(26.95)}
+                  height={px(26.95)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
               <img
                 src={img.src}
                 className="slider__image"
                 style={{
                   width: px(320),
                   height: px(290),
-                  borderTopLeftRadius: px(15),
-                  borderTopRightRadius: px(15),
                 }}
                 alt={`slider-${index_}`}
               />
