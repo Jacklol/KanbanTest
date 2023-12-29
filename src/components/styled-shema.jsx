@@ -1,52 +1,56 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
-import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
-import { imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { Pagination } from './pagination';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledShema = ({ index }) => {
-  console.log(index, 'index');
-  const { dragControls } = useContext(StateContext);
+export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) => {
+  const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
   const cropRef = useRef(null);
   const inputRef = useRef(null);
-  const [filesSrc, setFilesSrc] = useState();
+
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [croppedAreaPixels, setcroppedAreaPixels] = useState();
-  const [disabled, setDisabled] = useState(false);
-  const [croppedImage, setCroppedImage] = useState();
+
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const eventObject = useSelector(imagesObjectSelector);
 
   // handle Change
-  const handleImgChange = event => {
-    if (event?.target?.files[0]) {
-      if (event.target.files) {
-        const { files } = event.target;
-        // eslint-disable-next-line no-underscore-dangle
-        for (let index = 0; index < files.length; index) {
-          const file = files.item(index);
+  const handleImgChange = e => {
+    if (e?.target?.files[0]) {
+      if (e.target.files) {
+        const { files } = e.target;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files.item(i);
 
           if (file) {
+            /*         if (file.size > maxFileSize) {
+              setError('Твои файлы превысили разрешенный размер в 250MB');
+              return;
+            }
+  
+            if (!acceptFileType.includes(file.type.split('/')[1])) {
+              setError('Твой тип файлов не может быть загружен');
+              return;
+            } */
+
             const reader = new FileReader();
 
-            reader.addEventListener('load', event_ => {
-              setFilesSrc(previousState => ({
-                ...previousState,
-                [file.name]: String(event_.target?.result) || '',
-                url: String(event_.target?.result) || '',
+            reader.addEventListener('load', ev => {
+              setFilesSrc(prevState => ({
+                ...prevState,
+                [file.name]: String(ev.target?.result) || '',
+                url: String(ev.target?.result) || '',
                 file,
               }));
             });
@@ -56,7 +60,6 @@ export const StyledShema = ({ index }) => {
         }
       }
     }
-    setDisabled(true);
   };
 
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
@@ -66,22 +69,15 @@ export const StyledShema = ({ index }) => {
   const handleSave = async event_ => {
     event_.preventDefault();
 
-    try {
-      const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
-
-      setCroppedImage(croppedImg);
-    } catch (error) {
-      console.error(error);
-    }
-
-    setDisabled(false);
+    const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
+    setCroppedImage(croppedImg);
+    handleClose();
   };
 
   const handleDeletePhoto = () => {
     setCroppedImage();
     setCrop({ x: 0, y: 0 });
     setFilesSrc();
-    setDisabled(false);
   };
 
   const handleNavigate = () => {
@@ -117,20 +113,18 @@ export const StyledShema = ({ index }) => {
             }}
             className={`'justify-center' flex w-full   items-center`}
           >
-            <div>
-              <p
-                className="w-full text-center font-light"
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                onPointerDown={event_ => {
-                  dragControls.start(event_);
-                }}
-              >
-                {styledAttachment?.[index]?.title}
-              </p>
-            </div>
+            <p
+              className="w-full text-center font-light"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              onPointerDown={event_ => {
+                dragControls.start(event_);
+              }}
+            >
+              {styledAttachment?.[index]?.title}
+            </p>
           </div>
           <div
             style={{
@@ -140,7 +134,7 @@ export const StyledShema = ({ index }) => {
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
             key={index}
           >
-            {!filesSrc ? (
+            {filesSrc ? (
               <div
                 style={{
                   width: px(styledAttachment?.[index]?.cropWidth),
@@ -149,7 +143,15 @@ export const StyledShema = ({ index }) => {
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
               >
-                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
+                {/* <img
+                  src={eventObject[index]?.src}
+                  alt="cropp"
+                  style={{
+                    width: px(styledAttachment?.[index]?.cropWidth),
+                    height: px(styledAttachment?.[index]?.cropHeight),
+                    borderRadius: px(styledAttachment?.[index]?.borderRadius),
+                  }}
+                /> */}
               </div>
             ) : (
               <div
@@ -160,15 +162,7 @@ export const StyledShema = ({ index }) => {
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
               >
-                <img
-                  src={eventObject[index]?.src}
-                  alt="cropp"
-                  style={{
-                    width: px(styledAttachment?.[index]?.cropWidth),
-                    height: px(styledAttachment?.[index]?.cropHeight),
-                    borderRadius: px(styledAttachment?.[index]?.borderRadius),
-                  }}
-                />
+                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
               </div>
             )}
 
@@ -181,7 +175,7 @@ export const StyledShema = ({ index }) => {
               onCropChange={setCrop}
               onCropComplete={handleCropComplete}
               onZoomChange={setZoom}
-              cropShape={index === 0 ? 'round' : 'rect'}
+              cropShape="rect"
               style={{
                 cropAreaStyle: {
                   boxShadow: 'none',
@@ -244,16 +238,6 @@ export const StyledShema = ({ index }) => {
                   onChange={handleImgChange}
                 />
               </label>
-              {index === 8 && (
-                <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
-                  <Icon
-                    type={TypesIcon.FIRST}
-                    viewBox="0 0 8.734 22.859"
-                    width={px(8.734)}
-                    height={px(22.859)}
-                  />
-                </RoundedButton>
-              )}
               <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
                 <Icon
                   type={TypesIcon.SMALLBASKET}

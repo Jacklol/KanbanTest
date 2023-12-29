@@ -11,13 +11,16 @@ export const ObjectNameObjectDescriptionPage = ({
   subTitle,
   data,
   children,
+  isUpdate,
 }) => {
   const handleInputChange = (key, value) => {
     setInputsData(previousInputs => ({
       ...previousInputs,
       [key]: value,
     }));
-    update();
+    if (!isUpdate) {
+      update();
+    }
   };
 
   return (

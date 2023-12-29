@@ -3,34 +3,35 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useParams } from 'react-router';
 
+import { addAttachment, updateAttachment } from '../../actions/attachment';
 import { addNews } from '../../actions/news';
 import {
   Button,
   HeaderColorBack,
   ObjectNameObjectDescriptionPage,
   RoundedButton,
-  StyledAttachment,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
+import { StyledShema } from '../../components/styled-shema';
 import { objectShemaPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { eventObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import StyledShema from '../../components/styled-shema';
 
 export const SchemePage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const { id, index } = useParams();
 
-  const { show, handleClose } = useContext(StateContext);
+  const { show, handleShow, handleClose } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
 
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-
+  const [croppedImage, setCroppedImage] = useState();
+  const [filesSrc, setFilesSrc] = useState();
   const [inputsData, setInputsData] = useState({
     title: data?.title,
   });
@@ -43,24 +44,14 @@ export const SchemePage = () => {
     }
     setScrollValue(window.scrollY);
   }
-
-  const updatedNameAndDescription = () => {
-    setInputsData(inputData => {
-      dispatch(
-        addNews({
-          eventId: id,
-          title: inputData?.title,
-          files: data?.ball,
-        }),
-      );
-      return inputData;
-    });
-  };
+  const croppedImageUrl = croppedImage ? URL.createObjectURL(croppedImage) : '';
 
   const handleClear = () => {
     setInputsData({
       title: '',
     });
+    setFilesSrc();
+    setCroppedImage();
   };
 
   useEffect(() => {
@@ -69,19 +60,19 @@ export const SchemePage = () => {
 
   window?.addEventListener('scroll', scrollHandler);
 
-  const hadleSave = async (imageId, croppedImg, type) => {
+  const hadleSave = async (imageId, croppedImg) => {
     if (imageId) {
       const formDateFile = new FormData();
+      formDateFile.append('title', inputsData?.title);
       formDateFile.append('file', croppedImg);
-      // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
-      handleClose();
+      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
     } else {
       const formDateFile = new FormData();
-      formDateFile.append('files', croppedImg);
+      formDateFile.append('file', croppedImg);
       formDateFile.append('title', inputsData?.title);
-      formDateFile.append('type', type);
-      await dispatch(addNews(formDateFile));
-      handleClose();
+      formDateFile.append('eventId', id);
+      formDateFile.append('type', 'SCHEMA');
+      await dispatch(addAttachment(formDateFile));
     }
   };
 
@@ -89,8 +80,13 @@ export const SchemePage = () => {
     <div className="global-container ">
       <main>
         <div>
-          <DraggableModal show={true} onClose={handleClose}>
-            <StyledShema index={6} />
+          <DraggableModal show={show} onClose={handleClose}>
+            <StyledShema
+              index={6}
+              setCroppedImage={setCroppedImage}
+              setFilesSrc={setFilesSrc}
+              filesSrc={filesSrc}
+            />
           </DraggableModal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
@@ -125,14 +121,79 @@ export const SchemePage = () => {
               {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
             </p>
           </div>
+          <div
+            style={{
+              height: px(290),
+            }}
+            className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+          >
+            {filesSrc?.url ? (
+              <>
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(105), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={handleShow}
+                    type={TypesIcon.PENSIL}
+                    viewBox="0 0 18.51 23.873"
+                    width={px(18.51)}
+                    height={px(23.873)}
+                    fill="#0A84FE"
+                  />
+                </RoundedButton>
+                <RoundedButton
+                  bgShadow
+                  className="absolute"
+                  style={{ top: px(120), left: px(165), zIndex: 5 }}
+                >
+                  <Icon
+                    onClick={handleClear}
+                    type={TypesIcon.SMALLBASKET}
+                    viewBox="0 0 20.5 25.231"
+                    width={px(20.5)}
+                    height={px(25.231)}
+                  />
+                </RoundedButton>
+              </>
+            ) : (
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    handleShow();
+                  }}
+                  type={TypesIcon.ADDPLUS}
+                  viewBox="0 0 26.95 26.95"
+                  width={px(26.95)}
+                  height={px(26.95)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+            )}
 
-          {/* {data && (
-            <GalleryObjectDescription data={objectNewsGallery} index={index} setIndex={setIndex} />
-          )} */}
+            {croppedImageUrl && (
+              <img
+                src={croppedImageUrl}
+                className="slider__image"
+                style={{
+                  width: px(141),
+                  height: px(216),
+                }}
+                alt={`shema-${id}`}
+              />
+            )}
+          </div>
+
           <ObjectNameObjectDescriptionPage
             setInputsData={setInputsData}
             inputsData={inputsData}
             data={objectShemaPage}
+            isUpdate
           />
         </div>
         <div
@@ -146,7 +207,10 @@ export const SchemePage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            onClick={() => {}}
+            disabled={!croppedImage || !inputsData?.title}
+            onClick={() => {
+              hadleSave(47, croppedImage);
+            }}
           >
             Применить
           </Button>
@@ -163,10 +227,10 @@ export const SchemePage = () => {
                 lineHeight: px(20),
               }}
               className="font-normal text-[#FA0303]"
-              onClick={() => {}}
-              onKeyDown={() => {}}
+              onClick={handleClear}
+              onKeyDown={handleClear}
             >
-              Удалить новость
+              Удалить карту, …
             </div>
           </div>
         </div>
