@@ -1,19 +1,20 @@
+/* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../constants/Px';
+import { emptyIndexObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { HeroSearch } from './hero-search';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 import { StyledVideo } from './styled-video';
-import { useSelector } from 'react-redux';
-import { emptyIndexObjectSelector } from '../selectors/get-event';
 
 export const Slider = ({
   images,
@@ -23,7 +24,7 @@ export const Slider = ({
   setIndex,
   setStyledComponent,
   gallery,
-  setAddSlide
+  setAddSlide,
 }) => {
   const navigate = useNavigate();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
@@ -228,6 +229,7 @@ export const Slider = ({
               >
                 <Icon
                   onClick={() => {
+                    setIndex(2);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
@@ -280,6 +282,7 @@ export const Slider = ({
               >
                 <Icon
                   onClick={() => {
+                    setIndex(img.type === 'GAME' ? 3 : img.type === 'SERVICE' ? 5 : 4);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
@@ -330,7 +333,7 @@ export const Slider = ({
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
+                style={{ top: px(120), left: px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={() => {

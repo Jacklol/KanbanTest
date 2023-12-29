@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
+import { getEvent } from '../actions/event';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -102,14 +103,22 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
 
       if (id) {
         /* formDateFile.append('files', croppedImage); */
-        formDateFile.append('file', croppedImg);
-        dispatch(updateAttachment({ data: formDateFile, id }));
+        const upd = async () => {
+          await formDateFile.append('file', croppedImg);
+          await dispatch(updateAttachment({ data: formDateFile, id }));
+        };
+        await upd();
+        dispatch(getEvent({ id: data?.id }));
         handleClose();
       } else {
-        formDateFile.append('file', croppedImg);
-        formDateFile.append('eventId', data?.id);
-        formDateFile.append('type', type);
-        dispatch(addAttachment(formDateFile));
+        const add = async () => {
+          await formDateFile.append('file', croppedImg);
+          await formDateFile.append('eventId', data?.id);
+          await formDateFile.append('type', type);
+          await dispatch(addAttachment(formDateFile));
+        };
+        await add();
+        dispatch(getEvent({ id: data?.id }));
         handleClose();
       }
 

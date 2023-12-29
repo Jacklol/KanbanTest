@@ -14,6 +14,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
+import { getEvent } from '../actions/event';
 
 export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) => {
   const { handleClose, dragControls } = useContext(StateContext);
@@ -81,14 +82,22 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
 
       if (id) {
         /* formDateFile.append('files', croppedImage); */
-        formDateFile.append('file', croppedImg);
-        dispatch(updateAttachment({ data: formDateFile, id }));
+        const upd = async () => {
+          await formDateFile.append('file', croppedImg);
+          await dispatch(updateAttachment({ data: formDateFile, id }));
+        };
+        await upd();
+        dispatch(getEvent({ id: data?.id }));
         handleClose();
       } else {
-        formDateFile.append('file', croppedImg);
-        formDateFile.append('eventId', data?.id);
-        formDateFile.append('type', type);
-        dispatch(addAttachment(formDateFile));
+        const add = async () => {
+          await formDateFile.append('file', croppedImg);
+          await formDateFile.append('eventId', data?.id);
+          await formDateFile.append('type', type);
+          await dispatch(addAttachment(formDateFile));
+        };
+        await add();
+        dispatch(getEvent({ id: data?.id }));
         handleClose();
       }
 
