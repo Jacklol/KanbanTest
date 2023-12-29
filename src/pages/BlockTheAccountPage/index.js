@@ -143,12 +143,13 @@ export const BlockTheAccountPage = () => {
         }}
       >
         <StyledInput
+          maxlength={60}
           textOpacity={50}
           placeholderOpacity={50}
           title={'Ваша надпись на входе'}
           value={value}
           onChange={(e) => changeHandler(e)}
-          placeholder={'Введите текст'}
+          placeholder={'Введите текст (не > 60 зн.)'}
         />
       </div>
 
