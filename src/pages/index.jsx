@@ -58,6 +58,7 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
+import { SchemePage } from './SchemePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -474,10 +475,19 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id`}
+        path={`${routes.objectNews}/:id/:index`}
         element={
           <RootRouter>
             <ObjectNewsPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={`${routes.shema}`}
+        element={
+          <RootRouter>
+            <SchemePage />
           </RootRouter>
         }
       />
