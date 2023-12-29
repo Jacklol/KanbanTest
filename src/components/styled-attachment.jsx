@@ -5,7 +5,7 @@ import Cropper from 'react-easy-crop';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { addAttachment, updateAttachment } from '../actions/attachment';
+import { addAttachment, deleteAttachment, updateAttachment } from '../actions/attachment';
 import { getEvent } from '../actions/event';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
@@ -17,7 +17,7 @@ import { Pagination } from './pagination';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
+export const StyledAttachment = ({ index, data, setIndex }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -82,22 +82,22 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
       let type;
       // eslint-disable-next-line unicorn/prefer-switch
       if (index === 0) {
-        id = data?.filter(item => item.type === 'LOGO')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
         type = 'LOGO';
       } else if (index === 1) {
-        id = data?.filter(item => item.type === 'POSTCARD')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'POSTCARD')[0]?.id;
         type = 'POSTCARD';
       } else if (index === 2) {
-        id = data?.filter(item => item.type === 'BANNER')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'BANNER')[0]?.id;
         type = 'BANNER';
       } else if (index === 3) {
-        id = data?.filter(item => item.type === 'GAME')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'GAME')[0]?.id;
         type = 'GAME';
       } else if (index === 4) {
-        id = data?.filter(item => item.type === 'RECREATION')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'RECREATION')[0]?.id;
         type = 'RECREATION';
       } else if (index === 5) {
-        id = data?.filter(item => item.type === 'SERVICE')[0]?.id;
+        id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
         type = 'SERVICE';
       }
 
@@ -138,6 +138,22 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
     setCrop({ x: 0, y: 0 });
     setFilesSrc(null);
     setDisabled(false);
+    /* let id;
+    if (index === 0) {
+      id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+    } else if (index === 1) {
+      id = data?.EventAttachment?.filter(item => item.type === 'POSTCARD')[0]?.id;
+    } else if (index === 2) {
+      id = data?.EventAttachment?.filter(item => item.type === 'BANNER')[0]?.id;
+    } else if (index === 3) {
+      id = data?.EventAttachment?.filter(item => item.type === 'GAME')[0]?.id;
+    } else if (index === 4) {
+      id = data?.EventAttachment?.filter(item => item.type === 'RECREATION')[0]?.id;
+    } else if (index === 5) {
+      id = data?.EventAttachment?.filter(item => item.type === 'SERVICE')[0]?.id;
+    }
+    await dispatch(deleteAttachment({ id }));
+    dispatch(getEvent({ id: data?.id })); */
   };
 
   const handleNavigate = () => {
@@ -347,7 +363,7 @@ export const StyledAttachment = ({ index, data, setIndex, hadleSave }) => {
                   />
                 </RoundedButton>
               )}
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow>
                 <Icon
                   type={TypesIcon.SMALLBASKET}
                   viewBox="0 0 20.5 25.231"
