@@ -17,7 +17,7 @@ export const SingleSlider = ({ images }) => {
   const sliderReference = useRef(null);
 
   const handleNavigateShema = () => {
-    navigate(`/object-description/${id}/shema/1`);
+    navigate(`/object-description/${id}/shema/new`);
   };
 
   return (
@@ -45,6 +45,7 @@ export const SingleSlider = ({ images }) => {
                 style={{ top: px(120), left: px(135), zIndex: 5 }}
               >
                 <Icon
+                  onClick={handleNavigateShema}
                   type={TypesIcon.ADDPLUS}
                   viewBox="0 0 26.95 26.95"
                   width={px(26.95)}
