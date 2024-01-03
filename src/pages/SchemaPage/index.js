@@ -1,10 +1,9 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { addAttachment, updateAttachment } from '../../actions/attachment';
-import { addNews } from '../../actions/news';
 import {
   Button,
   HeaderColorBack,
@@ -20,9 +19,11 @@ import { px } from '../../constants/Px';
 import { eventObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const SchemePage = () => {
+export const SchemaPage = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { pathname } = useLocation();
+
   const { id, index } = useParams();
 
   const { show, handleShow, handleClose } = useContext(StateContext);
@@ -54,27 +55,34 @@ export const SchemePage = () => {
     setCroppedImage();
   };
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
   window?.addEventListener('scroll', scrollHandler);
 
+  const handleNavigateObject = () => {
+    navigate(`/object-description/${id}`);
+  };
+
   const hadleSave = async (imageId, croppedImg) => {
-    if (imageId) {
-      const formDateFile = new FormData();
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('file', croppedImg);
-      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
-    } else {
+    if (imageId === 'new') {
       const formDateFile = new FormData();
       formDateFile.append('file', croppedImg);
       formDateFile.append('title', inputsData?.title);
       formDateFile.append('eventId', id);
       formDateFile.append('type', 'SCHEMA');
-      await dispatch(addAttachment(formDateFile));
+      const { payload } = await dispatch(addAttachment(formDateFile));
+      if (payload?.status === 201) {
+        handleNavigateObject();
+      }
+    } else {
+      const formDateFile = new FormData();
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('file', croppedImg);
+      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
     }
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="global-container ">
@@ -209,7 +217,7 @@ export const SchemePage = () => {
             borderRadius={0}
             disabled={!croppedImage || !inputsData?.title}
             onClick={() => {
-              hadleSave(47, croppedImage);
+              hadleSave(index, croppedImage);
             }}
           >
             Применить

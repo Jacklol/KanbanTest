@@ -58,7 +58,7 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
-import { SchemePage } from './SchemePage';
+import { SchemaPage } from './SchemaPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -487,7 +487,7 @@ export const Router = () => (
         path={`${routes.shema}`}
         element={
           <RootRouter>
-            <SchemePage />
+            <SchemaPage />
           </RootRouter>
         }
       />
