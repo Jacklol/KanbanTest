@@ -80,6 +80,26 @@ export const SchemaPage = () => {
     }
   };
 
+
+  const hadleDelete = async (imageId, croppedImg) => {
+    if (imageId === 'new') {
+      const formDateFile = new FormData();
+      formDateFile.append('file', croppedImg);
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('eventId', id);
+      formDateFile.append('type', 'SCHEMA');
+      const { payload } = await dispatch(addAttachment(formDateFile));
+      if (payload?.status === 201) {
+        handleNavigateObject();
+      }
+    } else {
+      const formDateFile = new FormData();
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('file', croppedImg);
+      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
+    }
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
