@@ -3,6 +3,8 @@ import React from 'react';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { colors } from '../constants/Colors';
+import { store } from '@store';
 
 export const Sector = ({
   iconType,
@@ -11,6 +13,8 @@ export const Sector = ({
   iconWidth,
   sectorNumber,
   price,
+  active,
+  onClick,
   ...properties
 }) => (
   <div
@@ -18,8 +22,9 @@ export const Sector = ({
       width: px(90),
       height: px(90),
       borderRadius: px(10),
+      border: active && `${px(1)} solid #0A84FE`,
     }}
-    className="bg-[#212B35]"
+    className={`${active ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
   >
     <div
       style={{
@@ -27,33 +32,39 @@ export const Sector = ({
         padding: `${px(0)} ${px(15)} ${px(0)} ${px(5)}`,
       }}
       className="flex justify-between "
+      onClick={onClick}
+      onKeyDown={onClick}
     >
       <div className="flex  items-end">
         <Icon
-          type={TypesIcon.LOGHOUSE}
-          width={px(34.013)}
-          height={px(26.71)}
-          viewBox="0 0 34.013 26.71"
+          type={iconType}
+          width={iconWidth}
+          height={iconHeight}
+          viewBox={viewBox}
+          fill={`${active ? '#000000' : '#FFFFFF'}`}
+          store={`${active ? '#000000' : '#FFFFFF'}`}
         />
       </div>
 
-      <div
+      <p
         style={{
           fontSize: px(32),
           lineHeight: px(43),
           paddingTop: px(2),
         }}
-        className=" text-[#FFFFFF] opacity-50"
+        className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
       >
         5
-      </div>
+      </p>
     </div>
     <p
       style={{
         fontSize: px(15),
         lineHeight: px(20),
       }}
-      className="text-center font-normal text-[#FFFFFF] opacity-50"
+      className={`${
+        active ? 'text-[#000000]' : 'text-[#FFFFFF]'
+      } text-center font-normal opacity-50`}
     >
       сектор
     </p>
