@@ -65,4 +65,5 @@ export const routes = {
   objectDescription: '/object-description',
   objectNews: '/object-news',
   shema: '/object-description/:id/shema/:index',
+  sector: '/sector',
 };

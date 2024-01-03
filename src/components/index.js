@@ -55,6 +55,7 @@ export { SearchMenuFilterBlock } from './search-menu-filter-block';
 export { SearchMenuFilterBlockGame } from './search-menu-filter-block-game';
 export { SearchMenuItem } from './search-menu-item';
 export { SearchMenuItemFilter } from './search-menu-item-filter';
+export { Sector } from './sector';
 export { Select } from './select';
 export { SettingProfileAddPhoto } from './setting-profile-add-photo';
 export { SettingProfileBlackArrowSquare } from './setting-profile-black-arrow-square';
