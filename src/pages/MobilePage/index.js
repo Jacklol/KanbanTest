@@ -36,7 +36,7 @@ export const MobilePage = () => {
             {item?.iconName && (
               <div
                 style={{
-                  width: `${px(48)}`,
+                  width: `${px(58)}`,
                 }}
               >
                 <Icon
