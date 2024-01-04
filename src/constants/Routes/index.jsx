@@ -64,4 +64,5 @@ export const routes = {
   booking: '/booking',
   objectDescription: '/object-description',
   objectNews: '/object-news',
+  offerMenu: '/offer-menu',
 };

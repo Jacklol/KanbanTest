@@ -129,6 +129,9 @@ import { ReactComponent as first } from './icons/first.svg';
 import { ReactComponent as phone } from './icons/phone.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
+import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
+import { ReactComponent as access } from './icons/access.svg';
+import { ReactComponent as price } from './icons/price.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -258,6 +261,9 @@ const sprite = {
   [TypesIcon.PHONE]:phone,
   [TypesIcon.RESIZE]:resize,
   [TypesIcon.ADDPLUS]: addPlus,
+  [TypesIcon.OFFERMENU]: offerMenu,
+  [TypesIcon.ACCESS]: access,
+  [TypesIcon.PRICE]: price,
 };
 
 export const Icon = (props) => {
