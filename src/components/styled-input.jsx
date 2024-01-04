@@ -29,6 +29,7 @@ export const StyledInput = ({
   endTimePhone,
   letEmailValidation,
   cursorPointer,
+  onKeyDown,
                               maxlength
 }) => {
   const [isFocus, setIsFocus] = useState(false);
@@ -88,6 +89,7 @@ export const StyledInput = ({
               openPicker={openPicker}
               endTimePhone={endTimePhone}
               timePhone={timePhone}
+              onKeyDown={onKeyDown}
             />
           </div>
         )
@@ -143,6 +145,7 @@ export const StyledInput = ({
         <input
           maxlength={maxlength}
           value={value}
+          onKeyDown={e => onKeyDown(e)}
           onChange={
             letEmailValidation
               ? (e) => {

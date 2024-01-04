@@ -3,34 +3,42 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { RoundedButton } from '../../components';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
+import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
+const data = [{ id: 1, title: 'Бобровый пруд' }];
+
 export const OfferMenuPage = () => {
   const navigate = useNavigate();
-  const [scrollActive, setScrollActive] = useState(false);
-  const prevScrollTop = useRef(0);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showCreateLocation, setShowCreateLocation] = useState(false);
   const auth = useSelector(authSelector);
+  const [locationTitle, setLocationTitle] = useState('');
+
+  const changeLocationTitle = e => {
+    setLocationTitle(e.target.value);
+  };
+
+  const handleKeyPress = e => {
+    if (e.key === 'Enter') {
+      // передача новой локации и получение всех локаций
+      data.push({ id: 2, title: locationTitle });
+      setLocationTitle('');
+    }
+    // setLocationTitle(e.target.value);
+  };
 
   const handleNavigateBack = () => {
     navigate(-1);
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop } = document.documentElement;
-      if (scrollTop > prevScrollTop.current) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const toggleLockClass = () => {
+    setIsLocked(!isLocked);
+  };
 
   useEffect(() => {
     if (!auth) navigate('/login');
@@ -155,7 +163,9 @@ export const OfferMenuPage = () => {
           style={{ top: px(297), left: px(55), zIndex: 6 }}
         >
           <Icon
-            onClick={() => {}}
+            onClick={() => {
+              setShowCreateLocation(true);
+            }}
             type={TypesIcon.ADDPLUS}
             viewBox="0 0 26.95 26.95"
             width={px(26.95)}
@@ -207,6 +217,92 @@ export const OfferMenuPage = () => {
           />
         </RoundedButton>
       </section>
+      {showCreateLocation && (
+        <DraggableModal
+          setShowAdPopup={setShowCreateLocation}
+          toggleLockClass={toggleLockClass}
+          show={showCreateLocation}
+          onClose={() => {
+            setShowCreateLocation(false);
+          }}
+        >
+          <div>
+            <p
+              className="mb-[20px] text-center"
+              style={{
+                paddingTop: px(5),
+                marginBottom: px(30),
+              }}
+            >
+              Предложения
+            </p>
+            <div className="container">
+              <p
+                style={{
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                }}
+              >
+                Создать локацию
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginBottom: px(48),
+                }}
+              >
+                Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
+              </p>
+              <div style={{ marginBottom: px(10) }}>
+                <StyledInput
+                  value={locationTitle}
+                  title="Название места"
+                  placeholder="ХХХХХХХХ"
+                  onChange={e => changeLocationTitle(e)}
+                  onKeyDown={e => handleKeyPress(e)}
+                />
+              </div>
+              {data?.map(item => (
+                <button
+                  className="location-button"
+                  key={item.id}
+                  type="button"
+                  // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
+                  style={{
+                    width: px(290),
+                    height: px(60),
+                    paddingLeft: px(18),
+                    marginBottom: px(10),
+                    fontSize: px(20),
+                    fontWeight: 400,
+                    textAlign: 'left',
+                  }}
+                >
+                  {item.title}
+                </button>
+              ))}
+
+              <button
+                type="button"
+                // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
+                style={{
+                  width: px(290),
+                  height: px(60),
+                  paddingLeft: px(18),
+                  marginBottom: px(10),
+                  border: '1px solid rgba(0, 0, 0, 0.3)',
+                  fontSize: px(20),
+                  fontWeight: 400,
+                  textAlign: 'left',
+                }}
+              >
+                Общая территория
+              </button>
+            </div>
+          </div>
+        </DraggableModal>
+      )}
     </>
   );
 };
