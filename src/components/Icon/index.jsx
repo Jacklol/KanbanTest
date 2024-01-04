@@ -137,8 +137,11 @@ import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
 import { ReactComponent as boat } from './icons/boat.svg';
 
-import { ReactComponent as price } from './icons/price.svg';
 
+
+import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
+import { ReactComponent as access } from './icons/access.svg';
+import { ReactComponent as price } from './icons/price.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -274,7 +277,9 @@ const sprite = {
   [TypesIcon.BIGFISH]:bigFish,
   [TypesIcon.HOTELKEY]:hotelKey,
   [TypesIcon.BOAT]:boat,
-  [TypesIcon.PRICE]:price
+  [TypesIcon.OFFERMENU]: offerMenu,
+  [TypesIcon.ACCESS]: access,
+  [TypesIcon.PRICE]: price,
 };
 
 export const Icon = (props) => {
