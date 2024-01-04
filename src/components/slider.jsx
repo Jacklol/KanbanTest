@@ -110,7 +110,8 @@ export const Slider = ({
       }}
     >
       {images.map((img, index_) => (
-        <SwiperSlide key={img.src}>
+        // eslint-disable-next-line react/no-array-index-key
+        <SwiperSlide key={index_}>
           {img.type === 'image' ? (
             <img
               src={img.src}
@@ -414,7 +415,7 @@ export const Slider = ({
                 <Icon
                   onClick={() => {
                     setAddSlide(true);
-                    setIndex(gallery ? index : emptyIndex);
+                    setIndex(gallery ? null : emptyIndex);
                     handleShow();
                     setStyledComponent('Gallery');
                   }}
