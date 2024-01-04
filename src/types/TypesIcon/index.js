@@ -134,4 +134,5 @@ export const TypesIcon = {
   OFFERMENU: 'OFFERMENU',
   ACCESS: 'ACCESS',
   PRICE: 'PRICE',
+  BLUEPRICE:'BLUEPRICE'
 };

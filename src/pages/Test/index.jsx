@@ -8,6 +8,7 @@ import { Icon } from '../../components/Icon';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';
+import PriceMenu from '../../components/price-menu';
 
 
 
@@ -44,37 +45,11 @@ const [isShow,setIsShow] = useState(false)
     {id:3,title:'Рыбалка',iconType:TypesIcon.FISH,iconWidth:px(43),iconHeight:px(25),viewBox:'0 0 43 25'}
   ]
 
-  const optionsData2 = [
-    {id:1,title:'Рыбалка',subTitle:['МОСТИК','НАВЕС','ДОМИК','FREE ZONE','...'],iconType:TypesIcon.BIGFISH,iconWidth:px(51),iconHeight:px(23),viewBox:'0 0 51 23'},
-    {id:2,title:'Отдых',subTitle:['ОТЕЛЬ','КОТТЕДЖ','БЕСЕДКА','БАНЯ,САУНА','...'],iconType:TypesIcon.HOTELKEY,iconWidth:px(18),iconHeight:px(43),viewBox: '0 0 18 43'},
-    {id:3,title:'Услуги',subTitle:['ЛОДКА','СНАСТИ','ПРИКОРМКА','ОБОРУДОВАНИЕ','...'],iconType:TypesIcon.BOAT,iconWidth:px(53),iconHeight:px(43),viewBox:'0 0 53 43'}
-  ]
-
-  const [isChecked,setIsChecked] = useState({1:false,2:false,3:false,})
-  const [isCheckedPrice,setIsCheckedPrice] = useState({0:false,1:false,2:false,})
-
-  const checkPrice = (index) => {
-    const updatedState = {};
-
-    for (let key in isCheckedPrice) {
-      updatedState[key] = key == index ? true : false;
-    }
-
-    setIsCheckedPrice(updatedState);
-  };
-
-  console.log(isCheckedPrice);
 
 
-  const check = (id) => {
-    const updatedState = {};
 
-    for (let key in isChecked) {
-      updatedState[key] = key == id ? true : false;
-    }
 
-    setIsChecked(updatedState);
-  };
+
 
 
   return (
@@ -84,67 +59,7 @@ const [isShow,setIsShow] = useState(false)
 <button onClick={()=>setIsShow(true)}>fvrggbthn</button>
 
         <DraggableModal show={isShow} onClose={()=>setIsShow(false)}>
-          <div className=' overflow-y-scroll h-[100%] relative flex flex-row justify-center' >
-
-                        <div className='absolute top-0  flex flex-column justify-center items-center'>
-                      <p className='font-light ' style={{fontSize:px(20),lineHeight:px(26),paddingTop:px(2),paddingBottom:px(22)}}>Цена. Скидка. Акции</p>
-            <div style={{paddingRight:px(15),paddingLeft:px(15)}}>
-
-              <div className='flex flex-row ' style={{gap:px(10),marginBottom:px(20)}}>
-                {optionsData2.map((item)=>(
-                  <div className='bg-[#082341] relative' style={{height:px(222),width:px(90),borderRadius:px(15)}}>
-                    <div className='w-full flex justify-center items-center absolute' style={{
-                      top:px(20)
-                    }}><Icon
-                      type={item.iconType}
-                      width={item.iconWidth}
-                      height={item.iconHeight}
-                      viewBox={item.viewBox}
-                    /></div>
-
-                  <div className='w-full flex flex-column justify-center items-center absolute ' style={{
-                    top:px(76)
-                  }}>{item.subTitle.map((elem)=>(
-                    <p className='font-light text-white' style={{fontSize:px(10),lineHeight:px(13)}}>{elem}</p>
-                  ))}</div>
-
-                  <p className='w-full text-center absolute text-white font-normal' style={{
-                    top:px(151),
-                    fontSize:px(15),lineHeight:px(20)
-                  }}>{item.title}</p>
-
-                    <div className='w-full flex flex-row justify-center items-center absolute ' style={{
-                      top:px(181),
-                    }}><Checkbox margin onChange={()=>check(item?.id)} checked={isChecked[item?.id]}/></div>
-
-                </div>))}
-
-              </div>
-              <div style={{gap:px(10)}} className='flex flex-row'>
-                {['Цена','Скидка','Акция'].map((e,index)=>(
-                  <div onClick={()=>checkPrice(index)} className={` ${isCheckedPrice[index]? 'bg-[#212B35] text-[#0A84FE]':'text-[rgb(0,0,0,0.5)]'} border-solid border-[1px] border-[black] m-auto flex flex-column justify-center items-center`} style={{
-                    width:px(90),
-                   height:px(90),
-                    borderRadius:px(17),
-                    paddingTop:px(15),
-                    paddingBottom:px(15),
-                    gap:px(9.16)
-                    }}
-                  >
-                    <div className='w-full flex justify-center items-center'><Icon
-                      type={TypesIcon.PRICE} width={px(24)} height={px(27)}viewBox={'0 0 24 27'}
-                    /> </div>
-
-                    <p className='font-normal' style={{fontSize:px(20),lineHeight:px(26)}}>{e}</p>
-
-                  </div>
-                ))}
-              </div>
-
-
-              </div>
-                        </div>
-                        </div>
+<PriceMenu/>
           </DraggableModal >
 
 {/*        <DraggableModal show={isShow} onClose={()=>setIsShow(false)}>*/}

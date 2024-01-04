@@ -143,6 +143,8 @@ import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
 import { ReactComponent as access } from './icons/access.svg';
 import { ReactComponent as price } from './icons/price.svg';
 
+import { ReactComponent as bluePrice } from './icons/blue-price.svg';
+
 const sprite = {
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: close,
@@ -280,6 +282,7 @@ const sprite = {
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
+  [TypesIcon.BLUEPRICE]: bluePrice,
 };
 
 export const Icon = (props) => {
