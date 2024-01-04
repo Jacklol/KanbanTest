@@ -128,4 +128,5 @@ export const TypesIcon = {
   BUILDING: 'BUILDING',
   LOGHOUSE: 'LOGHOUSE',
   SECTOR: 'SECTOR',
+  FREEZONE: 'FREEZONE',
 };

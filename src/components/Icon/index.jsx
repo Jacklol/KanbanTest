@@ -58,6 +58,7 @@ import { ReactComponent as finance } from './icons/finance.svg';
 import { ReactComponent as first } from './icons/first.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
+import { ReactComponent as freeZone } from './icons/free-zone.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
 import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
@@ -264,6 +265,7 @@ const sprite = {
   [TypesIcon.BUILDING]: building,
   [TypesIcon.SECTOR]: sector,
   [TypesIcon.LOGHOUSE]: logHouse,
+  [TypesIcon.FREEZONE]: freeZone,
 };
 
 export const Icon = props => {
