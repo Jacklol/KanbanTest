@@ -49,6 +49,7 @@ import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
 import { ObjectPage } from './ObjectPage';
+import { OfferMenuPage } from './OfferMenuPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
@@ -478,6 +479,15 @@ export const Router = () => (
         element={
           <RootRouter>
             <ObjectNewsPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={`${routes.offerMenu}`}
+        element={
+          <RootRouter>
+            <OfferMenuPage />
           </RootRouter>
         }
       />
