@@ -2,6 +2,7 @@ import React from 'react';
 
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ReactComponent as access } from './icons/access.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
@@ -88,6 +89,7 @@ import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
+import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
 import { ReactComponent as passport } from './icons/passport.svg';
 import { ReactComponent as paypal } from './icons/paypal.svg';
@@ -100,6 +102,7 @@ import { ReactComponent as personalInfo } from './icons/personalInfo.svg';
 import { ReactComponent as phone } from './icons/phone.svg';
 import { ReactComponent as plus } from './icons/plus.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
+import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
@@ -268,6 +271,9 @@ const sprite = {
   [TypesIcon.LOGHOUSE]: logHouse,
   [TypesIcon.FREEZONE]: freeZone,
   [TypesIcon.FILTER]: filter,
+  [TypesIcon.OFFERMENU]: offerMenu,
+  [TypesIcon.ACCESS]: access,
+  [TypesIcon.PRICE]: price,
 };
 
 export const Icon = props => {

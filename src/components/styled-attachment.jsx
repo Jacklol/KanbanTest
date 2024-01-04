@@ -29,6 +29,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [croppedAreaPixels, setcroppedAreaPixels] = useState(null);
   const [disabled, setDisabled] = useState(false);
+  const [disabledConfirm, setDisabledConfirm] = useState(true);
   const [slideIndex, setslideIndex] = useState(index || 0);
   const [croppedImage, setCroppedImage] = useState(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -62,6 +63,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
       }
     }
     setDisabled(true);
+    setDisabledConfirm(false);
   };
 
   const handleCropComplete = useCallback((croppedArea, croppedAreaPix) => {
@@ -164,7 +166,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
     window.scrollTo(0, 0);
   }, [pathname]);
   const changeSlideIndexPlus = () => {
-    if (index < 8) {
+    if (index < 5) {
       setIndex(index + 1);
     }
   };
@@ -200,11 +202,11 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
             }}
             className={`flex items-center ${
-              index === 8 ? 'justify-center' : 'justify-between'
+              'justify-between'
             }  w-full`}
           >
             <div>
-              {index !== 8 && index !== 0 && (
+              {index !== 0 && (
                 <Icon
                   type={TypesIcon.ARROWLEFT}
                   viewBox="0 0 21 14"
@@ -229,7 +231,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 {styledAttachment?.[index]?.title}
               </p>
             </div>
-            {index !== 8 && (
+            {index !== 5 ? (
               <Icon
                 type={TypesIcon.ARROWRIGHT}
                 viewBox="0 0 21 14"
@@ -238,6 +240,8 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 className={`${disabled && 'opacity-30'}`}
                 onClick={disabled ? null : changeSlideIndexPlus}
               />
+            ) : (
+              <div style={{ width: px(21) }}></div>
             )}
           </div>
           <div
@@ -321,7 +325,14 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               }}
               className="flex items-center"
             >
-              <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
+              <RoundedButton
+                onClick={event => {
+                  setDisabledConfirm(true);
+                  handleSave(event);
+                }}
+                bgShadow
+                disabled={!filesSrc || disabledConfirm}
+              >
                 <Icon
                   type={TypesIcon.CONFIRM}
                   viewBox="0 0 19.59 24.806"
@@ -353,7 +364,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   onChange={handleImgChange}
                 />
               </label>
-              {index === 8 && (
+              {index === 5 && (
                 <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
                   <Icon
                     type={TypesIcon.FIRST}

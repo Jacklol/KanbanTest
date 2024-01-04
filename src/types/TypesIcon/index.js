@@ -129,4 +129,7 @@ export const TypesIcon = {
   LOGHOUSE: 'LOGHOUSE',
   SECTOR: 'SECTOR',
   FREEZONE: 'FREEZONE',
+  OFFERMENU: 'OFFERMENU',
+  ACCESS: 'ACCESS',
+  PRICE: 'PRICE',
 };
