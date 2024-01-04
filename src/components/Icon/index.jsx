@@ -54,6 +54,7 @@ import { ReactComponent as envelop } from './icons/envelop.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
 import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
+import { ReactComponent as filter } from './icons/filter.svg';
 import { ReactComponent as finance } from './icons/finance.svg';
 import { ReactComponent as first } from './icons/first.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
@@ -266,6 +267,7 @@ const sprite = {
   [TypesIcon.SECTOR]: sector,
   [TypesIcon.LOGHOUSE]: logHouse,
   [TypesIcon.FREEZONE]: freeZone,
+  [TypesIcon.FILTER]: filter,
 };
 
 export const Icon = props => {
