@@ -4,6 +4,7 @@ import { iconSectors } from '../constants/Component/sector';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 
+// eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({ type, sectorNumber, price, active, onClick, discount }) => {
   const typeData = iconSectors?.find(item => item?.type === type);
   return (
@@ -11,7 +12,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
       style={{
         width: px(90),
         height: px(90),
-        borderRadius: px(10),
+        borderRadius: px(15),
         border: active && `${px(1)} solid #0A84FE`,
       }}
       className={`relative ${active ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
@@ -87,7 +88,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
       {type === 'FREEZONE' ? (
         <div
           style={{
-            paddingTop: px(10),
+            paddingTop: px(8),
             paddingBottom: px(4),
           }}
           className="flex items-center justify-center"
@@ -106,7 +107,8 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
           <div
             style={{
               height: px(35),
-              padding: `${px(0)} ${px(15)} ${px(0)} ${px(5)}`,
+              paddingLeft: px(5),
+              paddingRight: px(sectorNumber?.toString()?.length === 1 ? 15 : 5),
             }}
             className="flex justify-between "
           >
@@ -123,9 +125,9 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
 
             <p
               style={{
-                fontSize: px(32),
-                lineHeight: px(43),
-                paddingTop: px(2),
+                fontSize: px(sectorNumber?.toString()?.length === 3 ? 20 : 32),
+                lineHeight: px(sectorNumber?.toString()?.length === 3 ? 26 : 43),
+                paddingTop: px(sectorNumber?.toString()?.length === 3 && 10),
               }}
               className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
             >
@@ -151,7 +153,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
           fontSize: px(20),
           lineHeight: px(26),
         }}
-        className="text-center font-normal text-[#0A84FE]"
+        className={`text-center font-normal ${discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'}`}
       >
         {price}
       </p>

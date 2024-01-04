@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useContext, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -105,6 +104,7 @@ export const SectorPage = () => {
                     <Sector
                       key={item?.id}
                       sectorNumber={item?.sectorNumber}
+                      discount={item?.discount}
                       onClick={() => {
                         handleComponentClick(item?.id);
                       }}
