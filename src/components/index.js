@@ -73,3 +73,4 @@ export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { YandexMap } from './yandex-map';
+export {DropdownList} from './dropdown-list'
