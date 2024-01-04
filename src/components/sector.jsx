@@ -1,41 +1,11 @@
 import React from 'react';
 
+import { sectors } from '../constants/Component/sector';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 
-export const Sector = ({ type, sectorNumber, price, active, onClick, ...properties }) => {
-  const arrayTypes = [
-    {
-      id: 0,
-      type: 'FREEZONE',
-      viewBox: '0 0 41 41.519',
-      width: px(41),
-      height: px(41.519),
-    },
-    {
-      id: 1,
-      type: 'SECTOR',
-      viewBox: '0 0 30.305 28.63',
-      width: px(30.305),
-      height: px(28.63),
-    },
-    {
-      id: 2,
-      type: 'BUILDING',
-      viewBox: '0 0 34.013 26.71',
-      width: px(34.013),
-      height: px(26.71),
-    },
-    {
-      id: 3,
-      type: 'LOGHOUSE',
-      viewBox: '0 0 26.596 29.892',
-      width: px(26.596),
-      height: px(29.892),
-    },
-  ];
-
-  const typeData = arrayTypes?.find(item => item?.type === type);
+export const Sector = ({ type, sectorNumber, price, active, onClick }) => {
+  const typeData = sectors?.find(item => item?.type === type);
   return (
     <div
       style={{
