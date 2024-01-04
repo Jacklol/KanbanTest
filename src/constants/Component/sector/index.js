@@ -1,6 +1,6 @@
 import { px } from '../../Px';
 
-export const sectors = [
+export const iconSectors = [
   {
     id: 0,
     type: 'FREEZONE',

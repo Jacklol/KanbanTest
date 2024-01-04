@@ -1,12 +1,13 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useContext, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { Sector } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
+import { sectors } from '../../constants/Page/sector';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -31,183 +32,6 @@ export const SectorPage = () => {
       setSelectedItems([...selectedItems, id]);
     }
   };
-  const arrayMock = [
-    {
-      id: 100,
-      price: '1000',
-      type: TypesIcon.FREEZONE,
-      sectorNumber: 5,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-    {
-      id: 101,
-      price: '12345',
-      type: TypesIcon.BUILDING,
-      sectorNumber: 12,
-      active: true,
-    },
-    {
-      id: 102,
-      price: '12345',
-      type: TypesIcon.SECTOR,
-      sectorNumber: 3,
-      active: true,
-    },
-    {
-      id: 103,
-      price: '12345',
-      sectorNumber: 1,
-      type: TypesIcon.SECTOR,
-      active: true,
-    },
-  ];
 
   return (
     <div className="global-container ">
@@ -277,7 +101,7 @@ export const SectorPage = () => {
                   }}
                   className="flex  flex-wrap"
                 >
-                  {arrayMock?.map(item => (
+                  {sectors?.map(item => (
                     <Sector
                       key={item?.id}
                       sectorNumber={item?.sectorNumber}
@@ -290,7 +114,6 @@ export const SectorPage = () => {
                     />
                   ))}
                 </div>
-                s
               </div>
             </div>
           </DraggableModal>
