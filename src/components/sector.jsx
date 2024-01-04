@@ -45,6 +45,8 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, ...properti
         border: active && `${px(1)} solid #0A84FE`,
       }}
       className={`${active ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
+      onClick={onClick}
+      onKeyDown={onClick}
     >
       {type === 'FREEZONE' ? (
         <div
@@ -71,8 +73,6 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, ...properti
               padding: `${px(0)} ${px(15)} ${px(0)} ${px(5)}`,
             }}
             className="flex justify-between "
-            onClick={onClick}
-            onKeyDown={onClick}
           >
             <div className="flex  items-end">
               <Icon
@@ -93,9 +93,9 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, ...properti
               }}
               className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
             >
-              5
+              {sectorNumber}
             </p>
-          </div>{' '}
+          </div>
           <p
             style={{
               fontSize: px(15),

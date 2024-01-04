@@ -28,6 +28,36 @@ export const SectorPage = () => {
       setSelectedItems([...selectedItems, id]);
     }
   };
+  const arrayMock = [
+    {
+      id: 100,
+      price: '1000',
+      type: TypesIcon.FREEZONE,
+      sectorNumber: 5,
+      active: true,
+    },
+    {
+      id: 101,
+      price: '12345',
+      type: TypesIcon.BUILDING,
+      sectorNumber: 12,
+      active: true,
+    },
+    {
+      id: 102,
+      price: '12345',
+      type: TypesIcon.SECTOR,
+      sectorNumber: 3,
+      active: true,
+    },
+    {
+      id: 103,
+      price: '12345',
+      sectorNumber: 1,
+      type: TypesIcon.SECTOR,
+      active: true,
+    },
+  ];
 
   return (
     <div className="global-container ">
@@ -41,28 +71,18 @@ export const SectorPage = () => {
               }}
               className="flex  flex-wrap"
             >
-              <Sector
-                onClick={handleComponentClick}
-                type={TypesIcon.FREEZONE}
-                price="1122"
-                active
-              />
-              <Sector
-                onClick={handleComponentClick}
-                type={TypesIcon.BUILDING}
-                sectorNumber="5"
-                price="10235"
-                active
-              />
-              <Sector
-                type={TypesIcon.SECTOR}
-                viewBox="0 0 34.013 26.71"
-                iconHeight={px(26.71)}
-                iconWidth={px(34.013)}
-                sectorNumber="5"
-                price="10235"
-                active
-              />
+              {arrayMock?.map(item => (
+                <Sector
+                  key={item?.id}
+                  sectorNumber={item?.sectorNumber}
+                  onClick={() => {
+                    handleComponentClick(item?.id);
+                  }}
+                  type={item?.type}
+                  price={item?.price}
+                  active={selectedItems?.includes(item?.id)}
+                />
+              ))}
             </div>
           </DraggableModal>
         </div>
