@@ -38,7 +38,7 @@ export const SectorModal = ({
       <div
         style={{
           overflowY: 'auto',
-          height: '80vh',
+          height: '90vh',
         }}
       >
         <Dropdown title={dropdownTitle || 'Выберите сектор'} />
@@ -47,6 +47,7 @@ export const SectorModal = ({
             paddingTop: px(20),
             gap: px(10),
             paddingLeft: px(15),
+            paddingBottom: px(80),
           }}
           className="flex  flex-wrap"
         >
