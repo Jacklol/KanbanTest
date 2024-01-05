@@ -17,6 +17,7 @@ import { profileAdmin } from './profile-admin';
 import { searchedValue } from './search';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
+import { sector } from './sector';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -45,6 +46,7 @@ export const createRootReducer = () => {
     eventObject,
     contacts,
     news,
+    sector,
   });
 
   return (state, action) =>

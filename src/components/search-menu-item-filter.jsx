@@ -29,6 +29,7 @@ export const SearchMenuItemFilter = ({
 
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const dispatch = useDispatch();
   const fetchedData = useSelector(cardsSelector);
 
@@ -77,6 +78,16 @@ export const SearchMenuItemFilter = ({
     ),
     [],
   );
+
+  useEffect(() => {
+    async function effect() {
+      const result = await dispatch(
+        locationEvent({ skip: 0, take: 100, where: filterTotalOptions }),
+      );
+      setIsLoaded(true);
+    }
+    effect();
+  }, []);
 
   useEffect(() => {
     setFilerData();
@@ -161,7 +172,7 @@ export const SearchMenuItemFilter = ({
                 <span>км</span>
               </div>
               <div>
-                <p>{fetchedData?.length}</p>
+                <p>{isLoaded && fetchedData?.length}</p>
                 <span>шт.</span>
               </div>
             </div>

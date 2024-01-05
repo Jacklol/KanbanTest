@@ -1684,3 +1684,19 @@ export const menuObjectFiltersData = [
   //   viewBox: '0 0 43 25',
   // },
 ];
+export const objectShemaPage = [
+  {
+    id: 0,
+    placeholder: 'Введите текст не более 34 знаков.',
+    title: '1. Заголовок на обложке',
+    textareaHeight: 75,
+    objectName: true,
+    top: 20,
+    bottom: 10,
+    height: 130,
+    paddingTop: 11,
+    paddingLeft: 18,
+    paddingRight: 18,
+    objectKey: 'title',
+  },
+];
