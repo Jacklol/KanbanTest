@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+
 import { Main } from '../../components';
 import { px } from '../../constants/Px';
 
@@ -11,7 +12,7 @@ export const DemandPage = () => {
   }, [pathname]);
   return (
     <Main
-      title='Требования'
+      title="Требования"
       light
       registration
       isIconRegistretion
@@ -20,19 +21,19 @@ export const DemandPage = () => {
     >
       <div
         style={{
-          gap: px(27),
           marginTop: px(4),
         }}
-        className='flex flex-col'
+        className="flex flex-col"
       >
         <div
           style={{
-            gap: px(9),
+            gap: px(6),
+            marginBottom: px(20),
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
           <p
-            className='font-normal opacity-50'
+            className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -41,7 +42,7 @@ export const DemandPage = () => {
             Фото
           </p>
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -53,12 +54,13 @@ export const DemandPage = () => {
 
         <div
           style={{
-            gap: px(9),
+            gap: px(5),
+            marginBottom: px(20),
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
           <p
-            className='font-normal opacity-50'
+            className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -68,7 +70,7 @@ export const DemandPage = () => {
           </p>
 
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -77,30 +79,28 @@ export const DemandPage = () => {
             {`Формат: jpg, jpeg, png, gif\nРазмер: не более 25 МБ\nмммиип: таптаптаптапап`}
           </p>
         </div>
-        <div className='flex flex-col'>
+        <div className="flex flex-col">
           <p
-            className='font-normal opacity-50'
+            className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              paddingBottom: px(4),
             }}
           >
             Важно
           </p>
 
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
-              paddingBottom: px(11),
             }}
           >
             {`Нельзя публиковать фото и видео\nпросто из интернета и те, которые\nмогут ввести других людей в\nзаблуждение.`}
           </p>
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -109,7 +109,7 @@ export const DemandPage = () => {
             {`Чего не должно быть на фото:\n- адреса, телефона, почты или других \nконтактов;\n- цветных рамок или фонов;\n- откровенных, пугающих или \nэстетически неприемлемых \nизображений;\n- мата или оскорблений;\n- подобных фраз: «Выбор …», «Выбор \nпользователей …»;\n- изображений запрещённых товаров;\n- изображений другого человека без его \nсогласия;\n- логотипа (нашего) или других \nлоготипов, на использование которых у \nвас нет прав.\n`}
           </p>
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -119,20 +119,20 @@ export const DemandPage = () => {
           </p>
 
           <Link
-            href={'#'}
-            target='_blank'
-            rel='noreferrer'
+            href="#"
+            target="_blank"
+            rel="noreferrer"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className='text-[#0A84FE] '
+            className="text-[#0A84FE] "
           >
             службу поддержки.
           </Link>
 
           <p
-            className=' font-normal whitespace-pre-wrap'
+            className=" whitespace-pre-wrap font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
