@@ -344,9 +344,8 @@ export const Router = () => (
       <Route
         path={routes.test}
         element={
-          <RootRouter>
+
             <Test />
-          </RootRouter>
         }
       />
       <Route

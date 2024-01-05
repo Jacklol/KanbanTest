@@ -4,18 +4,18 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const DropdownList = ({ obj }) => {
+export const DropdownList = ({ objectDropdownList }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   function mainSelect() {
     if (isOpen) {
-      setSelectedOption(obj[0]?.title);
+      setSelectedOption(objectDropdownList[0]?.title);
     }
     setIsOpen(!isOpen);
   }
 
   function select(e) {
-    obj.map(elem => {
+    objectDropdownList.map(elem => {
       if (e === elem?.id) {
         setSelectedOption(elem?.title);
       }
@@ -44,7 +44,7 @@ export const DropdownList = ({ obj }) => {
             lineHeight: px(26),
           }}
         >
-          {isOpen ? obj[0].title : selectedOption || obj[0].title}
+          {isOpen ? objectDropdownList[0].title : selectedOption || objectDropdownList[0].title}
         </p>
         {!isOpen && (
           <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -52,7 +52,7 @@ export const DropdownList = ({ obj }) => {
       </div>
 
       {isOpen &&
-        obj?.map(
+        objectDropdownList?.map(
           item =>
             item.id !== 1 && (
               <div>

@@ -74,4 +74,9 @@ export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { YandexMap } from './yandex-map';
 export {DropdownList} from './dropdown-list';
-export {PriceMenu} from './price-menu'
+export {PriceMenu} from './price-menu';
+export {FishingMenu} from './fishing-menu';
+export {Filter} from './filter';
+export {CreateSimilarFilters} from './create-similar-filters';
+export {PropageteFilter} from './propagete-filter'
+export {FiltersFilter} from './filters-filter'

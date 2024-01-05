@@ -5,9 +5,6 @@ import { TypesIcon } from '../types/TypesIcon';
 import Checkbox from './checkbox';
 import { Icon } from './Icon';
 
-export const fishingData = ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'];
-export const restData = ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'];
-export const serviceData = ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'];
 
 export const PriceMenu = () => {
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
