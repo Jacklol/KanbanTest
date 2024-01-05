@@ -30,3 +30,36 @@ export const iconSectors = [
     height: px(29.892),
   },
 ];
+
+export const sortValues = [
+  {
+    id: 0,
+    title: 'По умолчанию',
+    value: 'default',
+  },
+  {
+    id: 1,
+    title: 'Последовательно',
+    value: 'dateStart',
+  },
+  {
+    id: 2,
+    title: 'По группам ( А - Z )',
+    value: 'dateEnd',
+  },
+  {
+    id: 3,
+    title: 'По цене',
+    value: 'sequentially',
+  },
+  {
+    id: 4,
+    title: 'Сначала Скидки',
+    value: 'new',
+  },
+  {
+    id: 5,
+    title: 'Сначала Акции',
+    value: 'blocked',
+  },
+];
