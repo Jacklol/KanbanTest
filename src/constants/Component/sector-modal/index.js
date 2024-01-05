@@ -1,6 +1,6 @@
 import { TypesIcon } from '../../../types/TypesIcon';
 
-export const sectors = [
+export const sectorModal = [
   {
     id: 100,
     price: '12470',

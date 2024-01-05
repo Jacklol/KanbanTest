@@ -1,22 +1,17 @@
-import React, { useContext, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { Sector } from '../../components';
+import { getSectors } from '../../actions/sector/thunks';
+import { SectorModal } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '../../components/Icon';
-import { StateContext } from '../../components/state-provider';
-import { sectors } from '../../constants/Page/sector';
-import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
+import { sectorModal } from '../../constants/Component/sector-modal';
+import { sectorsSelector } from '../../selectors/sector';
 
 export const SectorPage = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { dragControls } = useContext(StateContext);
-  const { pathname } = useLocation();
+  // it is data for SectorModal
+  const sectors = useSelector(sectorsSelector);
 
-  // const { id, index } = useParams();
   const [show, setShow] = useState(true);
   const [selectedItems, setSelectedItems] = useState([]);
 
@@ -32,90 +27,22 @@ export const SectorPage = () => {
     }
   };
 
+  useEffect(() => {
+    dispatch(getSectors({ id: 1 }));
+  }, []);
+
   return (
     <div className="global-container ">
       <main>
         <div>
           <DraggableModal show={show} onClose={handleClose}>
-            <div>
-              <div
-                style={{
-                  paddingTop: px(2),
-                  paddingBottom: px(22),
-                }}
-                className="flex justify-center"
-              >
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                  className="font-light"
-                >
-                  Отдых
-                </p>
-              </div>
-              <div
-                style={{
-                  overflowY: 'auto',
-                  height: '100vh',
-                }}
-              >
-                <div
-                  style={{
-                    marginLeft: px(15),
-                    marginRight: px(15),
-                    padding: `${px(17)} ${px(18)}`,
-                  }}
-                  className="flex items-center border-[1px] border-solid border-black border-opacity-30"
-                  onPointerDown={e => {
-                    dragControls.start(e);
-                  }}
-                >
-                  <div className="flex w-full items-center justify-between">
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }}
-                        className="font-normal"
-                      >
-                        Поле большое
-                      </p>
-                    </div>
-                    <Icon
-                      type={TypesIcon.ARROWDOWN}
-                      width={px(8)}
-                      height={px(6)}
-                      viewBox="0 0 8 6"
-                    />
-                  </div>
-                </div>
-                <div
-                  style={{
-                    paddingTop: px(20),
-                    gap: px(10),
-                    paddingLeft: px(15),
-                  }}
-                  className="flex  flex-wrap"
-                >
-                  {sectors?.map(item => (
-                    <Sector
-                      key={item?.id}
-                      sectorNumber={item?.sectorNumber}
-                      discount={item?.discount}
-                      onClick={() => {
-                        handleComponentClick(item?.id);
-                      }}
-                      type={item?.type}
-                      price={item?.price}
-                      active={selectedItems?.includes(item?.id)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
+            <SectorModal
+              title="Пруд бобровый"
+              dropdownTitle="Выберите сектор"
+              selectedItems={selectedItems}
+              data={sectorModal}
+              handleComponentClick={handleComponentClick}
+            />
           </DraggableModal>
         </div>
       </main>
