@@ -201,9 +201,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
             style={{
               padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
             }}
-            className={`flex items-center ${
-              'justify-between'
-            }  w-full`}
+            className="flex w-full items-center justify-between"
           >
             <div>
               {index !== 0 && (
