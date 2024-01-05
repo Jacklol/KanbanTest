@@ -59,6 +59,8 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
+import { SchemaPage } from './SchemaPage';
+import { SectorPage } from './SectorPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -475,7 +477,7 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id`}
+        path={`${routes.objectNews}/:id/:index`}
         element={
           <RootRouter>
             <ObjectNewsPage />
@@ -483,6 +485,14 @@ export const Router = () => (
         }
       />
 
+      <Route
+        path={`${routes.shema}`}
+        element={
+          <RootRouter>
+            <SchemaPage />
+          </RootRouter>
+        }
+      />
       <Route
         path={`${routes.offerMenu}`}
         element={
@@ -493,6 +503,7 @@ export const Router = () => (
       />
 
       <Route path={routes.filter} element={<FilterPage />} />
+      <Route path={routes.sector} element={<SectorPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
