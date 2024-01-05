@@ -139,7 +139,7 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
   }, []);
 
   return (
-    <div className="search">
+    <div className="search" style={{ padding: px(0) }}>
       <div
         className="search-container-overflow"
         style={{
