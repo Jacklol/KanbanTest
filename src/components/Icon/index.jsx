@@ -18,9 +18,12 @@ import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as backet } from './icons/backet.svg';
 import { ReactComponent as bigBasket } from './icons/big-basket.svg';
+import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
+import { ReactComponent as bluePrice } from './icons/blue-price.svg';
+import { ReactComponent as boat } from './icons/boat.svg';
 import { ReactComponent as booking } from './icons/booking.svg';
 import { ReactComponent as building } from './icons/building.svg';
 import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
@@ -58,6 +61,7 @@ import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.s
 import { ReactComponent as filter } from './icons/filter.svg';
 import { ReactComponent as finance } from './icons/finance.svg';
 import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as fish } from './icons/fish.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
 import { ReactComponent as freeZone } from './icons/free-zone.svg';
@@ -66,6 +70,8 @@ import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
+import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
+import { ReactComponent as house } from './icons/house.svg';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
@@ -107,20 +113,6 @@ import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
-import { ReactComponent as addPlus } from './icons/add-plus.svg';
-import { ReactComponent as waterside } from './icons/waterside.svg';
-import { ReactComponent as house } from './icons/house.svg';
-import { ReactComponent as fish } from './icons/fish.svg';
-
-import { ReactComponent as bigFish } from './icons/big-fish.svg';
-import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
-import { ReactComponent as boat } from './icons/boat.svg';
-
-
-
-import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
-import { ReactComponent as access } from './icons/access.svg';
-import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -147,12 +139,11 @@ import { ReactComponent as viber } from './icons/viber.svg';
 import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
+import { ReactComponent as waterside } from './icons/waterside.svg';
 import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
-
-import { ReactComponent as bluePrice } from './icons/blue-price.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -282,12 +273,12 @@ const sprite = {
   [TypesIcon.PHONE]: phone,
   [TypesIcon.RESIZE]: resize,
   [TypesIcon.ADDPLUS]: addPlus,
-  [TypesIcon.WATERSIDE]:waterside,
-  [TypesIcon.FISH]:fish,
-  [TypesIcon.HOUSE]:house,
-  [TypesIcon.BIGFISH]:bigFish,
-  [TypesIcon.HOTELKEY]:hotelKey,
-  [TypesIcon.BOAT]:boat,
+  [TypesIcon.WATERSIDE]: waterside,
+  [TypesIcon.FISH]: fish,
+  [TypesIcon.HOUSE]: house,
+  [TypesIcon.BIGFISH]: bigFish,
+  [TypesIcon.HOTELKEY]: hotelKey,
+  [TypesIcon.BOAT]: boat,
   [TypesIcon.BUILDING]: building,
   [TypesIcon.SECTOR]: sector,
   [TypesIcon.LOGHOUSE]: logHouse,
