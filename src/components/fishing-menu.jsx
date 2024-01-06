@@ -1,0 +1,58 @@
+import React, { useState } from 'react';
+
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { DropdownList } from './dropdown-list';
+import { Icon } from './Icon';
+import { Filter } from './index';
+import { RoundedButton } from './rounded-button';
+
+export const FishingMenu = ({ objectDropdownList }) => {
+  const [showFilters, setShowFilters] = useState(false);
+  return (
+    <div className=" relative  h-[100%] overflow-y-scroll">
+      <div className="flex-column absolute  top-0 flex items-center justify-center">
+        <p
+          className="font-light"
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingTop: px(2),
+            paddingBottom: px(12),
+          }}
+        >
+          Рыбалка
+        </p>
+        <div style={{ paddingRight: px(15), paddingLeft: px(15),paddingBottom:px(80) }}>
+          <div
+            style={{
+              width: px(290),
+            }}
+          >
+            <DropdownList objectDropdownList={objectDropdownList} />
+          </div>
+          {showFilters && <Filter setShowFilters={setShowFilters} />}
+        </div>
+      </div>
+      {!showFilters && (
+        <div
+          className=" fixed  flex w-full flex-row items-center justify-center"
+          style={{
+            bottom: px(54),
+          }}
+        >
+          <RoundedButton bgShadow onClick={() => setShowFilters(true)}>
+            <Icon
+              type={TypesIcon.PLUS}
+              width={px(19.785)}
+              height={px(19.785)}
+              viewBox="0 0 19.785 19.785"
+              fill="#0A84FE"
+            />
+          </RoundedButton>
+        </div>
+      )}
+    </div>
+  );
+};
+export default FishingMenu;

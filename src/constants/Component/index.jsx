@@ -1652,7 +1652,38 @@ export const objectNewsGallery = [
     ],
   },
 ];
+export const priceMenuData = [
+  {id:1,title:'Рыбалка',subTitle:['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],iconType:TypesIcon.BIGFISH,iconWidth:px(51),iconHeight:px(23),viewBox:'0 0 51 23'},
+  {id:2,title:'Отдых',subTitle:['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],iconType:TypesIcon.HOTELKEY,iconWidth:px(18),iconHeight:px(43),viewBox: '0 0 18 43'},
+  {id:3,title:'Услуги',subTitle: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],iconType:TypesIcon.BOAT,iconWidth:px(53),iconHeight:px(43),viewBox:'0 0 53 43'}
+]
 
+export const menuObjectFiltersData = [
+  {
+    id: 1,
+    title: 'Берег.Ландшафт',
+    iconType: TypesIcon.WATERSIDE,
+    iconWidth: px(31),
+    iconHeight: px(30),
+    viewBox: '0 0 31 30',
+  },
+  {
+    id: 2,
+    title: 'Объект',
+    iconType: TypesIcon.HOUSE,
+    iconWidth: px(27),
+    iconHeight: px(30),
+    viewBox: '0 0 27 30',
+  },
+  // {
+  //   id: 3,
+  //   title: 'Рыбалка',
+  //   iconType: TypesIcon.FISH,
+  //   iconWidth: px(43),
+  //   iconHeight: px(25),
+  //   viewBox: '0 0 43 25',
+  // },
+];
 export const objectShemaPage = [
   {
     id: 0,

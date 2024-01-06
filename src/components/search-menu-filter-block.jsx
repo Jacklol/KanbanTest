@@ -5,6 +5,7 @@ import { StateContext } from './state-provider';
 import { px } from '../constants/Px';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
+import { log } from '@craco/craco/dist/lib/logger';
 
 
 export const SearchMenuFilterBlock = ({
@@ -12,39 +13,94 @@ export const SearchMenuFilterBlock = ({
   onChange,
   selectedOptionsTitle,
   setSelectedOptionsTitle,
+                                        filtersObject
 }) => {
+
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
+
+  const { selectedOptionsObjectFilters, setSelectedOptionsObjectFilters } = useContext(StateContext);
 
   const [selectedOption, setSelectedOption] = useState(null);
 
   useEffect(() => {
-    onChange && onChange(filter?.type === 'checkbox' ? selectedOptions : selectedOption);
+    (onChange && !filtersObject) && onChange(filter?.type === 'checkbox' ? selectedOptions : selectedOption);
   }, [selectedOptions, selectedOption]);
 
-  const toggleOption = (option, title) => {
+  useEffect(() => {
+    (onChange && filtersObject) && onChange(selectedOptionsObjectFilters);
+  }, [selectedOptionsObjectFilters]);
+
+  const toggleOption = (filter, option, title) => {
     setSelectedOptionsTitle((prev) => [...prev, title]);
     const newOptions = selectedOptions.includes(option)
       ? selectedOptions.filter((item) => item !== option)
       : [...selectedOptions, option];
 
     setSelectedOptions(newOptions);
+
+    if(filtersObject){
+      if(selectedOptionsObjectFilters[filter]){
+        if(selectedOptionsObjectFilters[filter].includes(option)){
+          const newOpt = selectedOptionsObjectFilters[filter].filter((item) => item !== option)
+          setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[filter]:newOpt})
+        }
+        else
+          setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[filter]:[...selectedOptionsObjectFilters[filter],option]})
+
+
+
+      }
+
+    }
   };
 
-  const cleanOptions = (e, filterTitle) => {
-    let newArr = [];
-    const arr = [];
+   // console.log(selectedOptionsObjectFilters);
 
+
+  const cleanOptions = (e, filterTitle,value) => {
+    let newArr = [];
+    let newArrCommon = [];
+    const arr = [];
     e?.map((el) => {
       arr.push(el.value);
     });
+    const commonArray = [].concat(
+      selectedOptionsObjectFilters.place,
+      selectedOptionsObjectFilters.landscape,
+      selectedOptionsObjectFilters.conditions,
+      selectedOptionsObjectFilters.objectOnPlace,
+      selectedOptionsObjectFilters.ObjectType,
+      selectedOptionsObjectFilters.ObjectConvinience,
+      selectedOptionsObjectFilters.discipline,
+      selectedOptionsObjectFilters.direction,
+      selectedOptionsObjectFilters.addConditions,
+      selectedOptionsObjectFilters.fishTypes,
+    );
 
-    selectedOptions?.map((elem) => {
-      !arr.includes(elem) && newArr.push(elem);
-    });
-    setSelectedOptions(newArr);
+    if(filtersObject){
+
+      selectedOptionsObjectFilters[value]?.map((elem)=>{
+        !arr.includes(elem) && newArr.push(elem)
+      })
+
+      setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[value]:newArr})
+
+      commonArray.map((elem) => {
+        !arr.includes(elem) && newArrCommon.push(elem);
+      });
+      setSelectedOptions(newArrCommon);
+    }
+    else {
+      selectedOptions?.map((elem) => {
+        !arr.includes(elem) && newArr.push(elem);
+      });
+      setSelectedOptions(newArr);
+    }
 
     setSelectedOptionsTitle(selectedOptionsTitle.filter((item) => item !== filterTitle));
   };
+
+
 
   return (
     <>
@@ -55,7 +111,7 @@ export const SearchMenuFilterBlock = ({
             {selectedOptionsTitle?.includes(filter.title) && (
               <div
                 className={`search-menu-filter-block-reset`}
-                onClick={() => cleanOptions(filter.options, filter.title)}
+                onClick={() => cleanOptions(filter.options, filter.title,filter.value)}
               >
                 сбросить
               </div>
@@ -66,8 +122,8 @@ export const SearchMenuFilterBlock = ({
               <SearchMenuFilterBlockItem
                 key={option.label}
                 option={option}
-                isSelected={selectedOptions.includes(option?.value)}
-                toggleOption={() => toggleOption(option?.value, filter?.title)}
+                isSelected={selectedOptions?.includes(option?.value)}
+                toggleOption={() => toggleOption(filter?.value,option?.value, filter?.title)}
               />
             ))}
           </div>

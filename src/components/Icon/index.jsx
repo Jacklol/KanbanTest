@@ -107,6 +107,20 @@ import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
+import { ReactComponent as addPlus } from './icons/add-plus.svg';
+import { ReactComponent as waterside } from './icons/waterside.svg';
+import { ReactComponent as house } from './icons/house.svg';
+import { ReactComponent as fish } from './icons/fish.svg';
+
+import { ReactComponent as bigFish } from './icons/big-fish.svg';
+import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
+import { ReactComponent as boat } from './icons/boat.svg';
+
+
+
+import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
+import { ReactComponent as access } from './icons/access.svg';
+import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -137,6 +151,8 @@ import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
+
+import { ReactComponent as bluePrice } from './icons/blue-price.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -266,6 +282,12 @@ const sprite = {
   [TypesIcon.PHONE]: phone,
   [TypesIcon.RESIZE]: resize,
   [TypesIcon.ADDPLUS]: addPlus,
+  [TypesIcon.WATERSIDE]:waterside,
+  [TypesIcon.FISH]:fish,
+  [TypesIcon.HOUSE]:house,
+  [TypesIcon.BIGFISH]:bigFish,
+  [TypesIcon.HOTELKEY]:hotelKey,
+  [TypesIcon.BOAT]:boat,
   [TypesIcon.BUILDING]: building,
   [TypesIcon.SECTOR]: sector,
   [TypesIcon.LOGHOUSE]: logHouse,
@@ -274,6 +296,7 @@ const sprite = {
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
+  [TypesIcon.BLUEPRICE]: bluePrice,
 };
 
 export const Icon = props => {
