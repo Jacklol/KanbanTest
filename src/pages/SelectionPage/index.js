@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import { RoundedButton, SectorModal, SortModal } from '../../components';
-import { DraggableModal } from '../../components/draggable-modal';
+import { RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
-import { sortValues } from '../../constants/Component/sector';
-import { sectorModal } from '../../constants/Component/sector-modal/index';
+import { Modal, useModal } from '../../components/portals';
+import { sectorModal } from '../../constants/Component/sector-modal';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -15,6 +14,7 @@ export const SelectionPage = () => {
   const dispatch = useDispatch();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
+  const { isOpen, openModal, closeModal } = useModal();
 
   const [show, setShow] = useState(true);
   const [showSort, setShowSort] = useState(false);
@@ -45,53 +45,67 @@ export const SelectionPage = () => {
   return (
     <div className="global-container ">
       <main>
+        <Modal isOpen={isOpen} onClose={closeModal}>
+          <h2>Modal Title</h2>
+          <p>Modal Content</p>
+        </Modal>
+
         <div>
-          <DraggableModal show={show} onClose={handleClose}>
-            <SectorModal
-              title="Пруд бобровый"
-              dropdownTitle="Выберите сектор"
-              selectedItems={selectedItems}
-              data={sectorModal}
-              handleComponentClick={handleComponentClick}
-            />
-            <div className="bottom_overlay-buttons">
-              <div
-                style={{
-                  gap: px(10),
-                }}
-                className="flex"
-              >
-                <RoundedButton bgShadow>
-                  <Icon
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 27 27"
-                    width={px(27)}
-                    height={px(27)}
-                  />
-                </RoundedButton>
+          <SectorModal
+            subTitle="Выбор"
+            alternativeTitle="Рыбалка"
+            dropdownTitle="Выберите сектор"
+            selectedItems={selectedItems}
+            data={sectorModal}
+            handleComponentClick={handleComponentClick}
+            buttonTitle="Применить"
+            onClick={openModal}
+          />
+
+          <div className="bottom_overlay-buttons">
+            <div
+              style={{
+                gap: px(10),
+              }}
+              className="flex"
+            >
+              <RoundedButton bgShadow>
+                <Icon
+                  type={TypesIcon.GROUP}
+                  viewBox="0 0 30.783 30.783"
+                  width={px(30.783)}
+                  height={px(30.783)}
+                />
+              </RoundedButton>
+              {selectedItems?.length ? (
                 <RoundedButton bgShadow>
                   <Icon
                     onClick={() => {
                       setShow(false);
                       setShowSort(true);
                     }}
-                    type={TypesIcon.FILTER}
-                    viewBox="0 0 25 24"
-                    width={px(25)}
-                    height={px(24)}
+                    type={TypesIcon.REMOVEALPHABET}
+                    viewBox="0 0 68 68"
+                    width={px(68)}
+                    height={px(68)}
                   />
                 </RoundedButton>
-              </div>
+              ) : (
+                <RoundedButton bgShadow>
+                  <Icon
+                    onClick={() => {
+                      setShow(false);
+                      setShowSort(true);
+                    }}
+                    type={TypesIcon.ALPHABET}
+                    viewBox="0 0 8.939 40.957"
+                    width={px(8.939)}
+                    height={px(40.957)}
+                  />
+                </RoundedButton>
+              )}
             </div>
-          </DraggableModal>
-          <DraggableModal show={showSort} onClose={handleCloseSort}>
-            <SortModal
-              title="Сортировка"
-              data={sortValues}
-              selectedOption={selectedOption}
-              handleOptionChange={handleOptionChange}
-            />
-          </DraggableModal>
+          </div>
         </div>
       </main>
     </div>

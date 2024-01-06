@@ -497,7 +497,7 @@ export const Router = () => (
       />
 
       <Route
-        path={routes.sector}
+        path={routes.selection}
         element={
           <RootRouter>
             <SelectionPage />
