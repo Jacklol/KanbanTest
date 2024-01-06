@@ -6,6 +6,7 @@ import { ReactComponent as access } from './icons/access.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
+import { ReactComponent as alphabet } from './icons/alphabet.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
 import { ReactComponent as appeals } from './icons/appeals.svg';
 import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
@@ -68,6 +69,7 @@ import { ReactComponent as freeZone } from './icons/free-zone.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
 import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
+import { ReactComponent as group } from './icons/group.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
@@ -113,6 +115,7 @@ import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
 import { ReactComponent as relax } from './icons/relax.svg';
+import { ReactComponent as removeAlphabet } from './icons/remove-alphabet.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
@@ -292,6 +295,9 @@ const sprite = {
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,
+  [TypesIcon.ALPHABET]: alphabet,
+  [TypesIcon.REMOVEALPHABET]: removeAlphabet,
+  [TypesIcon.GROUP]: group,
 };
 
 export const Icon = props => {

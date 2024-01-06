@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
-import { Button, CustomAlert, Input, Main } from '../../components';
+import { Button, Input, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { PhoneInput } from '../../components/phoneInput';
 import { regexPhone } from '../../constants/Component';
