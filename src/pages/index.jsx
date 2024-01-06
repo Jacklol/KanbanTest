@@ -30,7 +30,6 @@ import { FavouritesPage } from './FavouritesPage';
 import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
 import { FinanceMainPage } from './FinanceMainPage';
-import { FinancePage } from './FinancePage';
 import { History } from './History';
 import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
@@ -100,14 +99,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.finance}
-        element={
-          <RootRouter>
-            <FinancePage />
           </RootRouter>
         }
       />
