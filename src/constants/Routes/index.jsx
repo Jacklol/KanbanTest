@@ -67,4 +67,5 @@ export const routes = {
   shema: '/object-description/:id/shema/:index',
   sector: '/sector',
   offerMenu: '/offer-menu',
+  selection: '/selection',
 };
