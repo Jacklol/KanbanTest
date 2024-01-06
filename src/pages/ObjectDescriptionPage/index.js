@@ -68,6 +68,7 @@ export const ObjectDescriptionPage = () => {
   }, [pathname]);
 
   window?.addEventListener('scroll', scrollHandler);
+
   return (
     <div className="global-container ">
       <main>

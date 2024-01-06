@@ -18,9 +18,11 @@ import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as backet } from './icons/backet.svg';
 import { ReactComponent as bigBasket } from './icons/big-basket.svg';
+import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
+import { ReactComponent as bluePrice } from './icons/blue-price.svg';
 import { ReactComponent as boat } from './icons/boat.svg';
 import { ReactComponent as booking } from './icons/booking.svg';
 import { ReactComponent as building } from './icons/building.svg';
@@ -68,6 +70,8 @@ import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
+import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
+import { ReactComponent as house } from './icons/house.svg';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
@@ -136,6 +140,7 @@ import { ReactComponent as viber } from './icons/viber.svg';
 import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
+import { ReactComponent as waterside } from './icons/waterside.svg';
 import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
@@ -269,6 +274,12 @@ const sprite = {
   [TypesIcon.PHONE]: phone,
   [TypesIcon.RESIZE]: resize,
   [TypesIcon.ADDPLUS]: addPlus,
+  [TypesIcon.WATERSIDE]: waterside,
+  [TypesIcon.FISH]: fish,
+  [TypesIcon.HOUSE]: house,
+  [TypesIcon.BIGFISH]: bigFish,
+  [TypesIcon.HOTELKEY]: hotelKey,
+  [TypesIcon.BOAT]: boat,
   [TypesIcon.BUILDING]: building,
   [TypesIcon.SECTOR]: sector,
   [TypesIcon.LOGHOUSE]: logHouse,
@@ -277,6 +288,7 @@ const sprite = {
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
+  [TypesIcon.BLUEPRICE]: bluePrice,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,

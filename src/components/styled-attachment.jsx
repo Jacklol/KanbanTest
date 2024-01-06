@@ -189,7 +189,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   }, []);
 
   return (
-    <div className="search">
+    <div className="search" style={{ padding: px(0) }}>
       <div
         className="search-container-overflow"
         style={{
@@ -201,9 +201,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
             style={{
               padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
             }}
-            className={`flex items-center ${
-              'justify-between'
-            }  w-full`}
+            className="flex w-full items-center justify-between"
           >
             <div>
               {index !== 0 && (
@@ -364,16 +362,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   onChange={handleImgChange}
                 />
               </label>
-              {index === 5 && (
-                <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
-                  <Icon
-                    type={TypesIcon.FIRST}
-                    viewBox="0 0 8.734 22.859"
-                    width={px(8.734)}
-                    height={px(22.859)}
-                  />
-                </RoundedButton>
-              )}
               <RoundedButton onClick={() => handleDeletePhoto()} bgShadow>
                 <Icon
                   type={TypesIcon.SMALLBASKET}

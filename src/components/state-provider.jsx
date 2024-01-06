@@ -1,5 +1,5 @@
 import { useDragControls } from 'framer-motion';
-import { createContext, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 export const StateContext = createContext();
 
@@ -10,7 +10,18 @@ export const StateProvider = ({ children }) => {
     svgUrl: 'FLAGRUSSIAN',
     iconUrl: '/russia.png',
   });
+  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({place: [],
+    landscape: [],
+    conditions: [],
+    objectOnPlace: [],
+    ObjectType: [],
+    ObjectConvenience: [],
+    discipline: [],
+    direction: [],
+    addConditions: [],
+    fishTypes: [],});
   const [selectedOptions, setSelectedOptions] = useState([]);
+
   const [selectedOptionsTitle, setSelectedOptionsTitle] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const dragControls = useDragControls();
@@ -34,6 +45,7 @@ export const StateProvider = ({ children }) => {
   const handleClose = () => {
     setShow(false);
   };
+
 
   return (
     <StateContext.Provider
@@ -62,6 +74,8 @@ export const StateProvider = ({ children }) => {
         handleShow,
         show,
         handleClose,
+        selectedOptionsObjectFilters,
+        setSelectedOptionsObjectFilters,
       }}
     >
       {children}
