@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import { RoundedButton, SectorModal } from '../../components';
+import { Button, Dropdown, PriceMenu, RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { sectorModal } from '../../constants/Component/sector-modal';
@@ -14,15 +14,27 @@ export const SelectionPage = () => {
   const dispatch = useDispatch();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
-  const { isOpen, openModal, closeModal } = useModal();
+  const [activeModal, setActiveModal] = useState(null);
+  console.log('activeModal', activeModal);
+
+  const closeModal = () => {
+    setActiveModal();
+  };
+  const openModal = modalId => {
+    console.log('openModal', modalId);
+    closeModal(null); // закрыть предыдущее модальное окно
+    setActiveModal(modalId);
+  };
+
+  const { isOpen: isOpenPriceModal } = useModal();
+  console.log('isOpenPriceModal', isOpenPriceModal);
+  const { isOpen: isOpenModal2 } = useModal();
+  const { isOpen: isOpenModal3 } = useModal();
 
   const [show, setShow] = useState(true);
   const [showSort, setShowSort] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
 
-  const handleClose = () => {
-    show(false);
-  };
   const handleCloseSort = () => {
     setShowSort(false);
   };
@@ -45,9 +57,54 @@ export const SelectionPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <Modal isOpen={isOpen} onClose={closeModal}>
-          <h2>Modal Title</h2>
-          <p>Modal Content</p>
+        <Modal isOpen={activeModal === 'price'}>
+          <div
+            style={{
+              overflowY: 'auto',
+              height: '100vh',
+              maxHeight: '-webkit-fill-available',
+            }}
+          >
+            <PriceMenu />
+            <Dropdown title="Выберите сектор" />
+            <div
+              style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
+              }}
+              className="flex items-center justify-between"
+            >
+              <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
+                Тарифы
+              </p>
+              <p
+                style={{ fontSize: px(15), lineHeight: px(20) }}
+                className="font-normal text-[#0A84FE]"
+              >
+                показать
+              </p>
+            </div>
+            <div
+              style={{
+                paddingLeft: px(15),
+                paddingRight: px(15),
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="font-normal"
+            >
+              <p>Выберите периоды. Установите цены и условия:</p>
+              <Button
+                className="w-full border-[1px] border-solid border-[#dddddd]"
+                marginTop={10}
+                height={60}
+                borderRadius={0}
+                onClick={() => {}}
+              >
+                Создать новую группу
+              </Button>
+            </div>
+          </div>
         </Modal>
 
         <div>
@@ -59,7 +116,7 @@ export const SelectionPage = () => {
             data={sectorModal}
             handleComponentClick={handleComponentClick}
             buttonTitle="Применить"
-            onClick={openModal}
+            onClick={() => openModal('price')}
           />
 
           <div className="bottom_overlay-buttons">
@@ -85,9 +142,9 @@ export const SelectionPage = () => {
                       setShowSort(true);
                     }}
                     type={TypesIcon.REMOVEALPHABET}
-                    viewBox="0 0 68 68"
-                    width={px(68)}
-                    height={px(68)}
+                    viewBox="0 0 26 41"
+                    width={px(26)}
+                    height={px(41)}
                   />
                 </RoundedButton>
               ) : (
