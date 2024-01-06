@@ -1,3 +1,4 @@
+export { AccessSettings } from './access-settings';
 export { AddLoyalCard } from './add-loyal-card';
 export { AddLoyalCardPageClientsService } from './add-loyal-card-page-clients-service';
 export { AddLoyalCardPageTextarea } from './add-loyal-card-page-textarea';

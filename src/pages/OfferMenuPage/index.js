@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { RoundedButton } from '../../components';
+import { AccessSettings, Button, Checkbox, Dropdown, RoundedButton, Sector, SectorModal } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StyledInput } from '../../components/styled-input';
@@ -12,10 +12,33 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 const data = [{ id: 1, title: 'Бобровый пруд' }];
 
+const sectorModal = [
+  {
+    id: 100,
+    price: '12470',
+    type: TypesIcon.SECTOR,
+    sectorNumber: 1,
+    discount: 40,
+  },
+  {
+    id: 101,
+    price: '12470',
+    type: TypesIcon.SECTOR,
+    sectorNumber: 2,
+  },
+  {
+    id: 102,
+    price: '10650',
+    type: TypesIcon.BUILDING,
+    sectorNumber: 3,
+  },
+];
+
 export const OfferMenuPage = () => {
   const navigate = useNavigate();
   const [isLocked, setIsLocked] = useState(false);
   const [showCreateLocation, setShowCreateLocation] = useState(false);
+  const [showAccess, setShowAccess] = useState(false);
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
 
@@ -194,7 +217,10 @@ export const OfferMenuPage = () => {
           style={{ top: px(346), left: px(169), zIndex: 6 }}
         >
           <Icon
-            onClick={() => {}}
+            onClick={() => {
+              // временно
+              setShowAccess(true);
+            }}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
             width={px(24.703)}
@@ -299,6 +325,512 @@ export const OfferMenuPage = () => {
               >
                 Общая территория
               </button>
+            </div>
+          </div>
+        </DraggableModal>
+      )}
+      {showAccess && (
+        <DraggableModal
+          setShowAdPopup={setShowAccess}
+          /* toggleLockClass={toggleLockClass} */
+          show={showAccess}
+          onClose={() => {
+            setShowAccess(false);
+          }}
+        >
+          <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+            <p
+              className="mb-[20px] text-center"
+              style={{
+                paddingTop: px(5),
+                marginBottom: px(22),
+              }}
+            >
+              Допуск. Условия
+            </p>
+            <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
+              <div
+                style={{
+                  width: px(90),
+                  height: px(222),
+                  border: '1px solid black',
+                  borderRadius: px(15),
+                  backgroundColor: '#082341',
+                  paddingTop: px(20),
+                  paddingBottom: px(10),
+                  textAlign: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    paddingRight: px(19.9),
+                    paddingLeft: px(19.9),
+                    height: px(43),
+                    marginBottom: px(12),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.FISH}
+                    viewBox="0 0 50.226 22.966"
+                    width={px(50.226)}
+                    height={px(22.966)}
+                  />
+                </div>
+                <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>МОСТИК</p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  НАВЕС
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ДОМИК
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  FREE ZONE
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ...
+                </p>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    color: 'white',
+                    marginTop: px(10),
+                    marginBottom: px(10),
+                  }}
+                >
+                  РЫБАЛКА
+                </p>
+                <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                  <Checkbox checked={true} onChange={() => {}} />
+                </div>
+              </div>
+
+              <div
+                style={{
+                  width: px(90),
+                  height: px(222),
+                  border: '1px solid black',
+                  borderRadius: px(15),
+                  backgroundColor: '#082341',
+                  paddingTop: px(20),
+                  paddingBottom: px(10),
+                  textAlign: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    paddingRight: px(36),
+                    paddingLeft: px(36),
+                    height: px(43),
+                    marginBottom: px(12),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.RELAX}
+                    viewBox="0 0 17.987 42.916"
+                    width={px(17.987)}
+                    height={px(42.916)}
+                  />
+                </div>
+                <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ОТЕЛЬ</p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  КОТТЕДЖ
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  БЕСЕДКА
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  БАНЯ, САУНА
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ...
+                </p>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    color: 'white',
+                    marginTop: px(10),
+                    marginBottom: px(10),
+                  }}
+                >
+                  ОТДЫХ
+                </p>
+                <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                  <Checkbox checked={false} onChange={() => {}} />
+                </div>
+              </div>
+
+              <div
+                style={{
+                  width: px(90),
+                  height: px(222),
+                  border: '1px solid black',
+                  borderRadius: px(15),
+                  backgroundColor: '#082341',
+                  paddingTop: px(20),
+                  paddingBottom: px(10),
+                  textAlign: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    paddingRight: px(16.5),
+                    paddingLeft: px(21.1),
+                    height: px(43),
+                    marginBottom: px(12),
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.BOAT}
+                    viewBox="0 0 52.429 42.517"
+                    width={px(52.429)}
+                    height={px(42.517)}
+                  />
+                </div>
+                <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ЛОДКА</p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  СНАСТИ
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ПРИКОРМКА
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ОБОРУДОВАНИЕ
+                </p>
+                <p
+                  style={{
+                    fontSize: px(10),
+                    lineHeight: px(14),
+                    color: 'white',
+                    marginTop: px(-1),
+                  }}
+                >
+                  ...
+                </p>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    color: 'white',
+                    marginTop: px(10),
+                    marginBottom: px(10),
+                  }}
+                >
+                  УСЛУГИ
+                </p>
+                <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                  <Checkbox checked={false} onChange={() => {}} />
+                </div>
+              </div>
+            </div>
+
+            <div className="container" style={{ marginBottom: px(20) }}>
+              <div
+                style={{
+                  width: px(90),
+                  height: px(90),
+                  border: '1px solid black',
+                  borderRadius: px(15),
+                  paddingTop: px(15),
+                  paddingBottom: px(15),
+                  paddingLeft: px(12),
+                  paddingRight: px(12),
+                }}
+              >
+                <div
+                  className="flex justify-center"
+                  style={{ opacity: 0.5, marginBottom: px(4.4) }}
+                >
+                  <Icon
+                    type={TypesIcon.ACCESS}
+                    viewBox="0 0 24.703 26.238"
+                    width={px(24.703)}
+                    height={px(26.238)}
+                    fill="#000000"
+                  />
+                </div>
+                <p
+                  style={{
+                    opacity: 0.5,
+                    textAlign: 'center',
+                    fontSize: px(20),
+                    lineHeight: px(27),
+                  }}
+                >
+                  Допуск
+                </p>
+              </div>
+            </div>
+
+            <Dropdown title="Пруд бобровый" />
+            {/* <section className='container'>
+              <div>
+                <p>A</p>
+              </div>
+              <div className='flex flex-wrap' style={{ gap: px(10) }}>
+                {sectorModal?.map(item => (
+                  <Sector
+                    key={item?.id}
+                    sectorNumber={item?.sectorNumber}
+                    discount={item?.discount}
+                    type={item?.type}
+                    price={item?.price}
+                  />
+                ))}
+              </div>
+              <div>
+                <div className='flex justify-between'>
+                  <p>Допуск</p>
+                  <div><button>скрыть</button></div>
+                </div>
+                <p>Выберите периоды. Установите права и условия:</p>
+
+
+                <div>
+                  <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                    Период
+                  </p>
+                  <p
+                    style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(4) }}
+                    className="font-normal"
+                  >
+                    Указать время действия
+                  </p>
+
+                  <div className="flex items-end justify-between" style={{ marginBottom: px(28) }}>
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20), opacity: 0.5 }}
+                      className="font-normal"
+                    >
+                      День недели
+                    </p>
+                    <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                      Будни
+                    </p>
+                  </div>
+                  <div
+                    className="flex"
+                    style={{
+                      gap: px(10),
+                      marginBottom: px(31),
+                      paddingLeft: px(6.5),
+                      paddingRight: px(6.5),
+                    }}
+                  >
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>в</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>с</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>ч</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
+                        с
+                      </p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
+                        в
+                      </p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-end justify-between" style={{ marginBottom: px(28) }}>
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20), opacity: 0.5 }}
+                      className="font-normal"
+                    >
+                      День недели
+                    </p>
+                    <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
+                      Выходные
+                    </p>
+                  </div>
+                  <div
+                    className="flex"
+                    style={{
+                      gap: px(10),
+                      marginBottom: px(31),
+                      paddingLeft: px(6.5),
+                      paddingRight: px(6.5),
+                    }}
+                  >
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>в</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>с</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>ч</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
+                        с
+                      </p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                    <div className='flex flex-col items-center' style={{ gap: px(20) }}>
+                      <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
+                        в
+                      </p>
+                      <div>
+                        <Checkbox checked={false} onChange={() => {}} margin="0" />
+                      </div>
+                    </div>
+                  </div>
+
+
+
+
+                </div>
+              </div>
+            </section> */}
+            <AccessSettings />
+            <div className='container' >
+              <Button
+                marginTop={0}
+                borderRadius={0}
+                height={60}
+                className="w-full"
+                onClick={() => {
+                  setResultsListOpen(true);
+                  handleNavigate();
+                }}
+              >
+                Создать новую группу
+              </Button>
             </div>
           </div>
         </DraggableModal>
