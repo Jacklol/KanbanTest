@@ -21,6 +21,7 @@ import { ReactComponent as bigBasket } from './icons/big-basket.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
+import { ReactComponent as boat } from './icons/boat.svg';
 import { ReactComponent as booking } from './icons/booking.svg';
 import { ReactComponent as building } from './icons/building.svg';
 import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
@@ -58,6 +59,7 @@ import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.s
 import { ReactComponent as filter } from './icons/filter.svg';
 import { ReactComponent as finance } from './icons/finance.svg';
 import { ReactComponent as first } from './icons/first.svg';
+import { ReactComponent as fish } from './icons/fish.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
 import { ReactComponent as freeZone } from './icons/free-zone.svg';
@@ -106,6 +108,7 @@ import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
+import { ReactComponent as relax } from './icons/relax.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
@@ -274,6 +277,9 @@ const sprite = {
   [TypesIcon.OFFERMENU]: offerMenu,
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
+  [TypesIcon.FISH]: fish,
+  [TypesIcon.RELAX]: relax,
+  [TypesIcon.BOAT]: boat,
 };
 
 export const Icon = props => {

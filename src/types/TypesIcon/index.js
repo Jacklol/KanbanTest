@@ -132,4 +132,7 @@ export const TypesIcon = {
   OFFERMENU: 'OFFERMENU',
   ACCESS: 'ACCESS',
   PRICE: 'PRICE',
+  FISH: 'FISH',
+  RELAX: 'RELAX',
+  BOAT: 'BOAT',
 };
