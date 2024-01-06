@@ -112,6 +112,7 @@ import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
+import { ReactComponent as relax } from './icons/relax.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
@@ -288,6 +289,9 @@ const sprite = {
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
   [TypesIcon.BLUEPRICE]: bluePrice,
+  [TypesIcon.FISH]: fish,
+  [TypesIcon.RELAX]: relax,
+  [TypesIcon.BOAT]: boat,
 };
 
 export const Icon = props => {
