@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { AccessSettings, Button, Checkbox, Dropdown, Filter, RoundedButton, Sector, SectorModal } from '../../components';
+import { getLocations } from '../../actions/location/thunks';
+import { AccessSettings, Button, Checkbox, Dropdown, RoundedButton } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StyledInput } from '../../components/styled-input';
@@ -41,6 +42,7 @@ export const OfferMenuPage = () => {
   const [showAccess, setShowAccess] = useState(false);
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
+  const dispatch = useDispatch();
 
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
@@ -62,6 +64,10 @@ export const OfferMenuPage = () => {
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
+
+  useEffect(() => {
+    dispatch(getLocations({ id: 13 }));
+  }, []);
 
   useEffect(() => {
     if (!auth) navigate('/login');
@@ -643,7 +649,7 @@ export const OfferMenuPage = () => {
             <Dropdown title="Пруд бобровый" />
 
             <AccessSettings />
-            <div className='container' >
+            <div className="container">
               <Button
                 marginTop={0}
                 borderRadius={0}
