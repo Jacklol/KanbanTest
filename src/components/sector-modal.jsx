@@ -66,7 +66,14 @@ export const SectorModal = ({
           </p>
         </div>
       )}
-      {dropdownTitle && <Dropdown title={dropdownTitle || 'Выберите сектор'} />}
+      <div
+        style={{
+          paddingLeft: px(15),
+          paddingRight: px(15),
+        }}
+      >
+        {dropdownTitle && <Dropdown title={dropdownTitle} />}
+      </div>
       <div
         style={{
           paddingTop: px(20),

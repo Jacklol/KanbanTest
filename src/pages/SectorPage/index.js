@@ -5,6 +5,7 @@ import { getSectors } from '../../actions/sector/thunks';
 import { RoundedButton, SectorModal, SortModal } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
+import { Modal } from '../../components/portals';
 import { sortValues } from '../../constants/Component/sector';
 import { sectorModal } from '../../constants/Component/sector-modal/index';
 import { px } from '../../constants/Px';
@@ -46,7 +47,7 @@ export const SectorPage = () => {
     <div className="global-container ">
       <main>
         <div>
-          <DraggableModal show={show} onClose={handleClose}>
+          <Modal isOpen={show} onClose={handleClose}>
             <SectorModal
               title="Пруд бобровый"
               dropdownTitle="Выберите сектор"
@@ -83,7 +84,7 @@ export const SectorPage = () => {
                 </RoundedButton>
               </div>
             </div>
-          </DraggableModal>
+          </Modal>
           <DraggableModal show={showSort} onClose={handleCloseSort}>
             <SortModal
               title="Сортировка"
