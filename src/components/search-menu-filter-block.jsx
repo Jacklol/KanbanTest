@@ -127,11 +127,11 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
 
   useEffect(()=>{
-    console.log(save,'save');
-    console.log(isShowAllFilters,'isShowAllFilters');
-    console.log(scrollRef.current,'scrollRef');
-    console.log(filter.id,'filter.id');
-    console.log(scrollIndex,'scrollIndex');
+    // console.log(save,'save');
+    // console.log(isShowAllFilters,'isShowAllFilters');
+    // console.log(scrollRef.current,'scrollRef');
+    // console.log(filter.id,'filter.id');
+    // console.log(scrollIndex,'scrollIndex');
     if(isShowAllFilters!==0) {
       console.log('000000000000000');
       if (save && scrollRef.current) {
@@ -168,6 +168,8 @@ console.log(selectedOptionsObjectFilters,'selectedObjFil');
 
 
   },[selectedOptionsObjectFilters])
+
+
 
   return (
     <>
