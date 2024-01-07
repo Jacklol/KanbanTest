@@ -151,6 +151,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 onClick={handleNavigateLogin}
               >
                 <Icon
+                  fill={favouritesCards?.some((item) => item?.eventId === selectedCard?.id) ? 'white' : '#0a84fe'}
                   type={TypesIcon.STAR}
                   width={px(27.5)}
                   height={px(26.233)}

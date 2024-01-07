@@ -1,8 +1,6 @@
 import map1 from '@assets/images/apples-maps.png';
-import game from '@assets/images/game.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
-import hero from '@assets/images/hero.png';
 import im1 from '@assets/images/im1.png';
 import im2 from '@assets/images/im2.png';
 import {
@@ -22,6 +20,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Map, YMaps } from 'react-yandex-maps';
 
 import { getEvent } from '../../actions/event';
+import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -29,7 +28,9 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
+import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
+import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const ObjectPage = () => {
@@ -47,6 +48,10 @@ export const ObjectPage = () => {
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
   const event = useSelector(eventSelector);
+  const images = useSelector(imagesObjectSelector);
+  const feedback = useSelector(feedbackSelector);
+  const rating = useSelector(feedbackRatingSelector);
+  const gallery = useSelector(galleryObjectSelector);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -56,8 +61,8 @@ export const ObjectPage = () => {
     if (!auth) navigate('/login');
     else {
       if (favouritesCards?.some((item) => item?.eventId === event?.id))
-        dispatch(deleteFavourites({ id: event?.id }), console.log('del'));
-      else dispatch(addFavourites({ ...event, eventId: event?.id }), console.log('add'));
+        dispatch(deleteFavourites({ id: event?.id }));
+      else dispatch(addFavourites({ ...event, eventId: event?.id }));
     }
   };
 
@@ -95,15 +100,16 @@ export const ObjectPage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
+    dispatch(getObjectFeedback({ id }));
   }, []);
 
   useEffect(() => {
-    dispatch(getEvent({ id: id }));
+    dispatch(getEvent({ id }));
   }, [id]);
 
   return (
     <>
-      <div className='global-container'>
+      <div className="global-container">
         {!showAdPopup && (
           <Header
             menuToggleOpen={menuToggleOpen}
@@ -118,43 +124,95 @@ export const ObjectPage = () => {
           />
         )}
         <main>
-          <div className='relative mb-[65px]'>
-            <div className=''>
-              {event?.image ? <img src={event?.image} alt='heroImage' className='w-full' /> : <div style={{
-                height: px(183),
-              }}></div>}
+          <div className="relative mb-[65px]">
+            <div>
+              {images ? (
+                <img src={images[2]?.src} alt="heroImage" className="w-full" />
+              ) : (
+                <div
+                  style={{
+                    height: px(183),
+                  }}
+                />
+              )}
             </div>
             <div
-              className='absolute bottom-[-65px] h-[130px] w-[130px] bg-white z-10 rounded-[15px] border-[1px] border-[#707070]'
+              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px] overflow-hidden rounded-[15px] border-[1px] border-[#707070] bg-white"
               style={{ left: 'calc(50% - 65px)' }}
-            ></div>
+            >
+              {images ? <img src={images[0]?.src} alt="heroImage" className="w-full" /> : <div />}
+            </div>
           </div>
-          <p className='text-center text-[20px] leading-[26px] font-normal'>{event?.name || ''}</p>
-          <p className='flex gap-[5px] justify-center mb-[10px] text-[15px] leading-[20px]'>
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className="text-center font-normal"
+          >
+            {event?.name || ''}
+          </p>
+          <p
+            style={{
+              marginBottom: px(10),
+              gap: px(5),
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className="flex justify-center"
+          >
             <span>{event?.EventContact?.country || ''}</span>
             <span>/</span>
             <span>{event?.address || ''}</span>
           </p>
-          <div className='flex justify-center mb-[20px] text-[20px] leading-[26px] font-normal text-[#39CA1C]'>
-            <div></div>
-            <p className='mr-[10px]'>10</p>
+          <div
+            className="flex items-center justify-center font-normal text-[#39CA1C]"
+            style={{
+              marginBottom: px(20),
+              fontSize: px(20),
+              lineHeight: px(26),
+              gap: px(11),
+            }}
+            onClick={() => navigate('/object-feedback')}
+            aria-hidden
+          >
+            <div className="flex flex-row" style={{ gap: px(4.7) }}>
+              {[1, 2, 3, 4, 5].map(e => (
+                <Icon
+                  key={e}
+                  type={
+                    rating >= e - 0.5
+                      ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                      : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                  }
+                  width={px(15)}
+                  height={px(16)}
+                  viewBox="0 0 15 16"
+                />
+              ))}
+            </div>
+            <p>{feedback?.length}</p>
             <p>Отзывов</p>
           </div>
-          <div className='flex justify-center items-center mb-[20px]' style={{ gap: px(10) }}>
+          <div
+            className="flex items-center justify-center"
+            style={{ gap: px(10), marginBottom: px(20) }}
+          >
             <button
-              className='flex bg-white font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'
+              type="button"
+              className="flex items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
               style={{ height: px(50), fontSize: px(20) }}
               onClick={openBooking}
             >
               <span
-                className='flex items-center h-full bg-[#0A84FE]'
+                className="flex h-full items-center bg-[#0A84FE]"
                 style={{ paddingRight: px(9), paddingLeft: px(13) }}
               >
                 <Icon
                   type={TypesIcon.CHAIR}
                   width={px(24.1)}
                   height={px(26.8)}
-                  viewBox={'0 0 24.1 26.8'}
+                  viewBox="0 0 24.1 26.8"
                 />
               </span>
               <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
@@ -164,19 +222,22 @@ export const ObjectPage = () => {
                 style={{
                   position: 'relative',
                   margin: 'auto',
-                  cursor: auth ? 'pointer' : 'default'
+                  cursor: auth ? 'pointer' : 'default',
                 }}
                 bgColor={
-                  favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                  favouritesCards?.some(item => item?.eventId === event?.id) ? '#39CA1C' : 'white'
                 }
                 bgShadow
                 onClick={handleFavourites}
               >
                 <Icon
+                  fill={
+                    favouritesCards?.some(item => item?.eventId === event?.id) ? 'white' : '#0a84fe'
+                  }
                   type={TypesIcon.STAR}
                   width={px(27.5)}
                   height={px(26.233)}
-                  viewBox={'0 0 27.5 26.233'}
+                  viewBox="0 0 27.5 26.233"
                 />
               </RoundedButton>
             </div>
@@ -187,7 +248,7 @@ export const ObjectPage = () => {
               {
                 title: 'Описание',
                 body: (
-                  <div className='container'>
+                  <div className="container">
                     <p
                       style={{
                         marginBottom: px(9),
@@ -215,7 +276,7 @@ export const ObjectPage = () => {
               {
                 title: 'Предложения',
                 body: (
-                  <div className='container'>
+                  <div className="container">
                     <p
                       style={{
                         marginBottom: px(9),
@@ -225,59 +286,65 @@ export const ObjectPage = () => {
                     >
                       Предложения
                     </p>
-                    <div className='grid grid-cols-2 mb-[22px]' style={{ gap: px(8) }}>
+                    <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
+                        className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
-                          <img
-                            src={`https://spx.yudgin.com${event?.EventAttachment[1]?.imageUrl}`}
-                            alt='Игра'
-                            className='w-full'
-                            style={{ height: px(110) }}
-                          />
+                          {images && (
+                            <img
+                              src={images[3]?.src}
+                              alt="Игра"
+                              className="w-full"
+                              style={{ height: px(110) }}
+                            />
+                          )}
                         </div>
                         <p
-                          className='text-center font-normal'
+                          className="text-center font-normal"
                           style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
                         >
                           Игра
                         </p>
                       </div>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
-                        style={{ height: px(192), width: px(141) }}
+                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          <img
-                            src={`https://spx.yudgin.com${event?.EventAttachment[5]?.imageUrl}`}
-                            alt='Игра'
-                            className='w-full'
-                            style={{ height: px(110) }}
-                          />
+                          {images && (
+                            <img
+                              src={images[4]?.src}
+                              alt="Игра"
+                              className="w-full"
+                              style={{ height: px(110) }}
+                            />
+                          )}
                         </div>
                         <p
-                          className='text-center font-normal'
+                          className="text-center font-normal"
                           style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
                         >
                           Отдых
                         </p>
                       </div>
                       <div
-                        className='rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)] overflow-hidden cursor-pointer'
-                        style={{ height: px(192), width: px(141) }}
+                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          <img
-                            src={game}
-                            alt='Игра'
-                            className='w-full'
-                            style={{ height: px(110) }}
-                          />
+                          {images && (
+                            <img
+                              src={images[5]?.src}
+                              alt="Игра"
+                              className="w-full"
+                              style={{ height: px(110) }}
+                            />
+                          )}
                         </div>
                         <p
-                          className='text-center font-normal'
+                          className="text-center font-normal"
                           style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
                         >
                           Услуги
@@ -289,10 +356,10 @@ export const ObjectPage = () => {
               },
               {
                 title: 'Галерея',
-                body: (
-                  <div className='mb-[20px]'>
+                body: gallery && (
+                  <div style={{ marginBottom: px(20) }}>
                     <p
-                      className='container'
+                      className="container"
                       style={{
                         marginBottom: px(9),
                         fontSize: px(32),
@@ -302,14 +369,7 @@ export const ObjectPage = () => {
                       Галерея
                     </p>
                     <Slider
-                      images={[
-                        { type: 'image', src: sliderImage1 },
-                        { type: 'image', src: sliderImage2 },
-                        { type: 'image', src: sliderImage3 },
-                        { type: 'image', src: sliderImage4 },
-                        { type: 'youtube', src: '/video-example.mp4' },
-                        { type: 'image', src: sliderImage5 },
-                      ]}
+                      images={gallery?.map(image => ({ type: 'image', src: image.src }))}
                       setShowSearch={setShowSearch}
                       sliderInRegistrationCard
                     />
@@ -319,9 +379,9 @@ export const ObjectPage = () => {
               {
                 title: 'Новости',
                 body: (
-                  <div style={{ marginBottom: '20px' }}>
+                  <div style={{ marginBottom: px(20) }}>
                     <p
-                      className='container'
+                      className="container"
                       style={{
                         marginBottom: px(9),
                         fontSize: px(32),
@@ -347,9 +407,9 @@ export const ObjectPage = () => {
               {
                 title: 'Условия и правила',
                 body: (
-                  <div className='container' style={{ marginBottom: px(20) }}>
+                  <div className="container" style={{ marginBottom: px(20) }}>
                     <p
-                      className='font-normal'
+                      className="font-normal"
                       style={{
                         marginBottom: px(10),
                         fontSize: px(20),
@@ -358,7 +418,7 @@ export const ObjectPage = () => {
                     >
                       Посещение Гольф-Клуба:
                     </p>
-                    <div className='pr-[2px]'>
+                    <div style={{ paddingRight: px(2) }}>
                       <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                         - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
                         Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
@@ -379,7 +439,7 @@ export const ObjectPage = () => {
               {
                 title: 'Карты, Схемы',
                 body: (
-                  <div className='container' style={{ marginBottom: px(40) }}>
+                  <div className="container" style={{ marginBottom: px(40) }}>
                     <SliderMaps
                       images={[
                         { type: 'image', src: im1 },
@@ -397,7 +457,7 @@ export const ObjectPage = () => {
               {
                 title: 'Статистика',
                 body: (
-                  <div className='container' style={{ marginBottom: px(20) }}>
+                  <div className="container" style={{ marginBottom: px(20) }}>
                     <div
                       className='rounded-[50%] bg-[#A1C935]'
                       style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
@@ -442,33 +502,16 @@ export const ObjectPage = () => {
                       </div>
                     </YMaps>
                     <div
-                      className='absolute flex'
+                      className="absolute flex"
                       style={{ left: px(75), gap: px(10), top: px(116) }}
                     >
-                      {/* <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor='white'
-                          bgShadow
-                        >
-                          <Icon
-                            type={TypesIcon.STAR}
-                            width={px(27.5)}
-                            height={px(26.233)}
-                            viewBox={'0 0 27.5 26.233'}
-                          />
-                        </RoundedButton>
-                      </div> */}
                       <div>
                         <RoundedButton
                           style={{
                             position: 'relative',
                             margin: 'auto',
                           }}
-                          bgColor='#0A84FE'
+                          bgColor="#0A84FE"
                           bgShadow
                           onClick={openBooking}
                         >
@@ -476,7 +519,7 @@ export const ObjectPage = () => {
                             type={TypesIcon.CHAIR}
                             width={px(24.1)}
                             height={px(26.8)}
-                            viewBox={'0 0 24.1 26.8'}
+                            viewBox="0 0 24.1 26.8"
                           />
                         </RoundedButton>
                       </div>
@@ -486,7 +529,7 @@ export const ObjectPage = () => {
                             position: 'relative',
                             margin: 'auto',
                           }}
-                          bgColor='white'
+                          bgColor="white"
                           bgShadow
                           onClick={() => setShowAdPopup(true)}
                         >
@@ -494,7 +537,7 @@ export const ObjectPage = () => {
                             type={TypesIcon.DIRECTION}
                             width={px(23.4)}
                             height={px(23.4)}
-                            viewBox={'0 0 23.4 23.4'}
+                            viewBox="0 0 23.4 23.4"
                           />
                         </RoundedButton>
                       </div>
@@ -506,16 +549,23 @@ export const ObjectPage = () => {
                             cursor: auth ? 'pointer' : 'default'
                           }}
                           bgColor={
-                            favouritesCards?.some((item) => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                            favouritesCards?.some(item => item?.eventId === event?.id)
+                              ? '#39CA1C'
+                              : 'white'
                           }
                           bgShadow
                           onClick={handleFavourites}
                         >
                           <Icon
+                            fill={
+                              favouritesCards?.some(item => item?.eventId === event?.id)
+                                ? 'white'
+                                : '#0a84fe'
+                            }
                             type={TypesIcon.STAR}
                             width={px(27.5)}
                             height={px(26.233)}
-                            viewBox={'0 0 27.5 26.233'}
+                            viewBox="0 0 27.5 26.233"
                           />
                         </RoundedButton>
                       </div>
@@ -574,19 +624,19 @@ export const ObjectPage = () => {
               </p>
               <div className='flex justify-center gap-[13px] mb-[5px]'>
                 <div>
-                  <img src={map1} alt='apple-maps' />
+                  <img src={map1} alt="apple-maps" />
                 </div>
                 <div>
-                  <img src={map2} alt='yandex-nav' />
+                  <img src={map2} alt="yandex-nav" />
                 </div>
                 <div>
-                  <img src={map3} alt='yandex-maps' />
+                  <img src={map3} alt="yandex-maps" />
                 </div>
                 <div>
-                  <img src={map4} alt='google-maps' />
+                  <img src={map4} alt="google-maps" />
                 </div>
               </div>
-              <div className='flex justify-center'>
+              <div className="flex justify-center">
                 <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>
                   Apple Maps
                 </p>
