@@ -3,7 +3,6 @@ import React from 'react';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 import { ReactComponent as access } from './icons/access.svg';
-import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
@@ -118,9 +117,6 @@ import { ReactComponent as boat } from './icons/boat.svg';
 
 
 
-import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
-import { ReactComponent as access } from './icons/access.svg';
-import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as search } from './icons/search.svg';

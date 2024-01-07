@@ -16,7 +16,7 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) => {
+export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -76,7 +76,7 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
       const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImg);
-
+//80-102
       const id = eventObject[index]?.id;
       const type = 'GALLERY';
 
@@ -139,34 +139,12 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
   }, []);
 
   return (
-    <div className="search" style={{ padding: px(0) }}>
-      <div
-        className="search-container-overflow"
-        style={{
-          paddingBottom: px(80),
-        }}
-      >
+    <div className="search" style={{ marginLeft:px(-15),paddingLeft:px(0),marginRight: px(-15),paddingRight:px(0) }}>
+
         <div className="flex-column flex w-full items-center justify-center">
-          <div
-            style={{
-              padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
-            }}
-            className="flex w-full items-center justify-center"
-          >
+
             <div>
-              <p
-                className="w-full text-center font-light"
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                onPointerDown={event_ => {
-                  dragControls.start(event_);
-                }}
-              >
-                Галерея
-              </p>
-            </div>
+
           </div>
           <div
             style={{
@@ -307,9 +285,8 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
             </div>
           </div>
         </div>
-      </div>
     </div>
   );
 };
 
-export default StyledGallery;
+export default StyledGalleryFilters;

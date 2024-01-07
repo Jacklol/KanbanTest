@@ -84,5 +84,6 @@ export {PriceMenu} from './price-menu';
 export {FishingMenu} from './fishing-menu';
 export {Filter} from './filter';
 export {CreateSimilarFilters} from './create-similar-filters';
-export {PropageteFilter} from './propagete-filter'
-export {FiltersFilter} from './filters-filter'
+export {PropageteFilter} from './propagete-filter';
+export {FiltersFilter} from './filters-filter';
+export {StyledGalleryFilters} from './styled-gallery-filters'
