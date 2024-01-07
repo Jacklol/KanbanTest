@@ -16,12 +16,12 @@ export const StateProvider = ({ children }) => {
     4: [],
     5: [],
     6: [],
-    7: [],
+    7: [''],
     8: [],
     9: [],
     10:[],
     11:[],
-    12:[''],
+    12:[],
   });
   const [save,setSave]=useState(false)
   const [selectedOptions, setSelectedOptions] = useState([]);

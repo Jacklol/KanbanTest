@@ -54,7 +54,7 @@ export const FiltersFilter = ({
   };
   const handleInputChange = (key, value) => {
     const text = capitalizeFirstLetter(value);
-    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 12: [text] });
+    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
   };
 
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
@@ -81,7 +81,8 @@ export const FiltersFilter = ({
                 viewBox={item.viewBox}
               />
             </div>
-            <p className="font-normal " style={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p  ref={8 === Math.min(...scrollIndex)  ? scrollRef : null}
+                className="font-normal " style={{ fontSize: px(20), lineHeight: px(26) }}>
               {item.title}
             </p>
           </div>
@@ -89,7 +90,7 @@ export const FiltersFilter = ({
             className="font-normal text-[#0A84FE] "
             style={{ fontSize: px(15), lineHeight: px(20) }}
             onClick={() => {
-              setIsShowFilters(!isShowFilters);
+               setIsShowFilters(!isShowFilters);
               setIsShowAllFilters(0);
             }}
           >
@@ -156,7 +157,7 @@ export const FiltersFilter = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={selectedOptionsObjectFilters[12][0]===''|| !selectedOptionsObjectFilters[12] ? scrollRef : null}
+              ref={7 === Math.min(...scrollIndex)  ? scrollRef : null}
             >
               <p
                 className="font-normal opacity-50"
@@ -167,7 +168,7 @@ export const FiltersFilter = ({
 
               <ObjectDescriptionTextarea
                 objectStyles={textareaFiltersStyles}
-                value={selectedOptionsObjectFilters[12]}
+                value={selectedOptionsObjectFilters[7]}
                 setValue={handleInputChange}
               />
               <div className="flex flex-row items-center justify-between">
@@ -178,7 +179,7 @@ export const FiltersFilter = ({
                   borderRadius={0}
                   color="#000"
                   bgColor="#fff"
-                  onClick={() => setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, [12]: [''] })}
+                  onClick={() => setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, [7]: [''] })}
                 >
                   Очистить
                 </Button>

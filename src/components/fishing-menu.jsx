@@ -6,6 +6,7 @@ import { DropdownList } from './dropdown-list';
 import { Icon } from './Icon';
 import { Filter } from './index';
 import { RoundedButton } from './rounded-button';
+import { Modal } from './Modal/modal';
 
 export const FishingMenu = ({ objectDropdownList }) => {
   const [showFilters, setShowFilters] = useState(false);
@@ -52,6 +53,7 @@ export const FishingMenu = ({ objectDropdownList }) => {
           </RoundedButton>
         </div>
       )}
+
     </div>
   );
 };

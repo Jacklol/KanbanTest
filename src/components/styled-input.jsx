@@ -89,7 +89,6 @@ export const StyledInput = ({
               openPicker={openPicker}
               endTimePhone={endTimePhone}
               timePhone={timePhone}
-              onKeyDown={onKeyDown}
             />
           </div>
         )
@@ -145,7 +144,7 @@ export const StyledInput = ({
         <input
           maxlength={maxlength}
           value={value}
-          onKeyDown={e => onKeyDown(e)}
+          onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
               ? (e) => {

@@ -5,5 +5,6 @@ export const eventReview = createReducer({}, (builder) => {
   builder.addCase(getObjectFeedback.fulfilled, (state, { payload }) => ({
     ...state,
     feedback: payload?.data,
+    rating: (payload?.data?.reduce((sum, current) => sum + current.totalRating, 0)) / payload?.data?.length
   }));
 });

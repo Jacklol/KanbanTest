@@ -97,10 +97,10 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
       selectedOptionsObjectFilters[4],
       selectedOptionsObjectFilters[5],
       selectedOptionsObjectFilters[6],
-      selectedOptionsObjectFilters[8],
       selectedOptionsObjectFilters[9],
       selectedOptionsObjectFilters[10],
       selectedOptionsObjectFilters[11],
+      selectedOptionsObjectFilters[12],
     );
 
     if(filtersObject){
@@ -170,10 +170,10 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
   },[selectedOptionsObjectFilters])
 
-
+  console.log(scrollIndex);
 
   useEffect(()=>{
-    setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[7]:filterRadiobutton})
+    setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[8]:filterRadiobutton})
   },[filterRadiobutton])
 
   return (
@@ -221,6 +221,7 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
             return (
               <div
+
                 key={option.label}
                 className={`search-menu-filter-block-game-item ${isChecked ? 'selected' : ''}`}
                 onClick={() => setFilterRadiobutton(option?.value)}

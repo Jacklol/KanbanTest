@@ -4,11 +4,9 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const Dropdown = ({ title }) => (
+export const Dropdown = ({ title, isErrow }) => (
   <div
     style={{
-      marginLeft: px(15),
-      marginRight: px(15),
       padding: `${px(17)} ${px(18)}`,
     }}
     className="flex items-center border-[1px] border-solid border-black border-opacity-30"
@@ -25,7 +23,9 @@ export const Dropdown = ({ title }) => (
           {title}
         </p>
       </div>
-      <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox="0 0 8 6" />
+      {!isErrow && (
+        <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(6)} viewBox="0 0 8 6" />
+      )}
     </div>
   </div>
 );

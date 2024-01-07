@@ -12,8 +12,10 @@ import CreateSimilarFilters from './create-similar-filters';
 import FiltersFilter from './filters-filter';
 import PropageteFilter from './propagete-filter';
 import { StateContext } from './state-provider';
+import { Modal } from './Modal/modal';
 
 export const Filter = ({ setShowFilters }) => {
+  const [showModal,setSowModal]=useState(false)
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
@@ -42,7 +44,7 @@ export const Filter = ({ setShowFilters }) => {
     setSave(true);
 
     if (
-      scrollIndex.includes(7) ||
+
       scrollIndex.includes(8) ||
       scrollIndex.includes(9) ||
       scrollIndex.includes(10) ||
@@ -54,7 +56,7 @@ export const Filter = ({ setShowFilters }) => {
       scrollIndex.includes(4) ||
       scrollIndex.includes(5) ||
       scrollIndex.includes(6) ||
-      scrollIndex.includes(13)
+      scrollIndex.includes(7)
     ) {
       setIsShowAllFilters(2);
     }
@@ -147,13 +149,15 @@ export const Filter = ({ setShowFilters }) => {
           className="w-full text-center font-normal text-[#FA0303]"
           style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(20) }}
           onClick={() => {
-            setShowFilters(false);
-            setSave(true);
+            setSowModal(true)
           }}
         >
           Удалить
         </p>
-      </div>
+      </div>{
+        showModal &&  <Modal onClose={setSowModal} data={{ title: 'Вы действительно хотите удалить', buttonLeftText: 'Нет', buttonRightText: 'Да' }} />
+
+    }
     </>
   );
 };
