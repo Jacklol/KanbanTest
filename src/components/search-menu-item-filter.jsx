@@ -1,19 +1,20 @@
 import { debounce } from 'lodash';
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+
+import { locationEvent } from '../actions/event';
 import { px } from '../constants/Px';
 import usePosition from '../hooks/usePosition';
+import { cardsSelector } from '../selectors/event';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 import { Button } from './button';
-import RangeSlider from './range-slider';
-import RoundedButton from './rounded-button';
+import { HeaderColorBack } from './header-colorback';
+import { Icon } from './Icon';
+import { RangeSlider } from './range-slider';
+import { RoundedButton } from './rounded-button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
-import { useDispatch, useSelector } from 'react-redux';
-import { cardsSelector } from '../selectors/event';
-import { locationEvent } from '../actions/event';
-import { HeaderColorBack } from './header-colorback';
 
 export const SearchMenuItemFilter = ({
   selectedItem,
@@ -28,6 +29,7 @@ export const SearchMenuItemFilter = ({
 
   const navigate = useNavigate();
   const [isFiltersSelected, setIsFiltersSelected] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const dispatch = useDispatch();
   const fetchedData = useSelector(cardsSelector);
 
@@ -43,7 +45,7 @@ export const SearchMenuItemFilter = ({
     service: [],
     gameType: 'sport',
     location: {
-      preferredDistance: 10000,
+      preferredDistance: 10_000,
       currentLat: position ? position?.latitude : 0,
       currentLon: position ? position?.longitude : 0,
     },
@@ -78,6 +80,16 @@ export const SearchMenuItemFilter = ({
   );
 
   useEffect(() => {
+    async function effect() {
+      const result = await dispatch(
+        locationEvent({ skip: 0, take: 100, where: filterTotalOptions }),
+      );
+      setIsLoaded(true);
+    }
+    effect();
+  }, []);
+
+  useEffect(() => {
     setFilerData();
     setResultsListItems(fetchedData);
     // fetch(${process.env.REACT_APP_API_URL}/event, requestObject)
@@ -107,7 +119,7 @@ export const SearchMenuItemFilter = ({
 
   const handleNavigate = () => {
     navigate(-1);
-    setSelectedItem(null);
+    setSelectedItem();
   };
 
   const handleClear = () => {
@@ -153,21 +165,21 @@ export const SearchMenuItemFilter = ({
             <div className="search-menu-item-filter-horiz-slider-data">
               <div>
                 <p>
-                  {filterTotalOptions?.location?.preferredDistance === 10000
+                  {filterTotalOptions?.location?.preferredDistance === 10_000
                     ? '\u221E'
                     : filterTotalOptions?.location?.preferredDistance}
                 </p>
                 <span>км</span>
               </div>
               <div>
-                <p>{fetchedData?.length}</p>
+                <p>{isLoaded && fetchedData?.length}</p>
                 <span>шт.</span>
               </div>
             </div>
             <RangeSlider
               min={0}
               marks={[8535]}
-              max={10000}
+              max={10_000}
               value={filterTotalOptions?.location?.preferredDistance}
               onChange={preferredDistance =>
                 setFilterTotalOptions({
@@ -182,23 +194,21 @@ export const SearchMenuItemFilter = ({
           </div>
 
           <div className="search-menu-item-filter-items">
-            {selectedItem?.filters?.map(filter => {
-              return (
-                <SearchMenuFilterBlock
-                  selectedOptionsTitle={selectedOptionsTitle}
-                  setSelectedOptionsTitle={setSelectedOptionsTitle}
-                  key={filter?.value}
-                  filter={filter}
-                  onChange={selected => {
-                    setFilterTotalOptions({
-                      ...filterTotalOptions,
-                      [filter?.value]: selected,
-                    });
-                  }}
-                  position={position}
-                />
-              );
-            })}
+            {selectedItem?.filters?.map(filter => (
+              <SearchMenuFilterBlock
+                selectedOptionsTitle={selectedOptionsTitle}
+                setSelectedOptionsTitle={setSelectedOptionsTitle}
+                key={filter?.value}
+                filter={filter}
+                onChange={selected => {
+                  setFilterTotalOptions({
+                    ...filterTotalOptions,
+                    [filter?.value]: selected,
+                  });
+                }}
+                position={position}
+              />
+            ))}
             <Button
               marginTop={0}
               borderRadius={0}
@@ -240,7 +250,7 @@ export const SearchMenuItemFilter = ({
               </RoundedButton>
             </div>
           </div>
-          <div></div>
+          <div />
         </div>
       </div>
     </div>

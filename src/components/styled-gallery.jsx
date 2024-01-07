@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, updateAttachment } from '../actions/attachment';
+import { getEvent } from '../actions/event';
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -14,7 +15,6 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
-import { getEvent } from '../actions/event';
 
 export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) => {
   const { handleClose, dragControls } = useContext(StateContext);
@@ -139,7 +139,7 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
   }, []);
 
   return (
-    <div className="search">
+    <div className="search" style={{ padding: px(0) }}>
       <div
         className="search-container-overflow"
         style={{

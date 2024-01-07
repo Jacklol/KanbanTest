@@ -49,6 +49,7 @@ import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
 import { ObjectPage } from './ObjectPage';
+import { OfferMenuPage } from './OfferMenuPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
@@ -58,6 +59,8 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
+import { SchemaPage } from './SchemaPage';
+import { SectorPage } from './SectorPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -343,9 +346,8 @@ export const Router = () => (
       <Route
         path={routes.test}
         element={
-          <RootRouter>
+
             <Test />
-          </RootRouter>
         }
       />
       <Route
@@ -474,7 +476,7 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id`}
+        path={`${routes.objectNews}/:id/:index`}
         element={
           <RootRouter>
             <ObjectNewsPage />
@@ -482,7 +484,25 @@ export const Router = () => (
         }
       />
 
+      <Route
+        path={`${routes.shema}`}
+        element={
+          <RootRouter>
+            <SchemaPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={`${routes.offerMenu}`}
+        element={
+          <RootRouter>
+            <OfferMenuPage />
+          </RootRouter>
+        }
+      />
+
       <Route path={routes.filter} element={<FilterPage />} />
+      <Route path={routes.sector} element={<SectorPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
