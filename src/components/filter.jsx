@@ -17,6 +17,26 @@ export const Filter = ({ setShowFilters }) => {
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
+  const { scrollRef } = useContext(StateContext);
+  useEffect(()=>{
+    // console.log(save,'save');
+    // console.log(isShowAllFilters,'isShowAllFilters');
+    // console.log(scrollRef.current,'scrollRef');
+    // console.log(filter.id,'filter.id');
+    // console.log(scrollIndex,'scrollIndex');
+    if(isShowAllFilters!==0) {
+      // console.log('000000000000000');
+      if (save && scrollRef.current) {
+        // console.log('rgbrhgbrhb');
+
+
+        scrollRef.current.scrollIntoView({ behavior: 'smooth' });
+
+      }
+    }
+
+
+  },[save,scrollRef.current])
 
   const scrollToBlock = () => {
     setSave(true);
@@ -26,7 +46,7 @@ export const Filter = ({ setShowFilters }) => {
       scrollIndex.includes(8) ||
       scrollIndex.includes(9) ||
       scrollIndex.includes(10) ||
-      scrollIndex.includes(11)
+      scrollIndex.includes(11)|| scrollIndex.includes(12)
     ) {
       setIsShowAllFilters(3);
     }
@@ -34,14 +54,14 @@ export const Filter = ({ setShowFilters }) => {
       scrollIndex.includes(4) ||
       scrollIndex.includes(5) ||
       scrollIndex.includes(6) ||
-      scrollIndex.includes(12)
+      scrollIndex.includes(13)
     ) {
       setIsShowAllFilters(2);
     }
     if (scrollIndex.includes(1) || scrollIndex.includes(2) || scrollIndex.includes(3)) {
       setIsShowAllFilters(1);
     }
-    if (scrollIndex.length === 0 || scrollIndex.length === 10) {
+    if (scrollIndex.length === 0 || scrollIndex.length === 13) {
       setIsShowAllFilters(1);
     }
   };

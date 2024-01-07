@@ -26,6 +26,8 @@ export const SearchMenuFilterBlock = ({
 
   const [selectedOption, setSelectedOption] = useState(null);
 
+  const {filterRadiobutton, setFilterRadiobutton} = useContext(StateContext);
+
 const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
   useEffect(() => {
@@ -35,6 +37,8 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
   useEffect(() => {
     (onChange && filtersObject) && onChange(selectedOptionsObjectFilters);
   }, [selectedOptionsObjectFilters]);
+
+  console.log(oneSelectedOption);
 
   const toggleOption = (filter, option, title) => {
     setSave(false)
@@ -46,18 +50,18 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
     setSelectedOptions(newOptions);}
 
     if(filter===1 || filter===5 ){
-      const newOptions = oneSelectedOption.includes(option)
-        ? oneSelectedOption.filter((item) => item !== option)
+      const newOptions = oneSelectedOption[filter]?.includes(option)
+        ? oneSelectedOption[filter].filter((item) => item !== option)
         : selectedOptionsObjectFilters[filter][0]==='free'?['free',option]:[option];
 
-      setOneSelectedOption(newOptions);
+      setOneSelectedOption({...oneSelectedOption,[filter]:newOptions});
     }
     if(filtersObject){
       if(selectedOptionsObjectFilters[filter]){
 
         if(filter===1 || filter===5){
-          if (selectedOptionsObjectFilters[filter].includes(option)) {
-            const a = selectedOptions.filter((item) => item !== option);
+          if (selectedOptionsObjectFilters[filter]?.includes(option)) {
+            const a = oneSelectedOption[filter].filter((item) => item !== option)
             setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[filter]:a})
           }
           else {
@@ -93,10 +97,10 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
       selectedOptionsObjectFilters[4],
       selectedOptionsObjectFilters[5],
       selectedOptionsObjectFilters[6],
-      selectedOptionsObjectFilters[7],
       selectedOptionsObjectFilters[8],
       selectedOptionsObjectFilters[9],
       selectedOptionsObjectFilters[10],
+      selectedOptionsObjectFilters[11],
     );
 
     if(filtersObject){
@@ -126,50 +130,51 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
 
 
-  useEffect(()=>{
-    // console.log(save,'save');
-    // console.log(isShowAllFilters,'isShowAllFilters');
-    // console.log(scrollRef.current,'scrollRef');
-    // console.log(filter.id,'filter.id');
-    // console.log(scrollIndex,'scrollIndex');
-    if(isShowAllFilters!==0) {
-      console.log('000000000000000');
-      if (save && scrollRef.current) {
-        console.log('rgbrhgbrhb');
+  // useEffect(()=>{
+  //   // console.log(save,'save');
+  //   // console.log(isShowAllFilters,'isShowAllFilters');
+  //   // console.log(scrollRef.current,'scrollRef');
+  //   // console.log(filter.id,'filter.id');
+  //   // console.log(scrollIndex,'scrollIndex');
+  //   if(isShowAllFilters!==0) {
+  //     // console.log('000000000000000');
+  //     if (save && scrollRef.current) {
+  //       // console.log('rgbrhgbrhb');
+  //
+  //
+  //         scrollRef.current.scrollIntoView({ behavior: 'smooth' });
+  //
+  //     }
+  //   }
+  //
+  //
+  // },[save,scrollRef.current])
 
 
-          scrollRef.current.scrollIntoView({ behavior: 'smooth' });
-
-      }
-    }
-
-
-  },[save,scrollRef.current])
-
-
-console.log(selectedOptionsObjectFilters,'selectedObjFil');
+//console.log(selectedOptionsObjectFilters,'selectedObjFil');
 
 
   useEffect(()=>{
 
     let emptyArrays = Object.keys(selectedOptionsObjectFilters)
-      .filter(key => selectedOptionsObjectFilters[key].length === 0 && key!=='3' )
+      .filter(key => (selectedOptionsObjectFilters[key].length === 0 && key!=='3')||( !selectedOptionsObjectFilters[key][0] && key!=='3' ))
 
-    if(selectedOptionsObjectFilters[12][0]==='' || !selectedOptionsObjectFilters[12][0]){
-      emptyArrays.push(12)
-    }
-
+    // if(selectedOptionsObjectFilters[12][0]==='' || !selectedOptionsObjectFilters[12][0]){
+    //   emptyArrays.push(12)
+    // }
+    // if(selectedOptionsObjectFilters[7][0]===null){
+    //   emptyArrays.push(7)
+    // }
 
     setScrollIndex( emptyArrays.map((str) => parseInt(str, 10)))
-
-// return ()=>{
-//         setScrollIndex([])
-// }
-
 
   },[selectedOptionsObjectFilters])
 
 
+
+  useEffect(()=>{
+    setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[7]:filterRadiobutton})
+  },[filterRadiobutton])
 
   return (
     <>
@@ -194,7 +199,7 @@ console.log(selectedOptionsObjectFilters,'selectedObjFil');
               <SearchMenuFilterBlockItem
                 key={option.label}
                 option={option}
-                isSelected={selectedOptions?.includes(option?.value) || oneSelectedOption?.includes(option?.value)}
+                isSelected={selectedOptions?.includes(option?.value) || oneSelectedOption[filter.value]?.includes(option?.value)}
                 toggleOption={() => toggleOption(filter?.value,option?.value, filter?.title)}
                 save={save}
                 setSave={setSave}
@@ -212,12 +217,13 @@ console.log(selectedOptionsObjectFilters,'selectedObjFil');
           {filter.options.map((option, index) => {
             const isChecked =
               selectedOption == null ? index === 0 : selectedOption === option?.value;
+            const isCheckedFilters =  filterRadiobutton.length===0  ? false : filterRadiobutton === option?.value;
 
             return (
               <div
                 key={option.label}
                 className={`search-menu-filter-block-game-item ${isChecked ? 'selected' : ''}`}
-                onClick={() => setSelectedOption(option?.value)}
+                onClick={() => setFilterRadiobutton(option?.value)}
               >
                 <div className='search-menu-filter-block-game-content'>
                   <div className='search-menu-filter-block-game-svg'>
@@ -233,7 +239,7 @@ console.log(selectedOptionsObjectFilters,'selectedObjFil');
                     <p>{option.label}</p>
                   </div>
                 </div>
-                <Checkbox checked={isChecked} />
+                <Checkbox checked={filtersObject?isCheckedFilters:isChecked} />
               </div>
             );
           })}

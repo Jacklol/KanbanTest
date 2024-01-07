@@ -1802,17 +1802,17 @@ export const filterObjectData = [
 
 export const fishingFilterData = [
   {
-    id: 8,
+    id: 7,
     title: 'Рыбалка',
     type: '',
     options: [
       { id: 1, label: 'Спортивная', value: 'sport' },
       { id: 2, label: 'Любительская', value: 'love' },
     ],
-    value: 8,
+    value: 7,
   },
   {
-    id: 9,
+    id: 8,
     title: 'Дисциплина',
     type: 'checkbox',
     options: [
@@ -1833,11 +1833,11 @@ export const fishingFilterData = [
       { id: 15, label: 'Танаго', value: 'tanago' },
       { id: 16, label: 'Подводная охота', value: 'spearfishing' },
     ],
-    value: 9,
+    value: 8,
   },
 
   {
-    id: 10,
+    id: 9,
     title: 'Направление',
     type: 'checkbox',
     options: [
@@ -1855,10 +1855,10 @@ export const fishingFilterData = [
       { id: 6, label: 'На затонувших судах', value: 'suda' },
       { id: 6, label: 'Морская на рифах', value: 'rifs' },
     ],
-    value: 10,
+    value: 9,
   },
   {
-    id: 11,
+    id: 10,
     title: 'Доп. условия',
     type: 'checkbox',
     options: [
@@ -1866,10 +1866,10 @@ export const fishingFilterData = [
       { id: 2, label: 'Со своей лодкой', value: 'yourBoat' },
       { id: 3, label: 'Со своей палаткой', value: 'yourTent' },
     ],
-    value: 11,
+    value: 10,
   },
   {
-    id: 12,
+    id: 11,
     title: 'Виды рыб',
     type: 'checkbox',
     options: [
@@ -1881,7 +1881,7 @@ export const fishingFilterData = [
       { id: 3, label: 'Форель радужная', value: 'rainbowTrout' },
 
     ],
-    value: 12,
+    value: 11,
   },
 ];
 export const textareaFiltersStyles = {

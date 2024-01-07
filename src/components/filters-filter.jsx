@@ -54,7 +54,7 @@ export const FiltersFilter = ({
   };
   const handleInputChange = (key, value) => {
     const text = capitalizeFirstLetter(value);
-    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 13: [text] });
+    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 12: [text] });
   };
 
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
@@ -156,7 +156,7 @@ export const FiltersFilter = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={selectedOptionsObjectFilters[13][0]===''|| !selectedOptionsObjectFilters[13] ? scrollRef : null}
+              ref={selectedOptionsObjectFilters[12][0]===''|| !selectedOptionsObjectFilters[12] ? scrollRef : null}
             >
               <p
                 className="font-normal opacity-50"
@@ -167,7 +167,7 @@ export const FiltersFilter = ({
 
               <ObjectDescriptionTextarea
                 objectStyles={textareaFiltersStyles}
-                value={selectedOptionsObjectFilters[13]}
+                value={selectedOptionsObjectFilters[12]}
                 setValue={handleInputChange}
               />
               <div className="flex flex-row items-center justify-between">
