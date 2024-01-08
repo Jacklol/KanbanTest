@@ -26,6 +26,7 @@ export const ModalPrice = ({
   buttonTitle,
   pickerId,
   pickerDate,
+  openPicker,
 }) => {
   const { dragControls } = useContext(StateContext);
 
@@ -217,24 +218,87 @@ export const ModalPrice = ({
               Указать время работы
             </p>
           </div>
-          {/* <PeriodDatepicker
-            time={time}
-            datePickerArray={datePickerArray}
-            startDate={startDate}
-            endTime={endTime}
-            endDate={endDate}
-            openPicker={openPicker}
-            gap={14}
-            show={showPicker}
-            setShow={setShowPicker}
-            id={pickerId}
-            paddingBottom={13}
-            onlyTime
-          /> */}
+          <div
+            style={{
+              gap: px(36),
+            }}
+            className="flex "
+          >
+            <div style={{ gap: px(13) }} className="flex flex-col ">
+              <div>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Начало периода
+                </p>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Время
+                </p>
+              </div>
+              <div>
+                <div
+                  onClick={() => {
+                    openPicker(0);
+                  }}
+                  onKeyDown={() => {
+                    openPicker(0);
+                  }}
+                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                >
+                  06:00
+                </div>
+                <hr
+                  className="text-black opacity-30"
+                  style={{
+                    marginTop: px(5),
+                    width: px(50),
+                  }}
+                />
+              </div>
+            </div>
+            <div style={{ gap: px(13) }} className="flex flex-col ">
+              <div>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Конец периода
+                </p>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Время
+                </p>
+              </div>
+              <div
+                onClick={() => {
+                  openPicker(1);
+                }}
+                onKeyDown={() => {
+                  openPicker(1);
+                }}
+              >
+                <p style={{ fontSize: px(20), lineHeight: px(26) }}>19:00</p>
+                <hr
+                  className="text-black opacity-30"
+                  style={{
+                    marginTop: px(5),
+                    width: px(50),
+                  }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
         <div
           style={{
             gap: px(20),
+            marginTop: px(40),
           }}
           className="flex flex-col"
         >
@@ -307,7 +371,7 @@ export const ModalPrice = ({
             </p>
             <p
               style={{
-                fontSize: px(10),
+                fontSize: px(20),
                 lineHeight: px(26),
               }}
             >
@@ -338,12 +402,7 @@ export const ModalPrice = ({
           </div>
         </div>
         {buttonTitle && (
-          <div
-            style={{
-              marginRight: px(15),
-            }}
-            className="w-full"
-          >
+          <div>
             <Button
               className="w-full border-[1px] border-solid border-[#dddddd]"
               marginTop={10}

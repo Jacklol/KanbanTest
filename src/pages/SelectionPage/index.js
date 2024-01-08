@@ -5,7 +5,6 @@ import { getSectors } from '../../actions/sector/thunks';
 import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
-import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import {
   checkoutTimeLimitData,
   periodEndData,
@@ -14,7 +13,6 @@ import {
   weekendExtraChargeData,
 } from '../../constants/Component/date-picker';
 import { sectorModal } from '../../constants/Component/sector-modal';
-import { getMonth } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -26,13 +24,19 @@ export const SelectionPage = () => {
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
   const [openModals, setOpenModals] = useState([]); // состояние для хранения открытых модальных окон
+  console.log(openModals);
   const { isOpen: price, openModal: openPrice, closeModal: closePrice } = useModal();
-  const { isOpen: isOpenModal2, openModal: openModal2, closeModal: closeModal2 } = useModal();
+  const {
+    isOpen: dram,
+    openModal: openDram,
+    closeModal: closeDram,
+    setIsOpen: setDram,
+  } = useModal();
   const { isOpen: isOpenModal3, openModal: openModal3, closeModal: closeModal3 } = useModal();
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
-  const [showPicker, setShowPicker] = useState(true);
+  const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(2);
   const [selectedItems, setSelectedItems] = useState([]);
 
@@ -52,7 +56,6 @@ export const SelectionPage = () => {
     objectCheckoutPenalty: '0',
     objectCheckoutTimeLimit: 0,
   });
-  console.log(pickerDate, 'pickerDate');
 
   const drumData = [
     {
@@ -90,19 +93,6 @@ export const SelectionPage = () => {
       title: 'Предельное время позднего выезда',
       data: checkoutTimeLimitData,
     },
-
-    // {
-    //   title: 'Помощник (1 чел.)',
-    //   data: assistantData,
-
-    //   pickerValue: date?.assistant,
-    // },
-    // {
-    //   title: 'Lfnf',
-    //   data: arrayTest,
-
-    //   pickerValue: date?.test,
-    // },
   ];
 
   const onchangeValue = value => {
@@ -183,7 +173,7 @@ export const SelectionPage = () => {
 
   const openPicker = value => {
     setPickerId(value);
-    setShowPicker(true);
+    setDram(true);
   };
 
   const handleSelectedAll = () => {
@@ -200,15 +190,16 @@ export const SelectionPage = () => {
       <DatePicker
         singleItem
         title={drumData?.[pickerId]?.title}
-        show={showPicker}
-        setShow={setShowPicker}
+        show={dram}
+        setShow={setDram}
         data={drumData?.[pickerId]?.data}
         setPickerValue={onchangeValue}
-        pickerValue={{
-          firstNumber: pickerDate?.firstNumber,
-          secondNumber: pickerDate?.secondNumber,
-          thirdNumber: pickerDate?.thirdNumber,
-        }}
+        // pickerValue={{
+        //   firstNumber: pickerDate?.firstNumber,
+        //   secondNumber: pickerDate?.secondNumber,
+        //   thirdNumber: pickerDate?.thirdNumber,
+        // }}
+        pickerValue={pickerDate}
         buttonTitle="Применить"
       />
       <Modal isOpen={price} onClose={closePrice}>
