@@ -3,6 +3,8 @@ import React from 'react';
 import { colors } from '../../constants/Colors';
 import { TypesIcon } from '../../types/TypesIcon';
 import { ReactComponent as access } from './icons/access.svg';
+import { ReactComponent as activeNight } from './icons/active-night.svg';
+import { ReactComponent as activeSun } from './icons/active-sun.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
@@ -95,6 +97,7 @@ import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as mir } from './icons/mir.svg';
 import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
+import { ReactComponent as night } from './icons/night.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
 import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
@@ -130,6 +133,7 @@ import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as star } from './icons/star.svg';
 import { ReactComponent as stats } from './icons/stats.svg';
 import { ReactComponent as subscriptions } from './icons/subscriptions.svg';
+import { ReactComponent as sun } from './icons/sun.svg';
 import { ReactComponent as support } from './icons/support.svg';
 import { ReactComponent as telegram } from './icons/telegram.svg';
 import { ReactComponent as telegramWithoutBg } from './icons/telegram-without-bg.svg';
@@ -298,6 +302,10 @@ const sprite = {
   [TypesIcon.ALPHABET]: alphabet,
   [TypesIcon.REMOVEALPHABET]: removeAlphabet,
   [TypesIcon.GROUP]: group,
+  [TypesIcon.SUN]: sun,
+  [TypesIcon.ACTIVESUN]: activeSun,
+  [TypesIcon.NIGHT]: night,
+  [TypesIcon.ACTIVENIGHT]: activeNight,
 };
 
 export const Icon = props => {
