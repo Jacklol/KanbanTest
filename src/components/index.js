@@ -87,4 +87,5 @@ export { StyledShema } from './styled-shema';
 export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
 export { Tabs } from './tabs';
+export { TarifCard } from './tarif-card';
 export { YandexMap } from './yandex-map';

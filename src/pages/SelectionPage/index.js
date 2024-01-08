@@ -2,26 +2,23 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import {
-  Button,
-  Checkbox,
-  Dropdown,
-  ModalHeader,
-  ModalPrice,
-  PriceMenu,
-  RoundedButton,
-  SectorModal,
-} from '../../components';
+import { ModalPrice, RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { sectorModal } from '../../constants/Component/sector-modal';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
-import { priceMenuData } from '../../constants/Component';
+import { getMonth } from '../../constants/Function';
 
 export const SelectionPage = () => {
   const dispatch = useDispatch();
+  const date = new Date();
+  const hour = date?.getHours();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
   const [openModals, setOpenModals] = useState([]); // состояние для хранения открытых модальных окон
@@ -31,6 +28,27 @@ export const SelectionPage = () => {
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
+  const [showPicker, setShowPicker] = useState(false);
+  const [pickerId, setPickerId] = useState(1);
+  const [time, setTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+
+  const [startDate, setStartDate] = useState({
+    day: `${currentDay}` || '1',
+    month: selectionsDate?.month[currentMonth] || 'Январь',
+    year: `${currentYear}` || '2023',
+  });
+
+  const [endTime, setEndTime] = useState({
+    hour: `${hour}:00` || '1',
+  });
+
+  const [endDate, setEndDate] = useState({
+    day: `${currentDay}` || '1',
+    month: selectionsDate?.month[currentMonth] || 'Январь',
+    year: `${currentYear}` || '2023  ',
+  });
 
   const checkPrice = index => {
     const updatedState = {};
@@ -53,7 +71,7 @@ export const SelectionPage = () => {
     setOpenModals([modalIndex]);
   };
 
-  const [show, setShow] = useState(true);
+  const [show] = useState(true);
   const [showSort, setShowSort] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
 
@@ -72,6 +90,61 @@ export const SelectionPage = () => {
     }
   };
 
+  const openPicker = value => {
+    setPickerId(value);
+    setShowPicker(true);
+  };
+
+  const handleSelectedAll = () => {
+    const allId = sectorModal?.map(item => item.id);
+    setSelectedItems(allId);
+  };
+
+  const datePickerArray = [
+    {
+      singleItem: true,
+      title: 'Время',
+      data: timeDate,
+      pickerValue: time,
+      setPickerValue: setTime,
+      date: undefined,
+    },
+    {
+      singleItem: false,
+      title: 'Календарь. Период',
+      data: {
+        ...selectionsDate,
+        day: selectionsDate?.day?.slice(
+          0,
+          1 + getDaysInMonth(startDate?.year, getMonth(startDate?.month)),
+        ),
+      },
+      pickerValue: startDate,
+      setPickerValue: setStartDate,
+      date: undefined,
+    },
+    {
+      singleItem: true,
+      title: 'Время',
+      data: timeDate,
+      pickerValue: endTime,
+      setPickerValue: setEndTime,
+    },
+    {
+      singleItem: false,
+      title: 'Календарь. Период',
+      data: {
+        ...selectionsDate,
+        day: selectionsDate?.day?.slice(
+          0,
+          1 + getDaysInMonth(endDate?.year, getMonth(endDate?.month)),
+        ),
+      },
+      pickerValue: endDate,
+      setPickerValue: setEndDate,
+    },
+  ];
+
   useEffect(() => {
     dispatch(getSectors({ id: 1 }));
   }, []);
@@ -87,6 +160,15 @@ export const SelectionPage = () => {
           checkCard={checkCard}
           isChecked={isChecked}
           buttonTitle="Применить"
+          time={time}
+          datePickerArray={datePickerArray}
+          startDate={startDate}
+          endTime={endTime}
+          endDate={endDate}
+          openPicker={openPicker}
+          showPicker={showPicker}
+          setShowPicker={setShowPicker}
+          pickerId={pickerId}
         />
       </Modal>
 
@@ -114,6 +196,7 @@ export const SelectionPage = () => {
           >
             <RoundedButton bgShadow>
               <Icon
+                onClick={handleSelectedAll}
                 type={TypesIcon.GROUP}
                 viewBox="0 0 30.783 30.783"
                 width={px(30.783)}
@@ -123,10 +206,7 @@ export const SelectionPage = () => {
             {selectedItems?.length ? (
               <RoundedButton bgShadow>
                 <Icon
-                  onClick={() => {
-                    setShow(false);
-                    setShowSort(true);
-                  }}
+                  onClick={() => {}}
                   type={TypesIcon.REMOVEALPHABET}
                   viewBox="0 0 26 41"
                   width={px(26)}
@@ -136,10 +216,7 @@ export const SelectionPage = () => {
             ) : (
               <RoundedButton bgShadow>
                 <Icon
-                  onClick={() => {
-                    setShow(false);
-                    setShowSort(true);
-                  }}
+                  onClick={() => {}}
                   type={TypesIcon.ALPHABET}
                   viewBox="0 0 8.939 40.957"
                   width={px(8.939)}
