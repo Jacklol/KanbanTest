@@ -20,7 +20,7 @@ export const Filter = ({ setShowFilters }) => {
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
-  const [sectorValue, setSectorValue] = useState('задать номер');
+  const [sectorValue, setSectorValue] = useState('0');
   const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
     useContext(StateContext);
   const [showCapacity, setShowCapacity] = useState(false);
@@ -97,9 +97,7 @@ export const Filter = ({ setShowFilters }) => {
             Задать номер
           </p> */}
           <p
-            className={`font-normal ${
-              sectorValue === 'задать номер' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'
-            }`}
+            className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
             {sectorValue}
