@@ -49,6 +49,7 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
       : [...selectedOptions, option];
     setSelectedOptions(newOptions);}
 
+
     if(filter===1 || filter===5 ){
       const newOptions = oneSelectedOption[filter]?.includes(option)
         ? oneSelectedOption[filter].filter((item) => item !== option)
@@ -170,7 +171,7 @@ const {oneSelectedOption,setOneSelectedOption} = useContext(StateContext);
 
   },[selectedOptionsObjectFilters])
 
-  console.log(scrollIndex);
+  // console.log(scrollIndex);
 
   useEffect(()=>{
     setSelectedOptionsObjectFilters({...selectedOptionsObjectFilters,[8]:filterRadiobutton})

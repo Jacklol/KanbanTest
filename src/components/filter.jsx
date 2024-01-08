@@ -1,11 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 
-import {
-  filterObjectData,
-  filterPlaceData,
-  fishingFilterData,
-  menuObjectFiltersData,
-} from '../constants/Component';
+
 import { px } from '../constants/Px';
 import Button from './button';
 import CreateSimilarFilters from './create-similar-filters';
@@ -13,6 +8,7 @@ import FiltersFilter from './filters-filter';
 import PropageteFilter from './propagete-filter';
 import { StateContext } from './state-provider';
 import { Modal } from './Modal/modal';
+import FiltersFilterRest from './filters-filter-rest';
 
 export const Filter = ({ setShowFilters }) => {
   const [showModal,setSowModal]=useState(false)
@@ -20,25 +16,20 @@ export const Filter = ({ setShowFilters }) => {
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
   const { scrollRef } = useContext(StateContext);
+
+  const modalType = true
   useEffect(()=>{
-    // console.log(save,'save');
-    // console.log(isShowAllFilters,'isShowAllFilters');
-    // console.log(scrollRef.current,'scrollRef');
-    // console.log(filter.id,'filter.id');
-    // console.log(scrollIndex,'scrollIndex');
-    if(isShowAllFilters!==0) {
-      // console.log('000000000000000');
-      if (save && scrollRef.current) {
-        // console.log('rgbrhgbrhb');
+      if (isShowAllFilters !== 0) {
 
+        if (save && scrollRef.current) {
+          scrollRef.current.scrollIntoView({ behavior: 'smooth' });
 
-        scrollRef.current.scrollIntoView({ behavior: 'smooth' });
-
+        }
       }
-    }
 
 
   },[save,scrollRef.current])
+
 
   const scrollToBlock = () => {
     setSave(true);
@@ -63,10 +54,15 @@ export const Filter = ({ setShowFilters }) => {
     if (scrollIndex.includes(1) || scrollIndex.includes(2) || scrollIndex.includes(3)) {
       setIsShowAllFilters(1);
     }
-    if (scrollIndex.length === 0 || scrollIndex.length === 13) {
+    if  (scrollIndex.length === 12) {
       setIsShowAllFilters(1);
     }
+    if(scrollIndex.length===0){
+      setIsShowAllFilters(0);
+    }
   };
+
+
 
   return (
     <>
@@ -118,21 +114,25 @@ export const Filter = ({ setShowFilters }) => {
       </div>
 
       <div style={{ paddingBottom: px(20) }}>
-        {menuObjectFiltersData.map(item => (
-          <FiltersFilter
-            id={item.id}
-            scrollIndex={scrollIndex}
-            setScrollIndex={setScrollIndex}
-            item={item}
-            arr={
-              item.id === 1 ? filterPlaceData : item.id === 2 ? filterObjectData : fishingFilterData
-            }
-          />
-        ))}
-      </div>
+        {<FiltersFilterRest scrollIndex={scrollIndex}
 
-      <CreateSimilarFilters />
-      <PropageteFilter />
+            setScrollIndex={setScrollIndex}
+        />}
+        {/*{menuObjectFiltersData.map(item => (*/}
+        {/*  <FiltersFilter*/}
+        {/*    id={item.id}*/}
+        {/*    scrollIndex={scrollIndex}*/}
+        {/*    setScrollIndex={setScrollIndex}*/}
+        {/*    item={item}*/}
+        {/*    arr={*/}
+        {/*      item.id === 1 ? filterPlaceData : item.id === 2 ? filterObjectData : fishingFilterData*/}
+        {/*    }*/}
+        {/*  />*/}
+        {/*))}*/}
+      </div>
+      {!modalType &&<><CreateSimilarFilters />
+        <PropageteFilter /></> }
+
 
       <div style={{ marginTop: px(20), marginBottom: px(20) }}>
         <Button
@@ -141,7 +141,7 @@ export const Filter = ({ setShowFilters }) => {
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={scrollToBlock}
+          onClick={modalType?(()=>setSave(true)):scrollToBlock}
         >
           Сохранить
         </Button>

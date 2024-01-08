@@ -23,12 +23,22 @@ export const StateProvider = ({ children }) => {
     11:[],
     12:[],
   });
+
+  const { saveFilterRest, setSaveFilterRest } = useState(false)
+
+  const { isShowAllFiltersFilterRest, setIsShowAllFiltersFilterRest } = useState(0);
+  const { scrollRefFilterRest } = useRef(null);
+
+
+
+
   const [save,setSave]=useState(false)
   const [selectedOptions, setSelectedOptions] = useState([]);
   const scrollRef = useRef(null);
   const [oneSelectedOption,setOneSelectedOption]= useState({
     1:[],
-    5:[]
+    5:[],
+    7:[],
   })
   const [filterRadiobutton, setFilterRadiobutton] = useState([])
   const [isShowAllFilters, setIsShowAllFilters] = useState(0);
@@ -90,7 +100,10 @@ export const StateProvider = ({ children }) => {
         save,setSave,
         isShowAllFilters, setIsShowAllFilters,
         scrollRef,
-        filterRadiobutton, setFilterRadiobutton
+        filterRadiobutton, setFilterRadiobutton,
+        saveFilterRest, setSaveFilterRest,
+        isShowAllFiltersFilterRest, setIsShowAllFiltersFilterRest,
+        scrollRefFilterRest
 
 
       }}

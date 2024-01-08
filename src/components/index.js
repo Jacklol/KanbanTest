@@ -89,3 +89,5 @@ export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { YandexMap } from './yandex-map';
 export {StyledGalleryFilters} from './styled-gallery-filters'
+export {FiltersFilterRest} from './filters-filter-rest'
+export {SearchMenuFilterBlockFiltersRest} from './search-menu-filter-block-filters-rest'
