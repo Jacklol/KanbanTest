@@ -563,3 +563,16 @@ export const price = {
     '300000',
   ],
 };
+
+export const priceModal = [
+  {
+    id: 5,
+    title: 'Начало периода',
+    data: [{ id: 1, subTitle: 'Время' }],
+  },
+  {
+    id: 6,
+    title: 'Конец периода',
+    data: [{ id: 3, subTitle: 'Время' }],
+  },
+];

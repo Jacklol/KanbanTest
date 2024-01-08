@@ -8,7 +8,7 @@ import { Filter } from './index';
 import { RoundedButton } from './rounded-button';
 import { Modal } from './Modal/modal';
 
-export const FishingMenu = ({ objectDropdownList }) => {
+export const FishingMenu = ({ objectDropdownList, index }) => {
   const [showFilters, setShowFilters] = useState(false);
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
@@ -30,7 +30,7 @@ export const FishingMenu = ({ objectDropdownList }) => {
               width: px(290),
             }}
           >
-            <DropdownList objectDropdownList={objectDropdownList} />
+            <DropdownList objectDropdownList={objectDropdownList} index={index} />
           </div>
           {showFilters && <Filter setShowFilters={setShowFilters} />}
         </div>

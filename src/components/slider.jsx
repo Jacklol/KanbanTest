@@ -6,7 +6,7 @@ import 'swiper/scss';
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -30,6 +30,7 @@ export const Slider = ({
   setAddSlide,
 }) => {
   const navigate = useNavigate();
+  const { id } = useParams();
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
@@ -109,7 +110,7 @@ export const Slider = ({
         else setActiveIndex(element.activeIndex);
       }}
     >
-      {images.map((img, index_) => (
+      {images?.map((img, index_) => (
         // eslint-disable-next-line react/no-array-index-key
         <SwiperSlide key={index_}>
           {img.type === 'image' ? (
@@ -432,6 +433,59 @@ export const Slider = ({
                 style={{
                   width: px(320),
                   height: px(290),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'SCHEMA' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              {/* <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(105), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setAddSlide(false);
+                    handleShow();
+                    setStyledComponent('Schema');
+                  }}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton> */}
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    /* setAddSlide(true);
+                    setIndex(gallery ? null : emptyIndex);
+                    handleShow();
+                    setStyledComponent('Schema'); */
+                    navigate(`/object-description/${id}/shema/new`);
+                  }}
+                  type={TypesIcon.ADDPLUS}
+                  viewBox="0 0 26.95 26.95"
+                  width={px(26.95)}
+                  height={px(26.95)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(141),
+                  height: px(216),
                 }}
                 alt={`slider-${index_}`}
               />
