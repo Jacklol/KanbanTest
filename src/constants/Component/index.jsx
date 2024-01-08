@@ -1653,10 +1653,34 @@ export const objectNewsGallery = [
   },
 ];
 export const priceMenuData = [
-  {id:1,title:'Рыбалка',subTitle:['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],iconType:TypesIcon.BIGFISH,iconWidth:px(51),iconHeight:px(23),viewBox:'0 0 51 23'},
-  {id:2,title:'Отдых',subTitle:['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],iconType:TypesIcon.HOTELKEY,iconWidth:px(18),iconHeight:px(43),viewBox: '0 0 18 43'},
-  {id:3,title:'Услуги',subTitle: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],iconType:TypesIcon.BOAT,iconWidth:px(53),iconHeight:px(43),viewBox:'0 0 53 43'}
-]
+  {
+    id: 1,
+    title: 'Рыбалка',
+    subTitle: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
+    iconType: TypesIcon.BIGFISH,
+    iconWidth: px(51),
+    iconHeight: px(23),
+    viewBox: '0 0 51 23',
+  },
+  {
+    id: 2,
+    title: 'Отдых',
+    subTitle: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],
+    iconType: TypesIcon.HOTELKEY,
+    iconWidth: px(18),
+    iconHeight: px(43),
+    viewBox: '0 0 18 43',
+  },
+  {
+    id: 3,
+    title: 'Услуги',
+    subTitle: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
+    iconType: TypesIcon.BOAT,
+    iconWidth: px(53),
+    iconHeight: px(43),
+    viewBox: '0 0 53 43',
+  },
+];
 
 export const menuObjectFiltersData = [
   {
@@ -1706,7 +1730,7 @@ export const filterPlaceData = [
     title: 'Берег',
     type: 'checkbox',
     options: [
-      { id: 1, label: 'FREE ZONE', value: 'free', withNumber:true },
+      { id: 1, label: 'FREE ZONE', value: 'free', withNumber: true },
       { id: 2, label: 'Мостик', value: 'bridge' },
       { id: 3, label: 'Понтон', value: 'pontoon' },
       { id: 4, label: 'Английский', value: 'english' },
@@ -1741,7 +1765,7 @@ export const filterPlaceData = [
       { id: 5, label: 'Туалет', value: 'toilet' },
       { id: 6, label: 'Уборка мусора', value: 'cleaning' },
     ],
-    value:3,
+    value: 3,
   },
 ];
 
@@ -1767,7 +1791,7 @@ export const filterObjectData = [
     options: [
       { id: 1, label: 'Открытый', value: 'opened' },
       { id: 2, label: 'Закрытый', value: 'closed' },
-      { id: 3, label: 'Вместимость', value: 'capacity',withoutCheckbox:true },
+      { id: 3, label: 'Вместимость', value: 'capacity', withoutCheckbox: true },
     ],
     value: 5,
   },
@@ -1782,7 +1806,7 @@ export const filterObjectData = [
       { id: 4, label: 'Электричество', value: 'electricity' },
       { id: 5, label: 'Кондиционер', value: 'conditioner' },
       { id: 6, label: 'Отопление', value: 'heating' },
-      { id: 7, label: 'Спальное место', value: 'bed',withNumber:true},
+      { id: 7, label: 'Спальное место', value: 'bed', withNumber: true },
       { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
       { id: 9, label: 'Постельное белье', value: 'bedSheets' },
       { id: 10, label: 'Телевизор', value: 'tv' },
@@ -1879,7 +1903,6 @@ export const fishingFilterData = [
       { id: 3, label: 'Карась', value: 'crucianCarp' },
       { id: 3, label: 'Щука', value: 'pike' },
       { id: 3, label: 'Форель радужная', value: 'rainbowTrout' },
-
     ],
     value: 12,
   },
@@ -1891,4 +1914,8 @@ export const textareaFiltersStyles = {
   paddingLeft: 18,
   paddingRight: 18,
   bottom: 20,
+};
+
+export const capacityCountData = {
+  capacity: [1, 2, 3, 4],
 };

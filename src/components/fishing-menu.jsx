@@ -23,7 +23,7 @@ export const FishingMenu = ({ objectDropdownList }) => {
         >
           Рыбалка
         </p>
-        <div style={{ paddingRight: px(15), paddingLeft: px(15),paddingBottom:px(80) }}>
+        <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
           <div
             style={{
               width: px(290),
@@ -36,7 +36,7 @@ export const FishingMenu = ({ objectDropdownList }) => {
       </div>
       {!showFilters && (
         <div
-          className=" fixed  flex w-full flex-row items-center justify-center"
+          className=" fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
             bottom: px(54),
           }}

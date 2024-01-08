@@ -19,6 +19,8 @@ export const FiltersFilter = ({
   scrollIndex,
   setScrollIndex,
   id,
+  capacityCount,
+  setShowCapacity,
 }) => {
   const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
     useContext(StateContext);
@@ -46,8 +48,6 @@ export const FiltersFilter = ({
   //     }
   //   }
   // }, [save]);
-
-
 
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
@@ -114,6 +114,8 @@ export const FiltersFilter = ({
                 filter={item}
                 setIsShowFilters={setIsShowFilters}
                 filtersObject
+                capacityCount={capacityCount}
+                setShowCapacity={setShowCapacity}
               />
             ))}
           </div>
@@ -156,7 +158,11 @@ export const FiltersFilter = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={selectedOptionsObjectFilters[13][0]===''|| !selectedOptionsObjectFilters[13] ? scrollRef : null}
+              ref={
+                selectedOptionsObjectFilters[13][0] === '' || !selectedOptionsObjectFilters[13]
+                  ? scrollRef
+                  : null
+              }
             >
               <p
                 className="font-normal opacity-50"
@@ -178,7 +184,9 @@ export const FiltersFilter = ({
                   borderRadius={0}
                   color="#000"
                   bgColor="#fff"
-                  onClick={() => setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, [12]: [''] })}
+                  onClick={() =>
+                    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, [12]: [''] })
+                  }
                 >
                   Очистить
                 </Button>

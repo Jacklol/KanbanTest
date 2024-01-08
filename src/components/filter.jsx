@@ -1,14 +1,17 @@
 import React, { useContext, useEffect, useState } from 'react';
 
 import {
+  capacityCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
   menuObjectFiltersData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import AvatarFilter from './avatar-filter';
 import Button from './button';
 import CreateSimilarFilters from './create-similar-filters';
+import DatePicker from './date-picker';
 import FiltersFilter from './filters-filter';
 import PropageteFilter from './propagete-filter';
 import { StateContext } from './state-provider';
@@ -17,6 +20,12 @@ export const Filter = ({ setShowFilters }) => {
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
+  const [sectorValue, setSectorValue] = useState('задать номер');
+  const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
+    useContext(StateContext);
+  const [showCapacity, setShowCapacity] = useState(false);
+  const [capacityCount, setCapacityCount] = useState(0);
+  const [dataPickerId, setDataPickerId] = useState(0);
 
   const scrollToBlock = () => {
     setSave(true);
@@ -48,14 +57,9 @@ export const Filter = ({ setShowFilters }) => {
 
   return (
     <>
-      <div
-        className="m-auto rounded-[15%] border-[1px] border-solid border-[black]"
-        style={{
-          width: px(90),
-          height: px(90),
-          marginTop: px(20),
-          marginBottom: px(20),
-        }}
+      <AvatarFilter
+        sectorValue={sectorValue}
+        selectedOptionsObjectFilters={selectedOptionsObjectFilters}
       />
       <p className="font-light" style={{ fontSize: px(32), lineHeight: px(43) }}>
         Фильтр
@@ -86,11 +90,19 @@ export const Filter = ({ setShowFilters }) => {
           >
             Номер
           </p>
-          <p
+          {/* <p
             className="font-normal text-[#FF0A0A]"
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
             Задать номер
+          </p> */}
+          <p
+            className={`font-normal ${
+              sectorValue === 'задать номер' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'
+            }`}
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+          >
+            {sectorValue}
           </p>
         </div>
       </div>
@@ -99,12 +111,15 @@ export const Filter = ({ setShowFilters }) => {
         {menuObjectFiltersData.map(item => (
           <FiltersFilter
             id={item.id}
+            key={item.id}
             scrollIndex={scrollIndex}
             setScrollIndex={setScrollIndex}
             item={item}
             arr={
               item.id === 1 ? filterPlaceData : item.id === 2 ? filterObjectData : fishingFilterData
             }
+            capacityCount={capacityCount}
+            setShowCapacity={setShowCapacity}
           />
         ))}
       </div>
@@ -134,6 +149,16 @@ export const Filter = ({ setShowFilters }) => {
           Удалить
         </p>
       </div>
+      <DatePicker
+        singleItem
+        title="Вместимость"
+        setShow={setShowCapacity}
+        show={showCapacity}
+        data={capacityCountData}
+        setPickerValue={setCapacityCount}
+        pickerValue={capacityCount}
+        buttonTitle="Применить"
+      />
     </>
   );
 };
