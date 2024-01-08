@@ -2,6 +2,7 @@ import { combineReducers } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
+import { allowGroup } from './allow-group';
 import { auth } from './auth';
 import { contacts } from './contacts';
 import { event, eventObject } from './event';
@@ -9,15 +10,16 @@ import { eventReview } from './event-review';
 import { favourites } from './favourites';
 import { image } from './image';
 import { loaders } from './loaders/index';
+import { location } from './location';
 import { modals } from './modal';
 import { news } from './news';
 import { notification } from './notification';
 import { profile } from './profile';
 import { profileAdmin } from './profile-admin';
 import { searchedValue } from './search';
+import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
-import { sector } from './sector';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -47,6 +49,8 @@ export const createRootReducer = () => {
     contacts,
     news,
     sector,
+    location,
+    allowGroup,
   });
 
   return (state, action) =>
