@@ -34,6 +34,8 @@ export const ObjectDescriptionComponent = ({
   galleryIndex,
   setGalleryIndex,
   setAddSlide,
+  schemaIndex,
+  setSchemaIndex,
 }) => {
   const dispatch = useDispatch();
   const [id, setId] = useState(null);
@@ -312,7 +314,13 @@ export const ObjectDescriptionComponent = ({
           update={update}
         />
 
-        <MapsObjectDescription />
+        <MapsObjectDescription
+          schemaIndex={schemaIndex}
+          setSchemaIndex={setSchemaIndex}
+          styledComponent={styledComponent}
+          setStyledComponent={setStyledComponent}
+          setAddSlide={setAddSlide}
+        />
 
         <ContactsObjectDescriptionPage
           inputsData={inputsData}
