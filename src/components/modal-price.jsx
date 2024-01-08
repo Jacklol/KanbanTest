@@ -8,7 +8,9 @@ import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
+import { PeriodDatepicker } from './period-datepicker';
 import { StateContext } from './state-provider';
+import { notification } from '../reducers/notification/index';
 
 export const ModalPrice = ({
   header,
@@ -19,6 +21,16 @@ export const ModalPrice = ({
   dropdownTitle,
   onClick,
   buttonTitle,
+  time,
+  datePickerArray,
+  startDate,
+  endTime,
+  endDate,
+  openPicker,
+
+  showPicker,
+  setShowPicker,
+  pickerId,
 }) => {
   const { dragControls } = useContext(StateContext);
   return (
@@ -144,23 +156,62 @@ export const ModalPrice = ({
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
         <div
           style={{
-            paddingLeft: px(15),
-            paddingRight: px(15),
+            marginTop: px(20),
           }}
-          className="flex items-center justify-between"
         >
           <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-            Тарифы
+            A
           </p>
-          <p
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="font-normal text-[#0A84FE]"
-          >
-            показать
-          </p>
+          <div
+            style={{
+              marginTop: px(10),
+              marginBottom: px(20),
+              gap: px(10),
+            }}
+            className="flex flex-wrap"
+          />
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
+              Тарифы
+            </p>
+            <p
+              style={{ fontSize: px(15), lineHeight: px(20) }}
+              className="font-normal text-[#0A84FE]"
+            >
+              показать
+            </p>
+          </div>
         </div>
-
         <p>Выберите периоды. Установите цены и условия:</p>
+        <div
+          className="flex flex-col"
+          style={{
+            gap: px(10),
+          }}
+        >
+          <div>
+            <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+              Период
+            </p>
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+              Указать время работы
+            </p>
+          </div>
+          <PeriodDatepicker
+            time={time}
+            datePickerArray={datePickerArray}
+            startDate={startDate}
+            endTime={endTime}
+            endDate={endDate}
+            openPicker={openPicker}
+            gap={14}
+            show={showPicker}
+            setShow={setShowPicker}
+            id={pickerId}
+            paddingBottom={13}
+            onlyTime
+          />
+        </div>
         {buttonTitle && (
           <div
             style={{
