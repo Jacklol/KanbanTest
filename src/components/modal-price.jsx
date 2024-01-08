@@ -10,7 +10,7 @@ import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
 import { PeriodDatepicker } from './period-datepicker';
 import { StateContext } from './state-provider';
-import { notification } from '../reducers/notification/index';
+import { TarifCard } from './tarif-card';
 
 export const ModalPrice = ({
   header,
@@ -183,6 +183,9 @@ export const ModalPrice = ({
           </div>
         </div>
         <p>Выберите периоды. Установите цены и условия:</p>
+        <div>
+          <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ"  />
+        </div>
         <div
           className="flex flex-col"
           style={{

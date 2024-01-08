@@ -15,7 +15,7 @@ export const InputWithDataPicker = ({
           openPicker(id, 'start');
         }}
         className='text-[#0A84FE] font-normal'
-        style={{ fontSize: px(20), lineHeight: px(25) }}
+        style={{ fontSize: px(20), lineHeight: px(26) }}
       >
         {timePhone.hour !== 'Время.' ? `${timePhone.hour}` + '-' : timePhone.hour}
       </p>
@@ -24,7 +24,7 @@ export const InputWithDataPicker = ({
           openPicker(id, 'end');
         }}
         className='text-[#0A84FE] font-normal'
-        style={{ fontSize: px(20), lineHeight: px(25) }}
+        style={{ fontSize: px(20), lineHeight: px(26) }}
       >
         {endTimePhone.hour}
       </p>
