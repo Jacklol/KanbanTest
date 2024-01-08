@@ -33,7 +33,7 @@ const sectorModal = [
   },
 ];
 
-export const AccessSettings = () => {
+export const AccessSettings = ({ data, sectors }) => {
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -93,17 +93,20 @@ export const AccessSettings = () => {
     setShow(true);
   };
 
-  useEffect(() => {
+  /* useEffect(() => {
     return () => console.log(time, timeBlock, wednesday)
-  })
+  }) */
+  console.log(sectors);
 
   return (
     <section className="container">
       <div>
-        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(10) }}>A</p>
+        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(10) }}>
+          {data?.groupNumber}
+        </p>
       </div>
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
-        {sectorModal?.map(item => (
+        {sectors?.map(item => (
           <Sector
             key={item?.id}
             sectorNumber={item?.sectorNumber}

@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
@@ -143,7 +144,6 @@ export const notificationPageLinks = [
   {
     id: 3,
     title: 'Статистика',
-    // eslint-disable-next-line sonarjs/no-duplicate-string
     subTitle: 'Еженедельно',
     iconType: 'STATS',
     width: px(24.324),
@@ -1653,10 +1653,34 @@ export const objectNewsGallery = [
   },
 ];
 export const priceMenuData = [
-  {id:1,title:'Рыбалка',subTitle:['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],iconType:TypesIcon.BIGFISH,iconWidth:px(51),iconHeight:px(23),viewBox:'0 0 51 23'},
-  {id:2,title:'Отдых',subTitle:['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],iconType:TypesIcon.HOTELKEY,iconWidth:px(18),iconHeight:px(43),viewBox: '0 0 18 43'},
-  {id:3,title:'Услуги',subTitle: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],iconType:TypesIcon.BOAT,iconWidth:px(53),iconHeight:px(43),viewBox:'0 0 53 43'}
-]
+  {
+    id: 1,
+    title: 'Рыбалка',
+    subTitle: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
+    iconType: TypesIcon.BIGFISH,
+    iconWidth: px(51),
+    iconHeight: px(23),
+    viewBox: '0 0 51 23',
+  },
+  {
+    id: 2,
+    title: 'Отдых',
+    subTitle: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ,САУНА', '...'],
+    iconType: TypesIcon.HOTELKEY,
+    iconWidth: px(18),
+    iconHeight: px(43),
+    viewBox: '0 0 18 43',
+  },
+  {
+    id: 3,
+    title: 'Услуги',
+    subTitle: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
+    iconType: TypesIcon.BOAT,
+    iconWidth: px(53),
+    iconHeight: px(43),
+    viewBox: '0 0 53 43',
+  },
+];
 
 export const menuObjectFiltersData = [
   {
@@ -1700,3 +1724,17 @@ export const objectShemaPage = [
     objectKey: 'title',
   },
 ];
+
+export const styledSchema = {
+  id: 7,
+  title: '  Карты. Схемы',
+  width: 320,
+  height: 304,
+  cropWidth: 141,
+  cropHeight: 216,
+  borderRadius: 0,
+  types: 'RESIZE',
+  widthIcon: 70,
+  heightIcon: 70,
+  viewBox: '0 0 70 70',
+};
