@@ -1,14 +1,17 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 
 import { priceMenuData } from '../constants/Component';
+import { priceModalSectors } from '../constants/Component/price-modal';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
+import { DatePicker } from './date-picker';
 import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
 import { PeriodDatepicker } from './period-datepicker';
+import { Sector } from './sector';
 import { StateContext } from './state-provider';
 import { TarifCard } from './tarif-card';
 
@@ -21,18 +24,11 @@ export const ModalPrice = ({
   dropdownTitle,
   onClick,
   buttonTitle,
-  time,
-  datePickerArray,
-  startDate,
-  endTime,
-  endDate,
-  openPicker,
-
-  showPicker,
-  setShowPicker,
   pickerId,
+  pickerDate,
 }) => {
   const { dragControls } = useContext(StateContext);
+
   return (
     <div style={{ paddingBottom: px(80) }}>
       <div
@@ -154,37 +150,58 @@ export const ModalPrice = ({
           ))}
         </div>
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
+
+        <p
+          style={{ fontSize: px(32), lineHeight: px(43), paddingTop: px(20) }}
+          className="font-light"
+        >
+          A
+        </p>
         <div
           style={{
-            marginTop: px(20),
+            gap: px(10),
+            paddingTop: px(10),
+            paddingBottom: px(20),
           }}
+          className="flex flex-wrap"
         >
-          <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-            A
-          </p>
-          <div
-            style={{
-              marginTop: px(10),
-              marginBottom: px(20),
-              gap: px(10),
-            }}
-            className="flex flex-wrap"
-          />
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-              Тарифы
-            </p>
-            <p
-              style={{ fontSize: px(15), lineHeight: px(20) }}
-              className="font-normal text-[#0A84FE]"
-            >
-              показать
-            </p>
-          </div>
+          {priceModalSectors?.map(item => (
+            <Sector
+              key={item?.id}
+              sectorNumber={item?.sectorNumber}
+              discount={item?.discount}
+              type={item?.type}
+              price={item?.price}
+            />
+          ))}
         </div>
+        <div
+          style={{
+            gap: px(10),
+          }}
+          className="flex flex-wrap"
+        />
+        <div className="flex items-center justify-between">
+          <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
+            Тарифы
+          </p>
+          <p
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="font-normal text-[#0A84FE]"
+          >
+            показать
+          </p>
+        </div>
+
         <p>Выберите периоды. Установите цены и условия:</p>
-        <div>
-          <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ"  />
+        <div
+          style={{
+            paddingBottom: px(20),
+            paddingTop: px(20),
+          }}
+          className="flex justify-center"
+        >
+          <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
         </div>
         <div
           className="flex flex-col"
@@ -200,7 +217,7 @@ export const ModalPrice = ({
               Указать время работы
             </p>
           </div>
-          <PeriodDatepicker
+          {/* <PeriodDatepicker
             time={time}
             datePickerArray={datePickerArray}
             startDate={startDate}
@@ -213,7 +230,112 @@ export const ModalPrice = ({
             id={pickerId}
             paddingBottom={13}
             onlyTime
-          />
+          /> */}
+        </div>
+        <div
+          style={{
+            gap: px(20),
+          }}
+          className="flex flex-col"
+        >
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className="font-normal"
+          >
+            Тариф для 1-го гостя
+          </p>
+
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Стоимость аренды
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              2500
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Стоимость залога
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              20%
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Наценка на выходные
+            </p>
+            <p
+              style={{
+                fontSize: px(10),
+                lineHeight: px(26),
+              }}
+            >
+              20%
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Штраф за поздний выезд (1 час)
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              700
+            </p>
+          </div>
         </div>
         {buttonTitle && (
           <div
