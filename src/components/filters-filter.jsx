@@ -19,8 +19,10 @@ export const FiltersFilter = ({
   scrollIndex,
   setScrollIndex,
   id,
-  capacityCount,
-  setShowCapacity,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
   const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
     useContext(StateContext);
@@ -114,8 +116,10 @@ export const FiltersFilter = ({
                 filter={item}
                 setIsShowFilters={setIsShowFilters}
                 filtersObject
-                capacityCount={capacityCount}
-                setShowCapacity={setShowCapacity}
+                show={show}
+                setShow={setShow}
+                date={date}
+                setDataPickerId={setDataPickerId}
               />
             ))}
           </div>

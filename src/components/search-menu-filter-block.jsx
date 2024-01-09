@@ -16,8 +16,10 @@ export const SearchMenuFilterBlock = ({
   filtersObject,
   scrollIndex,
   setScrollIndex,
-  capacityCount,
-  setShowCapacity,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
@@ -196,8 +198,10 @@ export const SearchMenuFilterBlock = ({
                 toggleOption={() => toggleOption(filter?.value, option?.value, filter?.title)}
                 save={save}
                 setSave={setSave}
-                capacityCount={capacityCount}
-                setShowCapacity={setShowCapacity}
+                show={show}
+                setShow={setShow}
+                date={date}
+                setDataPickerId={setDataPickerId}
               />
             ))}
           </div>

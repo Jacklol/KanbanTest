@@ -5,6 +5,7 @@ import {
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
+  freeZoneCountData,
   menuObjectFiltersData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
@@ -17,6 +18,7 @@ import { PropageteFilter } from './propagete-filter';
 import { StateContext } from './state-provider';
 
 export const Filter = ({ setShowFilters }) => {
+  const sleepingPlaceCountData = freeZoneCountData;
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
@@ -24,9 +26,17 @@ export const Filter = ({ setShowFilters }) => {
   const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
     useContext(StateContext);
   const [show, setShow] = useState(false);
+  // Array from baraban
+
   const [date, setDate] = useState({
     capacity: {
-      capacity: '1',
+      capacity: '0',
+    },
+    freeZone: {
+      freeZone: '0',
+    },
+    sleepingPlace: {
+      sleepingPlace: '0',
     },
   });
   const [dataPickerId, setDataPickerId] = useState(0);
@@ -67,6 +77,18 @@ export const Filter = ({ setShowFilters }) => {
         capacity: value,
       });
     }
+    if (dataPickerId === 1) {
+      setDate({
+        ...date,
+        freeZone: value,
+      });
+    }
+    if (dataPickerId === 2) {
+      setDate({
+        ...date,
+        sleepingPlace: value,
+      });
+    }
   };
 
   const dataPickersFilters = [
@@ -74,6 +96,16 @@ export const Filter = ({ setShowFilters }) => {
       title: 'Вместимость',
       data: capacityCountData,
       pickerValue: date?.capacity,
+    },
+    {
+      title: 'FREE ZONE',
+      data: freeZoneCountData,
+      pickerValue: date?.freeZone,
+    },
+    {
+      title: 'Спальное место',
+      data: sleepingPlaceCountData,
+      pickerValue: date?.sleepingPlace,
     },
   ];
 
@@ -119,7 +151,7 @@ export const Filter = ({ setShowFilters }) => {
             Задать номер
           </p> */}
           <p
-            className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
+            className="font-normal text-[#0A84FE]"
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
             {sectorValue}
