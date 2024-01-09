@@ -2,53 +2,137 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import { ModalPrice, RoundedButton, SectorModal } from '../../components';
+import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
-import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
+import {
+  checkoutTimeLimitData,
+  periodEndData,
+  periodStartData,
+  priceData,
+  weekendExtraChargeData,
+} from '../../constants/Component/date-picker';
 import { sectorModal } from '../../constants/Component/sector-modal';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
-import { getMonth } from '../../constants/Function';
 
 export const SelectionPage = () => {
   const dispatch = useDispatch();
   const date = new Date();
   const hour = date?.getHours();
-  const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
   const [openModals, setOpenModals] = useState([]); // состояние для хранения открытых модальных окон
+  console.log(openModals);
   const { isOpen: price, openModal: openPrice, closeModal: closePrice } = useModal();
-  const { isOpen: isOpenModal2, openModal: openModal2, closeModal: closeModal2 } = useModal();
+  const {
+    isOpen: dram,
+    openModal: openDram,
+    closeModal: closeDram,
+    setIsOpen: setDram,
+  } = useModal();
   const { isOpen: isOpenModal3, openModal: openModal3, closeModal: closeModal3 } = useModal();
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
   const [showPicker, setShowPicker] = useState(false);
-  const [pickerId, setPickerId] = useState(1);
-  const [time, setTime] = useState({
-    hour: `${hour}:00` || '1',
+  const [pickerId, setPickerId] = useState(2);
+  const [selectedItems, setSelectedItems] = useState([]);
+  const [selectedOption, setSelectedOption] = useState('day');
+
+  const [pickerDate, setPickerDate] = useState({
+    periodStart: '07:00',
+    periodEnd: '09:00',
+    //    три параметра для цены
+    firstNumber: '25',
+    secondNumber: '0',
+    thirdNumber: '0',
+    weekendExtraCharge: '20%',
+
+    checkoutPenalty: '700',
+    checkoutTimeLimit: '2',
+
+    cost: 2555,
+    objectCheckoutPenalty: '0',
+    objectCheckoutTimeLimit: 0,
   });
 
-  const [startDate, setStartDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
-  });
+  const drumData = [
+    {
+      pickerId: 0,
+      title: 'Начало периода',
+      data: periodStartData,
+      pickerValue: pickerDate,
+    },
+    {
+      pickerId: 1,
+      title: 'Конец периода',
+      data: periodEndData,
+      pickerValue: pickerDate,
+    },
+    {
+      pickerId: 2,
+      title: 'Стоимость аренды',
+      data: priceData,
+      pickerValue: pickerDate,
+    },
+    {
+      pickerId: 3,
+      title: 'Наценка на выходные',
+      data: weekendExtraChargeData,
+      pickerValue: pickerDate,
+    },
+    {
+      pickerId: 4,
+      title: 'Штраф за поздний выезд (1 час)',
+      data: weekendExtraChargeData,
+      pickerValue: pickerDate,
+    },
+    {
+      pickerId: 5,
+      title: 'Предельное время позднего выезда',
+      data: checkoutTimeLimitData,
+    },
+  ];
 
-  const [endTime, setEndTime] = useState({
-    hour: `${hour}:00` || '1',
-  });
+  const onchangeValue = value => {
+    console.log(value, 'value222');
 
-  const [endDate, setEndDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023  ',
-  });
+    if (pickerId === 0) {
+      setPickerDate({
+        ...pickerDate,
+        periodStart: value?.periodStart,
+      });
+    } else if (pickerId === 1) {
+      setPickerDate({
+        ...pickerDate,
+        periodEnd: value?.periodEnd,
+      });
+    } else if (pickerId === 2) {
+      setPickerDate({
+        ...pickerDate,
+        firstNumber: value?.firstNumber,
+        secondNumber: value?.secondNumber,
+        thirdNumber: value?.thirdNumber,
+      });
+    } else if (pickerId === 3) {
+      setPickerDate({
+        ...pickerDate,
+        weekendExtraCharge: value?.weekendExtraCharge,
+      });
+    } else if (pickerId === 4) {
+      setPickerDate({
+        ...pickerDate,
+        checkoutPenalty: value?.checkoutPenalty,
+      });
+    } else if (pickerId === 5) {
+      setPickerDate({
+        ...pickerDate,
+        checkoutTimeLimit: value?.checkoutTimeLimit,
+      });
+    }
+  };
 
   const checkPrice = index => {
     const updatedState = {};
@@ -71,14 +155,12 @@ export const SelectionPage = () => {
     setOpenModals([modalIndex]);
   };
 
-  const [show] = useState(true);
   const [showSort, setShowSort] = useState(false);
-  const [selectedItems, setSelectedItems] = useState([]);
 
   const handleCloseSort = () => {
     setShowSort(false);
   };
-  const [selectedOption, setSelectedOption] = useState('default');
+
 
   const handleOptionChange = event => setSelectedOption(event.target.value);
 
@@ -92,7 +174,7 @@ export const SelectionPage = () => {
 
   const openPicker = value => {
     setPickerId(value);
-    setShowPicker(true);
+    setDram(true);
   };
 
   const handleSelectedAll = () => {
@@ -100,57 +182,27 @@ export const SelectionPage = () => {
     setSelectedItems(allId);
   };
 
-  const datePickerArray = [
-    {
-      singleItem: true,
-      title: 'Время',
-      data: timeDate,
-      pickerValue: time,
-      setPickerValue: setTime,
-      date: undefined,
-    },
-    {
-      singleItem: false,
-      title: 'Календарь. Период',
-      data: {
-        ...selectionsDate,
-        day: selectionsDate?.day?.slice(
-          0,
-          1 + getDaysInMonth(startDate?.year, getMonth(startDate?.month)),
-        ),
-      },
-      pickerValue: startDate,
-      setPickerValue: setStartDate,
-      date: undefined,
-    },
-    {
-      singleItem: true,
-      title: 'Время',
-      data: timeDate,
-      pickerValue: endTime,
-      setPickerValue: setEndTime,
-    },
-    {
-      singleItem: false,
-      title: 'Календарь. Период',
-      data: {
-        ...selectionsDate,
-        day: selectionsDate?.day?.slice(
-          0,
-          1 + getDaysInMonth(endDate?.year, getMonth(endDate?.month)),
-        ),
-      },
-      pickerValue: endDate,
-      setPickerValue: setEndDate,
-    },
-  ];
-
   useEffect(() => {
     dispatch(getSectors({ id: 1 }));
   }, []);
 
   return (
     <div>
+      <DatePicker
+        singleItem
+        title={drumData?.[pickerId]?.title}
+        show={dram}
+        setShow={setDram}
+        data={drumData?.[pickerId]?.data}
+        setPickerValue={onchangeValue}
+        // pickerValue={{
+        //   firstNumber: pickerDate?.firstNumber,
+        //   secondNumber: pickerDate?.secondNumber,
+        //   thirdNumber: pickerDate?.thirdNumber,
+        // }}
+        pickerValue={pickerDate}
+        buttonTitle="Применить"
+      />
       <Modal isOpen={price} onClose={closePrice}>
         <ModalPrice
           header="Цена. Скидка. Акции"
@@ -160,15 +212,13 @@ export const SelectionPage = () => {
           checkCard={checkCard}
           isChecked={isChecked}
           buttonTitle="Применить"
-          time={time}
-          datePickerArray={datePickerArray}
-          startDate={startDate}
-          endTime={endTime}
-          endDate={endDate}
           openPicker={openPicker}
           showPicker={showPicker}
           setShowPicker={setShowPicker}
           pickerId={pickerId}
+          pickerDate={pickerDate}
+          selectedOption={selectedOption}
+          handleOptionChange={handleOptionChange}
         />
       </Modal>
 

@@ -35,5 +35,5 @@ export const useModal = () => {
   const openModal = () => setIsOpen(true);
   const closeModal = () => setIsOpen(false);
 
-  return { isOpen, openModal, closeModal };
+  return { isOpen, openModal, closeModal, setIsOpen };
 };
