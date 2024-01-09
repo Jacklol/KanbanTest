@@ -21,15 +21,22 @@ import FiltersFilterService from './filters-filter-servise';
 import { useDispatch } from 'react-redux';
 import { sectionPost } from './../actions/section';
 
-
-export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptionsObjectFilters,selectedObjectFiltersRest, setSelectedObjectFiltersRest,selectedObjectFiltersService, setSelectedObjectFiltersService}) => {
+export const Filter = ({
+  modalType,
+  selectedOptionsObjectFilters,
+  setSelectedOptionsObjectFilters,
+  selectedObjectFiltersRest,
+  setSelectedObjectFiltersRest,
+  selectedObjectFiltersService,
+  setSelectedObjectFiltersService,
+}) => {
   const [showModal, setSowModal] = useState(false);
-  const [save,setSave]=useState(false)
+  const [save, setSave] = useState(false);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const [isShowAllFilters, setIsShowAllFilters] = useState(0);
   const { scrollRef } = useContext(StateContext);
-  const dispatch = useDispatch()
-  const [saveRest,setSaveRest]=useState(false)
+  const dispatch = useDispatch();
+  const [saveRest, setSaveRest] = useState(false);
   const [scrollIndexRest, setScrollIndexRest] = useState([1]);
 
   const [scrollIndexService, setScrollIndexService] = useState([1]);
@@ -40,23 +47,16 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
   const [capacityCount, setCapacityCount] = useState(0);
   const [dataPickerId, setDataPickerId] = useState(0);
 
- 
-
-  const [oneSelectedOption,setOneSelectedOption]= useState({
-    1:[],
-    5:[],
-  })
-  const [oneSelectedOptionRest,setOneSelectedOptionRest]= useState({
-    1:[],
-    5:[],
-    8:[]
-  })
-  const [filterRadiobutton, setFilterRadiobutton] = useState([])
-
-
-  
-
- 
+  const [oneSelectedOption, setOneSelectedOption] = useState({
+    1: [],
+    5: [],
+  });
+  const [oneSelectedOptionRest, setOneSelectedOptionRest] = useState({
+    1: [],
+    5: [],
+    8: [],
+  });
+  const [filterRadiobutton, setFilterRadiobutton] = useState([]);
 
   useEffect(() => {
     if (isShowAllFilters !== 0) {
@@ -96,10 +96,6 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
     }
   };
 
-  
-
-  
-
   // useEffect(() => {
   //   dispatch(sectionPost({ data: 12 }));
   // }, []);
@@ -116,7 +112,7 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
       <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
         Создайте Условия и Описание
       </p>
-      {modalType===1 && (
+      {modalType === 1 && (
         <div
           className="flex-column flex "
           style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
@@ -133,53 +129,68 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
             </p>
           </div>
           <div className="flex flex-row items-center">
-          <p
-            className="font-normal "
-            style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
-          >
-            Номер
-          </p>
-          {/* <p
+            <p
+              className="font-normal "
+              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+            >
+              Номер
+            </p>
+            {/* <p
             className="font-normal text-[#FF0A0A]"
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
             Задать номер
           </p> */}
-          <p
-            className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-          >
-            {sectorValue}
-          </p>
+            <p
+              className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
+              style={{ fontSize: px(15), lineHeight: px(20) }}
+            >
+              {sectorValue}
+            </p>
+          </div>
         </div>
-      </div>
       )}
 
       <div style={{ paddingBottom: px(20) }}>
-        {modalType===2 ? (
-          <FiltersFilterRest selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} scrollIndex={scrollIndexRest} setScrollIndex={setScrollIndexRest} save={saveRest}
-                             setSave={setSaveRest} oneSelectedOptionRest={oneSelectedOptionRest} setOneSelectedOptionRest={setOneSelectedOptionRest} />
-        ) : (modalType===3?
-          (<FiltersFilterService scrollIndex={scrollIndexService} setScrollIndex={setScrollIndexService} save={saveRest}
-                                setSave={setSaveRest} selectedObjectFiltersService={selectedObjectFiltersService} setSelectedObjectFiltersService={setSelectedObjectFiltersService} />):
-          (menuObjectFiltersData.map(item => (
+        {modalType === 2 ? (
+          <FiltersFilterRest
+            selectedObjectFiltersRest={selectedObjectFiltersRest}
+            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+            scrollIndex={scrollIndexRest}
+            setScrollIndex={setScrollIndexRest}
+            save={saveRest}
+            setSave={setSaveRest}
+            oneSelectedOptionRest={oneSelectedOptionRest}
+            setOneSelectedOptionRest={setOneSelectedOptionRest}
+          />
+        ) : modalType === 3 ? (
+          <FiltersFilterService
+            scrollIndex={scrollIndexService}
+            setScrollIndex={setScrollIndexService}
+            save={saveRest}
+            setSave={setSaveRest}
+            selectedObjectFiltersService={selectedObjectFiltersService}
+            setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+          />
+        ) : (
+          menuObjectFiltersData.map(item => (
             <FiltersFilter
               id={item.id}
               isShowAllFilters={isShowAllFilters}
               setIsShowAllFilters={setIsShowAllFilters}
               save={save}
-          setSave={setSave}
+              setSave={setSave}
               scrollIndex={scrollIndex}
               setScrollIndex={setScrollIndex}
               item={item}
               selectedOptionsObjectFilters={selectedOptionsObjectFilters}
-          setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               oneSelectedOption={oneSelectedOption}
-          setOneSelectedOption={setOneSelectedOption}
+              setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
-          setFilterRadiobutton={setFilterRadiobutton}
-          capacityCount={capacityCount}
-            setShowCapacity={setShowCapacity}
+              setFilterRadiobutton={setFilterRadiobutton}
+              capacityCount={capacityCount}
+              setShowCapacity={setShowCapacity}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -189,10 +200,9 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
               }
             />
           ))
-        ))
-        }
+        )}
       </div>
-      {modalType===1 && (
+      {modalType === 1 && (
         <>
           <CreateSimilarFilters />
           <PropageteFilter />
@@ -206,7 +216,7 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={modalType ===1?scrollToBlock:()=>setSaveRest(true) }
+          onClick={modalType === 1 ? scrollToBlock : () => setSaveRest(true)}
         >
           Сохранить
         </Button>

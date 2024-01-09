@@ -27,7 +27,7 @@ export const SearchMenuFilterBlockItem = ({
                 color:option.withoutCheckbox && 'black'
             }}>{option.label}</h5>
           {option.withoutCheckbox && <p className='text-[#0A84FE] font-normal absolute' style={{right:px(79), fontSize:px(20),lineHeight:px(26)}}>4</p>}
-            {option.withNumber && <p className='text-[#0A84FE] font-normal absolute' style={{right:px(79), fontSize:px(20),lineHeight:px(26)}}>26</p>}
+            {option.withNumber && <p className='text-[#0A84FE] font-normal absolute' style={{right:px(79), fontSize:px(20),lineHeight:px(26)}}>27</p>}
           {!option.withoutCheckbox && <Checkbox
             className='search-menu-filter-block-checkbox'
             checked={isSelected}
