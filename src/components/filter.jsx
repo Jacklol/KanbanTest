@@ -20,11 +20,15 @@ export const Filter = ({ setShowFilters }) => {
   const { save, setSave } = useContext(StateContext);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
-  const [sectorValue, setSectorValue] = useState('задать номер');
+  const [sectorValue, setSectorValue] = useState('0');
   const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
     useContext(StateContext);
-  const [showCapacity, setShowCapacity] = useState(false);
-  const [capacityCount, setCapacityCount] = useState(0);
+  const [show, setShow] = useState(false);
+  const [date, setDate] = useState({
+    capacity: {
+      capacity: '1',
+    },
+  });
   const [dataPickerId, setDataPickerId] = useState(0);
 
   const scrollToBlock = () => {
@@ -54,6 +58,24 @@ export const Filter = ({ setShowFilters }) => {
       setIsShowAllFilters(1);
     }
   };
+
+  const onChangeValue = value => {
+    console.log(value, 'value222');
+    if (dataPickerId === 0) {
+      setDate({
+        ...date,
+        capacity: value,
+      });
+    }
+  };
+
+  const dataPickersFilters = [
+    {
+      title: 'Вместимость',
+      data: capacityCountData,
+      pickerValue: date?.capacity,
+    },
+  ];
 
   return (
     <>
@@ -97,9 +119,7 @@ export const Filter = ({ setShowFilters }) => {
             Задать номер
           </p> */}
           <p
-            className={`font-normal ${
-              sectorValue === 'задать номер' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'
-            }`}
+            className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
             {sectorValue}
@@ -118,8 +138,10 @@ export const Filter = ({ setShowFilters }) => {
             arr={
               item.id === 1 ? filterPlaceData : item.id === 2 ? filterObjectData : fishingFilterData
             }
-            capacityCount={capacityCount}
-            setShowCapacity={setShowCapacity}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
           />
         ))}
       </div>
@@ -151,12 +173,12 @@ export const Filter = ({ setShowFilters }) => {
       </div>
       <DatePicker
         singleItem
-        title="Вместимость"
-        setShow={setShowCapacity}
-        show={showCapacity}
-        data={capacityCountData}
-        setPickerValue={setCapacityCount}
-        pickerValue={capacityCount}
+        title={dataPickersFilters?.[dataPickerId]?.title}
+        show={show}
+        setShow={setShow}
+        data={dataPickersFilters?.[dataPickerId]?.data}
+        setPickerValue={onChangeValue}
+        pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
       />
     </>
