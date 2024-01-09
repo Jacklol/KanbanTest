@@ -24,7 +24,7 @@ export const DatePicker = ({
   onClick,
   changeDocumentType,
   setDataPickerId,
-  disabled,
+  isIndex,
 }) => {
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
@@ -62,6 +62,7 @@ export const DatePicker = ({
       onClose={() => {
         setShow(false);
       }}
+      isIndex={isIndex}
     >
       {title && (
         <p

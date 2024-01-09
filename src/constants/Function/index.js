@@ -124,3 +124,5 @@ export const toISO8601 = (data, hour) => {
   );
   return date.toISOString();
 };
+
+export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
