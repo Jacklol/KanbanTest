@@ -39,6 +39,7 @@ export const SelectionPage = () => {
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(2);
   const [selectedItems, setSelectedItems] = useState([]);
+  const [selectedOption, setSelectedOption] = useState('day');
 
   const [pickerDate, setPickerDate] = useState({
     periodStart: '07:00',
@@ -159,7 +160,7 @@ export const SelectionPage = () => {
   const handleCloseSort = () => {
     setShowSort(false);
   };
-  const [selectedOption, setSelectedOption] = useState('default');
+
 
   const handleOptionChange = event => setSelectedOption(event.target.value);
 
@@ -216,6 +217,8 @@ export const SelectionPage = () => {
           setShowPicker={setShowPicker}
           pickerId={pickerId}
           pickerDate={pickerDate}
+          selectedOption={selectedOption}
+          handleOptionChange={handleOptionChange}
         />
       </Modal>
 

@@ -15,3 +15,30 @@ export const priceModalSectors = [
     sectorNumber: 2,
   },
 ];
+
+export const tarifCardValues = [
+  {
+    id: 0,
+    value: 'day',
+    price: '0',
+    time: '00:00',
+    endTime: '0:00',
+    typeTime: 'СУТКИ',
+  },
+  {
+    id: 1,
+    value: 'night',
+    price: '0',
+    time: '00:00',
+    endTime: '00:00',
+    typeTime: 'НОЧЬ',
+  },
+  {
+    id: 2,
+    value: 'hour',
+    price: '0',
+    time: '00:00',
+    endTime: '00:00',
+    typeTime: 'ЧАС',
+  },
+];

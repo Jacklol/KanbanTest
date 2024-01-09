@@ -12,6 +12,7 @@ import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../consta
 import { getProfile } from '../../actions/profile';
 import { StateContext } from '../../components/state-provider';
 import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
+import { addLeadingZeros } from '../../constants/Function';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -64,6 +65,8 @@ export const UserProfile = () => {
       : enableBodyScroll(document.querySelector('body'));
   }, [show,showSearch]);
 
+  const zeroId = addLeadingZeros(profile?.id);
+  console.log(zeroId, '222');
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -99,7 +102,7 @@ export const UserProfile = () => {
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${profile?.id}`}</h1>
+          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
 
         <div
