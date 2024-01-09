@@ -1,5 +1,6 @@
 import React from 'react';
 import { px } from '../constants/Px';
+import Button from './button';
 
 export const PropageteFilter = () => {
   return (
@@ -56,8 +57,32 @@ export const PropageteFilter = () => {
             <hr className="opacity-30" style={{ width: px(34) }} />
           </div>
         </div>
-      </div>
 
+      </div>
+      <div style={{ marginTop: px(20), marginBottom: px(20) }}>
+      <div style={{ marginBottom: px(20) }} className="flex flex-row items-center justify-between">
+        <Button
+          fontSize={20}
+          lineHeight={26}
+          height={60}
+          borderRadius={0}
+          color="#000"
+          bgColor="#fff"
+        >
+          Очистить
+        </Button>
+        <Button
+          style={{ width: px(141) }}
+          fontSize={20}
+          lineHeight={26}
+          height={60}
+          borderRadius={0}
+          color="#fff"
+        >
+          Применить
+        </Button>
+      </div>
+      </div>
     </>
   );
 };

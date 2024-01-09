@@ -219,6 +219,7 @@ export const DatePicker = ({
             height={60}
             borderRadius={0}
             onClick={handleClick}
+            disabled={disabled}
           >
             Применить
           </Button>
