@@ -22,7 +22,7 @@ export const SettingProfileInfo = ({
     console.log(key, value, '23322332323');
     setValues(prevInputs => ({
       ...prevInputs,
-      [key]: key === 'surname' && value?.slice(0, 15),
+      [key]: value,
     }));
   };
   return (

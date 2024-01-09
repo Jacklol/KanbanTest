@@ -36,7 +36,7 @@ export const SelectionPage = () => {
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
-  const [showPicker, setShowPicker] = useState(false);
+  const [showPicker, setShowPicker] = useState(true);
   const [pickerId, setPickerId] = useState(2);
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedOption, setSelectedOption] = useState('day');
@@ -161,7 +161,6 @@ export const SelectionPage = () => {
     setShowSort(false);
   };
 
-
   const handleOptionChange = event => setSelectedOption(event.target.value);
 
   const handleComponentClick = id => {
@@ -202,7 +201,9 @@ export const SelectionPage = () => {
         // }}
         pickerValue={pickerDate}
         buttonTitle="Применить"
+        isIndex
       />
+
       <Modal isOpen={price} onClose={closePrice}>
         <ModalPrice
           header="Цена. Скидка. Акции"
