@@ -28,6 +28,8 @@ export const FiltersFilter = ({
   setOneSelectedOption,
   filterRadiobutton,
   setFilterRadiobutton,
+  capacityCount,
+  setShowCapacity,
 }) => {
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
@@ -44,6 +46,14 @@ export const FiltersFilter = ({
     dispatch(getEvent({ id: 12 }));
   }, []);
   const { scrollRef } = useContext(StateContext);
+
+  // useEffect(() => {
+  //   if (scrollIndex.length === 0) {
+  //     if (save && scrollRef.current) {
+  //       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
+  //     }
+  //   }
+  // }, [save]);
 
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
@@ -120,6 +130,8 @@ export const FiltersFilter = ({
                 setOneSelectedOption={setOneSelectedOption}
                 filterRadiobutton={filterRadiobutton}
                 setFilterRadiobutton={setFilterRadiobutton}
+                capacityCount={capacityCount}
+                setShowCapacity={setShowCapacity}
               />
             ))}
           </div>

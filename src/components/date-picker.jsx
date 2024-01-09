@@ -24,6 +24,7 @@ export const DatePicker = ({
   onClick,
   changeDocumentType,
   setDataPickerId,
+  disabled,
 }) => {
   const { dragControls } = useContext(StateContext);
   let modifierData = isDate ? getData(pickerValue) : data;
@@ -40,20 +41,19 @@ export const DatePicker = ({
 
   const handleClick = () => {
     if (isDatePeriod) {
-      id === 1&&saveEmptyFile(type);
+      id === 1 && saveEmptyFile(type);
       onClick(pickerValue, true);
 
-      id===1&&setShow(false);
+      id === 1 && setShow(false);
     } else if (isDocumentType && pickerValue?.statistic === 'Выбрать период') {
       setType(pickerValue?.documentType);
-      setDataPickerId((prev) => prev + 1);
+      setDataPickerId(prev => prev + 1);
     } else if (isDocumentType) {
       saveEmptyFile(pickerValue?.documentType);
       setShow(false);
     } else {
       setShow(false);
     }
-
   };
 
   return (
@@ -71,15 +71,15 @@ export const DatePicker = ({
             marginTop: px(2),
             marginBottom: px(12),
           }}
-          onPointerDown={(e) => {
+          onPointerDown={e => {
             dragControls.start(e);
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           {title}
         </p>
       )}
-      <hr className='opacity-30 text-[black]' />
+      <hr className="text-[black] opacity-30" />
       <div
         style={{
           padding: `${px(35)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -107,7 +107,7 @@ export const DatePicker = ({
                 key={name}
                 name={name}
               >
-                {modifierData?.[name].map((option) => (
+                {modifierData?.[name].map(option => (
                   <Picker.Item
                     key={option}
                     value={option}
@@ -147,18 +147,18 @@ export const DatePicker = ({
               gap: px(10),
               marginTop: px(13),
             }}
-            className='flex'
+            className="flex"
           >
-            {['TXT (1C)', 'EXCEL', 'PDF'].map((item) => (
+            {['TXT (1C)', 'EXCEL', 'PDF'].map(item => (
               <div
                 style={{
                   height: px(40),
                   fontSize: px(20),
                   lineHeight: px(26),
                 }}
-                className={`flex border-solid border-[1px] ${
+                className={`flex border-[1px] border-solid ${
                   item === pickerValue?.documentType ? 'border-[#0A84FE]' : 'border-black'
-                } border-opacity-30 w-full items-center justify-center font-normal`}
+                } w-full items-center justify-center border-opacity-30 font-normal`}
                 onClick={() => {
                   changeDocumentType(item);
                 }}
@@ -176,7 +176,7 @@ export const DatePicker = ({
               gap: px(10),
               marginTop: px(13),
             }}
-            className='flex'
+            className="flex"
           >
             {Array?.from({ length: 2 }, (_, index) => (
               <div
@@ -185,9 +185,9 @@ export const DatePicker = ({
                   fontSize: px(20),
                   lineHeight: px(26),
                 }}
-                className={`flex border-solid border-[1px] ${
+                className={`flex border-[1px] border-solid ${
                   id === index ? 'border-[#0A84FE]' : 'border-black'
-                } border-opacity-30 w-full items-center justify-center font-normal`}
+                } w-full items-center justify-center border-opacity-30 font-normal`}
                 onClick={() => {
                   onClick(pickerValue);
                 }}
@@ -198,12 +198,14 @@ export const DatePicker = ({
                       +pickerValue?.day < 10 ? '0' + pickerValue?.day : pickerValue?.day
                     } ${pickerValue?.month?.substring(0, 3)?.toLowerCase()} ${pickerValue?.year}`
                   : index === 0
-                  ? `${
-                      +date?.start?.day < 10 ? '0' + date?.start?.day : date?.start?.day
-                    } ${date?.start?.month?.substring(0, 3)?.toLowerCase()} ${date?.start?.year}`
-                  : `${
-                      +date?.end?.day < 10 ? date?.end?.day && '0' + date?.end?.day : date?.end?.day
-                    } ${date?.end?.month?.substring(0, 3)?.toLowerCase()} ${date?.end?.year}`}
+                    ? `${
+                        +date?.start?.day < 10 ? '0' + date?.start?.day : date?.start?.day
+                      } ${date?.start?.month?.substring(0, 3)?.toLowerCase()} ${date?.start?.year}`
+                    : `${
+                        +date?.end?.day < 10
+                          ? date?.end?.day && '0' + date?.end?.day
+                          : date?.end?.day
+                      } ${date?.end?.month?.substring(0, 3)?.toLowerCase()} ${date?.end?.year}`}
               </div>
             ))}
           </div>
@@ -211,11 +213,12 @@ export const DatePicker = ({
 
         {buttonTitle && (
           <Button
-            className='border-solid border-[#dddddd] border-[1px] w-full'
+            className="w-full border-[1px] border-solid border-[#dddddd]"
             marginTop={isDatePeriod || isDocumentType ? 10 : 63}
             height={60}
             borderRadius={0}
             onClick={handleClick}
+            disabled={disabled}
           >
             Применить
           </Button>

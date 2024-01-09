@@ -1,14 +1,17 @@
 import React, { useContext, useEffect, useState } from 'react';
 
 import {
+  capacityCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
   menuObjectFiltersData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import AvatarFilter from './avatar-filter';
 import Button from './button';
 import CreateSimilarFilters from './create-similar-filters';
+import DatePicker from './date-picker';
 import FiltersFilter from './filters-filter';
 import FiltersFilterRest from './filters-filter-rest';
 import { Modal } from './Modal/modal';
@@ -31,7 +34,11 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
 
   const [scrollIndexService, setScrollIndexService] = useState([1]);
 
+  const [sectorValue, setSectorValue] = useState('0');
 
+  const [showCapacity, setShowCapacity] = useState(false);
+  const [capacityCount, setCapacityCount] = useState(0);
+  const [dataPickerId, setDataPickerId] = useState(0);
 
  
 
@@ -99,14 +106,9 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
 
   return (
     <>
-      <div
-        className="m-auto rounded-[15%] border-[1px] border-solid border-[black]"
-        style={{
-          width: px(90),
-          height: px(90),
-          marginTop: px(20),
-          marginBottom: px(20),
-        }}
+      <AvatarFilter
+        sectorValue={sectorValue}
+        selectedOptionsObjectFilters={selectedOptionsObjectFilters}
       />
       <p className="font-light" style={{ fontSize: px(32), lineHeight: px(43) }}>
         Фильтр
@@ -131,20 +133,26 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
             </p>
           </div>
           <div className="flex flex-row items-center">
-            <p
-              className="font-normal "
-              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
-            >
-              Номер
-            </p>
-            <p
-              className="font-normal text-[#FF0A0A]"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
-            >
-              Задать номер
-            </p>
-          </div>
+          <p
+            className="font-normal "
+            style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+          >
+            Номер
+          </p>
+          {/* <p
+            className="font-normal text-[#FF0A0A]"
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+          >
+            Задать номер
+          </p> */}
+          <p
+            className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+          >
+            {sectorValue}
+          </p>
         </div>
+      </div>
       )}
 
       <div style={{ paddingBottom: px(20) }}>
@@ -170,6 +178,8 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
           setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
           setFilterRadiobutton={setFilterRadiobutton}
+          capacityCount={capacityCount}
+            setShowCapacity={setShowCapacity}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -220,6 +230,16 @@ export const Filter = ({modalType,selectedOptionsObjectFilters, setSelectedOptio
           }}
         />
       )}
+      <DatePicker
+        singleItem
+        title="Вместимость"
+        setShow={setShowCapacity}
+        show={showCapacity}
+        data={capacityCountData}
+        setPickerValue={setCapacityCount}
+        pickerValue={capacityCount}
+        buttonTitle="Применить"
+      />
     </>
   );
 };
