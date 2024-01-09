@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 import landRover from '../../assets/images/land-rover-card.png';
 import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../Px';
@@ -143,7 +144,6 @@ export const notificationPageLinks = [
   {
     id: 3,
     title: 'Статистика',
-    // eslint-disable-next-line sonarjs/no-duplicate-string
     subTitle: 'Еженедельно',
     iconType: 'STATS',
     width: px(24.324),
@@ -1918,4 +1918,17 @@ export const textareaFiltersStyles = {
 
 export const capacityCountData = {
   capacity: [1, 2, 3, 4],
+
+export const styledSchema = {
+  id: 7,
+  title: '  Карты. Схемы',
+  width: 320,
+  height: 304,
+  cropWidth: 141,
+  cropHeight: 216,
+  borderRadius: 0,
+  types: 'RESIZE',
+  widthIcon: 70,
+  heightIcon: 70,
+  viewBox: '0 0 70 70',
 };

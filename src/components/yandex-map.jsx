@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Map, Placemark, YMaps } from 'react-yandex-maps';
-import { Card, RoundedButton } from '.';
-import { px } from '../constants/Px';
-import { ReturnButton } from './return-button';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
+
 import { locationEvent } from '../actions/event';
-import { useDispatch, useSelector } from 'react-redux';
-import { cardsSelector } from '../selectors/event';
-import { getFavourites, addFavourites, deleteFavourites } from '../actions/favourites';
+import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
+import { px } from '../constants/Px';
 import { authSelector } from '../selectors/auth';
+import { cardsSelector } from '../selectors/event';
 import { favouritesSelector } from '../selectors/favourites';
+import { TypesIcon } from '../types/TypesIcon';
+import { Card } from './card';
+import { Icon } from './Icon';
+import { ReturnButton } from './return-button';
+import { RoundedButton } from './rounded-button';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -29,11 +31,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
 
   window.addEventListener('resize', resizeHandler);
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       window.removeEventListener('resize', resizeHandler);
-    };
-  }, [window.screen.height]);
+    },
+    [window.screen.height],
+  );
 
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
@@ -51,17 +54,18 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   };
 
   const handleNavigateLogin = () => {
-    if (!auth) navigate('/login');
-    else {
-      if (favouritesCards?.some((item) => item?.eventId === selectedCard?.id))
+    if (auth) {
+      if (favouritesCards?.some(item => item?.eventId === selectedCard?.id))
         dispatch(deleteFavourites({ id: selectedCard?.id }));
       else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard?.id }));
+    } else {
+      navigate('/login');
     }
   };
 
   return (
-    <div className='map-container'>
-      <div className='return-button-fixed' onClick={handleClose}>
+    <div className="map-container">
+      <div className="return-button-fixed" onClick={handleClose}>
         <ReturnButton />
       </div>
       <div
@@ -74,7 +78,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           justifyContent: 'center',
         }}
       >
-        <YMaps version={'2.1.79'}>
+        <YMaps version="2.1.79">
           <Map
             {...props}
             defaultState={{
@@ -82,7 +86,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               zoom: 5,
             }}
             modules={['geoObject.addon.hint']}
-            className={`w-full h-full ${className || ''}`}
+            className={`h-full w-full ${className || ''}`}
             onClick={() => {
               setSelectedCard(null);
             }}
@@ -96,16 +100,16 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 properties={{
                   hintContent: name,
                 }}
-                onClick={() => setSelectedCard(cards?.find((c) => c?.id === id))}
+                onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
               />
             ))}
           </Map>
         </YMaps>
         {selectedCard && (
-          <div className='fixed   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform flex'>
+          <div className="fixed   left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 transform">
             <div>
               <RoundedButton
-                bgColor='#FF0A0A'
+                bgColor="#FF0A0A"
                 style={{
                   zIndex: '100000000',
                   position: 'absolute',
@@ -119,10 +123,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               >
                 <Icon
                   type={TypesIcon.CLOSE}
-                  fill={'#fff'}
+                  fill="#fff"
                   width={px(17)}
                   height={px(17)}
-                  viewBox={'0 0 17 17'}
+                  viewBox="0 0 17 17"
                 />
               </RoundedButton>
               <Card
@@ -132,7 +136,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 addressTitle={selectedCard?.region}
                 address={selectedCard?.address}
                 image={selectedCard?.image}
-                className='w-full'
+                className="w-full"
                 outlined
                 setShowPopup={SetShowPopup}
               />
@@ -143,7 +147,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   marginTop: px(16),
                 }}
                 bgColor={
-                  favouritesCards?.some((item) => item?.eventId === selectedCard?.id)
+                  favouritesCards?.some(item => item?.eventId === selectedCard?.id)
                     ? '#39CA1C'
                     : 'white'
                 }
@@ -151,10 +155,15 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 onClick={handleNavigateLogin}
               >
                 <Icon
+                  fill={
+                    favouritesCards?.some(item => item?.eventId === selectedCard?.id)
+                      ? 'white'
+                      : '#0a84fe'
+                  }
                   type={TypesIcon.STAR}
                   width={px(27.5)}
                   height={px(26.233)}
-                  viewBox={'0 0 27.5 26.233'}
+                  viewBox="0 0 27.5 26.233"
                 />
               </RoundedButton>
             </div>

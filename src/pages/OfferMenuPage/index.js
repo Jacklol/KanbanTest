@@ -1,35 +1,76 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+/* eslint-disable sonarjs/no-duplicate-string */
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { RoundedButton } from '../../components';
-import { DraggableModal } from '../../components/draggable-modal';
+import { getLocations } from '../../actions/location/thunks';
+import {
+  AccessSettings,
+  Button,
+  Checkbox,
+  DropdownList,
+  FishingMenu,
+  LocationCreator,
+  RoundedButton,
+  SectorModal,
+} from '../../components';
 import { Icon } from '../../components/Icon';
-import { StyledInput } from '../../components/styled-input';
+import { Modal, useModal } from '../../components/portals';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
+import { locationsSelector } from '../../selectors/location';
+import { allowGroupSelector } from '../../selectors/allow-group';
 import { TypesIcon } from '../../types/TypesIcon';
+import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 
-const data = [{ id: 1, title: 'Бобровый пруд' }];
+const sectorModal = [
+  {
+    id: 100,
+    price: '12470',
+    type: TypesIcon.SECTOR,
+    sectorNumber: 1,
+    discount: 40,
+  },
+  {
+    id: 101,
+    price: '12470',
+    type: TypesIcon.SECTOR,
+    sectorNumber: 2,
+  },
+  {
+    id: 102,
+    price: '10650',
+    type: TypesIcon.BUILDING,
+    sectorNumber: 3,
+  },
+];
 
 export const OfferMenuPage = () => {
+  const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
+  const { isOpen: access, openModal: openAccess, closeModal: closeAccess } = useModal();
   const navigate = useNavigate();
   const [isLocked, setIsLocked] = useState(false);
-  const [showCreateLocation, setShowCreateLocation] = useState(false);
   const auth = useSelector(authSelector);
-  const [locationTitle, setLocationTitle] = useState('');
+  const dispatch = useDispatch();
+  const locations = useSelector(locationsSelector);
+  const allowGroup = useSelector(allowGroupSelector);
 
-  const changeLocationTitle = e => {
-    setLocationTitle(e.target.value);
-  };
+  const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
+  const {
+    isOpen: fishingMenu,
+    openModal: openFishingMenu,
+    closeModal: closeFishingMenu,
+  } = useModal();
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleKeyPress = e => {
-    if (e.key === 'Enter') {
-      // передача новой локации и получение всех локаций
-      data.push({ id: 2, title: locationTitle });
-      setLocationTitle('');
+  const [selectedItems, setSelectedItems] = useState([]);
+  console.log(allowGroup);
+  const handleComponentClick = id => {
+    if (selectedItems.includes(id)) {
+      setSelectedItems(selectedItems.filter(item => item !== id));
+    } else {
+      setSelectedItems([...selectedItems, id]);
     }
-    // setLocationTitle(e.target.value);
   };
 
   const handleNavigateBack = () => {
@@ -41,8 +82,16 @@ export const OfferMenuPage = () => {
   };
 
   useEffect(() => {
+    dispatch(getLocations({ id: 17 }));
+  }, []);
+
+  useEffect(() => {
     if (!auth) navigate('/login');
   }, []);
+
+  useEffect(() => {
+    dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
+  }, [activeIndex, locations]);
 
   return (
     <>
@@ -164,7 +213,8 @@ export const OfferMenuPage = () => {
         >
           <Icon
             onClick={() => {
-              setShowCreateLocation(true);
+              // ssetShowCreateLocation(true);
+              openLocation();
             }}
             type={TypesIcon.ADDPLUS}
             viewBox="0 0 26.95 26.95"
@@ -194,7 +244,10 @@ export const OfferMenuPage = () => {
           style={{ top: px(346), left: px(169), zIndex: 6 }}
         >
           <Icon
-            onClick={() => {}}
+            onClick={() => {
+              // временно
+              openAccess();
+            }}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
             width={px(24.703)}
@@ -217,92 +270,414 @@ export const OfferMenuPage = () => {
           />
         </RoundedButton>
       </section>
-      {showCreateLocation && (
-        <DraggableModal
-          setShowAdPopup={setShowCreateLocation}
-          toggleLockClass={toggleLockClass}
-          show={showCreateLocation}
-          onClose={() => {
-            setShowCreateLocation(false);
-          }}
-        >
-          <div>
-            <p
-              className="mb-[20px] text-center"
+
+      <Modal isOpen={location} onClose={closeLocation}>
+        <LocationCreator
+          openFishingMenu={openFishingMenu}
+          setActiveIndex={setActiveIndex}
+          closeLocation={closeLocation}
+        />
+      </Modal>
+
+      <Modal isOpen={fishingMenu} onClose={closeFishingMenu}>
+        <FishingMenu
+          objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+          index={activeIndex}
+        />
+      </Modal>
+
+      <Modal isOpen={access} onClose={closeAccess}>
+        <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+          <p
+            className="mb-[20px] text-center"
+            style={{
+              paddingTop: px(5),
+              marginBottom: px(22),
+            }}
+          >
+            Допуск. Условия
+          </p>
+          <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
+            <div
               style={{
-                paddingTop: px(5),
-                marginBottom: px(30),
+                width: px(90),
+                height: px(222),
+                border: '1px solid black',
+                borderRadius: px(15),
+                backgroundColor: '#082341',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
               }}
             >
-              Предложения
-            </p>
-            <div className="container">
-              <p
+              <div
                 style={{
-                  fontSize: px(32),
-                  lineHeight: px(43),
+                  paddingRight: px(19.9),
+                  paddingLeft: px(19.9),
+                  height: px(43),
+                  marginBottom: px(12),
                 }}
               >
-                Создать локацию
+                <Icon
+                  type={TypesIcon.BIGFISH}
+                  viewBox="0 0 50.226 22.966"
+                  width={px(50.226)}
+                  height={px(22.966)}
+                />
+              </div>
+              <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>МОСТИК</p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                НАВЕС
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ДОМИК
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                FREE ZONE
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ...
               </p>
               <p
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
-                  marginBottom: px(48),
+                  color: 'white',
+                  marginTop: px(10),
+                  marginBottom: px(10),
                 }}
               >
-                Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
+                РЫБАЛКА
               </p>
-              <div style={{ marginBottom: px(10) }}>
-                <StyledInput
-                  value={locationTitle}
-                  title="Название места"
-                  placeholder="ХХХХХХХХ"
-                  onChange={e => changeLocationTitle(e)}
-                  onKeyDown={e => handleKeyPress(e)}
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={true} onChange={() => {}} />
+              </div>
+            </div>
+
+            <div
+              style={{
+                width: px(90),
+                height: px(222),
+                border: '1px solid black',
+                borderRadius: px(15),
+                backgroundColor: '#082341',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
+              }}
+            >
+              <div
+                style={{
+                  paddingRight: px(36),
+                  paddingLeft: px(36),
+                  height: px(43),
+                  marginBottom: px(12),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.RELAX}
+                  viewBox="0 0 17.987 42.916"
+                  width={px(17.987)}
+                  height={px(42.916)}
                 />
               </div>
-              {data?.map(item => (
-                <button
-                  className="location-button"
-                  key={item.id}
-                  type="button"
-                  // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
-                  style={{
-                    width: px(290),
-                    height: px(60),
-                    paddingLeft: px(18),
-                    marginBottom: px(10),
-                    fontSize: px(20),
-                    fontWeight: 400,
-                    textAlign: 'left',
-                  }}
-                >
-                  {item.title}
-                </button>
-              ))}
-
-              <button
-                type="button"
-                // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
+              <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ОТЕЛЬ</p>
+              <p
                 style={{
-                  width: px(290),
-                  height: px(60),
-                  paddingLeft: px(18),
-                  marginBottom: px(10),
-                  border: '1px solid rgba(0, 0, 0, 0.3)',
-                  fontSize: px(20),
-                  fontWeight: 400,
-                  textAlign: 'left',
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
                 }}
               >
-                Общая территория
-              </button>
+                КОТТЕДЖ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                БЕСЕДКА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                БАНЯ, САУНА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ...
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: 'white',
+                  marginTop: px(10),
+                  marginBottom: px(10),
+                }}
+              >
+                ОТДЫХ
+              </p>
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={false} onChange={() => {}} />
+              </div>
+            </div>
+
+            <div
+              style={{
+                width: px(90),
+                height: px(222),
+                border: '1px solid black',
+                borderRadius: px(15),
+                backgroundColor: '#082341',
+                paddingTop: px(20),
+                paddingBottom: px(10),
+                textAlign: 'center',
+              }}
+            >
+              <div
+                style={{
+                  paddingRight: px(16.5),
+                  paddingLeft: px(21.1),
+                  height: px(43),
+                  marginBottom: px(12),
+                }}
+              >
+                <Icon
+                  type={TypesIcon.BOAT}
+                  viewBox="0 0 52.429 42.517"
+                  width={px(52.429)}
+                  height={px(42.517)}
+                />
+              </div>
+              <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ЛОДКА</p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                СНАСТИ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ПРИКОРМКА
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ОБОРУДОВАНИЕ
+              </p>
+              <p
+                style={{
+                  fontSize: px(10),
+                  lineHeight: px(14),
+                  color: 'white',
+                  marginTop: px(-1),
+                }}
+              >
+                ...
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: 'white',
+                  marginTop: px(10),
+                  marginBottom: px(10),
+                }}
+              >
+                УСЛУГИ
+              </p>
+              <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+                <Checkbox checked={false} onChange={() => {}} />
+              </div>
             </div>
           </div>
-        </DraggableModal>
-      )}
+
+          <div className="container" style={{ marginBottom: px(20) }}>
+            <div
+              style={{
+                width: px(90),
+                height: px(90),
+                border: '1px solid black',
+                borderRadius: px(15),
+                paddingTop: px(15),
+                paddingBottom: px(15),
+                paddingLeft: px(12),
+                paddingRight: px(12),
+              }}
+            >
+              <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4) }}>
+                <Icon
+                  type={TypesIcon.ACCESS}
+                  viewBox="0 0 24.703 26.238"
+                  width={px(24.703)}
+                  height={px(26.238)}
+                  fill="#000000"
+                />
+              </div>
+              <p
+                style={{
+                  opacity: 0.5,
+                  textAlign: 'center',
+                  fontSize: px(20),
+                  lineHeight: px(27),
+                }}
+              >
+                Допуск
+              </p>
+            </div>
+          </div>
+
+          <div className="container">
+            <DropdownList
+              objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+              index={activeIndex}
+              setActiveIndex={setActiveIndex}
+            />
+          </div>
+
+          {/* <AccessSettings /> */}
+          {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.sections?.filter((it => it.sectionGroupId === item.id))} />)}
+          <div className="container">
+            <Button
+              marginTop={0}
+              borderRadius={0}
+              height={60}
+              className="w-full"
+              onClick={() => {
+                openChoise();
+              }}
+            >
+              Создать новую группу
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal noDraggable isOpen={choise} onClose={closeChoise}>
+        <div className="absolute left-0 top-0 z-50 bg-white w-full">
+          <SectorModal
+            subTitle="Выбор"
+            alternativeTitle="Рыбалка"
+            dropdownTitle="Выберите сектор"
+            selectedItems={selectedItems}
+            data={locations && locations[activeIndex]?.sections}
+            handleComponentClick={handleComponentClick}
+            buttonTitle="Применить"
+            onClick={() => {
+              /* closeOtherModals(0); */
+              /* openChoise(); */
+              dispatch(
+                createGroup({ locationId: locations[activeIndex].id, sectionIds: selectedItems }),
+              );
+              closeChoise();
+            }}
+          />
+
+          <div className="bottom_overlay-buttons">
+            <div
+              style={{
+                gap: px(10),
+              }}
+              className="flex"
+            >
+              <RoundedButton bgShadow>
+                <Icon
+                  type={TypesIcon.GROUP}
+                  viewBox="0 0 30.783 30.783"
+                  width={px(30.783)}
+                  height={px(30.783)}
+                />
+              </RoundedButton>
+              {selectedItems?.length ? (
+                <RoundedButton bgShadow>
+                  <Icon
+                    /* onClick={() => {
+                      setShow(false);
+                      setShowSort(true);
+                    }} */
+                    type={TypesIcon.REMOVEALPHABET}
+                    viewBox="0 0 26 41"
+                    width={px(26)}
+                    height={px(41)}
+                  />
+                </RoundedButton>
+              ) : (
+                <RoundedButton bgShadow>
+                  <Icon
+                    /* onClick={() => {
+                      setShow(false);
+                      setShowSort(true);
+                    }} */
+                    type={TypesIcon.ALPHABET}
+                    viewBox="0 0 8.939 40.957"
+                    width={px(8.939)}
+                    height={px(40.957)}
+                  />
+                </RoundedButton>
+              )}
+            </div>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 };

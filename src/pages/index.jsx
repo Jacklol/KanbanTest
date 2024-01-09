@@ -30,7 +30,6 @@ import { FavouritesPage } from './FavouritesPage';
 import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
 import { FinanceMainPage } from './FinanceMainPage';
-import { FinancePage } from './FinancePage';
 import { History } from './History';
 import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
@@ -61,6 +60,7 @@ import { RootRouter } from './RootRouter';
 import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { SchemaPage } from './SchemaPage';
 import { SectorPage } from './SectorPage';
+import { SelectionPage } from './SelectionPage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -99,14 +99,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.finance}
-        element={
-          <RootRouter>
-            <FinancePage />
           </RootRouter>
         }
       />
@@ -343,13 +335,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.test}
-        element={
-
-            <Test />
-        }
-      />
+      <Route path={routes.test} element={<Test />} />
       <Route
         path={routes.cardTypes}
         element={
@@ -501,8 +487,25 @@ export const Router = () => (
         }
       />
 
+      <Route
+        path={routes.sector}
+        element={
+          <RootRouter>
+            <SectorPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.selection}
+        element={
+          <RootRouter>
+            <SelectionPage />
+          </RootRouter>
+        }
+      />
+
       <Route path={routes.filter} element={<FilterPage />} />
-      <Route path={routes.sector} element={<SectorPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />

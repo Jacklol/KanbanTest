@@ -8,12 +8,12 @@ import {
   menuObjectFiltersData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import AvatarFilter from './avatar-filter';
-import Button from './button';
-import CreateSimilarFilters from './create-similar-filters';
-import DatePicker from './date-picker';
-import FiltersFilter from './filters-filter';
-import PropageteFilter from './propagete-filter';
+import { AvatarFilter } from './avatar-filter';
+import { Button } from './button';
+import { CreateSimilarFilters } from './create-similar-filters';
+import { DatePicker } from './date-picker';
+import { FiltersFilter } from './filters-filter';
+import { PropageteFilter } from './propagete-filter';
 import { StateContext } from './state-provider';
 
 export const Filter = ({ setShowFilters }) => {
