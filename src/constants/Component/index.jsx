@@ -1727,7 +1727,7 @@ export const objectShemaPage = [
 export const filterPlaceData = [
   {
     id: 1,
-    title: 'Берег',
+    title: 'Место',
     type: 'checkbox',
     options: [
       { id: 1, label: 'FREE ZONE', value: 'free', withNumber: true },
@@ -1803,7 +1803,7 @@ export const filterObjectData = [
       { id: 1, label: 'С проживанием', value: 'accommodation' },
       { id: 2, label: 'Отдых с детьми', value: 'children' },
       { id: 3, label: 'С домашними животными', value: 'pets' },
-      { id: 4, label: 'Электричество', value: 'electricity' },
+      { id: 4, label: 'Электричество', value: 'electricityInObject' },
       { id: 5, label: 'Кондиционер', value: 'conditioner' },
       { id: 6, label: 'Отопление', value: 'heating' },
       { id: 7, label: 'Спальное место', value: 'bed', withNumber: true },
@@ -1812,11 +1812,11 @@ export const filterObjectData = [
       { id: 10, label: 'Телевизор', value: 'tv' },
       { id: 11, label: 'Электрическая плита', value: 'plate' },
       { id: 12, label: 'Чайник', value: 'kettle' },
-      { id: 13, label: 'Туалет', value: 'toilet' },
+      { id: 13, label: 'Туалет', value: 'toiletInObject' },
       { id: 14, label: 'Водопровод', value: 'water' },
       { id: 15, label: 'Душ', value: 'shower' },
-      { id: 16, label: 'Wi-Fi', value: 'wifi' },
-      { id: 17, label: 'Видеонаблюдение', value: 'video' },
+      { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
+      { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
       { id: 18, label: 'Охрана', value: 'guard' },
       { id: 19, label: 'Уборка мусора', value: 'cleaning' },
     ],
@@ -1826,14 +1826,14 @@ export const filterObjectData = [
 
 export const fishingFilterData = [
   {
-    id: 8,
+    id: 7,
     title: 'Рыбалка',
     type: '',
     options: [
       { id: 1, label: 'Спортивная', value: 'sport' },
       { id: 2, label: 'Любительская', value: 'love' },
     ],
-    value: 8,
+    value: 7,
   },
   {
     id: 9,
@@ -2023,6 +2023,159 @@ export const freeZoneCountData = {
     '99',
   ],
 };
+export const filterObjectRestData = [
+  {
+    id: 1,
+    title: 'Объект',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Отель', value: 'hotel', withNumber: true },
+      { id: 2, label: 'Коттедж', value: 'cottage' },
+      { id: 3, label: 'Домик', value: 'littleHouse' },
+      { id: 4, label: 'Беседка', value: 'alcovObject' },
+      { id: 5, label: 'Сафари - тент,лодж,...', value: 'safariTent' },
+      { id: 6, label: 'Баня,сауна,...', value: 'bath' },
+    ],
+    value: 1,
+  },
+];
+
+export const filterObjectLandscapeData = [
+  {
+    id: 4,
+    title: 'Ландшафт',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Поле, равнина', value: 'fieldObject' },
+      { id: 2, label: 'Редкие деревья', value: 'treeObject' },
+      { id: 3, label: 'Лесопосадка', value: 'treesObject' },
+      { id: 4, label: 'Лес', value: 'forestObject' },
+      { id: 5, label: 'Газон', value: 'lawnObject' },
+      { id: 6, label: 'Возвышенность', value: 'hillObject' },
+      { id: 7, label: 'Низменность', value: 'lowlandObject' },
+    ],
+    value: 4,
+  },
+  {
+    id: 5,
+    title: 'Тип объекта',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Открытый', value: 'openedObject' },
+      { id: 2, label: 'Закрытый', value: 'closedObject' },
+      { id: 3, label: 'Вместимость', value: 'capacityObject', withoutCheckbox: true },
+    ],
+    value: 5,
+  },
+  {
+    id: 6,
+    title: 'Удобства в объекте',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'С проживанием', value: 'accommodationObject' },
+      { id: 2, label: 'Отдых с детьми', value: 'childrenObject' },
+      { id: 3, label: 'С домашними животными', value: 'petsObject' },
+      { id: 4, label: 'Электричество', value: 'electricityObject' },
+      { id: 5, label: 'Кондиционер', value: 'conditionerObject' },
+      { id: 6, label: 'Отопление', value: 'heatingObject' },
+      { id: 7, label: 'Спальное место', value: 'bedObject', withNumber: true },
+      { id: 8, label: 'Мебель (минимум)', value: 'furnitureObject' },
+      { id: 9, label: 'Постельное белье', value: 'bedSheetsObject' },
+      { id: 10, label: 'Телевизор', value: 'tvObject' },
+      { id: 11, label: 'Электрическая плита', value: 'plateObject' },
+      { id: 12, label: 'Чайник', value: 'kettleObject' },
+      { id: 13, label: 'Туалет', value: 'toiletObject' },
+      { id: 14, label: 'Водопровод', value: 'waterObject' },
+      { id: 15, label: 'Душ', value: 'showerObject' },
+      { id: 16, label: 'Wi-Fi', value: 'wifiObject' },
+      { id: 17, label: 'Видеонаблюдение', value: 'videoObject' },
+      { id: 18, label: 'Охрана', value: 'guardObject' },
+      { id: 19, label: 'Уборка мусора', value: 'cleaningObject' },
+    ],
+    value: 6,
+  },
+];
+
+export const filterObjectBathData = [
+  {
+    id: 7,
+    title: 'Ландшафт',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Поле, равнина', value: 'fieldObjectBath' },
+      { id: 2, label: 'Редкие деревья', value: 'treeObjectBath' },
+      { id: 3, label: 'Лесопосадка', value: 'treesObjectBath' },
+      { id: 4, label: 'Лес', value: 'forestObjectBath' },
+      { id: 5, label: 'Газон', value: 'lawnObjectBath' },
+      { id: 6, label: 'Возвышенность', value: 'hillObjectBath' },
+      { id: 7, label: 'Низменность', value: 'lowlandObjectBath' },
+    ],
+    value: 7,
+  },
+  {
+    id: 8,
+    title: 'Дисциплина',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Русская', value: 'russian' },
+      { id: 2, label: 'Финская', value: 'fin' },
+      { id: 3, label: 'Турецкая ', value: 'turkey' },
+      { id: 5, label: 'Японская', value: 'japen' },
+      { id: 6, label: 'Фитосауна', value: 'fito' },
+      { id: 7, label: 'Римская', value: 'rome' },
+      { id: 8, label: 'Вместимость', value: 'capacityBath', withoutCheckbox: true },
+    ],
+    value: 8,
+  },
+
+  {
+    id: 9,
+    title: 'Аквазона',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Бассейн', value: 'pool' },
+      { id: 2, label: 'Водопад', value: 'waterFall' },
+      { id: 3, label: 'Выход к реке,озеру,...', value: 'toRiver' },
+      { id: 4, label: 'Гейзер', value: 'geizer' },
+      { id: 5, label: 'Гидромассаж', value: 'hydroMassage' },
+      { id: 6, label: 'Горка', value: 'gorka' },
+      { id: 7, label: 'Джакузи', value: 'jacusi' },
+      { id: 8, label: 'Душ', value: 'showerAqua' },
+      { id: 9, label: 'Купель', value: 'cupel' },
+      { id: 10, label: 'Ледяной бассейн', value: 'icePool' },
+      { id: 11, label: 'Сауна с морской водой', value: 'seaSpa' },
+      { id: 12, label: 'Теплый бассейн', value: 'wormPool' },
+      { id: 13, label: 'Ушат', value: 'ushat' },
+      { id: 14, label: 'Чан', value: 'chan' },
+    ],
+    value: 9,
+  },
+  {
+    id: 10,
+    title: 'Для отдыха',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Ароматы для парной', value: 'aroma' },
+      { id: 2, label: 'Аудио-видео аппаратура', value: 'audioVideo' },
+      { id: 3, label: 'Банные принадлежности', value: 'bathAccessories' },
+      { id: 4, label: 'Бар', value: 'bar' },
+      { id: 5, label: 'Бесплатный Wi-Fi', value: 'freeWiFi' },
+      { id: 6, label: 'Веники', value: 'dust' },
+      { id: 7, label: 'Камин', value: 'hearth' },
+      { id: 8, label: 'Кондиционер', value: 'conditionerForRest' },
+      { id: 9, label: 'Летняя веранда', value: 'summerHouse' },
+      { id: 10, label: 'Мангал', value: 'grill' },
+      { id: 11, label: 'Парковка', value: 'parkingForRest' },
+      { id: 12, label: 'Со своей едой', value: 'yourFood' },
+      { id: 13, label: 'Солярий', value: 'sunroom' },
+      { id: 14, label: 'Бильярд', value: 'billiards' },
+      { id: 15, label: 'Теннис', value: 'tennis' },
+      { id: 16, label: 'Услуги банщика', value: 'rubber' },
+      { id: 17, label: 'Настольные игры', value: 'boardgame' },
+    ],
+    value: 10,
+  },
+];
 
 export const styledSchema = {
   id: 7,
@@ -2037,3 +2190,17 @@ export const styledSchema = {
   heightIcon: 70,
   viewBox: '0 0 70 70',
 };
+
+export const filterObjectService = [
+  {
+    id: 1,
+    title: 'Услуги',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Лодка', value: 'boatService' },
+      { id: 2, label: 'Снасти', value: 'snastiService' },
+      { id: 3, label: 'Прикормка', value: 'foodService' },
+    ],
+    value: 1,
+  },
+];

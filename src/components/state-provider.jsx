@@ -10,25 +10,18 @@ export const StateProvider = ({ children }) => {
     svgUrl: 'FLAGRUSSIAN',
     iconUrl: '/russia.png',
   });
-  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],
-    2: [],
-    3: [],
-    4: [],
-    5: [],
-    6: [],
-    7: [],
-    8: [],
-    9: [],
-    10:[],
-    11:[],
-    12:[],
-    13:['']
-  });
-  const [save,setSave]=useState(false)
+
+
+
+
+
+
+
+
   const [selectedOptions, setSelectedOptions] = useState([]);
   const scrollRef = useRef(null);
-  const [oneSelectedOption,setOneSelectedOption]= useState([])
-  const [isShowAllFilters, setIsShowAllFilters] = useState(0);
+
+
   const [selectedOptionsTitle, setSelectedOptionsTitle] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const dragControls = useDragControls();
@@ -81,12 +74,7 @@ export const StateProvider = ({ children }) => {
         handleShow,
         show,
         handleClose,
-        selectedOptionsObjectFilters,
-        setSelectedOptionsObjectFilters,
-        oneSelectedOption,setOneSelectedOption,
-        save,setSave,
-        isShowAllFilters, setIsShowAllFilters,
-        scrollRef
+        scrollRef,
 
 
       }}

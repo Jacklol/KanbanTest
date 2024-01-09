@@ -9,7 +9,6 @@ import { Icon } from './Icon';
 export const PriceMenu = () => {
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
-console.log(isCheckedPrice);
   const checkPrice = index => {
     const updatedState = {};
 

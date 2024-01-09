@@ -66,6 +66,7 @@ export const UserProfile = () => {
   }, [show, showSearch]);
 
   const zeroId = addLeadingZeros(profile?.id);
+  const number = profile?.name.length + profile?.surname.length;
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -100,12 +101,10 @@ export const UserProfile = () => {
             />
           )}
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
-          {profile?.surname && profile?.surname?.length <= 15 && (
-            <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }} className="line-clamp-1">
-              {profile?.surname}
-            </h1>
-          )}
+          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
+            {number <= 15 ? `${profile?.name} ${profile.surname}` : profile?.name}
+          </h1>
+
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
 

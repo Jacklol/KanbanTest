@@ -318,6 +318,12 @@ const sprite = {
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
+  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
+  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
+  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
+  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
+  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
+  [TypesIcon.HOUSEAVATAR]: houseAvatar,
 };
 
 export const Icon = props => {

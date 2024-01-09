@@ -1,46 +1,53 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getEvent } from '../actions/event';
+import { textareaFiltersStyles } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
 import Button from './button';
 import { Icon } from './Icon';
 import ObjectDescriptionTextarea from './object-description-textarea';
-import { SearchMenuFilterBlock } from './search-menu-filter-block';
+import { SearchMenuFilterBlockFiltersFishing } from './search-menu-filter-block-filters-fishing';
 import { StateContext } from './state-provider';
-import StyledGallery from './styled-gallery';
 import StyledGalleryFilters from './styled-gallery-filters';
-import { textareaFiltersStyles } from '../constants/Component';
 
-export const FiltersFilter = ({
+export const FiltersFilterFishing = ({
   item,
   arr,
   scrollIndex,
   setScrollIndex,
   id,
+  setIsShowAllFilters,
+  isShowAllFilters,
+  setSave,
+  save,
+  setSelectedOptionsObjectFilters,
+  selectedOptionsObjectFilters,
+  oneSelectedOption,
+  setOneSelectedOption,
+  filterRadiobutton,
+  setFilterRadiobutton,
   show,
   setShow,
   date,
   setDataPickerId,
 }) => {
-  const { setSelectedOptionsObjectFilters, selectedOptionsObjectFilters } =
-    useContext(StateContext);
-
-  const [isShowFilters, setIsShowFilters] = useState(false);
-
+  console.log('FiltersFilterFishing', date);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);
   const [addSlideMap, setAddSlideMap] = useState(false);
   const dispatch = useDispatch();
+
+  const [isShowFilters, setIsShowFilters] = useState(false);
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
+
   const data = useSelector(eventObjectSelector);
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
-
   const { scrollRef } = useContext(StateContext);
 
   // useEffect(() => {
@@ -56,10 +63,9 @@ export const FiltersFilter = ({
   };
   const handleInputChange = (key, value) => {
     const text = capitalizeFirstLetter(value);
-    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 13: [text] });
+    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
   };
 
-  const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
   return (
     <div>
       <div
@@ -83,7 +89,11 @@ export const FiltersFilter = ({
                 viewBox={item.viewBox}
               />
             </div>
-            <p className="font-normal " style={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p
+              ref={Math.min(...scrollIndex) === 8 ? scrollRef : null}
+              className="font-normal "
+              style={{ fontSize: px(20), lineHeight: px(26) }}
+            >
               {item.title}
             </p>
           </div>
@@ -107,14 +117,22 @@ export const FiltersFilter = ({
             }}
           >
             {arr.map(item => (
-              <SearchMenuFilterBlock
+              <SearchMenuFilterBlockFiltersFishing
                 setScrollIndex={setScrollIndex}
                 scrollIndex={scrollIndex}
                 selectedOptionsTitle={selectedOptionsTitle}
                 setSelectedOptionsTitle={setSelectedOptionsTitle}
+                selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+                setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
                 key={item?.value}
                 filter={item}
                 setIsShowFilters={setIsShowFilters}
+                save={save}
+                setSave={setSave}
+                oneSelectedOption={oneSelectedOption}
+                setOneSelectedOption={setOneSelectedOption}
+                filterRadiobutton={filterRadiobutton}
+                setFilterRadiobutton={setFilterRadiobutton}
                 filtersObject
                 show={show}
                 setShow={setShow}
@@ -162,22 +180,23 @@ export const FiltersFilter = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={
-                selectedOptionsObjectFilters[13][0] === '' || !selectedOptionsObjectFilters[13]
-                  ? scrollRef
-                  : null
-              }
+              ref={Math.min(...scrollIndex) === 7 ? scrollRef : null}
             >
               <p
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+                style={{
+                  color: Math.min(...scrollIndex) === 7 && 'red',
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingBottom: px(15),
+                }}
               >
                 Описание объекта
               </p>
 
               <ObjectDescriptionTextarea
                 objectStyles={textareaFiltersStyles}
-                value={selectedOptionsObjectFilters[13]}
+                value={selectedOptionsObjectFilters[7]}
                 setValue={handleInputChange}
               />
               <div className="flex flex-row items-center justify-between">
@@ -189,7 +208,7 @@ export const FiltersFilter = ({
                   color="#000"
                   bgColor="#fff"
                   onClick={() =>
-                    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, [12]: [''] })
+                    setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [''] })
                   }
                 >
                   Очистить
@@ -215,4 +234,4 @@ export const FiltersFilter = ({
   );
 };
 
-export default FiltersFilter;
+export default FiltersFilterFishing;

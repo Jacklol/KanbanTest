@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -7,8 +7,15 @@ import { Filter } from './filter';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
-export const FishingMenu = ({ objectDropdownList, index }) => {
+
+export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOptionsObjectFilters, setSelectedOptionsObjectFilters,selectedObjectFiltersRest, setSelectedObjectFiltersRest,selectedObjectFiltersService, setSelectedObjectFiltersService}) => {
   const [showFilters, setShowFilters] = useState(false);
+
+  
+
+  
+
+ 
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -21,7 +28,7 @@ export const FishingMenu = ({ objectDropdownList, index }) => {
             paddingBottom: px(12),
           }}
         >
-          Рыбалка
+         {modalType===1?'Рыбалка':(modalType===2?'Отдых':'Услуги')} 
         </p>
         <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
           <div
@@ -31,7 +38,7 @@ export const FishingMenu = ({ objectDropdownList, index }) => {
           >
             <DropdownList objectDropdownList={objectDropdownList} index={index} />
           </div>
-          {showFilters && <Filter setShowFilters={setShowFilters} />}
+          {showFilters && <Filter setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersService={selectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} setShowFilters={setShowFilters} />}
         </div>
       </div>
       {!showFilters && (
@@ -52,6 +59,7 @@ export const FishingMenu = ({ objectDropdownList, index }) => {
           </RoundedButton>
         </div>
       )}
+
     </div>
   );
 };
