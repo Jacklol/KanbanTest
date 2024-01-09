@@ -7,6 +7,8 @@ export const SearchMenuFilterBlockItem = ({
     option,
     isSelected,
     toggleOption,
+  save,
+  setSave
 
 }) => {
 

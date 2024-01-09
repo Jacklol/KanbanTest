@@ -1,35 +1,25 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getEvent } from '../actions/event';
+import {
+  filterObjectBathData,
+  filterObjectLandscapeData,
+  filterObjectRestData,
+  textareaFiltersStyles,
+} from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
 import Button from './button';
-import { Icon } from './Icon';
 import ObjectDescriptionTextarea from './object-description-textarea';
-import { SearchMenuFilterBlock } from './search-menu-filter-block';
+import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
 import { StateContext } from './state-provider';
 import StyledGallery from './styled-gallery';
-import StyledGalleryFilters from './styled-gallery-filters';
-import {
-  filterObjectBathData,
-  filterObjectData23, filterObjectLandscapeData,
-  filterObjectRestData,
-  fishingFilterData2,
-  textareaFiltersStyles,
-} from '../constants/Component';
-import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
 import StyledInput from './styled-input';
+import StyledGalleryFilters from './styled-gallery-filters';
 
-export const FiltersFilterRest = ({
+export const FiltersFilterRest = ({ scrollIndex, setScrollIndex,setSave,save,oneSelectedOptionRest,setOneSelectedOptionRest,selectedObjectFiltersRest, setSelectedObjectFiltersRest }) => {
 
-                                scrollIndex,
-                                setScrollIndex,
-
-                              }) => {
-
-
-  const [isShowFilters, setIsShowFilters] = useState(false);
 
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
@@ -45,48 +35,22 @@ export const FiltersFilterRest = ({
 
   const { scrollRef } = useContext(StateContext);
 
-  // useEffect(() => {
-  //   if (scrollIndex.length === 0) {
-  //     if (save && scrollRef.current) {
-  //       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
-  //     }
-  //   }
-  // }, [save]);
-
-
-
-  const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
-    1: [],
-    2: [''],
-    3: [],
-    4: [],
-    5: [],
-    6: [],
-    7:[],
-    8:[],
-    9:[],
-    10:[],
-    11:[]
-
-  });
-  console.log(selectedObjectFiltersRest,'selectedObjectFiltersRest');
+  
 
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
   };
-  const handleInputChange = ( e,title) => {
-
+  const handleInputChange = (e, title) => {
+    setSave(false)
     const text = capitalizeFirstLetter(e.target.value);
     setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, 2: [text] });
   };
 
-  const handleInputChangeTextarea = ( key,value) => {
-
+  const handleChangeTextarea = (key, value) => {
     const text = capitalizeFirstLetter(value);
     setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, 11: [text] });
   };
 
-  const { isShowAllFilters, setIsShowAllFilters } = useContext(StateContext);
   return (
     <div>
       <div
@@ -104,42 +68,38 @@ export const FiltersFilterRest = ({
             setSelectedOptionsTitle={setSelectedOptionsTitle}
             key={item?.value}
             filter={item}
-            setIsShowFilters={setIsShowFilters}
-            filtersObject
             selectedObjectFiltersRest={selectedObjectFiltersRest}
             setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+            save={save}
+          setSave={setSave}
+            oneSelectedOptionRest={oneSelectedOptionRest}
+            setOneSelectedOptionRest={setOneSelectedOptionRest}
           />
         ))}
       </div>
-      <div style={{paddingTop:px(20),paddingBottom:px(15)}}>
-<StyledInput  isBorder onChange={handleInputChange} title={'Название объекта'} placeholder={'XXXXXXXX'} value={selectedObjectFiltersRest[2]}/>
-      </div>
-      <div className='flex flex-row' style={{paddingBottom:px(40),gap:px(71)}}> <p className='font-normal' style={{fontSize:px(20),lineHeight:px(26)}}>Номер</p>
-        <p className='text-[#0A84FE]' style={{fontSize:px(20),lineHeight:px(26)}} >26</p></div>
-
-      {!selectedObjectFiltersRest[1].includes('bath')?  <div
-        className="search-menu-item-filter-items"
-        style={{
-          paddingTop: px(20),
-          paddingBottom: px(20),
-        }}
+      <div
+        ref={2 === Math.min(...scrollIndex) ? scrollRef : null}
+        style={{ paddingTop: px(20), paddingBottom: px(15) }}
       >
-        {filterObjectLandscapeData?.map(item => (
-          <SearchMenuFilterBlockFiltersRest
-            setScrollIndex={setScrollIndex}
-            scrollIndex={scrollIndex}
-            selectedOptionsTitle={selectedOptionsTitle}
-            setSelectedOptionsTitle={setSelectedOptionsTitle}
-            key={item?.value}
-            filter={item}
-            setIsShowFilters={setIsShowFilters}
-            filtersObject
-            selectedObjectFiltersRest={selectedObjectFiltersRest}
-            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-          />
-        ))}
-      </div>:
-        <div
+        <StyledInput
+          isBorder
+          onChange={handleInputChange}
+          title={'Название объекта'}
+          titleColor={save && scrollIndex.includes(2)}
+          placeholder={'XXXXXXXX'}
+          value={selectedObjectFiltersRest[2]}
+        />
+      </div>
+      <div className="flex flex-row" style={{ paddingBottom: px(40), gap: px(71) }}>
+        <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+          Номер
+        </p>
+        <p className="text-[#0A84FE]" style={{ fontSize: px(20), lineHeight: px(26) }}>
+          26
+        </p>
+      </div>
+
+      {selectedObjectFiltersRest[1].includes('bath')?  <div
           className="search-menu-item-filter-items"
           style={{
             paddingTop: px(20),
@@ -154,17 +114,40 @@ export const FiltersFilterRest = ({
               setSelectedOptionsTitle={setSelectedOptionsTitle}
               key={item?.value}
               filter={item}
-              setIsShowFilters={setIsShowFilters}
-              filtersObject
               selectedObjectFiltersRest={selectedObjectFiltersRest}
               setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+              save={save}
+              setSave={setSave}
+              oneSelectedOptionRest={oneSelectedOptionRest}
+              setOneSelectedOptionRest={setOneSelectedOptionRest}
             />
           ))}
-        </div>}
-
-
-          <>
-            <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        </div>:
+        <div
+        className="search-menu-item-filter-items"
+        style={{
+          paddingTop: px(20),
+          paddingBottom: px(20),
+        }}
+      >
+        {filterObjectLandscapeData?.map(item => (
+          <SearchMenuFilterBlockFiltersRest
+            setScrollIndex={setScrollIndex}
+            scrollIndex={scrollIndex}
+            selectedOptionsTitle={selectedOptionsTitle}
+            setSelectedOptionsTitle={setSelectedOptionsTitle}
+            key={item?.value}
+            filter={item}
+            selectedObjectFiltersRest={selectedObjectFiltersRest}
+            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+            save={save}
+            setSave={setSave}
+            oneSelectedOptionRest={oneSelectedOptionRest}
+            setOneSelectedOptionRest={setOneSelectedOptionRest}
+          />
+        ))}
+      </div>}
+      <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
               <p
                 className="font-normal opacity-50"
                 style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
@@ -200,11 +183,12 @@ export const FiltersFilterRest = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-               ref={11 === Math.min(...scrollIndex)  ? scrollRef : null}
+
             >
               <p
+                ref={11 === Math.min(...scrollIndex)  ? scrollRef : null}
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+                style={{ color: (save && scrollIndex.includes(11)) && 'red', fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
               >
                 Описание объекта
               </p>
@@ -212,7 +196,7 @@ export const FiltersFilterRest = ({
               <ObjectDescriptionTextarea
                 objectStyles={textareaFiltersStyles}
                 value={selectedObjectFiltersRest[11]}
-                setValue={handleInputChangeTextarea}
+                setValue={handleChangeTextarea}
               />
               <div className="flex flex-row items-center justify-between">
                 <Button
@@ -238,7 +222,6 @@ export const FiltersFilterRest = ({
                 </Button>
               </div>
             </div>
-          </>
     </div>
   );
 };

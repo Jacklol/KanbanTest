@@ -92,6 +92,9 @@ export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { TarifCard } from './tarif-card';
 export { YandexMap } from './yandex-map';
+export {SearchMenuFilterBlockFiltersFishing} from './search-menu-filter-block-filters-fishing'
 export {StyledGalleryFilters} from './styled-gallery-filters'
 export {FiltersFilterRest} from './filters-filter-rest'
 export {SearchMenuFilterBlockFiltersRest} from './search-menu-filter-block-filters-rest'
+export {FiltersFilterService} from './filters-filter-servise'
+export {SearchMenuFilterBlockFiltersService} from './search-menu-filter-block-filters-service'

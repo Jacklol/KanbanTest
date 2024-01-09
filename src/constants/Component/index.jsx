@@ -1727,7 +1727,7 @@ export const objectShemaPage = [
 export const filterPlaceData = [
   {
     id: 1,
-    title: 'Берег',
+    title: 'Место',
     type: 'checkbox',
     options: [
       { id: 1, label: 'FREE ZONE', value: 'free', withNumber:true },
@@ -1803,7 +1803,7 @@ export const filterObjectData = [
       { id: 1, label: 'С проживанием', value: 'accommodation' },
       { id: 2, label: 'Отдых с детьми', value: 'children' },
       { id: 3, label: 'С домашними животными', value: 'pets' },
-      { id: 4, label: 'Электричество', value: 'electricity' },
+      { id: 4, label: 'Электричество', value: 'electricityInObject' },
       { id: 5, label: 'Кондиционер', value: 'conditioner' },
       { id: 6, label: 'Отопление', value: 'heating' },
       { id: 7, label: 'Спальное место', value: 'bed',withNumber:true},
@@ -1812,11 +1812,11 @@ export const filterObjectData = [
       { id: 10, label: 'Телевизор', value: 'tv' },
       { id: 11, label: 'Электрическая плита', value: 'plate' },
       { id: 12, label: 'Чайник', value: 'kettle' },
-      { id: 13, label: 'Туалет', value: 'toilet' },
+      { id: 13, label: 'Туалет', value: 'toiletInObject' },
       { id: 14, label: 'Водопровод', value: 'water' },
       { id: 15, label: 'Душ', value: 'shower' },
-      { id: 16, label: 'Wi-Fi', value: 'wifi' },
-      { id: 17, label: 'Видеонаблюдение', value: 'video' },
+      { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
+      { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
       { id: 18, label: 'Охрана', value: 'guard' },
       { id: 19, label: 'Уборка мусора', value: 'cleaning' },
     ],
@@ -2072,8 +2072,6 @@ export const filterObjectBathData = [
 
 ];
 
-
-
 export const styledSchema = {
   id: 7,
   title: '  Карты. Схемы',
@@ -2087,3 +2085,17 @@ export const styledSchema = {
   heightIcon: 70,
   viewBox: '0 0 70 70',
 };
+
+export const filterObjectService =  [
+  {
+    id: 1,
+    title: 'Услуги',
+    type: 'checkbox',
+    options: [
+      { id: 1, label: 'Лодка', value: 'boatService' },
+      { id: 2, label: 'Снасти', value: 'snastiService' },
+      { id: 3, label: 'Прикормка', value: 'foodService' },
+    ],
+    value: 1,
+  }
+]
