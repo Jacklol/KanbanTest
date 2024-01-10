@@ -21,6 +21,10 @@ export const SearchMenuFilterBlockFiltersFishing = ({
   setOneSelectedOption,
   filterRadiobutton,
   setFilterRadiobutton,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { scrollRef } = useContext(StateContext);
@@ -143,9 +147,9 @@ export const SearchMenuFilterBlockFiltersFishing = ({
             )}
           </div>
           <div className="search-menu-filter-block-bottom">
-            {filter.options.map(option => (
+            {filter.options.map((option, key) => (
               <SearchMenuFilterBlockItem
-                key={option.label}
+                key={`${option.label}-${key}`}
                 option={option}
                 isSelected={
                   selectedOptions?.includes(option?.value) ||
@@ -154,6 +158,10 @@ export const SearchMenuFilterBlockFiltersFishing = ({
                 toggleOption={() => toggleOption(filter?.value, option?.value, filter?.title)}
                 save={save}
                 setSave={setSave}
+                show={show}
+                setShow={setShow}
+                date={date}
+                setDataPickerId={setDataPickerId}
               />
             ))}
           </div>
@@ -165,14 +173,16 @@ export const SearchMenuFilterBlockFiltersFishing = ({
           }}
           className="search-menu-filter-block-game"
         >
-          {filter.options.map((option) => {
+          {filter.options.map(option => {
             const isCheckedFilters =
               filterRadiobutton.length === 0 ? false : filterRadiobutton === option?.value;
 
             return (
               <div
                 key={option.label}
-                className={`search-menu-filter-block-game-item ${isCheckedFilters ? 'selected' : ''}`}
+                className={`search-menu-filter-block-game-item ${
+                  isCheckedFilters ? 'selected' : ''
+                }`}
                 onClick={() => {
                   setFilterRadiobutton(option?.value);
                   setSave(false);
