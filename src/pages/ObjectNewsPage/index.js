@@ -75,7 +75,6 @@ export const ObjectNewsPage = () => {
     startsAt: data?.startsAt,
     endsAt: data?.endsAt,
   });
-  console.log(inputsData, 'inputsData');
 
   function scrollHandler() {
     if (window.scrollY > scrollValue && scrollValue > 500) {

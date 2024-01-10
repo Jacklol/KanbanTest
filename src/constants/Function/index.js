@@ -100,7 +100,6 @@ export const formatTime = value => {
 };
 
 export const getPeriod = (id, time, endTime, startDate, endDate) => {
-  console.log(id, time, endTime, startDate, endDate);
   if (id === 1 || id === 3) {
     const period =
       id === 1 || id === 3

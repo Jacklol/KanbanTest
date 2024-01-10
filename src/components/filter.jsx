@@ -3,12 +3,16 @@ import { useDispatch } from 'react-redux';
 
 import { sectionPost } from '../actions/section';
 import {
+  bedObjectCountData,
   capacityCountData,
+  capacityObjectCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
   freeZoneCountData,
+  hotelCountData,
   menuObjectFiltersData,
+  sleepingPlaceCountData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
@@ -16,10 +20,10 @@ import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
 import { DatePicker } from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
-import FiltersFilterRest from './filters-filter-rest';
+import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
 import { Modal } from './Modal/modal';
-import { PropageteFilter } from './propagete-filter';
+import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
 
 export const Filter = ({
@@ -30,8 +34,9 @@ export const Filter = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
+  date,
+  setDate,
 }) => {
-  const sleepingPlaceCountData = freeZoneCountData;
   const [showModal, setSowModal] = useState(false);
   const [save, setSave] = useState(false);
   const [scrollIndex, setScrollIndex] = useState([1]);
@@ -44,17 +49,6 @@ export const Filter = ({
 
   const [sectorValue, setSectorValue] = useState('0');
   const [show, setShow] = useState(false);
-  const [date, setDate] = useState({
-    freeZone: {
-      freeZone: '0',
-    },
-    capacity: {
-      capacity: '0',
-    },
-    sleepingPlace: {
-      sleepingPlace: '0',
-    },
-  });
   const [dataPickerId, setDataPickerId] = useState(0);
 
   const [oneSelectedOption, setOneSelectedOption] = useState({
@@ -68,6 +62,29 @@ export const Filter = ({
   });
   const [filterRadiobutton, setFilterRadiobutton] = useState([]);
 
+  const [intervalStartsCountData, setIntervalStartsCountData] = useState({
+    propagateIntervalStarts: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
+  });
+
+  const [intervalEndsCountData, setIntervalEndsCountData] = useState({
+    propagateIntervalEnds: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
+  });
+  const handleIntervalStartsChange = newValue => {
+    setIntervalStartsCountData(prevData => ({
+      ...prevData,
+      propagateIntervalStarts: [
+        ...Array.from({ length: 100 - Number.parseInt(newValue, 10) }).keys(),
+      ].map(i => (i + Number.parseInt(newValue, 10) + 1).toString()),
+    }));
+  };
+  const handleIntervalEndsChange = newValue => {
+    setIntervalEndsCountData(prevData => ({
+      ...prevData,
+      propagateIntervalEnds: [
+        ...Array.from({ length: Number.parseInt(newValue, 10) - 1 }).keys(),
+      ].map(i => (i + 1).toString()),
+    }));
+  };
   useEffect(() => {
     if (isShowAllFilters !== 0) {
       if (save && scrollRef.current) {
@@ -107,45 +124,107 @@ export const Filter = ({
   };
 
   const onChangeValue = value => {
-    console.log(value, 'value222');
     if (dataPickerId === 0) {
       setDate({
         ...date,
-        freeZone: value,
+        freeZone: value?.freeZone,
       });
     }
     if (dataPickerId === 1) {
       setDate({
         ...date,
-        capacity: value,
+        capacity: value?.capacity,
       });
     }
     if (dataPickerId === 2) {
       setDate({
         ...date,
-        sleepingPlace: value,
+        sleepingPlace: value?.sleepingPlace,
+      });
+    }
+    if (dataPickerId === 3) {
+      setDate({
+        ...date,
+        hotel: value?.hotel,
+      });
+    }
+    if (dataPickerId === 4) {
+      setDate({
+        ...date,
+        capacityObject: value?.capacityObject,
+      });
+    }
+    if (dataPickerId === 5) {
+      setDate({
+        ...date,
+        bedObject: value?.bedObject,
+      });
+    }
+    if (dataPickerId === 6) {
+      setDate({
+        ...date,
+        propagateIntervalStarts: value?.propagateIntervalStarts,
+      });
+    }
+    if (dataPickerId === 7) {
+      setDate({
+        ...date,
+        propagateIntervalEnds: value?.intervalEndsCountData,
       });
     }
   };
 
   const dataPickersFilters = [
     {
+      pickerId: '0',
       title: 'FREE ZONE',
       data: freeZoneCountData,
-      pickerValue: date?.freeZone,
+      pickerValue: date,
     },
     {
+      pickerId: '1',
       title: 'Вместимость',
       data: capacityCountData,
-      pickerValue: date?.capacity,
+      pickerValue: date,
     },
     {
+      pickerId: '2',
       title: 'Спальное место',
       data: sleepingPlaceCountData,
-      pickerValue: date?.sleepingPlace,
+      pickerValue: date,
+    },
+    {
+      pickerId: '3',
+      title: 'Отель',
+      data: hotelCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '4',
+      title: 'Вместимость',
+      data: capacityObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '5',
+      title: 'Спальное место',
+      data: bedObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '6',
+      title: 'Начало от номера',
+      data: intervalStartsCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '7',
+      title: 'Конец от номера',
+      data: bedObjectCountData,
+      pickerValue: date,
     },
   ];
-  console.log('FILTER:', date);
+
   return (
     <>
       <AvatarFilter
@@ -255,7 +334,7 @@ export const Filter = ({
       {modalType === 1 && (
         <>
           <CreateSimilarFilters />
-          <PropageteFilter />
+          <PropagateFilter date={date} setDataPickerId={setDataPickerId} setShow={setShow} />
         </>
       )}
 

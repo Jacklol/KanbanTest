@@ -147,9 +147,9 @@ export const SearchMenuFilterBlockFiltersFishing = ({
             )}
           </div>
           <div className="search-menu-filter-block-bottom">
-            {filter.options.map(option => (
+            {filter.options.map((option, key) => (
               <SearchMenuFilterBlockItem
-                key={option.label}
+                key={`${option.label}-${key}`}
                 option={option}
                 isSelected={
                   selectedOptions?.includes(option?.value) ||

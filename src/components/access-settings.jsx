@@ -98,7 +98,6 @@ export const AccessSettings = ({ data, sectors }) => {
   /* useEffect(() => {
     return () => console.log(time, timeBlock, wednesday)
   }) */
-  console.log(sectors);
 
   return (
     <section className="container">

@@ -70,9 +70,6 @@ export const SearchMenuFilterBlockFiltersService = ({
     setSelectedOptionsTitle(selectedOptionsTitle.filter(item => item !== filterTitle));
   };
 
-  console.log(selectedObjectFiltersRest[1]);
-  console.log(scrollIndex);
-
   useEffect(() => {
     if (save && scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -108,9 +105,9 @@ export const SearchMenuFilterBlockFiltersService = ({
         )}
       </div>
       <div className="search-menu-filter-block-bottom">
-        {filter.options.map(option => (
+        {filter.options.map((option, key) => (
           <SearchMenuFilterBlockItem
-            key={option.label}
+            key={`${option.label}-${key}`}
             option={option}
             isSelected={selectedOptions?.includes(option?.value)}
             toggleOption={() => toggleOption(filter?.value, option?.value, filter?.title)}

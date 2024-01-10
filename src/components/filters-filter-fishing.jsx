@@ -33,7 +33,7 @@ export const FiltersFilterFishing = ({
   date,
   setDataPickerId,
 }) => {
-  console.log('FiltersFilterFishing', date);
+  console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 

@@ -21,9 +21,8 @@ export const SearchMenuFilterBlockFiltersRest = ({
   setDataPickerId,
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
-
   const { scrollRef } = useContext(StateContext);
-
+  console.log('DATE', date);
   const toggleOption = (filter, option, title) => {
     setSave(false);
     setSelectedOptionsTitle(prev => [...prev, title]);
@@ -131,8 +130,6 @@ export const SearchMenuFilterBlockFiltersRest = ({
     setSelectedOptionsTitle(selectedOptionsTitle.filter(item => item !== filterTitle));
   };
 
-  console.log(scrollIndex);
-
   useEffect(() => {
     if (save && scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -175,9 +172,9 @@ export const SearchMenuFilterBlockFiltersRest = ({
         )}
       </div>
       <div className="search-menu-filter-block-bottom">
-        {filter.options.map(option => (
+        {filter.options.map((option, key) => (
           <SearchMenuFilterBlockItem
-            key={option.label}
+            key={`${option.label}-${key}`}
             option={option}
             isSelected={
               selectedOptions?.includes(option?.value) ||

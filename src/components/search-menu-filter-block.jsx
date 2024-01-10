@@ -1,12 +1,13 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
-import Checkbox from './checkbox';
-import { StateContext } from './state-provider';
-import { px } from '../constants/Px';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import { LOGOUT } from '../actions/auth';
 import { log } from '@craco/craco/dist/lib/logger';
+import React, { useContext, useEffect, useState } from 'react';
+
+import { LOGOUT } from '../actions/auth';
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import Checkbox from './checkbox';
+import { Icon } from './Icon';
+import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
+import { StateContext } from './state-provider';
 
 export const SearchMenuFilterBlock = ({
   filter,
@@ -39,7 +40,7 @@ export const SearchMenuFilterBlock = ({
   };
 
   const cleanOptions = (e, filterTitle) => {
-    let newArr = [];
+    const newArr = [];
     const arr = [];
 
     e?.map(el => {
@@ -62,7 +63,7 @@ export const SearchMenuFilterBlock = ({
             <h4>{filter.title}</h4>
             {selectedOptionsTitle?.includes(filter.title) && (
               <div
-                className={`search-menu-filter-block-reset`}
+                className="search-menu-filter-block-reset"
                 onClick={() => cleanOptions(filter.options, filter.title)}
               >
                 сбросить
@@ -70,9 +71,9 @@ export const SearchMenuFilterBlock = ({
             )}
           </div>
           <div className="search-menu-filter-block-bottom">
-            {filter.options.map(option => (
+            {filter.options.map((option, key) => (
               <SearchMenuFilterBlockItem
-                key={option.label}
+                key={`${option.label}-${key}`}
                 option={option}
                 isSelected={selectedOptions.includes(option?.value)}
                 toggleOption={() => toggleOption(option?.value, filter?.title)}
@@ -95,7 +96,7 @@ export const SearchMenuFilterBlock = ({
         >
           {filter.options.map((option, index) => {
             const isChecked =
-              selectedOption == null ? index === 0 : selectedOption === option?.value;
+              selectedOption == undefined ? index === 0 : selectedOption === option?.value;
 
             return (
               <div
@@ -109,7 +110,7 @@ export const SearchMenuFilterBlock = ({
                       type={TypesIcon.GAMES}
                       width={px(24.128)}
                       height={px(26.848)}
-                      viewBox={'0 0 24.128 26.848'}
+                      viewBox="0 0 24.128 26.848"
                     />
                   </div>
                   <div>

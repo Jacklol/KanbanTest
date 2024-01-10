@@ -10,13 +10,13 @@ import {
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
-import Button from './button';
-import ObjectDescriptionTextarea from './object-description-textarea';
+import { Button } from './button';
+import { ObjectDescriptionTextarea } from './object-description-textarea';
 import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
 import { StateContext } from './state-provider';
-import StyledGallery from './styled-gallery';
-import StyledGalleryFilters from './styled-gallery-filters';
-import StyledInput from './styled-input';
+import { StyledGallery } from './styled-gallery';
+import { StyledGalleryFilters } from './styled-gallery-filters';
+import { StyledInput } from './styled-input';
 
 export const FiltersFilterRest = ({
   scrollIndex,
@@ -32,7 +32,6 @@ export const FiltersFilterRest = ({
   date,
   setDataPickerId,
 }) => {
-  console.log('FiltersFilterRest:', date);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 
@@ -41,10 +40,10 @@ export const FiltersFilterRest = ({
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
+  console.log('filterObjectRestData:', filterObjectRestData);
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
-
   const { scrollRef } = useContext(StateContext);
 
   const capitalizeFirstLetter = str => {
@@ -135,6 +134,10 @@ export const FiltersFilterRest = ({
               setSave={setSave}
               oneSelectedOptionRest={oneSelectedOptionRest}
               setOneSelectedOptionRest={setOneSelectedOptionRest}
+              show={show}
+              setShow={setShow}
+              date={date}
+              setDataPickerId={setDataPickerId}
             />
           ))}
         </div>
@@ -160,6 +163,10 @@ export const FiltersFilterRest = ({
               setSave={setSave}
               oneSelectedOptionRest={oneSelectedOptionRest}
               setOneSelectedOptionRest={setOneSelectedOptionRest}
+              show={show}
+              setShow={setShow}
+              date={date}
+              setDataPickerId={setDataPickerId}
             />
           ))}
         </div>

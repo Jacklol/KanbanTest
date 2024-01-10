@@ -32,7 +32,8 @@ export const FiltersFilterService = ({
   date,
   setDataPickerId,
 }) => {
-  console.log('FiltersFilterService:', date);
+  console.log('filterObjectServiceData:', filterObjectService);
+
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 import { getLocations } from '../../actions/location/thunks';
 import {
   AccessSettings,
@@ -17,11 +18,10 @@ import {
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { px } from '../../constants/Px';
+import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
-import { allowGroupSelector } from '../../selectors/allow-group';
 import { TypesIcon } from '../../types/TypesIcon';
-import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 
 const sectorModal = [
   {
@@ -64,7 +64,6 @@ export const OfferMenuPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const [selectedItems, setSelectedItems] = useState([]);
-  console.log(allowGroup);
   const handleComponentClick = id => {
     if (selectedItems.includes(id)) {
       setSelectedItems(selectedItems.filter(item => item !== id));
@@ -378,7 +377,7 @@ export const OfferMenuPage = () => {
                 РЫБАЛКА
               </p>
               <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                <Checkbox checked={true} onChange={() => {}} />
+                <Checkbox checked onChange={() => {}} />
               </div>
             </div>
 
@@ -595,7 +594,14 @@ export const OfferMenuPage = () => {
           </div>
 
           {/* <AccessSettings /> */}
-          {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.sections?.filter((it => it.sectionGroupId === item.id))} />)}
+          {allowGroup?.map(item => (
+            <AccessSettings
+              data={item}
+              sectors={locations[activeIndex]?.sections?.filter(
+                it => it.sectionGroupId === item.id,
+              )}
+            />
+          ))}
           <div className="container">
             <Button
               marginTop={0}
@@ -613,7 +619,7 @@ export const OfferMenuPage = () => {
       </Modal>
 
       <Modal noDraggable isOpen={choise} onClose={closeChoise}>
-        <div className="absolute left-0 top-0 z-50 bg-white w-full">
+        <div className="absolute left-0 top-0 z-50 w-full bg-white">
           <SectorModal
             subTitle="Выбор"
             alternativeTitle="Рыбалка"

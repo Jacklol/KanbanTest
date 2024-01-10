@@ -55,7 +55,7 @@ export { Pagination } from './pagination';
 export { PeriodDatepicker } from './period-datepicker';
 export { Portal } from './portal';
 export { PriceMenu } from './price-menu';
-export { PropageteFilter } from './propagete-filter';
+export { PropagateFilter } from './propagate-filter';
 export { RangeSlider } from './range-slider';
 export { RedirectWithQuery } from './redirect-with-query';
 export { Registration } from './registration';

@@ -2,18 +2,31 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useState,useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { Button, Checkbox, DropdownList, FooterDropdown, RoundedButton } from '../../components';
 import DraggableModal from '../../components/draggable-modal';
+import FishingMenu from '../../components/fishing-menu';
 import { Icon } from '../../components/Icon';
 import PriceMenu from '../../components/price-menu';
 import { appealsPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import FishingMenu from '../../components/fishing-menu';
 
 export const Test = () => {
+  const [dataPickerFilters, setDataPickerFilters] = useState({
+    freeZone: '0',
+    capacity: '0',
+    sleepingPlace: '0',
+    hotel: '0',
+    capacityObject: '0',
+    bedObject: '0',
+    propagateIntervalStarts: '1',
+    propagateIntervalEnds: '100',
+  });
+  useEffect(() => {
+    console.log('dataPickerFilters', dataPickerFilters);
+  }, [dataPickerFilters]);
   const [show, setShow] = useState(false);
   const [phone, setPhone] = useState('+75297776655');
 
@@ -40,7 +53,8 @@ export const Test = () => {
     { id: 3, title: '3' },
   ];
 
-  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],
+  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
+    1: [],
     2: [],
     3: [],
     4: [],
@@ -49,9 +63,9 @@ export const Test = () => {
     7: [''],
     8: [],
     9: [],
-    10:[],
-    11:[],
-    12:[],
+    10: [],
+    11: [],
+    12: [],
   });
 
   const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
@@ -70,87 +84,102 @@ export const Test = () => {
 
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
     1: [],
-    2:[''],
-    3:['']
+    2: [''],
+    3: [''],
   });
 
-  const [postData,setPostData] = useState({number:'',
-  name:'',
-  description:'',
-  place:{
-  freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-  brige:selectedOptionsObjectFilters[1].includes('bridge'),
-  pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
-  english:selectedOptionsObjectFilters[1].includes('english'),
-  wild:selectedOptionsObjectFilters[1].includes('wild') || false},
-  landscape:[],
-  conditions:[],
-  objects:[],
-  objectType:{},
-  conveniences:[],
-  fishingType:'',
-  discipline:[],
-  direction:[],
-  additionalConditions:[],
-  fishType:[],
-  aquazone:[],
-  forRest:[],
-  services:[],
-  locationId:'',})
-
-  console.log(postData)
+  const [postData, setPostData] = useState({
+    number: '',
+    name: '',
+    description: '',
+    place: {
+      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
+      brige: selectedOptionsObjectFilters[1].includes('bridge'),
+      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
+      english: selectedOptionsObjectFilters[1].includes('english'),
+      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
+    },
+    landscape: [],
+    conditions: [],
+    objects: [],
+    objectType: {},
+    conveniences: [],
+    fishingType: '',
+    discipline: [],
+    direction: [],
+    additionalConditions: [],
+    fishType: [],
+    aquazone: [],
+    forRest: [],
+    services: [],
+    locationId: '',
+  });
 
   useEffect(() => {
-    setPostData(
-      {...postData,
-        number:'',
-  name:'',
-  description:'',
-  place:{
-  freeZone: selectedOptionsObjectFilters[1].includes('free') ,
-  brige:selectedOptionsObjectFilters[1].includes('bridge'),
-  pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
-  english:selectedOptionsObjectFilters[1].includes('english'),
-  wild:selectedOptionsObjectFilters[1].includes('wild')},
-  landscape:[].concat(selectedOptionsObjectFilters[2],selectedObjectFiltersRest[4],selectedObjectFiltersRest[7]),
-  conditions:selectedOptionsObjectFilters[3],
-  objects:selectedOptionsObjectFilters[4],
-  objectType:{opened:selectedOptionsObjectFilters[5].includes('opened'),
-  closed:selectedOptionsObjectFilters[5].includes('closed'),},
-  conveniences:selectedOptionsObjectFilters[6],
-  fishingType:selectedOptionsObjectFilters[7],
-  discipline:selectedOptionsObjectFilters[8],
-  direction:selectedOptionsObjectFilters[9],
-  additionalConditions:[],
-  fishType:[],
-  aquazone:[],
-  forRest:[],
-  services:[],
-  locationId:'',
-      }
-    )
+    setPostData({
+      ...postData,
+      number: '',
+      name: '',
+      description: '',
+      place: {
+        freeZone: selectedOptionsObjectFilters[1].includes('free'),
+        brige: selectedOptionsObjectFilters[1].includes('bridge'),
+        pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
+        english: selectedOptionsObjectFilters[1].includes('english'),
+        wild: selectedOptionsObjectFilters[1].includes('wild'),
+      },
+      landscape: [].concat(
+        selectedOptionsObjectFilters[2],
+        selectedObjectFiltersRest[4],
+        selectedObjectFiltersRest[7],
+      ),
+      conditions: selectedOptionsObjectFilters[3],
+      objects: selectedOptionsObjectFilters[4],
+      objectType: {
+        opened: selectedOptionsObjectFilters[5].includes('opened'),
+        closed: selectedOptionsObjectFilters[5].includes('closed'),
+      },
+      conveniences: selectedOptionsObjectFilters[6],
+      fishingType: selectedOptionsObjectFilters[7],
+      discipline: selectedOptionsObjectFilters[8],
+      direction: selectedOptionsObjectFilters[9],
+      additionalConditions: [],
+      fishType: [],
+      aquazone: [],
+      forRest: [],
+      services: [],
+      locationId: '',
+    });
+  }, [selectedOptionsObjectFilters, selectedObjectFiltersService, selectedObjectFiltersRest]);
 
+  const [modalType, setModalType] = useState('fish');
 
-
-  }, [selectedOptionsObjectFilters,selectedObjectFiltersService,selectedObjectFiltersRest]);
-
-  const [modalType,setModalType] = useState('fish')
-
-  const modal = (type)=>{
-    setIsShow(true)
-    setModalType(type)
-  }
+  const modal = type => {
+    setIsShow(true);
+    setModalType(type);
+  };
   return (
     <div className="global-container">
       <main>
-      <div className='flex flex-column '>
-      <button onClick={()=>modal(1)}>рыбалка</button>
-        <button onClick={()=>modal(2)}>отдых</button>
-        <button onClick={()=>modal(3)}>услуги</button>
-      </div>
-        
+        <div className="flex-column flex ">
+          <button onClick={() => modal(1)}>рыбалка</button>
+          <button onClick={() => modal(2)}>отдых</button>
+          <button onClick={() => modal(3)}>услуги</button>
+        </div>
+
         <DraggableModal show={isShow} onClose={() => setIsShow(false)}>
-         <FishingMenu selectedObjectFiltersService={selectedObjectFiltersService} setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} objectDropdownList={objectDropdownList}/>
+          <FishingMenu
+            selectedObjectFiltersService={selectedObjectFiltersService}
+            setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+            selectedObjectFiltersRest={selectedObjectFiltersRest}
+            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+            selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+            setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+            modalType={modalType}
+            objectDropdownList={objectDropdownList}
+            date={dataPickerFilters}
+            setDate={setDataPickerFilters}
+          />
         </DraggableModal>
       </main>
     </div>
