@@ -245,12 +245,13 @@ export const StyledAvatar = ({ index }) => {
             </div>
           </div>
           <div>
-            <Pagination size={styledAvatar?.length} activIndex={slideIndex} />
+            {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
             <>
               <div
                 className=' flex flex-row justify-center items-center'
                 style={{
                   padding: `${px(0)} ${px(15)}`,
+                  paddingTop: px(14),
                 }}
               >
                 <div

@@ -14,6 +14,7 @@ import { StateContext } from './state-provider';
 import { TarifCard } from './tarif-card';
 
 export const ModalPrice = ({
+  modalId,
   header,
   checkPrice,
   isCheckedPrice,
