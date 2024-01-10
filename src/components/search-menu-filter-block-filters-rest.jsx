@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react';
 
 import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 import { StateContext } from './state-provider';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const SearchMenuFilterBlockFiltersRest = ({
   filter,
@@ -19,8 +20,12 @@ export const SearchMenuFilterBlockFiltersRest = ({
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
 
   const { scrollRef } = useContext(StateContext);
+ 
+   //console.log(selectedObjectFiltersRest[3])
+
 
   const toggleOption = (filter, option, title) => {
+    
     setSave(false);
     setSelectedOptionsTitle(prev => [...prev, title]);
     if (filter !== 1 && filter !== 5 && filter !== 8) {
@@ -63,6 +68,7 @@ export const SearchMenuFilterBlockFiltersRest = ({
     }
 
     if (filter === 5 || filter === 8) {
+      
       const newOptions = selectedObjectFiltersRest[filter]?.includes(option)
         ? selectedObjectFiltersRest[filter]?.filter(item => item !== option)
         : [option];
@@ -88,14 +94,15 @@ export const SearchMenuFilterBlockFiltersRest = ({
           setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: [...b, option] });
         }
       }
-    } else if (selectedObjectFiltersRest[filter].includes(option)) {
+    } if(filter !==5 && filter!==8 && filter!==1){
+    if (selectedObjectFiltersRest[filter].includes(option)) {
       const newOpt = selectedObjectFiltersRest[filter].filter(item => item !== option);
       setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: newOpt });
     } else
       setSelectedObjectFiltersRest({
         ...selectedObjectFiltersRest,
         [filter]: [...selectedObjectFiltersRest[filter], option],
-      });
+      });}
   };
 
   const cleanOptions = (e, filterTitle, value) => {
@@ -127,8 +134,6 @@ export const SearchMenuFilterBlockFiltersRest = ({
     setSelectedOptionsTitle(selectedOptionsTitle.filter(item => item !== filterTitle));
   };
 
-
-  console.log(scrollIndex);
 
   useEffect(() => {
 

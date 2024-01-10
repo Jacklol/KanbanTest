@@ -4,7 +4,6 @@ import 'swiper/css/pagination';
 
 import React, { useState,useEffect } from 'react';
 
-import { Button, Checkbox, DatePicker, DropdownList, FooterDropdown, RoundedButton } from '../../components';
 import DraggableModal from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import PriceMenu from '../../components/price-menu';
@@ -13,10 +12,11 @@ import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 import FishingMenu from '../../components/fishing-menu';
 import { log } from '@craco/craco/dist/lib/logger';
+import { location } from './../../reducers/location/index';
 
 export const Test = () => {
   const [dataPickerId, setDataPickerId] = useState(0);
-  const [setShow, show] = useState(false);
+  const [show,setShow ] = useState(false);
   const [date, setDate] = useState({
     free: {
       free: '1',
@@ -113,7 +113,7 @@ export const Test = () => {
     8: [],
     9: [],
     10: [],
-    11: [],
+    11: [''],
   });
 
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
@@ -121,6 +121,10 @@ export const Test = () => {
     2:[''],
     3:['']
   });
+
+  
+
+  const [modalType,setModalType] = useState(1)
 
   const [postData,setPostData] = useState({number:'',
   name:'',
@@ -146,39 +150,41 @@ export const Test = () => {
   services:[],
   locationId:'',})
 
-  console.log(postData.landscape)
+ console.log(postData,'ppppp')
+  
 
   useEffect(() => {
-    const landscape = selectedOptionsObjectFilters[2].length!==0?selectedOptionsObjectFilters[2]:
-    (selectedObjectFiltersRest[4].length!==0?selectedObjectFiltersRest[4]:selectedObjectFiltersRest[7])
+    const data = modalType===1?selectedOptionsObjectFilters:(modalType===2?selectedObjectFiltersRest:selectedObjectFiltersService)
+const locationRest = [].concat(selectedObjectFiltersRest[4],selectedObjectFiltersRest[7])
     setPostData(
       {
         number:'',
-  name:selectedObjectFiltersRest[2][0] || selectedObjectFiltersService[2][0],
-  description:selectedOptionsObjectFilters[7][0] || selectedObjectFiltersRest[7][0] || selectedObjectFiltersService[3][0],
+  name:data[2],
+  description:modalType===1?data[7]:(modalType===2?data[11]:data[3]),
   place:{
-  freeZone: selectedOptionsObjectFilters[1].includes('free') ,
-  brige:selectedOptionsObjectFilters[1].includes('bridge'),
-  pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
-  english:selectedOptionsObjectFilters[1].includes('english'),
-  wild:selectedOptionsObjectFilters[1].includes('wild')},
+  freeZone: data[1].includes('free') ,
+  brige:data[1].includes('bridge'),
+  pontoon:data[1].includes('pontoon'),
+  english:data[1].includes('english'),
+  wild:data[1].includes('wild')},
+  landscape:modalType===1?data[2]:(modalType===2?locationRest:[]),
+  conditions:modalType!==3?data[3]:[],
+  objects: modalType===1?data[4] :(modalType===2? data[1] : []),
 
-  landscape:landscape,
-  conditions:selectedOptionsObjectFilters[3],
+  objectType:{opened: modalType===1?data[5].includes('opened') : modalType===2? data[5]?.includes('openedObject'):false,
+  closed:modalType===1?data[5].includes('closed') : modalType===2?data[5]?.includes('closedObject'):false,
 
-  objects:selectedOptionsObjectFilters[4] || selectedObjectFiltersRest[1],
-  objectType:{opened:selectedOptionsObjectFilters[5].includes('opened') || selectedObjectFiltersRest[4].includes('opened'),
-  closed:selectedOptionsObjectFilters[5].includes('closed') || selectedObjectFiltersRest[4].includes('closed'),
-spaType:selectedObjectFiltersRest[8]},
-  conveniences:selectedOptionsObjectFilters[6] || selectedObjectFiltersRest[5],
-  fishingType:selectedOptionsObjectFilters[7],
-  discipline:selectedOptionsObjectFilters[8],
-  direction:selectedOptionsObjectFilters[9],
-  additionalConditions:selectedOptionsObjectFilters[10],
-  fishType:selectedOptionsObjectFilters[11],
-  aquazone:selectedObjectFiltersRest[9],
-  forRest:selectedObjectFiltersRest[10],
-  services:selectedObjectFiltersService[1],
+  spaType:modalType===2 && data[8][0]},
+  conveniences:data[6] || [],
+
+  fishingType:modalType===1?data[8]:'',
+  discipline:modalType===1?data[9] :[],
+  direction:modalType===1?data[10] : [],
+  additionalConditions:modalType===1? data[11] :[],
+  fishType:modalType===1?data[12] :[],
+  aquazone:data[9] || [],
+  forRest:data[10] || [],
+  services:modalType===3?data[1]:[],
   locationId:'',
       }
     )
@@ -187,7 +193,7 @@ spaType:selectedObjectFiltersRest[8]},
 
   }, [selectedOptionsObjectFilters,selectedObjectFiltersService,selectedObjectFiltersRest]);
 
-  const [modalType,setModalType] = useState('fish')
+  
 
 
 
@@ -196,7 +202,7 @@ spaType:selectedObjectFiltersRest[8]},
 
 
   const modal = (type)=>{
-    setIsShow(true)
+    setShow(true)
     setModalType(type)
   }
   return (
@@ -208,8 +214,9 @@ spaType:selectedObjectFiltersRest[8]},
         <button onClick={()=>modal(3)}>услуги</button>
       </div>
         
-        <DraggableModal show={isShow} onClose={() => setIsShow(false)}>
-         <FishingMenu selectedObjectFiltersService={selectedObjectFiltersService} setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} objectDropdownList={objectDropdownList}/>
+        <DraggableModal show={show} onClose={() => setShow(false)}>
+         <FishingMenu selectedObjectFiltersService={selectedObjectFiltersService} setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} 
+         objectDropdownList={objectDropdownList}/>
         </DraggableModal>
       </main>
     </div>
