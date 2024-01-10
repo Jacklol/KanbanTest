@@ -4,7 +4,7 @@ import 'swiper/css/pagination';
 
 import React, { useState,useEffect } from 'react';
 
-import { Button, Checkbox, DropdownList, FooterDropdown, RoundedButton } from '../../components';
+import { Button, Checkbox, DatePicker, DropdownList, FooterDropdown, RoundedButton } from '../../components';
 import DraggableModal from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import PriceMenu from '../../components/price-menu';
@@ -15,30 +15,77 @@ import FishingMenu from '../../components/fishing-menu';
 import { log } from '@craco/craco/dist/lib/logger';
 
 export const Test = () => {
-  const [show, setShow] = useState(false);
-  const [phone, setPhone] = useState('+75297776655');
+  const [dataPickerId, setDataPickerId] = useState(0);
+  const [setShow, show] = useState(false);
+  const [date, setDate] = useState({
+    free: {
+      free: '1',
+    },
+    noLimit: {
+      interest: '1',
+    },
+    limit: {
+      interest: '1',
+    },
 
-  const options = [
-    { id: 1, value: 'option1', label: 'Option 1' },
-    { id: 2, value: 'option2', label: 'Option 2' },
-    { id: 3, value: 'option3', label: 'Option 3' },
-  ];
+    assistant: {
+      assistant: '1',
+    },
+  });
+  const onchangeValue = value => {
+    console.log(value, 'value');
+    if (dataPickerId === 0) {
+      setDate({
+        ...date,
+        free: value,
+      });
+    } else if (dataPickerId === 1) {
+      setDate({
+        ...date,
+        noLimit: value,
+      });
+    } else if (dataPickerId === 2) {
+      setDate({
+        ...date,
+        limit: value,
+      });
+    } else {
+      setDate({
+        ...date,
+        assistant: value,
+      });
+    }
+  };
 
-  const labels = [
-    { id: 1, label: 'Имя карты', value: 'Classic' },
-    { id: 2, label: 'Статус карты', value: '10%' },
-    { id: 3, label: 'Срок действия', value: 'Бессрочно' },
-    { id: 4, label: 'Условия получения', value: '5000.00' },
-    { id: 5, label: 'Где применяется', value: 'icon', option: options },
-    { id: 6, label: 'Соглашение', value: 'icon', option: options },
-    { id: 7, label: 'Регламент использования', value: 'icon', option: options },
-  ];
-  const [isShow, setIsShow] = useState(false);
-
-  const objectDropdownList = [
-    { id: 1, title: '1' },
-    { id: 2, title: '2' },
-    { id: 3, title: '3' },
+  const test = [
+    {
+      singleItem: true,
+      title: 'Поймал - отпусти',
+      data: ['1', '2'],
+      setPickerValue: onchangeValue,
+      pickerValue: date?.free,
+    },
+    {
+      singleItem: true,
+      title: 'Без нормы вылова',
+      data: ['1', '2'],
+      setPickerValue: onchangeValue,
+      pickerValue: date?.noLimit,
+    },
+    {
+      singleItem: true,
+      title: 'С нормой вылова',
+      data: ['1', '2'],
+      setPickerValue: onchangeValue,
+      pickerValue: date?.limit,
+    },
+    {
+      singleItem: true,
+      title: 'Помощник (1 чел.)',
+      data: ['1', '2'],
+      setPickerValue: onchangeValue,
+      pickerValue: date?.assistant,
+    },
   ];
 
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],

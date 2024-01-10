@@ -7,6 +7,7 @@ import InputWithDataPicker from './input-with-dataPicker';
 export const StyledInput = ({
   isBigMarginBottom,
   title,
+  number,
   value,
   onChange,
   placeholder,
@@ -144,6 +145,7 @@ export const StyledInput = ({
         </select>
       ) : (
         <input
+          type={number && 'number'}
           maxlength={maxlength}
           value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}

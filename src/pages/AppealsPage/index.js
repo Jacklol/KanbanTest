@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Checkbox, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';

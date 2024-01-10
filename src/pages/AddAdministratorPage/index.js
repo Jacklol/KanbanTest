@@ -38,6 +38,7 @@ export const AddAdministratorPage = () => {
         </div>
         <div className='mb-[10px]'>
           <StyledInput
+            number
             onChange={(e) => changeRoomHandler(e)}
             value={roomValue}
             placeholder='Введите ID кабинета Адм…'
