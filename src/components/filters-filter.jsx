@@ -30,6 +30,8 @@ export const FiltersFilter = ({
   setFilterRadiobutton,
   capacityCount,
   setShowCapacity,
+  setImgUrl,
+  setSchemaUrl
 }) => {
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
@@ -146,13 +148,14 @@ export const FiltersFilter = ({
                 Фото. Видео
               </p>
               <div>
-                {/* <StyledGalleryFilters
+                <StyledGalleryFilters
                   index={galleryIndexPhoto}
                   data={data}
                   setIndex={setGalleryIndexPhoto}
                   setAddSlide={setAddSlidePhoto}
                   addSlide={addSlidePhoto}
-                /> */}
+                  setUrl={setImgUrl}
+                />
               </div>
             </div>
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
@@ -163,13 +166,14 @@ export const FiltersFilter = ({
                 Схема. Размещение на карте
               </p>
               <div>
-                {/* <StyledGalleryFilters
+                <StyledGalleryFilters
                   index={galleryIndexMap}
                   data={data}
                   setIndex={setGalleryIndexMap}
                   setAddSlide={setAddSlideMap}
                   addSlide={addSlideMap}
-                /> */}
+                  setUrl={setSchemaUrl}
+                />
               </div>
             </div>
             <div

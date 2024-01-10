@@ -29,6 +29,9 @@ export const Filter = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
+  formData,
+  setImgUrl,
+  setSchemaUrl
 }) => {
   const [showModal, setSowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -96,9 +99,17 @@ export const Filter = ({
     }
   };
 
-  // useEffect(() => {
-  //   dispatch(sectionPost({ data: 12 }));
-  // }, []);
+const sendData = () =>{
+ if(modalType===1){
+  scrollToBlock
+ }
+
+  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
+  console.log('erger')
+ { dispatch(sectionPost( formData ));}
+}
+
+
 
   return (
     <>
@@ -191,6 +202,7 @@ export const Filter = ({
               setFilterRadiobutton={setFilterRadiobutton}
               capacityCount={capacityCount}
               setShowCapacity={setShowCapacity}
+              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -216,7 +228,7 @@ export const Filter = ({
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={modalType === 1 ? scrollToBlock : () => setSaveRest(true)}
+          onClick={sendData}
         >
           Сохранить
         </Button>

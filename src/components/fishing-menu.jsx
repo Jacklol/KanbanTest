@@ -6,15 +6,13 @@ import { DropdownList } from './dropdown-list';
 import { Icon } from './Icon';
 import { Filter } from './index';
 import { RoundedButton } from './rounded-button';
+import { log } from '@craco/craco/dist/lib/logger';
 
 
-export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOptionsObjectFilters, setSelectedOptionsObjectFilters,selectedObjectFiltersRest, setSelectedObjectFiltersRest,selectedObjectFiltersService, setSelectedObjectFiltersService}) => {
+export const FishingMenu = ({formData,setSchemaUrl,setImgUrl, setLocationsNameId,objectDropdownList, index,modalType,selectedOptionsObjectFilters, setSelectedOptionsObjectFilters,selectedObjectFiltersRest, setSelectedObjectFiltersRest,selectedObjectFiltersService, setSelectedObjectFiltersService}) => {
   const [showFilters, setShowFilters] = useState(false);
 
-  
-
-  
-
+ 
  
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
@@ -38,7 +36,7 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
           >
             <DropdownList objectDropdownList={objectDropdownList} index={index} />
           </div>
-          {showFilters && <Filter setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersService={selectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} setShowFilters={setShowFilters} />}
+          {showFilters && <Filter setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl} formData={formData} setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersService={selectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} setShowFilters={setShowFilters} />}
         </div>
       </div>
       {!showFilters && (
@@ -48,7 +46,7 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
             bottom: px(54),
           }}
         >
-          <RoundedButton bgShadow onClick={() => setShowFilters(true)}>
+          <RoundedButton bgShadow onClick={() => {setShowFilters(true);setLocationsNameId({ id: objectDropdownList[0].id, title: objectDropdownList[0].title })}}>
             <Icon
               type={TypesIcon.PLUS}
               width={px(19.785)}
