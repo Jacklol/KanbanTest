@@ -1,0 +1,1 @@
+export { sectionPost } from './section';

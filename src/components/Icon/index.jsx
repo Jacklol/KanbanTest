@@ -9,6 +9,7 @@ import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
 import { ReactComponent as alphabet } from './icons/alphabet.svg';
+import { ReactComponent as alcoveAvatar } from './icons/alcove_avatar.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
 import { ReactComponent as appeals } from './icons/appeals.svg';
 import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
@@ -20,6 +21,7 @@ import { ReactComponent as arrowTop } from './icons/arrow-top.svg';
 import { ReactComponent as avatarCamera } from './icons/avatar-camera.svg';
 import { ReactComponent as Back } from './icons/back.svg';
 import { ReactComponent as backet } from './icons/backet.svg';
+import { ReactComponent as bathhouseAvatar } from './icons/bathhouse_avatar.svg';
 import { ReactComponent as bigBasket } from './icons/big-basket.svg';
 import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
@@ -32,6 +34,7 @@ import { ReactComponent as building } from './icons/building.svg';
 import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
 import { ReactComponent as call } from './icons/call.svg';
 import { ReactComponent as camera } from './icons/camera.svg';
+import { ReactComponent as canopyAvatar } from './icons/canopy_avatar.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
 import { ReactComponent as cards } from './icons/cards.svg';
 import { ReactComponent as cash } from './icons/cash.svg';
@@ -68,6 +71,7 @@ import { ReactComponent as fish } from './icons/fish.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
 import { ReactComponent as freeZone } from './icons/free-zone.svg';
+import { ReactComponent as freeZoneAvatar } from './icons/free-zone-avatar.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
 import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
@@ -76,6 +80,7 @@ import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
 import { ReactComponent as house } from './icons/house.svg';
+import { ReactComponent as houseAvatar } from './icons/house_avatar.svg';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
@@ -128,6 +133,7 @@ import { ReactComponent as security } from './icons/security.svg';
 import { ReactComponent as sertificate } from './icons/sertificate.svg';
 import { ReactComponent as settings } from './icons/settings.svg';
 import { ReactComponent as seven } from './icons/seven.svg';
+import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_avatar.svg';
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as star } from './icons/star.svg';
@@ -306,6 +312,12 @@ const sprite = {
   [TypesIcon.ACTIVESUN]: activeSun,
   [TypesIcon.NIGHT]: night,
   [TypesIcon.ACTIVENIGHT]: activeNight,
+  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
+  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
+  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
+  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
+  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
+  [TypesIcon.HOUSEAVATAR]: houseAvatar,
 };
 
 export const Icon = props => {
