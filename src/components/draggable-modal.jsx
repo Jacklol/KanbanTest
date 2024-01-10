@@ -3,7 +3,7 @@ import { ClosePopupLine } from '../assets/svgs/close-popup-line';
 import { AnimatePresence, motion, useAnimation } from 'framer-motion';
 import { StateContext } from './state-provider';
 
-export const DraggableModal = ({ children, show, onClose, isDragControls = true, isIndex }) => {
+export const DraggableModal = ({ children, show, onClose, isDragControls = true }) => {
   const { dragControls } = useContext(StateContext);
   const controls = useAnimation();
 
@@ -12,7 +12,6 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true,
   useEffect(() => {
     show && controls.start({ y: 0 });
   }, [show]);
-  console.log('isIndex', isIndex);
   return (
     <AnimatePresence>
       {show && (
@@ -44,10 +43,7 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true,
             bottom: window.innerHeight,
           }}
           transition={{ ease: 'easeInOut' }}
-          className={`draggable-modal-container ${isIndex && 'z-100'}`}
-          style={{
-            zIndex: isIndex && 289,
-          }}
+          className={`draggable-modal-container `}
         >
           <ClosePopupLine
             style={{
