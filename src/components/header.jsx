@@ -15,6 +15,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
@@ -40,6 +41,28 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    if (profile?.id) {
+      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+        withCredentials: true,
+      });
+
+      const onMessage = event => {
+        const data = JSON.parse(event.data);
+        setUnreadNotificationsCount(unreadNotificationsCount => {
+          const nextCount = (unreadNotificationsCount ?? 0) + data.unreadCount;
+          return nextCount || null;
+        });
+      };
+      eventSource.addEventListener('message', onMessage);
+
+      return () => {
+        eventSource.close();
+        eventSource.removeEventListener('message', onMessage);
+      };
+    }
+  }, []);
 
   return (
     <header className="header">
@@ -116,7 +139,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link notifications" to="/notifications">
-                <span>15</span>
+                <span>{unreadNotificationsCount || 0}</span>
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
