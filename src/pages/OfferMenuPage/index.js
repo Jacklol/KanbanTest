@@ -23,28 +23,6 @@ import { allowGroupSelector } from '../../selectors/allow-group';
 import { TypesIcon } from '../../types/TypesIcon';
 import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 
-const sectorModal = [
-  {
-    id: 100,
-    price: '12470',
-    type: TypesIcon.SECTOR,
-    sectorNumber: 1,
-    discount: 40,
-  },
-  {
-    id: 101,
-    price: '12470',
-    type: TypesIcon.SECTOR,
-    sectorNumber: 2,
-  },
-  {
-    id: 102,
-    price: '10650',
-    type: TypesIcon.BUILDING,
-    sectorNumber: 3,
-  },
-];
-
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
   const { isOpen: access, openModal: openAccess, closeModal: closeAccess } = useModal();
@@ -54,6 +32,7 @@ export const OfferMenuPage = () => {
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
   const allowGroup = useSelector(allowGroupSelector);
+  const [type, setType] = useState();
 
   const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
   const {
@@ -82,7 +61,7 @@ export const OfferMenuPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 17 }));
+    dispatch(getLocations({ id: 12 }));
   }, []);
 
   useEffect(() => {
@@ -378,7 +357,7 @@ export const OfferMenuPage = () => {
                 РЫБАЛКА
               </p>
               <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                <Checkbox checked={true} onChange={() => {}} />
+                <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
               </div>
             </div>
 
@@ -462,7 +441,7 @@ export const OfferMenuPage = () => {
                 ОТДЫХ
               </p>
               <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                <Checkbox checked={false} onChange={() => {}} />
+                <Checkbox checked={type === 'RELAX'} onChange={() => setType('RELAX')} />
               </div>
             </div>
 
@@ -546,7 +525,7 @@ export const OfferMenuPage = () => {
                 УСЛУГИ
               </p>
               <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-                <Checkbox checked={false} onChange={() => {}} />
+                <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
               </div>
             </div>
           </div>
@@ -595,7 +574,17 @@ export const OfferMenuPage = () => {
           </div>
 
           {/* <AccessSettings /> */}
-          {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.sections?.filter((it => it.sectionGroupId === item.id))} />)}
+          {/* {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.allowanceSectionGroups?.filter((it => it.sectionAllowanceGroupId === item.id))} />)} */}
+          {locations &&
+            locations[activeIndex]?.allowanceSectionGroups?.map(item => (
+              <AccessSettings
+                key={item.id}
+                data={item}
+                sectors={locations[activeIndex]?.sections?.filter(
+                  it => it.sectionAllowanceGroupId === item.id,
+                )}
+              />
+            ))}
           <div className="container">
             <Button
               marginTop={0}

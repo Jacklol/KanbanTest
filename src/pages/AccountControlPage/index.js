@@ -12,6 +12,7 @@ import { getAdmins, deleteAdmin } from '../../actions/profile-admin';
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
   const [adminId, setAdminId] = useState();
+  const [expand, setExpand] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [deleteReq, setDeleteReq] = useState(false);
@@ -35,16 +36,29 @@ export const AccountControl = () => {
 
   return (
     <Main title='Управление кабинетом' light lineHeight={32}>
-      <p
-        className='font-normal'
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          paddingRight: px(41),
-        }}
-      >
-        Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...<u>далее</u>
-      </p>
+      <div style={{ paddingRight: px(41) }}>
+        {expand ? <p
+          className="font-normal"
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+        Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте
+        кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте кабинетом,
+        объектами и услугами вместе с друзьями или сотрудниками <u onClick={() => setExpand(!expand)}>скрыть</u>
+        </p> :
+        <p
+          className="font-normal line-clamp-3"
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+          Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками... <u onClick={() => setExpand(!expand)}>далее</u>
+        </p>}
+      </div>
+      
       <p
         className='text-[#0a84fe] font-normal'
         style={{
