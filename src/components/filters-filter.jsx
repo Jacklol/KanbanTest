@@ -146,13 +146,13 @@ export const FiltersFilter = ({
                 Фото. Видео
               </p>
               <div>
-                <StyledGalleryFilters
+                {/* <StyledGalleryFilters
                   index={galleryIndexPhoto}
                   data={data}
                   setIndex={setGalleryIndexPhoto}
                   setAddSlide={setAddSlidePhoto}
                   addSlide={addSlidePhoto}
-                />
+                /> */}
               </div>
             </div>
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
@@ -163,13 +163,13 @@ export const FiltersFilter = ({
                 Схема. Размещение на карте
               </p>
               <div>
-                <StyledGalleryFilters
+                {/* <StyledGalleryFilters
                   index={galleryIndexMap}
                   data={data}
                   setIndex={setGalleryIndexMap}
                   setAddSlide={setAddSlideMap}
                   addSlide={addSlideMap}
-                />
+                /> */}
               </div>
             </div>
             <div

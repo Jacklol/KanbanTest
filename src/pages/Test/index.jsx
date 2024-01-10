@@ -12,6 +12,7 @@ import { appealsPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 import FishingMenu from '../../components/fishing-menu';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const Test = () => {
   const [show, setShow] = useState(false);
@@ -98,33 +99,35 @@ export const Test = () => {
   services:[],
   locationId:'',})
 
-  console.log(postData)
+  console.log(postData.landscape)
 
   useEffect(() => {
+    const landscape = selectedOptionsObjectFilters[2].length!==0?selectedOptionsObjectFilters[2]:
+    (selectedObjectFiltersRest[4].length!==0?selectedObjectFiltersRest[4]:selectedObjectFiltersRest[7])
     setPostData(
-      {...postData,
+      {
         number:'',
-  name:'',
-  description:'',
+  name:selectedObjectFiltersRest[2][0] || selectedObjectFiltersService[2][0],
+  description:selectedOptionsObjectFilters[7][0] || selectedObjectFiltersRest[7][0] || selectedObjectFiltersService[3][0],
   place:{
   freeZone: selectedOptionsObjectFilters[1].includes('free') ,
   brige:selectedOptionsObjectFilters[1].includes('bridge'),
   pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
   english:selectedOptionsObjectFilters[1].includes('english'),
   wild:selectedOptionsObjectFilters[1].includes('wild')},
-  landscape:[].concat(selectedOptionsObjectFilters[2],selectedObjectFiltersRest[4],selectedObjectFiltersRest[7]),
+
+  landscape:landscape,
   conditions:selectedOptionsObjectFilters[3],
-  objects:[].concat(selectedOptionsObjectFilters[4],selectedObjectFiltersRest[1]),
-  objectType:{opened:selectedOptionsObjectFilters[5].includes('opened'),
-  closed:selectedOptionsObjectFilters[5].includes('closed'),
-openedObjectRest:selectedObjectFiltersRest[4].includes('opened'),
-closedObjectRest:selectedObjectFiltersRest[4].includes('closed'),
+
+  objects:selectedOptionsObjectFilters[4] || selectedObjectFiltersRest[1],
+  objectType:{opened:selectedOptionsObjectFilters[5].includes('opened') || selectedObjectFiltersRest[4].includes('opened'),
+  closed:selectedOptionsObjectFilters[5].includes('closed') || selectedObjectFiltersRest[4].includes('closed'),
 spaType:selectedObjectFiltersRest[8]},
-  conveniences:[].concat(selectedOptionsObjectFilters[6],selectedObjectFiltersRest[5]),
+  conveniences:selectedOptionsObjectFilters[6] || selectedObjectFiltersRest[5],
   fishingType:selectedOptionsObjectFilters[7],
   discipline:selectedOptionsObjectFilters[8],
   direction:selectedOptionsObjectFilters[9],
-  additionalConditions:[10],
+  additionalConditions:selectedOptionsObjectFilters[10],
   fishType:selectedOptionsObjectFilters[11],
   aquazone:selectedObjectFiltersRest[9],
   forRest:selectedObjectFiltersRest[10],
@@ -138,6 +141,12 @@ spaType:selectedObjectFiltersRest[8]},
   }, [selectedOptionsObjectFilters,selectedObjectFiltersService,selectedObjectFiltersRest]);
 
   const [modalType,setModalType] = useState('fish')
+
+
+
+
+
+
 
   const modal = (type)=>{
     setIsShow(true)
