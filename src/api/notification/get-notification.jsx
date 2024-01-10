@@ -7,6 +7,5 @@ export const getNotification = async data => {
     method: 'GET',
     data,
   });
-
   return response;
 };
