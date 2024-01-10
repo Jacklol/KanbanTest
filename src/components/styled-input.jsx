@@ -3,6 +3,7 @@ import { px } from '../constants/Px';
 import InputMask from 'react-input-mask';
 import { regexEmail, timeDate } from '../constants/Component';
 import InputWithDataPicker from './input-with-dataPicker';
+import { type } from '@testing-library/user-event/dist/type';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -145,7 +146,6 @@ export const StyledInput = ({
         </select>
       ) : (
         <input
-          type={number && 'number'}
           maxlength={maxlength}
           value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}

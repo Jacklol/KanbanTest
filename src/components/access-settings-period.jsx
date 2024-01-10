@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import { period } from '../constants/Component/date-picker';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 // eslint-disable-next-line import/no-cycle
 import { DatePicker, Switch } from '.';
 
@@ -14,7 +13,6 @@ export const AccessSettingsPeriod = ({ date, setDate }) => {
   /* const [dataPickerId, setDataPickerId] = useState(0); */
 
   const onChangeValue = value => {
-    console.log(value, 'value');
     setDate({
       ...date,
       period: value,
@@ -44,71 +42,73 @@ export const AccessSettingsPeriod = ({ date, setDate }) => {
           <Switch toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
-      <div
-        style={{
-          gap: px(14),
-        }}
-        className="flex"
-      >
-        <div className="flex flex-col">
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Период на сборы (выезд)
-          </p>
+      {toggle && (
+        <div
+          style={{
+            gap: px(14),
+          }}
+          className="flex"
+        >
+          <div className="flex flex-col">
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="font-normal opacity-50"
+            >
+              Период на сборы (выезд)
+            </p>
 
-          <div
-            style={{
-              gap: px(10),
-            }}
-            className="flex flex-row"
-          >
-            <div>
-              <p
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingBottom: px(20),
-                }}
-                className="font-normal  opacity-50"
-              >
-                Время
-              </p>
-              <p
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                className="font-normal text-black"
-                onClick={() => setShow(true)}
-                aria-hidden
-              >
-                {date?.period.period}
-              </p>
-              <hr
-                className="text-black opacity-30"
-                style={{
-                  marginTop: px(5),
-                }}
-              />
+            <div
+              style={{
+                gap: px(10),
+              }}
+              className="flex flex-row"
+            >
+              <div>
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    paddingBottom: px(20),
+                  }}
+                  className="font-normal  opacity-50"
+                >
+                  Время
+                </p>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  className="font-normal text-black"
+                  onClick={() => setShow(true)}
+                  aria-hidden
+                >
+                  {date?.period.period}
+                </p>
+                <hr
+                  className="text-black opacity-30"
+                  style={{
+                    marginTop: px(5),
+                  }}
+                />
+              </div>
             </div>
           </div>
+          <DatePicker
+            singleItem
+            title="Период. Время"
+            show={show}
+            setShow={setShow}
+            data={period}
+            setPickerValue={onChangeValue}
+            pickerValue={date.period}
+            buttonTitle="Применить"
+          />
         </div>
-        <DatePicker
-          singleItem
-          title="Период. Время"
-          show={show}
-          setShow={setShow}
-          data={period}
-          setPickerValue={onChangeValue}
-          pickerValue={date.period}
-          buttonTitle="Применить"
-        />
-      </div>
+      )}
     </div>
   );
 };
