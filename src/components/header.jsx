@@ -10,11 +10,14 @@ import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { getNotificationCount } from '../api/notification';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
+  console.log(unreadNotificationsCount, 'test');
 
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
@@ -40,6 +43,27 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+      withCredentials: true,
+    });
+    console.log(eventSource);
+
+    const onMessage = event => {
+      const data = JSON.parse(event.data);
+      setUnreadNotificationsCount(unreadNotificationsCount => {
+        const nextCount = (unreadNotificationsCount ?? 0) + data.unreadCount;
+        return !nextCount ? null : nextCount;
+      });
+    };
+    eventSource.addEventListener('message', onMessage);
+
+    return () => {
+      eventSource.close();
+      eventSource.removeEventListener('message', onMessage);
+    };
+  }, []);
 
   return (
     <header className="header">
