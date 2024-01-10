@@ -19,20 +19,18 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 export const SelectionPage = () => {
   const dispatch = useDispatch();
-  const date = new Date();
-  const hour = date?.getHours();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
-  const [openModals, setOpenModals] = useState([]); // состояние для хранения открытых модальных окон
-  console.log(openModals);
+  const [openModals, setOpenModals] = useState(); // состояние для хранения открытых модальных окон
+  // modalId = 0
   const { isOpen: price, openModal: openPrice, closeModal: closePrice } = useModal();
+  // modalId = 1
   const {
     isOpen: dram,
     openModal: openDram,
     closeModal: closeDram,
     setIsOpen: setDram,
   } = useModal();
-  const { isOpen: isOpenModal3, openModal: openModal3, closeModal: closeModal3 } = useModal();
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
@@ -184,28 +182,27 @@ export const SelectionPage = () => {
   useEffect(() => {
     dispatch(getSectors({ id: 1 }));
   }, []);
+  useEffect(() => {
+    dispatch(getSectors({ id: 1 }));
+  }, []);
 
   return (
     <div>
       <DatePicker
+        modalId={1}
         singleItem
         title={drumData?.[pickerId]?.title}
         show={dram}
         setShow={setDram}
         data={drumData?.[pickerId]?.data}
         setPickerValue={onchangeValue}
-        // pickerValue={{
-        //   firstNumber: pickerDate?.firstNumber,
-        //   secondNumber: pickerDate?.secondNumber,
-        //   thirdNumber: pickerDate?.thirdNumber,
-        // }}
         pickerValue={pickerDate}
         buttonTitle="Применить"
-        isIndex
       />
 
-      <Modal isOpen={price} onClose={closePrice}>
+      <Modal key={0} isOpen={price} onClose={closePrice}>
         <ModalPrice
+          modalId={0}
           header="Цена. Скидка. Акции"
           dropdownTitle="Пруд бобровый"
           checkPrice={checkPrice}
