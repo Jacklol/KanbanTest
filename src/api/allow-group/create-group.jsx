@@ -3,7 +3,7 @@ import { request } from '../../helpers/api/request';
 export const createGroup = async data => {
   // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
-    url: `section-group`,
+    url: `section-allowance`,
     method: 'POST',
     data,
   });
