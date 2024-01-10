@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -15,6 +15,8 @@ import {
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
+import { profileSelector, profileByIdSelector } from '../../selectors/profile';
+import { getProfileById } from '../../actions/profile';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
@@ -27,6 +29,8 @@ export const TransferPage = () => {
   const [value, setValue] = useState();
   const [confirm, setConfirm] = useState(false);
   const [submit, setSubmit] = useState(false);
+  const profile = useSelector(profileSelector);
+  const profileById = useSelector(profileByIdSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -70,6 +74,19 @@ export const TransferPage = () => {
     setConfirm(false);
     setSubmit(true);
   };
+
+  const handleConfirm = value => {
+    dispatch(getProfileById({id: value}));
+    setConfirm(true);
+  };
+
+  console.log(profile);
+
+  /* useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]); */
 
   return (
     <Main
@@ -271,7 +288,7 @@ export const TransferPage = () => {
                   >
                     <img
                       className='rounded-[50%]'
-                      src={user}
+                      src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
                       alt='user'
                       style={{
                         height: px(60),
@@ -286,7 +303,7 @@ export const TransferPage = () => {
                           lineHeight: px(26),
                         }}
                       >
-                        Григорий Отрепьев
+                        {profile?.name}
                       </p>
                       <p
                         className='font-normal'
@@ -295,7 +312,7 @@ export const TransferPage = () => {
                           lineHeight: px(20),
                         }}
                       >
-                        ID: 75847575
+                        ID: {profile?.id}
                       </p>
                       <p
                         className='font-normal'
@@ -317,6 +334,7 @@ export const TransferPage = () => {
                   </p>
                   <div className='mb-[10px]'>
                     <StyledInput
+                      number
                       onChange={(e) => changeHandler(e)}
                       value={value}
                       placeholder='Введите ID кабинета ...'
@@ -329,7 +347,7 @@ export const TransferPage = () => {
                     height={60}
                     borderRadius={0}
                     className='w-full'
-                    onClick={() => setConfirm(true)}
+                    onClick={() => handleConfirm(value)}
                   >
                     Отправить на заверение
                   </Button>
@@ -364,7 +382,7 @@ export const TransferPage = () => {
             >
               <img
                 className='rounded-[50%]'
-                src={user}
+                src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
                 alt='user'
                 style={{
                   height: px(60),
@@ -379,7 +397,7 @@ export const TransferPage = () => {
                     lineHeight: px(26),
                   }}
                 >
-                  Григорий Отрепьев
+                  {profileById?.name}
                 </p>
                 <p
                   className='font-normal'
@@ -388,7 +406,7 @@ export const TransferPage = () => {
                     lineHeight: px(20),
                   }}
                 >
-                  ID: 75847575
+                  ID: {profileById?.id}
                 </p>
               </div>
             </div>

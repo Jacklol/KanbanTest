@@ -39,7 +39,7 @@ export const appealsPage = [
   {
     id: 1,
     title: 'Финансовый отдел',
-    telegram: 'https://t.me/shama_nchez',
+    telegram: 'https://t.me/shama',
     viber: 'viber://chat?number=+375297347320',
     whatsapp: 'https://wa.me/+79235678910',
   },
@@ -53,14 +53,14 @@ export const appealsPage = [
   {
     id: 3,
     title: 'Отдел претензий',
-    telegram: 'https://t.me/shama_nchez',
+    telegram: 'https://t.me/shama_n',
     viber: 'viber://chat?number=+375297347320',
     whatsapp: 'https://wa.me/+79235678910',
   },
   {
     id: 4,
     title: 'Как улучшить',
-    telegram: 'https://t.me/shama_nchez',
+    telegram: 'https://t.me/shama_nche',
     viber: 'viber://chat?number=+375297347320',
     whatsapp: 'https://wa.me/+79235678910',
   },
