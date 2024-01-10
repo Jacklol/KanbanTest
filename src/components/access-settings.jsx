@@ -21,13 +21,13 @@ export const AccessSettings = ({ data, sectors }) => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-  const [monday, setMonday] = useState();
-  const [tuesday, setTuesday] = useState();
-  const [wednesday, setWednesday] = useState();
-  const [thursday, setThursday] = useState();
-  const [friday, setFriday] = useState();
-  const [saturday, setSaturday] = useState();
-  const [sunday, setSunday] = useState();
+  const [monday, setMonday] = useState(data?.workdays[0] === true ? 'workday' : data?.weekends[0] === true ? 'weekday' : '');
+  const [tuesday, setTuesday] = useState(data?.workdays[1] === true ? 'workday' : data?.weekends[1] === true ? 'weekday' : '');
+  const [wednesday, setWednesday] = useState(data?.workdays[2] === true ? 'workday' : data?.weekends[2] === true ? 'weekday' : '');
+  const [thursday, setThursday] = useState(data?.workdays[3] === true ? 'workday' : data?.weekends[3] === true ? 'weekday' : '');
+  const [friday, setFriday] = useState(data?.workdays[4] === true ? 'workday' : data?.weekends[4] === true ? 'weekday' : '');
+  const [saturday, setSaturday] = useState(data?.workdays[5] === true ? 'workday' : data?.weekends[5] === true ? 'weekday' : '');
+  const [sunday, setSunday] = useState(data?.workdays[6] === true ? 'workday' : data?.weekends[6] === true ? 'weekday' : '');
   const [hide, setHide] = useState(true);
   const [openToggle, setOpenToggle] = useState(false);
   const [blockToggle, setBlockToggle] = useState(false);
@@ -41,7 +41,7 @@ export const AccessSettings = ({ data, sectors }) => {
   const [card, setCard] = useState(false);
   const [periodValue, setPeriodValue] = useState({
     period: {
-      period: '1час',
+      period: data?.prefDeparture,
     },
   });
 
@@ -108,7 +108,7 @@ export const AccessSettings = ({ data, sectors }) => {
   const onChangeValueFull = value => {
     setHoursNumberValueFull({
       ...date,
-      hoursNumberFull: value,
+      hoursNumber: value,
     });
   };
 
@@ -144,12 +144,26 @@ export const AccessSettings = ({ data, sectors }) => {
     if (data) dispatch(
       updateGroup({
         data: {
-          payment: [card ? 'card' : '', money ? 'money' : '', cash ? 'cash' : ''],
+          prefDeparture: periodValue.period.period,
         },
         id: data.id,
       }),
     );
-  }, [card, cash, money]);
+  }, [periodValue]);
+
+  console.log(periodValue);
+
+  useEffect(() => {
+    if (data)
+      dispatch(
+        updateGroup({
+          data: {
+            payment: [card ? 'card' : '', money ? 'money' : '', cash ? 'cash' : ''],
+          },
+          id: data.id,
+        }),
+      );
+  }, [card, money, cash]);
 
   useEffect(() => {
     data && data?.weekends?.length > 0 && setMonday(data.workdays[0] ? 'workday' : data.weekends[0] ? 'weekday' : '');
@@ -554,7 +568,7 @@ export const AccessSettings = ({ data, sectors }) => {
                       ? 'text-[#FF0A0A]'
                       : 'text-[#39CA24]'
                   }`}
-                  onClick={() => setShowHours(true)}
+                  onClick={() => setShowHoursFull(true)}
                   aria-hidden
                 >
                   {hoursNumberValueFull.hoursNumber?.hoursNumber}
@@ -585,7 +599,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   onClick={() => setShowHours(true)}
                   aria-hidden
                 >
-                  {hoursNumberValue.hoursNumber?.hoursNumber}
+                  {hoursNumberValue?.hoursNumber?.hoursNumber}
                 </p>
                 <DatePicker
                   singleItem
@@ -594,7 +608,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   setShow={setShowHours}
                   data={hoursNumber}
                   setPickerValue={onChangeValue}
-                  pickerValue={hoursNumberValue.hoursNumber}
+                  pickerValue={hoursNumberValue?.hoursNumber}
                   buttonTitle="Применить"
                 />
               </div>

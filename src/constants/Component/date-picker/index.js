@@ -609,7 +609,7 @@ export const period = {
 export const hoursNumber = {
   hoursNumber: [
     '0',
-        '1',
+    '1',
     '2',
     '3',
     '4',
