@@ -1,10 +1,11 @@
-import { request } from '@/helpers/api/request';
+import { request } from '../../helpers/api/request';
 
-export const getNotification = async (data) => {
+export const getNotification = async data => {
+  // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
-    url: `notification/test-select`,
+    url: `notification`,
     method: 'GET',
-    data
+    data,
   });
 
   return response;

@@ -66,7 +66,7 @@ export const UserProfile = () => {
   }, [show, showSearch]);
 
   const zeroId = addLeadingZeros(profile?.id);
-  const number = profile?.name.length + profile?.surname.length;
+  const number = profile?.name?.length + profile?.surname?.length;
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
