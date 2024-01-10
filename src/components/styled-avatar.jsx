@@ -156,7 +156,7 @@ export const StyledAvatar = ({ index }) => {
             padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
           }}
           className={`flex items-center ${
-            slideIndex !== 9 ? 'justify-between' : 'justify-center'
+           'justify-center'
           }  w-full`}
         >
         <div>
@@ -185,7 +185,7 @@ export const StyledAvatar = ({ index }) => {
               {styledAvatar?.[slideIndex]?.title}
             </p>
           </div>
-          {slideIndex !== 9 && (
+          {/* {slideIndex !== 9 && (
             <Icon
               type={TypesIcon.ARROWRIGHT}
               viewBox='0 0 21 14'
@@ -194,7 +194,7 @@ export const StyledAvatar = ({ index }) => {
               className={`${disabled && 'opacity-30'}`}
               onClick={!disabled ? changeSlideIndexPlus : null}
             />
-          )}
+          )} */}
         </div>
         <div
           style={{
@@ -204,7 +204,7 @@ export const StyledAvatar = ({ index }) => {
           className='relative bg-[#0A84FE4D] overflow-y-scroll  '
           key={slideIndex}
         >
-          {!filesSrc && (
+          {/* {!filesSrc && (
             <div
               style={{
                 width: px(styledAvatar?.[slideIndex]?.cropWidth),
@@ -215,7 +215,7 @@ export const StyledAvatar = ({ index }) => {
             >
               <Icon type={TypesIcon.RESIZE} viewBox='0 0 70 70' width={px(70)} height={px(70)} />
             </div>
-          )}
+          )} */}
 
               <Cropper
                 key={slideIndex}
@@ -245,12 +245,13 @@ export const StyledAvatar = ({ index }) => {
             </div>
           </div>
           <div>
-            <Pagination size={styledAvatar?.length} activIndex={slideIndex} />
+            {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
             <>
               <div
                 className=' flex flex-row justify-center items-center'
                 style={{
                   padding: `${px(0)} ${px(15)}`,
+                  paddingTop: px(14),
                 }}
               >
                 <div

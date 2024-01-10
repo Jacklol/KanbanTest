@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 
 import { priceMenuData } from '../constants/Component';
+import { priceModalSectors, tarifCardValues } from '../constants/Component/price-modal';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
@@ -8,11 +9,12 @@ import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
-import { PeriodDatepicker } from './period-datepicker';
+import { Sector } from './sector';
 import { StateContext } from './state-provider';
 import { TarifCard } from './tarif-card';
 
 export const ModalPrice = ({
+  modalId,
   header,
   checkPrice,
   isCheckedPrice,
@@ -21,18 +23,13 @@ export const ModalPrice = ({
   dropdownTitle,
   onClick,
   buttonTitle,
-  time,
-  datePickerArray,
-  startDate,
-  endTime,
-  endDate,
+  pickerDate,
   openPicker,
-
-  showPicker,
-  setShowPicker,
-  pickerId,
+  selectedOption,
+  handleOptionChange,
 }) => {
   const { dragControls } = useContext(StateContext);
+
   return (
     <div style={{ paddingBottom: px(80) }}>
       <div
@@ -154,37 +151,74 @@ export const ModalPrice = ({
           ))}
         </div>
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
+
+        <p
+          style={{ fontSize: px(32), lineHeight: px(43), paddingTop: px(20) }}
+          className="font-light"
+        >
+          A
+        </p>
         <div
           style={{
-            marginTop: px(20),
+            gap: px(10),
+            paddingTop: px(10),
+            paddingBottom: px(20),
           }}
+          className="flex flex-wrap"
         >
-          <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-            A
-          </p>
-          <div
-            style={{
-              marginTop: px(10),
-              marginBottom: px(20),
-              gap: px(10),
-            }}
-            className="flex flex-wrap"
-          />
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-              Тарифы
-            </p>
-            <p
-              style={{ fontSize: px(15), lineHeight: px(20) }}
-              className="font-normal text-[#0A84FE]"
-            >
-              показать
-            </p>
-          </div>
+          {priceModalSectors?.map(item => (
+            <Sector
+              key={item?.id}
+              sectorNumber={item?.sectorNumber}
+              discount={item?.discount}
+              type={item?.type}
+              price={item?.price}
+            />
+          ))}
         </div>
-        <p>Выберите периоды. Установите цены и условия:</p>
-        <div>
-          <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ"  />
+        <div
+          style={{
+            gap: px(10),
+          }}
+          className="flex flex-wrap"
+        />
+        <div className="flex items-center justify-between">
+          <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
+            Тарифы
+          </p>
+          <p
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="font-normal text-[#0A84FE]"
+          >
+            скрыть
+          </p>
+        </div>
+
+        <p
+          style={{ fontSize: px(15), lineHeight: px(20) }}
+          className=" whitespace-pre-wrap font-normal"
+        >
+          {`Выберите периоды. Установите\nцены и условия:`}
+        </p>
+        <div
+          style={{
+            paddingBottom: px(20),
+            paddingTop: px(20),
+          }}
+          className="flex items-center justify-between"
+        >
+          <div />
+          <div>
+            <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+          </div>
+          <Checkbox
+            margin
+            checked
+            onChange={e => handleOptionChange(e)}
+            style={{
+              margin: '0px',
+            }}
+          />
         </div>
         <div
           className="flex flex-col"
@@ -200,28 +234,284 @@ export const ModalPrice = ({
               Указать время работы
             </p>
           </div>
-          <PeriodDatepicker
-            time={time}
-            datePickerArray={datePickerArray}
-            startDate={startDate}
-            endTime={endTime}
-            endDate={endDate}
-            openPicker={openPicker}
-            gap={14}
-            show={showPicker}
-            setShow={setShowPicker}
-            id={pickerId}
-            paddingBottom={13}
-            onlyTime
-          />
-        </div>
-        {buttonTitle && (
           <div
             style={{
-              marginRight: px(15),
+              gap: px(36),
             }}
-            className="w-full"
+            className="flex "
           >
+            <div style={{ gap: px(13) }} className="flex flex-col ">
+              <div>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Начало периода
+                </p>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Время
+                </p>
+              </div>
+              <div>
+                <div
+                  onClick={() => {
+                    openPicker(2);
+                  }}
+                  onKeyDown={() => {
+                    openPicker(2);
+                  }}
+                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                >
+                  06:00
+                </div>
+                <hr
+                  className="text-black opacity-30"
+                  style={{
+                    marginTop: px(4),
+                    width: px(50),
+                  }}
+                />
+              </div>
+            </div>
+            <div style={{ gap: px(13) }} className="flex flex-col ">
+              <div>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Конец периода
+                </p>
+                <p
+                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="font-normal opacity-50"
+                >
+                  Время
+                </p>
+              </div>
+              <div
+                onClick={() => {
+                  openPicker(1);
+                }}
+                onKeyDown={() => {
+                  openPicker(1);
+                }}
+              >
+                <p style={{ fontSize: px(20), lineHeight: px(26) }}>19:00</p>
+                <hr
+                  className="text-black opacity-30"
+                  style={{
+                    marginTop: px(4),
+                    width: px(50),
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            gap: px(20),
+            marginTop: px(40),
+          }}
+          className="flex flex-col"
+        >
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+            className="font-normal"
+          >
+            Тариф для 1-го гостя
+          </p>
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+              Поймал - отпусти
+            </p>
+            <div></div>
+            <div
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              0
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+              Поймал - отпусти
+            </p>
+            <div>Без нормы вылова</div>
+            <div
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              0
+            </div>
+          </div>
+
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Стоимость аренды
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              2500
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Стоимость залога
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              20%
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Наценка на выходные
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              20%
+            </p>
+          </div>
+          <div
+            onClick={() => {}}
+            onKeyDown={() => {}}
+            className="flex flex-row items-center justify-between"
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+            >
+              Штраф за поздний выезд (1 час)
+            </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              700
+            </p>
+          </div>
+        </div>
+        <div
+          style={{
+            paddingTop: px(20),
+            paddingBottom: px(13.7),
+          }}
+        >
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className="font-normal opacity-50"
+          >
+            Предельное время позднего выезда
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className="font-normal opacity-50"
+          >
+            Период
+          </p>
+        </div>
+
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(5),
+          }}
+          className="inline-block border-b-[1px] border-solid border-black border-opacity-30"
+          onClick={() => {
+            openPicker(6);
+          }}
+          onKeyDown={() => {
+            openPicker(6);
+          }}
+        >
+          2 часа
+        </div>
+        <div style={{ gap: px(20) }} className="flex flex-col">
+          {tarifCardValues?.map(item => (
+            <div key={item?.id} className="flex items-center justify-between">
+              <div />
+              <TarifCard
+                price={item?.price}
+                time={item?.time}
+                endTime={item?.endTime}
+                typeTime={item?.typeTime}
+              />
+              <Checkbox
+                margin
+                checked={selectedOption === item?.value}
+                value={item?.value}
+                onChange={e => handleOptionChange(e)}
+                style={{
+                  margin: '0px',
+                }}
+              />
+            </div>
+          ))}
+        </div>
+
+        {buttonTitle && (
+          <div>
             <Button
               className="w-full border-[1px] border-solid border-[#dddddd]"
               marginTop={10}

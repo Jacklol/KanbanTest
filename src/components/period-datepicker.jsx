@@ -89,6 +89,7 @@ export const PeriodDatepicker = ({
                     className="text-black opacity-30"
                     style={{
                       marginTop: px(5),
+                      width: px(50),
                     }}
                   />
                 </div>

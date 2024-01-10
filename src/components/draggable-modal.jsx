@@ -12,7 +12,6 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true 
   useEffect(() => {
     show && controls.start({ y: 0 });
   }, [show]);
-
   return (
     <AnimatePresence>
       {show && (
@@ -24,7 +23,7 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true 
           exit={{
             y: window.innerHeight,
           }}
-          drag='y'
+          drag="y"
           dragControls={dragControls}
           dragListener={!isDragControls}
           onDragEnd={(event, info) => {
@@ -44,13 +43,13 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true 
             bottom: window.innerHeight,
           }}
           transition={{ ease: 'easeInOut' }}
-          className='draggable-modal-container'
+          className={`draggable-modal-container `}
         >
           <ClosePopupLine
             style={{
               touchAction: 'auto',
             }}
-            onPointerDown={(e) => {
+            onPointerDown={e => {
               dragControls.start(e);
             }}
           />

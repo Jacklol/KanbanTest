@@ -31,7 +31,8 @@ export const StyledInput = ({
   letEmailValidation,
   cursorPointer,
   onKeyDown,
-                              maxlength
+                              maxlength,
+  titleColor
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -65,6 +66,7 @@ export const StyledInput = ({
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
             marginRight: bigTitle && px(-18),
+            color: titleColor && 'red'
           }}
         >
           {title}

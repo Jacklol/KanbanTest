@@ -19,7 +19,8 @@ export const SettingProfileInfo = ({
   const valuesEntries = Object.entries(valuesObj);
 
   const handleInputChange = (key, value) => {
-    setValues((prevInputs) => ({
+    console.log(key, value, '23322332323');
+    setValues(prevInputs => ({
       ...prevInputs,
       [key]: value,
     }));
@@ -29,19 +30,21 @@ export const SettingProfileInfo = ({
       style={{
         marginTop: px(16),
       }}
-      className='flex flex-col '
+      className="flex flex-col "
     >
-      <div className='min-w-full '>
+      <div className="min-w-full ">
         {valuesEntries.map(([key, value], index) => {
           return (
-            <div className={`${index === 3 && 'cursor-pointer'}`}
+            <div
+              className={`${index === 3 && 'cursor-pointer'}`}
               onClick={
-                navigateChangeEmail && index === 3 ? navigateChangeEmail:
-                (onClick
-                  ? () => {
-                      onClick(index);
-                    }
-                  : () => {})
+                navigateChangeEmail && index === 3
+                  ? navigateChangeEmail
+                  : onClick
+                    ? () => {
+                        onClick(index);
+                      }
+                    : () => {}
               }
               key={key}
             >
@@ -58,7 +61,7 @@ export const SettingProfileInfo = ({
                     ? values[key]?.charAt(0)?.toUpperCase() + values[key]?.slice(1)
                     : ''
                 }
-                onChange={(e) => handleInputChange(key, e.target.value)}
+                onChange={e => handleInputChange(key, e.target.value)}
                 isMarginBottom={isMarginBottom}
                 isSettingsProfilePage={isSettingsProfilePage}
                 textOpacity={50}
