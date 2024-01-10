@@ -41,7 +41,7 @@ export const AccessSettings = ({ data, sectors }) => {
   const [card, setCard] = useState(false);
   const [periodValue, setPeriodValue] = useState({
     period: {
-      period: '1час',
+      period: data?.prefDeparture,
     },
   });
 
@@ -144,12 +144,26 @@ export const AccessSettings = ({ data, sectors }) => {
     if (data) dispatch(
       updateGroup({
         data: {
-          payment: [card ? 'card' : '', money ? 'money' : '', cash ? 'cash' : ''],
+          prefDeparture: periodValue.period.period,
         },
         id: data.id,
       }),
     );
-  }, [card, cash, money]);
+  }, [periodValue]);
+
+  console.log(periodValue);
+
+  useEffect(() => {
+    if (data)
+      dispatch(
+        updateGroup({
+          data: {
+            payment: [card ? 'card' : '', money ? 'money' : '', cash ? 'cash' : ''],
+          },
+          id: data.id,
+        }),
+      );
+  }, [card, money, cash]);
 
   useEffect(() => {
     data && data?.weekends?.length > 0 && setMonday(data.workdays[0] ? 'workday' : data.weekends[0] ? 'weekday' : '');
