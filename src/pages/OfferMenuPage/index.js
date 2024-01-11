@@ -23,6 +23,24 @@ import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
 
+const formatKey = (object, key) =>
+  Array.isArray(object[key])
+    ? `${key}[]`
+    : object[key] instanceof File
+      ? key
+      : typeof object[key] === 'object'
+        ? `${key}{}`
+        : key;
+
+const toFormData = object => {
+  const formData = new FormData();
+  Object.keys(object).forEach(key => {
+    if (object[key] instanceof File) formData.append(formatKey(object, key), object[key]);
+    else if (typeof object[key] !== 'object') formData.append(formatKey(object, key), object[key]);
+    else formData.append(formatKey(object, key), JSON.stringify(object[key]));
+  });
+  return formData;
+};
 
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
@@ -35,18 +53,19 @@ export const OfferMenuPage = () => {
   const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
 
-  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],
+  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
+    1: [],
     2: [],
     3: [],
     4: [],
     5: [],
     6: [],
     7: [''],
-    8: [],
+    8: '',
     9: [],
-    10:[],
-    11:[],
-    12:[],
+    10: [],
+    11: [],
+    12: [],
   });
 
   const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
@@ -65,8 +84,8 @@ export const OfferMenuPage = () => {
 
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
     1: [],
-    2:[''],
-    3:['']
+    2: [''],
+    3: [''],
   });
 
   const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
@@ -106,106 +125,139 @@ export const OfferMenuPage = () => {
     dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
   }, [activeIndex, locations]);
 
+  const [modalType, setModalType] = useState(1);
+  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
+  const [imgUrl, setImgUrl] = useState('');
+  const [schemaUrl, setSchemaUrl] = useState('');
+  const [postData, setPostData] = useState({
+    number: '11',
+    name: '',
+    description: '',
+    place: {
+      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
+      brige: selectedOptionsObjectFilters[1].includes('bridge'),
+      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
+      english: selectedOptionsObjectFilters[1].includes('english'),
+      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
+    },
+    landscape: [],
+    conditions: [],
+    objects: [],
+    objectType: {},
+    conveniences: [{}],
+    fishingType: '',
+    discipline: [],
+    direction: [],
+    additionalConditions: [],
+    fishType: [],
+    aquazone: [],
+    forRest: [],
+    services: [],
+    locationId: '',
+    // images: '',
+    // schemas: '',
+  });
 
-  const [modalType,setModalType] = useState(1)
-  const [locationsNameId,setLocationsNameId] = useState({title:'',id:''})
-  const [imgUrl,setImgUrl] = useState('')
-  const [schemaUrl,setSchemaUrl] = useState('')
-  const [postData,setPostData] = useState({number:'11',
-  name:'',
-  description:'',
-  place:{
-  freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-  brige:selectedOptionsObjectFilters[1].includes('bridge'),
-  pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
-  english:selectedOptionsObjectFilters[1].includes('english'),
-  wild:selectedOptionsObjectFilters[1].includes('wild') || false},
-  landscape:[],
-  conditions:[],
-  objects:[],
-  objectType:{},
-  conveniences:[],
-  fishingType:'',
-  discipline:[],
-  direction:[],
-  additionalConditions:[],
-  fishType:[],
-  aquazone:[],
-  forRest:[],
-  services:[],
-  locationId:'',})
+  //  console.log(postData,'ppppp')
 
-//  console.log(postData,'ppppp')
-  
-//  console.log(locationsNameId,'ididididi')
-
+  //  console.log(locationsNameId,'ididididi')
 
   useEffect(() => {
-    const data = modalType===1?selectedOptionsObjectFilters:(modalType===2?selectedObjectFiltersRest:selectedObjectFiltersService)
-const locationRest = [].concat(selectedObjectFiltersRest[4],selectedObjectFiltersRest[7])
-    setPostData(
-      {
-        number:'11',
-  name:modalType===1?locationsNameId?.title:data[2],
-  description:modalType===1?data[7][0]:(modalType===2?data[11][0]:data[3][0]) ,
-  place:{
-  freeZone: data[1].includes('free') ,
-  brige:data[1].includes('bridge'),
-  pontoon:data[1].includes('pontoon'),
-  english:data[1].includes('english'),
-  wild:data[1].includes('wild')},
-  landscape:modalType===1?data[2]:(modalType===2?locationRest:[]),
-  conditions:modalType!==3?data[3]:[],
-  objects: modalType===1?data[4] :(modalType===2? data[1] : []),
+    const data =
+      modalType === 1
+        ? selectedOptionsObjectFilters
+        : modalType === 2
+          ? selectedObjectFiltersRest
+          : selectedObjectFiltersService;
+    const locationRest = [].concat(selectedObjectFiltersRest[4], selectedObjectFiltersRest[7]);
+    setPostData({
+      number: '11',
+      name: modalType === 1 ? locationsNameId?.title : data[2],
+      description: modalType === 1 ? data[7][0] : modalType === 2 ? data[11][0] : data[3][0],
+      place: {
+        freeZone: data[1].includes('free'),
+        brige: data[1].includes('bridge'),
+        pontoon: data[1].includes('pontoon'),
+        english: data[1].includes('english'),
+        wild: data[1].includes('wild'),
+      },
+      landscape: modalType === 1 ? data[2] : modalType === 2 ? locationRest : [],
+      conditions: modalType !== 3 ? data[3] : [],
+      objects: modalType === 1 ? data[4] : modalType === 2 ? data[1] : [],
 
-  objectType:{opened: modalType===1?data[5].includes('opened') : modalType===2? data[5]?.includes('openedObject'):false,
-  closed:modalType===1?data[5].includes('closed') : modalType===2?data[5]?.includes('closedObject'):false,
+      objectType: {
+        opened:
+          modalType === 1
+            ? data[5].includes('opened')
+            : modalType === 2
+              ? data[5]?.includes('openedObject')
+              : false,
+        closed:
+          modalType === 1
+            ? data[5].includes('closed')
+            : modalType === 2
+              ? data[5]?.includes('closedObject')
+              : false,
 
-  spaType:modalType===2 && data[8][0]},
-  conveniences:data[6] || [],
+        spaType: modalType === 2 && data[8][0],
+      },
+      conveniences: [{ geu: '1' }, { geu: '2' }],
 
-  fishingType:modalType===1?data[8]:'',
-  discipline:modalType===1?data[9] :[],
-  direction:modalType===1?data[10] : [],
-  additionalConditions:modalType===1? data[11] :[],
-  fishType:modalType===1?data[12] :[],
-  aquazone:data[9] || [],
-  forRest:data[10] || [],
-  services:modalType===1 || modalType===2? []:data[1],
-  //  locationId:locationsNameId?.id,
-  locationId:'2'
+      fishingType: modalType === 1 ? data[8] : '',
+      discipline: modalType === 1 ? data[9] : [],
+      direction: modalType === 1 ? data[10] : [],
+      additionalConditions: modalType === 1 ? data[11] : [],
+      fishType: modalType === 1 ? data[12] : [],
+      aquazone: data[9] || [],
+      forRest: data[10] || [],
+      services: modalType === 1 || modalType === 2 ? [] : data[1],
+      //  locationId:locationsNameId?.id,
+      locationId: '2',
+      // images: imgUrl,
+      // schemas: schemaUrl,
+    });
+  }, [
+    selectedOptionsObjectFilters,
+    selectedObjectFiltersService,
+    selectedObjectFiltersRest,
+    imgUrl,
+    schemaUrl,
+  ]);
 
-      }
-    )
+  console.log('postdata', postData);
 
-    
-  }, [selectedOptionsObjectFilters,selectedObjectFiltersService,selectedObjectFiltersRest,imgUrl,schemaUrl]);
+  const payload = {
+    locationId: postData.locationId,
+    number: postData.number,
+    fdhjyetagsrhdghsrfdg: 'ugytaedsfgnhrsfdg',
+  };
 
-console.log(postData.fishingType)
-  const formData = new FormData();
-  formData.append('number', JSON.stringify(postData.number));
-  formData.append('name', JSON.stringify(postData.name));
-  formData.append('description', JSON.stringify(postData.description));
-  formData.append('place', JSON.stringify(postData.place));
-  formData.append('landscape', JSON.stringify(postData.landscape));
-  formData.append('conditions',JSON.stringify( postData.conditions));
-  formData.append('objects', JSON.stringify(postData.objects));
-  formData.append('objectType', JSON.stringify(postData.objectType));
-  formData.append('conveniences', JSON.stringify(postData.conveniences));
-  formData.append('fishingType', JSON.stringify('jhguyg'));
-  formData.append('discipline', JSON.stringify(postData.discipline));
-  formData.append('direction', JSON.stringify(postData.direction));
-  formData.append('additionalConditions', JSON.stringify(postData.additionalConditions));
-  formData.append('fishType', JSON.stringify(postData.fishType));
-  formData.append('aquazone', JSON.stringify(postData.aquazone));
-  formData.append('forRest', JSON.stringify(postData.forRest));
-  formData.append('services', JSON.stringify(postData.services));
-  formData.append('locationId',JSON.stringify(postData.locationId));
-  // formData.append('images', imgUrl);
-  // formData.append('shemas', schemaUrl);
+  const formData = toFormData(postData);
 
+  formData.append('images', imgUrl);
+  formData.append('sсhemas', imgUrl);
+  // const formData = new FormData();
+  // formData.append('number', JSON.stringify(postData.number));
+  // formData.append('name', JSON.stringify(postData.name));
+  // formData.append('description', JSON.stringify(postData.description));
+  // formData.append('place{}', JSON.stringify(postData.place));
+  // formData.append('landscape[]', JSON.stringify(postData.landscape));
+  // formData.append('conditions[]', JSON.stringify(postData.conditions));
+  // formData.append('objects[]', JSON.stringify(postData.objects));
+  // formData.append('objectType{}', JSON.stringify(postData.objectType));
+  // formData.append('conveniences[]', JSON.stringify(postData.conveniences));
+  // formData.append('fishingType', 'jhguyg');
+  // formData.append('discipline[]', JSON.stringify(postData.discipline));
+  // formData.append('direction[]', JSON.stringify(postData.direction));
+  // formData.append('additionalConditions[]', JSON.stringify(postData.additionalConditions));
+  // formData.append('fishType[]', JSON.stringify(postData.fishType));
+  // formData.append('aquazone[]', JSON.stringify(postData.aquazone));
+  // formData.append('forRest[]', JSON.stringify(postData.forRest));
+  // formData.append('services[]', JSON.stringify(postData.services));
+  // formData.append('locationId', postData.locationId);
+  
 
-  console.log(imgUrl,'imgggg')
+  console.log(imgUrl, 'imgggg');
   return (
     <>
       <div className="home-add-popup-container" style={{ height: px(60) }}>
@@ -398,18 +450,16 @@ console.log(postData.fishingType)
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
           index={activeIndex}
           selectedObjectFiltersService={selectedObjectFiltersService}
-           setSelectedObjectFiltersService={setSelectedObjectFiltersService}
-           selectedObjectFiltersRest={selectedObjectFiltersRest}
-            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-             selectedOptionsObjectFilters={selectedOptionsObjectFilters}
-              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
-               modalType={modalType}
-               setLocationsNameId={setLocationsNameId}
-
-               setImgUrl={setImgUrl}
-               setSchemaUrl={setSchemaUrl}
-               formData={formData}
-               
+          setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+          selectedObjectFiltersRest={selectedObjectFiltersRest}
+          setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+          selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+          setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+          modalType={modalType}
+          setLocationsNameId={setLocationsNameId}
+          setImgUrl={setImgUrl}
+          setSchemaUrl={setSchemaUrl}
+          formData={formData}
         />
       </Modal>
 

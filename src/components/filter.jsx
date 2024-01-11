@@ -37,7 +37,7 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl,
-  setDate,
+  // setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -126,9 +126,10 @@ export const Filter = ({
   };
 
 const sendData = () =>{
- if(modalType===1){
-  scrollToBlock
- }
+//  if(modalType===1){
+//   scrollToBlock()
+//  }
+ 
 
   if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
   console.log('erger')
@@ -136,107 +137,107 @@ const sendData = () =>{
 }
 
 
-  const onChangeValue = value => {
-    if (dataPickerId === 0) {
-      setDate({
-        ...date,
-        freeZone: value?.freeZone,
-      });
-    }
-    if (dataPickerId === 1) {
-      setDate({
-        ...date,
-        capacity: value?.capacity,
-      });
-    }
-    if (dataPickerId === 2) {
-      setDate({
-        ...date,
-        sleepingPlace: value?.sleepingPlace,
-      });
-    }
-    if (dataPickerId === 3) {
-      setDate({
-        ...date,
-        hotel: value?.hotel,
-      });
-    }
-    if (dataPickerId === 4) {
-      setDate({
-        ...date,
-        capacityObject: value?.capacityObject,
-      });
-    }
-    if (dataPickerId === 5) {
-      setDate({
-        ...date,
-        bedObject: value?.bedObject,
-      });
-    }
-    if (dataPickerId === 6) {
-      setDate({
-        ...date,
-        propagateIntervalStarts: value?.propagateIntervalStarts,
-      });
-    }
-    if (dataPickerId === 7) {
-      setDate({
-        ...date,
-        propagateIntervalEnds: value?.intervalEndsCountData,
-      });
-    }
-  };
+  // const onChangeValue = value => {
+  //   if (dataPickerId === 0) {
+  //     setDate({
+  //       ...date,
+  //       freeZone: value?.freeZone,
+  //     });
+  //   }
+  //   if (dataPickerId === 1) {
+  //     setDate({
+  //       ...date,
+  //       capacity: value?.capacity,
+  //     });
+  //   }
+  //   if (dataPickerId === 2) {
+  //     setDate({
+  //       ...date,
+  //       sleepingPlace: value?.sleepingPlace,
+  //     });
+  //   }
+  //   if (dataPickerId === 3) {
+  //     setDate({
+  //       ...date,
+  //       hotel: value?.hotel,
+  //     });
+  //   }
+  //   if (dataPickerId === 4) {
+  //     setDate({
+  //       ...date,
+  //       capacityObject: value?.capacityObject,
+  //     });
+  //   }
+  //   if (dataPickerId === 5) {
+  //     setDate({
+  //       ...date,
+  //       bedObject: value?.bedObject,
+  //     });
+  //   }
+  //   if (dataPickerId === 6) {
+  //     setDate({
+  //       ...date,
+  //       propagateIntervalStarts: value?.propagateIntervalStarts,
+  //     });
+  //   }
+  //   if (dataPickerId === 7) {
+  //     setDate({
+  //       ...date,
+  //       propagateIntervalEnds: value?.intervalEndsCountData,
+  //     });
+  //   }
+  // };
 
-  const dataPickersFilters = [
-    {
-      pickerId: '0',
-      title: 'FREE ZONE',
-      data: freeZoneCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '1',
-      title: 'Вместимость',
-      data: capacityCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '2',
-      title: 'Спальное место',
-      data: sleepingPlaceCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '3',
-      title: 'Отель',
-      data: hotelCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '4',
-      title: 'Вместимость',
-      data: capacityObjectCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '5',
-      title: 'Спальное место',
-      data: bedObjectCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '6',
-      title: 'Начало от номера',
-      data: intervalStartsCountData,
-      pickerValue: date,
-    },
-    {
-      pickerId: '7',
-      title: 'Конец от номера',
-      data: bedObjectCountData,
-      pickerValue: date,
-    },
-  ];
+  // const dataPickersFilters = [
+  //   {
+  //     pickerId: '0',
+  //     title: 'FREE ZONE',
+  //     data: freeZoneCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '1',
+  //     title: 'Вместимость',
+  //     data: capacityCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '2',
+  //     title: 'Спальное место',
+  //     data: sleepingPlaceCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '3',
+  //     title: 'Отель',
+  //     data: hotelCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '4',
+  //     title: 'Вместимость',
+  //     data: capacityObjectCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '5',
+  //     title: 'Спальное место',
+  //     data: bedObjectCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '6',
+  //     title: 'Начало от номера',
+  //     data: intervalStartsCountData,
+  //     pickerValue: date,
+  //   },
+  //   {
+  //     pickerId: '7',
+  //     title: 'Конец от номера',
+  //     data: bedObjectCountData,
+  //     pickerValue: date,
+  //   },
+  // ];
 
   return (
     <>
@@ -311,8 +312,8 @@ const sendData = () =>{
               }
               show={show}
               setShow={setShow}
-              date={date}
-              setDataPickerId={setDataPickerId}
+              // date={date}
+              // setDataPickerId={setDataPickerId}
               setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
             />
           ))
@@ -328,8 +329,8 @@ const sendData = () =>{
             setOneSelectedOptionRest={setOneSelectedOptionRest}
             show={show}
             setShow={setShow}
-            date={date}
-            setDataPickerId={setDataPickerId}
+            // date={date}
+            // setDataPickerId={setDataPickerId}
           />
         ) : (
           <FiltersFilterService
@@ -341,15 +342,18 @@ const sendData = () =>{
             setSelectedObjectFiltersService={setSelectedObjectFiltersService}
             show={show}
             setShow={setShow}
-            date={date}
-            setDataPickerId={setDataPickerId}
+            // date={date}
+            // setDataPickerId={setDataPickerId}
           />
         )}
       </div>
       {modalType === 1 && (
         <>
           <CreateSimilarFilters />
-          <PropagateFilter date={date} setDataPickerId={setDataPickerId} setShow={setShow} />
+          <PropagateFilter 
+          // date={date} 
+          // setDataPickerId={setDataPickerId} 
+          setShow={setShow} />
         </>
       )}
 
@@ -384,7 +388,7 @@ const sendData = () =>{
           }}
         />
       )}
-      <DatePicker
+      {/* <DatePicker
         singleItem
         title={dataPickersFilters?.[dataPickerId]?.title}
         show={show}
@@ -393,7 +397,7 @@ const sendData = () =>{
         setPickerValue={onChangeValue}
         pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
-      />
+      /> */}
     </>
   );
 };
