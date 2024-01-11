@@ -331,7 +331,7 @@ export const ModalPrice = ({
             <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
               Поймал - отпусти
             </p>
-            <div></div>
+            <div>Чекбокс</div>
             <div
               style={{
                 fontSize: px(20),
@@ -343,9 +343,9 @@ export const ModalPrice = ({
           </div>
           <div className="flex items-center justify-between">
             <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-              Поймал - отпусти
+              Без нормы вылова
             </p>
-            <div>Без нормы вылова</div>
+            <div>Чекбокс</div>
             <div
               style={{
                 fontSize: px(20),
@@ -355,7 +355,34 @@ export const ModalPrice = ({
               0
             </div>
           </div>
-
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+              С нормой вылова
+            </p>
+            <div>Чекбокс</div>
+            <div
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              0
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+              Помощник (1 чел.)
+            </p>
+            <div>Чекбокс</div>
+            <div
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              0
+            </div>
+          </div>
           <div
             onClick={() => {}}
             onKeyDown={() => {}}

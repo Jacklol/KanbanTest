@@ -14,23 +14,6 @@ import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const Test = () => {
-<<<<<<< HEAD
-  const [dataPickerFilters, setDataPickerFilters] = useState({
-    freeZone: '0',
-    capacity: '0',
-    sleepingPlace: '0',
-    hotel: '0',
-    capacityObject: '0',
-    bedObject: '0',
-    propagateIntervalStarts: '1',
-    propagateIntervalEnds: '100',
-  });
-  useEffect(() => {
-    console.log('dataPickerFilters', dataPickerFilters);
-  }, [dataPickerFilters]);
-  const [show, setShow] = useState(false);
-  const [phone, setPhone] = useState('+75297776655');
-=======
   const [dataPickerId, setDataPickerId] = useState(0);
   const [setShow, show] = useState(false);
   const [date, setDate] = useState({
@@ -43,7 +26,6 @@ export const Test = () => {
     limit: {
       interest: '1',
     },
->>>>>>> develop
 
     assistant: {
       assistant: '1',
