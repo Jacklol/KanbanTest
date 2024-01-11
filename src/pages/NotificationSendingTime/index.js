@@ -43,6 +43,7 @@ export const NotificationSendingTime = () => {
          id===1?time:endTime
         }
         buttonTitle='Применить'
+        isLine
       />
       <div className='flex flex-column ' style={{
         paddingTop:px(33)

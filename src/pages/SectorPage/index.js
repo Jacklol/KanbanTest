@@ -85,14 +85,13 @@ export const SectorPage = () => {
               </div>
             </div>
           </Modal>
-          <DraggableModal show={showSort} onClose={handleCloseSort}>
+          <Modal title="Сортировка" isLine show={showSort} onClose={handleCloseSort}>
             <SortModal
-              title="Сортировка"
               data={sortValues}
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
             />
-          </DraggableModal>
+          </Modal>
         </div>
       </main>
     </div>

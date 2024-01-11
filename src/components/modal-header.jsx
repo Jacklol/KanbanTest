@@ -3,7 +3,7 @@ import React, { useContext } from 'react';
 import { px } from '../constants/Px';
 import { StateContext } from './state-provider';
 
-export const ModalHeader = ({ title, isLine }) => {
+export const ModalHeader = ({ title, isLine, onPointerDown }) => {
   const { dragControls } = useContext(StateContext);
   return (
     <div
@@ -11,6 +11,7 @@ export const ModalHeader = ({ title, isLine }) => {
         paddingTop: px(2),
       }}
       className="flex flex-col justify-center"
+      onPointerDown={onPointerDown}
     >
       <p
         style={{

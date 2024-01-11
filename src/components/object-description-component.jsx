@@ -275,6 +275,7 @@ export const ObjectDescriptionComponent = ({
                   : ''
         }
         buttonTitle="Применить"
+        isLine
       />
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <HeaderColorBack onClick={() => {}} />
