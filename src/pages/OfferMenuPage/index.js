@@ -22,6 +22,7 @@ import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
+import { log } from '@craco/craco/dist/lib/logger';
 
 const formatKey = (object, key) =>
   Array.isArray(object[key])
@@ -201,7 +202,6 @@ export const OfferMenuPage = () => {
 
         spaType: modalType === 2 && data[8][0],
       },
-      conveniences: [{ geu: '1' }, { geu: '2' }],
 
       fishingType: modalType === 1 ? data[8] : '',
       discipline: modalType === 1 ? data[9] : [],
@@ -236,6 +236,20 @@ export const OfferMenuPage = () => {
 
   formData.append('images', imgUrl);
   formData.append('sсhemas', imgUrl);
+
+  const formData2 = new FormData();
+
+let arr =  []
+  for (let i = 0; i < 2; i++) {
+
+ formData2.append('conveniences[]',{huhu:'gvgv'})
+   
+arr.push(formData2)
+    
+  }
+ 
+  console.log(arr)
+  formData.append('conveniences[]',JSON.stringify(arr ));
   // const formData = new FormData();
   // formData.append('number', JSON.stringify(postData.number));
   // formData.append('name', JSON.stringify(postData.name));
@@ -255,7 +269,6 @@ export const OfferMenuPage = () => {
   // formData.append('forRest[]', JSON.stringify(postData.forRest));
   // formData.append('services[]', JSON.stringify(postData.services));
   // formData.append('locationId', postData.locationId);
-  
 
   console.log(imgUrl, 'imgggg');
   return (
@@ -459,7 +472,9 @@ export const OfferMenuPage = () => {
           setLocationsNameId={setLocationsNameId}
           setImgUrl={setImgUrl}
           setSchemaUrl={setSchemaUrl}
+          schemaUrl={schemaUrl}
           formData={formData}
+          imgUrl={imgUrl}
         />
       </Modal>
 

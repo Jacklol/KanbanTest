@@ -31,12 +31,15 @@ export const FiltersFilterRest = ({
   setShow,
   date,
   setDataPickerId,
+  imgUrl,
+              schemaUrl,
+              setImgUrl, setSchemaUrl
 }) => {
-  const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
-  const [galleryIndexMap, setGalleryIndexMap] = useState(0);
+  const [galleryIndexPhotoRest, setGalleryIndexPhotoRest] = useState(0);
+  const [galleryIndexMapRest, setGalleryIndexMapRest] = useState(0);
 
-  const [addSlidePhoto, setAddSlidePhoto] = useState(false);
-  const [addSlideMap, setAddSlideMap] = useState(false);
+  const [addSlidePhotoRest, setAddSlidePhotoRest] = useState(false);
+  const [addSlideMapRest, setAddSlideMapRest] = useState(false);
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
@@ -59,6 +62,8 @@ export const FiltersFilterRest = ({
     const text = capitalizeFirstLetter(value);
     setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, 11: [text] });
   };
+
+  console.log(scrollIndex,'scrollIndex')
 
   return (
     <div>
@@ -179,13 +184,16 @@ export const FiltersFilterRest = ({
           Фото. Видео
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexPhoto} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexPhoto} */}
-          {/*  setAddSlide={setAddSlidePhoto} */}
-          {/*  addSlide={addSlidePhoto} */}
-          {/* /> */}
+          <StyledGalleryFilters 
+           index={galleryIndexPhotoRest} 
+           data={data} 
+          setIndex={setGalleryIndexPhotoRest}
+          setAddSlide={setAddSlidePhotoRest}
+            addSlide={addSlidePhotoRest} 
+            setUrl={setImgUrl}
+           imgUrl={imgUrl}
+            
+           />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
@@ -196,13 +204,17 @@ export const FiltersFilterRest = ({
           Схема. Размещение на карте
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexMap} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexMap} */}
-          {/*  setAddSlide={setAddSlideMap} */}
-          {/*  addSlide={addSlideMap} */}
-          {/* /> */}
+        <StyledGalleryFilters 
+           index={galleryIndexMapRest} 
+            data={data} 
+           setIndex={setGalleryIndexMapRest} 
+           setAddSlide={setAddSlideMapRest} 
+           addSlide={addSlideMapRest}
+           schemaUrl={schemaUrl}
+              setUrl={setSchemaUrl}
+           
+              
+          />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>

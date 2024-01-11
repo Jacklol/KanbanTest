@@ -22,6 +22,8 @@ export const FishingMenu = ({
   setSchemaUrl,
   setImgUrl,
   setLocationsNameId,
+  imgUrl,
+  schemaUrl
   // objectDropdownList,
 }) => {
   const [showFilters, setShowFilters] = useState(false);
@@ -59,7 +61,9 @@ export const FishingMenu = ({
               setShowFilters={setShowFilters}
               setDate={setDate}
               setImgUrl={setImgUrl}
+              imgUrl={imgUrl}
               setSchemaUrl={setSchemaUrl}
+              schemaUrl={schemaUrl}
               formData={formData}
             />
           )}

@@ -37,6 +37,8 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl,
+  imgUrl,
+  schemaUrl,
   // setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
@@ -125,15 +127,17 @@ export const Filter = ({
     }
   };
 
+
+
 const sendData = () =>{
-//  if(modalType===1){
-//   scrollToBlock()
-//  }
+ if(modalType===1){
+  scrollToBlock()
+ }
  
 
-  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
-  console.log('erger')
- { dispatch(sectionPost( formData ));}
+//   if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
+//   console.log('erger')
+//  { dispatch(sectionPost( formData ));}
 }
 
 
@@ -302,6 +306,8 @@ const sendData = () =>{
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
+              imgUrl={imgUrl}
+              schemaUrl={schemaUrl}
               
               arr={
                 item.id === 1
@@ -329,6 +335,9 @@ const sendData = () =>{
             setOneSelectedOptionRest={setOneSelectedOptionRest}
             show={show}
             setShow={setShow}
+            imgUrl={imgUrl}
+              schemaUrl={schemaUrl}
+              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
             // date={date}
             // setDataPickerId={setDataPickerId}
           />

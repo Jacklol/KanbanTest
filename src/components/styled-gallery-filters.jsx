@@ -17,7 +17,9 @@ import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 import { use } from 'react';
 
-export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide,setUrl }) => {
+export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide,setUrl,setSave }) => {
+
+ 
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -37,9 +39,9 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   const eventObject = useSelector(galleryObjectSelector);
 
 
-  setUrl(filesSrc?.file)
+  
 
-  console.log(filesSrc,'ci')
+  
 
   // handle Change
   const handleImgChange = event => {
@@ -77,47 +79,50 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   const handleSave = async event_ => {
     event_.preventDefault();
 
-    try {
+   
       const formDateFile = new FormData();
 
       const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
-      setCroppedImage(croppedImg);
+      setUrl(filesSrc?.file)
+      setSave(false)
+
+      setCroppedImage(croppedImg);}
 //80-102
-      const id = eventObject[index]?.id;
-      const type = 'GALLERY';
+      // const id = eventObject[index]?.id;
+      // const type = 'GALLERY';
 
-      if (id) {
-        /* formDateFile.append('files', croppedImage); */
-        const upd = async () => {
-          await formDateFile.append('file', croppedImg);
-          await dispatch(updateAttachment({ data: formDateFile, id }));
-        };
-        await upd();
-        dispatch(getEvent({ id: data?.id }));
-        handleClose();
-      } else {
-        const add = async () => {
-          await formDateFile.append('file', croppedImg);
-          await formDateFile.append('eventId', data?.id);
-          await formDateFile.append('type', type);
-          await dispatch(addAttachment(formDateFile));
-        };
-        await add();
-        dispatch(getEvent({ id: data?.id }));
-        handleClose();
-      }
+  //     if (id) {
+  //       /* formDateFile.append('files', croppedImage); */
+  //       const upd = async () => {
+  //         await formDateFile.append('file', croppedImg);
+  //         await dispatch(updateAttachment({ data: formDateFile, id }));
+  //       };
+  //       await upd();
+  //       dispatch(getEvent({ id: data?.id }));
+  //       handleClose();
+  //     } else {
+  //       const add = async () => {
+  //         await formDateFile.append('file', croppedImg);
+  //         await formDateFile.append('eventId', data?.id);
+  //         await formDateFile.append('type', type);
+  //         await dispatch(addAttachment(formDateFile));
+  //       };
+  //       await add();
+  //       dispatch(getEvent({ id: data?.id }));
+  //       handleClose();
+  //     }
 
-      setCroppedImage(null);
-      setCrop({ x: 0, y: 0 });
-      setFilesSrc(null);
-      setCroppedImage(null);
-    } catch (error) {
-      console.error(error);
-    }
+  //     setCroppedImage(null);
+  //     setCrop({ x: 0, y: 0 });
+  //     setFilesSrc(null);
+  //     setCroppedImage(null);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
 
-    setDisabled(false);
-  };
+  //   setDisabled(false);
+  // };
 
   const handleDeletePhoto = () => {
     setCroppedImage(null);
@@ -145,6 +150,8 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
     };
   }, []);
 
+  
+
   return (
     <div className="search" style={{ marginLeft:px(-15),paddingLeft:px(0),marginRight: px(-15),paddingRight:px(0) }}>
 
@@ -159,9 +166,10 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
               height: '304px',
             }}
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
-            key={index}
+           
           >
-            {!filesSrc && !eventObject[index]?.src || addSlide ? (
+
+            {!filesSrc && eventObject[index]?.src || !eventObject[index]?.src || addSlide ? (
               <div
                 style={{
                   width: px(styledGallery.cropWidth),
@@ -289,8 +297,8 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
                   height={px(25.231)}
                 />
               </RoundedButton>
-            </div>
-          </div>
+            </div> 
+           </div>
         </div>
     </div>
   );
