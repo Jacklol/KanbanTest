@@ -26,6 +26,7 @@ import { Modal } from './Modal/modal';
 import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
 
+
 export const Filter = ({
   modalType,
   selectedOptionsObjectFilters,
@@ -39,6 +40,8 @@ export const Filter = ({
   setSchemaUrl,
   imgUrl,
   schemaUrl,
+  saveDescription,
+          setSaveDescription,
   // setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
@@ -69,6 +72,8 @@ export const Filter = ({
   const [intervalStartsCountData, setIntervalStartsCountData] = useState({
     propagateIntervalStarts: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
   });
+
+  const [saveService, setSaveService] = useState(false);
 
   const [intervalEndsCountData, setIntervalEndsCountData] = useState({
     propagateIntervalEnds: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
@@ -127,17 +132,16 @@ export const Filter = ({
     }
   };
 
-
-
 const sendData = () =>{
- if(modalType===1){
-  scrollToBlock()
- }
+//  if(modalType===1){
+//   scrollToBlock()
+//  }
  
-
-//   if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
-//   console.log('erger')
-//  { dispatch(sectionPost( formData ));}
+if(modalType===2){setSaveRest(true)}
+if(modalType===3){setSaveService(true)}
+  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
+  console.log('erger')
+ { dispatch(sectionPost( formData ));}
 }
 
 
@@ -242,6 +246,7 @@ const sendData = () =>{
   //     pickerValue: date,
   //   },
   // ];
+  
 
   return (
     <>
@@ -308,6 +313,8 @@ const sendData = () =>{
               setFilterRadiobutton={setFilterRadiobutton}
               imgUrl={imgUrl}
               schemaUrl={schemaUrl}
+              saveDescription={saveDescription}
+          setSaveDescription={setSaveDescription}
               
               arr={
                 item.id === 1
@@ -338,6 +345,8 @@ const sendData = () =>{
             imgUrl={imgUrl}
               schemaUrl={schemaUrl}
               setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
+              saveDescription={saveDescription}
+          setSaveDescription={setSaveDescription}
             // date={date}
             // setDataPickerId={setDataPickerId}
           />
@@ -345,12 +354,16 @@ const sendData = () =>{
           <FiltersFilterService
             scrollIndex={scrollIndexService}
             setScrollIndex={setScrollIndexService}
-            save={saveRest}
-            setSave={setSaveRest}
+            save={saveService}
+            setSave={setSaveService}
             selectedObjectFiltersService={selectedObjectFiltersService}
             setSelectedObjectFiltersService={setSelectedObjectFiltersService}
             show={show}
             setShow={setShow}
+            saveDescription={saveDescription}
+          setSaveDescription={setSaveDescription}
+          imgUrl={imgUrl}
+              setImgUrl={setImgUrl}
             // date={date}
             // setDataPickerId={setDataPickerId}
           />
@@ -397,7 +410,7 @@ const sendData = () =>{
           }}
         />
       )}
-      {/* <DatePicker
+     {/* <DatePicker
         singleItem
         title={dataPickersFilters?.[dataPickerId]?.title}
         show={show}
@@ -407,7 +420,7 @@ const sendData = () =>{
         pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
         isLine
-      />
+      /> */}
     </>
   );
 };

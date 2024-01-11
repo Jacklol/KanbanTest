@@ -35,7 +35,9 @@ export const FiltersFilterFishing = ({
   setImgUrl,
   setSchemaUrl,
   imgUrl,
-  schemaUrl
+  schemaUrl,
+  saveDescription,
+          setSaveDescription,
 }) => {
   console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
@@ -49,18 +51,12 @@ export const FiltersFilterFishing = ({
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
 
   const data = useSelector(eventObjectSelector);
+
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
   const { scrollRef } = useContext(StateContext);
 
-  // useEffect(() => {
-  //   if (scrollIndex.length === 0) {
-  //     if (save && scrollRef.current) {
-  //       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
-  //     }
-  //   }
-  // }, [save]);
 
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
@@ -70,9 +66,6 @@ export const FiltersFilterFishing = ({
     const text = capitalizeFirstLetter(value);
     setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
   };
-
-  console.log(imgUrl,'imgUrl')
-  console.log(scrollIndex,'scrollIndex')
 
   return (
     <div>
@@ -234,6 +227,7 @@ export const FiltersFilterFishing = ({
                   height={60}
                   borderRadius={0}
                   color="#fff"
+                  onClick={()=>setSaveDescription({...saveDescription,saveFishingDescription:true})} 
                 >
                   Сохранить
                 </Button>

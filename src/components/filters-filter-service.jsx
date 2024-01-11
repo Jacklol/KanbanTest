@@ -3,9 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getEvent } from '../actions/event';
 import {
-  filterObjectBathData,
-  filterObjectLandscapeData,
-  filterObjectRestData,
+
   filterObjectService,
   textareaFiltersStyles,
 } from '../constants/Component';
@@ -31,6 +29,8 @@ export const FiltersFilterService = ({
   setShow,
   date,
   setDataPickerId,
+  imgUrl,
+              setImgUrl
 }) => {
   console.log('filterObjectServiceData:', filterObjectService);
 
@@ -113,23 +113,30 @@ export const FiltersFilterService = ({
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15), color: (save && scrollIndex.includes(3)) && !imgUrl && 'red', }}
+          ref={Math.min(...scrollIndex) === 3 && !imgUrl ? scrollRef : null}
+
         >
           Фото. Видео
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexPhoto} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexPhoto} */}
-          {/*  setAddSlide={setAddSlidePhoto} */}
-          {/*  addSlide={addSlidePhoto} */}
-          {/* /> */}
+        <StyledGalleryFilters 
+           index={galleryIndexPhoto} 
+           data={data} 
+          setIndex={setGalleryIndexPhoto}
+          setAddSlide={setAddSlidePhoto}
+            addSlide={addSlidePhoto} 
+            setUrl={setImgUrl}
+           imgUrl={imgUrl}
+           setSave={setSave}
+           
+            
+           />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
-          ref={Math.min(...scrollIndex) === 3 ? scrollRef : null}
+          ref={(Math.min(...scrollIndex) === 3 && imgUrl) ? scrollRef : null}
           className="font-normal opacity-50"
           style={{
             color: save && scrollIndex.includes(3) && 'red',
@@ -167,6 +174,7 @@ export const FiltersFilterService = ({
             height={60}
             borderRadius={0}
             color="#fff"
+            onClick={()=>setSaveDescription({...saveDescription,saveServiceDescription:true})} 
           >
             Сохранить
           </Button>

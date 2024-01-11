@@ -8,7 +8,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
 
-
+  
 
   function mainSelect() {
     if (isOpen) {

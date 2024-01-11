@@ -59,6 +59,10 @@ export const OfferMenuPage = () => {
   const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
 
+  const [modalType, setModalType] = useState(1);
+  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
+  const [imgUrl, setImgUrl] = useState('');
+  const [schemaUrl, setSchemaUrl] = useState('');
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
     1: [],
     2: [],
@@ -93,6 +97,37 @@ export const OfferMenuPage = () => {
     2: [''],
     3: [''],
   });
+  const [postData, setPostData] = useState({
+    number: '11',
+    name: '',
+    description: '',
+    place: {
+      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
+      brige: selectedOptionsObjectFilters[1].includes('bridge'),
+      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
+      english: selectedOptionsObjectFilters[1].includes('english'),
+      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
+    },
+    landscape: [],
+    conditions: [],
+    objects: [],
+    objectType: {},
+    conveniences: [{}],
+    fishingType: '',
+    discipline: [],
+    direction: [],
+    additionalConditions: [],
+    fishType: [],
+    aquazone: [],
+    forRest: [],
+    services: [],
+    locationId: '',
+    // images: '',
+    // schemas: '',
+  });
+
+  
+  const [saveDescription,setSaveDescription] = useState({saveFishingDescription:false,saveRestDescription:false,saveServiceDescription:false,})
 
   const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
   const {
@@ -176,10 +211,11 @@ export const OfferMenuPage = () => {
           ? selectedObjectFiltersRest
           : selectedObjectFiltersService;
     const locationRest = [].concat(selectedObjectFiltersRest[4], selectedObjectFiltersRest[7]);
+    const key = modalType===1?'saveFishingDescription':(modalType===2?'saveRestDescription':'saveServiceDescription')
     setPostData({
       number: '11',
       name: modalType === 1 ? locationsNameId?.title : data[2],
-      description: modalType === 1 ? data[7][0] : modalType === 2 ? data[11][0] : data[3][0],
+      description: saveDescription[key]?( modalType === 1 ? data[7][0] : modalType === 2 ? data[11][0] : data[3][0]):'',
       place: {
         freeZone: data[1].includes('free'),
         bridge: data[1].includes('bridge'),
@@ -207,10 +243,6 @@ export const OfferMenuPage = () => {
 
         spaType: modalType === 2 && data[8][0],
       },
-<<<<<<< HEAD
-=======
-
->>>>>>> cce0f976d19d913fd20dbc97371316c9420b7e33
       fishingType: modalType === 1 ? data[8] : '',
       discipline: modalType === 1 ? data[9] : [],
       direction: modalType === 1 ? data[10] : [],
@@ -228,36 +260,21 @@ export const OfferMenuPage = () => {
     selectedObjectFiltersRest,
     imgUrl,
     schemaUrl,
+    saveDescription
   ]);
+
+
+  const payload = {
+    locationId: postData.locationId,
+    number: postData.number,
+    fdhjyetagsrhdghsrfdg: 'ugytaedsfgnhrsfdg',
+  };
 
   const formData = toFormData(postData);
 
   console.log('images', imgUrl);
 
-  // formData.append('images', imgUrl);
-  // formData.append('sсhemas', imgUrl);
-
-  // const formData = new FormData();
-  // formData.append('number', JSON.stringify(postData.number));
-  // formData.append('name', JSON.stringify(postData.name));
-  // formData.append('description', JSON.stringify(postData.description));
-  // formData.append('place{}', JSON.stringify(postData.place));
-  // formData.append('landscape[]', JSON.stringify(postData.landscape));
-  // formData.append('conditions[]', JSON.stringify(postData.conditions));
-  // formData.append('objects[]', JSON.stringify(postData.objects));
-  // formData.append('objectType{}', JSON.stringify(postData.objectType));
-  // formData.append('conveniences[]', JSON.stringify(postData.conveniences));
-  // formData.append('fishingType', 'jhguyg');
-  // formData.append('discipline[]', JSON.stringify(postData.discipline));
-  // formData.append('direction[]', JSON.stringify(postData.direction));
-  // formData.append('additionalConditions[]', JSON.stringify(postData.additionalConditions));
-  // formData.append('fishType[]', JSON.stringify(postData.fishType));
-  // formData.append('aquazone[]', JSON.stringify(postData.aquazone));
-  // formData.append('forRest[]', JSON.stringify(postData.forRest));
-  // formData.append('services[]', JSON.stringify(postData.services));
-  // formData.append('locationId', postData.locationId);
-
-  console.log(imgUrl, 'imgggg');
+  
   return (
     <>
       <div className="home-add-popup-container" style={{ height: px(60) }}>
@@ -462,6 +479,8 @@ export const OfferMenuPage = () => {
           schemaUrl={schemaUrl}
           formData={formData}
           imgUrl={imgUrl}
+          saveDescription={saveDescription}
+          setSaveDescription={setSaveDescription}
         />
       </Modal>
 
@@ -767,7 +786,7 @@ export const OfferMenuPage = () => {
 
           <div className="container">
             <DropdownList
-              objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+              // objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
               index={activeIndex}
               setActiveIndex={setActiveIndex}
             />

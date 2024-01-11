@@ -6,6 +6,9 @@ import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
+import { galleryObjectSelector } from '../selectors/get-event';
+import {  useSelector,useDispatch } from 'react-redux';
+import { getEvent } from '../actions/event';
 
 export const FishingMenu = ({
   objectDropdownList,
@@ -23,10 +26,24 @@ export const FishingMenu = ({
   setImgUrl,
   setLocationsNameId,
   imgUrl,
-  schemaUrl
-  // objectDropdownList,
+  schemaUrl,
+  saveDescription,
+          setSaveDescription,
+  
 }) => {
+  const eventObject = useSelector(galleryObjectSelector);
+  const dispatch = useDispatch();
   const [showFilters, setShowFilters] = useState(false);
+
+
+  
+  useEffect(() => {
+    dispatch(getEvent({ id: 12 }));
+  }, []);
+  console.log(eventObject,'scrollIndex')
+
+ 
+
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -65,6 +82,8 @@ export const FishingMenu = ({
               setSchemaUrl={setSchemaUrl}
               schemaUrl={schemaUrl}
               formData={formData}
+              saveDescription={saveDescription}
+              setSaveDescription={setSaveDescription}
             />
           )}
         </div>

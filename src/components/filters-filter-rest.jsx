@@ -10,11 +10,12 @@ import {
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
+import { galleryObjectSelector } from '../selectors/get-event';
+
 import { Button } from './button';
 import { ObjectDescriptionTextarea } from './object-description-textarea';
 import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
 import { StateContext } from './state-provider';
-import { StyledGallery } from './styled-gallery';
 import { StyledGalleryFilters } from './styled-gallery-filters';
 import { StyledInput } from './styled-input';
 
@@ -33,7 +34,8 @@ export const FiltersFilterRest = ({
   setDataPickerId,
   imgUrl,
               schemaUrl,
-              setImgUrl, setSchemaUrl
+              setImgUrl, setSchemaUrl,
+              setSaveDescription
 }) => {
   const [galleryIndexPhotoRest, setGalleryIndexPhotoRest] = useState(0);
   const [galleryIndexMapRest, setGalleryIndexMapRest] = useState(0);
@@ -42,11 +44,14 @@ export const FiltersFilterRest = ({
   const [addSlideMapRest, setAddSlideMapRest] = useState(false);
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
+
+
   const data = useSelector(eventObjectSelector);
-  console.log('filterObjectRestData:', filterObjectRestData);
+  
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
+
   const { scrollRef } = useContext(StateContext);
 
   const capitalizeFirstLetter = str => {
@@ -62,8 +67,9 @@ export const FiltersFilterRest = ({
     const text = capitalizeFirstLetter(value);
     setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, 11: [text] });
   };
+  
 
-  console.log(scrollIndex,'scrollIndex')
+ 
 
   return (
     <div>
@@ -179,7 +185,9 @@ export const FiltersFilterRest = ({
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && (Math.min(...scrollIndex) === 11 && !imgUrl)) && 'red' }}
+          ref={Math.min(...scrollIndex) === 11 && !imgUrl ? scrollRef : null}
+
         >
           Фото. Видео
         </p>
@@ -192,6 +200,8 @@ export const FiltersFilterRest = ({
             addSlide={addSlidePhotoRest} 
             setUrl={setImgUrl}
            imgUrl={imgUrl}
+           setSave={setSave}
+           
             
            />
         </div>
@@ -199,7 +209,9 @@ export const FiltersFilterRest = ({
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && Math.min(...scrollIndex) === 11 && (imgUrl && !schemaUrl)) && 'red' }}
+          ref={(Math.min(...scrollIndex) === 11 && (imgUrl && !schemaUrl)) ? scrollRef : null}
+
         >
           Схема. Размещение на карте
         </p>
@@ -212,6 +224,8 @@ export const FiltersFilterRest = ({
            addSlide={addSlideMapRest}
            schemaUrl={schemaUrl}
               setUrl={setSchemaUrl}
+              setSave={setSave}
+             
            
               
           />
@@ -219,10 +233,10 @@ export const FiltersFilterRest = ({
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
-          ref={Math.min(...scrollIndex) === 11 ? scrollRef : null}
+          ref={(Math.min(...scrollIndex) === 11 && (imgUrl && schemaUrl)) ? scrollRef : null}
           className="font-normal opacity-50"
           style={{
-            color: save && scrollIndex.includes(11) && 'red',
+            color: (save && scrollIndex.includes(11)) && 'red',
             fontSize: px(20),
             lineHeight: px(26),
             paddingBottom: px(15),
@@ -255,6 +269,7 @@ export const FiltersFilterRest = ({
             height={60}
             borderRadius={0}
             color="#fff"
+            onClick={()=>setSaveDescription({...saveDescription,saveRestDescription:true})} 
           >
             Сохранить
           </Button>

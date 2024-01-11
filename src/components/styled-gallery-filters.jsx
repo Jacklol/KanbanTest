@@ -18,8 +18,7 @@ import { StateContext } from './state-provider';
 import { use } from 'react';
 
 export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide,setUrl,setSave }) => {
-
- 
+  
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -150,8 +149,6 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
     };
   }, []);
 
-  
-
   return (
     <div className="search" style={{ marginLeft:px(-15),paddingLeft:px(0),marginRight: px(-15),paddingRight:px(0) }}>
 
@@ -168,8 +165,7 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
            
           >
-
-            {!filesSrc && eventObject[index]?.src || !eventObject[index]?.src || addSlide ? (
+            {!filesSrc && !eventObject[index]?.src || addSlide ? (
               <div
                 style={{
                   width: px(styledGallery.cropWidth),
@@ -297,8 +293,8 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
                   height={px(25.231)}
                 />
               </RoundedButton>
-            </div> 
-           </div>
+            </div>
+          </div>
         </div>
     </div>
   );
