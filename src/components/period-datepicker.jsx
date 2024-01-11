@@ -33,6 +33,7 @@ export const PeriodDatepicker = ({
         setPickerValue={datePickerArray?.[id - 1]?.setPickerValue}
         pickerValue={datePickerArray?.[id - 1]?.pickerValue}
         buttonTitle="Применить"
+        isLine
       />
       <div
         style={{

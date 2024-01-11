@@ -144,6 +144,7 @@ export const ExtractStatisticsPage = () => {
         setDataPickerId={setDataPickerId}
         onClick={datePickerArray?.[dataPickerId]?.onClick}
         changeDocumentType={datePickerArray?.[dataPickerId]?.changeDocumentType}
+        isLine
       />
 
       <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>

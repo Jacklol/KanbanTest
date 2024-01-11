@@ -100,4 +100,5 @@ export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { TarifCard } from './tarif-card';
+export { TarifInfo } from './tarif-info';
 export { YandexMap } from './yandex-map';

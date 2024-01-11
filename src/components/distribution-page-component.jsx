@@ -34,23 +34,24 @@ export const DistributionPageComponent = ({
   return (
     <Main title={title} fontSize={32} lineHeight={32} light navigatePatch={'/notification'}>
       <DatePicker
-        singleItem={true}
+        singleItem
         title={dataPickerId === 0 ? 'Время' : dataPickerTitle}
         setShow={setShow}
         show={show}
         data={dataPickerId === 0 ? timeDate : dataPickerData}
         setPickerValue={dataPickerId === 0 ? setTime : setPickerValue}
         pickerValue={dataPickerId === 0 ? time : pickerValue}
-        buttonTitle='Применить'
+        buttonTitle="Применить"
+        isLine
       />
 
-      <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+      <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
         {subtitle}
       </p>
-      <div className='flex flex-column' style={{ marginTop: px(36), gap: px(39) }}>
-        {distributionPageToggleData?.map((elem) => (
-          <div className='flex flex-row justify-between items-center' key={elem.id}>
-            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+      <div className="flex-column flex" style={{ marginTop: px(36), gap: px(39) }}>
+        {distributionPageToggleData?.map(elem => (
+          <div className="flex flex-row items-center justify-between" key={elem.id}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
               {elem.label}
             </p>
             <Switch toggle={elem.state} setToggle={elem.setState} />
@@ -58,8 +59,8 @@ export const DistributionPageComponent = ({
         ))}
       </div>
 
-      <div className='flex flex-row justify-between items-center' style={{ marginTop: px(22) }}>
-        {distributionPageDatePickersData?.map((item) => (
+      <div className="flex flex-row items-center justify-between" style={{ marginTop: px(22) }}>
+        {distributionPageDatePickersData?.map(item => (
           <DistributionPageDatePickers
             key={item.id}
             id={item.id}

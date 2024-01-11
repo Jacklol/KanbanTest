@@ -176,6 +176,7 @@ export const FinanceMainPage = () => {
             setPickerValue={id === 0 ? setType : setTax}
             pickerValue={id === 0 ? type : tax}
             buttonTitle="Применить"
+            isLine
           />
           <form
             style={{

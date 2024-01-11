@@ -406,7 +406,8 @@ const sendData = () =>{
         setPickerValue={onChangeValue}
         pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
-      /> */}
+        isLine
+      />
     </>
   );
 };
