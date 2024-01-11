@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 
-export const TarifInfo = ({ openPicker, header }) => {
+export const TarifInfo = ({ openPicker, header, pickerDate }) => {
   const [checkboxes, setCheckboxes] = useState({
     free: false,
     noLiminit: false,
@@ -18,37 +18,37 @@ export const TarifInfo = ({ openPicker, header }) => {
   };
   const arrayTitles = [
     {
-      id: 100,
+      id: 2,
       title: 'Поймал - отпусти',
       stringNumber: '0',
       key: 'free',
     },
     {
-      id: 102,
+      id: 2,
       title: 'Без нормы вылова',
       stringNumber: '2500',
       key: 'noLiminit',
     },
     {
-      id: 103,
+      id: 2,
       title: 'С нормой вылова',
       stringNumber: '0',
       key: 'limit',
     },
     {
-      id: 104,
+      id: 2,
       title: 'Помощник (1 чел.)',
       stringNumber: '0',
       key: 'assistant',
     },
     {
-      id: 105,
+      id: 2,
       title: 'Наценка на выходные',
       stringNumber: '20',
       key: '',
     },
     {
-      id: 106,
+      id: 2,
       title: 'Штраф за поздний выезд (1 час)',
       stringNumber: '20',
       key: '',

@@ -39,16 +39,16 @@ export const PresentCardPage = () => {
     year: `${currentYear}` || '2023  ',
   });
 
-  const openPicker = (value) => {
+  const openPicker = value => {
     setId(value);
     setShow(true);
   };
 
   return (
-    <Main title='Вручить карту' light>
+    <Main title="Вручить карту" light>
       <DatePicker
         singleItem={id === 1 || id === 3}
-        title='Календарь'
+        title="Календарь"
         setShow={setShow}
         show={show}
         isDate={id === 2 || (id === 4 && true)}
@@ -71,32 +71,33 @@ export const PresentCardPage = () => {
           id === 1
             ? setTime
             : id === 2
-            ? setStartDate
-            : id === 3
-            ? setEndTime
-            : id === 4
-            ? setEndDate
-            : () => {}
+              ? setStartDate
+              : id === 3
+                ? setEndTime
+                : id === 4
+                  ? setEndDate
+                  : () => {}
         }
         pickerValue={
           id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
         }
-        buttonTitle='Применить'
+        buttonTitle="Применить"
+        isLine
       />
       <div
         style={{
           gap: px(39),
         }}
-        className='flex flex-col'
+        className="flex flex-col"
       >
         <div
-          className=' footer__dropdowns '
+          className=" footer__dropdowns "
           style={{
             padding: `${px(0)} ${px(-15)}`,
             background: 'white',
           }}
         >
-          {presentCard.map((item) => (
+          {presentCard.map(item => (
             <FooterDropdown
               label={item?.label}
               isDropdownIcon={item?.isDropdownIcon}
@@ -121,7 +122,7 @@ export const PresentCardPage = () => {
                       lineHeight: px(32),
                       paddingBottom: px(10),
                     }}
-                    className='font-light'
+                    className="font-light"
                   >
                     Открыть <br /> для бронирования
                   </p>
@@ -130,7 +131,7 @@ export const PresentCardPage = () => {
                       fontSize: px(15),
                       lineHeight: px(20),
                     }}
-                    className='font-normal'
+                    className="font-normal"
                   >
                     Меняйте период, в зависимости от задач, условий, погоды и сезона:
                   </p>
@@ -140,11 +141,11 @@ export const PresentCardPage = () => {
                       paddingTop: px(33),
                       paddingBottom: px(15),
                     }}
-                    className='flex justify-between items-center w-full'
+                    className="flex w-full items-center justify-between"
                   >
                     <div>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
@@ -153,7 +154,7 @@ export const PresentCardPage = () => {
                         Открыть
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
@@ -170,16 +171,16 @@ export const PresentCardPage = () => {
                     style={{
                       gap: px(14),
                     }}
-                    className='flex'
+                    className="flex"
                   >
-                    {blockTheAccountPageTimeData.map((item) => (
-                      <div key={item?.id} className='flex flex-col'>
+                    {blockTheAccountPageTimeData.map(item => (
+                      <div key={item?.id} className="flex flex-col">
                         <p
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                           }}
-                          className='opacity-50  font-normal'
+                          className="font-normal  opacity-50"
                         >
                           {item?.title}
                         </p>
@@ -189,9 +190,9 @@ export const PresentCardPage = () => {
                             gap: px(10),
                             paddingBottom: px(20),
                           }}
-                          className='flex flex-row'
+                          className="flex flex-row"
                         >
-                          {item?.data?.map((el) => (
+                          {item?.data?.map(el => (
                             <div key={el?.id}>
                               <p
                                 style={{
@@ -199,7 +200,7 @@ export const PresentCardPage = () => {
                                   lineHeight: px(20),
                                   paddingBottom: px(20),
                                 }}
-                                className='font-normal  opacity-50'
+                                className="font-normal  opacity-50"
                               >
                                 {el?.subTitle}
                               </p>
@@ -208,32 +209,37 @@ export const PresentCardPage = () => {
                                   fontSize: px(20),
                                   lineHeight: px(26),
                                 }}
-                                className='text-black font-normal'
+                                className="font-normal text-black"
                                 onClick={() => {
                                   openPicker(el?.id);
                                 }}
                               >
                                 {el?.id === 1
-                                  ? `${time?.hour<10? '0' + time?.hour : time?.hour}`
+                                  ? `${time?.hour < 10 ? '0' + time?.hour : time?.hour}`
                                   : el?.id === 3
-                                  ? `${endTime?.hour<10? '0' + endTime?.hour : endTime?.hour}`
-                                  : el?.id === 2
-                                  ? `${
-                                      +startDate?.day < 10 ? '0' + startDate?.day : startDate?.day
-                                    }.${
-                                      selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                        ? '0' +
-                                          (selectionsDate?.month?.indexOf(startDate?.month) + 1)
-                                        : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                                    }.${String(startDate?.year).slice(2, 4)}`
-                                  : `${+endDate?.day < 10 ? '0' + endDate?.day : endDate?.day}.${
-                                      selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                        ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
-                                        : selectionsDate?.month?.indexOf(endDate?.month) + 1
-                                    }.${String(endDate?.year).slice(2, 4)}`}
+                                    ? `${endTime?.hour < 10 ? '0' + endTime?.hour : endTime?.hour}`
+                                    : el?.id === 2
+                                      ? `${
+                                          +startDate?.day < 10
+                                            ? '0' + startDate?.day
+                                            : startDate?.day
+                                        }.${
+                                          selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                                            ? '0' +
+                                              (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                            : selectionsDate?.month?.indexOf(startDate?.month) + 1
+                                        }.${String(startDate?.year).slice(2, 4)}`
+                                      : `${
+                                          +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
+                                        }.${
+                                          selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                                            ? '0' +
+                                              (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                                            : selectionsDate?.month?.indexOf(endDate?.month) + 1
+                                        }.${String(endDate?.year).slice(2, 4)}`}
                               </p>
                               <hr
-                                className='text-black opacity-30'
+                                className="text-black opacity-30"
                                 style={{
                                   marginTop: px(5),
                                 }}
@@ -246,7 +252,7 @@ export const PresentCardPage = () => {
                   </div>
 
                   <p
-                    className='font-light'
+                    className="font-light"
                     style={{
                       fontSize: px(32),
                       lineHeight: px(32),
@@ -255,7 +261,7 @@ export const PresentCardPage = () => {
                     Заблокировать временно
                   </p>
                   <p
-                    className='font-normal'
+                    className="font-normal"
                     style={{
                       fontSize: px(15),
                       lineHeight: px(20),
@@ -268,11 +274,11 @@ export const PresentCardPage = () => {
                     style={{
                       paddingTop: px(35),
                     }}
-                    className='flex justify-between items-center w-full'
+                    className="flex w-full items-center justify-between"
                   >
                     <div>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
@@ -281,7 +287,7 @@ export const PresentCardPage = () => {
                         Заблокировать
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),

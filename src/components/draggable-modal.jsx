@@ -1,10 +1,18 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { ClosePopupLine } from '../assets/svgs/close-popup-line';
-import { AnimatePresence, motion, useAnimation } from 'framer-motion';
-import { StateContext } from './state-provider';
+import { AnimatePresence, motion, useAnimation, useDragControls } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 
-export const DraggableModal = ({ children, show, onClose, isDragControls = true }) => {
-  const { dragControls } = useContext(StateContext);
+import { ClosePopupLine } from '../assets/svgs/close-popup-line';
+import { ModalHeader } from './modal-header';
+
+export const DraggableModal = ({
+  children,
+  show,
+  onClose,
+  isDragControls = true,
+  title,
+  isLine,
+}) => {
+  const dragControls = useDragControls();
   const controls = useAnimation();
 
   const [dragging, setDragging] = useState(false);
@@ -53,6 +61,16 @@ export const DraggableModal = ({ children, show, onClose, isDragControls = true 
               dragControls.start(e);
             }}
           />
+          {title && (
+            <ModalHeader
+              title={title}
+              isLine={isLine}
+              onPointerDown={e => {
+                dragControls.start(e);
+              }}
+            />
+          )}
+
           {children}
         </motion.div>
       )}

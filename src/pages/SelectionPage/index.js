@@ -21,16 +21,10 @@ export const SelectionPage = () => {
   const dispatch = useDispatch();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
-  const [openModals, setOpenModals] = useState(); // состояние для хранения открытых модальных окон
   // modalId = 0
   const { isOpen: price, openModal: openPrice, closeModal: closePrice } = useModal();
   // modalId = 1
-  const {
-    isOpen: dram,
-    openModal: openDram,
-    closeModal: closeDram,
-    setIsOpen: setDram,
-  } = useModal();
+  const { isOpen: dram, closeModal: closeDram, setIsOpen: setDram } = useModal();
   const closeAll = () => {
     closePrice();
     closeDram();
@@ -38,8 +32,7 @@ export const SelectionPage = () => {
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
-  const [showPicker, setShowPicker] = useState(true);
-  const [pickerId, setPickerId] = useState(2);
+  const [pickerId, setPickerId] = useState(0);
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedOption, setSelectedOption] = useState('day');
 
@@ -70,7 +63,7 @@ export const SelectionPage = () => {
     {
       pickerId: 1,
       title: 'Конец периода',
-      data: periodEndData,
+      data: priceData,
       pickerValue: pickerDate,
     },
     {
@@ -97,6 +90,7 @@ export const SelectionPage = () => {
       data: checkoutTimeLimitData,
     },
   ];
+  console.log(pickerDate, 'pickerDate');
 
   const onchangeValue = value => {
     console.log(value, 'value222');
@@ -106,12 +100,12 @@ export const SelectionPage = () => {
         ...pickerDate,
         periodStart: value?.periodStart,
       });
-    } else if (pickerId === 1) {
+    } else if (pickerId === 2) {
       setPickerDate({
         ...pickerDate,
         periodEnd: value?.periodEnd,
       });
-    } else if (pickerId === 2) {
+    } else if (pickerId === 1) {
       setPickerDate({
         ...pickerDate,
         firstNumber: value?.firstNumber,
@@ -152,10 +146,6 @@ export const SelectionPage = () => {
     }
     setIsChecked(updatedState);
   };
-  // функция для закрытия всех модальных окон кроме переданного
-  const closeOtherModals = modalIndex => {
-    setOpenModals([modalIndex]);
-  };
 
   // const [showSort, setShowSort] = useState(false);
 
@@ -174,7 +164,7 @@ export const SelectionPage = () => {
   };
 
   const openPicker = value => {
-    closeAll();
+    // closeAll();
     setPickerId(value);
     setDram(true);
   };
@@ -198,23 +188,23 @@ export const SelectionPage = () => {
   return (
     <div>
       <DatePicker
-        isCloseWithParams
-        closeWithParams={closeWithParams}
+        isLine
+        // isCloseWithParams
+        // closeWithParams={closeWithParams}
         modalId={1}
         singleItem
         title={drumData?.[pickerId]?.title}
         show={dram}
-        // setShow={setDram}
+        setShow={setDram}
         data={drumData?.[pickerId]?.data}
         setPickerValue={onchangeValue}
         pickerValue={pickerDate}
         buttonTitle="Применить"
       />
 
-      <Modal key={0} isOpen={price} onClose={closePrice}>
+      <Modal title="Цена. Скидка. Акции" key={0} isOpen={price} onClose={closePrice}>
         <ModalPrice
           modalId={0}
-          header="Цена. Скидка. Акции"
           dropdownTitle="Пруд бобровый"
           checkPrice={checkPrice}
           isCheckedPrice={isCheckedPrice}
@@ -222,9 +212,6 @@ export const SelectionPage = () => {
           isChecked={isChecked}
           buttonTitle="Применить"
           openPicker={openPicker}
-          showPicker={showPicker}
-          setShowPicker={setShowPicker}
-          pickerId={pickerId}
           pickerDate={pickerDate}
           selectedOption={selectedOption}
           handleOptionChange={handleOptionChange}

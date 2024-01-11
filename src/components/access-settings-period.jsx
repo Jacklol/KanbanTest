@@ -106,6 +106,7 @@ export const AccessSettingsPeriod = ({ date, setDate }) => {
             setPickerValue={onChangeValue}
             pickerValue={date.period}
             buttonTitle="Применить"
+            isLine
           />
         </div>
       )}

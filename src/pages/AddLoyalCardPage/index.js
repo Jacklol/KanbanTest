@@ -78,6 +78,7 @@ export const AddLoyalCardPage = () => {
             : id === 6 && validity
         }
         buttonTitle='Применить'
+        isLine
       />
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
