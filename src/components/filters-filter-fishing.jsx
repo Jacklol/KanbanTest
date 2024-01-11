@@ -32,6 +32,8 @@ export const FiltersFilterFishing = ({
   setShow,
   date,
   setDataPickerId,
+  setImgUrl,
+  setSchemaUrl
 }) => {
   console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
@@ -158,6 +160,7 @@ export const FiltersFilterFishing = ({
                   setIndex={setGalleryIndexPhoto}
                   setAddSlide={setAddSlidePhoto}
                   addSlide={addSlidePhoto}
+                  setUrl={setImgUrl}
                 />
               </div>
             </div>
@@ -175,6 +178,7 @@ export const FiltersFilterFishing = ({
                   setIndex={setGalleryIndexMap}
                   setAddSlide={setAddSlideMap}
                   addSlide={addSlideMap}
+                  setUrl={setSchemaUrl}
                 />
               </div>
             </div>

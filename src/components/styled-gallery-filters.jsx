@@ -15,8 +15,9 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
+import { use } from 'react';
 
-export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide }) => {
+export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide,setUrl }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -30,9 +31,15 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   const [disabled, setDisabled] = useState(false);
   const [slideIndex, setslideIndex] = useState(index || 0);
   const [croppedImage, setCroppedImage] = useState(null);
+
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const eventObject = useSelector(galleryObjectSelector);
+
+
+  setUrl(filesSrc?.file)
+
+  console.log(filesSrc,'ci')
 
   // handle Change
   const handleImgChange = event => {

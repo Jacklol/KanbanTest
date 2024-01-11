@@ -5,11 +5,11 @@ import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 
 export const AvatarFilter = ({ sectorValue, selectedOptionsObjectFilters }) => {
-  console.log(
-    'OBJECT HAVE VALUES',
-    Object.values(selectedOptionsObjectFilters).some(array => array.length > 0),
-    selectedOptionsObjectFilters,
-  );
+  // console.log(
+  //   'OBJECT HAVE VALUES',
+  //   Object.values(selectedOptionsObjectFilters).some(array => array.length > 0),
+  //   selectedOptionsObjectFilters,
+  // );
 
   return selectedOptionsObjectFilters[1].includes('free') ? (
     <div

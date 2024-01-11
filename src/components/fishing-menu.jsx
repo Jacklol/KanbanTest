@@ -17,11 +17,14 @@ export const FishingMenu = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
-  date,
   setDate,
+  formData,
+  setSchemaUrl,
+  setImgUrl,
+  setLocationsNameId,
+  // objectDropdownList,
 }) => {
   const [showFilters, setShowFilters] = useState(false);
-
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -54,8 +57,10 @@ export const FishingMenu = ({
               setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               modalType={modalType}
               setShowFilters={setShowFilters}
-              date={date}
               setDate={setDate}
+              setImgUrl={setImgUrl}
+              setSchemaUrl={setSchemaUrl}
+              formData={formData}
             />
           )}
         </div>
@@ -67,7 +72,16 @@ export const FishingMenu = ({
             bottom: px(54),
           }}
         >
-          <RoundedButton bgShadow onClick={() => setShowFilters(true)}>
+          <RoundedButton
+            bgShadow
+            onClick={() => {
+              setShowFilters(true);
+              setLocationsNameId({
+                id: objectDropdownList[0].id,
+                title: objectDropdownList[0].title,
+              });
+            }}
+          >
             <Icon
               type={TypesIcon.PLUS}
               width={px(19.785)}
