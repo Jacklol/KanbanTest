@@ -22,9 +22,12 @@ export const DatePicker = ({
   date,
   id,
   onClick,
+  closeWithParams,
+  isCloseWithParams,
   changeDocumentType,
   setDataPickerId,
 }) => {
+  console.log(isCloseWithParams);
   const { dragControls } = useContext(StateContext);
   const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -59,7 +62,8 @@ export const DatePicker = ({
     <DraggableModal
       show={show}
       onClose={() => {
-        setShow(false);
+        // eslint-disable-next-line no-unused-expressions
+        isCloseWithParams ? closeWithParams() : setShow(false);
       }}
     >
       {title && (

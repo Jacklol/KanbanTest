@@ -259,7 +259,7 @@ export const ModalPrice = ({
               <div>
                 <div
                   onClick={() => {
-                    openPicker(2);
+                    openPicker(1);
                   }}
                   onKeyDown={() => {
                     openPicker(2);
@@ -312,7 +312,13 @@ export const ModalPrice = ({
             </div>
           </div>
         </div>
-        <TarifInfo />
+        <div
+          style={{
+            paddingTop: px(40),
+          }}
+        >
+          <TarifInfo header="Тариф для 1-го гостя" openPicker={openPicker} />
+        </div>
         <div
           style={{
             paddingTop: px(20),

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
-import { Checkboxes } from './checkboxes';
 
-export const TarifInfo = ({ onClick, header }) => {
+export const TarifInfo = ({ openPicker, header }) => {
   const [checkboxes, setCheckboxes] = useState({
-    whatsupLinkVisible: false,
-    telegramLinkVisible: false,
-    viberLinkVisible: false,
+    free: false,
+    noLiminit: false,
+    limit: false,
+    assistant: false,
   });
 
   const handleInputChange = (key, value) => {
@@ -20,24 +20,41 @@ export const TarifInfo = ({ onClick, header }) => {
     {
       id: 100,
       title: 'Поймал - отпусти',
+      stringNumber: '0',
+      key: 'free',
     },
     {
       id: 102,
       title: 'Без нормы вылова',
+      stringNumber: '2500',
+      key: 'noLiminit',
     },
     {
       id: 103,
       title: 'С нормой вылова',
+      stringNumber: '0',
+      key: 'limit',
     },
     {
       id: 104,
       title: 'Помощник (1 чел.)',
+      stringNumber: '0',
+      key: 'assistant',
     },
     {
       id: 105,
-      title: 'Поймал - отпусти',
+      title: 'Наценка на выходные',
+      stringNumber: '20',
+      key: '',
+    },
+    {
+      id: 106,
+      title: 'Штраф за поздний выезд (1 час)',
+      stringNumber: '20',
+      key: '',
     },
   ];
+
   return (
     <div>
       <p
@@ -48,161 +65,57 @@ export const TarifInfo = ({ onClick, header }) => {
         }}
         className="font-normal"
       >
-        {header || 'Тариф для 1-го гостя'}
+        {header}
       </p>
-      <div>
-        <div></div>
-      </div>
-
-      <div>
-        <div
-          className="flex-column flex  justify-center"
-          style={{
-            gap: px(53),
-          }}
-        ></div>
-        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-          Поймал - отпусти
-        </p>
-        <div>Чекбокс</div>
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          0
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
-        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-          Без нормы вылова
-        </p>
-        <div>Чекбокс</div>
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          0
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
-        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-          С нормой вылова
-        </p>
-        <div>Чекбокс</div>
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          0
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
-        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-          Помощник (1 чел.)
-        </p>
-        <div>Чекбокс</div>
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          0
-        </div>
-      </div>
       <div
-        onClick={() => {}}
-        onKeyDown={() => {}}
-        className="flex flex-row items-center justify-between"
+        style={{
+          gap: px(20),
+        }}
+        className="flex  flex-col justify-center"
       >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-        >
-          Стоимость аренды
-        </p>
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          2500
-        </p>
-      </div>
-      <div
-        onClick={() => {}}
-        onKeyDown={() => {}}
-        className="flex flex-row items-center justify-between"
-      >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-        >
-          Стоимость залога
-        </p>
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          20%
-        </p>
-      </div>
-      <div
-        onClick={() => {}}
-        onKeyDown={() => {}}
-        className="flex flex-row items-center justify-between"
-      >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-        >
-          Наценка на выходные
-        </p>
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          20%
-        </p>
-      </div>
-      <div
-        onClick={() => {}}
-        onKeyDown={() => {}}
-        className="flex flex-row items-center justify-between"
-      >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-        >
-          Штраф за поздний выезд (1 час)
-        </p>
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          700
-        </p>
+        {arrayTitles?.map(item => (
+          <div key={item.key} className="flex">
+            <div className="flex items-center">
+              <p
+                style={{ width: px(169), fontSize: px(15), lineHeight: px(20) }}
+                className="font-normal"
+              >
+                {item.title}
+              </p>
+              <div
+                style={{
+                  width: px(121),
+                }}
+                className={`flex items-center ${item?.key ? 'justify-between' : 'justify-end'} `}
+              >
+                {item?.key && (
+                  <div
+                    value={checkboxes?.[item?.key]}
+                    onClick={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    className={` cursor-pointer ${
+                      checkboxes?.[item?.key]
+                        ? 'bg-[#0a84fe]'
+                        : 'border-[1px] border-solid border-[#000] bg-white'
+                    }`}
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                    }}
+                  />
+                )}
+                <div
+                  onClick={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  onKeyDown={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                  className="font-normal"
+                >
+                  {item.stringNumber}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

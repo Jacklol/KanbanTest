@@ -31,6 +31,10 @@ export const SelectionPage = () => {
     closeModal: closeDram,
     setIsOpen: setDram,
   } = useModal();
+  const closeAll = () => {
+    closePrice();
+    closeDram();
+  };
 
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
@@ -153,11 +157,11 @@ export const SelectionPage = () => {
     setOpenModals([modalIndex]);
   };
 
-  const [showSort, setShowSort] = useState(false);
+  // const [showSort, setShowSort] = useState(false);
 
-  const handleCloseSort = () => {
-    setShowSort(false);
-  };
+  // const handleCloseSort = () => {
+  //   setShowSort(false);
+  // };
 
   const handleOptionChange = event => setSelectedOption(event.target.value);
 
@@ -170,6 +174,7 @@ export const SelectionPage = () => {
   };
 
   const openPicker = value => {
+    closeAll();
     setPickerId(value);
     setDram(true);
   };
@@ -185,15 +190,21 @@ export const SelectionPage = () => {
   useEffect(() => {
     dispatch(getSectors({ id: 1 }));
   }, []);
+  const closeWithParams = () => {
+    closeAll();
+    openPrice();
+  };
 
   return (
     <div>
       <DatePicker
+        isCloseWithParams
+        closeWithParams={closeWithParams}
         modalId={1}
         singleItem
         title={drumData?.[pickerId]?.title}
         show={dram}
-        setShow={setDram}
+        // setShow={setDram}
         data={drumData?.[pickerId]?.data}
         setPickerValue={onchangeValue}
         pickerValue={pickerDate}
@@ -230,7 +241,6 @@ export const SelectionPage = () => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={() => {
-            closeOtherModals(0);
             openPrice();
           }}
         />
