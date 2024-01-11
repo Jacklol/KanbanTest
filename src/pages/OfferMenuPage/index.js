@@ -23,21 +23,26 @@ import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
 
-const formatKey = (object, key) =>
-  Array.isArray(object[key])
-    ? `${key}[]`
-    : object[key] instanceof File
-      ? key
-      : typeof object[key] === 'object'
-        ? `${key}{}`
-        : key;
-
 const toFormData = object => {
   const formData = new FormData();
   Object.keys(object).forEach(key => {
-    if (object[key] instanceof File) formData.append(formatKey(object, key), object[key]);
-    else if (typeof object[key] !== 'object') formData.append(formatKey(object, key), object[key]);
-    else formData.append(formatKey(object, key), JSON.stringify(object[key]));
+    if (Array.isArray(object[key])) {
+      if (typeof object[key][0] === 'object') {
+        object[key].forEach((item, index) => {
+          for (const [k, value] of Object.entries(item)) {
+            formData.append(`${key}[${index}][${k}]`, value);
+          }
+        });
+      } else {
+        object[key].forEach((item, index) => {
+          formData.append(`${key}[${index}]`, item);
+        });
+      }
+    } else if (typeof object[key] === 'object') {
+      for (const [k, value] of Object.entries(object[key])) {
+        formData.append(`${key}[${k}]`, value);
+      }
+    } else formData.append(key, object[key]);
   });
   return formData;
 };
@@ -135,7 +140,7 @@ export const OfferMenuPage = () => {
     description: '',
     place: {
       freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-      brige: selectedOptionsObjectFilters[1].includes('bridge'),
+      bridge: selectedOptionsObjectFilters[1].includes('bridge'),
       pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
       english: selectedOptionsObjectFilters[1].includes('english'),
       wild: selectedOptionsObjectFilters[1].includes('wild') || false,
@@ -176,7 +181,7 @@ export const OfferMenuPage = () => {
       description: modalType === 1 ? data[7][0] : modalType === 2 ? data[11][0] : data[3][0],
       place: {
         freeZone: data[1].includes('free'),
-        brige: data[1].includes('bridge'),
+        bridge: data[1].includes('bridge'),
         pontoon: data[1].includes('pontoon'),
         english: data[1].includes('english'),
         wild: data[1].includes('wild'),
@@ -184,7 +189,7 @@ export const OfferMenuPage = () => {
       landscape: modalType === 1 ? data[2] : modalType === 2 ? locationRest : [],
       conditions: modalType !== 3 ? data[3] : [],
       objects: modalType === 1 ? data[4] : modalType === 2 ? data[1] : [],
-
+      conveniences: [{ geu: '1' }, { geu: '2' }],
       objectType: {
         opened:
           modalType === 1
@@ -201,8 +206,6 @@ export const OfferMenuPage = () => {
 
         spaType: modalType === 2 && data[8][0],
       },
-      conveniences: [{ geu: '1' }, { geu: '2' }],
-
       fishingType: modalType === 1 ? data[8] : '',
       discipline: modalType === 1 ? data[9] : [],
       direction: modalType === 1 ? data[10] : [],
@@ -213,8 +216,6 @@ export const OfferMenuPage = () => {
       services: modalType === 1 || modalType === 2 ? [] : data[1],
       //  locationId:locationsNameId?.id,
       locationId: '2',
-      // images: imgUrl,
-      // schemas: schemaUrl,
     });
   }, [
     selectedOptionsObjectFilters,
@@ -224,18 +225,13 @@ export const OfferMenuPage = () => {
     schemaUrl,
   ]);
 
-  console.log('postdata', postData);
-
-  const payload = {
-    locationId: postData.locationId,
-    number: postData.number,
-    fdhjyetagsrhdghsrfdg: 'ugytaedsfgnhrsfdg',
-  };
-
   const formData = toFormData(postData);
 
-  formData.append('images', imgUrl);
-  formData.append('sсhemas', imgUrl);
+  console.log('images', imgUrl);
+
+  // formData.append('images', imgUrl);
+  // formData.append('sсhemas', imgUrl);
+
   // const formData = new FormData();
   // formData.append('number', JSON.stringify(postData.number));
   // formData.append('name', JSON.stringify(postData.name));
@@ -255,7 +251,6 @@ export const OfferMenuPage = () => {
   // formData.append('forRest[]', JSON.stringify(postData.forRest));
   // formData.append('services[]', JSON.stringify(postData.services));
   // formData.append('locationId', postData.locationId);
-  
 
   console.log(imgUrl, 'imgggg');
   return (
