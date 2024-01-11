@@ -135,7 +135,7 @@ export const interestData = {
 };
 
 export const priceData = {
-  firstNumber: [
+  freeFirstNumber: [
     '1',
     '2',
     '3',
@@ -237,7 +237,7 @@ export const priceData = {
     '99',
     '100',
   ],
-  secondNumber: [
+  freeSecondNumber: [
     '0',
     '50',
     '100',
@@ -259,7 +259,7 @@ export const priceData = {
     '900',
     '950',
   ],
-  thirdNumber: [
+  freeThirdNumber: [
     '0',
     '1000',
     '2000',

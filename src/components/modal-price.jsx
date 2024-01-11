@@ -252,10 +252,10 @@ export const ModalPrice = ({
               <div>
                 <div
                   onClick={() => {
-                    openPicker(1);
+                    openPicker(0);
                   }}
                   onKeyDown={() => {
-                    openPicker(2);
+                    openPicker(0);
                   }}
                   style={{ fontSize: px(20), lineHeight: px(26) }}
                 >

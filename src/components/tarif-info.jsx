@@ -105,8 +105,14 @@ export const TarifInfo = ({ openPicker, header, pickerDate }) => {
                   />
                 )}
                 <div
-                  onClick={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
-                  onKeyDown={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  // onClick={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  // onKeyDown={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  onClick={() => {
+                    openPicker(item?.id);
+                  }}
+                  onKeyDown={() => {
+                    openPicker(item?.id);
+                  }}
                   style={{ fontSize: px(20), lineHeight: px(26) }}
                   className="font-normal"
                 >

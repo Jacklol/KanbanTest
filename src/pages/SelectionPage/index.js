@@ -40,9 +40,9 @@ export const SelectionPage = () => {
     periodStart: '07:00',
     periodEnd: '09:00',
     //    три параметра для цены
-    firstNumber: '25',
-    secondNumber: '0',
-    thirdNumber: '0',
+    freeFirstNumber: '25',
+    freeSecondNumber: '0',
+    freeThirdNumber: '0',
     weekendExtraCharge: '20%',
 
     checkoutPenalty: '700',
@@ -63,7 +63,7 @@ export const SelectionPage = () => {
     {
       pickerId: 1,
       title: 'Конец периода',
-      data: priceData,
+      data: periodEndData,
       pickerValue: pickerDate,
     },
     {
@@ -100,17 +100,17 @@ export const SelectionPage = () => {
         ...pickerDate,
         periodStart: value?.periodStart,
       });
-    } else if (pickerId === 2) {
+    } else if (pickerId === 1) {
       setPickerDate({
         ...pickerDate,
         periodEnd: value?.periodEnd,
       });
-    } else if (pickerId === 1) {
+    } else if (pickerId === 2) {
       setPickerDate({
         ...pickerDate,
-        firstNumber: value?.firstNumber,
-        secondNumber: value?.secondNumber,
-        thirdNumber: value?.thirdNumber,
+        firstNumber: value?.freeFirstNumber,
+        secondNumber: value?.freeSecondNumber,
+        thirdNumber: value?.freeThirdNumber,
       });
     } else if (pickerId === 3) {
       setPickerDate({
@@ -164,7 +164,7 @@ export const SelectionPage = () => {
   };
 
   const openPicker = value => {
-    // closeAll();
+
     setPickerId(value);
     setDram(true);
   };
