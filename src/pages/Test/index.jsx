@@ -2,16 +2,16 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useState,useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import DraggableModal from '../../components/draggable-modal';
+import FishingMenu from '../../components/fishing-menu';
 import { Icon } from '../../components/Icon';
 import PriceMenu from '../../components/price-menu';
 import { appealsPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import FishingMenu from '../../components/fishing-menu';
-import { log } from '@craco/craco/dist/lib/logger';
+
 import { location } from './../../reducers/location/index';
 
 export const Test = () => {
@@ -96,6 +96,7 @@ export const Test = () => {
 
   
 
+  const [modalType, setModalType] = useState('fish');
 
 
 

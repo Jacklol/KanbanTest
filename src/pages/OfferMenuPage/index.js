@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 import { getLocations } from '../../actions/location/thunks';
 import {
   AccessSettings,
@@ -17,12 +18,11 @@ import {
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { px } from '../../constants/Px';
+import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
-import { allowGroupSelector } from '../../selectors/allow-group';
 import { TypesIcon } from '../../types/TypesIcon';
-import { createGroup, getGroup } from '../../actions/allow-group/thunks';
-import { log } from '@craco/craco/dist/lib/logger';
+
 
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
@@ -78,7 +78,6 @@ export const OfferMenuPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const [selectedItems, setSelectedItems] = useState([]);
-  console.log(allowGroup);
   const handleComponentClick = id => {
     if (selectedItems.includes(id)) {
       setSelectedItems(selectedItems.filter(item => item !== id));
@@ -751,7 +750,7 @@ console.log(postData.fishingType)
       </Modal>
 
       <Modal noDraggable isOpen={choise} onClose={closeChoise}>
-        <div className="absolute left-0 top-0 z-50 bg-white w-full">
+        <div className="absolute left-0 top-0 z-50 w-full bg-white">
           <SectorModal
             subTitle="Выбор"
             alternativeTitle="Рыбалка"

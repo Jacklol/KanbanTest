@@ -1,25 +1,30 @@
 import React, { useContext, useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { sectionPost } from '../actions/section';
 import {
+  bedObjectCountData,
   capacityCountData,
+  capacityObjectCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
+  freeZoneCountData,
+  hotelCountData,
   menuObjectFiltersData,
+  sleepingPlaceCountData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import AvatarFilter from './avatar-filter';
-import Button from './button';
-import CreateSimilarFilters from './create-similar-filters';
-import DatePicker from './date-picker';
-import FiltersFilter from './filters-filter';
-import FiltersFilterRest from './filters-filter-rest';
+import { AvatarFilter } from './avatar-filter';
+import { Button } from './button';
+import { CreateSimilarFilters } from './create-similar-filters';
+import { DatePicker } from './date-picker';
+import { FiltersFilterFishing } from './filters-filter-fishing';
+import { FiltersFilterRest } from './filters-filter-rest';
+import { FiltersFilterService } from './filters-filter-service';
 import { Modal } from './Modal/modal';
-import PropageteFilter from './propagete-filter';
+import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
-import FiltersFilterService from './filters-filter-servise';
-import { useDispatch } from 'react-redux';
-import { sectionPost } from './../actions/section';
 
 export const Filter = ({
   modalType,
@@ -32,6 +37,8 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl
+  date,
+  setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -41,13 +48,10 @@ export const Filter = ({
   const dispatch = useDispatch();
   const [saveRest, setSaveRest] = useState(false);
   const [scrollIndexRest, setScrollIndexRest] = useState([1]);
-
   const [scrollIndexService, setScrollIndexService] = useState([1]);
 
   const [sectorValue, setSectorValue] = useState('0');
-
-  const [showCapacity, setShowCapacity] = useState(false);
-  const [capacityCount, setCapacityCount] = useState(0);
+  const [show, setShow] = useState(false);
   const [dataPickerId, setDataPickerId] = useState(0);
 
   const [oneSelectedOption, setOneSelectedOption] = useState({
@@ -61,6 +65,29 @@ export const Filter = ({
   });
   const [filterRadiobutton, setFilterRadiobutton] = useState([]);
 
+  const [intervalStartsCountData, setIntervalStartsCountData] = useState({
+    propagateIntervalStarts: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
+  });
+
+  const [intervalEndsCountData, setIntervalEndsCountData] = useState({
+    propagateIntervalEnds: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
+  });
+  const handleIntervalStartsChange = newValue => {
+    setIntervalStartsCountData(prevData => ({
+      ...prevData,
+      propagateIntervalStarts: [
+        ...Array.from({ length: 100 - Number.parseInt(newValue, 10) }).keys(),
+      ].map(i => (i + Number.parseInt(newValue, 10) + 1).toString()),
+    }));
+  };
+  const handleIntervalEndsChange = newValue => {
+    setIntervalEndsCountData(prevData => ({
+      ...prevData,
+      propagateIntervalEnds: [
+        ...Array.from({ length: Number.parseInt(newValue, 10) - 1 }).keys(),
+      ].map(i => (i + 1).toString()),
+    }));
+  };
   useEffect(() => {
     if (isShowAllFilters !== 0) {
       if (save && scrollRef.current) {
@@ -110,6 +137,107 @@ const sendData = () =>{
 }
 
 
+  const onChangeValue = value => {
+    if (dataPickerId === 0) {
+      setDate({
+        ...date,
+        freeZone: value?.freeZone,
+      });
+    }
+    if (dataPickerId === 1) {
+      setDate({
+        ...date,
+        capacity: value?.capacity,
+      });
+    }
+    if (dataPickerId === 2) {
+      setDate({
+        ...date,
+        sleepingPlace: value?.sleepingPlace,
+      });
+    }
+    if (dataPickerId === 3) {
+      setDate({
+        ...date,
+        hotel: value?.hotel,
+      });
+    }
+    if (dataPickerId === 4) {
+      setDate({
+        ...date,
+        capacityObject: value?.capacityObject,
+      });
+    }
+    if (dataPickerId === 5) {
+      setDate({
+        ...date,
+        bedObject: value?.bedObject,
+      });
+    }
+    if (dataPickerId === 6) {
+      setDate({
+        ...date,
+        propagateIntervalStarts: value?.propagateIntervalStarts,
+      });
+    }
+    if (dataPickerId === 7) {
+      setDate({
+        ...date,
+        propagateIntervalEnds: value?.intervalEndsCountData,
+      });
+    }
+  };
+
+  const dataPickersFilters = [
+    {
+      pickerId: '0',
+      title: 'FREE ZONE',
+      data: freeZoneCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '1',
+      title: 'Вместимость',
+      data: capacityCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '2',
+      title: 'Спальное место',
+      data: sleepingPlaceCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '3',
+      title: 'Отель',
+      data: hotelCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '4',
+      title: 'Вместимость',
+      data: capacityObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '5',
+      title: 'Спальное место',
+      data: bedObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '6',
+      title: 'Начало от номера',
+      data: intervalStartsCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '7',
+      title: 'Конец от номера',
+      data: bedObjectCountData,
+      pickerValue: date,
+    },
+  ];
 
   return (
     <>
@@ -125,7 +253,7 @@ const sendData = () =>{
       </p>
       {modalType === 1 && (
         <div
-          className="flex-column flex "
+          className="flex-column flex"
           style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
         >
           <div className="flex flex-row items-center justify-between">
@@ -146,14 +274,8 @@ const sendData = () =>{
             >
               Номер
             </p>
-            {/* <p
-            className="font-normal text-[#FF0A0A]"
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-          >
-            Задать номер
-          </p> */}
             <p
-              className={`font-normal ${sectorValue === '0' ? 'text-[#FF0A0A]' : 'text-[#0A84FE]'}`}
+              className="font-normal text-[#0A84FE]"
               style={{ fontSize: px(15), lineHeight: px(20) }}
             >
               {sectorValue}
@@ -161,31 +283,11 @@ const sendData = () =>{
           </div>
         </div>
       )}
-
       <div style={{ paddingBottom: px(20) }}>
-        {modalType === 2 ? (
-          <FiltersFilterRest
-            selectedObjectFiltersRest={selectedObjectFiltersRest}
-            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-            scrollIndex={scrollIndexRest}
-            setScrollIndex={setScrollIndexRest}
-            save={saveRest}
-            setSave={setSaveRest}
-            oneSelectedOptionRest={oneSelectedOptionRest}
-            setOneSelectedOptionRest={setOneSelectedOptionRest}
-          />
-        ) : modalType === 3 ? (
-          <FiltersFilterService
-            scrollIndex={scrollIndexService}
-            setScrollIndex={setScrollIndexService}
-            save={saveRest}
-            setSave={setSaveRest}
-            selectedObjectFiltersService={selectedObjectFiltersService}
-            setSelectedObjectFiltersService={setSelectedObjectFiltersService}
-          />
-        ) : (
+        {modalType === 1 ? (
           menuObjectFiltersData.map(item => (
-            <FiltersFilter
+            <FiltersFilterFishing
+              key={item.id}
               id={item.id}
               isShowAllFilters={isShowAllFilters}
               setIsShowAllFilters={setIsShowAllFilters}
@@ -200,9 +302,7 @@ const sendData = () =>{
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
-              capacityCount={capacityCount}
-              setShowCapacity={setShowCapacity}
-              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
+              
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -210,14 +310,47 @@ const sendData = () =>{
                     ? filterObjectData
                     : fishingFilterData
               }
+              show={show}
+              setShow={setShow}
+              date={date}
+              setDataPickerId={setDataPickerId}
+              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
             />
           ))
+        ) : modalType === 2 ? (
+          <FiltersFilterRest
+            selectedObjectFiltersRest={selectedObjectFiltersRest}
+            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+            scrollIndex={scrollIndexRest}
+            setScrollIndex={setScrollIndexRest}
+            save={saveRest}
+            setSave={setSaveRest}
+            oneSelectedOptionRest={oneSelectedOptionRest}
+            setOneSelectedOptionRest={setOneSelectedOptionRest}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
+          />
+        ) : (
+          <FiltersFilterService
+            scrollIndex={scrollIndexService}
+            setScrollIndex={setScrollIndexService}
+            save={saveRest}
+            setSave={setSaveRest}
+            selectedObjectFiltersService={selectedObjectFiltersService}
+            setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
+          />
         )}
       </div>
       {modalType === 1 && (
         <>
           <CreateSimilarFilters />
-          <PropageteFilter />
+          <PropagateFilter date={date} setDataPickerId={setDataPickerId} setShow={setShow} />
         </>
       )}
 
@@ -254,12 +387,12 @@ const sendData = () =>{
       )}
       <DatePicker
         singleItem
-        title="Вместимость"
-        setShow={setShowCapacity}
-        show={showCapacity}
-        data={capacityCountData}
-        setPickerValue={setCapacityCount}
-        pickerValue={capacityCount}
+        title={dataPickersFilters?.[dataPickerId]?.title}
+        show={show}
+        setShow={setShow}
+        data={dataPickersFilters?.[dataPickerId]?.data}
+        setPickerValue={onChangeValue}
+        pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
       />
     </>

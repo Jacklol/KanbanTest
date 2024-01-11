@@ -25,7 +25,9 @@ export { DropdownList } from './dropdown-list';
 export { FeedbackComponent } from './feedback-component';
 export { FeedbackStar } from './feedback-star';
 export { Filter } from './filter';
-export { FiltersFilter } from './filters-filter';
+export { FiltersFilterFishing } from './filters-filter-fishing';
+export { FiltersFilterRest } from './filters-filter-rest';
+export { FiltersFilterService } from './filters-filter-service';
 export { FishingMenu } from './fishing-menu';
 export { Footer } from './footer';
 export { FooterDropdown } from './footer-dropdown';
@@ -56,7 +58,7 @@ export { Pagination } from './pagination';
 export { PeriodDatepicker } from './period-datepicker';
 export { Portal } from './portal';
 export { PriceMenu } from './price-menu';
-export { PropageteFilter } from './propagete-filter';
+export { PropagateFilter } from './propagate-filter';
 export { RangeSlider } from './range-slider';
 export { RedirectWithQuery } from './redirect-with-query';
 export { Registration } from './registration';
@@ -68,6 +70,9 @@ export { SearchCard } from './search-card';
 export { SearchInput } from './search-input';
 export { SearchMenu } from './search-menu';
 export { SearchMenuFilterBlock } from './search-menu-filter-block';
+export { SearchMenuFilterBlockFiltersFishing } from './search-menu-filter-block-filters-fishing';
+export { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
+export { SearchMenuFilterBlockFiltersService } from './search-menu-filter-block-filters-service';
 export { SearchMenuFilterBlockGame } from './search-menu-filter-block-game';
 export { SearchMenuItem } from './search-menu-item';
 export { SearchMenuItemFilter } from './search-menu-item-filter';
@@ -88,16 +93,11 @@ export { StateProvider } from './state-provider';
 export { StyledAttachment } from './styled-attachment';
 export { StyledAvatar } from './styled-avatar';
 export { StyledGallery } from './styled-gallery';
-export { StyledShema } from './styled-shema';
+export { StyledGalleryFilters } from './styled-gallery-filters';
 export { StyledSchema } from './styled-schema';
+export { StyledShema } from './styled-shema';
 export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { TarifCard } from './tarif-card';
 export { YandexMap } from './yandex-map';
-export {SearchMenuFilterBlockFiltersFishing} from './search-menu-filter-block-filters-fishing'
-export {StyledGalleryFilters} from './styled-gallery-filters'
-export {FiltersFilterRest} from './filters-filter-rest'
-export {SearchMenuFilterBlockFiltersRest} from './search-menu-filter-block-filters-rest'
-export {FiltersFilterService} from './filters-filter-servise'
-export {SearchMenuFilterBlockFiltersService} from './search-menu-filter-block-filters-service'
