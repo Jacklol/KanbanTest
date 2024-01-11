@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -17,12 +17,12 @@ export const FishingMenu = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
+  date,
   setDate,
   formData,
   setSchemaUrl,
   setImgUrl,
   setLocationsNameId,
-  // objectDropdownList,
 }) => {
   const [showFilters, setShowFilters] = useState(false);
   return (
@@ -57,6 +57,7 @@ export const FishingMenu = ({
               setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               modalType={modalType}
               setShowFilters={setShowFilters}
+              date={date}
               setDate={setDate}
               setImgUrl={setImgUrl}
               setSchemaUrl={setSchemaUrl}

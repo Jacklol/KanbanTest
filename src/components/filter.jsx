@@ -37,6 +37,7 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl,
+  date,
   setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
@@ -125,16 +126,21 @@ export const Filter = ({
     }
   };
 
-const sendData = () =>{
- if(modalType===1){
-  scrollToBlock
- }
+  const sendData = () => {
+    if (modalType === 1) {
+      scrollToBlock;
+    }
 
-  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
-  console.log('erger')
- { dispatch(sectionPost( formData ));}
-}
-
+    if (
+      (save && scrollIndex.length === 0) ||
+      (saveRest && scrollIndexRest.length === 0) ||
+      (saveRest && scrollIndexService.length === 0)
+    )
+      console.log('erger');
+    {
+      dispatch(sectionPost(formData));
+    }
+  };
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -301,7 +307,6 @@ const sendData = () =>{
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
-              
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -313,7 +318,8 @@ const sendData = () =>{
               setShow={setShow}
               date={date}
               setDataPickerId={setDataPickerId}
-              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
+              setImgUrl={setImgUrl}
+              setSchemaUrl={setSchemaUrl}
             />
           ))
         ) : modalType === 2 ? (
