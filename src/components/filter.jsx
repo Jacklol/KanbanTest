@@ -34,6 +34,9 @@ export const Filter = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
+  formData,
+  setImgUrl,
+  setSchemaUrl
   date,
   setDate,
 }) => {
@@ -122,6 +125,17 @@ export const Filter = ({
       setIsShowAllFilters(0);
     }
   };
+
+const sendData = () =>{
+ if(modalType===1){
+  scrollToBlock
+ }
+
+  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
+  console.log('erger')
+ { dispatch(sectionPost( formData ));}
+}
+
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -288,6 +302,7 @@ export const Filter = ({
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
+              
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -299,6 +314,7 @@ export const Filter = ({
               setShow={setShow}
               date={date}
               setDataPickerId={setDataPickerId}
+              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
             />
           ))
         ) : modalType === 2 ? (
@@ -345,7 +361,7 @@ export const Filter = ({
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={modalType === 1 ? scrollToBlock : () => setSaveRest(true)}
+          onClick={sendData}
         >
           Сохранить
         </Button>
