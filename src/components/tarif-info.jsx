@@ -31,7 +31,7 @@ export const TarifInfo = ({ onClick, header }) => {
     },
     {
       id: 104,
-      title: 'Поймал - отпусти',
+      title: 'Помощник (1 чел.)',
     },
     {
       id: 105,
