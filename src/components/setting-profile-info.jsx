@@ -19,7 +19,6 @@ export const SettingProfileInfo = ({
   const valuesEntries = Object.entries(valuesObj);
 
   const handleInputChange = (key, value) => {
-    console.log(key, value, '23322332323');
     setValues(prevInputs => ({
       ...prevInputs,
       [key]: value,

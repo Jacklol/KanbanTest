@@ -10,7 +10,15 @@ import { hoursNumber } from '../constants/Component/date-picker';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 // eslint-disable-next-line import/no-cycle
-import { AccessSettingsBooking, AccessSettingsDiscounts, AccessSettingsPeriod, AccessSettingsTime, Checkbox, DatePicker, Sector } from '.';
+import {
+  AccessSettingsBooking,
+  AccessSettingsDiscounts,
+  AccessSettingsPeriod,
+  AccessSettingsTime,
+  Checkbox,
+  DatePicker,
+  Sector,
+} from '.';
 import { useDispatch } from 'react-redux';
 import { updateGroup } from '../actions/allow-group/thunks';
 
@@ -21,13 +29,27 @@ export const AccessSettings = ({ data, sectors }) => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-  const [monday, setMonday] = useState(data?.workdays[0] === true ? 'workday' : data?.weekends[0] === true ? 'weekday' : '');
-  const [tuesday, setTuesday] = useState(data?.workdays[1] === true ? 'workday' : data?.weekends[1] === true ? 'weekday' : '');
-  const [wednesday, setWednesday] = useState(data?.workdays[2] === true ? 'workday' : data?.weekends[2] === true ? 'weekday' : '');
-  const [thursday, setThursday] = useState(data?.workdays[3] === true ? 'workday' : data?.weekends[3] === true ? 'weekday' : '');
-  const [friday, setFriday] = useState(data?.workdays[4] === true ? 'workday' : data?.weekends[4] === true ? 'weekday' : '');
-  const [saturday, setSaturday] = useState(data?.workdays[5] === true ? 'workday' : data?.weekends[5] === true ? 'weekday' : '');
-  const [sunday, setSunday] = useState(data?.workdays[6] === true ? 'workday' : data?.weekends[6] === true ? 'weekday' : '');
+  const [monday, setMonday] = useState(
+    data?.workdays[0] === true ? 'workday' : data?.weekends[0] === true ? 'weekday' : '',
+  );
+  const [tuesday, setTuesday] = useState(
+    data?.workdays[1] === true ? 'workday' : data?.weekends[1] === true ? 'weekday' : '',
+  );
+  const [wednesday, setWednesday] = useState(
+    data?.workdays[2] === true ? 'workday' : data?.weekends[2] === true ? 'weekday' : '',
+  );
+  const [thursday, setThursday] = useState(
+    data?.workdays[3] === true ? 'workday' : data?.weekends[3] === true ? 'weekday' : '',
+  );
+  const [friday, setFriday] = useState(
+    data?.workdays[4] === true ? 'workday' : data?.weekends[4] === true ? 'weekday' : '',
+  );
+  const [saturday, setSaturday] = useState(
+    data?.workdays[5] === true ? 'workday' : data?.weekends[5] === true ? 'weekday' : '',
+  );
+  const [sunday, setSunday] = useState(
+    data?.workdays[6] === true ? 'workday' : data?.weekends[6] === true ? 'weekday' : '',
+  );
   const [hide, setHide] = useState(true);
   const [openToggle, setOpenToggle] = useState(false);
   const [blockToggle, setBlockToggle] = useState(false);
@@ -113,42 +135,44 @@ export const AccessSettings = ({ data, sectors }) => {
   };
 
   useEffect(() => {
-    if (data) dispatch(
-      updateGroup({
-        data: {
-          workdays: [
-            monday === 'workday',
-            tuesday === 'workday',
-            wednesday === 'workday',
-            thursday === 'workday',
-            friday === 'workday',
-            saturday === 'workday',
-            sunday === 'workday',
-          ],
-          weekends: [
-            monday === 'weekday',
-            tuesday === 'weekday',
-            wednesday === 'weekday',
-            thursday === 'weekday',
-            friday === 'weekday',
-            saturday === 'weekday',
-            sunday === 'weekday',
-          ],
-        },
-        id: data.id,
-      }),
-    );
+    if (data)
+      dispatch(
+        updateGroup({
+          data: {
+            workdays: [
+              monday === 'workday',
+              tuesday === 'workday',
+              wednesday === 'workday',
+              thursday === 'workday',
+              friday === 'workday',
+              saturday === 'workday',
+              sunday === 'workday',
+            ],
+            weekends: [
+              monday === 'weekday',
+              tuesday === 'weekday',
+              wednesday === 'weekday',
+              thursday === 'weekday',
+              friday === 'weekday',
+              saturday === 'weekday',
+              sunday === 'weekday',
+            ],
+          },
+          id: data.id,
+        }),
+      );
   }, [monday, tuesday, thursday, wednesday, friday, saturday, sunday]);
 
   useEffect(() => {
-    if (data) dispatch(
-      updateGroup({
-        data: {
-          prefDeparture: periodValue.period.period,
-        },
-        id: data.id,
-      }),
-    );
+    if (data)
+      dispatch(
+        updateGroup({
+          data: {
+            prefDeparture: periodValue.period.period,
+          },
+          id: data.id,
+        }),
+      );
   }, [periodValue]);
 
   console.log(periodValue);
@@ -166,13 +190,27 @@ export const AccessSettings = ({ data, sectors }) => {
   }, [card, money, cash]);
 
   useEffect(() => {
-    data && data?.weekends?.length > 0 && setMonday(data.workdays[0] ? 'workday' : data.weekends[0] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setTuesday(data.workdays[1] ? 'workday' : data.weekends[1] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setWednesday(data.workdays[2] ? 'workday' : data.weekends[2] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setThursday(data.workdays[3] ? 'workday' : data.weekends[3] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setFriday(data.workdays[4] ? 'workday' : data.weekends[4] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setSaturday(data.workdays[5] ? 'workday' : data.weekends[5] ? 'weekday' : '');
-    data && data?.weekends?.length > 0 && setSunday(data.workdays[6] ? 'workday' : data.weekends[6] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setMonday(data.workdays[0] ? 'workday' : data.weekends[0] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setTuesday(data.workdays[1] ? 'workday' : data.weekends[1] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setWednesday(data.workdays[2] ? 'workday' : data.weekends[2] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setThursday(data.workdays[3] ? 'workday' : data.weekends[3] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setFriday(data.workdays[4] ? 'workday' : data.weekends[4] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setSaturday(data.workdays[5] ? 'workday' : data.weekends[5] ? 'weekday' : '');
+    data &&
+      data?.weekends?.length > 0 &&
+      setSunday(data.workdays[6] ? 'workday' : data.weekends[6] ? 'weekday' : '');
     data && data?.payment?.length > 0 && setCash(data?.payment?.includes('cash'));
     data && data?.payment?.length > 0 && setCard(data?.payment?.includes('card'));
     data && data?.payment?.length > 0 && setMoney(data?.payment?.includes('money'));
@@ -480,7 +518,11 @@ export const AccessSettings = ({ data, sectors }) => {
                   Банковские карты
                 </p>
                 <div style={{ paddingRight: px(8) }}>
-                  <Checkbox className="search-menu-filter-block-checkbox" checked={card} onChange={() => setCard(!card)} />
+                  <Checkbox
+                    className="search-menu-filter-block-checkbox"
+                    checked={card}
+                    onChange={() => setCard(!card)}
+                  />
                 </div>
               </div>
 
@@ -489,7 +531,11 @@ export const AccessSettings = ({ data, sectors }) => {
                   Денежные переводы
                 </p>
                 <div style={{ paddingRight: px(8) }}>
-                  <Checkbox className="search-menu-filter-block-checkbox" checked={money} onChange={() => setMoney(!money)} />
+                  <Checkbox
+                    className="search-menu-filter-block-checkbox"
+                    checked={money}
+                    onChange={() => setMoney(!money)}
+                  />
                 </div>
               </div>
 
@@ -498,7 +544,11 @@ export const AccessSettings = ({ data, sectors }) => {
                   Наличные
                 </p>
                 <div style={{ paddingRight: px(8) }}>
-                  <Checkbox className="search-menu-filter-block-checkbox" checked={cash} onChange={() => setCash(!cash)} />
+                  <Checkbox
+                    className="search-menu-filter-block-checkbox"
+                    checked={cash}
+                    onChange={() => setCash(!cash)}
+                  />
                 </div>
               </div>
             </div>
@@ -582,6 +632,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   setPickerValue={onChangeValueFull}
                   pickerValue={hoursNumberValueFull.hoursNumber}
                   buttonTitle="Применить"
+                  isLine
                 />
               </div>
 
@@ -610,6 +661,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   setPickerValue={onChangeValue}
                   pickerValue={hoursNumberValue?.hoursNumber}
                   buttonTitle="Применить"
+                  isLine
                 />
               </div>
 
@@ -618,7 +670,14 @@ export const AccessSettings = ({ data, sectors }) => {
                   100 % при отказе в заезде
                 </p>
                 <div style={{ paddingRight: px(8) }}>
-                  <div style={{ width: px(17), height: px(17), backgroundColor: '#39CA24', cursor: 'pointer' }}></div>
+                  <div
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                      backgroundColor: '#39CA24',
+                      cursor: 'pointer',
+                    }}
+                  ></div>
                   {/* <Checkbox className="search-menu-filter-block-checkbox" green /> */}
                 </div>
               </div>

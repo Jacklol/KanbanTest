@@ -9,14 +9,12 @@ import { authSelector } from '../selectors/auth';
 import { locationsSelector } from '../selectors/location';
 import { StyledInput } from './styled-input';
 
-export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation }) => {
+export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation,setModalType }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
-
-  console.log(locations);
 
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
@@ -25,8 +23,8 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
-        await dispatch(createLocation({ name: locationTitle, eventId: 12 }));
-        await dispatch(getLocations({ id: 12 }));
+        await dispatch(createLocation({ name: locationTitle, eventId: 16 }));
+        await dispatch(getLocations({ id: 16 }));
       };
       create();
       setLocationTitle('');
@@ -34,7 +32,7 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 12 }));
+    dispatch(getLocations({ id: 16 }));
   }, []);
 
   useEffect(() => {
@@ -89,6 +87,7 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
               openFishingMenu();
               closeLocation();
               setActiveIndex(index);
+              setModalType(1)
             }}
             style={{
               width: px(290),
@@ -106,7 +105,9 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
 
         <button
           type="button"
-          // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
+         onClick={()=>{openFishingMenu();
+              closeLocation();
+              setModalType(2)}}  //</div></div>устанавливает текущую локацию и открываем другую DraggableModal
           style={{
             width: px(290),
             height: px(60),
@@ -119,6 +120,24 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
           }}
         >
           Общая территория
+        </button>
+        <button
+          type="button"
+         onClick={()=>{openFishingMenu();
+              closeLocation();
+              setModalType(3)}}  //</div></div>устанавливает текущую локацию и открываем другую DraggableModal
+          style={{
+            width: px(290),
+            height: px(60),
+            paddingLeft: px(18),
+            marginBottom: px(10),
+            border: '1px solid rgba(0, 0, 0, 0.3)',
+            fontSize: px(20),
+            fontWeight: 400,
+            textAlign: 'left',
+          }}
+        >
+          Типо услуги
         </button>
       </div>
     </div>

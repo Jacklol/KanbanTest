@@ -1,20 +1,22 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
+// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
+
 import { getNotification } from '../../actions/notification';
-import { Banner, FooterSlider, HeaderWithSearch, DateContainer } from '../../components';
+import user from '../../assets/images/jonnyDeph.jpg';
+import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
 import { StateContext } from '../../components/state-provider';
+import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 import { px } from '../../constants/Px/index';
 import {
+  eventDateSelector,
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
-  eventDateSelector,
   offersSelector,
 } from '../../selectors/notification';
-import user from '../../assets/images/jonnyDeph.jpg';
-import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 
 export const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -35,12 +37,12 @@ export const NotificationsPage = () => {
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
 
-  const handleChangeId = (id) => {
+  const handleChangeId = id => {
     setId(id);
     setEventId(0);
   };
 
-  const handleChangeEventId = (eventId) => {
+  const handleChangeEventId = eventId => {
     setEventId(eventId);
   };
   useEffect(() => {
@@ -55,14 +57,14 @@ export const NotificationsPage = () => {
     if (id === 1) {
       eventId === 0
         ? setData(notification)
-        : setData(events?.filter((ev) => ev?.eventName === eventId)[0].notifications);
+        : setData(events?.filter(ev => ev?.eventName === eventId)[0].notifications);
     } else {
       setData(offers);
     }
   }, [eventId, events, id, notification, offers]);
 
   return (
-    <div className='global-container'>
+    <div className="global-container">
       {!menuToggleOpen && <Banner />}
 
       <HeaderWithSearch
@@ -86,7 +88,7 @@ export const NotificationsPage = () => {
             gap: px(10),
             paddingLeft: px(15),
           }}
-          className='flex '
+          className="flex "
         >
           <button
             style={{
@@ -122,11 +124,11 @@ export const NotificationsPage = () => {
           }}
           ref={paymentMethodsRef}
         >
-          <FooterSlider slidesPerView='auto' gap={10}>
+          <FooterSlider slidesPerView="auto" gap={10}>
             <SwiperSlide
               key={0}
               style={{
-                width: px(60),
+                width: px(64),
                 height: px(38),
               }}
               onClick={() => handleChangeEventId(0)}
@@ -141,7 +143,7 @@ export const NotificationsPage = () => {
                   height: px(38),
                   paddingLeft: px(15),
                 }}
-                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointer'
+                className="flex cursor-pointer  items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
               >
                 Все
               </div>
@@ -170,9 +172,9 @@ export const NotificationsPage = () => {
                     height: px(38),
                     paddingLeft: px(15),
                   }}
-                  className='flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointers'
+                  className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
                 >
-                  {item?.length > 8 ? `${item.substring(0, 8)}...` : item}
+                  {item?.length > 8 ? `${item.slice(0, 8)}...` : item}
                 </div>
               </SwiperSlide>
             ))}
@@ -183,38 +185,34 @@ export const NotificationsPage = () => {
             position: 'relative',
           }}
         >
-          <div className={`relative flex flex-col gap-[10px]`}>
-            {!!data?.length ? (
-              eventDate.map((itemDate) => (
+          <div className="relative flex flex-col gap-[10px]">
+            {data?.length ? (
+              eventDate.map(itemDate => (
                 <div
                   style={{
                     position: 'relative',
                   }}
                 >
                   {data
-                    ?.filter((item) =>
-                      item?.content.toLowerCase().includes(searchReq.toLowerCase()),
-                    )
-                    ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                    ?.filter(item => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
+                    ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
                     .length > 0 ? (
                     <>
                       <DateContainer itemDate={itemDate} />
-                      <div className={`relative flex flex-col gap-[10px]`}>
+                      <div className="relative flex flex-col gap-[10px]">
                         {data
-                          ?.filter((item) =>
+                          ?.filter(item =>
                             item?.content.toLowerCase().includes(searchReq.toLowerCase()),
                           )
-                          ?.filter(
-                            (item) => getFormatDate(item?.createdAt, true).trim() === itemDate,
-                          )
-                          ?.map((item) => (
+                          ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                          ?.map(item => (
                             <div
                               key={item?.id}
                               style={{
                                 paddingRight: px(15),
                                 paddingLeft: px(15),
                               }}
-                              className='flex'
+                              className="flex"
                             >
                               <div
                                 style={{
@@ -222,7 +220,7 @@ export const NotificationsPage = () => {
                                   paddingTop: px(5),
                                   paddingBottom: px(14),
                                 }}
-                                className='flex flex-col justify-between'
+                                className="flex flex-col justify-between"
                               >
                                 <div>
                                   <p
@@ -236,7 +234,7 @@ export const NotificationsPage = () => {
                                   </p>
                                 </div>
                                 <img
-                                  alt='avatar'
+                                  alt="avatar"
                                   style={{
                                     width: px(40),
                                     height: px(40),
@@ -249,7 +247,7 @@ export const NotificationsPage = () => {
                                 style={{
                                   paddingLeft: px(10),
                                 }}
-                                className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
+                                className="flex  flex-1 flex-col rounded-[10px] bg-[#F7F9FC]"
                               >
                                 <p>{item?.content}</p>
                               </div>
@@ -264,7 +262,7 @@ export const NotificationsPage = () => {
                           fontSize: px(20),
                           lineHeight: px(26),
                         }}
-                        className='font-normal opacity-50 whitespace-pre-wrap text-center'
+                        className="whitespace-pre-wrap text-center font-normal opacity-50"
                       >
                         {`По вашему запросу ничего\nне найдено`}
                       </p>
@@ -279,7 +277,7 @@ export const NotificationsPage = () => {
                     fontSize: px(20),
                     lineHeight: px(26),
                   }}
-                  className='font-normal opacity-50 whitespace-pre-wrap text-center'
+                  className="whitespace-pre-wrap text-center font-normal opacity-50"
                 >
                   {`По вашему запросу ничего\nне найдено`}
                 </p>

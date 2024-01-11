@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react';
 
 import { SearchMenuFilterBlockItem } from './search-menu-filter-block-item';
 import { StateContext } from './state-provider';
+import { log } from '@craco/craco/dist/lib/logger';
 
 export const SearchMenuFilterBlockFiltersRest = ({
   filter,
@@ -15,12 +16,20 @@ export const SearchMenuFilterBlockFiltersRest = ({
   setSave,
   oneSelectedOptionRest,
   setOneSelectedOptionRest,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
-
   const { scrollRef } = useContext(StateContext);
+ 
+   //console.log(selectedObjectFiltersRest[3])
 
+
+  console.log('DATE', date);
   const toggleOption = (filter, option, title) => {
+    
     setSave(false);
     setSelectedOptionsTitle(prev => [...prev, title]);
     if (filter !== 1 && filter !== 5 && filter !== 8) {
@@ -63,6 +72,7 @@ export const SearchMenuFilterBlockFiltersRest = ({
     }
 
     if (filter === 5 || filter === 8) {
+      
       const newOptions = selectedObjectFiltersRest[filter]?.includes(option)
         ? selectedObjectFiltersRest[filter]?.filter(item => item !== option)
         : [option];
@@ -88,14 +98,15 @@ export const SearchMenuFilterBlockFiltersRest = ({
           setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: [...b, option] });
         }
       }
-    } else if (selectedObjectFiltersRest[filter].includes(option)) {
+    } if(filter !==5 && filter!==8 && filter!==1){
+    if (selectedObjectFiltersRest[filter].includes(option)) {
       const newOpt = selectedObjectFiltersRest[filter].filter(item => item !== option);
       setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: newOpt });
     } else
       setSelectedObjectFiltersRest({
         ...selectedObjectFiltersRest,
         [filter]: [...selectedObjectFiltersRest[filter], option],
-      });
+      });}
   };
 
   const cleanOptions = (e, filterTitle, value) => {
@@ -128,10 +139,7 @@ export const SearchMenuFilterBlockFiltersRest = ({
   };
 
 
-  console.log(scrollIndex);
-
   useEffect(() => {
-
     if (save && scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
     }
@@ -146,8 +154,8 @@ export const SearchMenuFilterBlockFiltersRest = ({
     const numberArray = emptyArrays.map(str => Number.parseInt(str, 10));
 
     const scrollArray = selectedObjectFiltersRest[1].includes('bath')
-      ? numberArray.filter(item => item > 6 && item < 12 || item===2)
-      : numberArray.filter(item => (item >= 1 && item < 7) || item === 11 );
+      ? numberArray.filter(item => (item > 6 && item < 12) || item === 2)
+      : numberArray.filter(item => (item >= 1 && item < 7) || item === 11);
 
     setScrollIndex(scrollArray);
   }, [selectedObjectFiltersRest]);
@@ -173,9 +181,9 @@ export const SearchMenuFilterBlockFiltersRest = ({
         )}
       </div>
       <div className="search-menu-filter-block-bottom">
-        {filter.options.map(option => (
+        {filter.options.map((option, key) => (
           <SearchMenuFilterBlockItem
-            key={option.label}
+            key={`${option.label}-${key}`}
             option={option}
             isSelected={
               selectedOptions?.includes(option?.value) ||
@@ -184,6 +192,10 @@ export const SearchMenuFilterBlockFiltersRest = ({
             toggleOption={() => toggleOption(filter?.value, option?.value, filter?.title)}
             save={save}
             setSave={setSave}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
           />
         ))}
       </div>

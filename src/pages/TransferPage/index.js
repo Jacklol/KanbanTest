@@ -120,6 +120,7 @@ export const TransferPage = () => {
         setPickerValue={id === 1 ? setTime : setStartDate}
         pickerValue={id === 1 ? time : startDate}
         buttonTitle='Применить'
+        isLine
       />
       <p
         className='font-normal'

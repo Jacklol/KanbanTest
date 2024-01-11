@@ -8,8 +8,8 @@ import {
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-// eslint-disable-next-line import/no-cycle
-import { Checkbox, DatePicker, Sector, Switch } from '.';
+import { DatePicker } from './date-picker';
+import { Switch } from './switch';
 
 const sectorModal = [
   {
@@ -60,6 +60,7 @@ export const AccessSettingsTime = ({
   return (
     <>
       <DatePicker
+        isLine
         singleItem={id === 1 || id === 3}
         title="Календарь"
         setShow={setShow}
@@ -118,80 +119,80 @@ export const AccessSettingsTime = ({
             <Switch toggle={openToggle} setToggle={setOpenToggle} />
           </div>
         </div>
-        {openToggle && <div
-          style={{
-            gap: px(14),
-          }}
-          className="flex"
-        >
-          {blockTheAccountPageTimeData.map(item => (
-            <div key={item?.id} className="flex flex-col">
-              <p
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }}
-                className="font-normal opacity-50"
-              >
-                {item?.title}
-              </p>
+        {openToggle && (
+          <div
+            style={{
+              gap: px(14),
+            }}
+            className="flex"
+          >
+            {blockTheAccountPageTimeData.map(item => (
+              <div key={item?.id} className="flex flex-col">
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="font-normal opacity-50"
+                >
+                  {item?.title}
+                </p>
 
-              <div
-                style={{
-                  gap: px(10),
-                }}
-                className="flex flex-row"
-              >
-                {item?.data?.map(el => (
-                  <div key={el?.id}>
-                    <p
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                        paddingBottom: px(20),
-                      }}
-                      className="font-normal  opacity-50"
-                    >
-                      {el?.subTitle}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                      className="font-normal text-black"
-                      onClick={() => openPicker(el?.id)}
-                    >
-                      {el?.id === 1
-                        ? `${time?.hour}`
-                        : el?.id === 3
-                          ? `${endTime?.hour}`
-                          : el?.id === 2
-                            ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
-                                selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
-                                  : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                              }.${String(startDate?.year).slice(2, 4)}`
-                            : `${
-                              +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
-                          }.${       selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                              ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
-                              : selectionsDate?.month?.indexOf(endDate?.month) + 1}.${String(
-                            endDate?.year,
-                          ).slice(2, 4)}`}
-                    </p>
-                    <hr
+                <div
+                  style={{
+                    gap: px(10),
+                  }}
+                  className="flex flex-row"
+                >
+                  {item?.data?.map(el => (
+                    <div key={el?.id}>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          paddingBottom: px(20),
+                        }}
+                        className="font-normal  opacity-50"
+                      >
+                        {el?.subTitle}
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                        className="font-normal text-black"
+                        onClick={() => openPicker(el?.id)}
+                      >
+                        {el?.id === 1
+                          ? `${time?.hour}`
+                          : el?.id === 3
+                            ? `${endTime?.hour}`
+                            : el?.id === 2
+                              ? `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
+                                  selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                                    ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                                    : selectionsDate?.month?.indexOf(startDate?.month) + 1
+                                }.${String(startDate?.year).slice(2, 4)}`
+                              : `${+endDate?.day < 10 ? `0${endDate?.day}` : endDate?.day}.${
+                                  selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                                    ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                                    : selectionsDate?.month?.indexOf(endDate?.month) + 1
+                                }.${String(endDate?.year).slice(2, 4)}`}
+                      </p>
+                      <hr
                         className="text-black opacity-30"
-                      style={{
-                        marginTop: px(5),
-                      }}
-                    />
-                  </div>
-                ))}
+                        style={{
+                          marginTop: px(5),
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>}
+            ))}
+          </div>
+        )}
       </div>
     </>
   );

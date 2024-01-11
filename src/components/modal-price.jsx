@@ -1,4 +1,5 @@
-import React, { useContext } from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router';
 
 import { priceMenuData } from '../constants/Component';
 import { priceModalSectors, tarifCardValues } from '../constants/Component/price-modal';
@@ -8,14 +9,11 @@ import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
-import { ModalHeader } from './modal-header';
 import { Sector } from './sector';
-import { StateContext } from './state-provider';
 import { TarifCard } from './tarif-card';
+import { TarifInfo } from './tarif-info';
 
 export const ModalPrice = ({
-  modalId,
-  header,
   checkPrice,
   isCheckedPrice,
   checkCard,
@@ -23,22 +21,18 @@ export const ModalPrice = ({
   dropdownTitle,
   onClick,
   buttonTitle,
-  pickerDate,
   openPicker,
   selectedOption,
   handleOptionChange,
+  pickerDate,
 }) => {
-  const { dragControls } = useContext(StateContext);
+  const { pathname } = useLocation();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <div style={{ paddingBottom: px(80) }}>
-      <div
-        style={{
-          paddingBottom: px(10),
-        }}
-      >
-        {header && <ModalHeader title={header} />}
-      </div>
       <div
         style={{
           overflowY: 'auto',
@@ -258,14 +252,14 @@ export const ModalPrice = ({
               <div>
                 <div
                   onClick={() => {
-                    openPicker(2);
+                    openPicker(1);
                   }}
                   onKeyDown={() => {
                     openPicker(2);
                   }}
                   style={{ fontSize: px(20), lineHeight: px(26) }}
                 >
-                  06:00
+                  {pickerDate?.periodStart}
                 </div>
                 <hr
                   className="text-black opacity-30"
@@ -299,7 +293,7 @@ export const ModalPrice = ({
                   openPicker(1);
                 }}
               >
-                <p style={{ fontSize: px(20), lineHeight: px(26) }}>19:00</p>
+                <p style={{ fontSize: px(20), lineHeight: px(26) }}>{pickerDate?.periodEnd}</p>
                 <hr
                   className="text-black opacity-30"
                   style={{
@@ -313,137 +307,14 @@ export const ModalPrice = ({
         </div>
         <div
           style={{
-            gap: px(20),
-            marginTop: px(40),
+            paddingTop: px(40),
           }}
-          className="flex flex-col"
         >
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className="font-normal"
-          >
-            Тариф для 1-го гостя
-          </p>
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-              Поймал - отпусти
-            </p>
-            <div></div>
-            <div
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              0
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-              Поймал - отпусти
-            </p>
-            <div>Без нормы вылова</div>
-            <div
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              0
-            </div>
-          </div>
-
-          <div
-            onClick={() => {}}
-            onKeyDown={() => {}}
-            className="flex flex-row items-center justify-between"
-          >
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              Стоимость аренды
-            </p>
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              2500
-            </p>
-          </div>
-          <div
-            onClick={() => {}}
-            onKeyDown={() => {}}
-            className="flex flex-row items-center justify-between"
-          >
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              Стоимость залога
-            </p>
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              20%
-            </p>
-          </div>
-          <div
-            onClick={() => {}}
-            onKeyDown={() => {}}
-            className="flex flex-row items-center justify-between"
-          >
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              Наценка на выходные
-            </p>
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              20%
-            </p>
-          </div>
-          <div
-            onClick={() => {}}
-            onKeyDown={() => {}}
-            className="flex flex-row items-center justify-between"
-          >
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              Штраф за поздний выезд (1 час)
-            </p>
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-            >
-              700
-            </p>
-          </div>
+          <TarifInfo
+            header="Тариф для 1-го гостя"
+            openPicker={openPicker}
+            pickerDate={pickerDate}
+          />
         </div>
         <div
           style={{

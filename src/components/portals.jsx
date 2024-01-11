@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 
 import { DraggableModal } from './draggable-modal';
 
-export const Modal = ({ noDraggable, children, isOpen, onClose }) => {
+export const Modal = ({ noDraggable, children, isOpen, onClose, title, isLine }) => {
   const modalRoot = document.querySelector('#modal');
   const [isMounted, setIsMounted] = useState(false);
 
@@ -21,7 +21,7 @@ export const Modal = ({ noDraggable, children, isOpen, onClose }) => {
     ? noDraggable
       ? ReactDOM.createPortal(<div>{children}</div>, modalRoot)
       : ReactDOM.createPortal(
-          <DraggableModal show={isOpen} onClose={onClose}>
+          <DraggableModal show={isOpen} onClose={onClose} title={title} isLine={isLine}>
             {children}
           </DraggableModal>,
           modalRoot,

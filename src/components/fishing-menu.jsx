@@ -1,21 +1,30 @@
-import React, { useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
+import { Filter } from './filter';
 import { Icon } from './Icon';
-import { Filter } from './index';
 import { RoundedButton } from './rounded-button';
 
-
-export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOptionsObjectFilters, setSelectedOptionsObjectFilters,selectedObjectFiltersRest, setSelectedObjectFiltersRest,selectedObjectFiltersService, setSelectedObjectFiltersService}) => {
+export const FishingMenu = ({
+  objectDropdownList,
+  index,
+  modalType,
+  selectedOptionsObjectFilters,
+  setSelectedOptionsObjectFilters,
+  selectedObjectFiltersRest,
+  setSelectedObjectFiltersRest,
+  selectedObjectFiltersService,
+  setSelectedObjectFiltersService,
+  setDate,
+  formData,
+  setSchemaUrl,
+  setImgUrl,
+  setLocationsNameId,
+  // objectDropdownList,
+}) => {
   const [showFilters, setShowFilters] = useState(false);
-
-  
-
-  
-
- 
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -28,7 +37,7 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
             paddingBottom: px(12),
           }}
         >
-         {modalType===1?'Рыбалка':(modalType===2?'Отдых':'Услуги')} 
+          {modalType === 1 ? 'Рыбалка' : modalType === 2 ? 'Отдых' : 'Услуги'}
         </p>
         <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
           <div
@@ -38,7 +47,22 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
           >
             <DropdownList objectDropdownList={objectDropdownList} index={index} />
           </div>
-          {showFilters && <Filter setSelectedObjectFiltersService={setSelectedObjectFiltersService} selectedObjectFiltersService={selectedObjectFiltersService} selectedObjectFiltersRest={selectedObjectFiltersRest} setSelectedObjectFiltersRest={setSelectedObjectFiltersRest} selectedOptionsObjectFilters={selectedOptionsObjectFilters} setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters} modalType={modalType} setShowFilters={setShowFilters} />}
+          {showFilters && (
+            <Filter
+              setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+              selectedObjectFiltersService={selectedObjectFiltersService}
+              selectedObjectFiltersRest={selectedObjectFiltersRest}
+              setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+              selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+              modalType={modalType}
+              setShowFilters={setShowFilters}
+              setDate={setDate}
+              setImgUrl={setImgUrl}
+              setSchemaUrl={setSchemaUrl}
+              formData={formData}
+            />
+          )}
         </div>
       </div>
       {!showFilters && (
@@ -48,7 +72,16 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
             bottom: px(54),
           }}
         >
-          <RoundedButton bgShadow onClick={() => setShowFilters(true)}>
+          <RoundedButton
+            bgShadow
+            onClick={() => {
+              setShowFilters(true);
+              setLocationsNameId({
+                id: objectDropdownList[0].id,
+                title: objectDropdownList[0].title,
+              });
+            }}
+          >
             <Icon
               type={TypesIcon.PLUS}
               width={px(19.785)}
@@ -59,7 +92,6 @@ export const FishingMenu = ({ objectDropdownList, index,modalType,selectedOption
           </RoundedButton>
         </div>
       )}
-
     </div>
   );
 };

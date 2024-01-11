@@ -13,13 +13,16 @@ export const SearchMenuFilterBlockFiltersService = ({
   setSave,
   setScrollIndex,
   scrollIndex,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
 
   const { scrollRef } = useContext(StateContext);
 
   const toggleOption = (filter, option, title) => {
-
     setSave(false);
     setSelectedOptionsTitle(prev => [...prev, title]);
 
@@ -67,9 +70,6 @@ export const SearchMenuFilterBlockFiltersService = ({
     setSelectedOptionsTitle(selectedOptionsTitle.filter(item => item !== filterTitle));
   };
 
-  console.log(selectedObjectFiltersRest[1]);
-  console.log(scrollIndex);
-
   useEffect(() => {
     if (save && scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -78,13 +78,10 @@ export const SearchMenuFilterBlockFiltersService = ({
 
   useEffect(() => {
     const emptyArrays = Object.keys(selectedObjectFiltersRest).filter(
-      key =>
-        (selectedObjectFiltersRest[key].length === 0 ||
-        !selectedObjectFiltersRest[key][0])
+      key => selectedObjectFiltersRest[key].length === 0 || !selectedObjectFiltersRest[key][0],
     );
 
     setScrollIndex(emptyArrays.map(str => Number.parseInt(str, 10)));
-
   }, [selectedObjectFiltersRest]);
 
   return (
@@ -108,14 +105,18 @@ export const SearchMenuFilterBlockFiltersService = ({
         )}
       </div>
       <div className="search-menu-filter-block-bottom">
-        {filter.options.map(option => (
+        {filter.options.map((option, key) => (
           <SearchMenuFilterBlockItem
-            key={option.label}
+            key={`${option.label}-${key}`}
             option={option}
             isSelected={selectedOptions?.includes(option?.value)}
             toggleOption={() => toggleOption(filter?.value, option?.value, filter?.title)}
             save={save}
             setSave={setSave}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
           />
         ))}
       </div>
