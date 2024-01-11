@@ -6,7 +6,7 @@ import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
- 
+
 export const FishingMenu = ({
   objectDropdownList,
   index,
@@ -17,14 +17,13 @@ export const FishingMenu = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
-  date,
   setDate,
   formData,
   setSchemaUrl,
   setImgUrl,
   setLocationsNameId,
   // objectDropdownList,
-}) => { 
+}) => {
   const [showFilters, setShowFilters] = useState(false);
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
@@ -58,7 +57,6 @@ export const FishingMenu = ({
               setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               modalType={modalType}
               setShowFilters={setShowFilters}
-              date={date}
               setDate={setDate}
               setImgUrl={setImgUrl}
               setSchemaUrl={setSchemaUrl}

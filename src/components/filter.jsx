@@ -36,8 +36,7 @@ export const Filter = ({
   setSelectedObjectFiltersService,
   formData,
   setImgUrl,
-  setSchemaUrl
-  date,
+  setSchemaUrl,
   setDate,
 }) => {
   const [showModal, setSowModal] = useState(false);
