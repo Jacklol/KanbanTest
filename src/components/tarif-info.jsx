@@ -1,83 +1,124 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
 
-export const TarifInfo = ({ price, time, endTime, typeTime, isSunActive }) => (
-  <div
-    style={{
-      width: px(90),
-      height: px(149),
-      borderRadius: px(15),
-      padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
-    }}
-    className="flex flex-col items-center bg-[#212B35]"
-  >
-    <div
-      style={{
-        gap: px(1.8),
-        paddingBottom: px(4.11),
-      }}
-      className="flex items-center justify-center"
-    >
-      <Icon
-        type={isSunActive ? TypesIcon.ACTIVESUN : TypesIcon.SUN}
-        width={px(30.624)}
-        height={px(29.889)}
-        viewBox="0 0 30.624 29.889"
-      />
-      <Icon
-        type={isSunActive ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
-        width={px(23.127)}
-        height={px(24.893)}
-        viewBox="0 0 23.127 24.893"
-      />
+export const TarifInfo = ({ openPicker, header, pickerDate }) => {
+  const [checkboxes, setCheckboxes] = useState({
+    free: false,
+    noLiminit: false,
+    limit: false,
+    assistant: false,
+  });
+
+  const handleInputChange = (key, value) => {
+    setCheckboxes(prevInputs => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+  };
+  const arrayTitles = [
+    {
+      id: 2,
+      title: 'Поймал - отпусти',
+      stringNumber: '0',
+      key: 'free',
+    },
+    {
+      id: 2,
+      title: 'Без нормы вылова',
+      stringNumber: '2500',
+      key: 'noLiminit',
+    },
+    {
+      id: 2,
+      title: 'С нормой вылова',
+      stringNumber: '0',
+      key: 'limit',
+    },
+    {
+      id: 2,
+      title: 'Помощник (1 чел.)',
+      stringNumber: '0',
+      key: 'assistant',
+    },
+    {
+      id: 2,
+      title: 'Наценка на выходные',
+      stringNumber: '20',
+      key: '',
+    },
+    {
+      id: 2,
+      title: 'Штраф за поздний выезд (1 час)',
+      stringNumber: '20',
+      key: '',
+    },
+  ];
+
+  return (
+    <div>
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          paddingBottom: px(22),
+        }}
+        className="font-normal"
+      >
+        {header}
+      </p>
+      <div
+        style={{
+          gap: px(20),
+        }}
+        className="flex  flex-col justify-center"
+      >
+        {arrayTitles?.map(item => (
+          <div key={item.key} className="flex">
+            <div className="flex items-center">
+              <p
+                style={{ width: px(169), fontSize: px(15), lineHeight: px(20) }}
+                className="font-normal"
+              >
+                {item.title}
+              </p>
+              <div
+                style={{
+                  width: px(121),
+                }}
+                className={`flex items-center ${item?.key ? 'justify-between' : 'justify-end'} `}
+              >
+                {item?.key && (
+                  <div
+                    value={checkboxes?.[item?.key]}
+                    onClick={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    className={` cursor-pointer ${
+                      checkboxes?.[item?.key]
+                        ? 'bg-[#0a84fe]'
+                        : 'border-[1px] border-solid border-[#000] bg-white'
+                    }`}
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                    }}
+                  />
+                )}
+                <div
+                  onClick={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  onKeyDown={checkboxes?.[item?.key] ? openPicker(item?.id) : () => {}}
+                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                  className="font-normal"
+                >
+                  {item.stringNumber}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
-    <p
-      style={{
-        fontSize: px(10),
-        lineHeight: px(13),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >
-      БРОНЬ
-    </p>
-    <p
-      style={{
-        fontSize: px(15),
-        lineHeight: px(20),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >{`${time}-${endTime}`}</p>
-    <p
-      style={{
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      className="font-normal text-[#FFFFFF]"
-    >
-      {typeTime}
-    </p>
-    <p
-      style={{
-        fontSize: px(10),
-        lineHeight: px(13),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >
-      стоимость от
-    </p>
-    <p
-      style={{
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      className="font-normal text-[#39CA1C]"
-    >
-      {price}
-    </p>
-  </div>
-);
+  );
+};
 
 export default TarifInfo;

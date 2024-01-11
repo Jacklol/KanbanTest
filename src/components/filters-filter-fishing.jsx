@@ -33,7 +33,9 @@ export const FiltersFilterFishing = ({
   date,
   setDataPickerId,
   setImgUrl,
-  setSchemaUrl
+  setSchemaUrl,
+  imgUrl,
+  schemaUrl
 }) => {
   console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
@@ -64,9 +66,13 @@ export const FiltersFilterFishing = ({
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
   };
   const handleInputChange = (key, value) => {
+    setSave(false)
     const text = capitalizeFirstLetter(value);
     setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
   };
+
+  console.log(imgUrl,'imgUrl')
+  console.log(scrollIndex,'scrollIndex')
 
   return (
     <div>
@@ -149,7 +155,8 @@ export const FiltersFilterFishing = ({
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
               <p
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && (Math.min(...scrollIndex) === 7 && !imgUrl)) && 'red'}}
+                ref={(Math.min(...scrollIndex) === 7 && !imgUrl) ? scrollRef : null}
               >
                 Фото. Видео
               </p>
@@ -161,13 +168,15 @@ export const FiltersFilterFishing = ({
                   setAddSlide={setAddSlidePhoto}
                   addSlide={addSlidePhoto}
                   setUrl={setImgUrl}
+                  setSave={setSave}
                 />
               </div>
             </div>
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
               <p
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && Math.min(...scrollIndex) === 7 && (imgUrl && !schemaUrl)) && 'red'}}
+                ref={(Math.min(...scrollIndex) === 7 && (imgUrl && !schemaUrl)) ? scrollRef : null}
               >
                 Схема. Размещение на карте
               </p>
@@ -179,17 +188,18 @@ export const FiltersFilterFishing = ({
                   setAddSlide={setAddSlideMap}
                   addSlide={addSlideMap}
                   setUrl={setSchemaUrl}
+                  setSave={setSave}
                 />
               </div>
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={Math.min(...scrollIndex) === 7 ? scrollRef : null}
+              ref={(Math.min(...scrollIndex) === 7 && (imgUrl && schemaUrl)) ? scrollRef : null}
             >
               <p
                 className="font-normal opacity-50"
                 style={{
-                  color: Math.min(...scrollIndex) === 7 && 'red',
+                  color: (save && scrollIndex.includes(7)) && 'red',
                   fontSize: px(20),
                   lineHeight: px(26),
                   paddingBottom: px(15),

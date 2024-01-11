@@ -22,6 +22,7 @@ import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
+import { log } from '@craco/craco/dist/lib/logger';
 
 const toFormData = object => {
   const formData = new FormData();
@@ -206,6 +207,10 @@ export const OfferMenuPage = () => {
 
         spaType: modalType === 2 && data[8][0],
       },
+<<<<<<< HEAD
+=======
+
+>>>>>>> cce0f976d19d913fd20dbc97371316c9420b7e33
       fishingType: modalType === 1 ? data[8] : '',
       discipline: modalType === 1 ? data[9] : [],
       direction: modalType === 1 ? data[10] : [],
@@ -454,7 +459,9 @@ export const OfferMenuPage = () => {
           setLocationsNameId={setLocationsNameId}
           setImgUrl={setImgUrl}
           setSchemaUrl={setSchemaUrl}
+          schemaUrl={schemaUrl}
           formData={formData}
+          imgUrl={imgUrl}
         />
       </Modal>
 

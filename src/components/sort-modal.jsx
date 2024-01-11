@@ -2,12 +2,9 @@ import React from 'react';
 
 import { px } from '../constants/Px';
 import { Checkbox } from './checkbox';
-import { ModalHeader } from './modal-header';
 
-export const SortModal = ({ data, title, selectedOption, handleOptionChange }) => (
+export const SortModal = ({ data, selectedOption, handleOptionChange }) => (
   <div>
-    <ModalHeader title={title} isLine />
-
     <div
       style={{
         marginTop: px(15),
