@@ -1,83 +1,211 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Checkboxes } from './checkboxes';
 
-export const TarifInfo = ({ price, time, endTime, typeTime, isSunActive }) => (
-  <div
-    style={{
-      width: px(90),
-      height: px(149),
-      borderRadius: px(15),
-      padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
-    }}
-    className="flex flex-col items-center bg-[#212B35]"
-  >
-    <div
-      style={{
-        gap: px(1.8),
-        paddingBottom: px(4.11),
-      }}
-      className="flex items-center justify-center"
-    >
-      <Icon
-        type={isSunActive ? TypesIcon.ACTIVESUN : TypesIcon.SUN}
-        width={px(30.624)}
-        height={px(29.889)}
-        viewBox="0 0 30.624 29.889"
-      />
-      <Icon
-        type={isSunActive ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
-        width={px(23.127)}
-        height={px(24.893)}
-        viewBox="0 0 23.127 24.893"
-      />
+export const TarifInfo = ({ onClick, header }) => {
+  const [checkboxes, setCheckboxes] = useState({
+    whatsupLinkVisible: false,
+    telegramLinkVisible: false,
+    viberLinkVisible: false,
+  });
+
+  const handleInputChange = (key, value) => {
+    setCheckboxes(prevInputs => ({
+      ...prevInputs,
+      [key]: value,
+    }));
+  };
+  const arrayTitles = [
+    {
+      id: 100,
+      title: 'Поймал - отпусти',
+    },
+    {
+      id: 102,
+      title: 'Без нормы вылова',
+    },
+    {
+      id: 103,
+      title: 'С нормой вылова',
+    },
+    {
+      id: 104,
+      title: 'Поймал - отпусти',
+    },
+    {
+      id: 105,
+      title: 'Поймал - отпусти',
+    },
+  ];
+  return (
+    <div>
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          paddingBottom: px(22),
+        }}
+        className="font-normal"
+      >
+        {header || 'Тариф для 1-го гостя'}
+      </p>
+      <div>
+        <div></div>
+      </div>
+
+      <div>
+        <div
+          className="flex-column flex  justify-center"
+          style={{
+            gap: px(53),
+          }}
+        ></div>
+        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+          Поймал - отпусти
+        </p>
+        <div>Чекбокс</div>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          0
+        </div>
+      </div>
+      <div className="flex items-center justify-between">
+        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+          Без нормы вылова
+        </p>
+        <div>Чекбокс</div>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          0
+        </div>
+      </div>
+      <div className="flex items-center justify-between">
+        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+          С нормой вылова
+        </p>
+        <div>Чекбокс</div>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          0
+        </div>
+      </div>
+      <div className="flex items-center justify-between">
+        <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+          Помощник (1 чел.)
+        </p>
+        <div>Чекбокс</div>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          0
+        </div>
+      </div>
+      <div
+        onClick={() => {}}
+        onKeyDown={() => {}}
+        className="flex flex-row items-center justify-between"
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+          Стоимость аренды
+        </p>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          2500
+        </p>
+      </div>
+      <div
+        onClick={() => {}}
+        onKeyDown={() => {}}
+        className="flex flex-row items-center justify-between"
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+          Стоимость залога
+        </p>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          20%
+        </p>
+      </div>
+      <div
+        onClick={() => {}}
+        onKeyDown={() => {}}
+        className="flex flex-row items-center justify-between"
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+          Наценка на выходные
+        </p>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          20%
+        </p>
+      </div>
+      <div
+        onClick={() => {}}
+        onKeyDown={() => {}}
+        className="flex flex-row items-center justify-between"
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+        >
+          Штраф за поздний выезд (1 час)
+        </p>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          700
+        </p>
+      </div>
     </div>
-    <p
-      style={{
-        fontSize: px(10),
-        lineHeight: px(13),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >
-      БРОНЬ
-    </p>
-    <p
-      style={{
-        fontSize: px(15),
-        lineHeight: px(20),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >{`${time}-${endTime}`}</p>
-    <p
-      style={{
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      className="font-normal text-[#FFFFFF]"
-    >
-      {typeTime}
-    </p>
-    <p
-      style={{
-        fontSize: px(10),
-        lineHeight: px(13),
-      }}
-      className="font-light text-[#FFFFFF] opacity-50"
-    >
-      стоимость от
-    </p>
-    <p
-      style={{
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      className="font-normal text-[#39CA1C]"
-    >
-      {price}
-    </p>
-  </div>
-);
+  );
+};
 
 export default TarifInfo;
