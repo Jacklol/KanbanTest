@@ -6,7 +6,11 @@ import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../compon
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import {
+  assistantData,
+  checkoutPenaltyData,
   checkoutTimeLimitData,
+  limitData,
+  noLimitData,
   periodEndData,
   periodStartData,
   priceData,
@@ -40,12 +44,29 @@ export const SelectionPage = () => {
     periodStart: '07:00',
     periodEnd: '09:00',
     //    три параметра для цены
-    freeFirstNumber: '25',
+    freeFirstNumber: '1',
     freeSecondNumber: '0',
     freeThirdNumber: '0',
+    //    три параметра для цены
+    noLimitFirstNumber: '1',
+    noLimitSecondNumber: '0',
+    noLimitThirdNumber: '0',
+    //    три параметра для цены
+    limitFirstNumber: '1',
+    limitSecondNumber: '0',
+    limitThirdNumber: '0',
+    //    три параметра для цены
+    assistantFirstNumber: '1',
+    assistantSecondNumber: '0',
+    assistantThirdNumber: '0',
+
     weekendExtraCharge: '20%',
 
-    checkoutPenalty: '700',
+    //    три параметра для цены
+    checkoutPenaltyFirstNumber: '1',
+    checkoutPenaltySecondNumber: '0',
+    checkoutPenaltyThirdNumber: '0',
+
     checkoutTimeLimit: '2',
 
     cost: 2555,
@@ -68,26 +89,51 @@ export const SelectionPage = () => {
     },
     {
       pickerId: 2,
-      title: 'Стоимость аренды',
+      title: 'Поймал - отпусти',
       data: priceData,
       pickerValue: pickerDate,
+      key: 'free',
     },
     {
       pickerId: 3,
-      title: 'Наценка на выходные',
-      data: weekendExtraChargeData,
+      title: 'Без нормы вылова',
+      data: noLimitData,
       pickerValue: pickerDate,
+      key: 'noLimit',
     },
     {
       pickerId: 4,
-      title: 'Штраф за поздний выезд (1 час)',
-      data: weekendExtraChargeData,
+      title: 'С нормой вылова',
+      data: limitData,
       pickerValue: pickerDate,
+      key: 'limit',
     },
     {
       pickerId: 5,
-      title: 'Предельное время позднего выезда',
+      title: 'Помощник (1 чел.)',
+      data: assistantData,
+      key: 'assistant',
+    },
+    {
+      pickerId: 6,
+      title: 'Наценка на выходные',
+      data: weekendExtraChargeData,
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 7,
+      title: 'Штраф за поздний выезд (1 час)',
+      data: checkoutPenaltyData,
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 8,
+      title: 'Штраф за поздний выезд (1 час)',
       data: checkoutTimeLimitData,
+      pickerValue: pickerDate,
+      key: '',
     },
   ];
   console.log(pickerDate, 'pickerDate');
@@ -108,21 +154,42 @@ export const SelectionPage = () => {
     } else if (pickerId === 2) {
       setPickerDate({
         ...pickerDate,
-        firstNumber: value?.freeFirstNumber,
-        secondNumber: value?.freeSecondNumber,
-        thirdNumber: value?.freeThirdNumber,
+        freeFirstNumber: value?.freeFirstNumber,
+        freeSecondNumber: value?.freeSecondNumber,
+        freeThirdNumber: value?.freeThirdNumber,
       });
     } else if (pickerId === 3) {
       setPickerDate({
         ...pickerDate,
-        weekendExtraCharge: value?.weekendExtraCharge,
+        noLimitFirstNumber: value?.noLimitFirstNumber,
+        noLimitSecondNumber: value?.noLimitSecondNumber,
+        noLimitThirdNumber: value?.noLimitThirdNumber,
       });
     } else if (pickerId === 4) {
       setPickerDate({
         ...pickerDate,
-        checkoutPenalty: value?.checkoutPenalty,
+        limitFirstNumber: value?.limitFirstNumber,
+        limitSecondNumber: value?.limitSecondNumber,
+        limitThirdNumber: value?.limitThirdNumber,
       });
     } else if (pickerId === 5) {
+      setPickerDate({
+        ...pickerDate,
+        assistantFirstNumber: value?.assistantFirstNumber,
+        assistantSecondNumber: value?.assistantSecondNumber,
+        assistantThirdNumber: value?.assistantThirdNumber,
+      });
+    } else if (pickerId === 6) {
+      setPickerDate({
+        ...pickerDate,
+        weekendExtraCharge: value?.weekendExtraCharge,
+      });
+    } else if (pickerId === 7) {
+      setPickerDate({
+        ...pickerDate,
+        checkoutTimeLimit: value?.checkoutTimeLimit,
+      });
+    } else if (pickerId === 8) {
       setPickerDate({
         ...pickerDate,
         checkoutTimeLimit: value?.checkoutTimeLimit,
@@ -164,7 +231,6 @@ export const SelectionPage = () => {
   };
 
   const openPicker = value => {
-
     setPickerId(value);
     setDram(true);
   };
@@ -189,8 +255,6 @@ export const SelectionPage = () => {
     <div>
       <DatePicker
         isLine
-        // isCloseWithParams
-        // closeWithParams={closeWithParams}
         modalId={1}
         singleItem
         title={drumData?.[pickerId]?.title}
@@ -215,6 +279,7 @@ export const SelectionPage = () => {
           pickerDate={pickerDate}
           selectedOption={selectedOption}
           handleOptionChange={handleOptionChange}
+          drumData={drumData}
         />
       </Modal>
 

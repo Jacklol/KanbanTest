@@ -25,6 +25,7 @@ export const ModalPrice = ({
   selectedOption,
   handleOptionChange,
   pickerDate,
+  drumData,
 }) => {
   const { pathname } = useLocation();
 
@@ -314,6 +315,7 @@ export const ModalPrice = ({
             header="Тариф для 1-го гостя"
             openPicker={openPicker}
             pickerDate={pickerDate}
+            drumData={drumData}
           />
         </div>
         <div

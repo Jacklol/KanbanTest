@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 
-export const TarifInfo = ({ openPicker, header, pickerDate }) => {
+export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
   const [checkboxes, setCheckboxes] = useState({
     free: false,
-    noLiminit: false,
+    noLimit: false,
     limit: false,
     assistant: false,
   });
+
 
   const handleInputChange = (key, value) => {
     setCheckboxes(prevInputs => ({
@@ -18,40 +19,40 @@ export const TarifInfo = ({ openPicker, header, pickerDate }) => {
   };
   const arrayTitles = [
     {
-      id: 2,
-      title: 'Поймал - отпусти',
-      stringNumber: '0',
-      key: 'free',
+      id: drumData?.[2]?.pickerId,
+      title: drumData?.[2]?.title,
+      stringNumber: `${pickerDate?.freeFirstNumber}${pickerDate?.freeSecondNumber}${pickerDate?.freeThirdNumber}`,
+      key: drumData?.[2]?.key,
     },
     {
-      id: 2,
-      title: 'Без нормы вылова',
-      stringNumber: '2500',
-      key: 'noLiminit',
+      id: drumData?.[3]?.pickerId,
+      title: drumData?.[3]?.title,
+      stringNumber: `${pickerDate?.noLimitFirstNumber}${pickerDate?.noLimitSecondNumber}${pickerDate?.noLimitThirdNumber}`,
+      key: drumData?.[3]?.key,
     },
     {
-      id: 2,
-      title: 'С нормой вылова',
-      stringNumber: '0',
-      key: 'limit',
+      id: drumData?.[4]?.pickerId,
+      title: drumData?.[4]?.title,
+      stringNumber: `${pickerDate?.limitFirstNumber}${pickerDate?.limitSecondNumber}${pickerDate?.limitThirdNumber}`,
+      key: drumData?.[4]?.key,
     },
     {
-      id: 2,
-      title: 'Помощник (1 чел.)',
-      stringNumber: '0',
-      key: 'assistant',
+      id: drumData?.[5]?.pickerId,
+      title: drumData?.[5]?.title,
+      stringNumber: `${pickerDate?.assistantFirstNumber}${pickerDate?.assistantSecondNumber}${pickerDate?.assistantThirdNumber}`,
+      key: drumData?.[5]?.key,
     },
     {
-      id: 2,
-      title: 'Наценка на выходные',
-      stringNumber: '20',
-      key: '',
+      id: drumData?.[6]?.pickerId,
+      title: drumData?.[6]?.title,
+      stringNumber: `${pickerDate?.weekendExtraCharge}`,
+      key: drumData?.[6]?.key,
     },
     {
-      id: 2,
-      title: 'Штраф за поздний выезд (1 час)',
-      stringNumber: '20',
-      key: '',
+      id: drumData?.[7]?.pickerId,
+      title: drumData?.[7]?.title,
+      stringNumber: `${pickerDate?.limitFirstNumber}${pickerDate?.limitSecondNumber}${pickerDate?.limitThirdNumber}`,
+      key: drumData?.[7]?.key,
     },
   ];
 
@@ -61,7 +62,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate }) => {
         style={{
           fontSize: px(20),
           lineHeight: px(26),
-          paddingBottom: px(22),
+          paddingBottom: px(18),
         }}
         className="font-normal"
       >
@@ -69,7 +70,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate }) => {
       </p>
       <div
         style={{
-          gap: px(20),
+          gap: px(14),
         }}
         className="flex  flex-col justify-center"
       >
