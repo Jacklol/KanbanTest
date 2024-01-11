@@ -16,7 +16,9 @@ import {
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 import { profileSelector, profileByIdSelector } from '../../selectors/profile';
+import { profileEventSelector } from '../../selectors/event';
 import { getProfileById } from '../../actions/profile';
+import { getProfileEvent } from '../../actions/event';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
@@ -31,6 +33,9 @@ export const TransferPage = () => {
   const [submit, setSubmit] = useState(false);
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
+  const profileEvent = useSelector(profileEventSelector);
+
+  console.log(profile);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -47,15 +52,15 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    appealsPage.map((elem) => {
-      if (e === elem?.id) setSelectedOption(elem?.title);
+    profileEvent?.map((elem) => {
+      if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
     if (isOpen) {
-      setSelectedOption(appealsPage[0]?.title);
+      setSelectedOption(profileEvent[0]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -80,13 +85,9 @@ export const TransferPage = () => {
     setConfirm(true);
   };
 
-  console.log(profile);
-
-  /* useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]); */
+  useEffect(() => {
+    dispatch(getProfileEvent({id: profile?.id}));
+  }, []);
 
   return (
     <Main
@@ -154,7 +155,7 @@ export const TransferPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen && profileEvent ? profileEvent[0].name : selectedOption ? selectedOption : 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
@@ -162,7 +163,7 @@ export const TransferPage = () => {
         </div>
       </div>
       {isOpen &&
-        appealsPage?.map(
+        profileEvent?.map(
           (item) =>
             item?.id !== 1 && (
               <div>
@@ -182,7 +183,7 @@ export const TransferPage = () => {
                     }}
                     className='font-normal'
                   >
-                    {item.title}
+                    {item.name}
                   </p>
                 </div>
               </div>
@@ -417,7 +418,7 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title={'Временно'}
+          title={'Смена управляющего произошла успешно'}
           single
           buttonRightText={'Ок'}
         />

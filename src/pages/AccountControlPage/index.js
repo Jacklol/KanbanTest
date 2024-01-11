@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { getAdmins, deleteAdmin } from '../../actions/profile-admin';
+import { profileSelector, profileByIdSelector } from '../../selectors/profile';
+import { getProfileById } from '../../actions/profile';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -17,6 +19,8 @@ export const AccountControl = () => {
   const dispatch = useDispatch();
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
+  const profile = useSelector(profileSelector);
+  const profileById = useSelector(profileByIdSelector);
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
@@ -79,7 +83,7 @@ export const AccountControl = () => {
       >
         <img
           className='rounded-[50%]'
-          src={user}
+          src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
           alt='user'
           style={{
             height: px(60),
@@ -94,7 +98,7 @@ export const AccountControl = () => {
               lineHeight: px(26),
             }}
           >
-            Григорий Отрепьев
+            {profile?.name}
           </p>
           <p
             className='font-normal'
@@ -103,7 +107,7 @@ export const AccountControl = () => {
               lineHeight: px(20),
             }}
           >
-            ID: 75847575
+            ID: {profile?.id}
           </p>
           <p
             className='font-normal'

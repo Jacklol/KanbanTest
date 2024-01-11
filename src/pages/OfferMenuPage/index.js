@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 import { getLocations } from '../../actions/location/thunks';
 import {
   AccessSettings,
@@ -17,11 +18,10 @@ import {
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { px } from '../../constants/Px';
+import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
-import { allowGroupSelector } from '../../selectors/allow-group';
 import { TypesIcon } from '../../types/TypesIcon';
-import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
@@ -33,6 +33,7 @@ export const OfferMenuPage = () => {
   const locations = useSelector(locationsSelector);
   const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
+  const [selectedAll, setSelectedAll] = useState(false);
 
   const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
   const {
@@ -71,6 +72,18 @@ export const OfferMenuPage = () => {
   useEffect(() => {
     dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
   }, [activeIndex, locations]);
+
+  const handleSelectedAll = () => {
+    if (selectedAll) {
+      const allId = locations[activeIndex]?.sections?.map(item => item.id);
+      setSelectedItems([]);
+      setSelectedAll(false);
+    } else {
+      const allId = locations[activeIndex]?.sections?.map(item => item.id);
+      setSelectedItems(allId);
+      setSelectedAll(true);
+    }
+  };
 
   return (
     <>
@@ -266,7 +279,7 @@ export const OfferMenuPage = () => {
       </Modal>
 
       <Modal isOpen={access} onClose={closeAccess}>
-        <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+        <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(65) }}>
           <p
             className="mb-[20px] text-center"
             style={{
@@ -602,7 +615,7 @@ export const OfferMenuPage = () => {
       </Modal>
 
       <Modal noDraggable isOpen={choise} onClose={closeChoise}>
-        <div className="absolute left-0 top-0 z-50 bg-white w-full">
+        <div className="absolute left-0 top-0 z-50 w-full bg-white">
           <SectorModal
             subTitle="Выбор"
             alternativeTitle="Рыбалка"
@@ -628,7 +641,7 @@ export const OfferMenuPage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
+              <RoundedButton bgShadow onClick={handleSelectedAll}>
                 <Icon
                   type={TypesIcon.GROUP}
                   viewBox="0 0 30.783 30.783"
