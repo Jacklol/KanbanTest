@@ -16,8 +16,6 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
 
-  console.log(locations);
-
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
   };

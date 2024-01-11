@@ -16,7 +16,6 @@ import { addAttachment, updateAttachment } from '../../actions/attachment';
 export const ObjectDescriptionPage = () => {
   const dispatch = useDispatch();
   const data = useSelector(eventObjectSelector);
-  console.log(data?.id);
   const contacts = useSelector(contactsSelector);
   const [index, setIndex] = useState(0);
   const [galleryIndex, setGalleryIndex] = useState(0);

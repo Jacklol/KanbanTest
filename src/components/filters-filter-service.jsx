@@ -5,7 +5,8 @@ import { getEvent } from '../actions/event';
 import {
   filterObjectBathData,
   filterObjectLandscapeData,
-  filterObjectRestData, filterObjectService,
+  filterObjectRestData,
+  filterObjectService,
   textareaFiltersStyles,
 } from '../constants/Component';
 import { px } from '../constants/Px';
@@ -13,17 +14,27 @@ import { eventObjectSelector } from '../selectors/get-event';
 import Button from './button';
 import ObjectDescriptionTextarea from './object-description-textarea';
 import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
+import { SearchMenuFilterBlockFiltersService } from './search-menu-filter-block-filters-service';
 import { StateContext } from './state-provider';
 import StyledGallery from './styled-gallery';
-import StyledInput from './styled-input';
 import StyledGalleryFilters from './styled-gallery-filters';
-import { SearchMenuFilterBlockFiltersService } from './search-menu-filter-block-filters-service';
+import StyledInput from './styled-input';
 
-export const FiltersFilterService = ({ scrollIndex, setScrollIndex,setSave,save,selectedObjectFiltersService, setSelectedObjectFiltersService }) => {
-
+export const FiltersFilterService = ({
+  scrollIndex,
+  setScrollIndex,
+  setSave,
+  save,
+  selectedObjectFiltersService,
+  setSelectedObjectFiltersService,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
+}) => {
+  console.log('filterObjectServiceData:', filterObjectService);
 
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
-
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);
 
@@ -36,13 +47,11 @@ export const FiltersFilterService = ({ scrollIndex, setScrollIndex,setSave,save,
 
   const { scrollRef } = useContext(StateContext);
 
-  
-
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
   };
   const handleInputChange = (e, title) => {
-    setSave(false)
+    setSave(false);
     const text = capitalizeFirstLetter(e.target.value);
     setSelectedObjectFiltersService({ ...selectedObjectFiltersService, 2: [text] });
   };
@@ -72,20 +81,24 @@ export const FiltersFilterService = ({ scrollIndex, setScrollIndex,setSave,save,
             selectedObjectFiltersRest={selectedObjectFiltersService}
             setSelectedObjectFiltersRest={setSelectedObjectFiltersService}
             save={save}
-          setSave={setSave}
+            setSave={setSave}
+            show={show}
+            setShow={setShow}
+            date={date}
+            setDataPickerId={setDataPickerId}
           />
         ))}
       </div>
       <div
-        ref={2 === Math.min(...scrollIndex) ? scrollRef : null}
+        ref={Math.min(...scrollIndex) === 2 ? scrollRef : null}
         style={{ paddingTop: px(20), paddingBottom: px(15) }}
       >
         <StyledInput
           isBorder
           onChange={handleInputChange}
-          title={'Название объекта'}
+          title="Название объекта"
           titleColor={save && scrollIndex.includes(2)}
-          placeholder={'XXXXXXXX'}
+          placeholder="XXXXXXXX"
           value={selectedObjectFiltersService[2]}
         />
       </div>
@@ -98,63 +111,67 @@ export const FiltersFilterService = ({ scrollIndex, setScrollIndex,setSave,save,
         </p>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
-              <p
-                className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
-              >
-                Фото. Видео
-              </p>
-              <div>
-                {/*<StyledGalleryFilters*/}
-                {/*  index={galleryIndexPhoto}*/}
-                {/*  data={data}*/}
-                {/*  setIndex={setGalleryIndexPhoto}*/}
-                {/*  setAddSlide={setAddSlidePhoto}*/}
-                {/*  addSlide={addSlidePhoto}*/}
-                {/*/>*/}
-              </div>
-            </div>
-            <div
-              style={{ paddingTop: px(20), paddingBottom: px(20) }}
+        <p
+          className="font-normal opacity-50"
+          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+        >
+          Фото. Видео
+        </p>
+        <div>
+          {/* <StyledGalleryFilters */}
+          {/*  index={galleryIndexPhoto} */}
+          {/*  data={data} */}
+          {/*  setIndex={setGalleryIndexPhoto} */}
+          {/*  setAddSlide={setAddSlidePhoto} */}
+          {/*  addSlide={addSlidePhoto} */}
+          {/* /> */}
+        </div>
+      </div>
+      <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <p
+          ref={Math.min(...scrollIndex) === 3 ? scrollRef : null}
+          className="font-normal opacity-50"
+          style={{
+            color: save && scrollIndex.includes(3) && 'red',
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+          }}
+        >
+          Описание объекта
+        </p>
 
-            >
-              <p
-                ref={3 === Math.min(...scrollIndex) ? scrollRef : null}
-                className="font-normal opacity-50"
-                style={{ color: (save && scrollIndex.includes(3)) && 'red', fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
-              >
-                Описание объекта
-              </p>
-
-              <ObjectDescriptionTextarea
-                objectStyles={textareaFiltersStyles}
-                value={selectedObjectFiltersService[3]}
-                setValue={handleChangeTextarea}
-              />
-              <div className="flex flex-row items-center justify-between">
-                <Button
-                  fontSize={20}
-                  lineHeight={26}
-                  height={60}
-                  borderRadius={0}
-                  color="#000"
-                  bgColor="#fff"
-                  onClick={() => selectedObjectFiltersService({ ...selectedObjectFiltersService, [11]: [''] })}
-                >
-                  Очистить
-                </Button>
-                <Button
-                  style={{ width: px(141) }}
-                  fontSize={20}
-                  lineHeight={26}
-                  height={60}
-                  borderRadius={0}
-                  color="#fff"
-                >
-                  Сохранить
-                </Button>
-              </div>
-            </div>
+        <ObjectDescriptionTextarea
+          objectStyles={textareaFiltersStyles}
+          value={selectedObjectFiltersService[3]}
+          setValue={handleChangeTextarea}
+        />
+        <div className="flex flex-row items-center justify-between">
+          <Button
+            fontSize={20}
+            lineHeight={26}
+            height={60}
+            borderRadius={0}
+            color="#000"
+            bgColor="#fff"
+            onClick={() =>
+              selectedObjectFiltersService({ ...selectedObjectFiltersService, 11: [''] })
+            }
+          >
+            Очистить
+          </Button>
+          <Button
+            style={{ width: px(141) }}
+            fontSize={20}
+            lineHeight={26}
+            height={60}
+            borderRadius={0}
+            color="#fff"
+          >
+            Сохранить
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

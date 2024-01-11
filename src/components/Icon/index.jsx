@@ -8,8 +8,8 @@ import { ReactComponent as activeSun } from './icons/active-sun.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
-import { ReactComponent as alphabet } from './icons/alphabet.svg';
 import { ReactComponent as alcoveAvatar } from './icons/alcove_avatar.svg';
+import { ReactComponent as alphabet } from './icons/alphabet.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
 import { ReactComponent as appeals } from './icons/appeals.svg';
 import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
@@ -302,6 +302,12 @@ const sprite = {
   [TypesIcon.ACCESS]: access,
   [TypesIcon.PRICE]: price,
   [TypesIcon.BLUEPRICE]: bluePrice,
+  [TypesIcon.FREEZONEAVATAR]: freeZoneAvatar,
+  [TypesIcon.SHORELANDSCAPEAVATAR]: shoreLandscapeAvatar,
+  [TypesIcon.ALCOVEAVATAR]: alcoveAvatar,
+  [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
+  [TypesIcon.CANOPYAVATAR]: canopyAvatar,
+  [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.FISH]: fish,
   [TypesIcon.RELAX]: relax,
   [TypesIcon.BOAT]: boat,

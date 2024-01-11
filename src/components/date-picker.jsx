@@ -26,7 +26,7 @@ export const DatePicker = ({
   setDataPickerId,
 }) => {
   const { dragControls } = useContext(StateContext);
-  let modifierData = isDate ? getData(pickerValue) : data;
+  const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
 

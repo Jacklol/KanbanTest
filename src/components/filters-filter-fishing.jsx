@@ -12,7 +12,7 @@ import { SearchMenuFilterBlockFiltersFishing } from './search-menu-filter-block-
 import { StateContext } from './state-provider';
 import StyledGalleryFilters from './styled-gallery-filters';
 
-export const FiltersFilter = ({
+export const FiltersFilterFishing = ({
   item,
   arr,
   scrollIndex,
@@ -28,9 +28,12 @@ export const FiltersFilter = ({
   setOneSelectedOption,
   filterRadiobutton,
   setFilterRadiobutton,
-  capacityCount,
-  setShowCapacity,
+  show,
+  setShow,
+  date,
+  setDataPickerId,
 }) => {
+  console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 
@@ -130,8 +133,11 @@ export const FiltersFilter = ({
                 setOneSelectedOption={setOneSelectedOption}
                 filterRadiobutton={filterRadiobutton}
                 setFilterRadiobutton={setFilterRadiobutton}
-                capacityCount={capacityCount}
-                setShowCapacity={setShowCapacity}
+                filtersObject
+                show={show}
+                setShow={setShow}
+                date={date}
+                setDataPickerId={setDataPickerId}
               />
             ))}
           </div>
@@ -178,7 +184,12 @@ export const FiltersFilter = ({
             >
               <p
                 className="font-normal opacity-50"
-                style={{ color:(Math.min(...scrollIndex) === 7) && 'red', fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+                style={{
+                  color: Math.min(...scrollIndex) === 7 && 'red',
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingBottom: px(15),
+                }}
               >
                 Описание объекта
               </p>
@@ -223,4 +234,4 @@ export const FiltersFilter = ({
   );
 };
 
-export default FiltersFilter;
+export default FiltersFilterFishing;
