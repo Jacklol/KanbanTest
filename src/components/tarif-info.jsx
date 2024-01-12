@@ -10,7 +10,6 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     assistant: false,
   });
 
-
   const handleInputChange = (key, value) => {
     setCheckboxes(prevInputs => ({
       ...prevInputs,
@@ -51,7 +50,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     {
       id: drumData?.[7]?.pickerId,
       title: drumData?.[7]?.title,
-      stringNumber: `${pickerDate?.limitFirstNumber}${pickerDate?.limitSecondNumber}${pickerDate?.limitThirdNumber}`,
+      stringNumber: `${pickerDate?.checkoutPenaltyFirstNumber}${pickerDate?.checkoutPenaltySecondNumber}${pickerDate?.checkoutPenaltyThirdNumber}`,
       key: drumData?.[7]?.key,
     },
   ];
@@ -76,18 +75,18 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
       >
         {arrayTitles?.map(item => (
           <div key={item.key} className="flex">
-            <div className="flex items-center">
-              <p
-                style={{ width: px(169), fontSize: px(15), lineHeight: px(20) }}
+            <div className="flex items-center  justify-between ">
+              <div
+                style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
                 className="font-normal"
               >
                 {item.title}
-              </p>
+              </div>
               <div
                 style={{
-                  width: px(121),
+                  width: px(item?.key && 121),
                 }}
-                className={`flex items-center ${item?.key ? 'justify-between' : 'justify-end'} `}
+                className={`flex items-center ${item?.key && 'justify-between'} `}
               >
                 {item?.key && (
                   <div
@@ -123,6 +122,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
             </div>
           </div>
         ))}
+        <p>Объект на берегу. Наценка</p>
       </div>
     </div>
   );

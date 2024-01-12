@@ -187,7 +187,9 @@ export const SelectionPage = () => {
     } else if (pickerId === 7) {
       setPickerDate({
         ...pickerDate,
-        checkoutTimeLimit: value?.checkoutTimeLimit,
+        checkoutPenaltyFirstNumber: value?.checkoutPenaltyFirstNumber,
+        checkoutPenaltySecondNumber: value?.checkoutPenaltySecondNumber,
+        checkoutPenaltyThirdNumber: value?.checkoutPenaltyThirdNumber,
       });
     } else if (pickerId === 8) {
       setPickerDate({
