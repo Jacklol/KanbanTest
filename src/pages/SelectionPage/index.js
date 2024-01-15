@@ -58,9 +58,17 @@ export const SelectionPage = () => {
     checkoutPenaltySecondNumber: '0',
     checkoutPenaltyThirdNumber: '0',
 
-    checkoutTimeLimit: '2',
+    checkoutTimeLimit: '2 часа',
+    //    три параметра для цены
+    ashoreCostFirstNumber: '1',
+    ashoreCostSecondNumber: '1',
+    ashoreCostThirdNumber: '1',
+    ashoreWeekendExtraCharge: '20%',
+    //    три параметра для цены
+    ashoreCheckoutPenaltyFirstNumber: '1',
+    ashoreCheckoutPenaltySecondNumber: '0',
+    ashoreCheckoutPenaltyThirdNumber: '0',
 
-    cost: 2555,
     objectCheckoutPenalty: '0',
     objectCheckoutTimeLimit: 0,
   });
@@ -147,15 +155,46 @@ export const SelectionPage = () => {
     {
       pickerId: 8,
       title: 'Период',
+      data: createObjectDram(['checkoutTimeLimit'], period?.period),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 9,
+      title: 'Стоимость аренды',
       data: createObjectDram(
-        ['checkoutPenaltyFirstNumber', 'assistantSecondNumber', 'assistantThirdNumber'],
-        period?.period,
+        ['ashoreCostFirstNumber', 'ashoreCostSecondNumber', 'ashoreCostThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 10,
+      title: 'Наценка на выходные',
+      data: createObjectDram(['ashoreWeekendExtraCharge'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 11,
+      title: 'Штраф за поздний выезд (1 час)',
+      data: createObjectDram(
+        [
+          'ashoreCheckoutPenaltyFirstNumber',
+          'ashoreCheckoutPenaltySecondNumber',
+          'ashoreCheckoutPenaltyThirdNumber',
+        ],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
       ),
       pickerValue: pickerDate,
       key: '',
     },
   ];
-  console.log(pickerDate, 'pickerDate');
 
   const onchangeValue = value => {
     console.log(value, 'value222');
@@ -215,6 +254,25 @@ export const SelectionPage = () => {
         ...pickerDate,
         checkoutTimeLimit: value?.checkoutTimeLimit,
       });
+    } else if (pickerId === 9) {
+      setPickerDate({
+        ...pickerDate,
+        ashoreCostFirstNumber: value?.ashoreCostFirstNumber,
+        ashoreCostSecondNumber: value?.ashoreCostSecondNumber,
+        ashoreCostThirdNumber: value?.ashoreCostThirdNumber,
+      });
+    } else if (pickerId === 10) {
+      setPickerDate({
+        ...pickerDate,
+        ashoreWeekendExtraCharge: value?.ashoreWeekendExtraCharge,
+      });
+    } else if (pickerId === 11) {
+      setPickerDate({
+        ...pickerDate,
+        ashoreCheckoutPenaltyFirstNumber: value?.ashoreCheckoutPenaltyFirstNumber,
+        ashoreCheckoutPenaltySecondNumber: value?.ashoreCheckoutPenaltySecondNumber,
+        ashoreCheckoutPenaltyThirdNumber: value?.ashoreCheckoutPenaltyThirdNumber,
+      });
     }
   };
 
@@ -267,7 +325,7 @@ export const SelectionPage = () => {
           handleTypeChange={handleTypeChange}
           priceDiscountAction={priceDiscountAction}
           handlePriceDiscountActionChange={handlePriceDiscountActionChange}
-          buttonTitle="Применить"
+          buttonTitle="Создать новую группу"
           pickerDate={pickerDate}
           openPicker={openPicker}
           selectedOption={selectedOption}

@@ -77,6 +77,35 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     },
   ];
 
+  const arrayOnShore = [
+    {
+      id: drumData?.[9]?.pickerId,
+      title: drumData?.[9]?.title,
+      stringNumber: sumThreeStrings(
+        pickerDate?.ashoreCostFirstNumber,
+        pickerDate?.ashoreCostSecondNumber,
+        pickerDate?.ashoreCostThirdNumber,
+      ),
+      key: drumData?.[9]?.key,
+    },
+    {
+      id: drumData?.[10]?.pickerId,
+      title: drumData?.[10]?.title,
+      stringNumber: `${pickerDate?.ashoreWeekendExtraCharge}`,
+      key: drumData?.[10]?.key,
+    },
+    {
+      id: drumData?.[11]?.pickerId,
+      title: drumData?.[11]?.title,
+      stringNumber: sumThreeStrings(
+        pickerDate?.ashoreCheckoutPenaltyFirstNumber,
+        pickerDate?.ashoreCheckoutPenaltySecondNumber,
+        pickerDate?.ashoreCheckoutPenaltyThirdNumber,
+      ),
+      key: drumData?.[11]?.key,
+    },
+  ];
+
   return (
     <div>
       <p
@@ -144,7 +173,157 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
             </div>
           </div>
         ))}
-        <p>Объект на берегу. Наценка</p>
+        <div
+          style={{
+            paddingTop: px(3),
+          }}
+        >
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className="font-normal opacity-50"
+          >
+            Предельное время позднего выезда
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+            className="font-normal opacity-50"
+          >
+            Период
+          </p>
+        </div>
+        <div>
+          <div
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              paddingBottom: px(3),
+            }}
+            className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
+            onClick={() => {
+              openPicker(8);
+            }}
+            onKeyDown={() => {
+              openPicker(8);
+            }}
+          >
+            {pickerDate?.checkoutTimeLimit}
+          </div>
+        </div>
+      </div>
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          paddingTop: px(40),
+          paddingBottom: px(17),
+        }}
+        className="font-normal"
+      >
+        Объект на берегу. Наценка
+      </p>
+      <div
+        style={{
+          gap: px(14),
+        }}
+        className="flex  flex-col justify-center"
+      >
+        {arrayOnShore?.map(item => (
+          <div key={item.key} className="flex">
+            <div className="flex w-full  items-center justify-between ">
+              <div
+                style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
+                className="font-normal"
+              >
+                {item.title}
+              </div>
+              <div
+                style={{
+                  width: px(item?.key && 121),
+                }}
+                className={`flex items-center ${item?.key && 'justify-between'} `}
+              >
+                {item?.key && (
+                  <div
+                    value={checkboxes?.[item?.key]}
+                    onClick={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                    className={` cursor-pointer ${
+                      checkboxes?.[item?.key]
+                        ? 'bg-[#0a84fe]'
+                        : 'border-[1px] border-solid border-[#000] bg-white'
+                    }`}
+                    style={{
+                      width: px(17),
+                      height: px(17),
+                    }}
+                  />
+                )}
+                <div
+                  onClick={() => {
+                    openPicker(item?.id);
+                  }}
+                  onKeyDown={() => {
+                    openPicker(item?.id);
+                  }}
+                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                  className="font-normal"
+                >
+                  {item.stringNumber}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div
+        style={{
+          paddingTop: px(18),
+          paddingBottom: px(13),
+        }}
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+          className="font-normal opacity-50"
+        >
+          Предельное время позднего выезда
+        </p>
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+          className="font-normal opacity-50"
+        >
+          Период
+        </p>
+      </div>
+      <div>
+        <div
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(5),
+          }}
+          className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
+          onClick={() => {
+            openPicker(8);
+          }}
+          onKeyDown={() => {
+            openPicker(8);
+          }}
+        >
+          {pickerDate?.checkoutTimeLimit}
+        </div>
       </div>
     </div>
   );

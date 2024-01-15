@@ -118,7 +118,12 @@ export const ModalPrice = ({
           className="flex items-center justify-between"
         >
           <div />
-          <div>
+          <div
+            style={{
+              paddingLeft: px(100),
+              paddingRight: px(69),
+            }}
+          >
             <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
           </div>
           <Checkbox
@@ -224,6 +229,7 @@ export const ModalPrice = ({
         <div
           style={{
             paddingTop: px(40),
+            paddingBottom: px(40),
           }}
         >
           <TarifInfo
@@ -233,58 +239,18 @@ export const ModalPrice = ({
             drumData={drumData}
           />
         </div>
-        <div
-          style={{
-            paddingTop: px(20),
-            paddingBottom: px(13.7),
-          }}
-        >
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Предельное время позднего выезда
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Период
-          </p>
-        </div>
-
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            paddingBottom: px(5),
-          }}
-          className="inline-block border-b-[1px] border-solid border-black border-opacity-30"
-          onClick={() => {
-            openPicker(6);
-          }}
-          onKeyDown={() => {
-            openPicker(6);
-          }}
-        >
-          2 часа
-        </div>
         <div style={{ gap: px(20) }} className="flex flex-col">
           {tarifCardValues?.map(item => (
-            <div key={item?.id} className="flex items-center justify-between">
+            <div key={item?.id} className="flex items-center">
               <div />
-              <TarifCard
-                price={item?.price}
-                time={item?.time}
-                endTime={item?.endTime}
-                typeTime={item?.typeTime}
-              />
+              <div
+                style={{
+                  paddingLeft: px(100),
+                  paddingRight: px(69),
+                }}
+              >
+                <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+              </div>
               <Checkbox
                 margin
                 checked={selectedOption === item?.value}

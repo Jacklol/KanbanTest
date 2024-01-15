@@ -29,6 +29,8 @@ export const alphabet = {
   ],
 };
 
+export const test = ['Л', 'П'];
+
 export const interestData = {
   interest: [
     '1%',
