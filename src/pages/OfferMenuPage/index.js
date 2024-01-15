@@ -1,7 +1,7 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 import { getLocations } from '../../actions/location/thunks';
@@ -23,7 +23,6 @@ import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
 
-
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
   const { isOpen: access, openModal: openAccess, closeModal: closeAccess } = useModal();
@@ -32,8 +31,9 @@ export const OfferMenuPage = () => {
   const auth = useSelector(authSelector);
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
-  const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
+  const { id } = useParams();
+  const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
 
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],
     2: [],
@@ -76,9 +76,10 @@ export const OfferMenuPage = () => {
     openModal: openFishingMenu,
     closeModal: closeFishingMenu,
   } = useModal();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState();
 
   const [selectedItems, setSelectedItems] = useState([]);
+
   const handleComponentClick = id => {
     if (selectedItems.includes(id)) {
       setSelectedItems(selectedItems.filter(item => item !== id));
@@ -96,7 +97,7 @@ export const OfferMenuPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 16 }));
+    dispatch(getLocations({ id }));
   }, []);
 
   useEffect(() => {
@@ -104,8 +105,17 @@ export const OfferMenuPage = () => {
   }, []);
 
   useEffect(() => {
-    dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
-  }, [activeIndex, locations]);
+    if (locations) {
+      const index = locations?.findIndex(item => item?.sections?.length > 0);
+      setActiveIndex(index === -1 ? 0 : index);
+    }
+  }, [locations]); // change
+
+  useEffect(() => {console.log(activeIndex);}, [activeIndex])
+
+  /*   useEffect(() => {
+    if (locations) dispatch(getGroup({ id: locations[activeIndex]?.id }));
+  }, [activeIndex]); */
 
   const handleSelectedAll = () => {
     if (selectedAll) {
@@ -351,6 +361,7 @@ console.log(postData.fishingType)
 
         <RoundedButton
           bgShadow
+          disabled={!locations || locations.lenght === 0} // chech condition
           className="absolute"
           style={{ top: px(346), left: px(102), zIndex: 6, backgroundColor: '#39CA1C' }}
         >
@@ -366,12 +377,13 @@ console.log(postData.fishingType)
         <RoundedButton
           bgShadow
           className="absolute"
+          disabled={!locations || locations.lenght === 0} // chech condition
           style={{ top: px(346), left: px(169), zIndex: 6 }}
         >
           <Icon
             onClick={() => {
               // временно
-              openAccess();
+              if (locations && locations?.lenght !== 0) openAccess();  // chech condition
             }}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
@@ -382,6 +394,7 @@ console.log(postData.fishingType)
         </RoundedButton>
         <RoundedButton
           bgShadow
+          disabled={!locations || locations.lenght === 0} // chech condition
           className="absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
         >
@@ -402,6 +415,7 @@ console.log(postData.fishingType)
           setActiveIndex={setActiveIndex}
           closeLocation={closeLocation}
           setModalType={setModalType}
+          id={id}
         />
       </Modal>
 
@@ -410,18 +424,16 @@ console.log(postData.fishingType)
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
           index={activeIndex}
           selectedObjectFiltersService={selectedObjectFiltersService}
-           setSelectedObjectFiltersService={setSelectedObjectFiltersService}
-           selectedObjectFiltersRest={selectedObjectFiltersRest}
-            setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-             selectedOptionsObjectFilters={selectedOptionsObjectFilters}
-              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
-               modalType={modalType}
-               setLocationsNameId={setLocationsNameId}
-
-               setImgUrl={setImgUrl}
-               setSchemaUrl={setSchemaUrl}
-               formData={formData}
-               
+          setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+          selectedObjectFiltersRest={selectedObjectFiltersRest}
+          setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+          selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+          setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+          modalType={modalType}
+          setLocationsNameId={setLocationsNameId}
+          setImgUrl={setImgUrl}
+          setSchemaUrl={setSchemaUrl}
+          formData={formData}
         />
       </Modal>
 
@@ -733,8 +745,6 @@ console.log(postData.fishingType)
             />
           </div>
 
-          {/* <AccessSettings /> */}
-          {/* {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.allowanceSectionGroups?.filter((it => it.sectionAllowanceGroupId === item.id))} />)} */}
           {locations &&
             locations[activeIndex]?.allowanceSectionGroups?.map(item => (
               <AccessSettings
@@ -768,7 +778,12 @@ console.log(postData.fishingType)
             alternativeTitle="Рыбалка"
             dropdownTitle="Выберите сектор"
             selectedItems={selectedItems}
-            data={locations && locations[activeIndex]?.sections}
+            handleNavigateBack={closeChoise}
+            data={
+              locations && (hideIfInAGroup
+                ? locations[activeIndex]?.sections?.filter(item => !item?.sectionAllowanceGroupId)
+                : locations[activeIndex]?.sections)
+            }
             handleComponentClick={handleComponentClick}
             buttonTitle="Применить"
             onClick={() => {
@@ -796,13 +811,12 @@ console.log(postData.fishingType)
                   height={px(30.783)}
                 />
               </RoundedButton>
-              {selectedItems?.length ? (
+              {hideIfInAGroup ? (
                 <RoundedButton bgShadow>
                   <Icon
-                    /* onClick={() => {
-                      setShow(false);
-                      setShowSort(true);
-                    }} */
+                    onClick={() => {
+                      setHideIfInAGroup(false);
+                    }}
                     type={TypesIcon.REMOVEALPHABET}
                     viewBox="0 0 26 41"
                     width={px(26)}
@@ -812,10 +826,9 @@ console.log(postData.fishingType)
               ) : (
                 <RoundedButton bgShadow>
                   <Icon
-                    /* onClick={() => {
-                      setShow(false);
-                      setShowSort(true);
-                    }} */
+                    onClick={() => {
+                      setHideIfInAGroup(true);
+                    }}
                     type={TypesIcon.ALPHABET}
                     viewBox="0 0 8.939 40.957"
                     width={px(8.939)}

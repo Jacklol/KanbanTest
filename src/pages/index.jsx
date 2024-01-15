@@ -479,7 +479,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={`${routes.offerMenu}`}
+        path={`${routes.offerMenu}/:id`}
         element={
           <RootRouter>
             <OfferMenuPage />

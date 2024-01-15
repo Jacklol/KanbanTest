@@ -1,4 +1,5 @@
 export { AccessSettings } from './access-settings';
+export { AccessSettingsAll } from './access-settings-all';
 export { AccessSettingsBooking } from './access-settings-booking';
 export { AccessSettingsDiscounts } from './access-settings-discounts';
 export { AccessSettingsPeriod } from './access-settings-period';

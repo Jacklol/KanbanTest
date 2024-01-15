@@ -9,12 +9,20 @@ import { authSelector } from '../selectors/auth';
 import { locationsSelector } from '../selectors/location';
 import { StyledInput } from './styled-input';
 
-export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation,setModalType }) => {
+export const LocationCreator = ({
+  openFishingMenu,
+  setActiveIndex,
+  closeLocation,
+  setModalType,
+  id,
+}) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
+
+  console.log('locations', locations);
 
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
@@ -23,8 +31,8 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
-        await dispatch(createLocation({ name: locationTitle, eventId: 16 }));
-        await dispatch(getLocations({ id: 16 }));
+        await dispatch(createLocation({ name: locationTitle, eventId: +id }));
+        await dispatch(getLocations({ id }));
       };
       create();
       setLocationTitle('');
@@ -32,7 +40,7 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 16 }));
+    dispatch(getLocations({ id }));
   }, []);
 
   useEffect(() => {

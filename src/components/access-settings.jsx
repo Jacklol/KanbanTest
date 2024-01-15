@@ -1,34 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
-import {
-  blockTheAccountPageTimeData,
-  getDaysInMonth,
-  selectionsDate,
-  timeDate,
-} from '../constants/Component';
-import { hoursNumber } from '../constants/Component/date-picker';
+import { selectionsDate } from '../constants/Component';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 // eslint-disable-next-line import/no-cycle
-import {
-  AccessSettingsBooking,
-  AccessSettingsDiscounts,
-  AccessSettingsPeriod,
-  AccessSettingsTime,
-  Checkbox,
-  DatePicker,
-  Sector,
-} from '.';
-import { useDispatch } from 'react-redux';
-import { updateGroup } from '../actions/allow-group/thunks';
+import { AccessSettingsAll, Sector } from '.';
 
 export const AccessSettings = ({ data, sectors }) => {
-  const dispatch = useDispatch();
+  /* const dispatch = useDispatch(); */
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
+
   const [monday, setMonday] = useState(
     data?.workdays[0] === true ? 'workday' : data?.weekends[0] === true ? 'weekday' : '',
   );
@@ -50,172 +34,115 @@ export const AccessSettings = ({ data, sectors }) => {
   const [sunday, setSunday] = useState(
     data?.workdays[6] === true ? 'workday' : data?.weekends[6] === true ? 'weekday' : '',
   );
+
   const [hide, setHide] = useState(true);
-  const [openToggle, setOpenToggle] = useState(false);
-  const [blockToggle, setBlockToggle] = useState(false);
-  const [leaveToggle, setLeaveToggle] = useState(false);
-  const [id, setId] = useState();
-  const [show, setShow] = useState(false);
-  const [showHours, setShowHours] = useState(false);
-  const [showHoursFull, setShowHoursFull] = useState(false);
-  const [cash, setCash] = useState(false);
-  const [money, setMoney] = useState(false);
-  const [card, setCard] = useState(false);
-  const [periodValue, setPeriodValue] = useState({
-    period: {
-      period: data?.prefDeparture,
-    },
-  });
+
+  const [cash, setCash] = useState(data?.payment?.includes('cash'));
+  const [money, setMoney] = useState(data?.payment?.includes('money'));
+  const [card, setCard] = useState(data?.payment?.includes('card'));
 
   const [hoursNumberValue, setHoursNumberValue] = useState({
     hoursNumber: {
-      hoursNumber: '24',
+      hoursNumber: data?.refund0 || '24',
     },
   });
 
   const [hoursNumberValueFull, setHoursNumberValueFull] = useState({
     hoursNumber: {
-      hoursNumber: '48',
+      hoursNumber: data?.refund50 || '48',
     },
   });
 
+  const [discountCard, setDiscountCard] = useState(data?.discounts?.includes('card'));
+  const [discountCert, setDiscountCert] = useState(data?.discounts?.includes('cert'));
+  const [discountPromo, setDiscountPromo] = useState(data?.discounts?.includes('promo'));
+  const [discountTicket, setDiscountTicket] = useState(data?.discounts?.includes('ticket'));
+
+  const [bookingCard, setBookingCard] = useState(data?.booking?.includes('card'));
+  const [bookingRecomendation, setBookingRecomendation] = useState(
+    data?.booking?.includes('recomendation'),
+  );
+  const [bookingTeam, setBookingTeam] = useState(data?.booking?.includes('team'));
+  const [bookingClub, setBookingClub] = useState(data?.booking?.includes('club'));
+  const [bookingBook, setBookingBook] = useState(data?.booking?.includes('book'));
+
+  const [isPeriod, setIsPeriod] = useState(data?.isPrefDeparture);
+  const [periodValue, setPeriodValue] = useState({
+    period: {
+      period: data?.prefDeparture || '1 час',
+    },
+  });
+
+  const getMonth = month =>
+    month === '01'
+      ? 'Январь'
+      : month === '02'
+        ? 'Февраль'
+        : month === '03'
+          ? 'Март'
+          : month === '04'
+            ? 'Апрель'
+            : month === '05'
+              ? 'Май'
+              : month === '06'
+                ? 'Июнь'
+                : month === '07'
+                  ? 'Июль'
+                  : month === '08'
+                    ? 'Август'
+                    : month === '09'
+                      ? 'Сентябрь'
+                      : month === '10'
+                        ? 'Октябрь'
+                        : month === '11'
+                          ? 'Ноябрь'
+                          : 'Декабрь';
+
+  const [isOpen, setIsOpen] = useState(data?.isOpen);
   const [time, setTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.openStart ? data?.openStart.slice(11, 16) : `${hour}:00` || '1',
   });
   const [startDate, setStartDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: data?.openStart ? data?.openStart.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.openStart
+      ? getMonth(data?.openStart.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.openStart ? data?.openStart.slice(0, 4) : `${currentYear}` || '2024',
   });
 
   const [endTime, setEndTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.openEnd ? data?.openEnd.slice(11, 16) : `${hour}:00` || '1',
   });
   const [endDate, setEndDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: data?.openEnd ? data?.openEnd.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.openEnd
+      ? getMonth(data?.openEnd.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.openEnd ? data?.openEnd.slice(0, 4) : `${currentYear}` || '2024',
   });
 
+  const [isBlock, setIsBlock] = useState(data?.isBlock);
   const [timeBlock, setTimeBlock] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.blockStart ? data?.blockStart.slice(11, 16) : `${hour}:00` || '1',
   });
   const [startDateBlock, setStartDateBlock] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: data?.blockStart ? data?.blockStart.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.blockStart
+      ? getMonth(data?.blockStart.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.blockStart ? data?.blockStart.slice(0, 4) : `${currentYear}` || '2024',
   });
 
   const [endTimeBlock, setEndTimeBlock] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.blockEnd ? data?.blockEnd.slice(11, 16) : `${hour}:00` || '1',
   });
   const [endDateBlock, setEndDateBlock] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: data?.blockEnd ? data?.blockEnd.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.blockEnd
+      ? getMonth(data?.blockEnd.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.blockEnd ? data?.blockEnd.slice(0, 4) : `${currentYear}` || '2024',
   });
-
-  const openPicker = value => {
-    setId(value);
-    setShow(true);
-  };
-
-  const onChangeValue = value => {
-    setHoursNumberValue({
-      ...date,
-      hoursNumber: value,
-    });
-  };
-
-  const onChangeValueFull = value => {
-    setHoursNumberValueFull({
-      ...date,
-      hoursNumber: value,
-    });
-  };
-
-  useEffect(() => {
-    if (data)
-      dispatch(
-        updateGroup({
-          data: {
-            workdays: [
-              monday === 'workday',
-              tuesday === 'workday',
-              wednesday === 'workday',
-              thursday === 'workday',
-              friday === 'workday',
-              saturday === 'workday',
-              sunday === 'workday',
-            ],
-            weekends: [
-              monday === 'weekday',
-              tuesday === 'weekday',
-              wednesday === 'weekday',
-              thursday === 'weekday',
-              friday === 'weekday',
-              saturday === 'weekday',
-              sunday === 'weekday',
-            ],
-          },
-          id: data.id,
-        }),
-      );
-  }, [monday, tuesday, thursday, wednesday, friday, saturday, sunday]);
-
-  useEffect(() => {
-    if (data)
-      dispatch(
-        updateGroup({
-          data: {
-            prefDeparture: periodValue.period.period,
-          },
-          id: data.id,
-        }),
-      );
-  }, [periodValue]);
-
-  console.log(periodValue);
-
-  useEffect(() => {
-    if (data)
-      dispatch(
-        updateGroup({
-          data: {
-            payment: [card ? 'card' : '', money ? 'money' : '', cash ? 'cash' : ''],
-          },
-          id: data.id,
-        }),
-      );
-  }, [card, money, cash]);
-
-  useEffect(() => {
-    data &&
-      data?.weekends?.length > 0 &&
-      setMonday(data.workdays[0] ? 'workday' : data.weekends[0] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setTuesday(data.workdays[1] ? 'workday' : data.weekends[1] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setWednesday(data.workdays[2] ? 'workday' : data.weekends[2] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setThursday(data.workdays[3] ? 'workday' : data.weekends[3] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setFriday(data.workdays[4] ? 'workday' : data.weekends[4] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setSaturday(data.workdays[5] ? 'workday' : data.weekends[5] ? 'weekday' : '');
-    data &&
-      data?.weekends?.length > 0 &&
-      setSunday(data.workdays[6] ? 'workday' : data.weekends[6] ? 'weekday' : '');
-    data && data?.payment?.length > 0 && setCash(data?.payment?.includes('cash'));
-    data && data?.payment?.length > 0 && setCard(data?.payment?.includes('card'));
-    data && data?.payment?.length > 0 && setMoney(data?.payment?.includes('money'));
-  }, []);
-  console.log(data);
 
   return (
     <section className="container">
@@ -261,466 +188,75 @@ export const AccessSettings = ({ data, sectors }) => {
         </p>
 
         {!hide && (
-          <div>
-            <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-              Период
-            </p>
-            <p
-              style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(4) }}
-              className="font-normal"
-            >
-              Указать время действия
-            </p>
-
-            <div className="flex items-end justify-between" style={{ marginBottom: px(28) }}>
-              <p
-                style={{ fontSize: px(15), lineHeight: px(20), opacity: 0.5 }}
-                className="font-normal"
-              >
-                День недели
-              </p>
-              <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-                Будни
-              </p>
-            </div>
-            <div
-              className="flex"
-              style={{
-                gap: px(10),
-                marginBottom: px(31),
-                paddingLeft: px(6.5),
-                paddingRight: px(6.5),
-              }}
-            >
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
-                <div>
-                  <Checkbox
-                    checked={monday === 'workday'}
-                    onChange={() => {
-                      if (monday === 'workday') setMonday('');
-                      else setMonday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>в</p>
-                <div>
-                  <Checkbox
-                    checked={tuesday === 'workday'}
-                    onChange={() => {
-                      if (tuesday === 'workday') setTuesday('');
-                      else setTuesday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>с</p>
-                <div>
-                  <Checkbox
-                    checked={wednesday === 'workday'}
-                    onChange={() => {
-                      if (wednesday === 'workday') setWednesday('');
-                      else setWednesday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>ч</p>
-                <div>
-                  <Checkbox
-                    checked={thursday === 'workday'}
-                    onChange={() => {
-                      if (thursday === 'workday') setThursday('');
-                      else setThursday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
-                <div>
-                  <Checkbox
-                    checked={friday === 'workday'}
-                    onChange={() => {
-                      if (friday === 'workday') setFriday('');
-                      else setFriday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
-                  с
-                </p>
-                <div>
-                  <Checkbox
-                    checked={saturday === 'workday'}
-                    onChange={() => {
-                      if (saturday === 'workday') setSaturday('');
-                      else setSaturday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
-                  в
-                </p>
-                <div>
-                  <Checkbox
-                    checked={sunday === 'workday'}
-                    onChange={() => {
-                      if (sunday === 'workday') setSunday('');
-                      else setSunday('workday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-end justify-between" style={{ marginBottom: px(28) }}>
-              <p
-                style={{ fontSize: px(15), lineHeight: px(20), opacity: 0.5 }}
-                className="font-normal"
-              >
-                День недели
-              </p>
-              <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-                Выходные
-              </p>
-            </div>
-            <div
-              className="flex"
-              style={{
-                gap: px(10),
-                marginBottom: px(39),
-                paddingLeft: px(6.5),
-                paddingRight: px(6.5),
-              }}
-            >
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
-                <div>
-                  <Checkbox
-                    checked={monday === 'weekday'}
-                    onChange={() => {
-                      if (monday === 'weekday') setMonday('');
-                      else setMonday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>в</p>
-                <div>
-                  <Checkbox
-                    checked={tuesday === 'weekday'}
-                    onChange={() => {
-                      if (tuesday === 'weekday') setTuesday('');
-                      else setTuesday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>с</p>
-                <div>
-                  <Checkbox
-                    checked={wednesday === 'weekday'}
-                    onChange={() => {
-                      if (wednesday === 'weekday') setWednesday('');
-                      else setWednesday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>ч</p>
-                <div>
-                  <Checkbox
-                    checked={thursday === 'weekday'}
-                    onChange={() => {
-                      if (thursday === 'weekday') setThursday('');
-                      else setThursday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }}>п</p>
-                <div>
-                  <Checkbox
-                    checked={friday === 'weekday'}
-                    onChange={() => {
-                      if (friday === 'weekday') setFriday('');
-                      else setFriday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
-                  с
-                </p>
-                <div>
-                  <Checkbox
-                    checked={saturday === 'weekday'}
-                    onChange={() => {
-                      if (saturday === 'weekday') setSaturday('');
-                      else setSaturday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col items-center" style={{ gap: px(20) }}>
-                <p style={{ fontSize: px(10), lineHeight: px(14) }} className="font-normal">
-                  в
-                </p>
-                <div>
-                  <Checkbox
-                    checked={sunday === 'weekday'}
-                    onChange={() => {
-                      if (sunday === 'weekday') setSunday('');
-                      else setSunday('weekday');
-                    }}
-                    margin="0"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div style={{ marginBottom: px(37) }}>
-              <p
-                style={{ fontSize: px(20), lineHeight: px(27), marginBottom: px(20) }}
-                className="font-normal"
-              >
-                Оплата при заезде
-              </p>
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Банковские карты
-                </p>
-                <div style={{ paddingRight: px(8) }}>
-                  <Checkbox
-                    className="search-menu-filter-block-checkbox"
-                    checked={card}
-                    onChange={() => setCard(!card)}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Денежные переводы
-                </p>
-                <div style={{ paddingRight: px(8) }}>
-                  <Checkbox
-                    className="search-menu-filter-block-checkbox"
-                    checked={money}
-                    onChange={() => setMoney(!money)}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Наличные
-                </p>
-                <div style={{ paddingRight: px(8) }}>
-                  <Checkbox
-                    className="search-menu-filter-block-checkbox"
-                    checked={cash}
-                    onChange={() => setCash(!cash)}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div style={{ marginBottom: px(39) }}>
-              <p
-                style={{ fontSize: px(20), lineHeight: px(27), marginBottom: px(20) }}
-                className="font-normal"
-              >
-                Предоплата
-              </p>
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  Размер аванса (не &#60; комиссии)
-                </p>
-                <p
-                  style={{ fontSize: px(20), lineHeight: px(20) }}
-                  className="font-normal text-[#FF0A0A]"
-                >
-                  20 %
-                </p>
-              </div>
-            </div>
-
-            <div style={{ marginBottom: px(39) }}>
-              <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-                Возврат денег
-              </p>
-              <p
-                style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(20) }}
-                className="font-normal"
-              >
-                При бронировании. Указать период
-              </p>
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  100 % возврат за (часов)
-                </p>
-                <p
-                  style={{ fontSize: px(20), lineHeight: px(20) }}
-                  className="font-normal text-[#39CA24]"
-                >
-                  120
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  75 % возврат в период (часов)
-                </p>
-                <p
-                  style={{ fontSize: px(20), lineHeight: px(20) }}
-                  className="font-normal text-[#39CA24]"
-                >
-                  120-72
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  50 % возврат за (часов)
-                </p>
-                <p
-                  style={{ fontSize: px(20), lineHeight: px(20) }}
-                  className={`font-normal ${
-                    hoursNumberValueFull.hoursNumber?.hoursNumber === '0'
-                      ? 'text-[#FF0A0A]'
-                      : 'text-[#39CA24]'
-                  }`}
-                  onClick={() => setShowHoursFull(true)}
-                  aria-hidden
-                >
-                  {hoursNumberValueFull.hoursNumber?.hoursNumber}
-                </p>
-                <DatePicker
-                  singleItem
-                  title="Возврат денег"
-                  show={showHoursFull}
-                  setShow={setShowHoursFull}
-                  data={hoursNumber}
-                  setPickerValue={onChangeValueFull}
-                  pickerValue={hoursNumberValueFull.hoursNumber}
-                  buttonTitle="Применить"
-                  isLine
-                />
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  0 % возврат за менее (часов)
-                </p>
-                <p
-                  style={{ fontSize: px(20), lineHeight: px(20) }}
-                  className={`font-normal ${
-                    hoursNumberValue.hoursNumber?.hoursNumber === '0'
-                      ? 'text-[#FF0A0A]'
-                      : 'text-[#39CA24]'
-                  }`}
-                  onClick={() => setShowHours(true)}
-                  aria-hidden
-                >
-                  {hoursNumberValue?.hoursNumber?.hoursNumber}
-                </p>
-                <DatePicker
-                  singleItem
-                  title="Возврат денег"
-                  show={showHours}
-                  setShow={setShowHours}
-                  data={hoursNumber}
-                  setPickerValue={onChangeValue}
-                  pickerValue={hoursNumberValue?.hoursNumber}
-                  buttonTitle="Применить"
-                  isLine
-                />
-              </div>
-
-              <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
-                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-                  100 % при отказе в заезде
-                </p>
-                <div style={{ paddingRight: px(8) }}>
-                  <div
-                    style={{
-                      width: px(17),
-                      height: px(17),
-                      backgroundColor: '#39CA24',
-                      cursor: 'pointer',
-                    }}
-                  ></div>
-                  {/* <Checkbox className="search-menu-filter-block-checkbox" green /> */}
-                </div>
-              </div>
-            </div>
-
-            <AccessSettingsDiscounts data={data} />
-
-            <AccessSettingsBooking data={data} />
-
-            <AccessSettingsTime
-              title="Открыть для бронирования"
-              subTitle="Меняйте период в зависимости от задач, условий, погоды и сезона:"
-              description="Открыть"
-              time={time}
-              setTime={setTime}
-              startDate={startDate}
-              setStartDate={setStartDate}
-              endTime={endTime}
-              setEndTime={setEndTime}
-              endDate={endDate}
-              setEndDate={setEndDate}
-              openToggle={openToggle}
-              setOpenToggle={setOpenToggle}
-            />
-
-            <AccessSettingsTime
-              title="Заблокировать временно"
-              subTitle="Вы можете временно заблокировать просмотр и бронирование, в связи с возникшими обстоятельствами"
-              description="Заблокировать"
-              time={timeBlock}
-              setTime={setTimeBlock}
-              startDate={startDateBlock}
-              setStartDate={setStartDateBlock}
-              endTime={endTimeBlock}
-              setEndTime={setEndTimeBlock}
-              endDate={endDateBlock}
-              setEndDate={setEndDateBlock}
-              openToggle={blockToggle}
-              setOpenToggle={setBlockToggle}
-            />
-
-            <AccessSettingsPeriod date={periodValue} setDate={setPeriodValue} />
-          </div>
+          <AccessSettingsAll
+            data={data}
+            monday={monday}
+            tuesday={tuesday}
+            wednesday={wednesday}
+            thursday={thursday}
+            friday={friday}
+            saturday={saturday}
+            sunday={sunday}
+            setMonday={setMonday}
+            setTuesday={setTuesday}
+            setWednesday={setWednesday}
+            setThursday={setThursday}
+            setFriday={setFriday}
+            setSaturday={setSaturday}
+            setSunday={setSunday}
+            cash={cash}
+            card={card}
+            money={money}
+            setCash={setCash}
+            setCard={setCard}
+            setMoney={setMoney}
+            hoursNumberValue={hoursNumberValue}
+            hoursNumberValueFull={hoursNumberValueFull}
+            setHoursNumberValue={setHoursNumberValue}
+            setHoursNumberValueFull={setHoursNumberValueFull}
+            discountCard={discountCard}
+            discountCert={discountCert}
+            discountPromo={discountPromo}
+            discountTicket={discountTicket}
+            setDiscountCard={setDiscountCard}
+            setDiscountCert={setDiscountCert}
+            setDiscountPromo={setDiscountPromo}
+            setDiscountTicket={setDiscountTicket}
+            bookingCard={bookingCard}
+            bookingRecomendation={bookingRecomendation}
+            bookingTeam={bookingTeam}
+            bookingClub={bookingClub}
+            bookingBook={bookingBook}
+            setBookingCard={setBookingCard}
+            setBookingRecomendation={setBookingRecomendation}
+            setBookingTeam={setBookingTeam}
+            setBookingClub={setBookingClub}
+            setBookingBook={setBookingBook}
+            periodValue={periodValue}
+            setPeriodValue={setPeriodValue}
+            isPeriod={isPeriod}
+            setIsPeriod={setIsPeriod}
+            time={time}
+            setTime={setTime}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endTime={endTime}
+            setEndTime={setEndTime}
+            endDate={endDate}
+            setEndDate={setEndDate}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+            timeBlock={timeBlock}
+            setTimeBlock={setTimeBlock}
+            startDateBlock={startDateBlock}
+            setStartDateBlock={setStartDateBlock}
+            endTimeBlock={endTimeBlock}
+            setEndTimeBlock={setEndTimeBlock}
+            endDateBlock={endDateBlock}
+            setEndDateBlock={setEndDateBlock}
+            isBlock={isBlock}
+            setIsBlock={setIsBlock}
+          />
         )}
       </div>
     </section>
