@@ -132,3 +132,21 @@ export function createObjectDram(keys, ...arrays) {
     return obj;
   }, {});
 }
+
+export function sumThreeStrings(str1, str2, str3) {
+  let sum = 0;
+
+  if (!Number.isNaN(str1)) {
+    sum += Number(str1);
+  }
+
+  if (!Number.isNaN(str2)) {
+    sum += Number(str2);
+  }
+
+  if (!Number.isNaN(str3)) {
+    sum += Number(str3);
+  }
+
+  return sum;
+}

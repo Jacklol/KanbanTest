@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { sumThreeStrings } from '../constants/Function';
 import { px } from '../constants/Px';
 
 export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
@@ -20,25 +21,42 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     {
       id: drumData?.[2]?.pickerId,
       title: drumData?.[2]?.title,
-      stringNumber: `${pickerDate?.freeFirstNumber}${pickerDate?.freeSecondNumber}${pickerDate?.freeThirdNumber}`,
+      stringNumber: sumThreeStrings(
+        pickerDate?.freeFirstNumber,
+        pickerDate?.freeSecondNumber,
+        pickerDate?.freeThirdNumber,
+      ),
+
       key: drumData?.[2]?.key,
     },
     {
       id: drumData?.[3]?.pickerId,
       title: drumData?.[3]?.title,
-      stringNumber: `${pickerDate?.noLimitFirstNumber}${pickerDate?.noLimitSecondNumber}${pickerDate?.noLimitThirdNumber}`,
+      stringNumber: sumThreeStrings(
+        pickerDate?.noLimitFirstNumber,
+        pickerDate?.noLimitSecondNumber,
+        pickerDate?.noLimitThirdNumber,
+      ),
       key: drumData?.[3]?.key,
     },
     {
       id: drumData?.[4]?.pickerId,
       title: drumData?.[4]?.title,
-      stringNumber: `${pickerDate?.limitFirstNumber}${pickerDate?.limitSecondNumber}${pickerDate?.limitThirdNumber}`,
+      stringNumber: sumThreeStrings(
+        pickerDate?.limitFirstNumber,
+        pickerDate?.limitSecondNumber,
+        pickerDate?.limitThirdNumber,
+      ),
       key: drumData?.[4]?.key,
     },
     {
       id: drumData?.[5]?.pickerId,
       title: drumData?.[5]?.title,
-      stringNumber: `${pickerDate?.assistantFirstNumber}${pickerDate?.assistantSecondNumber}${pickerDate?.assistantThirdNumber}`,
+      stringNumber: sumThreeStrings(
+        pickerDate?.assistantFirstNumber,
+        pickerDate?.assistantSecondNumber,
+        pickerDate?.assistantThirdNumber,
+      ),
       key: drumData?.[5]?.key,
     },
     {
@@ -50,7 +68,11 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     {
       id: drumData?.[7]?.pickerId,
       title: drumData?.[7]?.title,
-      stringNumber: `${pickerDate?.checkoutPenaltyFirstNumber}${pickerDate?.checkoutPenaltySecondNumber}${pickerDate?.checkoutPenaltyThirdNumber}`,
+      stringNumber: sumThreeStrings(
+        pickerDate?.checkoutPenaltyFirstNumber,
+        pickerDate?.checkoutPenaltySecondNumber,
+        pickerDate?.checkoutPenaltyThirdNumber,
+      ),
       key: drumData?.[7]?.key,
     },
   ];
