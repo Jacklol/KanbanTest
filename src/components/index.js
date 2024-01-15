@@ -53,6 +53,7 @@ export { ObjectDescriptionComponent } from './object-description-component';
 export { ObjectDescriptionTextarea } from './object-description-textarea';
 export { ObjectDescriptionTitles } from './object-description-titles';
 export { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
+export { ObjectPriceDiscountAction } from './object-price-discount-action';
 export { ObjectTypes } from './object-types';
 export { Option } from './option';
 export { Pagination } from './pagination';

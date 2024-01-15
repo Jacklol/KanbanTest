@@ -6,17 +6,13 @@ import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../compon
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import {
-  assistantData,
-  checkoutPenaltyData,
-  checkoutTimeLimitData,
-  limitData,
-  noLimitData,
+  interestData,
+  period,
   periodEndData,
-  periodStartData,
   priceData,
-  weekendExtraChargeData,
 } from '../../constants/Component/date-picker';
 import { sectorModal } from '../../constants/Component/sector-modal';
+import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -29,16 +25,12 @@ export const SelectionPage = () => {
   const { isOpen: price, openModal: openPrice, closeModal: closePrice } = useModal();
   // modalId = 1
   const { isOpen: dram, closeModal: closeDram, setIsOpen: setDram } = useModal();
-  const closeAll = () => {
-    closePrice();
-    closeDram();
-  };
 
-  const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
-  const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
   const [pickerId, setPickerId] = useState(0);
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedOption, setSelectedOption] = useState('day');
+  const [type, setType] = useState('fishing');
+  const [priceDiscountAction, setPriceDiscountAction] = useState('price');
 
   const [pickerDate, setPickerDate] = useState({
     periodStart: '07:00',
@@ -61,7 +53,6 @@ export const SelectionPage = () => {
     assistantThirdNumber: '0',
 
     weekendExtraCharge: '20%',
-
     //    три параметра для цены
     checkoutPenaltyFirstNumber: '1',
     checkoutPenaltySecondNumber: '0',
@@ -78,60 +69,88 @@ export const SelectionPage = () => {
     {
       pickerId: 0,
       title: 'Начало периода',
-      data: periodStartData,
+      data: createObjectDram(['periodStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
     {
       pickerId: 1,
       title: 'Конец периода',
-      data: periodEndData,
+      data: createObjectDram(['periodEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
     {
       pickerId: 2,
       title: 'Поймал - отпусти',
-      data: priceData,
+      data: createObjectDram(
+        ['freeFirstNumber', 'freeSecondNumber', 'freeThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
       pickerValue: pickerDate,
       key: 'free',
     },
     {
       pickerId: 3,
       title: 'Без нормы вылова',
-      data: noLimitData,
+      data: createObjectDram(
+        ['noLimitFirstNumber', 'noLimitSecondNumber', 'noLimitThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
       pickerValue: pickerDate,
       key: 'noLimit',
     },
     {
       pickerId: 4,
       title: 'С нормой вылова',
-      data: limitData,
+      data: createObjectDram(
+        ['limitFirstNumber', 'limitSecondNumber', 'limitThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
       pickerValue: pickerDate,
       key: 'limit',
     },
     {
       pickerId: 5,
       title: 'Помощник (1 чел.)',
-      data: assistantData,
+      data: createObjectDram(
+        ['assistantFirstNumber', 'assistantSecondNumber', 'assistantThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
       key: 'assistant',
     },
     {
       pickerId: 6,
       title: 'Наценка на выходные',
-      data: weekendExtraChargeData,
+      data: createObjectDram(['weekendExtraCharge'], interestData?.interest),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 7,
       title: 'Штраф за поздний выезд (1 час)',
-      data: checkoutPenaltyData,
+      data: createObjectDram(
+        ['checkoutPenaltyFirstNumber', 'checkoutPenaltySecondNumber', 'checkoutPenaltyThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 8,
-      title: 'Штраф за поздний выезд (1 час)',
-      data: checkoutTimeLimitData,
+      title: 'Период',
+      data: createObjectDram(
+        ['checkoutPenaltyFirstNumber', 'assistantSecondNumber', 'assistantThirdNumber'],
+        period?.period,
+      ),
       pickerValue: pickerDate,
       key: '',
     },
@@ -199,30 +218,9 @@ export const SelectionPage = () => {
     }
   };
 
-  const checkPrice = index => {
-    const updatedState = {};
-
-    for (const key in isCheckedPrice) {
-      updatedState[key] = key == index;
-    }
-    setIsCheckedPrice(updatedState);
-  };
-
-  const checkCard = id => {
-    const updatedState = {};
-    for (const key in isChecked) {
-      updatedState[key] = key == id;
-    }
-    setIsChecked(updatedState);
-  };
-
-  // const [showSort, setShowSort] = useState(false);
-
-  // const handleCloseSort = () => {
-  //   setShowSort(false);
-  // };
-
   const handleOptionChange = event => setSelectedOption(event.target.value);
+  const handleTypeChange = event => setType(event.target.value);
+  const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
 
   const handleComponentClick = id => {
     if (selectedItems.includes(id)) {
@@ -245,13 +243,6 @@ export const SelectionPage = () => {
   useEffect(() => {
     dispatch(getSectors({ id: 1 }));
   }, []);
-  useEffect(() => {
-    dispatch(getSectors({ id: 1 }));
-  }, []);
-  const closeWithParams = () => {
-    closeAll();
-    openPrice();
-  };
 
   return (
     <div>
@@ -272,13 +263,13 @@ export const SelectionPage = () => {
         <ModalPrice
           modalId={0}
           dropdownTitle="Пруд бобровый"
-          checkPrice={checkPrice}
-          isCheckedPrice={isCheckedPrice}
-          checkCard={checkCard}
-          isChecked={isChecked}
+          type={type}
+          handleTypeChange={handleTypeChange}
+          priceDiscountAction={priceDiscountAction}
+          handlePriceDiscountActionChange={handlePriceDiscountActionChange}
           buttonTitle="Применить"
-          openPicker={openPicker}
           pickerDate={pickerDate}
+          openPicker={openPicker}
           selectedOption={selectedOption}
           handleOptionChange={handleOptionChange}
           drumData={drumData}

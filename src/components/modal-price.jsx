@@ -3,21 +3,16 @@ import { useLocation } from 'react-router';
 
 import { priceModalSectors, tarifCardValues } from '../constants/Component/price-modal';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
-import { Icon } from './Icon';
+import { ObjectPriceDiscountAction } from './object-price-discount-action';
 import { ObjectTypes } from './object-types';
 import { Sector } from './sector';
 import { TarifCard } from './tarif-card';
 import { TarifInfo } from './tarif-info';
 
 export const ModalPrice = ({
-  checkPrice,
-  isCheckedPrice,
-  checkCard,
-  isChecked,
   dropdownTitle,
   onClick,
   buttonTitle,
@@ -26,6 +21,10 @@ export const ModalPrice = ({
   handleOptionChange,
   pickerDate,
   drumData,
+  type,
+  handleTypeChange,
+  priceDiscountAction,
+  handlePriceDiscountActionChange,
 }) => {
   const { pathname } = useLocation();
 
@@ -49,45 +48,17 @@ export const ModalPrice = ({
             marginBottom: px(20),
           }}
         >
-          <ObjectTypes checkCard={checkCard} isChecked={isChecked} />
+          <ObjectTypes type={type} handleTypeChange={handleTypeChange} />
         </div>
-
-        <div style={{ gap: px(10), marginBottom: px(20) }} className="flex">
-          {['Цена', 'Скидка', 'Акция'].map((element, index) => (
-            <div
-              key={element}
-              onClick={() => checkPrice(index)}
-              onKeyDown={() => checkPrice(index)}
-              className={` ${
-                isCheckedPrice?.[index] ? 'bg-[#212B35] text-[#0A84FE]' : 'text-[rgb(0,0,0,0.5)]'
-              } flex-column m-auto flex items-center justify-center border-[1px] border-solid border-[black]`}
-              style={{
-                width: px(90),
-                height: px(90),
-                borderRadius: px(17),
-                paddingTop: px(15),
-                paddingBottom: px(15),
-                gap: px(9.16),
-              }}
-            >
-              <div className="flex w-full items-center justify-center">
-                {isCheckedPrice?.[index] ? (
-                  <Icon
-                    type={TypesIcon.BLUEPRICE}
-                    width={px(24)}
-                    height={px(27)}
-                    viewBox="0 0 24 27"
-                  />
-                ) : (
-                  <Icon type={TypesIcon.PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
-                )}
-              </div>
-
-              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {element}
-              </p>
-            </div>
-          ))}
+        <div
+          style={{
+            marginBottom: px(20),
+          }}
+        >
+          <ObjectPriceDiscountAction
+            priceDiscountAction={priceDiscountAction}
+            handlePriceDiscountActionChange={handlePriceDiscountActionChange}
+          />
         </div>
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
 
