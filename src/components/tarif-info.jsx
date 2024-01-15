@@ -97,7 +97,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
       >
         {arrayTitles?.map(item => (
           <div key={item.key} className="flex">
-            <div className="flex items-center  justify-between ">
+            <div className="flex w-full  items-center justify-between ">
               <div
                 style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
                 className="font-normal"
