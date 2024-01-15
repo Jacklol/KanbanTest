@@ -33,9 +33,8 @@ export const FiltersFilterFishing = ({
   date,
   setDataPickerId,
   setImgUrl,
-  setSchemaUrl
+  setSchemaUrl,
 }) => {
-  console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 
@@ -100,8 +99,8 @@ export const FiltersFilterFishing = ({
             </p>
           </div>
           <p
-            className="font-normal text-[#0A84FE] "
-            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-normal text-[#0A84FE] "
+            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer' }}
             onClick={() => {
               setIsShowFilters(!isShowFilters);
               setIsShowAllFilters(0);

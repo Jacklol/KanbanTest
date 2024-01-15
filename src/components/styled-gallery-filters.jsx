@@ -17,7 +17,7 @@ import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 import { use } from 'react';
 
-export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide,setUrl }) => {
+export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide, setUrl }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -36,24 +36,21 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   const [zoom, setZoom] = useState(1);
   const eventObject = useSelector(galleryObjectSelector);
 
-
-  setUrl(filesSrc?.file)
-
-  console.log(filesSrc,'ci')
+  // setUrl(filesSrc?.file);
 
   // handle Change
   const handleImgChange = event => {
     if (event?.target?.files[0]) {
       if (event.target.files) {
-      const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+        const { files } = event.target;
+        // eslint-disable-next-line no-underscore-dangle
         for (let index_ = 0; index_ < files.length; index_++) {
           const file = files.item(index_);
 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = (event_) => {
+            reader.onload = event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
@@ -83,7 +80,7 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
       const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImg);
-//80-102
+      //80-102
       const id = eventObject[index]?.id;
       const type = 'GALLERY';
 
@@ -146,152 +143,151 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   }, []);
 
   return (
-    <div className="search" style={{ marginLeft:px(-15),paddingLeft:px(0),marginRight: px(-15),paddingRight:px(0) }}>
-
-        <div className="flex-column flex w-full items-center justify-center">
-
-            <div>
-
-          </div>
-          <div
-            style={{
-              width: '320px',
-              height: '304px',
-            }}
-            className="relative overflow-y-scroll bg-[#0A84FE4D]  "
-            key={index}
-          >
-            {!filesSrc && !eventObject[index]?.src || addSlide ? (
-              <div
-                style={{
-                  width: px(styledGallery.cropWidth),
-                  height: px(styledGallery.cropHeight),
-                  borderRadius: px(styledGallery.borderRadius),
-                }}
-                className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
-              >
-                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
-              </div>
-            ) : (
-              <div
-                style={{
-                  width: px(styledGallery.cropWidth),
-                  height: px(styledGallery.cropHeight),
-                  borderRadius: px(styledGallery.borderRadius),
-                }}
-                className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
-              >
-                <img
-                  src={eventObject[index]?.src}
-                  alt="cropp"
-                  style={{
-                    width: px(styledGallery.cropWidth),
-                    height: px(styledGallery.cropHeight),
-                    borderRadius: px(styledGallery.borderRadius),
-                  }}
-                />
-              </div>
-            )}
-
-            <Cropper
-              key={index}
-              imageRef={cropRef}
-              image={filesSrc?.url}
-              crop={crop}
-              zoom={zoom}
-              onCropChange={setCrop}
-              onCropComplete={handleCropComplete}
-              onZoomChange={setZoom}
-              cropShape={index === 0 ? 'round' : 'rect'}
-              style={{
-                cropAreaStyle: {
-                  boxShadow: 'none',
-                  background: '#ffffff80',
-                  border: 'none',
-                  borderRadius: numberPx(styledGallery.borderRadius),
-                },
-              }}
-              restrictPosition={false}
-              cropSize={{
-                width: numberPx(styledGallery.cropWidth),
-                height: numberPx(styledGallery.cropHeight),
-              }}
-              showGrid={false}
-            />
-          </div>
-        </div>
-        <div>
-          {/* <Pagination size={styledAttachment?.length} activIndex={index} /> */}
-          <div
-            className=" flex flex-row items-center justify-center"
-            style={{
-              padding: `${px(14)} ${px(15)} ${px(0)} ${px(15)}`,
-            }}
-          >
+    <div
+      className="search"
+      style={{ marginLeft: px(-15), paddingLeft: px(0), marginRight: px(-15), paddingRight: px(0) }}
+    >
+      <div className="flex-column flex w-full items-center justify-center">
+        <div></div>
+        <div
+          style={{
+            width: '320px',
+            height: '304px',
+          }}
+          className="relative overflow-y-scroll bg-[#0A84FE4D]  "
+          key={index}
+        >
+          {(!filesSrc && !eventObject[index]?.src) || addSlide ? (
             <div
               style={{
-                gap: px(10),
+                width: px(styledGallery.cropWidth),
+                height: px(styledGallery.cropHeight),
+                borderRadius: px(styledGallery.borderRadius),
               }}
-              className="flex items-center"
+              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
             >
-              <RoundedButton
-                onClick={(e) => {
-                  handleSave(e);
-                  setAddSlide(false);
-                }}
-                bgShadow
-                disabled={!filesSrc}
-              >
-                <Icon
-                  type={TypesIcon.CONFIRM}
-                  viewBox="0 0 19.59 24.806"
-                  width={px(19.59)}
-                  height={px(50)}
-                />
-              </RoundedButton>
-
-              <RoundedButton onClick={() => handleNavigate()} bgShadow>
-                <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-              </RoundedButton>
-              <label className="flex">
-                <RoundedButton onClick={() => {}} bgShadow>
-                  <Icon
-                    fill="#0A84FE"
-                    type={TypesIcon.GALLERY}
-                    viewBox="0 0 26.827 23.512"
-                    width={px(26.827)}
-                    height={px(23.512)}
-                  />
-                </RoundedButton>
-                <input
-                  className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputRef}
-                  id="upload-photo"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleImgChange}
-                />
-              </label>
-              <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
-                <Icon
-                  type={TypesIcon.FIRST}
-                  viewBox="0 0 8.734 22.859"
-                  width={px(8.734)}
-                  height={px(22.859)}
-                />
-              </RoundedButton>
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-                <Icon
-                  type={TypesIcon.SMALLBASKET}
-                  viewBox="0 0 20.5 25.231"
-                  width={px(20.5)}
-                  height={px(25.231)}
-                />
-              </RoundedButton>
+              <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
             </div>
+          ) : (
+            <div
+              style={{
+                width: px(styledGallery.cropWidth),
+                height: px(styledGallery.cropHeight),
+                borderRadius: px(styledGallery.borderRadius),
+              }}
+              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
+            >
+              <img
+                src={eventObject[index]?.src}
+                alt="cropp"
+                style={{
+                  width: px(styledGallery.cropWidth),
+                  height: px(styledGallery.cropHeight),
+                  borderRadius: px(styledGallery.borderRadius),
+                }}
+              />
+            </div>
+          )}
+
+          <Cropper
+            key={index}
+            imageRef={cropRef}
+            image={filesSrc?.url}
+            crop={crop}
+            zoom={zoom}
+            onCropChange={setCrop}
+            onCropComplete={handleCropComplete}
+            onZoomChange={setZoom}
+            cropShape={index === 0 ? 'round' : 'rect'}
+            style={{
+              cropAreaStyle: {
+                boxShadow: 'none',
+                background: '#ffffff80',
+                border: 'none',
+                borderRadius: numberPx(styledGallery.borderRadius),
+              },
+            }}
+            restrictPosition={false}
+            cropSize={{
+              width: numberPx(styledGallery.cropWidth),
+              height: numberPx(styledGallery.cropHeight),
+            }}
+            showGrid={false}
+          />
+        </div>
+      </div>
+      <div>
+        {/* <Pagination size={styledAttachment?.length} activIndex={index} /> */}
+        <div
+          className=" flex flex-row items-center justify-center"
+          style={{
+            padding: `${px(14)} ${px(15)} ${px(0)} ${px(15)}`,
+          }}
+        >
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex items-center"
+          >
+            <RoundedButton
+              onClick={e => {
+                handleSave(e);
+                setAddSlide(false);
+              }}
+              bgShadow
+              disabled={!filesSrc}
+            >
+              <Icon
+                type={TypesIcon.CONFIRM}
+                viewBox="0 0 19.59 24.806"
+                width={px(19.59)}
+                height={px(50)}
+              />
+            </RoundedButton>
+
+            <RoundedButton onClick={() => handleNavigate()} bgShadow>
+              <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
+            </RoundedButton>
+            <label className="flex">
+              <RoundedButton onClick={() => {}} bgShadow>
+                <Icon
+                  fill="#0A84FE"
+                  type={TypesIcon.GALLERY}
+                  viewBox="0 0 26.827 23.512"
+                  width={px(26.827)}
+                  height={px(23.512)}
+                />
+              </RoundedButton>
+              <input
+                className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
+                ref={inputRef}
+                id="upload-photo"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImgChange}
+              />
+            </label>
+            <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
+              <Icon
+                type={TypesIcon.FIRST}
+                viewBox="0 0 8.734 22.859"
+                width={px(8.734)}
+                height={px(22.859)}
+              />
+            </RoundedButton>
+            <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+              <Icon
+                type={TypesIcon.SMALLBASKET}
+                viewBox="0 0 20.5 25.231"
+                width={px(20.5)}
+                height={px(25.231)}
+              />
+            </RoundedButton>
           </div>
         </div>
+      </div>
     </div>
   );
 };

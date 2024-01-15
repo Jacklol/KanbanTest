@@ -23,6 +23,7 @@ export const FishingMenu = ({
   setSchemaUrl,
   setImgUrl,
   setLocationsNameId,
+  similarSector,
 }) => {
   const [showFilters, setShowFilters] = useState(false);
   return (
@@ -62,6 +63,7 @@ export const FishingMenu = ({
               setImgUrl={setImgUrl}
               setSchemaUrl={setSchemaUrl}
               formData={formData}
+              similarSector={similarSector}
             />
           )}
         </div>

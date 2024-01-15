@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
+
 import { getData } from '../constants/Component';
-import { numberPx, px } from '../constants/Px';
-import Button from './button';
-import DraggableModal from './draggable-modal';
-import { StateContext } from './state-provider';
 import { saveEmptyFile } from '../constants/Function';
+import { numberPx, px } from '../constants/Px';
+import { Button } from './button';
+import { DraggableModal } from './draggable-modal';
+import { StateContext } from './state-provider';
 
 export const DatePicker = ({
   show,
@@ -94,51 +95,49 @@ export const DatePicker = ({
           value={pickerValue}
           onChange={setPickerValue}
         >
-          {Object.keys(modifierData).map((name, index) => {
-            return (
-              <Picker.Column
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems:
-                    singleItem || index === 1 ? 'center' : index === 0 ? 'start' : index === 2,
-                }}
-                key={name}
-                name={name}
-              >
-                {modifierData?.[name].map(option => (
-                  <Picker.Item
-                    key={option}
-                    value={option}
-                    style={{
-                      justifyContent: isDate && index === 0 ? 'flex-start' : 'flex-end',
-                      fontSize: px(32),
-                      lineHeight: px(20),
-                      height: px(43),
-                      width: isDate && index === 0 && px(140.08),
-                    }}
-                  >
-                    {({ selected }) => (
-                      <div
-                        style={{
-                          color: '#000000',
-                          fontSize: px(32),
-                          lineHeight: px(20),
-                          height: px(43),
-                          display: 'flex',
-                          alignItems: 'center',
-                          textAlign: isDate && index === 0 && 'left',
-                          opacity: selected ? '1' : '0.2',
-                        }}
-                      >
-                        {option}
-                      </div>
-                    )}
-                  </Picker.Item>
-                ))}
-              </Picker.Column>
-            );
-          })}
+          {Object.keys(modifierData).map((name, index) => (
+            <Picker.Column
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems:
+                  singleItem || index === 1 ? 'center' : index === 0 ? 'start' : index === 2,
+              }}
+              key={name}
+              name={name}
+            >
+              {modifierData?.[name].map(option => (
+                <Picker.Item
+                  key={option}
+                  value={option}
+                  style={{
+                    justifyContent: isDate && index === 0 ? 'flex-start' : 'flex-end',
+                    fontSize: px(32),
+                    lineHeight: px(20),
+                    height: px(43),
+                    width: isDate && index === 0 && px(140.08),
+                  }}
+                >
+                  {({ selected }) => (
+                    <div
+                      style={{
+                        color: '#000000',
+                        fontSize: px(32),
+                        lineHeight: px(20),
+                        height: px(43),
+                        display: 'flex',
+                        alignItems: 'center',
+                        textAlign: isDate && index === 0 && 'left',
+                        opacity: selected ? '1' : '0.2',
+                      }}
+                    >
+                      {option}
+                    </div>
+                  )}
+                </Picker.Item>
+              ))}
+            </Picker.Column>
+          ))}
         </Picker>
         {isDocumentType && (
           <div
@@ -194,17 +193,17 @@ export const DatePicker = ({
               >
                 {index === id
                   ? `${
-                      +pickerValue?.day < 10 ? '0' + pickerValue?.day : pickerValue?.day
-                    } ${pickerValue?.month?.substring(0, 3)?.toLowerCase()} ${pickerValue?.year}`
+                      +pickerValue?.day < 10 ? `0${pickerValue?.day}` : pickerValue?.day
+                    } ${pickerValue?.month?.slice(0, 3)?.toLowerCase()} ${pickerValue?.year}`
                   : index === 0
                     ? `${
-                        +date?.start?.day < 10 ? '0' + date?.start?.day : date?.start?.day
-                      } ${date?.start?.month?.substring(0, 3)?.toLowerCase()} ${date?.start?.year}`
+                        +date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day
+                      } ${date?.start?.month?.slice(0, 3)?.toLowerCase()} ${date?.start?.year}`
                     : `${
                         +date?.end?.day < 10
-                          ? date?.end?.day && '0' + date?.end?.day
+                          ? date?.end?.day && `0${date?.end?.day}`
                           : date?.end?.day
-                      } ${date?.end?.month?.substring(0, 3)?.toLowerCase()} ${date?.end?.year}`}
+                      } ${date?.end?.month?.slice(0, 3)?.toLowerCase()} ${date?.end?.year}`}
               </div>
             ))}
           </div>

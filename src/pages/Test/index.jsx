@@ -22,6 +22,8 @@ import { location } from '../../reducers/location/index';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const Test = () => {
+  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
+
   const [dataPickerFilters, setDataPickerFilters] = useState({
     freeZone: '0',
     capacity: '0',
@@ -29,14 +31,19 @@ export const Test = () => {
     hotel: '0',
     capacityObject: '0',
     bedObject: '0',
-    propagateIntervalStarts: '1',
-    propagateIntervalEnds: '100',
+    sectorShoreSide: '',
+    sectorShoreNumber: '',
+    sectorShoreLetter: '',
+    intervalStartingFromNumber: '1',
+    intervalEndsFromNumber: '100',
+    similarSector: '0',
   });
   useEffect(() => {
     console.log('dataPickerFilters', dataPickerFilters);
   }, [dataPickerFilters]);
   const [isShow, setIsShow] = useState(false);
   const [phone, setPhone] = useState('+75297776655');
+  const [schemaUrl, setSchemaUrl] = useState('');
 
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
     1: [],
@@ -140,7 +147,11 @@ export const Test = () => {
   ];
 
   const [modalType, setModalType] = useState('fish');
-
+  const modal = type => {
+    setIsShow(true);
+    setModalType(type);
+  };
+  const similarSector = ['12', 'Л12M', 'П1S'];
   return (
     <div className="global-container">
       <main>
@@ -162,6 +173,9 @@ export const Test = () => {
             objectDropdownList={objectDropdownList}
             date={dataPickerFilters}
             setDate={setDataPickerFilters}
+            setLocationsNameId={setLocationsNameId}
+            setSchemaUrl={setSchemaUrl}
+            similarSector={similarSector}
           />
         </DraggableModal>
       </main>

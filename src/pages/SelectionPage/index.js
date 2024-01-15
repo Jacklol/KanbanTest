@@ -95,8 +95,6 @@ export const SelectionPage = () => {
   ];
 
   const onchangeValue = value => {
-    console.log(value, 'value222');
-
     if (pickerId === 0) {
       setPickerDate({
         ...pickerDate,

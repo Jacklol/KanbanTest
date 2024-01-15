@@ -31,9 +31,8 @@ export const FiltersFilterService = ({
   setShow,
   date,
   setDataPickerId,
+  sectorValue,
 }) => {
-  console.log('filterObjectServiceData:', filterObjectService);
-
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);
@@ -106,8 +105,15 @@ export const FiltersFilterService = ({
         <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
           Номер
         </p>
-        <p className="text-[#0A84FE]" style={{ fontSize: px(20), lineHeight: px(26) }}>
-          26
+        <p
+          onClick={() => {
+            setDataPickerId(8);
+            setShow(true);
+          }}
+          className="text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
+        >
+          {sectorValue}
         </p>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>

@@ -47,7 +47,7 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    appealsPage.map((elem) => {
+    appealsPage.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.title);
     });
     setIsOpen(false);
@@ -60,12 +60,12 @@ export const TransferPage = () => {
     setIsOpen(!isOpen);
   }
 
-  const openPicker = (value) => {
+  const openPicker = value => {
     setId(value);
     setShow(true);
   };
 
-  const changeHandler = (e) => {
+  const changeHandler = e => {
     setValue(e.target.value);
   };
 
@@ -76,11 +76,9 @@ export const TransferPage = () => {
   };
 
   const handleConfirm = value => {
-    dispatch(getProfileById({id: value}));
+    dispatch(getProfileById({ id: value }));
     setConfirm(true);
   };
-
-  console.log(profile);
 
   /* useEffect(() => {
     if (!profile?.id) {
@@ -90,14 +88,14 @@ export const TransferPage = () => {
 
   return (
     <Main
-      title='Перевод кабинета'
+      title="Перевод кабинета"
       light
       lineHeight={32}
-      titleClassName='pt-[7px] pr-[30px] pb-[4px]'
+      titleClassName="pt-[7px] pr-[30px] pb-[4px]"
     >
       <DatePicker
         singleItem={id === 1}
-        title='Календарь'
+        title="Календарь"
         setShow={setShow}
         show={show}
         isDate={id === 2}
@@ -118,10 +116,10 @@ export const TransferPage = () => {
         }
         setPickerValue={id === 1 ? setTime : setStartDate}
         pickerValue={id === 1 ? time : startDate}
-        buttonTitle='Применить'
+        buttonTitle="Применить"
       />
       <p
-        className='font-normal'
+        className="font-normal"
         style={{
           width: px(290),
           fontSize: px(15),
@@ -138,7 +136,7 @@ export const TransferPage = () => {
         }}
       >
         <div
-          className='flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
+          className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
           onClick={mainSelect}
           style={{
             width: px(290),
@@ -148,7 +146,7 @@ export const TransferPage = () => {
           }}
         >
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -157,17 +155,17 @@ export const TransferPage = () => {
             {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Выбрать кабинет'}
           </p>
           {!isOpen && (
-            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
           )}
         </div>
       </div>
       {isOpen &&
         appealsPage?.map(
-          (item) =>
+          item =>
             item?.id !== 1 && (
               <div>
                 <div
-                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
+                  className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
                   onClick={() => select(item?.id)}
                   style={{
                     height: px(70),
@@ -180,7 +178,7 @@ export const TransferPage = () => {
                       fontSize: px(20),
                       lineHeight: px(26),
                     }}
-                    className='font-normal'
+                    className="font-normal"
                   >
                     {item.title}
                   </p>
@@ -191,18 +189,18 @@ export const TransferPage = () => {
 
       {selectedOption && !isOpen && (
         <div
-          className='mt-[17px]'
+          className="mt-[17px]"
           style={{
             width: px(290),
           }}
         >
-          <div className='flex items-center mb-[10px]'>
-            <div className='mr-[51px]'>
-              <p className='text-[20px] leading-[26px] text-[black] font-normal'>Перевод</p>
-              <p className='text-[15px] leading-[20px] text-[black] font-normal'>Указать период</p>
+          <div className="mb-[10px] flex items-center">
+            <div className="mr-[51px]">
+              <p className="text-[20px] font-normal leading-[26px] text-[black]">Перевод</p>
+              <p className="text-[15px] font-normal leading-[20px] text-[black]">Указать период</p>
             </div>
-            <div className='mr-[36px]'>
-              <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
+            <div className="mr-[36px]">
+              <Checkbox onChange={e => setIsChecked(e.target.checked)} checked={isChecked} />
             </div>
             <div>
               <Switch toggle={toggle} setToggle={setToggle} />
@@ -211,14 +209,14 @@ export const TransferPage = () => {
 
           {isChecked && (
             <div>
-              <div className='mb-[20px]'>
-                <div className='flex flex-col'>
+              <div className="mb-[20px]">
+                <div className="flex flex-col">
                   <p
                     style={{
                       fontSize: px(15),
                       lineHeight: px(20),
                     }}
-                    className='opacity-50  font-normal'
+                    className="font-normal  opacity-50"
                   >
                     {transferTheAccountPageTimeData?.title}
                   </p>
@@ -227,9 +225,9 @@ export const TransferPage = () => {
                     style={{
                       gap: px(10),
                     }}
-                    className='flex flex-row'
+                    className="flex flex-row"
                   >
-                    {transferTheAccountPageTimeData?.data?.map((el) => (
+                    {transferTheAccountPageTimeData?.data?.map(el => (
                       <div key={el?.id}>
                         <p
                           style={{
@@ -237,7 +235,7 @@ export const TransferPage = () => {
                             lineHeight: px(20),
                             paddingBottom: px(20),
                           }}
-                          className='font-normal  opacity-50'
+                          className="font-normal  opacity-50"
                         >
                           {el?.subTitle}
                         </p>
@@ -246,7 +244,7 @@ export const TransferPage = () => {
                             fontSize: px(20),
                             lineHeight: px(26),
                           }}
-                          className='text-black font-normal'
+                          className="font-normal text-black"
                           onClick={() => {
                             openPicker(el?.id);
                           }}
@@ -260,7 +258,7 @@ export const TransferPage = () => {
                               }.${String(startDate?.year).slice(2, 4)}`}
                         </p>
                         <hr
-                          className='text-black opacity-30'
+                          className="text-black opacity-30"
                           style={{
                             marginTop: px(5),
                           }}
@@ -273,23 +271,23 @@ export const TransferPage = () => {
 
               {toggle && (
                 <div>
-                  <p className='text-[32px] leading-[43px] text-[black]'>Переход</p>
-                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                  <p className="text-[32px] leading-[43px] text-[black]">Переход</p>
+                  <p className="mb-[20px] text-[15px] font-normal leading-[20px] text-[black]">
                     Введите номер ID кабинета нового управляющего. После подтверждения будет
                     произведен переход Кабинета в установленное вами время. Все права и условия на
                     управление перейдут новому владельцу
                   </p>
                   <div
-                    className='flex flex-row'
+                    className="flex flex-row"
                     style={{
                       paddingBottom: px(20),
                       gap: px(10),
                     }}
                   >
                     <img
-                      className='rounded-[50%]'
+                      className="rounded-[50%]"
                       src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
-                      alt='user'
+                      alt="user"
                       style={{
                         height: px(60),
                         width: px(60),
@@ -297,7 +295,7 @@ export const TransferPage = () => {
                     />
                     <div>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
@@ -306,7 +304,7 @@ export const TransferPage = () => {
                         {profile?.name}
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
@@ -315,7 +313,7 @@ export const TransferPage = () => {
                         ID: {profile?.id}
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
@@ -325,19 +323,19 @@ export const TransferPage = () => {
                       </p>
                     </div>
                   </div>
-                  <p className='text-[20px] leading-[26px] text-[black] font-normal'>
+                  <p className="text-[20px] font-normal leading-[26px] text-[black]">
                     Новый управляющий
                   </p>
-                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                  <p className="mb-[20px] text-[15px] font-normal leading-[20px] text-[black]">
                     Кабинет нового управляющего должен быть заполнен, активен и подтвержден
                     модератором сайта
                   </p>
-                  <div className='mb-[10px]'>
+                  <div className="mb-[10px]">
                     <StyledInput
                       number
-                      onChange={(e) => changeHandler(e)}
+                      onChange={e => changeHandler(e)}
                       value={value}
-                      placeholder='Введите ID кабинета ...'
+                      placeholder="Введите ID кабинета ..."
                       textOpacity={50}
                       placeholderOpacity={50}
                       isSettingsProfilePage
@@ -346,7 +344,7 @@ export const TransferPage = () => {
                   <Button
                     height={60}
                     borderRadius={0}
-                    className='w-full'
+                    className="w-full"
                     onClick={() => handleConfirm(value)}
                   >
                     Отправить на заверение
@@ -366,24 +364,24 @@ export const TransferPage = () => {
           buttonRightText={'Да'}
         >
           <div
-            className='font-[400] self-center'
+            className="self-center font-[400]"
             style={{
               padding: `${px(21)} ${px(19)} ${px(19)} ${px(20)}`,
             }}
           >
-            <p className='text-center mb-[10px] text-[20px] leading-[26px] font-normal'>
+            <p className="mb-[10px] text-center text-[20px] font-normal leading-[26px]">
               Подтверждение
             </p>
             <div
-              className='flex flex-row'
+              className="flex flex-row"
               style={{
                 gap: px(10),
               }}
             >
               <img
-                className='rounded-[50%]'
+                className="rounded-[50%]"
                 src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
-                alt='user'
+                alt="user"
                 style={{
                   height: px(60),
                   width: px(60),
@@ -391,7 +389,7 @@ export const TransferPage = () => {
               />
               <div>
                 <p
-                  className='font-normal'
+                  className="font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
@@ -400,7 +398,7 @@ export const TransferPage = () => {
                   {profileById?.name}
                 </p>
                 <p
-                  className='font-normal'
+                  className="font-normal"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),

@@ -31,6 +31,7 @@ export const FiltersFilterRest = ({
   setShow,
   date,
   setDataPickerId,
+  sectorValue,
 }) => {
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
@@ -40,7 +41,6 @@ export const FiltersFilterRest = ({
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
-  console.log('filterObjectRestData:', filterObjectRestData);
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
@@ -107,8 +107,15 @@ export const FiltersFilterRest = ({
         <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
           Номер
         </p>
-        <p className="text-[#0A84FE]" style={{ fontSize: px(20), lineHeight: px(26) }}>
-          26
+        <p
+          onClick={() => {
+            setDataPickerId(8);
+            setShow(true);
+          }}
+          className="text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
+        >
+          {sectorValue}
         </p>
       </div>
 
