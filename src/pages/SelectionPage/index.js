@@ -730,9 +730,6 @@ export const SelectionPage = () => {
 
   // eslint-disable-next-line sonarjs/cognitive-complexity
   const onchangeValue = value => {
-    console.log(value, 'value222');
-
-    // eslint-disable-next-line unicorn/prefer-switch
     if (pickerId === 0) {
       setPickerDate({
         ...pickerDate,

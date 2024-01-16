@@ -1,4 +1,4 @@
+export { CLEAR_AUTH, clearAuth } from './clear-auth';
+export { CLEAR_BIOMETRIC, clearBiometric } from './clear-biometric';
+export { CLEAR_CODE, clearCode } from './clear-code';
 export * from './thunks';
-export { clearAuth, CLEAR_AUTH } from './clear-auth';
-export { clearBiometric , CLEAR_BIOMETRIC } from './clear-biometric';
-export { clearCode , CLEAR_CODE } from './clear-code';
