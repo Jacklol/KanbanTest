@@ -1,13 +1,10 @@
-
-export { emailStart, EMAIL_START } from './email-start';
-export { emailEnd, EMAIL_END } from './email-end';
-export { getProfile, GET_PROFILE } from './get-profile';
-export { getProfileById, GET_PROFILE_BY_ID } from './get-profile-by-id';
-export { deleteProfile, DELETE_PROFILE } from './delete-profile';
-export { updateProfile, UPDATE_PROFILE } from './update-profile';
-export { profileSocials, PROFILE_SOCIALS } from './profile-socials';
-export { profilePassport, PROFILE_PASSPORT } from './profile-passport';
-export { profileAvatar, PROFILE_AVATAR } from './profile-avatar';
-
-
-
+export { DELETE_BIOMETRIC, deleteBiometric } from './delete-biometric';
+export { DELETE_PROFILE, deleteProfile } from './delete-profile';
+export { EMAIL_END, emailEnd } from './email-end';
+export { EMAIL_START, emailStart } from './email-start';
+export { GET_PROFILE, getProfile } from './get-profile';
+export { GET_PROFILE_BY_ID, getProfileById } from './get-profile-by-id';
+export { PROFILE_AVATAR, profileAvatar } from './profile-avatar';
+export { PROFILE_PASSPORT, profilePassport } from './profile-passport';
+export { PROFILE_SOCIALS, profileSocials } from './profile-socials';
+export { UPDATE_PROFILE, updateProfile } from './update-profile';
