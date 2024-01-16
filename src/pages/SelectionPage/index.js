@@ -5,6 +5,7 @@ import { getSectors } from '../../actions/sector/thunks';
 import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { selectionsDate } from '../../constants/Component';
 import {
   interestData,
   period,
@@ -18,8 +19,16 @@ import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
 
+const startPeriod = `Начало периода`;
+const endPeriod = `Конец периода`;
+const cost = `Стоимость аренды`;
+
 export const SelectionPage = () => {
   const dispatch = useDispatch();
+  const date = new Date();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
   // it is data for SectorModal
   const sectors = useSelector(sectorsSelector);
   // modalId = 0
@@ -41,21 +50,21 @@ export const SelectionPage = () => {
     fishingActionTimeStart: '07:00',
     fishingActionTimeEnd: '09:00',
 
-    fishingDiscountPeriodStartFirstNumber: '',
-    fishingDiscountPeriodStartSecondNumber: '',
-    fishingDiscountPeriodStartThirdNumber: '',
+    fishingDiscountPeriodStartFirstNumber: `${currentDay}`,
+    fishingDiscountPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    fishingDiscountPeriodStartThirdNumber: `${currentYear}`,
 
-    fishingDiscountPeriodEndFirstNumber: '',
-    fishingDiscountPeriodEndSecondNumber: '',
-    fishingDiscountPeriodEndThirdNumber: '',
+    fishingDiscountPeriodEndFirstNumber: `${currentDay}`,
+    fishingDiscountPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
+    fishingDiscountPeriodEndThirdNumber: `${currentYear}`,
 
-    fishingActionPeriodStartFirstNumber: '1',
-    fishingActionPeriodStartSecondNumber: '0',
-    fishingActionPeriodStartThirdNumber: '0',
+    fishingActionPeriodStartFirstNumber: `${currentDay}`,
+    fishingActionPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    fishingActionPeriodStartThirdNumber: `${currentYear}`,
 
-    fishingActionPeriodEndFirstNumber: '1',
-    fishingActionPeriodEndSecondNumber: '0',
-    fishingActionPeriodEndThirdNumber: '0',
+    fishingActionPeriodEndFirstNumber: `${currentDay}`,
+    fishingActionPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
+    fishingActionPeriodEndThirdNumber: `${currentYear}`,
 
     restPriceTimeStart: '07:00',
     restPriceTimeEnd: '09:00',
@@ -64,21 +73,21 @@ export const SelectionPage = () => {
     restActionTimeStart: '07:00',
     restActionTimeEnd: '09:00',
 
-    restDiscountPeriodStartFirstNumber: '',
-    restDiscountPeriodStartSecondNumber: '',
-    restDiscountPeriodStartThirdNumber: '',
+    restDiscountPeriodStartFirstNumber: `${currentDay}`,
+    restDiscountPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    restDiscountPeriodStartThirdNumber: `${currentYear}`,
 
-    restDiscountPeriodEndFirstNumber: '',
-    restDiscountPeriodEndSecondNumber: '',
-    restDiscountPeriodEndThirdNumber: '',
+    restDiscountPeriodEndFirstNumber: `${currentDay}`,
+    restDiscountPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
+    restDiscountPeriodEndThirdNumber: `${currentYear}`,
 
-    restActionPeriodStartFirstNumber: '',
-    restActionPeriodStartSecondNumber: '',
-    restActionPeriodStartThirdNumber: '',
+    restActionPeriodStartFirstNumber: `${currentDay}`,
+    restActionPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    restActionPeriodStartThirdNumber: `${currentYear}`,
 
-    restActionPeriodEndFirstNumber: '',
-    restActionPeriodEndSecondNumber: '',
-    restActionPeriodEndThirdNumber: '',
+    restActionPeriodEndFirstNumber: `${currentDay}`,
+    restActionPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
+    restActionPeriodEndThirdNumber: `${currentYear}`,
 
     servicesPriceTimeStart: '07:00',
     servicesPriceTimeEnd: '09:00',
@@ -87,21 +96,21 @@ export const SelectionPage = () => {
     servicesActionTimeStart: '07:00',
     servicesActionTimeEnd: '09:00',
 
-    servicesDiscountPeriodStartFirstNumber: '',
-    servicesDiscountPeriodStartSecondNumber: '',
-    servicesDiscountPeriodStartThirdNumber: '',
+    servicesDiscountPeriodStartFirstNumber: `${currentDay}`,
+    servicesDiscountPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    servicesDiscountPeriodStartThirdNumber: `${currentYear}`,
 
-    servicesDiscountPeriodEndFirstNumber: '',
-    servicesDiscountPeriodEndSecondNumber: '',
-    servicesDiscountPeriodEndThirdNumber: '',
+    servicesDiscountPeriodEndFirstNumber: `${currentDay}`,
+    servicesDiscountPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
+    servicesDiscountPeriodEndThirdNumber: `${currentYear}`,
 
-    servicesActionPeriodStartFirstNumber: '',
-    servicesActionPeriodStartSecondNumber: '',
-    servicesActionPeriodStartThirdNumber: '',
+    servicesActionPeriodStartFirstNumber: `${currentDay}`,
+    servicesActionPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
+    servicesActionPeriodStartThirdNumber: `${currentYear}`,
 
-    servicesActionPeriodEndFirstNumber: '',
-    servicesActionPeriodEndSecondNumber: '',
-    servicesActionPeriodEndThirdNumber: '',
+    servicesActionPeriodEndFirstNumber: `${currentDay}`,
+    servicesActionPeriodEndSecondNumber:  selectionsDate?.month[currentMonth],
+    servicesActionPeriodEndThirdNumber: `${currentYear}`,
     //    три параметра для цены
     freeFirstNumber: '1',
     freeSecondNumber: '0',
@@ -158,13 +167,13 @@ export const SelectionPage = () => {
   const drumData = [
     {
       pickerId: 0,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['timeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
     {
       pickerId: 1,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['timeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
@@ -243,7 +252,7 @@ export const SelectionPage = () => {
     },
     {
       pickerId: 9,
-      title: 'Стоимость аренды',
+      title: cost,
       data: createObjectDram(
         ['ashoreCostFirstNumber', 'ashoreCostSecondNumber', 'ashoreCostThirdNumber'],
         priceData?.freeFirstNumber,
@@ -357,112 +366,112 @@ export const SelectionPage = () => {
     },
     {
       pickerId: 21,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['fishingDiscountTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 22,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['fishingDiscountTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 23,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['fishingActionTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 24,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['fishingActionTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 25,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['restPriceTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 26,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['restPriceTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 27,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['restDiscountTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 28,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['restDiscountTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 29,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['restActionTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 30,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['restActionTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 31,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['servicesPriceTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 32,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['servicesPriceTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 33,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['servicesDiscountTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 34,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['servicesDiscountTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 35,
-      title: 'Начало периода',
+      title: startPeriod,
       data: createObjectDram(['servicesActionTimeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
     },
     {
       pickerId: 36,
-      title: 'Конец периода',
+      title: endPeriod,
       data: createObjectDram(['servicesActionTimeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
       key: '',
@@ -661,9 +670,11 @@ export const SelectionPage = () => {
     },
   ];
 
+  // eslint-disable-next-line sonarjs/cognitive-complexity
   const onchangeValue = value => {
     console.log(value, 'value222');
 
+    // eslint-disable-next-line unicorn/prefer-switch
     if (pickerId === 0) {
       setPickerDate({
         ...pickerDate,

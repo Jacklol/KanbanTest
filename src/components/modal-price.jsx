@@ -9,6 +9,7 @@ import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
 import { ObjectPriceDiscountAction } from './object-price-discount-action';
 import { ObjectTypes } from './object-types';
+import { Period } from './period';
 import { Sector } from './sector';
 import { TarifCard } from './tarif-card';
 import { TarifInfo } from './tarif-info';
@@ -88,6 +89,7 @@ export const ModalPrice = ({
             />
           ))}
         </div>
+
         <div
           style={{
             gap: px(10),
@@ -151,82 +153,14 @@ export const ModalPrice = ({
               Указать время работы
             </p>
           </div>
-          <div
-            style={{
-              gap: px(36),
-            }}
-            className="flex "
-          >
-            <div style={{ gap: px(13) }} className="flex flex-col ">
-              <div>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Начало периода
-                </p>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Время
-                </p>
-              </div>
-              <div>
-                <div
-                  onClick={() => {
-                    openPicker(0);
-                  }}
-                  onKeyDown={() => {
-                    openPicker(0);
-                  }}
-                  style={{ fontSize: px(20), lineHeight: px(26) }}
-                >
-                  {pickerDate?.timeStart}
-                </div>
-                <hr
-                  className="text-black opacity-30"
-                  style={{
-                    marginTop: px(4),
-                    width: px(50),
-                  }}
-                />
-              </div>
-            </div>
-            <div style={{ gap: px(13) }} className="flex flex-col ">
-              <div>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Конец периода
-                </p>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Время
-                </p>
-              </div>
-              <div
-                onClick={() => {
-                  openPicker(1);
-                }}
-                onKeyDown={() => {
-                  openPicker(1);
-                }}
-              >
-                <p style={{ fontSize: px(20), lineHeight: px(26) }}>{pickerDate?.timeEnd}</p>
-                <hr
-                  className="text-black opacity-30"
-                  style={{
-                    marginTop: px(4),
-                    width: px(50),
-                  }}
-                />
-              </div>
-            </div>
-          </div>
+          <Period
+            onlyTime
+            openPicker={openPicker}
+            pickerDate={pickerDate}
+            type={type}
+            paddingBottom={13}
+            priceDiscountAction={priceDiscountAction}
+          />
         </div>
         <div
           style={{

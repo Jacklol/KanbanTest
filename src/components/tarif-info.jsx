@@ -12,10 +12,6 @@ export const TarifInfo = ({
   type,
   activeIds,
 }) => {
-  console.log('type', type);
-  console.log('priceDiscountAction', priceDiscountAction);
-  console.log('test', type === 'fishing' && priceDiscountAction === 'price');
-  console.log('activeIds', activeIds);
   const [checkboxes, setCheckboxes] = useState({
     free: false,
     noLimit: false,
