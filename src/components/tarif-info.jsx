@@ -3,7 +3,19 @@ import React, { useState } from 'react';
 import { sumThreeStrings } from '../constants/Function';
 import { px } from '../constants/Px';
 
-export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
+export const TarifInfo = ({
+  openPicker,
+  header,
+  pickerDate,
+  drumData,
+  priceDiscountAction,
+  type,
+  activeIds,
+}) => {
+  console.log('type', type);
+  console.log('priceDiscountAction', priceDiscountAction);
+  console.log('test', type === 'fishing' && priceDiscountAction === 'price');
+  console.log('activeIds', activeIds);
   const [checkboxes, setCheckboxes] = useState({
     free: false,
     noLimit: false,
@@ -18,6 +30,17 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
     }));
   };
   const arrayTitles = [
+    {
+      id: drumData?.[13]?.pickerId,
+      title: drumData?.[13]?.title,
+      stringNumber: sumThreeStrings(
+        pickerDate?.rentPriceFirstNumber,
+        pickerDate?.rentPriceSecondNumber,
+        pickerDate?.rentPriceThirdNumber,
+      ),
+
+      key: drumData?.[13]?.key,
+    },
     {
       id: drumData?.[2]?.pickerId,
       title: drumData?.[2]?.title,
@@ -66,6 +89,26 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
       key: drumData?.[6]?.key,
     },
     {
+      id: drumData?.[14]?.pickerId,
+      title: drumData?.[14]?.title,
+      stringNumber: sumThreeStrings(
+        pickerDate?.depositFirstNumber,
+        pickerDate?.depositSecondNumber,
+        pickerDate?.depositThirdNumber,
+      ),
+      key: drumData?.[14]?.key,
+    },
+    {
+      id: drumData?.[15]?.pickerId,
+      title: drumData?.[15]?.title,
+      stringNumber: sumThreeStrings(
+        pickerDate?.damageFirstNumber,
+        pickerDate?.damageSecondNumber,
+        pickerDate?.damageThirdNumber,
+      ),
+      key: drumData?.[15]?.key,
+    },
+    {
       id: drumData?.[7]?.pickerId,
       title: drumData?.[7]?.title,
       stringNumber: sumThreeStrings(
@@ -75,8 +118,31 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
       ),
       key: drumData?.[7]?.key,
     },
-  ];
-
+    {
+      id: drumData?.[16]?.pickerId,
+      title: drumData?.[16]?.title,
+      stringNumber: `${pickerDate?.discountFree}`,
+      key: drumData?.[16]?.key,
+    },
+    {
+      id: drumData?.[17]?.pickerId,
+      title: drumData?.[17]?.title,
+      stringNumber: `${pickerDate?.discountNoLimit}`,
+      key: drumData?.[17]?.key,
+    },
+    {
+      id: drumData?.[18]?.pickerId,
+      title: drumData?.[18]?.title,
+      stringNumber: `${pickerDate?.discountLimit}`,
+      key: drumData?.[18]?.key,
+    },
+    {
+      id: drumData?.[19]?.pickerId,
+      title: drumData?.[19]?.title,
+      stringNumber: `${pickerDate?.discountAssistant}`,
+      key: drumData?.[19]?.key,
+    },
+  ].filter(item => activeIds?.includes(item?.id));
   const arrayOnShore = [
     {
       id: drumData?.[9]?.pickerId,
@@ -104,7 +170,13 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
       ),
       key: drumData?.[11]?.key,
     },
-  ];
+    {
+      id: drumData?.[20]?.pickerId,
+      title: drumData?.[20]?.title,
+      stringNumber: `${pickerDate?.discountAshore}`,
+      key: drumData?.[20]?.key,
+    },
+  ].filter(item => activeIds?.includes(item?.id));
 
   return (
     <div>
@@ -125,7 +197,7 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
         className="flex  flex-col justify-center"
       >
         {arrayTitles?.map(item => (
-          <div key={item.key} className="flex">
+          <div key={item.id} className="flex">
             <div className="flex w-full  items-center justify-between ">
               <div
                 style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
@@ -216,115 +288,125 @@ export const TarifInfo = ({ openPicker, header, pickerDate, drumData }) => {
           </div>
         </div>
       </div>
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-          paddingTop: px(40),
-          paddingBottom: px(17),
-        }}
-        className="font-normal"
-      >
-        Объект на берегу. Наценка
-      </p>
-      <div
-        style={{
-          gap: px(14),
-        }}
-        className="flex  flex-col justify-center"
-      >
-        {arrayOnShore?.map(item => (
-          <div key={item.key} className="flex">
-            <div className="flex w-full  items-center justify-between ">
-              <div
-                style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
-                className="font-normal"
-              >
-                {item.title}
-              </div>
-              <div
-                style={{
-                  width: px(item?.key && 121),
-                }}
-                className={`flex items-center ${item?.key && 'justify-between'} `}
-              >
-                {item?.key && (
-                  <div
-                    value={checkboxes?.[item?.key]}
-                    onClick={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
-                    onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
-                    className={` cursor-pointer ${
-                      checkboxes?.[item?.key]
-                        ? 'bg-[#0a84fe]'
-                        : 'border-[1px] border-solid border-[#000] bg-white'
-                    }`}
-                    style={{
-                      width: px(17),
-                      height: px(17),
-                    }}
-                  />
-                )}
-                <div
-                  onClick={() => {
-                    openPicker(item?.id);
-                  }}
-                  onKeyDown={() => {
-                    openPicker(item?.id);
-                  }}
-                  style={{ fontSize: px(20), lineHeight: px(26) }}
-                  className="font-normal"
-                >
-                  {item.stringNumber}
+      {type === 'fishing' &&
+        (priceDiscountAction === 'price' || priceDiscountAction === 'discount') && (
+          <>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                paddingTop: px(40),
+                paddingBottom: px(17),
+              }}
+              className="font-normal"
+            >
+              {priceDiscountAction === 'price'
+                ? 'Объект на берегу. Наценка'
+                : 'Скидка на Объект на берегу'}
+            </p>
+            <div
+              style={{
+                gap: px(14),
+              }}
+              className="flex  flex-col justify-center"
+            >
+              {arrayOnShore?.map(item => (
+                <div key={item.key} className="flex">
+                  <div className="flex w-full  items-center justify-between ">
+                    <div
+                      style={{ width: px(item?.key && 169), fontSize: px(15), lineHeight: px(20) }}
+                      className="font-normal"
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      style={{
+                        width: px(item?.key && 121),
+                      }}
+                      className={`flex items-center ${item?.key && 'justify-between'} `}
+                    >
+                      {item?.key && (
+                        <div
+                          value={checkboxes?.[item?.key]}
+                          onClick={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                          onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])}
+                          className={` cursor-pointer ${
+                            checkboxes?.[item?.key]
+                              ? 'bg-[#0a84fe]'
+                              : 'border-[1px] border-solid border-[#000] bg-white'
+                          }`}
+                          style={{
+                            width: px(17),
+                            height: px(17),
+                          }}
+                        />
+                      )}
+                      <div
+                        onClick={() => {
+                          openPicker(item?.id);
+                        }}
+                        onKeyDown={() => {
+                          openPicker(item?.id);
+                        }}
+                        style={{ fontSize: px(20), lineHeight: px(26) }}
+                        className="font-normal"
+                      >
+                        {item.stringNumber}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
-          </div>
-        ))}
-      </div>
-
-      <div
-        style={{
-          paddingTop: px(18),
-          paddingBottom: px(13),
-        }}
-      >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-          className="font-normal opacity-50"
-        >
-          Предельное время позднего выезда
-        </p>
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-          className="font-normal opacity-50"
-        >
-          Период
-        </p>
-      </div>
-      <div>
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            paddingBottom: px(5),
-          }}
-          className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
-          onClick={() => {
-            openPicker(8);
-          }}
-          onKeyDown={() => {
-            openPicker(8);
-          }}
-        >
-          {pickerDate?.checkoutTimeLimit}
-        </div>
-      </div>
+            {priceDiscountAction === 'price' && (
+              <>
+                <div
+                  style={{
+                    paddingTop: px(18),
+                    paddingBottom: px(13),
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className="font-normal opacity-50"
+                  >
+                    Предельное время позднего выезда
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                    className="font-normal opacity-50"
+                  >
+                    Период
+                  </p>
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      paddingBottom: px(5),
+                    }}
+                    className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
+                    onClick={() => {
+                      openPicker(12);
+                    }}
+                    onKeyDown={() => {
+                      openPicker(12);
+                    }}
+                  >
+                    {pickerDate?.ashoreСheckoutTimeLimit}
+                  </div>
+                </div>
+              </>
+            )}
+          </>
+        )}
     </div>
   );
 };

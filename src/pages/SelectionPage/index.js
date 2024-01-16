@@ -33,25 +33,46 @@ export const SelectionPage = () => {
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
 
   const [pickerDate, setPickerDate] = useState({
-    periodStart: '07:00',
-    periodEnd: '09:00',
+    timeStart: '07:00',
+    timeEnd: '09:00',
+    fishingDiscountTimeStart: '07:00',
+    fishingDiscountTimeEnd: '09:00',
+    fishingActionTimeStart: '07:00',
+    fishingActionTimeEnd: '09:00',
+
+    restPriceTimeStart: '07:00',
+    restPriceTimeEnd: '09:00',
+    restDiscountTimeStart: '07:00',
+    restDiscountTimeEnd: '09:00',
+    restActionTimeStart: '07:00',
+    restActionTimeEnd: '09:00',
+
+    servicesPriceTimeStart: '07:00',
+    servicesPriceTimeEnd: '09:00',
+    servicesDiscountTimeStart: '07:00',
+    servicesDiscountTimeEnd: '09:00',
+    servicesActionTimeStart: '07:00',
+    servicesActionTimeEnd: '09:00',
     //    три параметра для цены
     freeFirstNumber: '1',
     freeSecondNumber: '0',
     freeThirdNumber: '0',
+    discountFree: '10%',
     //    три параметра для цены
     noLimitFirstNumber: '1',
     noLimitSecondNumber: '0',
     noLimitThirdNumber: '0',
+    discountNoLimit: '12%',
     //    три параметра для цены
     limitFirstNumber: '1',
     limitSecondNumber: '0',
     limitThirdNumber: '0',
+    discountLimit: '13%',
     //    три параметра для цены
     assistantFirstNumber: '1',
     assistantSecondNumber: '0',
     assistantThirdNumber: '0',
-
+    discountAssistant: '14%',
     weekendExtraCharge: '20%',
     //    три параметра для цены
     checkoutPenaltyFirstNumber: '1',
@@ -63,27 +84,39 @@ export const SelectionPage = () => {
     ashoreCostFirstNumber: '1',
     ashoreCostSecondNumber: '1',
     ashoreCostThirdNumber: '1',
+    discountAshore: '14%',
     ashoreWeekendExtraCharge: '20%',
     //    три параметра для цены
     ashoreCheckoutPenaltyFirstNumber: '1',
     ashoreCheckoutPenaltySecondNumber: '0',
     ashoreCheckoutPenaltyThirdNumber: '0',
+    ashoreСheckoutTimeLimit: '3 часа',
 
-    objectCheckoutPenalty: '0',
-    objectCheckoutTimeLimit: 0,
+    //    три параметра для цены
+    rentPriceFirstNumber: '1',
+    rentPriceSecondNumber: '0',
+    rentPriceThirdNumber: '0',
+    //    три параметра для цены
+    depositFirstNumber: '1',
+    depositSecondNumber: '1',
+    depositThirdNumber: '0',
+    //    три параметра для цены
+    damageFirstNumber: '2',
+    damageSecondNumber: '1',
+    damageThirdNumber: '0',
   });
 
   const drumData = [
     {
       pickerId: 0,
       title: 'Начало периода',
-      data: createObjectDram(['periodStart'], periodEndData?.periodEnd),
+      data: createObjectDram(['timeStart'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
     {
       pickerId: 1,
       title: 'Конец периода',
-      data: createObjectDram(['periodEnd'], periodEndData?.periodEnd),
+      data: createObjectDram(['timeEnd'], periodEndData?.periodEnd),
       pickerValue: pickerDate,
     },
     {
@@ -194,6 +227,197 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
+    {
+      pickerId: 12,
+      title: 'Период',
+      data: createObjectDram(['ashoreСheckoutTimeLimit'], period?.period),
+      pickerValue: pickerDate,
+      key: '',
+    },
+
+    {
+      pickerId: 13,
+      title: 'Стоимость аренды',
+      data: createObjectDram(
+        ['rentPriceFirstNumber', 'rentPriceSecondNumber', 'rentPriceThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 14,
+      title: 'Стоимость залога',
+      data: createObjectDram(
+        ['depositFirstNumber', 'depositSecondNumber', 'depositThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 15,
+      title: 'Штраф за порчу',
+      data: createObjectDram(
+        ['damageFirstNumber', 'damageSecondNumber', 'damageThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 16,
+      title: 'Поймал - отпусти',
+      data: createObjectDram(['discountFree'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 17,
+      title: 'Без нормы вылова',
+      data: createObjectDram(['discountNoLimit'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 18,
+      title: 'С нормой вылова',
+      data: createObjectDram(['discountLimit'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 19,
+      title: 'Помощник (1 чел.)',
+      data: createObjectDram(['discountAssistant'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 20,
+      title: 'Стоимость аренды',
+      data: createObjectDram(['discountAshore'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 21,
+      title: 'Начало периода',
+      data: createObjectDram(['fishingDiscountTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 22,
+      title: 'Конец периода',
+      data: createObjectDram(['fishingDiscountTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 23,
+      title: 'Начало периода',
+      data: createObjectDram(['fishingActionTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 24,
+      title: 'Конец периода',
+      data: createObjectDram(['fishingActionTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 25,
+      title: 'Начало периода',
+      data: createObjectDram(['restPriceTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 26,
+      title: 'Конец периода',
+      data: createObjectDram(['restPriceTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 27,
+      title: 'Начало периода',
+      data: createObjectDram(['restDiscountTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 28,
+      title: 'Конец периода',
+      data: createObjectDram(['restDiscountTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 29,
+      title: 'Начало периода',
+      data: createObjectDram(['restActionTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 30,
+      title: 'Конец периода',
+      data: createObjectDram(['restActionTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 31,
+      title: 'Начало периода',
+      data: createObjectDram(['servicesPriceTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 32,
+      title: 'Конец периода',
+      data: createObjectDram(['servicesPriceTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 33,
+      title: 'Начало периода',
+      data: createObjectDram(['servicesDiscountTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 34,
+      title: 'Конец периода',
+      data: createObjectDram(['servicesDiscountTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 35,
+      title: 'Начало периода',
+      data: createObjectDram(['servicesActionTimeStart'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 36,
+      title: 'Конец периода',
+      data: createObjectDram(['servicesActionTimeEnd'], periodEndData?.periodEnd),
+      pickerValue: pickerDate,
+      key: '',
+    },
   ];
 
   const onchangeValue = value => {
@@ -202,12 +426,12 @@ export const SelectionPage = () => {
     if (pickerId === 0) {
       setPickerDate({
         ...pickerDate,
-        periodStart: value?.periodStart,
+        timeStart: value?.timeStart,
       });
     } else if (pickerId === 1) {
       setPickerDate({
         ...pickerDate,
-        periodEnd: value?.periodEnd,
+        timeEnd: value?.timeEnd,
       });
     } else if (pickerId === 2) {
       setPickerDate({
@@ -272,6 +496,137 @@ export const SelectionPage = () => {
         ashoreCheckoutPenaltyFirstNumber: value?.ashoreCheckoutPenaltyFirstNumber,
         ashoreCheckoutPenaltySecondNumber: value?.ashoreCheckoutPenaltySecondNumber,
         ashoreCheckoutPenaltyThirdNumber: value?.ashoreCheckoutPenaltyThirdNumber,
+      });
+    } else if (pickerId === 12) {
+      setPickerDate({
+        ...pickerDate,
+        ashoreСheckoutTimeLimit: value?.ashoreСheckoutTimeLimit,
+      });
+    } else if (pickerId === 13) {
+      setPickerDate({
+        ...pickerDate,
+        rentPriceFirstNumber: value?.rentPriceFirstNumber,
+        rentPriceSecondNumber: value?.rentPriceSecondNumber,
+        rentPriceThirdNumber: value?.rentPriceThirdNumber,
+      });
+    } else if (pickerId === 14) {
+      setPickerDate({
+        ...pickerDate,
+        depositFirstNumber: value?.depositFirstNumber,
+        depositSecondNumber: value?.depositSecondNumber,
+        depositThirdNumber: value?.depositThirdNumber,
+      });
+    } else if (pickerId === 15) {
+      setPickerDate({
+        ...pickerDate,
+        damageFirstNumber: value?.damageFirstNumber,
+        damageSecondNumber: value?.damageSecondNumber,
+        damageThirdNumber: value?.damageThirdNumber,
+      });
+    } else if (pickerId === 16) {
+      setPickerDate({
+        ...pickerDate,
+        discountFree: value?.discountFree,
+      });
+    } else if (pickerId === 17) {
+      setPickerDate({
+        ...pickerDate,
+        discountNoLimit: value?.discountNoLimit,
+      });
+    } else if (pickerId === 18) {
+      setPickerDate({
+        ...pickerDate,
+        discountLimit: value?.discountLimit,
+      });
+    } else if (pickerId === 19) {
+      setPickerDate({
+        ...pickerDate,
+        discountAssistant: value?.discountAssistant,
+      });
+    } else if (pickerId === 20) {
+      setPickerDate({
+        ...pickerDate,
+        discountAshore: value?.discountAshore,
+      });
+    } else if (pickerId === 21) {
+      setPickerDate({
+        ...pickerDate,
+        fishingDiscountTimeStart: value?.fishingDiscountTimeStart,
+      });
+    } else if (pickerId === 22) {
+      setPickerDate({
+        ...pickerDate,
+        fishingDiscountTimeEnd: value?.fishingDiscountTimeEnd,
+      });
+    } else if (pickerId === 23) {
+      setPickerDate({
+        ...pickerDate,
+        fishingActionTimeStart: value?.fishingActionTimeStart,
+      });
+    } else if (pickerId === 24) {
+      setPickerDate({
+        ...pickerDate,
+        fishingActionTimeEnd: value?.fishingActionTimeEnd,
+      });
+    } else if (pickerId === 25) {
+      setPickerDate({
+        ...pickerDate,
+        restPriceTimeStart: value?.restPriceTimeStart,
+      });
+    } else if (pickerId === 26) {
+      setPickerDate({
+        ...pickerDate,
+        restPriceTimeEnd: value?.restPriceTimeEnd,
+      });
+    } else if (pickerId === 27) {
+      setPickerDate({
+        ...pickerDate,
+        restDiscountTimeStart: value?.restDiscountTimeStart,
+      });
+    } else if (pickerId === 28) {
+      setPickerDate({
+        ...pickerDate,
+        restDiscountTimeEnd: value?.restDiscountTimeEnd,
+      });
+    } else if (pickerId === 29) {
+      setPickerDate({
+        ...pickerDate,
+        restActionTimeStart: value?.restActionTimeStart,
+      });
+    } else if (pickerId === 30) {
+      setPickerDate({
+        ...pickerDate,
+        restActionTimeEnd: value?.restActionTimeEnd,
+      });
+    } else if (pickerId === 31) {
+      setPickerDate({
+        ...pickerDate,
+        servicesPriceTimeStart: value?.servicesPriceTimeStart,
+      });
+    } else if (pickerId === 32) {
+      setPickerDate({
+        ...pickerDate,
+        servicesPriceTimeEnd: value?.servicesPriceTimeEnd,
+      });
+    } else if (pickerId === 33) {
+      setPickerDate({
+        ...pickerDate,
+        servicesDiscountTimeStart: value?.servicesDiscountTimeStart,
+      });
+    } else if (pickerId === 34) {
+      setPickerDate({
+        ...pickerDate,
+        servicesDiscountTimeEnd: value?.servicesDiscountTimeEnd,
+      });
+    } else if (pickerId === 35) {
+      setPickerDate({
+        ...pickerDate,
+        servicesActionTimeStart: value?.servicesActionTimeStart,
+      });
+    } else if (pickerId === 36) {
+      setPickerDate({
+        ...pickerDate,
+        servicesActionTimeEnd: value?.servicesActionTimeEnd,
       });
     }
   };

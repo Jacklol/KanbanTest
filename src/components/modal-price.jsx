@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router';
 
 import { priceModalSectors, tarifCardValues } from '../constants/Component/price-modal';
+import { getHeader } from '../constants/Function';
 import { px } from '../constants/Px';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
@@ -31,6 +32,7 @@ export const ModalPrice = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <div style={{ paddingBottom: px(80) }}>
       <div
@@ -180,7 +182,7 @@ export const ModalPrice = ({
                   }}
                   style={{ fontSize: px(20), lineHeight: px(26) }}
                 >
-                  {pickerDate?.periodStart}
+                  {pickerDate?.timeStart}
                 </div>
                 <hr
                   className="text-black opacity-30"
@@ -214,7 +216,7 @@ export const ModalPrice = ({
                   openPicker(1);
                 }}
               >
-                <p style={{ fontSize: px(20), lineHeight: px(26) }}>{pickerDate?.periodEnd}</p>
+                <p style={{ fontSize: px(20), lineHeight: px(26) }}>{pickerDate?.timeEnd}</p>
                 <hr
                   className="text-black opacity-30"
                   style={{
@@ -233,7 +235,10 @@ export const ModalPrice = ({
           }}
         >
           <TarifInfo
-            header="Тариф для 1-го гостя"
+            header={getHeader(type, priceDiscountAction)?.title}
+            activeIds={getHeader(type, priceDiscountAction)?.activeIds}
+            type={type}
+            priceDiscountAction={priceDiscountAction}
             openPicker={openPicker}
             pickerDate={pickerDate}
             drumData={drumData}

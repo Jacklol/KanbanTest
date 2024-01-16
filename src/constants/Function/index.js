@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 
 import { selectionsDate, userCardMonthDate } from '../Component';
+import { headers } from '../Component/modal-price';
 
 export const getFormatDate = (dateString, isHours, feedback) => {
   if (dateString) {
@@ -149,4 +150,10 @@ export function sumThreeStrings(str1, str2, str3) {
   }
 
   return sum;
+}
+
+export function getHeader(type, priceDiscountAction) {
+  return headers
+    ?.find(el => el?.type === type)
+    ?.titles?.find(item => item?.priceDiscountAction === priceDiscountAction);
 }
