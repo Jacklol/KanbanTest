@@ -138,6 +138,18 @@ export const TarifInfo = ({
       stringNumber: `${pickerDate?.discountAssistant}`,
       key: drumData?.[19]?.key,
     },
+    {
+      id: drumData?.[49]?.pickerId,
+      title: drumData?.[49]?.title,
+      stringNumber: `${pickerDate?.restDiscount}`,
+      key: drumData?.[49]?.key,
+    },
+    {
+      id: drumData?.[50]?.pickerId,
+      title: drumData?.[50]?.title,
+      stringNumber: `${pickerDate?.servicesDiscount}`,
+      key: drumData?.[50]?.key,
+    },
   ].filter(item => activeIds?.includes(item?.id));
   const arrayOnShore = [
     {

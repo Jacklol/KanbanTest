@@ -89,6 +89,8 @@ export const SelectionPage = () => {
     restActionPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
     restActionPeriodEndThirdNumber: `${currentYear}`,
 
+    restDiscount: '5%',
+
     servicesPriceTimeStart: '07:00',
     servicesPriceTimeEnd: '09:00',
     servicesDiscountTimeStart: '07:00',
@@ -109,8 +111,10 @@ export const SelectionPage = () => {
     servicesActionPeriodStartThirdNumber: `${currentYear}`,
 
     servicesActionPeriodEndFirstNumber: `${currentDay}`,
-    servicesActionPeriodEndSecondNumber:  selectionsDate?.month[currentMonth],
+    servicesActionPeriodEndSecondNumber: selectionsDate?.month[currentMonth],
     servicesActionPeriodEndThirdNumber: `${currentYear}`,
+
+    servicesDiscount: '6%',
     //    три параметра для цены
     freeFirstNumber: '1',
     freeSecondNumber: '0',
@@ -668,6 +672,20 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
+    {
+      pickerId: 49,
+      title: 'Стоимость аренды',
+      data: createObjectDram(['restDiscount'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 50,
+      title: 'Стоимость аренды',
+      data: createObjectDram(['servicesDiscount'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
   ];
 
   // eslint-disable-next-line sonarjs/cognitive-complexity
@@ -963,6 +981,16 @@ export const SelectionPage = () => {
         servicesActionPeriodEndFirstNumber: value?.servicesActionPeriodEndFirstNumber,
         servicesActionPeriodEndSecondNumber: value?.servicesActionPeriodEndSecondNumber,
         servicesActionPeriodEndThirdNumber: value?.servicesActionPeriodEndThirdNumber,
+      });
+    } else if (pickerId === 49) {
+      setPickerDate({
+        ...pickerDate,
+        restDiscount: value?.restDiscount,
+      });
+    } else if (pickerId === 50) {
+      setPickerDate({
+        ...pickerDate,
+        servicesDiscount: value?.servicesDiscount,
       });
     }
   };

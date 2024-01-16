@@ -7,7 +7,7 @@ export const headers = [
         id: 4,
         priceDiscountAction: 'price',
         title: 'Тариф для 1-го гостя',
-        activeIds: [2, 3, 4, 5, 6, 7],
+        activeIds: [2, 3, 4, 5, 6, 7, 9, 10, 11],
       },
       {
         id: 5,
@@ -36,14 +36,14 @@ export const headers = [
       {
         id: 8,
         priceDiscountAction: 'discount',
-        title: 'rest 2',
-        activeIds: [6, 7, 13],
+        title: 'Скидка на Объект',
+        activeIds: [49],
       },
       {
         id: 9,
         priceDiscountAction: 'action',
-        title: 'rest 3',
-        activeIds: [6, 7, 13],
+        title: 'Скидка на Услуги',
+        activeIds: [50],
       },
     ],
   },
@@ -60,8 +60,8 @@ export const headers = [
       {
         id: 11,
         priceDiscountAction: 'discount',
-        title: 'services 2',
-        activeIds: [6, 7, 13],
+        title: 'Скидка на Услуги',
+        activeIds: [50],
       },
       {
         id: 12,
