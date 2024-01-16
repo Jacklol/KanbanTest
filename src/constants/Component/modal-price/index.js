@@ -18,8 +18,8 @@ export const headers = [
       {
         id: 6,
         priceDiscountAction: 'action',
-        title: 'Тариф. Наценки на Услуги',
-        activeIds: [6, 7, 13],
+        title: 'Акция на Тарифы',
+        activeIds: [51, 52, 53, 54, 55],
       },
     ],
   },

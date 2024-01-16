@@ -726,7 +726,6 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
-   
   ];
 
   // eslint-disable-next-line sonarjs/cognitive-complexity

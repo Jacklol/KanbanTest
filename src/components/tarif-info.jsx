@@ -150,6 +150,30 @@ export const TarifInfo = ({
       stringNumber: `${pickerDate?.servicesDiscount}`,
       key: drumData?.[50]?.key,
     },
+    {
+      id: drumData?.[51]?.pickerId,
+      title: drumData?.[51]?.title,
+      stringNumber: `${pickerDate?.fishingActionFree}`,
+      key: drumData?.[51]?.key,
+    },
+    {
+      id: drumData?.[52]?.pickerId,
+      title: drumData?.[52]?.title,
+      stringNumber: `${pickerDate?.fishingActionNoLimit}`,
+      key: drumData?.[52]?.key,
+    },
+    {
+      id: drumData?.[53]?.pickerId,
+      title: drumData?.[53]?.title,
+      stringNumber: `${pickerDate?.fishingActionLimit}`,
+      key: drumData?.[53]?.key,
+    },
+    {
+      id: drumData?.[54]?.pickerId,
+      title: drumData?.[54]?.title,
+      stringNumber: `${pickerDate?.fishingActionAssistant}`,
+      key: drumData?.[54]?.key,
+    },
   ].filter(item => activeIds?.includes(item?.id));
   const arrayOnShore = [
     {
@@ -183,6 +207,12 @@ export const TarifInfo = ({
       title: drumData?.[20]?.title,
       stringNumber: `${pickerDate?.discountAshore}`,
       key: drumData?.[20]?.key,
+    },
+    {
+      id: drumData?.[55]?.pickerId,
+      title: drumData?.[55]?.title,
+      stringNumber: `${pickerDate?.fishingActionAshore}`,
+      key: drumData?.[55]?.key,
     },
   ].filter(item => activeIds?.includes(item?.id));
 
