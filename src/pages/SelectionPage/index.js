@@ -87,21 +87,21 @@ export const SelectionPage = () => {
     servicesActionTimeStart: '07:00',
     servicesActionTimeEnd: '09:00',
 
-    servicesDiscountPeriodStartFirstNumber: '1',
-    servicesDiscountPeriodStartSecondNumber: '0',
-    servicesDiscountPeriodStartThirdNumber: '0',
+    servicesDiscountPeriodStartFirstNumber: '',
+    servicesDiscountPeriodStartSecondNumber: '',
+    servicesDiscountPeriodStartThirdNumber: '',
 
-    servicesDiscountPeriodEndFirstNumber: '1',
-    servicesDiscountPeriodEndSecondNumber: '0',
-    servicesDiscountPeriodEndThirdNumber: '0',
+    servicesDiscountPeriodEndFirstNumber: '',
+    servicesDiscountPeriodEndSecondNumber: '',
+    servicesDiscountPeriodEndThirdNumber: '',
 
-    servicesActionPeriodStartFirstNumber: '1',
-    servicesActionPeriodStartSecondNumber: '0',
-    servicesActionPeriodStartThirdNumber: '0',
+    servicesActionPeriodStartFirstNumber: '',
+    servicesActionPeriodStartSecondNumber: '',
+    servicesActionPeriodStartThirdNumber: '',
 
-    servicesActionPeriodEndFirstNumber: '1',
-    servicesActionPeriodEndSecondNumber: '0',
-    servicesActionPeriodEndThirdNumber: '0',
+    servicesActionPeriodEndFirstNumber: '',
+    servicesActionPeriodEndSecondNumber: '',
+    servicesActionPeriodEndThirdNumber: '',
     //    три параметра для цены
     freeFirstNumber: '1',
     freeSecondNumber: '0',
@@ -595,6 +595,70 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
+    {
+      pickerId: 45,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'servicesDiscountPeriodStartFirstNumber',
+          'servicesDiscountPeriodStartSecondNumber',
+          'servicesDiscountPeriodStartThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 46,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'servicesDiscountPeriodEndFirstNumber',
+          'servicesDiscountPeriodEndSecondNumber',
+          'servicesDiscountPeriodEndThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 47,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'servicesActionPeriodStartFirstNumber',
+          'servicesActionPeriodStartSecondNumber',
+          'servicesActionPeriodStartThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 48,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'servicesActionPeriodEndFirstNumber',
+          'servicesActionPeriodEndSecondNumber',
+          'servicesActionPeriodEndThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
   ];
 
   const onchangeValue = value => {
@@ -860,6 +924,34 @@ export const SelectionPage = () => {
         restActionPeriodEndFirstNumber: value?.restActionPeriodEndFirstNumber,
         restActionPeriodEndSecondNumber: value?.restActionPeriodEndSecondNumber,
         restActionPeriodEndThirdNumber: value?.restActionPeriodEndThirdNumber,
+      });
+    } else if (pickerId === 45) {
+      setPickerDate({
+        ...pickerDate,
+        servicesDiscountPeriodStartFirstNumber: value?.servicesDiscountPeriodStartFirstNumber,
+        servicesDiscountPeriodStartSecondNumber: value?.servicesDiscountPeriodStartSecondNumber,
+        servicesDiscountPeriodStartThirdNumber: value?.servicesDiscountPeriodStartThirdNumber,
+      });
+    } else if (pickerId === 46) {
+      setPickerDate({
+        ...pickerDate,
+        servicesDiscountPeriodEndFirstNumber: value?.servicesDiscountPeriodEndFirstNumber,
+        servicesDiscountPeriodEndSecondNumber: value?.servicesDiscountPeriodEndSecondNumber,
+        servicesDiscountPeriodEndThirdNumber: value?.servicesDiscountPeriodEndThirdNumber,
+      });
+    } else if (pickerId === 47) {
+      setPickerDate({
+        ...pickerDate,
+        servicesActionPeriodStartFirstNumber: value?.servicesActionPeriodStartFirstNumber,
+        servicesActionPeriodStartSecondNumber: value?.servicesActionPeriodStartSecondNumber,
+        servicesActionPeriodStartThirdNumber: value?.servicesActionPeriodStartThirdNumber,
+      });
+    } else if (pickerId === 48) {
+      setPickerDate({
+        ...pickerDate,
+        servicesActionPeriodEndFirstNumber: value?.servicesActionPeriodEndFirstNumber,
+        servicesActionPeriodEndSecondNumber: value?.servicesActionPeriodEndSecondNumber,
+        servicesActionPeriodEndThirdNumber: value?.servicesActionPeriodEndThirdNumber,
       });
     }
   };
