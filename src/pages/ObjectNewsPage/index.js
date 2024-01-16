@@ -320,7 +320,7 @@ export const ObjectNewsPage = () => {
             paddingBottom={13}
           />
           <Button
-            className="w-full border-[1px] border-solid border-[#dddddd]"
+            className="w-full cursor-pointer border-[1px] border-solid border-[#dddddd]"
             marginTop={40}
             height={60}
             borderRadius={0}
@@ -340,7 +340,7 @@ export const ObjectNewsPage = () => {
                 fontSize: px(15),
                 lineHeight: px(20),
               }}
-              className="font-normal text-[#0A84FE]"
+              className="cursor-pointer font-normal text-[#0A84FE]"
               onClick={() => {}}
               onKeyDown={() => {}}
             >

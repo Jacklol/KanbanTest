@@ -994,7 +994,6 @@ export const assistantData = {
     '97',
     '98',
     '99',
-    '100',
   ],
 };
 export const arrayTest = {
@@ -1172,4 +1171,7 @@ export const checkoutTimeLimitData = {
     '23',
     '24',
   ],
+};
+export const sectorData = {
+  sectorSide: ['Л', 'П'],
 };

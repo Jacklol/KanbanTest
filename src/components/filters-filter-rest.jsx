@@ -19,6 +19,9 @@ import { StateContext } from './state-provider';
 import { StyledGalleryFilters } from './styled-gallery-filters';
 import { StyledInput } from './styled-input';
 
+const capitalizeFirstLetter = str =>
+  typeof str === 'string' && str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+
 export const FiltersFilterRest = ({
   scrollIndex,
   setScrollIndex,
@@ -33,9 +36,11 @@ export const FiltersFilterRest = ({
   date,
   setDataPickerId,
   imgUrl,
-              schemaUrl,
-              setImgUrl, setSchemaUrl,
-              setSaveDescription
+  schemaUrl,
+  setImgUrl,
+  setSchemaUrl,
+  setSaveDescription,
+  sectorValue,
 }) => {
   const [galleryIndexPhotoRest, setGalleryIndexPhotoRest] = useState(0);
   const [galleryIndexMapRest, setGalleryIndexMapRest] = useState(0);
@@ -45,18 +50,12 @@ export const FiltersFilterRest = ({
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
 
-
   const data = useSelector(eventObjectSelector);
-  
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
 
   const { scrollRef } = useContext(StateContext);
-
-  const capitalizeFirstLetter = str => {
-    if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
-  };
   const handleInputChange = (e, title) => {
     setSave(false);
     const text = capitalizeFirstLetter(e.target.value);
@@ -67,9 +66,6 @@ export const FiltersFilterRest = ({
     const text = capitalizeFirstLetter(value);
     setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, 11: [text] });
   };
-  
-
- 
 
   return (
     <div>
@@ -118,8 +114,15 @@ export const FiltersFilterRest = ({
         <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
           Номер
         </p>
-        <p className="text-[#0A84FE]" style={{ fontSize: px(20), lineHeight: px(26) }}>
-          26
+        <p
+          onClick={() => {
+            setDataPickerId(8);
+            setShow(true);
+          }}
+          className="text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
+        >
+          {sectorValue}
         </p>
       </div>
 
@@ -185,58 +188,61 @@ export const FiltersFilterRest = ({
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && (Math.min(...scrollIndex) === 11 && !imgUrl)) && 'red' }}
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+            color: save && Math.min(...scrollIndex) === 11 && !imgUrl && 'red',
+          }}
           ref={Math.min(...scrollIndex) === 11 && !imgUrl ? scrollRef : null}
-
         >
           Фото. Видео
         </p>
         <div>
-          <StyledGalleryFilters 
-           index={galleryIndexPhotoRest} 
-           data={data} 
-          setIndex={setGalleryIndexPhotoRest}
-          setAddSlide={setAddSlidePhotoRest}
-            addSlide={addSlidePhotoRest} 
+          <StyledGalleryFilters
+            index={galleryIndexPhotoRest}
+            data={data}
+            setIndex={setGalleryIndexPhotoRest}
+            setAddSlide={setAddSlidePhotoRest}
+            addSlide={addSlidePhotoRest}
             setUrl={setImgUrl}
-           imgUrl={imgUrl}
-           setSave={setSave}
-           
-            
-           />
-        </div>
-      </div>
-      <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
-        <p
-          className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && Math.min(...scrollIndex) === 11 && (imgUrl && !schemaUrl)) && 'red' }}
-          ref={(Math.min(...scrollIndex) === 11 && (imgUrl && !schemaUrl)) ? scrollRef : null}
-
-        >
-          Схема. Размещение на карте
-        </p>
-        <div>
-        <StyledGalleryFilters 
-           index={galleryIndexMapRest} 
-            data={data} 
-           setIndex={setGalleryIndexMapRest} 
-           setAddSlide={setAddSlideMapRest} 
-           addSlide={addSlideMapRest}
-           schemaUrl={schemaUrl}
-              setUrl={setSchemaUrl}
-              setSave={setSave}
-             
-           
-              
+            imgUrl={imgUrl}
+            setSave={setSave}
           />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
-          ref={(Math.min(...scrollIndex) === 11 && (imgUrl && schemaUrl)) ? scrollRef : null}
           className="font-normal opacity-50"
           style={{
-            color: (save && scrollIndex.includes(11)) && 'red',
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+            color: save && Math.min(...scrollIndex) === 11 && imgUrl && !schemaUrl && 'red',
+          }}
+          ref={Math.min(...scrollIndex) === 11 && imgUrl && !schemaUrl ? scrollRef : null}
+        >
+          Схема. Размещение на карте
+        </p>
+        <div>
+          <StyledGalleryFilters
+            index={galleryIndexMapRest}
+            data={data}
+            setIndex={setGalleryIndexMapRest}
+            setAddSlide={setAddSlideMapRest}
+            addSlide={addSlideMapRest}
+            schemaUrl={schemaUrl}
+            setUrl={setSchemaUrl}
+            setSave={setSave}
+          />
+        </div>
+      </div>
+      <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <p
+          ref={Math.min(...scrollIndex) === 11 && imgUrl && schemaUrl ? scrollRef : null}
+          className="font-normal opacity-50"
+          style={{
+            color: save && scrollIndex.includes(11) && 'red',
             fontSize: px(20),
             lineHeight: px(26),
             paddingBottom: px(15),
@@ -269,7 +275,7 @@ export const FiltersFilterRest = ({
             height={60}
             borderRadius={0}
             color="#fff"
-            onClick={()=>setSaveDescription({...saveDescription,saveRestDescription:true})} 
+            onClick={() => setSaveDescription({ ...saveDescription, saveRestDescription: true })}
           >
             Сохранить
           </Button>

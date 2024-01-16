@@ -9,7 +9,32 @@ import { authSelector } from '../selectors/auth';
 import { locationsSelector } from '../selectors/location';
 import { StyledInput } from './styled-input';
 
-export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation,setModalType }) => {
+const LocationButton = ({ item, onClick }) => (
+  <button
+    className="location-button"
+    key={item.id}
+    type="button"
+    onClick={onClick}
+    style={{
+      width: px(290),
+      height: px(60),
+      paddingLeft: px(18),
+      marginBottom: px(10),
+      fontSize: px(20),
+      fontWeight: 400,
+      textAlign: 'left',
+    }}
+  >
+    {item.name}
+  </button>
+);
+
+export const LocationCreator = ({
+  openFishingMenu,
+  setActiveIndex,
+  closeLocation,
+  setModalType,
+}) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
@@ -38,6 +63,13 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   useEffect(() => {
     if (!auth) navigate('/login');
   }, []);
+
+  const handleButtonClick = (index, modalType) => {
+    openFishingMenu();
+    closeLocation();
+    setActiveIndex(index);
+    setModalType(modalType);
+  };
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -78,67 +110,24 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
           />
         </div>
         {locations?.map((item, index) => (
-          <button
-            className="location-button"
-            key={item.id}
-            type="button"
-            // onClick={} - устанавливает текущую локацию и открываем другую DraggableModal
-            onClick={() => {
-              openFishingMenu();
-              closeLocation();
-              setActiveIndex(index);
-              setModalType(1)
-            }}
-            style={{
-              width: px(290),
-              height: px(60),
-              paddingLeft: px(18),
-              marginBottom: px(10),
-              fontSize: px(20),
-              fontWeight: 400,
-              textAlign: 'left',
-            }}
-          >
-            {item.name}
-          </button>
+          <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(index, 1)} />
         ))}
-
-        <button
-          type="button"
-         onClick={()=>{openFishingMenu();
-              closeLocation();
-              setModalType(2)}}  //</div></div>устанавливает текущую локацию и открываем другую DraggableModal
-          style={{
-            width: px(290),
-            height: px(60),
-            paddingLeft: px(18),
-            marginBottom: px(10),
-            border: '1px solid rgba(0, 0, 0, 0.3)',
-            fontSize: px(20),
-            fontWeight: 400,
-            textAlign: 'left',
+        <LocationButton
+          item={{ id: 'common', name: 'Общая территория' }}
+          onClick={() => {
+            openFishingMenu();
+            closeLocation();
+            setModalType(2);
           }}
-        >
-          Общая территория
-        </button>
-        <button
-          type="button"
-         onClick={()=>{openFishingMenu();
-              closeLocation();
-              setModalType(3)}}  //</div></div>устанавливает текущую локацию и открываем другую DraggableModal
-          style={{
-            width: px(290),
-            height: px(60),
-            paddingLeft: px(18),
-            marginBottom: px(10),
-            border: '1px solid rgba(0, 0, 0, 0.3)',
-            fontSize: px(20),
-            fontWeight: 400,
-            textAlign: 'left',
+        />
+        <LocationButton
+          item={{ id: 'services', name: 'Типо услуги' }}
+          onClick={() => {
+            openFishingMenu();
+            closeLocation();
+            setModalType(3);
           }}
-        >
-          Типо услуги
-        </button>
+        />
       </div>
     </div>
   );

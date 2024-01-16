@@ -208,7 +208,7 @@ export const LoginPage = () => {
           ) : (
             <div className="flex justify-between">
               <div
-                className="whitespace-nowrap font-normal text-[#0a84fe]"
+                className="cursor-pointer whitespace-nowrap font-normal text-[#0a84fe]"
                 style={{
                   padding: px(0),
                   fontSize: px(15),

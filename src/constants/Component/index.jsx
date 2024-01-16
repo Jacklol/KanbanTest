@@ -2479,7 +2479,7 @@ export const filterObjectLandscapeData = [
       { id: 2, label: 'Закрытый', value: 'closedObject' },
       {
         id: 3,
-        label: 'Вместимос1ть',
+        label: 'Вместимость',
         value: 'capacityObject',
         withNumber: true,
         withoutCheckbox: true,

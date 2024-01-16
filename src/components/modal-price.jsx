@@ -182,7 +182,7 @@ export const ModalPrice = ({
           </p>
           <p
             style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="font-normal text-[#0A84FE]"
+            className="cursor-pointer font-normal text-[#0A84FE]"
           >
             скрыть
           </p>
