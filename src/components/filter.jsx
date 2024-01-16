@@ -20,7 +20,7 @@ import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
-import { DatePicker } from './date-picker';
+import DatePicker from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
 import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
@@ -39,6 +39,10 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl,
+  imgUrl,
+  schemaUrl,
+  saveDescription,
+  setSaveDescription,
   date,
   setDate,
   similarSector,
@@ -64,8 +68,8 @@ export const Filter = ({
     5: [],
     8: [],
   });
+  const [saveService, setSaveService] = useState(false);
   const [filterRadiobutton, setFilterRadiobutton] = useState([]);
-  useEffect(() => {});
   useEffect(() => {
     if (isShowAllFilters !== 0) {
       if (save && scrollRef.current) {
@@ -117,6 +121,23 @@ export const Filter = ({
       dispatch(sectionPost(formData));
     }
   };
+
+  if (modalType === 2) {
+    setSaveRest(true);
+  }
+
+  if (modalType === 3) {
+    setSaveService(true);
+  }
+
+  const shouldDispatchSectionPost =
+    (save && scrollIndex.length === 0) ||
+    (saveRest && scrollIndexRest.length === 0) ||
+    (saveService && scrollIndexService.length === 0);
+
+  if (shouldDispatchSectionPost) {
+    dispatch(sectionPost(formData));
+  }
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -302,6 +323,7 @@ export const Filter = ({
             </p>
             {sectorValue !== '0' && (
               <p
+                aria-hidden
                 onClick={() => {
                   setDate({
                     ...date,
@@ -325,6 +347,7 @@ export const Filter = ({
               Номер
             </p>
             <p
+              aria-hidden
               onClick={() => {
                 setDataPickerId(8);
                 setShow(true);
@@ -356,6 +379,10 @@ export const Filter = ({
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
+              imgUrl={imgUrl}
+              schemaUrl={schemaUrl}
+              saveDescription={saveDescription}
+              setSaveDescription={setSaveDescription}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -384,6 +411,12 @@ export const Filter = ({
             setOneSelectedOptionRest={setOneSelectedOptionRest}
             show={show}
             setShow={setShow}
+            imgUrl={imgUrl}
+            schemaUrl={schemaUrl}
+            setImgUrl={setImgUrl}
+            setSchemaUrl={setSchemaUrl}
+            saveDescription={saveDescription}
+            setSaveDescription={setSaveDescription}
             date={date}
             setDataPickerId={setDataPickerId}
             sectorValue={sectorValue}
@@ -392,12 +425,16 @@ export const Filter = ({
           <FiltersFilterService
             scrollIndex={scrollIndexService}
             setScrollIndex={setScrollIndexService}
-            save={saveRest}
-            setSave={setSaveRest}
+            save={saveService}
+            setSave={setSaveService}
             selectedObjectFiltersService={selectedObjectFiltersService}
             setSelectedObjectFiltersService={setSelectedObjectFiltersService}
             show={show}
             setShow={setShow}
+            saveDescription={saveDescription}
+            setSaveDescription={setSaveDescription}
+            imgUrl={imgUrl}
+            setImgUrl={setImgUrl}
             date={date}
             setDataPickerId={setDataPickerId}
             sectorValue={sectorValue}
@@ -433,6 +470,7 @@ export const Filter = ({
           Сохранить
         </Button>
         <p
+          aria-hidden
           className="w-full text-center font-normal text-[#FA0303]"
           style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(20) }}
           onClick={() => {
@@ -461,6 +499,7 @@ export const Filter = ({
         setPickerValue={onChangeValue}
         pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
+        isLine
       />
     </>
   );

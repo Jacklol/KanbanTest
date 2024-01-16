@@ -126,6 +126,7 @@ export const BlockTheAccountPage = () => {
           id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
         }
         buttonTitle='Применить'
+        isLine
       />
       <p
         className='font-normal'

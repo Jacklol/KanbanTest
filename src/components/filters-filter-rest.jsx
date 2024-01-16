@@ -10,13 +10,17 @@ import {
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
+import { galleryObjectSelector } from '../selectors/get-event';
+
 import { Button } from './button';
 import { ObjectDescriptionTextarea } from './object-description-textarea';
 import { SearchMenuFilterBlockFiltersRest } from './search-menu-filter-block-filters-rest';
 import { StateContext } from './state-provider';
-import { StyledGallery } from './styled-gallery';
 import { StyledGalleryFilters } from './styled-gallery-filters';
 import { StyledInput } from './styled-input';
+
+const capitalizeFirstLetter = str =>
+  typeof str === 'string' && str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
 
 export const FiltersFilterRest = ({
   scrollIndex,
@@ -31,24 +35,27 @@ export const FiltersFilterRest = ({
   setShow,
   date,
   setDataPickerId,
+  imgUrl,
+  schemaUrl,
+  setImgUrl,
+  setSchemaUrl,
+  setSaveDescription,
   sectorValue,
 }) => {
-  const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
-  const [galleryIndexMap, setGalleryIndexMap] = useState(0);
+  const [galleryIndexPhotoRest, setGalleryIndexPhotoRest] = useState(0);
+  const [galleryIndexMapRest, setGalleryIndexMapRest] = useState(0);
 
-  const [addSlidePhoto, setAddSlidePhoto] = useState(false);
-  const [addSlideMap, setAddSlideMap] = useState(false);
+  const [addSlidePhotoRest, setAddSlidePhotoRest] = useState(false);
+  const [addSlideMapRest, setAddSlideMapRest] = useState(false);
   const dispatch = useDispatch();
   const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
+
   const data = useSelector(eventObjectSelector);
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
-  const { scrollRef } = useContext(StateContext);
 
-  const capitalizeFirstLetter = str => {
-    if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
-  };
+  const { scrollRef } = useContext(StateContext);
   const handleInputChange = (e, title) => {
     setSave(false);
     const text = capitalizeFirstLetter(e.target.value);
@@ -181,40 +188,58 @@ export const FiltersFilterRest = ({
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+            color: save && Math.min(...scrollIndex) === 11 && !imgUrl && 'red',
+          }}
+          ref={Math.min(...scrollIndex) === 11 && !imgUrl ? scrollRef : null}
         >
           Фото. Видео
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexPhoto} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexPhoto} */}
-          {/*  setAddSlide={setAddSlidePhoto} */}
-          {/*  addSlide={addSlidePhoto} */}
-          {/* /> */}
+          <StyledGalleryFilters
+            index={galleryIndexPhotoRest}
+            data={data}
+            setIndex={setGalleryIndexPhotoRest}
+            setAddSlide={setAddSlidePhotoRest}
+            addSlide={addSlidePhotoRest}
+            setUrl={setImgUrl}
+            imgUrl={imgUrl}
+            setSave={setSave}
+          />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+            color: save && Math.min(...scrollIndex) === 11 && imgUrl && !schemaUrl && 'red',
+          }}
+          ref={Math.min(...scrollIndex) === 11 && imgUrl && !schemaUrl ? scrollRef : null}
         >
           Схема. Размещение на карте
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexMap} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexMap} */}
-          {/*  setAddSlide={setAddSlideMap} */}
-          {/*  addSlide={addSlideMap} */}
-          {/* /> */}
+          <StyledGalleryFilters
+            index={galleryIndexMapRest}
+            data={data}
+            setIndex={setGalleryIndexMapRest}
+            setAddSlide={setAddSlideMapRest}
+            addSlide={addSlideMapRest}
+            schemaUrl={schemaUrl}
+            setUrl={setSchemaUrl}
+            setSave={setSave}
+          />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
-          ref={Math.min(...scrollIndex) === 11 ? scrollRef : null}
+          ref={Math.min(...scrollIndex) === 11 && imgUrl && schemaUrl ? scrollRef : null}
           className="font-normal opacity-50"
           style={{
             color: save && scrollIndex.includes(11) && 'red',
@@ -250,6 +275,7 @@ export const FiltersFilterRest = ({
             height={60}
             borderRadius={0}
             color="#fff"
+            onClick={() => setSaveDescription({ ...saveDescription, saveRestDescription: true })}
           >
             Сохранить
           </Button>

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { getProfileById } from '../../actions/profile';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
-import { Icon } from '../../components/Icon';
 import Checkbox from '../../components/checkbox';
+import { Icon } from '../../components/Icon';
 import StyledInput from '../../components/styled-input';
 import Switch from '../../components/switch';
 import {
@@ -14,9 +16,8 @@ import {
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
-import { profileSelector, profileByIdSelector } from '../../selectors/profile';
-import { getProfileById } from '../../actions/profile';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
@@ -117,6 +118,7 @@ export const TransferPage = () => {
         setPickerValue={id === 1 ? setTime : setStartDate}
         pickerValue={id === 1 ? time : startDate}
         buttonTitle="Применить"
+        isLine
       />
       <p
         className="font-normal"
@@ -152,7 +154,7 @@ export const TransferPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen ? appealsPage[0].title : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -251,9 +253,9 @@ export const TransferPage = () => {
                         >
                           {el?.id === 1
                             ? `${time?.hour}`
-                            : `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                            : `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
                                 selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                  ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(startDate?.month) + 1
                               }.${String(startDate?.year).slice(2, 4)}`}
                         </p>
@@ -360,8 +362,8 @@ export const TransferPage = () => {
           onClickButtonSubmit={handleSubmit}
           onClickButtonClose={() => setConfirm(false)}
           /* title={'Временно заблокировать кабинет??'} */
-          buttonLeftText={'Отмена'}
-          buttonRightText={'Да'}
+          buttonLeftText="Отмена"
+          buttonRightText="Да"
         >
           <div
             className="self-center font-[400]"
@@ -415,9 +417,9 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title={'Временно'}
+          title="Временно"
           single
-          buttonRightText={'Ок'}
+          buttonRightText="Ок"
         />
       )}
     </Main>

@@ -60,6 +60,7 @@ export const AccessSettingsTime = ({
   return (
     <>
       <DatePicker
+        isLine
         singleItem={id === 1 || id === 3}
         title="Календарь"
         setShow={setShow}

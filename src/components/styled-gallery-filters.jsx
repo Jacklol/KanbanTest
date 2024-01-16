@@ -2,11 +2,9 @@
 /* eslint-disable unicorn/no-null */
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { addAttachment, updateAttachment } from '../actions/attachment';
-import { getEvent } from '../actions/event';
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
@@ -15,13 +13,19 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
-import { use } from 'react';
 
-export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSlide, setUrl }) => {
+export const StyledGalleryFilters = ({
+  index,
+  data,
+  setIndex,
+  setAddSlide,
+  addSlide,
+  setUrl,
+  setSave,
+}) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
 
   const cropRef = useRef(null);
   const inputRef = useRef(null);
@@ -50,14 +54,14 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = event_ => {
+            reader.addEventListener('load', event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file: file,
+                file,
               }));
-            };
+            });
 
             reader.readAsDataURL(file);
           }
@@ -74,46 +78,10 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
   const handleSave = async event_ => {
     event_.preventDefault();
 
-    try {
-      const formDateFile = new FormData();
+    const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
-      const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
-
-      setCroppedImage(croppedImg);
-      //80-102
-      const id = eventObject[index]?.id;
-      const type = 'GALLERY';
-
-      if (id) {
-        /* formDateFile.append('files', croppedImage); */
-        const upd = async () => {
-          await formDateFile.append('file', croppedImg);
-          await dispatch(updateAttachment({ data: formDateFile, id }));
-        };
-        await upd();
-        dispatch(getEvent({ id: data?.id }));
-        handleClose();
-      } else {
-        const add = async () => {
-          await formDateFile.append('file', croppedImg);
-          await formDateFile.append('eventId', data?.id);
-          await formDateFile.append('type', type);
-          await dispatch(addAttachment(formDateFile));
-        };
-        await add();
-        dispatch(getEvent({ id: data?.id }));
-        handleClose();
-      }
-
-      setCroppedImage(null);
-      setCrop({ x: 0, y: 0 });
-      setFilesSrc(null);
-      setCroppedImage(null);
-    } catch (error) {
-      console.error(error);
-    }
-
-    setDisabled(false);
+    setUrl(croppedImg);
+    setSave(false);
   };
 
   const handleDeletePhoto = () => {
@@ -148,14 +116,13 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
       style={{ marginLeft: px(-15), paddingLeft: px(0), marginRight: px(-15), paddingRight: px(0) }}
     >
       <div className="flex-column flex w-full items-center justify-center">
-        <div></div>
+        <div />
         <div
           style={{
             width: '320px',
             height: '304px',
           }}
           className="relative overflow-y-scroll bg-[#0A84FE4D]  "
-          key={index}
         >
           {(!filesSrc && !eventObject[index]?.src) || addSlide ? (
             <div
@@ -217,7 +184,6 @@ export const StyledGalleryFilters = ({ index, data, setIndex, setAddSlide, addSl
         </div>
       </div>
       <div>
-        {/* <Pagination size={styledAttachment?.length} activIndex={index} /> */}
         <div
           className=" flex flex-row items-center justify-center"
           style={{

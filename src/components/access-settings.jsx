@@ -630,6 +630,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   setPickerValue={onChangeValueFull}
                   pickerValue={hoursNumberValueFull.hoursNumber}
                   buttonTitle="Применить"
+                  isLine
                 />
               </div>
 
@@ -658,6 +659,7 @@ export const AccessSettings = ({ data, sectors }) => {
                   setPickerValue={onChangeValue}
                   pickerValue={hoursNumberValue?.hoursNumber}
                   buttonTitle="Применить"
+                  isLine
                 />
               </div>
 

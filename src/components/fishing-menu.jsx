@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import { getEvent } from '../actions/event';
 import { px } from '../constants/Px';
+import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
@@ -23,9 +26,19 @@ export const FishingMenu = ({
   setSchemaUrl,
   setImgUrl,
   setLocationsNameId,
+  imgUrl,
+  schemaUrl,
+  saveDescription,
+  setSaveDescription,
+  setActiveIndex,
   similarSector,
 }) => {
+  const eventObject = useSelector(galleryObjectSelector);
+  const dispatch = useDispatch();
   const [showFilters, setShowFilters] = useState(false);
+  useEffect(() => {
+    dispatch(getEvent({ id: 12 }));
+  }, []);
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -46,7 +59,11 @@ export const FishingMenu = ({
               width: px(290),
             }}
           >
-            <DropdownList objectDropdownList={objectDropdownList} index={index} />
+            <DropdownList
+              setActiveIndex={setActiveIndex}
+              index={index}
+              objectDropdownList={objectDropdownList}
+            />
           </div>
           {showFilters && (
             <Filter
@@ -61,8 +78,12 @@ export const FishingMenu = ({
               date={date}
               setDate={setDate}
               setImgUrl={setImgUrl}
+              imgUrl={imgUrl}
               setSchemaUrl={setSchemaUrl}
+              schemaUrl={schemaUrl}
               formData={formData}
+              saveDescription={saveDescription}
+              setSaveDescription={setSaveDescription}
               similarSector={similarSector}
             />
           )}

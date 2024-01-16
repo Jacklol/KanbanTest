@@ -18,7 +18,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
     objectDropdownList?.map((elem, i) => {
       if (e === elem?.id) {
         setSelectedOption(elem?.title);
-        // setActiveIndex(i);
+        if (setActiveIndex) setActiveIndex(i);
       }
     });
     setIsOpen(false);
@@ -87,3 +87,4 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
 };
 
 export default DropdownList;
+

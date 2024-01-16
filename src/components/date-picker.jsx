@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
+import { useLocation } from 'react-router';
 
 import { getData } from '../constants/Component';
 import { saveEmptyFile } from '../constants/Function';
 import { numberPx, px } from '../constants/Px';
 import { Button } from './button';
-import { DraggableModal } from './draggable-modal';
+import { Modal } from './portals';
 import { StateContext } from './state-provider';
 
 export const DatePicker = ({
@@ -23,10 +24,14 @@ export const DatePicker = ({
   date,
   id,
   onClick,
+  closeWithParams,
+  isCloseWithParams,
   changeDocumentType,
   setDataPickerId,
+  isLine,
 }) => {
-  const { dragControls } = useContext(StateContext);
+  const { pathname } = useLocation();
+
   const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
@@ -56,30 +61,20 @@ export const DatePicker = ({
     }
   };
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <DraggableModal
-      show={show}
+    <Modal
+      isOpen={show}
+      title={title}
+      isLine={isLine}
       onClose={() => {
-        setShow(false);
+        // eslint-disable-next-line no-unused-expressions
+        isCloseWithParams ? closeWithParams() : setShow(false);
       }}
     >
-      {title && (
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            marginTop: px(2),
-            marginBottom: px(12),
-          }}
-          onPointerDown={e => {
-            dragControls.start(e);
-          }}
-          className="text-center font-light"
-        >
-          {title}
-        </p>
-      )}
-      <hr className="text-[black] opacity-30" />
       <div
         style={{
           padding: `${px(35)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -221,7 +216,7 @@ export const DatePicker = ({
           </Button>
         )}
       </div>
-    </DraggableModal>
+    </Modal>
   );
 };
 
