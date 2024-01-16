@@ -39,7 +39,6 @@ export const FiltersFilterFishing = ({
   saveDescription,
           setSaveDescription,
 }) => {
-  console.log('FiltersFilterFishing', arr);
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
 
@@ -56,7 +55,6 @@ export const FiltersFilterFishing = ({
     dispatch(getEvent({ id: 12 }));
   }, []);
   const { scrollRef } = useContext(StateContext);
-
 
   const capitalizeFirstLetter = str => {
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);

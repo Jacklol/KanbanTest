@@ -23,8 +23,8 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
-        await dispatch(createLocation({ name: locationTitle, eventId: 16 }));
-        await dispatch(getLocations({ id: 16 }));
+        await dispatch(createLocation({ name: locationTitle, eventId: 17 }));
+        await dispatch(getLocations({ id: 17 }));
       };
       create();
       setLocationTitle('');
@@ -32,7 +32,7 @@ export const LocationCreator = ({ openFishingMenu, setActiveIndex, closeLocation
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 16 }));
+    dispatch(getLocations({ id: 17 }));
   }, []);
 
   useEffect(() => {

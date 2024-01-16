@@ -22,28 +22,32 @@ import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
-import { log } from '@craco/craco/dist/lib/logger';
 
 const toFormData = object => {
   const formData = new FormData();
   Object.keys(object).forEach(key => {
-    if (Array.isArray(object[key])) {
-      if (typeof object[key][0] === 'object') {
-        object[key].forEach((item, index) => {
-          for (const [k, value] of Object.entries(item)) {
-            formData.append(`${key}[${index}][${k}]`, value);
-          }
-        });
-      } else {
-        object[key].forEach((item, index) => {
-          formData.append(`${key}[${index}]`, item);
-        });
-      }
-    } else if (typeof object[key] === 'object') {
-      for (const [k, value] of Object.entries(object[key])) {
-        formData.append(`${key}[${k}]`, value);
-      }
-    } else formData.append(key, object[key]);
+    if (key === 'images') formData.append('images', object[key]);
+    else if (key === 'schemas') formData.append('schemas', object[key]);
+    else {
+      if (Array.isArray(object[key])) {
+        if (typeof object[key][0] === 'object') {
+          object[key].forEach((item, index) => {
+            for (const [k, value] of Object.entries(item)) {
+              formData.append(`${key}[${index}][${k}]`, value);
+            }
+          });
+        } else {
+          object[key].forEach((item, index) => {
+            formData.append(`${key}[${index}]`, item);
+          });
+        }
+      } else if (typeof object[key] === 'object') {
+        for (const [k, value] of Object.entries(object[key])) {
+          formData.append(`${key}[${k}]`, value);
+        }
+      } else formData.append(key, object[key]);
+    }
+    
   });
   return formData;
 };
@@ -122,12 +126,15 @@ export const OfferMenuPage = () => {
     forRest: [],
     services: [],
     locationId: '',
-    // images: '',
-    // schemas: '',
+    images: [],
+    schemas: [],
   });
 
-  
-  const [saveDescription,setSaveDescription] = useState({saveFishingDescription:false,saveRestDescription:false,saveServiceDescription:false,})
+  const [saveDescription, setSaveDescription] = useState({
+    saveFishingDescription: false,
+    saveRestDescription: false,
+    saveServiceDescription: false,
+  });
 
   const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
   const {
@@ -155,7 +162,7 @@ export const OfferMenuPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 16 }));
+    dispatch(getLocations({ id: 17 }));
   }, []);
 
   useEffect(() => {
@@ -166,7 +173,7 @@ export const OfferMenuPage = () => {
     dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
   }, [activeIndex, locations]);
 
-  const [modalType, setModalType] = useState(1);
+  /* const [modalType, setModalType] = useState(1);
   const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
   const [imgUrl, setImgUrl] = useState('');
   const [schemaUrl, setSchemaUrl] = useState('');
@@ -195,13 +202,9 @@ export const OfferMenuPage = () => {
     forRest: [],
     services: [],
     locationId: '',
-    // images: '',
-    // schemas: '',
-  });
-
-  //  console.log(postData,'ppppp')
-
-  //  console.log(locationsNameId,'ididididi')
+    images: '',
+    schemas: '',
+  }); */
 
   useEffect(() => {
     const data =
@@ -252,7 +255,9 @@ export const OfferMenuPage = () => {
       forRest: data[10] || [],
       services: modalType === 1 || modalType === 2 ? [] : data[1],
       //  locationId:locationsNameId?.id,
-      locationId: '2',
+      locationId: locations && locations[activeIndex]?.id,
+      images: imgUrl,
+      schemas: schemaUrl,
     });
   }, [
     selectedOptionsObjectFilters,
@@ -260,9 +265,9 @@ export const OfferMenuPage = () => {
     selectedObjectFiltersRest,
     imgUrl,
     schemaUrl,
-    saveDescription
+    saveDescription,
+    activeIndex,
   ]);
-
 
   const payload = {
     locationId: postData.locationId,
@@ -274,7 +279,6 @@ export const OfferMenuPage = () => {
 
   console.log('images', imgUrl);
 
-  
   return (
     <>
       <div className="home-add-popup-container" style={{ height: px(60) }}>
@@ -481,6 +485,7 @@ export const OfferMenuPage = () => {
           imgUrl={imgUrl}
           saveDescription={saveDescription}
           setSaveDescription={setSaveDescription}
+          setActiveIndex={setActiveIndex}
         />
       </Modal>
 

@@ -7,9 +7,6 @@ import { Icon } from './Icon';
 export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
-
-  
-
   function mainSelect() {
     if (isOpen) {
       setSelectedOption(objectDropdownList[index]?.title);
@@ -21,7 +18,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
     objectDropdownList?.map((elem, i) => {
       if (e === elem?.id) {
         setSelectedOption(elem?.title);
-        // setActiveIndex(i);
+        if (setActiveIndex) setActiveIndex(i);
       }
     });
     setIsOpen(false);
@@ -32,7 +29,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
         paddingTop: px(19),
       }}
     >
-      {/* <div
+      <div
         className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
         onClick={mainSelect}
         aria-hidden
@@ -84,9 +81,10 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
                 </div>
               </div>
             ),
-        )} */}
+        )}
     </div>
   );
 };
 
 export default DropdownList;
+

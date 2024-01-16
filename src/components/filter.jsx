@@ -18,7 +18,6 @@ import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
-import { DatePicker } from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
 import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
@@ -144,7 +143,7 @@ if(modalType===3){setSaveService(true)}
  { dispatch(sectionPost( formData ));}
 }
 
-
+console.log('Andrey', imgUrl);
   // const onChangeValue = value => {
   //   if (dataPickerId === 0) {
   //     setDate({
@@ -343,10 +342,11 @@ if(modalType===3){setSaveService(true)}
             show={show}
             setShow={setShow}
             imgUrl={imgUrl}
-              schemaUrl={schemaUrl}
-              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
-              saveDescription={saveDescription}
-          setSaveDescription={setSaveDescription}
+            schemaUrl={schemaUrl}
+            setImgUrl={setImgUrl}
+            setSchemaUrl={setSchemaUrl}
+            saveDescription={saveDescription}
+            setSaveDescription={setSaveDescription}
             // date={date}
             // setDataPickerId={setDataPickerId}
           />

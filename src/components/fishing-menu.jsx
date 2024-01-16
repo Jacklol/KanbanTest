@@ -28,8 +28,8 @@ export const FishingMenu = ({
   imgUrl,
   schemaUrl,
   saveDescription,
-          setSaveDescription,
-  
+  setSaveDescription,
+  setActiveIndex,
 }) => {
   const eventObject = useSelector(galleryObjectSelector);
   const dispatch = useDispatch();
@@ -40,7 +40,6 @@ export const FishingMenu = ({
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
-  console.log(eventObject,'scrollIndex')
 
  
 
@@ -64,7 +63,11 @@ export const FishingMenu = ({
               width: px(290),
             }}
           >
-            <DropdownList objectDropdownList={objectDropdownList} index={index} />
+            <DropdownList
+              setActiveIndex={setActiveIndex}
+              index={index}
+              objectDropdownList={objectDropdownList}
+            />
           </div>
           {showFilters && (
             <Filter
