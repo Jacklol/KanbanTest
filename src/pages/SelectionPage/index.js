@@ -41,13 +41,13 @@ export const SelectionPage = () => {
     fishingActionTimeStart: '07:00',
     fishingActionTimeEnd: '09:00',
 
-    fishingDiscountPeriodStartFirstNumber: '1',
-    fishingDiscountPeriodStartSecondNumber: '0',
-    fishingDiscountPeriodStartThirdNumber: '0',
+    fishingDiscountPeriodStartFirstNumber: '',
+    fishingDiscountPeriodStartSecondNumber: '',
+    fishingDiscountPeriodStartThirdNumber: '',
 
-    fishingDiscountPeriodEndFirstNumber: '1',
-    fishingDiscountPeriodEndSecondNumber: '0',
-    fishingDiscountPeriodEndThirdNumber: '0',
+    fishingDiscountPeriodEndFirstNumber: '',
+    fishingDiscountPeriodEndSecondNumber: '',
+    fishingDiscountPeriodEndThirdNumber: '',
 
     fishingActionPeriodStartFirstNumber: '1',
     fishingActionPeriodStartSecondNumber: '0',
@@ -64,21 +64,21 @@ export const SelectionPage = () => {
     restActionTimeStart: '07:00',
     restActionTimeEnd: '09:00',
 
-    restDiscountPeriodStartFirstNumber: '1',
-    restDiscountPeriodStartSecondNumber: '0',
-    restDiscountPeriodStartThirdNumber: '0',
+    restDiscountPeriodStartFirstNumber: '',
+    restDiscountPeriodStartSecondNumber: '',
+    restDiscountPeriodStartThirdNumber: '',
 
-    restDiscountPeriodEndFirstNumber: '1',
-    restDiscountPeriodEndSecondNumber: '0',
-    restDiscountPeriodEndThirdNumber: '0',
+    restDiscountPeriodEndFirstNumber: '',
+    restDiscountPeriodEndSecondNumber: '',
+    restDiscountPeriodEndThirdNumber: '',
 
-    restActionPeriodStartFirstNumber: '1',
-    restActionPeriodStartSecondNumber: '0',
-    restActionPeriodStartThirdNumber: '0',
+    restActionPeriodStartFirstNumber: '',
+    restActionPeriodStartSecondNumber: '',
+    restActionPeriodStartThirdNumber: '',
 
-    restActionPeriodEndFirstNumber: '1',
-    restActionPeriodEndSecondNumber: '0',
-    restActionPeriodEndThirdNumber: '0',
+    restActionPeriodEndFirstNumber: '',
+    restActionPeriodEndSecondNumber: '',
+    restActionPeriodEndThirdNumber: '',
 
     servicesPriceTimeStart: '07:00',
     servicesPriceTimeEnd: '09:00',
@@ -531,6 +531,70 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
+    {
+      pickerId: 41,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'restDiscountPeriodStartFirstNumber',
+          'restDiscountPeriodStartSecondNumber',
+          'restDiscountPeriodStartThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 42,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'restDiscountPeriodEndFirstNumber',
+          'restDiscountPeriodEndSecondNumber',
+          'restDiscountPeriodEndThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 43,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'restActionPeriodStartFirstNumber',
+          'restActionPeriodStartSecondNumber',
+          'restActionPeriodStartThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 44,
+      title: 'Дата',
+      data: createObjectDram(
+        [
+          'restActionPeriodEndFirstNumber',
+          'restActionPeriodEndSecondNumber',
+          'restActionPeriodEndThirdNumber',
+        ],
+        periodData?.day,
+        periodData?.month,
+        periodData?.year,
+      ),
+      pickerValue: pickerDate,
+      key: '',
+    },
   ];
 
   const onchangeValue = value => {
@@ -768,6 +832,34 @@ export const SelectionPage = () => {
         fishingActionPeriodEndFirstNumber: value?.fishingActionPeriodEndFirstNumber,
         fishingActionPeriodEndSecondNumber: value?.fishingActionPeriodEndSecondNumber,
         fishingActionPeriodEndThirdNumber: value?.fishingActionPeriodEndThirdNumber,
+      });
+    } else if (pickerId === 41) {
+      setPickerDate({
+        ...pickerDate,
+        restDiscountPeriodStartFirstNumber: value?.restDiscountPeriodStartFirstNumber,
+        restDiscountPeriodStartSecondNumber: value?.restDiscountPeriodStartSecondNumber,
+        restDiscountPeriodStartThirdNumber: value?.restDiscountPeriodStartThirdNumber,
+      });
+    } else if (pickerId === 42) {
+      setPickerDate({
+        ...pickerDate,
+        restDiscountPeriodEndFirstNumber: value?.restDiscountPeriodEndFirstNumber,
+        restDiscountPeriodEndSecondNumber: value?.restDiscountPeriodEndSecondNumber,
+        restDiscountPeriodEndThirdNumber: value?.restDiscountPeriodEndThirdNumber,
+      });
+    } else if (pickerId === 43) {
+      setPickerDate({
+        ...pickerDate,
+        restActionPeriodStartFirstNumber: value?.restActionPeriodStartFirstNumber,
+        restActionPeriodStartSecondNumber: value?.restActionPeriodStartSecondNumber,
+        restActionPeriodStartThirdNumber: value?.restActionPeriodStartThirdNumber,
+      });
+    } else if (pickerId === 44) {
+      setPickerDate({
+        ...pickerDate,
+        restActionPeriodEndFirstNumber: value?.restActionPeriodEndFirstNumber,
+        restActionPeriodEndSecondNumber: value?.restActionPeriodEndSecondNumber,
+        restActionPeriodEndThirdNumber: value?.restActionPeriodEndThirdNumber,
       });
     }
   };
