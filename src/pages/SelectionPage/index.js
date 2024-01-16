@@ -49,6 +49,11 @@ export const SelectionPage = () => {
     fishingDiscountTimeEnd: '09:00',
     fishingActionTimeStart: '07:00',
     fishingActionTimeEnd: '09:00',
+    fishingActionFree: '1%',
+    fishingActionNoLimit: '2%',
+    fishingActionLimit: '3%',
+    fishingActionAssistant: '4%',
+    fishingActionAshore: '5%',
 
     fishingDiscountPeriodStartFirstNumber: `${currentDay}`,
     fishingDiscountPeriodStartSecondNumber: selectionsDate?.month[currentMonth],
@@ -116,55 +121,55 @@ export const SelectionPage = () => {
 
     servicesDiscount: '6%',
     //    три параметра для цены
-    freeFirstNumber: '1',
+    freeFirstNumber: '0',
     freeSecondNumber: '0',
     freeThirdNumber: '0',
     discountFree: '10%',
     //    три параметра для цены
-    noLimitFirstNumber: '1',
+    noLimitFirstNumber: '0',
     noLimitSecondNumber: '0',
     noLimitThirdNumber: '0',
     discountNoLimit: '12%',
     //    три параметра для цены
-    limitFirstNumber: '1',
+    limitFirstNumber: '0',
     limitSecondNumber: '0',
     limitThirdNumber: '0',
     discountLimit: '13%',
     //    три параметра для цены
-    assistantFirstNumber: '1',
+    assistantFirstNumber: '0',
     assistantSecondNumber: '0',
     assistantThirdNumber: '0',
     discountAssistant: '14%',
     weekendExtraCharge: '20%',
     //    три параметра для цены
-    checkoutPenaltyFirstNumber: '1',
+    checkoutPenaltyFirstNumber: '0',
     checkoutPenaltySecondNumber: '0',
     checkoutPenaltyThirdNumber: '0',
 
     checkoutTimeLimit: '2 часа',
     //    три параметра для цены
-    ashoreCostFirstNumber: '1',
-    ashoreCostSecondNumber: '1',
-    ashoreCostThirdNumber: '1',
+    ashoreCostFirstNumber: '0',
+    ashoreCostSecondNumber: '0',
+    ashoreCostThirdNumber: '0',
     discountAshore: '14%',
     ashoreWeekendExtraCharge: '20%',
     //    три параметра для цены
-    ashoreCheckoutPenaltyFirstNumber: '1',
+    ashoreCheckoutPenaltyFirstNumber: '0',
     ashoreCheckoutPenaltySecondNumber: '0',
     ashoreCheckoutPenaltyThirdNumber: '0',
     ashoreСheckoutTimeLimit: '3 часа',
 
     //    три параметра для цены
-    rentPriceFirstNumber: '1',
+    rentPriceFirstNumber: '0',
     rentPriceSecondNumber: '0',
     rentPriceThirdNumber: '0',
     //    три параметра для цены
-    depositFirstNumber: '1',
-    depositSecondNumber: '1',
+    depositFirstNumber: '0',
+    depositSecondNumber: '0',
     depositThirdNumber: '0',
     //    три параметра для цены
-    damageFirstNumber: '2',
-    damageSecondNumber: '1',
+    damageFirstNumber: '0',
+    damageSecondNumber: '0',
     damageThirdNumber: '0',
   });
 
@@ -686,6 +691,42 @@ export const SelectionPage = () => {
       pickerValue: pickerDate,
       key: '',
     },
+    {
+      pickerId: 51,
+      title: 'Поймал - отпусти',
+      data: createObjectDram(['fishingActionFree'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 52,
+      title: 'Без нормы вылова',
+      data: createObjectDram(['fishingActionNoLimit'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 53,
+      title: 'С нормой вылова',
+      data: createObjectDram(['fishingActionLimit'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 54,
+      title: 'Помощник (1 чел.)',
+      data: createObjectDram(['fishingActionAssistant'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+    {
+      pickerId: 55,
+      title: 'Помощник (1 чел.)',
+      data: createObjectDram(['fishingActionAshore'], interestData?.interest),
+      pickerValue: pickerDate,
+      key: '',
+    },
+   
   ];
 
   // eslint-disable-next-line sonarjs/cognitive-complexity
@@ -992,7 +1033,28 @@ export const SelectionPage = () => {
         ...pickerDate,
         servicesDiscount: value?.servicesDiscount,
       });
-    }
+    } else if (pickerId === 51) {
+      setPickerDate({
+        ...pickerDate,
+        fishingActionFree: value?.fishingActionFree,
+      });
+    } else if (pickerId === 52) {
+      setPickerDate({
+        ...pickerDate,
+        fishingActionNoLimit: value?.fishingActionNoLimit,
+      });
+    } else if (pickerId === 53) {
+      setPickerDate({
+        ...pickerDate,
+        fishingActionLimit: value?.fishingActionLimit,
+      });
+    } 
+
+    // fishingActionFree: '1%',
+    // fishingActionNoLimit: '2%',
+    // fishingActionLimit: '3%',
+    // fishingActionAssistant: '4%',
+    // fishingActionAshore: '5%',
   };
 
   const handleOptionChange = event => setSelectedOption(event.target.value);

@@ -138,6 +138,7 @@ export const interestData = {
 
 export const priceData = {
   freeFirstNumber: [
+    '0',
     '1',
     '2',
     '3',
