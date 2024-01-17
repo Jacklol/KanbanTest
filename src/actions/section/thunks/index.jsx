@@ -1,2 +1,1 @@
-export {SECTION_POST, sectionPost } from './section-post';
-
+export { SECTION_POST, sectionPost } from './section-post';

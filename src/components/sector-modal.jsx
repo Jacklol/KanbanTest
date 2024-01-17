@@ -42,6 +42,7 @@ export const SectorModal = ({
     )}
     <div
       style={{
+        maxWidth: '768px',
         paddingTop: px(alternativeTitle ? 60 : 10),
         overflowY: 'auto',
         height: '100vh',
@@ -73,47 +74,46 @@ export const SectorModal = ({
         }}
       >
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
-      </div>
-      <div
-        style={{
-          paddingTop: px(20),
-          gap: px(10),
-          paddingLeft: px(15),
-          paddingBottom: px(80),
-        }}
-        className="flex  flex-wrap"
-      >
-        {data?.map(item => (
-          <Sector
-            key={item?.id}
-            sectorNumber={item?.sectorNumber}
-            discount={item?.discount}
-            onClick={() => {
-              handleComponentClick(item?.id);
-            }}
-            type={item?.type}
-            price={item?.price}
-            active={selectedItems?.includes(item?.id)}
-          />
-        ))}
-        {buttonTitle && (
-          <div
-            style={{
-              marginRight: px(15),
-            }}
-            className="w-full"
-          >
-            <Button
-              className="w-full border-[1px] border-solid border-[#dddddd]"
-              marginTop={10}
-              height={60}
-              borderRadius={0}
-              onClick={onClick}
+        <div
+          style={{
+            paddingTop: px(20),
+            gap: px(10),
+            paddingBottom: px(80),
+          }}
+          className="flex flex-wrap"
+        >
+          {data?.map(item => (
+            <Sector
+              key={item?.id}
+              sectorNumber={item?.sectorNumber}
+              discount={item?.discount}
+              onClick={() => {
+                handleComponentClick(item?.id);
+              }}
+              type={item?.type}
+              price={item?.price}
+              active={selectedItems?.includes(item?.id)}
+            />
+          ))}
+          {buttonTitle && (
+            <div
+              style={{
+                marginRight: px(15),
+              }}
+              className="w-full"
             >
-              {buttonTitle}
-            </Button>
-          </div>
-        )}
+              <Button
+                className="w-full border-[1px] border-solid border-[#dddddd]"
+                marginTop={10}
+                height={60}
+                borderRadius={0}
+                onClick={onClick}
+              >
+                {buttonTitle}
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   </div>

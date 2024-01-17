@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { sectionPost } from '../actions/section';
+import { sectionUpdate } from '../api/section/update-section';
 import {
   bedObjectCountData,
   capacityCountData,
@@ -20,7 +21,7 @@ import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
-import DatePicker from './date-picker';
+import { DatePicker } from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
 import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
@@ -46,6 +47,7 @@ export const Filter = ({
   date,
   setDate,
   similarSector,
+  setShowFilters,
 }) => {
   const [showModal, setShowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -109,35 +111,13 @@ export const Filter = ({
   };
 
   const sendData = () => {
-    if (modalType === 1) {
-      scrollToBlock;
-    }
-
-    if (
-      (save && scrollIndex.length === 0) ||
-      (saveRest && scrollIndexRest.length === 0) ||
-      (saveRest && scrollIndexService.length === 0)
-    ) {
-      dispatch(sectionPost(formData));
-    }
-  };
-
-  if (modalType === 2) {
-    setSaveRest(true);
-  }
-
-  if (modalType === 3) {
-    setSaveService(true);
-  }
-
-  const shouldDispatchSectionPost =
-    (save && scrollIndex.length === 0) ||
-    (saveRest && scrollIndexRest.length === 0) ||
-    (saveService && scrollIndexService.length === 0);
-
-  if (shouldDispatchSectionPost) {
     dispatch(sectionPost(formData));
-  }
+    setShowFilters(false);
+  };
+  // const updateData = () => {
+  //   dispatch(sectionUpdate(formData));
+  //   setShowFilters(false);
+  // };
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -280,12 +260,6 @@ export const Filter = ({
       pickerValue: date,
     },
   ];
-  console.log(
-    'intervalStartingFromNumber =',
-    assistantData?.assistant
-      .filter(item => Number(item.filter) >= Number(date?.intervalStartingFromNumber))
-      .map(mappedItem => mappedItem.toString()),
-  );
   const sectorValue = useMemo(() => {
     if (
       dataPickersFilters[8]?.pickerValue.sectorShoreSide === '' &&
@@ -465,7 +439,8 @@ export const Filter = ({
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={sendData}
+          // onClick={sectorId ? updateData : sendData}
+          onCLick={sendData}
         >
           Сохранить
         </Button>

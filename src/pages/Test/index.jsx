@@ -38,9 +38,6 @@ export const Test = () => {
     intervalEndsFromNumber: '100',
     similarSector: '0',
   });
-  useEffect(() => {
-    console.log('dataPickerFilters', dataPickerFilters);
-  }, [dataPickerFilters]);
   const [isShow, setIsShow] = useState(false);
   const [phone, setPhone] = useState('+75297776655');
   const [schemaUrl, setSchemaUrl] = useState('');

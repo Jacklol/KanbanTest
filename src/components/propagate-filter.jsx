@@ -101,7 +101,6 @@ export const PropagateFilter = ({ setDataPickerId, setShow, date, setDate }) => 
               intervalStartingFromNumber: date?.intervalStartingFromNumber,
               intervalEndsFromNumber: date?.intervalEndsFromNumber,
             });
-            console.log(date);
           }}
         >
           Применить

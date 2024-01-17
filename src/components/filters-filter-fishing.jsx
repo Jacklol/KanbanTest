@@ -37,6 +37,7 @@ export const FiltersFilterFishing = ({
   setDataPickerId,
   setImgUrl,
   setSchemaUrl,
+  setSaveDescription,
 }) => {
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);

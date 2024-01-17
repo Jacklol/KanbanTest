@@ -14,9 +14,12 @@ import {
   LocationCreator,
   RoundedButton,
   SectorModal,
+  SortModal,
 } from '../../components';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { sortValues } from '../../constants/Component/sector';
 import { px } from '../../constants/Px';
 import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
@@ -49,6 +52,14 @@ const toFormData = object => {
   return formData;
 };
 
+const mapPlace = (data, dataPickerFilters) => ({
+  freeZone: { active: data.includes('free'), count: dataPickerFilters?.freeZone },
+  bridge: data.includes('bridge'),
+  pontoon: data.includes('pontoon'),
+  english: data.includes('english'),
+  wild: data.includes('wild'),
+});
+
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
   const { isOpen: access, openModal: openAccess, closeModal: closeAccess } = useModal();
@@ -59,11 +70,11 @@ export const OfferMenuPage = () => {
   const locations = useSelector(locationsSelector);
   const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
-
   const [modalType, setModalType] = useState(1);
   const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
   const [imgUrl, setImgUrl] = useState('');
   const [schemaUrl, setSchemaUrl] = useState('');
+  const [currentSector, setCurrentSector] = useState();
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
     1: [],
     2: [],
@@ -78,7 +89,9 @@ export const OfferMenuPage = () => {
     11: [],
     12: [],
   });
-
+  useEffect(() => {
+    console.log('selectedOptionsObjectFilters:', selectedOptionsObjectFilters);
+  }, [selectedOptionsObjectFilters]);
   const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
     1: [],
     2: [''],
@@ -92,14 +105,38 @@ export const OfferMenuPage = () => {
     10: [],
     11: [''],
   });
-
+  useEffect(() => {
+    console.log('selectedObjectFiltersRest:', selectedObjectFiltersRest);
+  }, [selectedObjectFiltersRest]);
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
     1: [],
     2: [''],
     3: [''],
   });
+  useEffect(() => {
+    console.log('selectedObjectFiltersService:', selectedObjectFiltersService);
+  }, [selectedObjectFiltersService]);
+  // барабаны
+  const [dataPickerFilters, setDataPickerFilters] = useState({
+    freeZone: '2',
+    capacity: '0',
+    sleepingPlace: '0',
+    hotel: '0',
+    capacityObject: '0',
+    bedObject: '0',
+    sectorShoreSide: '',
+    sectorShoreNumber: '',
+    sectorShoreLetter: '',
+    intervalStartingFromNumber: '1',
+    intervalEndsFromNumber: '100',
+    similarSector: '0',
+  });
+
   const [postData, setPostData] = useState({
-    number: '11',
+    number:
+      dataPickerFilters.sectorShoreSide +
+      dataPickerFilters.sectorShoreNumber +
+      dataPickerFilters.sectorShoreLetter,
     name: '',
     description: '',
     place: {
@@ -126,21 +163,6 @@ export const OfferMenuPage = () => {
     images: [],
     schemas: [],
   });
-  // барабаны
-  const [dataPickerFilters, setDataPickerFilters] = useState({
-    freeZone: '0',
-    capacity: '0',
-    sleepingPlace: '0',
-    hotel: '0',
-    capacityObject: '0',
-    bedObject: '0',
-    sectorShoreSide: '',
-    sectorShoreNumber: '',
-    sectorShoreLetter: '',
-    intervalStartingFromNumber: '1',
-    intervalEndsFromNumber: '100',
-    similarSector: '0',
-  });
   // похожие сектора
   const similarSector = ['12', 'Л12M', 'П1S'];
   const [saveDescription, setSaveDescription] = useState({
@@ -149,7 +171,7 @@ export const OfferMenuPage = () => {
     saveServiceDescription: false,
   });
 
-  const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
+  const { isOpen: choice, openModal: openChoice, closeModal: closeChoice } = useModal();
   const {
     isOpen: fishingMenu,
     openModal: openFishingMenu,
@@ -181,95 +203,43 @@ export const OfferMenuPage = () => {
   useEffect(() => {
     if (!auth) navigate('/login');
   }, []);
-
   useEffect(() => {
     dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
   }, [activeIndex, locations]);
-
-  /* const [modalType, setModalType] = useState(1);
-  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
-  const [imgUrl, setImgUrl] = useState('');
-  const [schemaUrl, setSchemaUrl] = useState('');
-  const [postData, setPostData] = useState({
-    number: '11',
-    name: '',
-    description: '',
-    place: {
-      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-      bridge: selectedOptionsObjectFilters[1].includes('bridge'),
-      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
-      english: selectedOptionsObjectFilters[1].includes('english'),
-      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
-    },
-    landscape: [],
-    conditions: [],
-    objects: [],
-    objectType: {},
-    conveniences: [{}],
-    fishingType: '',
-    discipline: [],
-    direction: [],
-    additionalConditions: [],
-    fishType: [],
-    aquazone: [],
-    forRest: [],
-    services: [],
-    locationId: '',
-    images: '',
-    schemas: '',
-  }); */
-
+  const mapObjectType = data => ({
+    opened:
+      modalType === 1 ? data.includes('opened') : modalType === 2 && data?.includes('openedObject'),
+    closed:
+      modalType === 1 ? data.includes('closed') : modalType === 2 && data?.includes('closedObject'),
+    spaType: modalType === 2 && data[8][0],
+  });
+  const [showFilters, setShowFilters] = useState(false);
   useEffect(() => {
-    const data =
-      modalType === 1
-        ? selectedOptionsObjectFilters
-        : modalType === 2
-          ? selectedObjectFiltersRest
-          : selectedObjectFiltersService;
-    const locationRest = [].concat(selectedObjectFiltersRest[4], selectedObjectFiltersRest[7]);
+    console.log('currentSector:', currentSector);
+  });
+  const mapData = (data, locationRest) => {
     const key =
       modalType === 1
         ? 'saveFishingDescription'
         : modalType === 2
           ? 'saveRestDescription'
           : 'saveServiceDescription';
-    setPostData({
-      number: '11',
+
+    return {
+      number:
+        dataPickerFilters.sectorShoreSide +
+        dataPickerFilters.sectorShoreNumber +
+        dataPickerFilters.sectorShoreLetter,
       name: modalType === 1 ? locationsNameId?.title : data[2],
       description: saveDescription[key]
-        ? modalType === 1
-          ? data[7][0]
-          : modalType === 2
-            ? data[11][0]
-            : data[3][0]
+        ? data[modalType === 1 ? 7 : modalType === 2 ? 11 : 3][0]
         : '',
-      place: {
-        freeZone: data[1].includes('free'),
-        bridge: data[1].includes('bridge'),
-        pontoon: data[1].includes('pontoon'),
-        english: data[1].includes('english'),
-        wild: data[1].includes('wild'),
-      },
+      place: mapPlace(data[1], dataPickerFilters),
       landscape: modalType === 1 ? data[2] : modalType === 2 ? locationRest : [],
       conditions: modalType === 3 ? [] : data[3],
       objects: modalType === 1 ? data[4] : modalType === 2 ? data[1] : [],
       conveniences: [{ geu: '1' }, { geu: '2' }],
-      objectType: {
-        opened:
-          modalType === 1
-            ? data[5].includes('opened')
-            : modalType === 2
-              ? data[5]?.includes('openedObject')
-              : false,
-        closed:
-          modalType === 1
-            ? data[5].includes('closed')
-            : modalType === 2
-              ? data[5]?.includes('closedObject')
-              : false,
-
-        spaType: modalType === 2 && data[8][0],
-      },
+      objectType: mapObjectType(data[5]),
       fishingType: modalType === 1 ? data[8] : '',
       discipline: modalType === 1 ? data[9] : [],
       direction: modalType === 1 ? data[10] : [],
@@ -278,12 +248,24 @@ export const OfferMenuPage = () => {
       aquazone: data[9] || [],
       forRest: data[10] || [],
       services: modalType === 1 || modalType === 2 ? [] : data[1],
-      //  locationId:locationsNameId?.id,
       locationId: locations && locations[activeIndex]?.id,
       images: imgUrl,
       schemas: schemaUrl,
-    });
-  }, [
+    };
+  };
+  const useEffectFunction = () => {
+    const data =
+      modalType === 1
+        ? selectedOptionsObjectFilters
+        : modalType === 2
+          ? selectedObjectFiltersRest
+          : selectedObjectFiltersService;
+
+    const locationRest = [].concat(selectedObjectFiltersRest[4], selectedObjectFiltersRest[7]);
+    setPostData(mapData(data, locationRest));
+  };
+
+  useEffect(useEffectFunction, [
     selectedOptionsObjectFilters,
     selectedObjectFiltersService,
     selectedObjectFiltersRest,
@@ -301,8 +283,12 @@ export const OfferMenuPage = () => {
 
   const formData = toFormData(postData);
 
-  console.log('images', imgUrl);
-
+  const [showSort, setShowSort] = useState(false);
+  const [selectedOption, setSelectedOption] = useState('default');
+  const handleOptionChange = event => setSelectedOption(event.target.value);
+  const handleCloseSort = () => {
+    setShowSort(false);
+  };
   return (
     <>
       <div className="home-add-popup-container" style={{ height: px(60) }}>
@@ -513,6 +499,12 @@ export const OfferMenuPage = () => {
           date={dataPickerFilters}
           setDate={setDataPickerFilters}
           similarSector={similarSector}
+          showFilters={showFilters}
+          setShowFilters={setShowFilters}
+          setShowSort={setShowSort}
+          sectors={locations && locations[activeIndex]?.sections}
+          handleComponentClick={handleComponentClick}
+          setCurrentSector={setCurrentSector}
         />
       </Modal>
 
@@ -843,7 +835,7 @@ export const OfferMenuPage = () => {
               height={60}
               className="w-full"
               onClick={() => {
-                openChoise();
+                openChoice();
               }}
             >
               Создать новую группу
@@ -852,7 +844,7 @@ export const OfferMenuPage = () => {
         </div>
       </Modal>
 
-      <Modal noDraggable isOpen={choise} onClose={closeChoise}>
+      <Modal noDraggable isOpen={choice} onClose={closeChoice}>
         <div className="absolute left-0 top-0 z-50 w-full bg-white">
           <SectorModal
             subTitle="Выбор"
@@ -864,11 +856,11 @@ export const OfferMenuPage = () => {
             buttonTitle="Применить"
             onClick={() => {
               /* closeOtherModals(0); */
-              /* openChoise(); */
+              /* openChoice(); */
               dispatch(
                 createGroup({ locationId: locations[activeIndex].id, sectionIds: selectedItems }),
               );
-              closeChoise();
+              closeChoice();
             }}
           />
 
@@ -890,10 +882,10 @@ export const OfferMenuPage = () => {
               {selectedItems?.length ? (
                 <RoundedButton bgShadow>
                   <Icon
-                    /* onClick={() => {
-                      setShow(false);
+                    onClick={() => {
+                      // setShow(false);
                       setShowSort(true);
-                    }} */
+                    }}
                     type={TypesIcon.REMOVEALPHABET}
                     viewBox="0 0 26 41"
                     width={px(26)}
@@ -903,10 +895,10 @@ export const OfferMenuPage = () => {
               ) : (
                 <RoundedButton bgShadow>
                   <Icon
-                    /* onClick={() => {
-                      setShow(false);
+                    onClick={() => {
+                      // setShow(false);
                       setShowSort(true);
-                    }} */
+                    }}
                     type={TypesIcon.ALPHABET}
                     viewBox="0 0 8.939 40.957"
                     width={px(8.939)}
@@ -918,6 +910,14 @@ export const OfferMenuPage = () => {
           </div>
         </div>
       </Modal>
+      <DraggableModal show={showSort} onClose={handleCloseSort}>
+        <SortModal
+          title="Сортировка"
+          data={sortValues}
+          selectedOption={selectedOption}
+          handleOptionChange={handleOptionChange}
+        />
+      </DraggableModal>
     </>
   );
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getEvent } from '../actions/event';
+import { sectorModal } from '../constants/Component/sector-modal';
 import { px } from '../constants/Px';
 import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
@@ -9,6 +10,7 @@ import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
+import { Sector } from './sector';
 
 export const FishingMenu = ({
   objectDropdownList,
@@ -32,13 +34,25 @@ export const FishingMenu = ({
   setSaveDescription,
   setActiveIndex,
   similarSector,
+  showSort,
+  setShowSort,
+  handleComponentClick,
+  selectedItems,
+  setSelectedItems,
+  showFilters,
+  setShowFilters,
+  sectors,
+  setCurrentSector,
+  setCurrentSectorData,
 }) => {
   const eventObject = useSelector(galleryObjectSelector);
   const dispatch = useDispatch();
-  const [showFilters, setShowFilters] = useState(false);
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
+  useEffect(() => {
+    console.log('ALL SECTORS:', sectors);
+  }, [sectors]);
   return (
     <div className=" relative  h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
@@ -65,6 +79,32 @@ export const FishingMenu = ({
               objectDropdownList={objectDropdownList}
             />
           </div>
+          {!showFilters && (
+            <div
+              style={{
+                paddingTop: px(20),
+                gap: px(10),
+                paddingBottom: px(80),
+              }}
+              className="flex flex-wrap"
+            >
+              {sectors?.map(item => (
+                <Sector
+                  key={item?.id}
+                  sectorNumber={item?.number}
+                  discount={item?.discount}
+                  onClick={() => {
+                    handleComponentClick(item?.id);
+                    setShowFilters(true);
+                    setCurrentSector(item);
+                  }}
+                  type={item}
+                  price={item?.price}
+                />
+              ))}
+            </div>
+          )}
+
           {showFilters && (
             <Filter
               setSelectedObjectFiltersService={setSelectedObjectFiltersService}
@@ -74,7 +114,6 @@ export const FishingMenu = ({
               selectedOptionsObjectFilters={selectedOptionsObjectFilters}
               setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               modalType={modalType}
-              setShowFilters={setShowFilters}
               date={date}
               setDate={setDate}
               setImgUrl={setImgUrl}
@@ -85,15 +124,17 @@ export const FishingMenu = ({
               saveDescription={saveDescription}
               setSaveDescription={setSaveDescription}
               similarSector={similarSector}
+              setShowFilters={setShowFilters}
             />
           )}
         </div>
       </div>
       {!showFilters && (
         <div
-          className=" fixed flex w-full max-w-[768px] flex-row items-center justify-center"
+          className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
             bottom: px(54),
+            gap: px(10),
           }}
         >
           <RoundedButton
@@ -114,6 +155,19 @@ export const FishingMenu = ({
               fill="#0A84FE"
             />
           </RoundedButton>
+          {sectorModal.length > 0 && (
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {
+                  setShowSort(true);
+                }}
+                type={TypesIcon.FILTER}
+                viewBox="0 0 25 24"
+                width={px(25)}
+                height={px(24)}
+              />
+            </RoundedButton>
+          )}
         </div>
       )}
     </div>
