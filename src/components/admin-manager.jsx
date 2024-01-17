@@ -15,6 +15,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
   const profileById = useSelector(profileByIdSelector);
+  const [avatar, setAvatar] = useState();
 
   const handleControl = () => {
     if (admin.status === 'PENDING') setControl(!control);
@@ -31,8 +32,10 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   };
 
   useEffect(() => {
-    dispatch(getProfileById({ id: admin?.adminId }));
+    dispatch(getProfileById({ id: admin?.adminId })).then(res => setAvatar(res.payload.data.avatar.url));
   }, []);
+
+  console.log(profileById?.avatar?.url);
 
   return (
     <div className={className} style={style}>
@@ -45,7 +48,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       >
         <img
           className="rounded-[50%]"
-          src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+          src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
           alt="user"
           style={{
             height: px(60),

@@ -9,8 +9,6 @@ import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
-import { profileSelector, profileByIdSelector } from '../../selectors/profile';
-import { getProfileById } from '../../actions/profile';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -21,7 +19,6 @@ export const AccountControl = () => {
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
   const profile = useSelector(profileSelector);
-  const profileById = useSelector(profileByIdSelector);
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
