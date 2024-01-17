@@ -78,13 +78,9 @@ export const FishingMenu = ({
         <div
           style={{
             paddingRight: px(11),
-            paddingLeft: px(11),
+            paddingLeft: px(12),
             paddingBottom: px(80),
             width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
           }}
         >
           <div

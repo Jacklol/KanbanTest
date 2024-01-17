@@ -29,6 +29,8 @@ export const alphabet = {
   ],
 };
 
+export const test = ['Л', 'П'];
+
 export const interestData = {
   interest: [
     '1%',
@@ -135,7 +137,8 @@ export const interestData = {
 };
 
 export const priceData = {
-  firstNumber: [
+  freeFirstNumber: [
+    '0',
     '1',
     '2',
     '3',
@@ -237,7 +240,7 @@ export const priceData = {
     '99',
     '100',
   ],
-  secondNumber: [
+  freeSecondNumber: [
     '0',
     '50',
     '100',
@@ -259,7 +262,7 @@ export const priceData = {
     '900',
     '950',
   ],
-  thirdNumber: [
+  freeThirdNumber: [
     '0',
     '1000',
     '2000',
@@ -1085,35 +1088,6 @@ export const arrayTest = {
   ],
 };
 
-export const periodStartData = {
-  periodStart: [
-    '01:00',
-    '02:00',
-    '03:00',
-    '04:00',
-    '05:00',
-    '06:00',
-    '07:00',
-    '08:00',
-    '09:00',
-    '10:00',
-    '11:00',
-    '12:00',
-    '13:00',
-    '14:00',
-    '15:00',
-    '16:00',
-    '17:00',
-    '18:00',
-    '19:00',
-    '20:00',
-    '21:00',
-    '22:00',
-    '23:00',
-    '24:00',
-  ],
-};
-
 export const periodEndData = {
   periodEnd: [
     '01:00',
@@ -1143,9 +1117,22 @@ export const periodEndData = {
   ],
 };
 
-export const checkoutTimeLimitData = {
-  checkoutTimeLimit: [
-    '0',
+export const periodData = {
+  month: [
+    'Январь',
+    'Февраль',
+    'Март',
+    'Апрель',
+    'Май',
+    'Июнь',
+    'Июль',
+    'Август',
+    'Сентябрь',
+    'Октябрь',
+    'Ноябрь',
+    'Декабрь',
+  ],
+  day: [
     '1',
     '2',
     '3',
@@ -1170,6 +1157,52 @@ export const checkoutTimeLimitData = {
     '22',
     '23',
     '24',
+    '25',
+    '26',
+    '27',
+    '28',
+    '29',
+    '30',
+    '31',
+  ],
+  year: [
+    '2023',
+    '2024',
+    '2025',
+    '2026',
+    '2028',
+    '2029',
+    '2030',
+    '2031',
+    '2032',
+    '2033',
+    '2034',
+    '2035',
+    '2036',
+    '2037',
+    '2038',
+    '2039',
+    '2040',
+    '2041',
+    '2042',
+    '2043',
+    '2044',
+    '2045',
+    '2046',
+    '2047',
+    '2048',
+    '2049',
+    '2050',
+    '2051',
+    '2052',
+    '2053',
+    '2054',
+    '2055',
+    '2056',
+    '2057',
+    '2058',
+    '2059',
+    '2060',
   ],
 };
 export const sectorData = {

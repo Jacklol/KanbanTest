@@ -1661,6 +1661,7 @@ export const priceMenuData = [
     iconWidth: px(51),
     iconHeight: px(23),
     viewBox: '0 0 51 23',
+    type: 'fishing',
   },
   {
     id: 2,
@@ -1670,6 +1671,7 @@ export const priceMenuData = [
     iconWidth: px(18),
     iconHeight: px(43),
     viewBox: '0 0 18 43',
+    type: 'rest',
   },
   {
     id: 3,
@@ -1679,6 +1681,7 @@ export const priceMenuData = [
     iconWidth: px(53),
     iconHeight: px(43),
     viewBox: '0 0 53 43',
+    type: 'services',
   },
 ];
 

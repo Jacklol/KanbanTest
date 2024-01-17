@@ -1,13 +1,10 @@
-
+export { deleteBiometric } from './delete-biometric';
+export { deleteProfile } from './delete-profile';
+export { emailEnd } from './email-end';
+export { emailStart } from './email-start';
 export { getProfile } from './get-profile';
 export { getProfileById } from './get-profile-by-id';
-export { emailStart } from './email-start';
-export { emailEnd } from './email-end';
-export { deleteProfile } from './delete-profile';
-export { updateProfile } from './update-profile';
-export { profileSocials } from './profile-socials';
-export { profilePassport } from './profile-passport';
 export { profileAvatar } from './profile-avatar';
-
-
-
+export { profilePassport } from './profile-passport';
+export { profileSocials } from './profile-socials';
+export { updateProfile } from './update-profile';

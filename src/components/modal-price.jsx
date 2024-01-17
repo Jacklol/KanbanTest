@@ -1,23 +1,20 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router';
 
-import { priceMenuData } from '../constants/Component';
 import { priceModalSectors, tarifCardValues } from '../constants/Component/price-modal';
+import { getHeader } from '../constants/Function';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { Dropdown } from './dropdown';
-import { Icon } from './Icon';
+import { ObjectPriceDiscountAction } from './object-price-discount-action';
+import { ObjectTypes } from './object-types';
+import { Period } from './period';
 import { Sector } from './sector';
 import { TarifCard } from './tarif-card';
 import { TarifInfo } from './tarif-info';
 
 export const ModalPrice = ({
-  checkPrice,
-  isCheckedPrice,
-  checkCard,
-  isChecked,
   dropdownTitle,
   onClick,
   buttonTitle,
@@ -25,12 +22,18 @@ export const ModalPrice = ({
   selectedOption,
   handleOptionChange,
   pickerDate,
+  drumData,
+  type,
+  handleTypeChange,
+  priceDiscountAction,
+  handlePriceDiscountActionChange,
 }) => {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
     <div style={{ paddingBottom: px(80) }}>
       <div
@@ -43,106 +46,22 @@ export const ModalPrice = ({
           paddingBottom: px(80),
         }}
       >
-        <div className="flex" style={{ gap: px(10), marginBottom: px(20) }}>
-          {priceMenuData.map(item => (
-            <div
-              key={item?.id}
-              className="relative bg-[#082341]"
-              style={{ height: px(222), width: px(90), borderRadius: px(15) }}
-            >
-              <div
-                className="absolute flex w-full items-center justify-center"
-                style={{
-                  top: px(20),
-                }}
-              >
-                <Icon
-                  type={item.iconType}
-                  width={item.iconWidth}
-                  height={item.iconHeight}
-                  viewBox={item.viewBox}
-                />
-              </div>
-
-              <div
-                className="flex-column absolute flex w-full items-center justify-center "
-                style={{
-                  top: px(76),
-                }}
-              >
-                {item.subTitle.map(elem => (
-                  <p
-                    key={elem}
-                    className="font-light text-white"
-                    style={{ fontSize: px(10), lineHeight: px(13) }}
-                  >
-                    {elem}
-                  </p>
-                ))}
-              </div>
-
-              <p
-                className="absolute w-full text-center font-normal text-white"
-                style={{
-                  top: px(151),
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }}
-              >
-                {item.title}
-              </p>
-
-              <div
-                className="absolute flex w-full flex-row items-center justify-center "
-                style={{
-                  top: px(181),
-                }}
-              >
-                <Checkbox
-                  margin
-                  onChange={() => checkCard(item?.id)}
-                  checked={isChecked?.[item?.id]}
-                />
-              </div>
-            </div>
-          ))}
+        <div
+          style={{
+            marginBottom: px(20),
+          }}
+        >
+          <ObjectTypes type={type} handleTypeChange={handleTypeChange} />
         </div>
-        <div style={{ gap: px(10), marginBottom: px(20) }} className="flex">
-          {['Цена', 'Скидка', 'Акция'].map((element, index) => (
-            <div
-              key={element}
-              onClick={() => checkPrice(index)}
-              onKeyDown={() => checkPrice(index)}
-              className={` ${
-                isCheckedPrice?.[index] ? 'bg-[#212B35] text-[#0A84FE]' : 'text-[rgb(0,0,0,0.5)]'
-              } flex-column m-auto flex items-center justify-center border-[1px] border-solid border-[black]`}
-              style={{
-                width: px(90),
-                height: px(90),
-                borderRadius: px(17),
-                paddingTop: px(15),
-                paddingBottom: px(15),
-                gap: px(9.16),
-              }}
-            >
-              <div className="flex w-full items-center justify-center">
-                {isCheckedPrice?.[index] ? (
-                  <Icon
-                    type={TypesIcon.BLUEPRICE}
-                    width={px(24)}
-                    height={px(27)}
-                    viewBox="0 0 24 27"
-                  />
-                ) : (
-                  <Icon type={TypesIcon.PRICE} width={px(24)} height={px(27)} viewBox="0 0 24 27" />
-                )}
-              </div>
-
-              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-                {element}
-              </p>
-            </div>
-          ))}
+        <div
+          style={{
+            marginBottom: px(20),
+          }}
+        >
+          <ObjectPriceDiscountAction
+            priceDiscountAction={priceDiscountAction}
+            handlePriceDiscountActionChange={handlePriceDiscountActionChange}
+          />
         </div>
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
 
@@ -170,6 +89,7 @@ export const ModalPrice = ({
             />
           ))}
         </div>
+
         <div
           style={{
             gap: px(10),
@@ -202,7 +122,12 @@ export const ModalPrice = ({
           className="flex items-center justify-between"
         >
           <div />
-          <div>
+          <div
+            style={{
+              paddingLeft: px(100),
+              paddingRight: px(69),
+            }}
+          >
             <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
           </div>
           <Checkbox
@@ -228,146 +153,43 @@ export const ModalPrice = ({
               Указать время работы
             </p>
           </div>
-          <div
-            style={{
-              gap: px(36),
-            }}
-            className="flex "
-          >
-            <div style={{ gap: px(13) }} className="flex flex-col ">
-              <div>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Начало периода
-                </p>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Время
-                </p>
-              </div>
-              <div>
-                <div
-                  onClick={() => {
-                    openPicker(1);
-                  }}
-                  onKeyDown={() => {
-                    openPicker(2);
-                  }}
-                  style={{ fontSize: px(20), lineHeight: px(26) }}
-                >
-                  {pickerDate?.periodStart}
-                </div>
-                <hr
-                  className="text-black opacity-30"
-                  style={{
-                    marginTop: px(4),
-                    width: px(50),
-                  }}
-                />
-              </div>
-            </div>
-            <div style={{ gap: px(13) }} className="flex flex-col ">
-              <div>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Конец периода
-                </p>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
-                  className="font-normal opacity-50"
-                >
-                  Время
-                </p>
-              </div>
-              <div
-                onClick={() => {
-                  openPicker(1);
-                }}
-                onKeyDown={() => {
-                  openPicker(1);
-                }}
-              >
-                <p style={{ fontSize: px(20), lineHeight: px(26) }}>{pickerDate?.periodEnd}</p>
-                <hr
-                  className="text-black opacity-30"
-                  style={{
-                    marginTop: px(4),
-                    width: px(50),
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          style={{
-            paddingTop: px(40),
-          }}
-        >
-          <TarifInfo
-            header="Тариф для 1-го гостя"
+          <Period
+            onlyTime
             openPicker={openPicker}
             pickerDate={pickerDate}
+            type={type}
+            paddingBottom={13}
+            priceDiscountAction={priceDiscountAction}
           />
         </div>
         <div
           style={{
-            paddingTop: px(20),
-            paddingBottom: px(13.7),
+            paddingTop: px(40),
+            paddingBottom: px(40),
           }}
         >
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Предельное время позднего выезда
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Период
-          </p>
-        </div>
-
-        <div
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            paddingBottom: px(5),
-          }}
-          className="inline-block border-b-[1px] border-solid border-black border-opacity-30"
-          onClick={() => {
-            openPicker(6);
-          }}
-          onKeyDown={() => {
-            openPicker(6);
-          }}
-        >
-          2 часа
+          <TarifInfo
+            header={getHeader(type, priceDiscountAction)?.title}
+            activeIds={getHeader(type, priceDiscountAction)?.activeIds}
+            type={type}
+            priceDiscountAction={priceDiscountAction}
+            openPicker={openPicker}
+            pickerDate={pickerDate}
+            drumData={drumData}
+          />
         </div>
         <div style={{ gap: px(20) }} className="flex flex-col">
           {tarifCardValues?.map(item => (
-            <div key={item?.id} className="flex items-center justify-between">
+            <div key={item?.id} className="flex items-center">
               <div />
-              <TarifCard
-                price={item?.price}
-                time={item?.time}
-                endTime={item?.endTime}
-                typeTime={item?.typeTime}
-              />
+              <div
+                style={{
+                  paddingLeft: px(100),
+                  paddingRight: px(69),
+                }}
+              >
+                <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+              </div>
               <Checkbox
                 margin
                 checked={selectedOption === item?.value}
