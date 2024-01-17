@@ -111,7 +111,7 @@ export const StyledInput = ({
           }
           className={`font-normal outline-none focus:outline-none  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } min-w-full  placeholder:text-black `}
+          } min-w-full  placeholder:text-black disabled:text-black`}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
