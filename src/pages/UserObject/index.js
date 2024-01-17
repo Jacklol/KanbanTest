@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getEvent } from '../../actions/event';
-import { getProfile } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
@@ -14,7 +13,7 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { profileSelector } from '../../selectors/profile';
+import { eventSelector } from '../../selectors/event';
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
@@ -22,8 +21,7 @@ export const UserObjectPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const prevScrollTop = useRef(0);
-
-  const profile = useSelector(profileSelector);
+  const event = useSelector(eventSelector);
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
@@ -46,8 +44,7 @@ export const UserObjectPage = () => {
     }
   };
 
-  const zeroId = addLeadingZeros(profile?.id);
-  const number = (profile?.name?.length ?? 0) + (profile?.surname?.length ?? 0);
+  const zeroId = addLeadingZeros(id);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,12 +64,6 @@ export const UserObjectPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]);
-
-  useEffect(() => {
     if (show || showSearch) {
       disableBodyScroll(document.querySelector('body'));
     } else {
@@ -83,10 +74,10 @@ export const UserObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
-
+  console.log(event);
   return (
     <div>
-      {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
+      {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
           <StyledAvatar index={0} />
@@ -99,7 +90,7 @@ export const UserObjectPage = () => {
           className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
-          {profile?.profileImage?.url ? (
+          {event?.image ? (
             <img
               alt="avatar"
               style={{
@@ -107,7 +98,7 @@ export const UserObjectPage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+              src={`${process.env.REACT_APP_STATIC_URL}${event?.image}`}
             />
           ) : (
             <Icon
@@ -119,10 +110,9 @@ export const UserObjectPage = () => {
             />
           )}
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile?.surname}` : profile?.name}
+          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }} className="line-clamp-1">
+            {event?.name}
           </h1>
-
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
 

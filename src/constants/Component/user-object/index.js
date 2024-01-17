@@ -139,7 +139,7 @@ export const userObjectData = [
     width: 30.086,
     height: 25.674,
     viewBox: '0 0 30.086 25.674',
-    link: 'mobile',
+    link: 'user-object',
     bottom: px(25),
   },
 
@@ -150,7 +150,7 @@ export const userObjectData = [
     width: 24.964,
     height: 25.423,
     viewBox: '0 0 24.964 25.423',
-    link: 'block-account',
+    link: 'user-object',
     bottom: px(23),
   },
   {
@@ -160,7 +160,7 @@ export const userObjectData = [
     width: 24.964,
     height: 25.423,
     viewBox: '0 0 24.964 25.423',
-    link: 'transfer',
+    link: 'user-object',
     bottom: px(25),
   },
   {
