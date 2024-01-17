@@ -1,18 +1,19 @@
-import { useContext, useEffect, useRef, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { getProfile } from '../../actions/profile';
+import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
+import { Banner } from '../../components/banner';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
-import Banner from '../../components/banner';
-import DraggableModal from '../../components/draggable-modal';
+import { StateContext } from '../../components/state-provider';
+import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
-import ad2Image from '../../assets/images/ad-2.png';
-import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
-import { getProfile } from '../../actions/profile';
-import { StateContext } from '../../components/state-provider';
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
-import { addLeadingZeros } from '../../constants/Function';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -38,11 +39,11 @@ export const UserProfile = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
+      const { scrollTop, scrollHeight } = document.documentElement;
 
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
     window.addEventListener('scroll', handleScroll);
@@ -97,7 +98,7 @@ export const UserProfile = () => {
               width={px(40)}
               height={px(40)}
               viewBox="0 0 40 40"
-              type={'USERPHOTO'}
+              type="USERPHOTO"
             />
           )}
 
@@ -197,6 +198,8 @@ export const UserProfile = () => {
                 flex-row items-center border-opacity-30 ${
                   item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                 }`}
+                  onClick={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
+                  onKeyDown={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
                 >
                   <h1
                     className="
