@@ -175,8 +175,6 @@ export const AccessSettings = ({ data, sectors }) => {
       );
   }, [periodValue]);
 
-  console.log(periodValue);
-
   useEffect(() => {
     if (data)
       dispatch(
@@ -215,7 +213,6 @@ export const AccessSettings = ({ data, sectors }) => {
     data && data?.payment?.length > 0 && setCard(data?.payment?.includes('card'));
     data && data?.payment?.length > 0 && setMoney(data?.payment?.includes('money'));
   }, []);
-  console.log(data);
 
   return (
     <section className="container">
@@ -247,6 +244,7 @@ export const AccessSettings = ({ data, sectors }) => {
                 fontSize: px(15),
                 lineHeight: px(20),
                 color: '#0A84FE',
+                cursor: 'pointer',
               }}
             >
               {hide ? 'показать' : 'скрыть'}

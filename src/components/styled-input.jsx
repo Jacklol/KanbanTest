@@ -32,8 +32,8 @@ export const StyledInput = ({
   letEmailValidation,
   cursorPointer,
   onKeyDown,
-                              maxlength,
-  titleColor
+  maxLength,
+  titleColor,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -41,9 +41,9 @@ export const StyledInput = ({
   const [isValidEmail, setIsValidEmail] = useState(true);
   return (
     <div
-      className={` flex flex-column min-w-full ${
+      className={` flex-column flex min-w-full ${
         !isValidEmail
-          ? 'border-solid border-[2px] border-[red]'
+          ? 'border-[2px] border-solid border-[red]'
           : `border-solid  border-black border-opacity-30 ${
               isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
             }`
@@ -60,14 +60,14 @@ export const StyledInput = ({
     >
       {!isSettingsProfilePage && !withDatePicker ? (
         <p
-          className={`text-[black] font-normal  ${
+          className={`font-normal text-[black]  ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
           }`}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
             marginRight: bigTitle && px(-18),
-            color: titleColor && 'red'
+            color: titleColor && 'red',
           }}
         >
           {title}
@@ -76,11 +76,11 @@ export const StyledInput = ({
         !isSettingsProfilePage &&
         withDatePicker && (
           <div
-            className='flex flex-row w-full items-center'
+            className="flex w-full flex-row items-center"
             style={{ gap: px(20), marginRight: bigTitle && withDatePicker && px(-18) }}
           >
             <p
-              className={`text-[black] font-normal`}
+              className={`font-normal text-[black]`}
               style={{
                 lineHeight: `${px(26)}`,
                 fontSize: `${px(20)}`,
@@ -101,12 +101,17 @@ export const StyledInput = ({
       {phoneInput ? (
         <InputMask
           mask={
-          country ? (country !== 'Беларусь'?'+7 (999) 999-99-99' : '+375 (99) 999-99-99')
-            :(value[1] === '7'? '+7 (999) 999-99-99' : '+375 (99) 999-99-99')
+            country
+              ? country !== 'Беларусь'
+                ? '+7 (999) 999-99-99'
+                : '+375 (99) 999-99-99'
+              : value[1] === '7'
+                ? '+7 (999) 999-99-99'
+                : '+375 (99) 999-99-99'
           }
-          className={`focus:outline-none outline-none font-normal  ${
+          className={`font-normal outline-none focus:outline-none  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } placeholder:text-black  min-w-full `}
+          } min-w-full  placeholder:text-black `}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -114,7 +119,7 @@ export const StyledInput = ({
           }}
           disabled={navigate || disabled ? true : false}
           placeholder={placeholder}
-          onChange={(e) => onChange(e, title)}
+          onChange={e => onChange(e, title)}
           value={value}
           onFocus={onFocus}
           onBlur={onBlur}
@@ -122,7 +127,7 @@ export const StyledInput = ({
       ) : options ? (
         <select
           value={value}
-          onChange={(e) => onChange(e, title)}
+          onChange={e => onChange(e, title)}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -130,7 +135,7 @@ export const StyledInput = ({
             marginLeft: px(-4),
             opacity: (value === 'Выбор из списка' || value === '') && 0.5,
           }}
-          className={`focus:outline-none outline-none font-normal  min-w-full `}
+          className={`min-w-full font-normal outline-none  focus:outline-none `}
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
@@ -138,24 +143,24 @@ export const StyledInput = ({
           <option value={'Выбор из списка'} selected>
             Выбор из списка
           </option>
-          {options?.map((e) => (
-            <option className='text-[black] ' value={e}>
+          {options?.map(e => (
+            <option className="text-[black] " value={e}>
               {e}
             </option>
           ))}
         </select>
       ) : (
         <input
-          maxlength={maxlength}
+          maxLength={maxLength}
           value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
-              ? (e) => {
+              ? e => {
                   onChange(e, title);
                   setIsValidEmail(regexEmail.test(e.target.value));
                 }
-              : (e) => {
+              : e => {
                   onChange(e, title);
                 }
           }
@@ -164,12 +169,14 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`outline-none ${cursorPointer && 'cursor-pointer'} focus:outline-none font-normal  ${
+          className={`outline-none ${
+            cursorPointer && 'cursor-pointer'
+          } font-normal focus:outline-none  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity
-              ? `placeholder:opacity-50`
-              : 'placeholder:opacity-30'
+                ? `placeholder:opacity-50`
+                : 'placeholder:opacity-30'
           }  ${
             bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'
           } min-w-full `}

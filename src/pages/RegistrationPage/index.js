@@ -222,7 +222,7 @@ export const RegistrationPage = () => {
           ) : (
             <div className="flex justify-between">
               <div
-                className="font-normal text-[#0a84fe]"
+                className="cursor-pointer font-normal text-[#0a84fe]"
                 style={{
                   fontSize: `${px(15)}`,
                   lineHeight: `${px(20)}`,
