@@ -33,7 +33,7 @@ export const ModalPrice = ({
   selectedGroupId,
 }) => {
   const { pathname } = useLocation();
-
+  console.log(priceDiscountAction);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -103,7 +103,11 @@ export const ModalPrice = ({
             />
             <div className="flex items-center justify-between">
               <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-                Тарифы
+                {priceDiscountAction === 'price'
+                  ? `Тарифы`
+                  : priceDiscountAction === 'discount'
+                    ? 'Скидка'
+                    : 'Акция'}
               </p>
               <div
                 style={{ fontSize: px(15), lineHeight: px(20) }}
