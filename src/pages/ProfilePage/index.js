@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
-import { Header } from '../../components/header';
-import { px } from '../../constants/Px';
 
 import { logout } from '../../actions/auth';
+import { getEvents } from '../../actions/event';
 import { getProfile } from '../../actions/profile';
-import { profileSelector } from '../../selectors/profile';
 import { Button, CustomAlert } from '../../components';
+import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
+import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
@@ -60,7 +61,9 @@ export const ProfilePage = () => {
   const onClickButtonSubmit = async () => {
     try {
       await dispatch(logout());
-    } catch (error) {}
+    } catch {
+      console.log('logout error');
+    }
     navigate('/');
   };
 
@@ -70,8 +73,14 @@ export const ProfilePage = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getEvents({ profileId: profile?.id }));
+    }
+  }, [profile?.id]);
+
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <Header
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
@@ -90,7 +99,7 @@ export const ProfilePage = () => {
             padding: `${px(10)} ${px(15)} ${px(80)} ${px(15)}`,
           }}
         >
-          {PROFILE.map((item) => (
+          {PROFILE.map(item => (
             <div
               style={{
                 fontSize: px(20),
@@ -102,15 +111,16 @@ export const ProfilePage = () => {
               }}
               key={item.id}
               onClick={() => setActive(item?.id)}
-              className={`relative font-normal w-full ${
+              onKeyDown={() => setActive(item?.id)}
+              className={`relative w-full font-normal ${
                 item?.id === active
-                  ? 'border-solid border-[2px] border-[#0A84FE]'
-                  : 'border-solid border-[2px] border-[#04B810]'
+                  ? 'border-[2px] border-solid border-[#0A84FE]'
+                  : 'border-[2px] border-solid border-[#04B810]'
               }`}
             >
               {item.iconName && (
                 <div
-                  className='absolute'
+                  className="absolute"
                   style={{
                     top: px(-8),
                     left: px(-0.5),
@@ -119,7 +129,7 @@ export const ProfilePage = () => {
                   <Icon
                     width={px(21.1)}
                     height={px(23.8)}
-                    viewBox='0 0 21.1 23.8'
+                    viewBox="0 0 21.1 23.8"
                     type={item.iconName}
                   />
                 </div>
@@ -132,11 +142,11 @@ export const ProfilePage = () => {
             style={{
               gap: px(10),
             }}
-            className='flex flex-row'
+            className="flex flex-row"
           >
             <Button
-              type='submit'
-              className='border-solid border-[#dddddd] border-[1px] w-full '
+              type="submit"
+              className="w-full border-[1px] border-solid border-[#dddddd] "
               fontSize={20}
               lineHeight={26}
               height={60}
@@ -147,9 +157,9 @@ export const ProfilePage = () => {
             </Button>
             <Button
               disabled={!active}
-              className='w-full  border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer'
-              bgColor={'#fff'}
-              color={'#030303'}
+              className="flex  w-full cursor-pointer items-center justify-center border-[1px] border-solid border-[#dddddd]"
+              bgColor="#fff"
+              color="#030303"
               fontSize={20}
               lineHeight={26}
               height={60}
@@ -159,15 +169,14 @@ export const ProfilePage = () => {
               Выйти
             </Button>
           </div>
-          <Link to='/registration-object'>
+          <Link to="/registration-object">
             <p
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
                 marginTop: px(20),
-
               }}
-              className='font-normal  text-[#0A84FE]'
+              className="font-normal  text-[#0A84FE]"
             >
               Регистрация нового Объекта или Услуги
             </p>
@@ -176,10 +185,11 @@ export const ProfilePage = () => {
           {showAlert && (
             <CustomAlert
               onClickButtonSubmit={onClickButtonSubmit}
+              // eslint-disable-next-line react/jsx-no-bind
               onClickButtonClose={onClickButtonClose}
-              title={'Вы действительно хотите выйти?'}
-              buttonLeftText={'Отмена'}
-              buttonRightText={'Выйти'}
+              title="Вы действительно хотите выйти?"
+              buttonLeftText="Отмена"
+              buttonRightText="Выйти"
             />
           )}
         </div>
