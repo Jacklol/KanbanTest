@@ -37,6 +37,8 @@ export const UserObjectPage = () => {
   const navigeRoute = link => {
     if (link === 'user-object') {
       navigate(`/user-object/${id}`);
+    } else if (link === 'object-description') {
+      navigate(`/object-description/${id}`);
     } else {
       navigate(`/${link}`, {
         state: { prevPath: pathname },

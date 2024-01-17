@@ -8,7 +8,7 @@ export const userObjectData = [
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
-    link: 'user-object',
+    link: 'object-description',
     bottom: px(25),
   },
   {
@@ -119,7 +119,7 @@ export const userObjectData = [
     width: 25.827,
     height: 25.827,
     viewBox: '0 0 25.827 25.827',
-    link: 'appeals',
+    link: 'user-object',
     bottom: px(23.8),
   },
   {
@@ -160,7 +160,7 @@ export const userObjectData = [
     width: 24.964,
     height: 25.423,
     viewBox: '0 0 24.964 25.423',
-    link: 'user-object',
+    link: 'appeals',
     bottom: px(25),
   },
   {
