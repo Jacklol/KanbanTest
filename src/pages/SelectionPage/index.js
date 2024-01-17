@@ -90,7 +90,6 @@ export const SelectionPage = () => {
       data: checkoutTimeLimitData,
     },
   ];
-  console.log(pickerDate, 'pickerDate');
 
   const onchangeValue = value => {
     if (pickerId === 0) {

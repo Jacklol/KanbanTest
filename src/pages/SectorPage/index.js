@@ -70,28 +70,31 @@ export const SectorPage = () => {
                     height={px(27)}
                   />
                 </RoundedButton>
-                <RoundedButton bgShadow>
-                  <Icon
-                    onClick={() => {
-                      setShow(false);
-                      setShowSort(true);
-                    }}
-                    type={TypesIcon.FILTER}
-                    viewBox="0 0 25 24"
-                    width={px(25)}
-                    height={px(24)}
-                  />
-                </RoundedButton>
+                {sectorModal.length > 0 && (
+                  <RoundedButton bgShadow>
+                    <Icon
+                      onClick={() => {
+                        setShow(false);
+                        setShowSort(true);
+                      }}
+                      type={TypesIcon.FILTER}
+                      viewBox="0 0 25 24"
+                      width={px(25)}
+                      height={px(24)}
+                    />
+                  </RoundedButton>
+                )}
               </div>
             </div>
           </Modal>
-          <Modal title="Сортировка" isLine show={showSort} onClose={handleCloseSort}>
+          <DraggableModal show={showSort} onClose={handleCloseSort}>
             <SortModal
+              title="Сортировка"
               data={sortValues}
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
             />
-          </Modal>
+          </DraggableModal>
         </div>
       </main>
     </div>

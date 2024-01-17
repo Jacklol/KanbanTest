@@ -87,4 +87,3 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
 };
 
 export default DropdownList;
-

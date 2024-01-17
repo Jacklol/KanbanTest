@@ -2,6 +2,7 @@ import React from 'react';
 
 import { iconSectors } from '../constants/Component/sector';
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
@@ -84,8 +85,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
           </svg>
         </div>
       )}
-
-      {type === 'FREEZONE' ? (
+      {type?.place?.freeZone === 'true' ? (
         <div
           style={{
             paddingTop: px(8),
@@ -94,12 +94,10 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
           className="flex items-center justify-center"
         >
           <Icon
-            type={typeData?.type}
-            viewBox={typeData?.viewBox}
-            width={typeData?.width}
-            height={typeData?.height}
-            fill={`${active ? '#000000' : '#FFFFFF'}`}
-            stroke={`${active ? '#000000' : '#FFFFFF'}`}
+            type={TypesIcon.FREEZONEAVATAR}
+            viewBox="0 0 36 35"
+            width={px(36)}
+            height={px(35)}
           />
         </div>
       ) : (
@@ -113,14 +111,43 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
             className="flex justify-between "
           >
             <div className="flex  items-end">
-              <Icon
-                type={typeData?.type}
-                viewBox={typeData?.viewBox}
-                width={typeData?.width}
-                height={typeData?.height}
-                fill={`${active ? '#000000' : '#FFFFFF'}`}
-                stroke={`${active ? '#000000' : '#FFFFFF'}`}
-              />
+              {type.objects.includes('house') ? (
+                <Icon
+                  type={TypesIcon.HOUSEAVATAR}
+                  viewBox="0 0 27 30"
+                  width={px(27)}
+                  height={px(30)}
+                  fill={`${active ? '#000000' : '#FFFFFF'}`}
+                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+                />
+              ) : type.objects.includes('alcove') ? (
+                <Icon
+                  type={TypesIcon.ALCOVEAVATAR}
+                  viewBox="0 0 35 27"
+                  width={px(35)}
+                  height={px(27)}
+                  fill={`${active ? '#000000' : '#FFFFFF'}`}
+                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+                />
+              ) : type.objects.includes('tent') ? (
+                <Icon
+                  type={TypesIcon.CANOPYAVATAR}
+                  viewBox="0 0 35 27"
+                  width={px(35)}
+                  height={px(27)}
+                  fill={`${active ? '#000000' : '#FFFFFF'}`}
+                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+                />
+              ) : (
+                <Icon
+                  type={TypesIcon.BATHHOUSEAVATAR}
+                  viewBox="0 0 36 33"
+                  width={px(36)}
+                  height={px(33)}
+                  fill={`${active ? '#000000' : '#FFFFFF'}`}
+                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+                />
+              )}
             </div>
 
             <p
@@ -148,15 +175,17 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
         </>
       )}
 
-      <p
-        style={{
-          fontSize: px(20),
-          lineHeight: px(26),
-        }}
-        className={`text-center font-normal ${discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'}`}
-      >
-        {price}
-      </p>
+      {price && (
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+          className={`text-center font-normal ${discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'}`}
+        >
+          {price}
+        </p>
+      )}
     </div>
   );
 };

@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSections, sectionPost } from '../actions/section';
+import { sectionUpdate } from '../api/section/update-section';
 import {
   bedObjectCountData,
   capacityCountData,
@@ -17,17 +18,17 @@ import {
 import { alphabet, assistantData, sectorData } from '../constants/Component/date-picker';
 import { createObjectDram } from '../constants/Function';
 import { px } from '../constants/Px';
+import { sectionsNumbersSelector, sectionsSelector } from '../selectors/section';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
-import DatePicker from './date-picker';
+import { DatePicker } from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
 import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
 import { Modal } from './Modal/modal';
 import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
-import { sectionsSelector, sectionsNumbersSelector } from '../selectors/section';
 
 export const Filter = ({
   id,
@@ -52,6 +53,7 @@ export const Filter = ({
   date,
   setDate,
   similarSector,
+  setShowFilters,
 }) => {
   const [showModal, setShowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -148,7 +150,12 @@ export const Filter = ({
 
   if (shouldDispatchSectionPost) {
     dispatch(sectionPost(formData));
+    setShowFilters(false);
   }
+  // const updateData = () => {
+  //   dispatch(sectionUpdate(formData));
+  //   setShowFilters(false);
+  // };
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -291,12 +298,6 @@ export const Filter = ({
       pickerValue: date,
     },
   ];
-  console.log(
-    'intervalStartingFromNumber =',
-    assistantData?.assistant
-      .filter(item => Number(item.filter) >= Number(date?.intervalStartingFromNumber))
-      .map(mappedItem => mappedItem.toString()),
-  );
   const sectorValue = useMemo(() => {
     if (
       dataPickersFilters[8]?.pickerValue.sectorShoreSide === '' &&
@@ -312,7 +313,9 @@ export const Filter = ({
     dataPickersFilters[8]?.pickerValue.sectorShoreLetter,
   ]);
 
-  useEffect(() => {dispatch(getSections({id: id}))}, []);
+  useEffect(() => {
+    dispatch(getSections({ id }));
+  }, []);
 
   return (
     <>
@@ -483,7 +486,8 @@ export const Filter = ({
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={sendData}
+          // onClick={sectorId ? updateData : sendData}
+          onCLick={sendData}
         >
           Сохранить
         </Button>

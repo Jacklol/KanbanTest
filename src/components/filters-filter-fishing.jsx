@@ -174,7 +174,7 @@ export const FiltersFilterFishing = ({
                   paddingBottom: px(15),
                   color: save && Math.min(...scrollIndex) === 7 && !imgUrl && 'red',
                 }}
-                ref={(Math.min(...scrollIndex) === 7 && !imgUrl) ? scrollRef : null}
+                ref={Math.min(...scrollIndex) === 7 && !imgUrl ? scrollRef : null}
               >
                 Фото. Видео
               </p>
