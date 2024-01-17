@@ -22,6 +22,7 @@ export const StyledGalleryFilters = ({
   addSlide,
   setUrl,
   setSave,
+  closeModal,
 }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
@@ -80,6 +81,7 @@ export const StyledGalleryFilters = ({
 
     setUrl(croppedImg);
     setSave(false);
+    handleClose();
   };
 
   const handleDeletePhoto = () => {
@@ -114,8 +116,7 @@ export const StyledGalleryFilters = ({
       style={{ marginLeft: px(-15), paddingLeft: px(0), marginRight: px(-15), paddingRight: px(0) }}
     >
       <div className="flex-column flex w-full items-center justify-center">
-        <div>
-        </div>
+        <div />
         <div
           style={{
             width: '320px',
@@ -196,9 +197,10 @@ export const StyledGalleryFilters = ({
             className="flex items-center"
           >
             <RoundedButton
-              onClick={(e) => {
+              onClick={e => {
                 handleSave(e);
                 setAddSlide(false);
+                closeModal();
               }}
               bgShadow
               disabled={!filesSrc}

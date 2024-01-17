@@ -5,12 +5,14 @@ import { getEvent } from '../actions/event';
 import { textareaFiltersStyles } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
-import Button from './button';
+import { Button } from './button';
 import { Icon } from './Icon';
-import ObjectDescriptionTextarea from './object-description-textarea';
+import { ObjectDescriptionTextarea } from './object-description-textarea';
+import { Modal, useModal } from './portals';
 import { SearchMenuFilterBlockFiltersFishing } from './search-menu-filter-block-filters-fishing';
+import { Slider } from './slider';
 import { StateContext } from './state-provider';
-import StyledGalleryFilters from './styled-gallery-filters';
+import { StyledGalleryFilters } from './styled-gallery-filters';
 
 export const FiltersFilterFishing = ({
   item,
@@ -28,7 +30,7 @@ export const FiltersFilterFishing = ({
   setOneSelectedOption,
   filterRadiobutton,
   setFilterRadiobutton,
-  show,
+  showFilt,
   setShow,
   date,
   setDataPickerId,
@@ -37,17 +39,34 @@ export const FiltersFilterFishing = ({
   imgUrl,
   schemaUrl,
   saveDescription,
-          setSaveDescription,
+  setSaveDescription,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
 }) => {
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
   const [galleryIndexMap, setGalleryIndexMap] = useState(0);
+  const [styledComponent, setStyledComponent] = useState('Gallery');
+  const [addSlide, setAddSlide] = useState(false);
+  const {
+    isOpen: imageGalery,
+    openModal: openImageGalery,
+    closeModal: closeImageGalery,
+  } = useModal();
+
+  const {
+    isOpen: schemaGalery,
+    openModal: openSchemaGalery,
+    closeModal: closeSchemaGalery,
+  } = useModal();
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);
   const [addSlideMap, setAddSlideMap] = useState(false);
   const dispatch = useDispatch();
 
   const [isShowFilters, setIsShowFilters] = useState(false);
-  const { setSelectedOptionsTitle, selectedOptionsTitle } = useContext(StateContext);
+  const { setSelectedOptionsTitle, selectedOptionsTitle, handleClose, show } = useContext(StateContext);
 
   const data = useSelector(eventObjectSelector);
 
@@ -60,7 +79,7 @@ export const FiltersFilterFishing = ({
     if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
   };
   const handleInputChange = (key, value) => {
-    setSave(false)
+    setSave(false);
     const text = capitalizeFirstLetter(value);
     setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
   };
@@ -68,7 +87,7 @@ export const FiltersFilterFishing = ({
   return (
     <div>
       <div
-        className="flex-column flex   border-b-[1px] border-solid border-[rgb(0,0,0,0.3)]"
+        className="flex-column flex border-b-[1px] border-solid border-[rgb(0,0,0,0.3)]"
         style={{
           paddingTop: item.id === 1 ? px(0) : item.id === 2 ? px(18) : px(20),
         }}
@@ -103,6 +122,7 @@ export const FiltersFilterFishing = ({
               setIsShowFilters(!isShowFilters);
               setIsShowAllFilters(0);
             }}
+            aria-hidden
           >
             {isShowFilters || isShowAllFilters === id ? 'скрыть' : 'показать'}
           </p>
@@ -133,7 +153,7 @@ export const FiltersFilterFishing = ({
                 filterRadiobutton={filterRadiobutton}
                 setFilterRadiobutton={setFilterRadiobutton}
                 filtersObject
-                show={show}
+                show={showFilt}
                 setShow={setShow}
                 date={date}
                 setDataPickerId={setDataPickerId}
@@ -146,13 +166,33 @@ export const FiltersFilterFishing = ({
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
               <p
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && (Math.min(...scrollIndex) === 7 && !imgUrl)) && 'red'}}
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingBottom: px(15),
+                  color: save && Math.min(...scrollIndex) === 7 && !imgUrl && 'red',
+                }}
                 ref={(Math.min(...scrollIndex) === 7 && !imgUrl) ? scrollRef : null}
               >
                 Фото. Видео
               </p>
               <div>
-                <StyledGalleryFilters
+                <Slider
+                  images={
+                    tempImgArr?.length === 0
+                      ? [{ id: undefined, src: '', type: 'blueBg' }]
+                      : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+                  }
+                  sliderInRegistrationCard
+                  index={galleryIndexPhoto}
+                  setIndex={setGalleryIndexPhoto}
+                  gallery
+                  openModal={openImageGalery}
+                  setStyledComponent={setStyledComponent}
+                  setAddSlide={setAddSlide}
+                />
+
+                {/* <StyledGalleryFilters
                   index={galleryIndexPhoto}
                   data={data}
                   setIndex={setGalleryIndexPhoto}
@@ -160,7 +200,7 @@ export const FiltersFilterFishing = ({
                   addSlide={addSlidePhoto}
                   setUrl={setImgUrl}
                   setSave={setSave}
-                />
+                /> */}
               </div>
             </div>
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
@@ -172,7 +212,21 @@ export const FiltersFilterFishing = ({
                 Схема. Размещение на карте
               </p>
               <div>
-                <StyledGalleryFilters
+                <Slider
+                  images={
+                    tempSchemaArr?.length === 0
+                      ? [{ id: undefined, src: '', type: 'blueBg' }]
+                      : tempSchemaArr?.map(item => ({ id: 1, src: item, type: 'MAP' }))
+                  }
+                  sliderInRegistrationCard
+                  index={galleryIndexMap}
+                  setIndex={setGalleryIndexMap}
+                  map
+                  openModal={openSchemaGalery}
+                  setStyledComponent={setStyledComponent}
+                  setAddSlide={setAddSlide}
+                />
+                {/* <StyledGalleryFilters
                   index={galleryIndexMap}
                   data={data}
                   setIndex={setGalleryIndexMap}
@@ -180,7 +234,7 @@ export const FiltersFilterFishing = ({
                   addSlide={addSlideMap}
                   setUrl={setSchemaUrl}
                   setSave={setSave}
-                />
+                /> */}
               </div>
             </div>
             <div
@@ -225,7 +279,9 @@ export const FiltersFilterFishing = ({
                   height={60}
                   borderRadius={0}
                   color="#fff"
-                  onClick={()=>setSaveDescription({...saveDescription,saveFishingDescription:true})} 
+                  onClick={() =>
+                    setSaveDescription({ ...saveDescription, saveFishingDescription: true })
+                  }
                 >
                   Сохранить
                 </Button>
@@ -236,6 +292,56 @@ export const FiltersFilterFishing = ({
           ''
         )}
       </div>
+
+      <Modal isOpen={imageGalery} onClose={closeImageGalery}>
+        <StyledGalleryFilters
+          index={galleryIndexPhoto}
+          data={data}
+          setIndex={setGalleryIndexPhoto}
+          setAddSlide={setAddSlidePhoto}
+          addSlide={addSlidePhoto}
+          setUrl={setImgUrl}
+          setSave={setSave}
+          closeModal={closeImageGalery}
+        />
+      </Modal>
+
+      <Modal isOpen={schemaGalery} onClose={closeSchemaGalery}>
+        <StyledGalleryFilters
+          index={galleryIndexMap}
+          data={data}
+          setIndex={setGalleryIndexMap}
+          setAddSlide={setAddSlideMap}
+          addSlide={addSlideMap}
+          setUrl={setSchemaUrl}
+          setSave={setSave}
+          closeModal={closeSchemaGalery}
+        />
+      </Modal>
+
+      {/* <DraggableModal show={show} onClose={handleClose}>
+        {styledComponent === 'Gallery' ? (
+          <StyledGalleryFilters
+            index={galleryIndexPhoto}
+            data={data}
+            setIndex={setGalleryIndexPhoto}
+            setAddSlide={setAddSlidePhoto}
+            addSlide={addSlidePhoto}
+            setUrl={setImgUrl}
+            setSave={setSave}
+          />
+        ) : (
+          <StyledGalleryFilters
+            index={galleryIndexMap}
+            data={data}
+            setIndex={setGalleryIndexMap}
+            setAddSlide={setAddSlideMap}
+            addSlide={addSlideMap}
+            setUrl={setSchemaUrl}
+            setSave={setSave}
+          />
+        )}
+      </DraggableModal> */}
     </div>
   );
 };

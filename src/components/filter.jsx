@@ -3,16 +3,10 @@ import { useDispatch } from 'react-redux';
 
 import { sectionPost } from '../actions/section';
 import {
-  bedObjectCountData,
-  capacityCountData,
-  capacityObjectCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
-  freeZoneCountData,
-  hotelCountData,
   menuObjectFiltersData,
-  sleepingPlaceCountData,
 } from '../constants/Component';
 import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
@@ -24,7 +18,6 @@ import { FiltersFilterService } from './filters-filter-service';
 import { Modal } from './Modal/modal';
 import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
-
 
 export const Filter = ({
   modalType,
@@ -40,8 +33,11 @@ export const Filter = ({
   imgUrl,
   schemaUrl,
   saveDescription,
-          setSaveDescription,
-  // setDate,
+  setSaveDescription,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
 }) => {
   const [showModal, setSowModal] = useState(false);
   const [save, setSave] = useState(false);
@@ -131,19 +127,22 @@ export const Filter = ({
     }
   };
 
-const sendData = () =>{
-//  if(modalType===1){
-//   scrollToBlock()
-//  }
- 
-if(modalType===2){setSaveRest(true)}
-if(modalType===3){setSaveService(true)}
-  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
-  console.log('erger')
- { dispatch(sectionPost( formData ));}
-}
+  const sendData = () => {
+    //  if(modalType===1){
+    //   scrollToBlock()
+    //  }
 
-console.log('Andrey', imgUrl);
+    if (modalType === 2) setSaveRest(true);
+    if (modalType === 3) setSaveService(true);
+    if (
+      (save && scrollIndex.length === 0) ||
+      (saveRest && scrollIndexRest.length === 0) ||
+      (saveRest && scrollIndexService.length === 0)
+    )
+      console.log('log');
+    dispatch(sectionPost(formData));
+  };
+
   // const onChangeValue = value => {
   //   if (dataPickerId === 0) {
   //     setDate({
@@ -245,7 +244,6 @@ console.log('Andrey', imgUrl);
   //     pickerValue: date,
   //   },
   // ];
-  
 
   return (
     <>
@@ -295,6 +293,10 @@ console.log('Andrey', imgUrl);
         {modalType === 1 ? (
           menuObjectFiltersData.map(item => (
             <FiltersFilterFishing
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
               key={item.id}
               id={item.id}
               isShowAllFilters={isShowAllFilters}
@@ -313,8 +315,7 @@ console.log('Andrey', imgUrl);
               imgUrl={imgUrl}
               schemaUrl={schemaUrl}
               saveDescription={saveDescription}
-          setSaveDescription={setSaveDescription}
-              
+              setSaveDescription={setSaveDescription}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -322,11 +323,12 @@ console.log('Andrey', imgUrl);
                     ? filterObjectData
                     : fishingFilterData
               }
-              show={show}
+              showFilt={show}
               setShow={setShow}
               // date={date}
               // setDataPickerId={setDataPickerId}
-              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
+              setImgUrl={setImgUrl}
+              setSchemaUrl={setSchemaUrl}
             />
           ))
         ) : modalType === 2 ? (
@@ -361,9 +363,9 @@ console.log('Andrey', imgUrl);
             show={show}
             setShow={setShow}
             saveDescription={saveDescription}
-          setSaveDescription={setSaveDescription}
-          imgUrl={imgUrl}
-              setImgUrl={setImgUrl}
+            setSaveDescription={setSaveDescription}
+            imgUrl={imgUrl}
+            setImgUrl={setImgUrl}
             // date={date}
             // setDataPickerId={setDataPickerId}
           />
@@ -372,10 +374,11 @@ console.log('Andrey', imgUrl);
       {modalType === 1 && (
         <>
           <CreateSimilarFilters />
-          <PropagateFilter 
-          // date={date} 
-          // setDataPickerId={setDataPickerId} 
-          setShow={setShow} />
+          <PropagateFilter
+            // date={date}
+            // setDataPickerId={setDataPickerId}
+            setShow={setShow}
+          />
         </>
       )}
 
@@ -396,6 +399,7 @@ console.log('Andrey', imgUrl);
           onClick={() => {
             setSowModal(true);
           }}
+          aria-hidden
         >
           Удалить
         </p>
@@ -410,7 +414,7 @@ console.log('Andrey', imgUrl);
           }}
         />
       )}
-     {/* <DatePicker
+      {/* <DatePicker
         singleItem
         title={dataPickersFilters?.[dataPickerId]?.title}
         show={show}
