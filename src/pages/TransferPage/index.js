@@ -76,7 +76,7 @@ export const TransferPage = () => {
   };
 
   const handleConfirm = value => {
-    dispatch(getProfileById({id: value}));
+    dispatch(getProfileById({ id: value }));
     setConfirm(true);
   };
 
