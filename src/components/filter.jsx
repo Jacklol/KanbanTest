@@ -3,10 +3,16 @@ import { useDispatch } from 'react-redux';
 
 import { sectionPost } from '../actions/section';
 import {
+  bedObjectCountData,
+  capacityCountData,
+  capacityObjectCountData,
   filterObjectData,
   filterPlaceData,
   fishingFilterData,
+  freeZoneCountData,
+  hotelCountData,
   menuObjectFiltersData,
+  sleepingPlaceCountData,
 } from '../constants/Component';
 import { alphabet, assistantData, sectorData } from '../constants/Component/date-picker';
 import { createObjectDram } from '../constants/Function';
@@ -41,7 +47,6 @@ export const Filter = ({
   tempImgArr,
   schemaArr,
   tempSchemaArr,
-  setSaveDescription,
   date,
   setDate,
   similarSector,
@@ -109,7 +114,7 @@ export const Filter = ({
 
   const sendData = () => {
     if (modalType === 1) {
-      scrollToBlock;
+      scrollToBlock();
     }
 
     if (
@@ -398,7 +403,6 @@ export const Filter = ({
               date={date}
               setDataPickerId={setDataPickerId}
               setImgUrl={setImgUrl}
-             
               setSchemaUrl={setSchemaUrl}
               sectorValue={sectorValue}
             />
@@ -480,7 +484,6 @@ export const Filter = ({
           onClick={() => {
             setShowModal(true);
           }}
-          aria-hidden
         >
           Удалить
         </p>

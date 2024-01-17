@@ -6,7 +6,6 @@ import { textareaFiltersStyles } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
 import { Button } from './button';
-import { Button } from './button';
 import { Icon } from './Icon';
 import { ObjectDescriptionTextarea } from './object-description-textarea';
 import { Modal, useModal } from './portals';

@@ -205,22 +205,9 @@ export const OfferMenuPage = () => {
         : modalType === 2
           ? 'saveRestDescription'
           : 'saveServiceDescription';
-    const key =
-      modalType === 1
-        ? 'saveFishingDescription'
-        : modalType === 2
-          ? 'saveRestDescription'
-          : 'saveServiceDescription';
     setPostData({
       number: '11',
       name: modalType === 1 ? locationsNameId?.title : data[2],
-      description: saveDescription[key]
-        ? modalType === 1
-          ? data[7][0]
-          : modalType === 2
-            ? data[11][0]
-            : data[3][0]
-        : '',
       description: saveDescription[key]
         ? modalType === 1
           ? data[7][0]
