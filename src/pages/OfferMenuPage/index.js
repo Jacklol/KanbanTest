@@ -27,29 +27,27 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 const toFormData = object => {
   const formData = new FormData();
-  Object.keys(object).forEach(key => {
-    if (key === 'images') object[key].forEach(item => formData.append('images', item));
-    else if (key === 'schemas') object[key].forEach(item => formData.append('schemas', item));
-    else {
-      if (Array.isArray(object[key])) {
-        if (typeof object[key][0] === 'object') {
-          object[key].forEach((item, index) => {
-            for (const [k, value] of Object.entries(item)) {
-              formData.append(`${key}[${index}][${k}]`, value);
-            }
-          });
-        } else {
-          object[key].forEach((item, index) => {
-            formData.append(`${key}[${index}]`, item);
-          });
+  for (const key of Object.keys(object)) {
+    if (key === 'images') formData.append('images', object[key]);
+    else if (key === 'schemas') formData.append('schemas', object[key]);
+    else if (Array.isArray(object[key])) {
+      if (typeof object[key][0] === 'object') {
+        for (const [index, item] of object[key].entries()) {
+          for (const [k, value] of Object.entries(item)) {
+            formData.append(`${key}[${index}][${k}]`, value);
+          }
         }
-      } else if (typeof object[key] === 'object') {
-        for (const [k, value] of Object.entries(object[key])) {
-          formData.append(`${key}[${k}]`, value);
+      } else {
+        for (const [index, item] of object[key].entries()) {
+          formData.append(`${key}[${index}]`, item);
         }
-      } else formData.append(key, object[key]);
-    }
-  });
+      }
+    } else if (typeof object[key] === 'object') {
+      for (const [k, value] of Object.entries(object[key])) {
+        formData.append(`${key}[${k}]`, value);
+      }
+    } else formData.append(key, object[key]);
+  }
   return formData;
 };
 
@@ -133,7 +131,23 @@ export const OfferMenuPage = () => {
     images: [],
     schemas: [],
   });
-
+  // барабаны
+  const [dataPickerFilters, setDataPickerFilters] = useState({
+    freeZone: '0',
+    capacity: '0',
+    sleepingPlace: '0',
+    hotel: '0',
+    capacityObject: '0',
+    bedObject: '0',
+    sectorShoreSide: '',
+    sectorShoreNumber: '',
+    sectorShoreLetter: '',
+    intervalStartingFromNumber: '1',
+    intervalEndsFromNumber: '100',
+    similarSector: '0',
+  });
+  // похожие сектора
+  const similarSector = ['12', 'Л12M', 'П1S'];
   const [saveDescription, setSaveDescription] = useState({
     saveFishingDescription: false,
     saveRestDescription: false,
@@ -191,9 +205,22 @@ export const OfferMenuPage = () => {
         : modalType === 2
           ? 'saveRestDescription'
           : 'saveServiceDescription';
+    const key =
+      modalType === 1
+        ? 'saveFishingDescription'
+        : modalType === 2
+          ? 'saveRestDescription'
+          : 'saveServiceDescription';
     setPostData({
       number: '11',
       name: modalType === 1 ? locationsNameId?.title : data[2],
+      description: saveDescription[key]
+        ? modalType === 1
+          ? data[7][0]
+          : modalType === 2
+            ? data[11][0]
+            : data[3][0]
+        : '',
       description: saveDescription[key]
         ? modalType === 1
           ? data[7][0]
@@ -209,7 +236,7 @@ export const OfferMenuPage = () => {
         wild: data[1].includes('wild'),
       },
       landscape: modalType === 1 ? data[2] : modalType === 2 ? locationRest : [],
-      conditions: modalType !== 3 ? data[3] : [],
+      conditions: modalType === 3 ? [] : data[3],
       objects: modalType === 1 ? data[4] : modalType === 2 ? data[1] : [],
       conveniences: [{ geu: '1' }, { geu: '2' }],
       objectType: {
@@ -503,6 +530,9 @@ export const OfferMenuPage = () => {
           saveDescription={saveDescription}
           setSaveDescription={setSaveDescription}
           setActiveIndex={setActiveIndex}
+          date={dataPickerFilters}
+          setDate={setDataPickerFilters}
+          similarSector={similarSector}
           imgArr={imgArr}
           tempImgArr={tempImgArr}
           schemaArr={schemaArr}

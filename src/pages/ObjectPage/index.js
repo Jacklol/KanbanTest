@@ -60,7 +60,7 @@ export const ObjectPage = () => {
   const handleFavourites = () => {
     if (!auth) navigate('/login');
     else {
-      if (favouritesCards?.some((item) => item?.eventId === event?.id))
+      if (favouritesCards?.some(item => item?.eventId === event?.id))
         dispatch(deleteFavourites({ id: event?.id }));
       else dispatch(addFavourites({ ...event, eventId: event?.id }));
     }
@@ -200,7 +200,7 @@ export const ObjectPage = () => {
           >
             <button
               type="button"
-              className="flex items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+              className="flex cursor-pointer items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
               style={{ height: px(50), fontSize: px(20) }}
               onClick={openBooking}
             >
@@ -459,13 +459,13 @@ export const ObjectPage = () => {
                 body: (
                   <div className="container" style={{ marginBottom: px(20) }}>
                     <div
-                      className='rounded-[50%] bg-[#A1C935]'
+                      className="rounded-[50%] bg-[#A1C935]"
                       style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
                     ></div>
-                    <p className='mb-[28px] text-center text-[15px] leading-[20px] font-normal'>
+                    <p className="mb-[28px] text-center text-[15px] font-normal leading-[20px]">
                       Аналитика. Опыт. Исследования
                     </p>
-                    <p className='text-center text-[15px] text-[#0A84FE] leading-[20px] font-normal'>
+                    <p className="text-center text-[15px] font-normal leading-[20px] text-[#0A84FE]">
                       Доступна в Текущих и Прошлых Бронях
                     </p>
                   </div>
@@ -474,8 +474,8 @@ export const ObjectPage = () => {
               {
                 title: 'Зал славы',
                 body: (
-                  <div className='container' style={{ marginBottom: px(20) }}>
-                    <img src={glory} alt='glory' style={{ width: '100%' }} />
+                  <div className="container" style={{ marginBottom: px(20) }}>
+                    <img src={glory} alt="glory" style={{ width: '100%' }} />
                   </div>
                 ),
               },
@@ -484,17 +484,14 @@ export const ObjectPage = () => {
                 body: (
                   <div
                     style={{ marginBottom: px(20), height: px(290) }}
-                    className='relative w-full'
+                    className="relative w-full"
                   >
-                    <YMaps className='w-full' style={{ height: px(290) }}>
+                    <YMaps className="w-full" style={{ height: px(290) }}>
                       <div style={{ height: px(290) }}>
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [
-                              event?.coordinates[0],
-                              event?.coordinates[1],
-                            ],
+                            center: [event?.coordinates[0], event?.coordinates[1]],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
@@ -546,7 +543,7 @@ export const ObjectPage = () => {
                           style={{
                             position: 'relative',
                             margin: 'auto',
-                            cursor: auth ? 'pointer' : 'default'
+                            cursor: auth ? 'pointer' : 'default',
                           }}
                           bgColor={
                             favouritesCards?.some(item => item?.eventId === event?.id)
@@ -615,14 +612,14 @@ export const ObjectPage = () => {
           }}
         >
           <div>
-            <p className='text-center mb-[20px] pt-[5px] pb-[12px] border-b-[1px] border-b-[#B1B1B1]'>
+            <p className="mb-[20px] border-b-[1px] border-b-[#B1B1B1] pb-[12px] pt-[5px] text-center">
               Проложить маршрут
             </p>
-            <div className='container'>
-              <p className='mb-[40px] pl-[2px] pr-[1px] text-[20px] leading-[26px] font-normal text-center'>
+            <div className="container">
+              <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
                 Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
               </p>
-              <div className='flex justify-center gap-[13px] mb-[5px]'>
+              <div className="mb-[5px] flex justify-center gap-[13px]">
                 <div>
                   <img src={map1} alt="apple-maps" />
                 </div>
@@ -637,16 +634,16 @@ export const ObjectPage = () => {
                 </div>
               </div>
               <div className="flex justify-center">
-                <p className='w-[55px] mr-[4px] text-[15px] leading-[20px] text-center font-normal'>
+                <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
                   Apple Maps
                 </p>
-                <p className='w-[76px] mr-[2px] text-[15px] leading-[20px] text-center font-normal'>
+                <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
                   Яндекс Навигатор
                 </p>
-                <p className='w-[61px] mr-[14px] text-[15px] leading-[20px] text-center font-normal'>
+                <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
                   Яндекс Карты
                 </p>
-                <p className='w-[55px] text-[15px] leading-[20px] text-center font-normal'>
+                <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
                   Google Maps
                 </p>
               </div>

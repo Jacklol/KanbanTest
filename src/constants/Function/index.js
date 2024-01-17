@@ -125,3 +125,10 @@ export const toISO8601 = (data, hour) => {
 };
 
 export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
+
+export function createObjectDram(keys, ...arrays) {
+  return keys?.reduce((obj, key, i) => {
+    obj[key] = arrays[i];
+    return obj;
+  }, {});
+}

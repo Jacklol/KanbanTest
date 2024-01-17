@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 
+import { getEvent } from '../actions/event';
 import { px } from '../constants/Px';
+import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
@@ -17,6 +19,7 @@ export const FishingMenu = ({
   setSelectedObjectFiltersRest,
   selectedObjectFiltersService,
   setSelectedObjectFiltersService,
+  date,
   setDate,
   formData,
   setSchemaUrl,
@@ -27,6 +30,7 @@ export const FishingMenu = ({
   saveDescription,
   setSaveDescription,
   setActiveIndex,
+  similarSector,
   imgArr,
   tempImgArr,
   schemaArr,
@@ -80,6 +84,7 @@ export const FishingMenu = ({
               setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
               modalType={modalType}
               setShowFilters={setShowFilters}
+              date={date}
               setDate={setDate}
               setImgUrl={setImgUrl}
               imgUrl={imgUrl}
@@ -88,6 +93,7 @@ export const FishingMenu = ({
               formData={formData}
               saveDescription={saveDescription}
               setSaveDescription={setSaveDescription}
+              similarSector={similarSector}
               imgArr={imgArr}
               tempImgArr={tempImgArr}
               schemaArr={schemaArr}

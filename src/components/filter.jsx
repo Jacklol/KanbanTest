@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { sectionPost } from '../actions/section';
@@ -8,10 +8,13 @@ import {
   fishingFilterData,
   menuObjectFiltersData,
 } from '../constants/Component';
+import { alphabet, assistantData, sectorData } from '../constants/Component/date-picker';
+import { createObjectDram } from '../constants/Function';
 import { px } from '../constants/Px';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
+import DatePicker from './date-picker';
 import { FiltersFilterFishing } from './filters-filter-fishing';
 import { FiltersFilterRest } from './filters-filter-rest';
 import { FiltersFilterService } from './filters-filter-service';
@@ -38,8 +41,12 @@ export const Filter = ({
   tempImgArr,
   schemaArr,
   tempSchemaArr,
+  setSaveDescription,
+  date,
+  setDate,
+  similarSector,
 }) => {
-  const [showModal, setSowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [save, setSave] = useState(false);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const [isShowAllFilters, setIsShowAllFilters] = useState(0);
@@ -48,8 +55,6 @@ export const Filter = ({
   const [saveRest, setSaveRest] = useState(false);
   const [scrollIndexRest, setScrollIndexRest] = useState([1]);
   const [scrollIndexService, setScrollIndexService] = useState([1]);
-
-  const [sectorValue, setSectorValue] = useState('0');
   const [show, setShow] = useState(false);
   const [dataPickerId, setDataPickerId] = useState(0);
 
@@ -62,33 +67,8 @@ export const Filter = ({
     5: [],
     8: [],
   });
-  const [filterRadiobutton, setFilterRadiobutton] = useState([]);
-
-  const [intervalStartsCountData, setIntervalStartsCountData] = useState({
-    propagateIntervalStarts: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
-  });
-
   const [saveService, setSaveService] = useState(false);
-
-  const [intervalEndsCountData, setIntervalEndsCountData] = useState({
-    propagateIntervalEnds: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
-  });
-  const handleIntervalStartsChange = newValue => {
-    setIntervalStartsCountData(prevData => ({
-      ...prevData,
-      propagateIntervalStarts: [
-        ...Array.from({ length: 100 - Number.parseInt(newValue, 10) }).keys(),
-      ].map(i => (i + Number.parseInt(newValue, 10) + 1).toString()),
-    }));
-  };
-  const handleIntervalEndsChange = newValue => {
-    setIntervalEndsCountData(prevData => ({
-      ...prevData,
-      propagateIntervalEnds: [
-        ...Array.from({ length: Number.parseInt(newValue, 10) - 1 }).keys(),
-      ].map(i => (i + 1).toString()),
-    }));
-  };
+  const [filterRadiobutton, setFilterRadiobutton] = useState([]);
   useEffect(() => {
     if (isShowAllFilters !== 0) {
       if (save && scrollRef.current) {
@@ -128,123 +108,197 @@ export const Filter = ({
   };
 
   const sendData = () => {
-    //  if(modalType===1){
-    //   scrollToBlock()
-    //  }
+    if (modalType === 1) {
+      scrollToBlock;
+    }
 
-    if (modalType === 2) setSaveRest(true);
-    if (modalType === 3) setSaveService(true);
     if (
       (save && scrollIndex.length === 0) ||
       (saveRest && scrollIndexRest.length === 0) ||
       (saveRest && scrollIndexService.length === 0)
-    )
-      console.log('log');
-    dispatch(sectionPost(formData));
+    ) {
+      dispatch(sectionPost(formData));
+    }
   };
 
-  // const onChangeValue = value => {
-  //   if (dataPickerId === 0) {
-  //     setDate({
-  //       ...date,
-  //       freeZone: value?.freeZone,
-  //     });
-  //   }
-  //   if (dataPickerId === 1) {
-  //     setDate({
-  //       ...date,
-  //       capacity: value?.capacity,
-  //     });
-  //   }
-  //   if (dataPickerId === 2) {
-  //     setDate({
-  //       ...date,
-  //       sleepingPlace: value?.sleepingPlace,
-  //     });
-  //   }
-  //   if (dataPickerId === 3) {
-  //     setDate({
-  //       ...date,
-  //       hotel: value?.hotel,
-  //     });
-  //   }
-  //   if (dataPickerId === 4) {
-  //     setDate({
-  //       ...date,
-  //       capacityObject: value?.capacityObject,
-  //     });
-  //   }
-  //   if (dataPickerId === 5) {
-  //     setDate({
-  //       ...date,
-  //       bedObject: value?.bedObject,
-  //     });
-  //   }
-  //   if (dataPickerId === 6) {
-  //     setDate({
-  //       ...date,
-  //       propagateIntervalStarts: value?.propagateIntervalStarts,
-  //     });
-  //   }
-  //   if (dataPickerId === 7) {
-  //     setDate({
-  //       ...date,
-  //       propagateIntervalEnds: value?.intervalEndsCountData,
-  //     });
-  //   }
-  // };
+  if (modalType === 2) {
+    setSaveRest(true);
+  }
 
-  // const dataPickersFilters = [
-  //   {
-  //     pickerId: '0',
-  //     title: 'FREE ZONE',
-  //     data: freeZoneCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '1',
-  //     title: 'Вместимость',
-  //     data: capacityCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '2',
-  //     title: 'Спальное место',
-  //     data: sleepingPlaceCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '3',
-  //     title: 'Отель',
-  //     data: hotelCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '4',
-  //     title: 'Вместимость',
-  //     data: capacityObjectCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '5',
-  //     title: 'Спальное место',
-  //     data: bedObjectCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '6',
-  //     title: 'Начало от номера',
-  //     data: intervalStartsCountData,
-  //     pickerValue: date,
-  //   },
-  //   {
-  //     pickerId: '7',
-  //     title: 'Конец от номера',
-  //     data: bedObjectCountData,
-  //     pickerValue: date,
-  //   },
-  // ];
+  if (modalType === 3) {
+    setSaveService(true);
+  }
 
+  const shouldDispatchSectionPost =
+    (save && scrollIndex.length === 0) ||
+    (saveRest && scrollIndexRest.length === 0) ||
+    (saveService && scrollIndexService.length === 0);
+
+  if (shouldDispatchSectionPost) {
+    dispatch(sectionPost(formData));
+  }
+
+  const onChangeValue = value => {
+    if (dataPickerId === 0) {
+      setDate({
+        ...date,
+        freeZone: value?.freeZone,
+      });
+    }
+    if (dataPickerId === 1) {
+      setDate({
+        ...date,
+        capacity: value?.capacity,
+      });
+    }
+    if (dataPickerId === 2) {
+      setDate({
+        ...date,
+        sleepingPlace: value?.sleepingPlace,
+      });
+    }
+    if (dataPickerId === 3) {
+      setDate({
+        ...date,
+        hotel: value?.hotel,
+      });
+    }
+    if (dataPickerId === 4) {
+      setDate({
+        ...date,
+        capacityObject: value?.capacityObject,
+      });
+    }
+    if (dataPickerId === 5) {
+      setDate({
+        ...date,
+        bedObject: value?.bedObject,
+      });
+    }
+    if (dataPickerId === 6) {
+      setDate({
+        ...date,
+        intervalStartingFromNumber: value?.intervalStartingFromNumber,
+      });
+    }
+    if (dataPickerId === 7) {
+      setDate({
+        ...date,
+        intervalEndsFromNumber: value?.intervalEndsFromNumber,
+      });
+    }
+    if (dataPickerId === 8) {
+      setDate({
+        ...date,
+        sectorShoreSide: value?.sectorShoreSide,
+        sectorShoreNumber: value?.sectorShoreNumber,
+        sectorShoreLetter: value?.sectorShoreLetter,
+      });
+    }
+    if (dataPickerId === 9) {
+      setDate({
+        ...date,
+        similarSector: value?.similarSector,
+      });
+    }
+  };
+  const dataPickersFilters = [
+    {
+      pickerId: '0',
+      title: 'FREE ZONE',
+      data: freeZoneCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '1',
+      title: 'Вместимость',
+      data: capacityCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '2',
+      title: 'Спальное место',
+      data: sleepingPlaceCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '3',
+      title: 'Отель',
+      data: hotelCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '4',
+      title: 'Вместимость',
+      data: capacityObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '5',
+      title: 'Спальное место',
+      data: bedObjectCountData,
+      pickerValue: date,
+    },
+    {
+      pickerId: '6',
+      title: 'Начало от номера',
+      data: createObjectDram(
+        ['intervalStartingFromNumber'],
+        assistantData?.assistant
+          .filter(item => Number(item) <= Number(date?.intervalEndsFromNumber))
+          .map(mappedItem => mappedItem.toString()),
+      ),
+      pickerValue: date,
+    },
+    {
+      pickerId: '7',
+      title: 'Конец от номера',
+      data: createObjectDram(
+        ['intervalEndsFromNumber'],
+        assistantData?.assistant
+          .filter(item => Number(item) >= Number(date?.intervalStartingFromNumber))
+          .map(mappedItem => mappedItem.toString()),
+      ),
+      pickerValue: date,
+    },
+    {
+      pickerId: '8',
+      title: 'Номер сектора',
+      data: createObjectDram(
+        ['sectorShoreSide', 'sectorShoreNumber', 'sectorShoreLetter'],
+        sectorData?.sectorSide,
+        assistantData?.assistant,
+        alphabet?.letters,
+      ),
+      pickerValue: date,
+    },
+    {
+      pickerId: '9',
+      title: 'Похожие сектора',
+      data: createObjectDram(['similarSector'], similarSector),
+      pickerValue: date,
+    },
+  ];
+  console.log(
+    'intervalStartingFromNumber =',
+    assistantData?.assistant
+      .filter(item => Number(item.filter) >= Number(date?.intervalStartingFromNumber))
+      .map(mappedItem => mappedItem.toString()),
+  );
+  const sectorValue = useMemo(() => {
+    if (
+      dataPickersFilters[8]?.pickerValue.sectorShoreSide === '' &&
+      dataPickersFilters[8]?.pickerValue.sectorShoreNumber === '' &&
+      dataPickersFilters[8]?.pickerValue.sectorShoreLetter === ''
+    ) {
+      return '0';
+    }
+    return `${dataPickersFilters[8]?.pickerValue.sectorShoreSide}${dataPickersFilters[8]?.pickerValue.sectorShoreNumber}${dataPickersFilters[8]?.pickerValue.sectorShoreLetter}`;
+  }, [
+    dataPickersFilters[8]?.pickerValue.sectorShoreSide,
+    dataPickersFilters[8]?.pickerValue.sectorShoreNumber,
+    dataPickersFilters[8]?.pickerValue.sectorShoreLetter,
+  ]);
   return (
     <>
       <AvatarFilter
@@ -266,12 +320,23 @@ export const Filter = ({
             <p className="font-normal opacity-50" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Сектор
             </p>
-            <p
-              className="font-normal text-[#0A84FE]"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
-            >
-              Сбросить
-            </p>
+            {sectorValue !== '0' && (
+              <p
+                aria-hidden
+                onClick={() => {
+                  setDate({
+                    ...date,
+                    sectorShoreSide: '',
+                    sectorShoreNumber: '',
+                    sectorShoreLetter: '',
+                  });
+                }}
+                className="cursor-pointer font-normal text-[#0A84FE]"
+                style={{ fontSize: px(15), lineHeight: px(20) }}
+              >
+                Сбросить
+              </p>
+            )}
           </div>
           <div className="flex flex-row items-center">
             <p
@@ -281,7 +346,12 @@ export const Filter = ({
               Номер
             </p>
             <p
-              className="font-normal text-[#0A84FE]"
+              aria-hidden
+              onClick={() => {
+                setDataPickerId(8);
+                setShow(true);
+              }}
+              className="cursor-pointer font-normal text-[#0A84FE]"
               style={{ fontSize: px(15), lineHeight: px(20) }}
             >
               {sectorValue}
@@ -325,10 +395,12 @@ export const Filter = ({
               }
               showFilt={show}
               setShow={setShow}
-              // date={date}
-              // setDataPickerId={setDataPickerId}
+              date={date}
+              setDataPickerId={setDataPickerId}
               setImgUrl={setImgUrl}
+             
               setSchemaUrl={setSchemaUrl}
+              sectorValue={sectorValue}
             />
           ))
         ) : modalType === 2 ? (
@@ -349,8 +421,9 @@ export const Filter = ({
             setSchemaUrl={setSchemaUrl}
             saveDescription={saveDescription}
             setSaveDescription={setSaveDescription}
-            // date={date}
-            // setDataPickerId={setDataPickerId}
+            date={date}
+            setDataPickerId={setDataPickerId}
+            sectorValue={sectorValue}
           />
         ) : (
           <FiltersFilterService
@@ -366,18 +439,25 @@ export const Filter = ({
             setSaveDescription={setSaveDescription}
             imgUrl={imgUrl}
             setImgUrl={setImgUrl}
-            // date={date}
-            // setDataPickerId={setDataPickerId}
+            date={date}
+            setDataPickerId={setDataPickerId}
+            sectorValue={sectorValue}
           />
         )}
       </div>
       {modalType === 1 && (
         <>
-          <CreateSimilarFilters />
-          <PropagateFilter
-            // date={date}
-            // setDataPickerId={setDataPickerId}
+          <CreateSimilarFilters
+            setDate={setDate}
+            date={date}
+            setDataPickerId={setDataPickerId}
             setShow={setShow}
+          />
+          <PropagateFilter
+            setDate={setDate}
+            setDataPickerId={setDataPickerId}
+            setShow={setShow}
+            date={date}
           />
         </>
       )}
@@ -394,10 +474,11 @@ export const Filter = ({
           Сохранить
         </Button>
         <p
+          aria-hidden
           className="w-full text-center font-normal text-[#FA0303]"
           style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(20) }}
           onClick={() => {
-            setSowModal(true);
+            setShowModal(true);
           }}
           aria-hidden
         >
@@ -406,7 +487,7 @@ export const Filter = ({
       </div>
       {showModal && (
         <Modal
-          onClose={setSowModal}
+          onClose={setShowModal}
           data={{
             title: 'Вы действительно хотите удалить',
             buttonLeftText: 'Нет',
@@ -414,7 +495,7 @@ export const Filter = ({
           }}
         />
       )}
-      {/* <DatePicker
+      <DatePicker
         singleItem
         title={dataPickersFilters?.[dataPickerId]?.title}
         show={show}
@@ -424,7 +505,7 @@ export const Filter = ({
         pickerValue={dataPickersFilters?.[dataPickerId]?.pickerValue}
         buttonTitle="Применить"
         isLine
-      /> */}
+      />
     </>
   );
 };

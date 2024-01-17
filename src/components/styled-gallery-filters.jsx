@@ -41,26 +41,28 @@ export const StyledGalleryFilters = ({
   const [zoom, setZoom] = useState(1);
   const eventObject = useSelector(galleryObjectSelector);
 
+  // setUrl(filesSrc?.file);
+
   // handle Change
   const handleImgChange = event => {
     if (event?.target?.files[0]) {
       if (event.target.files) {
-      const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+        const { files } = event.target;
+        // eslint-disable-next-line no-underscore-dangle
         for (let index_ = 0; index_ < files.length; index_++) {
           const file = files.item(index_);
 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = (event_) => {
+            reader.addEventListener('load', event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file: file,
+                file,
               }));
-            };
+            });
 
             reader.readAsDataURL(file);
           }
@@ -124,7 +126,7 @@ export const StyledGalleryFilters = ({
           }}
           className="relative overflow-y-scroll bg-[#0A84FE4D]  "
         >
-          {!filesSrc && !eventObject[index]?.src || addSlide ? (
+          {(!filesSrc && !eventObject[index]?.src) || addSlide ? (
             <div
               style={{
                 width: px(styledGallery.cropWidth),

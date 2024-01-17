@@ -6,6 +6,7 @@ import { textareaFiltersStyles } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
 import { Button } from './button';
+import { Button } from './button';
 import { Icon } from './Icon';
 import { ObjectDescriptionTextarea } from './object-description-textarea';
 import { Modal, useModal } from './portals';
@@ -13,6 +14,9 @@ import { SearchMenuFilterBlockFiltersFishing } from './search-menu-filter-block-
 import { Slider } from './slider';
 import { StateContext } from './state-provider';
 import { StyledGalleryFilters } from './styled-gallery-filters';
+
+const capitalizeFirstLetter = str =>
+  typeof str === 'string' && str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
 
 export const FiltersFilterFishing = ({
   item,
@@ -75,10 +79,8 @@ export const FiltersFilterFishing = ({
   }, []);
   const { scrollRef } = useContext(StateContext);
 
-  const capitalizeFirstLetter = str => {
-    if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
-  };
   const handleInputChange = (key, value) => {
+    setSave(false);
     setSave(false);
     const text = capitalizeFirstLetter(value);
     setSelectedOptionsObjectFilters({ ...selectedOptionsObjectFilters, 7: [text] });
@@ -116,8 +118,9 @@ export const FiltersFilterFishing = ({
             </p>
           </div>
           <p
-            className="font-normal text-[#0A84FE] "
-            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-normal text-[#0A84FE] "
+            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer' }}
+            aria-hidden
             onClick={() => {
               setIsShowFilters(!isShowFilters);
               setIsShowAllFilters(0);
@@ -206,8 +209,13 @@ export const FiltersFilterFishing = ({
             <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
               <p
                 className="font-normal opacity-50"
-                style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15),color: (save && Math.min(...scrollIndex) === 7 && (imgUrl && !schemaUrl)) && 'red'}}
-                ref={(Math.min(...scrollIndex) === 7 && (imgUrl && !schemaUrl)) ? scrollRef : null}
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  paddingBottom: px(15),
+                  color: save && Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl && 'red',
+                }}
+                ref={Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl ? scrollRef : null}
               >
                 Схема. Размещение на карте
               </p>
@@ -239,12 +247,12 @@ export const FiltersFilterFishing = ({
             </div>
             <div
               style={{ paddingTop: px(20), paddingBottom: px(20) }}
-              ref={(Math.min(...scrollIndex) === 7 && (imgUrl && schemaUrl)) ? scrollRef : null}
+              ref={Math.min(...scrollIndex) === 7 && imgUrl && schemaUrl ? scrollRef : null}
             >
               <p
                 className="font-normal opacity-50"
                 style={{
-                  color: (save && scrollIndex.includes(7)) && 'red',
+                  color: save && scrollIndex.includes(7) && 'red',
                   fontSize: px(20),
                   lineHeight: px(26),
                   paddingBottom: px(15),
@@ -279,6 +287,9 @@ export const FiltersFilterFishing = ({
                   height={60}
                   borderRadius={0}
                   color="#fff"
+                  onClick={() =>
+                    setSaveDescription({ ...saveDescription, saveFishingDescription: true })
+                  }
                   onClick={() =>
                     setSaveDescription({ ...saveDescription, saveFishingDescription: true })
                   }
