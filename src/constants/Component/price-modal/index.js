@@ -24,6 +24,7 @@ export const tarifCardValues = [
     time: '00:00',
     endTime: '0:00',
     typeTime: 'СУТКИ',
+    isSunActive: true,
   },
   {
     id: 1,
@@ -32,6 +33,7 @@ export const tarifCardValues = [
     time: '00:00',
     endTime: '00:00',
     typeTime: 'НОЧЬ',
+    isSunActive: false,
   },
   {
     id: 2,
@@ -40,5 +42,6 @@ export const tarifCardValues = [
     time: '00:00',
     endTime: '00:00',
     typeTime: 'ЧАС',
+    isSunActive: true,
   },
 ];

@@ -144,7 +144,15 @@ export const ModalPrice = ({
                       paddingRight: px(69),
                     }}
                   >
-                    <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+                    <TarifCard
+                      price="0"
+                      isSunActive={
+                        tarifCardValues.find(el => el.value === selectedOption)?.isSunActive
+                      }
+                      time={pickerDate?.timeStart}
+                      endTime={pickerDate.timeEnd}
+                      typeTime={tarifCardValues.find(el => el.value === selectedOption)?.typeTime}
+                    />
                   </div>
                   <Checkbox
                     margin
@@ -204,7 +212,13 @@ export const ModalPrice = ({
                           paddingRight: px(69),
                         }}
                       >
-                        <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+                        <TarifCard
+                          price={item?.price}
+                          time={item?.time}
+                          endTime={item?.endTime}
+                          typeTime={item?.typeTime}
+                          isSunActive={item?.isSunActive}
+                        />
                       </div>
                       <Checkbox
                         margin
