@@ -2,13 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getEvent } from '../actions/event';
-import {
-  filterObjectBathData,
-  filterObjectLandscapeData,
-  filterObjectRestData,
-  filterObjectService,
-  textareaFiltersStyles,
-} from '../constants/Component';
+import { filterObjectService, textareaFiltersStyles } from '../constants/Component';
 import { px } from '../constants/Px';
 import { eventObjectSelector } from '../selectors/get-event';
 import Button from './button';
@@ -19,6 +13,9 @@ import { StateContext } from './state-provider';
 import StyledGallery from './styled-gallery';
 import StyledGalleryFilters from './styled-gallery-filters';
 import StyledInput from './styled-input';
+
+const capitalizeFirstLetter = str =>
+  typeof str === 'string' && str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
 
 export const FiltersFilterService = ({
   scrollIndex,
@@ -31,9 +28,10 @@ export const FiltersFilterService = ({
   setShow,
   date,
   setDataPickerId,
+  imgUrl,
+  setImgUrl,
+  sectorValue,
 }) => {
-  console.log('filterObjectServiceData:', filterObjectService);
-
   const [galleryIndexPhoto, setGalleryIndexPhoto] = useState(0);
 
   const [addSlidePhoto, setAddSlidePhoto] = useState(false);
@@ -47,9 +45,6 @@ export const FiltersFilterService = ({
 
   const { scrollRef } = useContext(StateContext);
 
-  const capitalizeFirstLetter = str => {
-    if (typeof str === 'string' && str) return str?.charAt(0)?.toUpperCase() + str?.slice(1);
-  };
   const handleInputChange = (e, title) => {
     setSave(false);
     const text = capitalizeFirstLetter(e.target.value);
@@ -106,30 +101,47 @@ export const FiltersFilterService = ({
         <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
           Номер
         </p>
-        <p className="text-[#0A84FE]" style={{ fontSize: px(20), lineHeight: px(26) }}>
-          26
+        <p
+          aria-hidden
+          onClick={() => {
+            setDataPickerId(8);
+            setShow(true);
+          }}
+          className="text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
+        >
+          {sectorValue}
         </p>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
           className="font-normal opacity-50"
-          style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(15) }}
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            paddingBottom: px(15),
+            color: save && scrollIndex.includes(3) && !imgUrl && 'red',
+          }}
+          ref={Math.min(...scrollIndex) === 3 && !imgUrl ? scrollRef : null}
         >
           Фото. Видео
         </p>
         <div>
-          {/* <StyledGalleryFilters */}
-          {/*  index={galleryIndexPhoto} */}
-          {/*  data={data} */}
-          {/*  setIndex={setGalleryIndexPhoto} */}
-          {/*  setAddSlide={setAddSlidePhoto} */}
-          {/*  addSlide={addSlidePhoto} */}
-          {/* /> */}
+          <StyledGalleryFilters
+            index={galleryIndexPhoto}
+            data={data}
+            setIndex={setGalleryIndexPhoto}
+            setAddSlide={setAddSlidePhoto}
+            addSlide={addSlidePhoto}
+            setUrl={setImgUrl}
+            imgUrl={imgUrl}
+            setSave={setSave}
+          />
         </div>
       </div>
       <div style={{ paddingTop: px(20), paddingBottom: px(20) }}>
         <p
-          ref={Math.min(...scrollIndex) === 3 ? scrollRef : null}
+          ref={Math.min(...scrollIndex) === 3 && imgUrl ? scrollRef : null}
           className="font-normal opacity-50"
           style={{
             color: save && scrollIndex.includes(3) && 'red',
@@ -167,6 +179,7 @@ export const FiltersFilterService = ({
             height={60}
             borderRadius={0}
             color="#fff"
+            onClick={() => setSaveDescription({ ...saveDescription, saveServiceDescription: true })}
           >
             Сохранить
           </Button>

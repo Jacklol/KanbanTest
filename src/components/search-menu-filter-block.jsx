@@ -77,9 +77,6 @@ export const SearchMenuFilterBlock = ({
                 option={option}
                 isSelected={selectedOptions.includes(option?.value)}
                 toggleOption={() => toggleOption(option?.value, filter?.title)}
-                save={save}
-                setSave={setSave}
-                show={show}
                 setShow={setShow}
                 date={date}
                 setDataPickerId={setDataPickerId}

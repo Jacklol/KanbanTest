@@ -1,5 +1,6 @@
+/* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 
@@ -14,14 +15,52 @@ import {
   LocationCreator,
   RoundedButton,
   SectorModal,
+  SortModal,
 } from '../../components';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { StateContext } from '../../components/state-provider';
+import { sortValues } from '../../constants/Component/sector';
 import { px } from '../../constants/Px';
 import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
+
+const toFormData = object => {
+  const formData = new FormData();
+  for (const key of Object.keys(object)) {
+    if (key === 'images') object[key].forEach(item => formData.append('images', item));
+    else if (key === 'schemas') object[key].forEach(item => formData.append('schemas', item));
+    else if (Array.isArray(object[key])) {
+      if (typeof object[key][0] === 'object') {
+        for (const [index, item] of object[key].entries()) {
+          for (const [k, value] of Object.entries(item)) {
+            formData.append(`${key}[${index}][${k}]`, value);
+          }
+        }
+      } else {
+        for (const [index, item] of object[key].entries()) {
+          formData.append(`${key}[${index}]`, item);
+        }
+      }
+    } else if (typeof object[key] === 'object') {
+      for (const [k, value] of Object.entries(object[key])) {
+        formData.append(`${key}[${k}]`, value);
+      }
+    } else formData.append(key, object[key]);
+  }
+  return formData;
+};
+
+const mapPlace = (data, dataPickerFilters) => ({
+  freeZone: { active: data.includes('free'), count: dataPickerFilters?.freeZone },
+  bridge: data.includes('bridge'),
+  pontoon: data.includes('pontoon'),
+  english: data.includes('english'),
+  wild: data.includes('wild'),
+});
 
 export const OfferMenuPage = () => {
   const { isOpen: location, openModal: openLocation, closeModal: closeLocation } = useModal();
@@ -34,21 +73,32 @@ export const OfferMenuPage = () => {
   const [type, setType] = useState();
   const { id } = useParams();
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
-
-  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({1: [],
+  const [modalType, setModalType] = useState(1);
+  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
+  const [imgUrl, setImgUrl] = useState(); // current image we chose
+  const [imgArr, setImgArr] = useState([]); // array for post request
+  const [tempImgArr, setTempImgArr] = useState([]); // array for addied but not sent images
+  const [schemaUrl, setSchemaUrl] = useState(); // current schema we chose
+  const [schemaArr, setSchemaArr] = useState([]); // array for post request
+  const [tempSchemaArr, setTempSchemaArr] = useState([]); // array for addied but not sent schemas
+  const [currentSector, setCurrentSector] = useState();
+  const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
+    1: [],
     2: [],
     3: [],
     4: [],
     5: [],
     6: [],
-    7: [''],
-    8: [],
+    7: [],
+    8: '',
     9: [],
-    10:[],
-    11:[],
-    12:[],
+    10: [],
+    11: [],
+    12: [],
   });
-
+  useEffect(() => {
+    console.log('selectedOptionsObjectFilters:', selectedOptionsObjectFilters);
+  }, [selectedOptionsObjectFilters]);
   const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
     1: [],
     2: [''],
@@ -62,15 +112,74 @@ export const OfferMenuPage = () => {
     10: [],
     11: [''],
   });
-
+  const [selectedAll, setSelectedAll] = useState(false);
+  useEffect(() => {
+    console.log('selectedObjectFiltersRest:', selectedObjectFiltersRest);
+  }, [selectedObjectFiltersRest]);
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
     1: [],
-    2:[''],
-    3:['']
+    2: [''],
+    3: [''],
   });
-  const [selectedAll, setSelectedAll] = useState(false);
+  useEffect(() => {
+    console.log('selectedObjectFiltersService:', selectedObjectFiltersService);
+  }, [selectedObjectFiltersService]);
+  // барабаны
+  const [dataPickerFilters, setDataPickerFilters] = useState({
+    freeZone: '2',
+    capacity: '0',
+    sleepingPlace: '0',
+    hotel: '0',
+    capacityObject: '0',
+    bedObject: '0',
+    sectorShoreSide: '',
+    sectorShoreNumber: '',
+    sectorShoreLetter: '',
+    intervalStartingFromNumber: '1',
+    intervalEndsFromNumber: '100',
+    similarSector: '0',
+  });
 
-  const { isOpen: choise, openModal: openChoise, closeModal: closeChoise } = useModal();
+  const [postData, setPostData] = useState({
+    number:
+      dataPickerFilters.sectorShoreSide +
+      dataPickerFilters.sectorShoreNumber +
+      dataPickerFilters.sectorShoreLetter,
+    name: '',
+    description: '',
+    place: {
+      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
+      brige: selectedOptionsObjectFilters[1].includes('bridge'),
+      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
+      english: selectedOptionsObjectFilters[1].includes('english'),
+      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
+    },
+    landscape: [],
+    conditions: [],
+    objects: [],
+    objectType: {},
+    conveniences: [{}],
+    fishingType: '',
+    discipline: [],
+    direction: [],
+    additionalConditions: [],
+    fishType: [],
+    aquazone: [],
+    forRest: [],
+    services: [],
+    locationId: '',
+    images: [],
+    schemas: [],
+  });
+  // похожие сектора
+  const similarSector = ['12', 'Л12M', 'П1S'];
+  const [saveDescription, setSaveDescription] = useState({
+    saveFishingDescription: false,
+    saveRestDescription: false,
+    saveServiceDescription: false,
+  });
+
+  const { isOpen: choice, openModal: openChoice, closeModal: closeChoice } = useModal();
   const {
     isOpen: fishingMenu,
     openModal: openFishingMenu,
@@ -103,7 +212,6 @@ export const OfferMenuPage = () => {
   useEffect(() => {
     if (!auth) navigate('/login');
   }, []);
-
   useEffect(() => {
     if (locations) {
       const index = locations?.findIndex(item => item?.sections?.length > 0);
@@ -127,107 +235,126 @@ export const OfferMenuPage = () => {
       setSelectedItems(allId);
       setSelectedAll(true);
     }
+  };  const mapObjectType = data => ({
+    opened:
+      modalType === 1 ? data.includes('opened') : modalType === 2 && data?.includes('openedObject'),
+    closed:
+      modalType === 1 ? data.includes('closed') : modalType === 2 && data?.includes('closedObject'),
+    spaType: modalType === 2 && data[8][0],
+  });
+  const [showFilters, setShowFilters] = useState(false);
+  useEffect(() => {
+    console.log('currentSector:', currentSector);
+  });
+  const mapData = (data, locationRest) => {
+    const key =
+      modalType === 1
+        ? 'saveFishingDescription'
+        : modalType === 2
+          ? 'saveRestDescription'
+          : 'saveServiceDescription';
+
+    return {
+      number:
+        dataPickerFilters.sectorShoreSide +
+        dataPickerFilters.sectorShoreNumber +
+        dataPickerFilters.sectorShoreLetter,
+      name: modalType === 1 ? locationsNameId?.title : data[2],
+      description: saveDescription[key]
+        ? data[modalType === 1 ? 7 : modalType === 2 ? 11 : 3][0]
+        : '',
+      place: mapPlace(data[1], dataPickerFilters),
+      landscape: modalType === 1 ? data[2] : modalType === 2 ? locationRest : [],
+      conditions: modalType === 3 ? [] : data[3],
+      objects: modalType === 1 ? data[4] : modalType === 2 ? data[1] : [],
+      conveniences: [{ geu: '1' }, { geu: '2' }],
+      objectType: mapObjectType(data[5]),
+      fishingType: modalType === 1 ? data[8] : '',
+      discipline: modalType === 1 ? data[9] : [],
+      direction: modalType === 1 ? data[10] : [],
+      additionalConditions: modalType === 1 ? data[11] : [],
+      fishType: modalType === 1 ? data[12] : [],
+      aquazone: data[9] || [],
+      forRest: data[10] || [],
+      services: modalType === 1 || modalType === 2 ? [] : data[1],
+      locationId: locations && locations[activeIndex]?.id,
+      images: imgArr,
+      schemas: schemaArr,
+    };
+  };
+  const useEffectFunction = () => {
+    const data =
+      modalType === 1
+        ? selectedOptionsObjectFilters
+        : modalType === 2
+          ? selectedObjectFiltersRest
+          : selectedObjectFiltersService;
+
+    const locationRest = [].concat(selectedObjectFiltersRest[4], selectedObjectFiltersRest[7]);
+    setPostData(mapData(data, locationRest));
   };
 
-  const [modalType,setModalType] = useState(1)
-  const [locationsNameId,setLocationsNameId] = useState({title:'',id:''})
-  const [imgUrl,setImgUrl] = useState('')
-  const [schemaUrl,setSchemaUrl] = useState('')
-  const [postData,setPostData] = useState({number:'11',
-  name:'',
-  description:'',
-  place:{
-  freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-  brige:selectedOptionsObjectFilters[1].includes('bridge'),
-  pontoon:selectedOptionsObjectFilters[1].includes('pontoon'),
-  english:selectedOptionsObjectFilters[1].includes('english'),
-  wild:selectedOptionsObjectFilters[1].includes('wild') || false},
-  landscape:[],
-  conditions:[],
-  objects:[],
-  objectType:{},
-  conveniences:[],
-  fishingType:'',
-  discipline:[],
-  direction:[],
-  additionalConditions:[],
-  fishType:[],
-  aquazone:[],
-  forRest:[],
-  services:[],
-  locationId:'',})
+  useEffect(useEffectFunction, [
+    selectedOptionsObjectFilters,
+    selectedObjectFiltersService,
+    selectedObjectFiltersRest,
+    imgUrl,
+    imgArr,
+    schemaArr,
+    schemaUrl,
+    saveDescription,
+    activeIndex,
+  ]);
 
-//  console.log(postData,'ppppp')
-  
-//  console.log(locationsNameId,'ididididi')
+  const payload = {
+    locationId: postData.locationId,
+    number: postData.number,
+    fdhjyetagsrhdghsrfdg: 'ugytaedsfgnhrsfdg',
+  };
 
+  const formData = toFormData(postData);
+
+  const [showSort, setShowSort] = useState(false);
+  const [selectedOption, setSelectedOption] = useState('default');
+  const handleOptionChange = event => setSelectedOption(event.target.value);
+  const handleCloseSort = () => {
+    setShowSort(false);
+  };
+  // useEffects for add images and schemas to array for request and array for temporary view
+  useEffect(() => {
+    if (imgUrl) setImgArr([...imgArr, imgUrl]);
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (imgUrl)
+      blobToBase64(imgUrl).then(res => {
+        setTempImgArr([...tempImgArr, res]);
+      });
+  }, [imgUrl]);
 
   useEffect(() => {
-    const data = modalType===1?selectedOptionsObjectFilters:(modalType===2?selectedObjectFiltersRest:selectedObjectFiltersService)
-const locationRest = [].concat(selectedObjectFiltersRest[4],selectedObjectFiltersRest[7])
-    setPostData(
-      {
-        number:'11',
-  name:modalType===1?locationsNameId?.title:data[2],
-  description:modalType===1?data[7][0]:(modalType===2?data[11][0]:data[3][0]) ,
-  place:{
-  freeZone: data[1].includes('free') ,
-  brige:data[1].includes('bridge'),
-  pontoon:data[1].includes('pontoon'),
-  english:data[1].includes('english'),
-  wild:data[1].includes('wild')},
-  landscape:modalType===1?data[2]:(modalType===2?locationRest:[]),
-  conditions:modalType!==3?data[3]:[],
-  objects: modalType===1?data[4] :(modalType===2? data[1] : []),
+    if (schemaUrl) setSchemaArr([...schemaArr, schemaUrl]);
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (schemaUrl)
+      blobToBase64(schemaUrl).then(res => {
+        setTempSchemaArr([...tempSchemaArr, res]);
+      });
+  }, [schemaUrl]);
 
-  objectType:{opened: modalType===1?data[5].includes('opened') : modalType===2? data[5]?.includes('openedObject'):false,
-  closed:modalType===1?data[5].includes('closed') : modalType===2?data[5]?.includes('closedObject'):false,
-
-  spaType:modalType===2 && data[8][0]},
-  conveniences:data[6] || [],
-
-  fishingType:modalType===1?data[8]:'',
-  discipline:modalType===1?data[9] :[],
-  direction:modalType===1?data[10] : [],
-  additionalConditions:modalType===1? data[11] :[],
-  fishType:modalType===1?data[12] :[],
-  aquazone:data[9] || [],
-  forRest:data[10] || [],
-  services:modalType===1 || modalType===2? []:data[1],
-  //  locationId:locationsNameId?.id,
-  locationId:'2'
-
-      }
-    )
-
-    
-  }, [selectedOptionsObjectFilters,selectedObjectFiltersService,selectedObjectFiltersRest,imgUrl,schemaUrl]);
-
-console.log(postData.fishingType)
-  const formData = new FormData();
-  formData.append('number', JSON.stringify(postData.number));
-  formData.append('name', JSON.stringify(postData.name));
-  formData.append('description', JSON.stringify(postData.description));
-  formData.append('place', JSON.stringify(postData.place));
-  formData.append('landscape', JSON.stringify(postData.landscape));
-  formData.append('conditions',JSON.stringify( postData.conditions));
-  formData.append('objects', JSON.stringify(postData.objects));
-  formData.append('objectType', JSON.stringify(postData.objectType));
-  formData.append('conveniences', JSON.stringify(postData.conveniences));
-  formData.append('fishingType', JSON.stringify('jhguyg'));
-  formData.append('discipline', JSON.stringify(postData.discipline));
-  formData.append('direction', JSON.stringify(postData.direction));
-  formData.append('additionalConditions', JSON.stringify(postData.additionalConditions));
-  formData.append('fishType', JSON.stringify(postData.fishType));
-  formData.append('aquazone', JSON.stringify(postData.aquazone));
-  formData.append('forRest', JSON.stringify(postData.forRest));
-  formData.append('services', JSON.stringify(postData.services));
-  formData.append('locationId',JSON.stringify(postData.locationId));
-  // formData.append('images', imgUrl);
-  // formData.append('shemas', schemaUrl);
-
-
-  console.log(imgUrl,'imgggg')
   return (
     <>
       <div className="home-add-popup-container" style={{ height: px(60) }}>
@@ -421,6 +548,7 @@ console.log(postData.fishingType)
 
       <Modal isOpen={fishingMenu} onClose={closeFishingMenu}>
         <FishingMenu
+          id={locations && locations[activeIndex]?.id}
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
           index={activeIndex}
           selectedObjectFiltersService={selectedObjectFiltersService}
@@ -433,7 +561,25 @@ console.log(postData.fishingType)
           setLocationsNameId={setLocationsNameId}
           setImgUrl={setImgUrl}
           setSchemaUrl={setSchemaUrl}
+          schemaUrl={schemaUrl}
           formData={formData}
+          imgUrl={imgUrl}
+          saveDescription={saveDescription}
+          setSaveDescription={setSaveDescription}
+          setActiveIndex={setActiveIndex}
+          date={dataPickerFilters}
+          setDate={setDataPickerFilters}
+          similarSector={similarSector}
+          showFilters={showFilters}
+          setShowFilters={setShowFilters}
+          setShowSort={setShowSort}
+          sectors={locations && locations[activeIndex]?.sections}
+          handleComponentClick={handleComponentClick}
+          setCurrentSector={setCurrentSector}
+          imgArr={imgArr}
+          tempImgArr={tempImgArr}
+          schemaArr={schemaArr}
+          tempSchemaArr={tempSchemaArr}
         />
       </Modal>
 
@@ -739,7 +885,7 @@ console.log(postData.fishingType)
 
           <div className="container">
             <DropdownList
-              objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+              // objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
               index={activeIndex}
               setActiveIndex={setActiveIndex}
             />
@@ -762,7 +908,7 @@ console.log(postData.fishingType)
               height={60}
               className="w-full"
               onClick={() => {
-                openChoise();
+                openChoice();
               }}
             >
               Создать новую группу
@@ -771,7 +917,7 @@ console.log(postData.fishingType)
         </div>
       </Modal>
 
-      <Modal noDraggable isOpen={choise} onClose={closeChoise}>
+      <Modal noDraggable isOpen={choice} onClose={closeChoice}>
         <div className="absolute left-0 top-0 z-50 w-full bg-white">
           <SectorModal
             subTitle="Выбор"
@@ -788,11 +934,11 @@ console.log(postData.fishingType)
             buttonTitle="Применить"
             onClick={() => {
               /* closeOtherModals(0); */
-              /* openChoise(); */
+              /* openChoice(); */
               dispatch(
                 createGroup({ locationId: locations[activeIndex].id, sectionIds: selectedItems }),
               );
-              closeChoise();
+              closeChoice();
             }}
           />
 
@@ -815,7 +961,9 @@ console.log(postData.fishingType)
                 <RoundedButton bgShadow>
                   <Icon
                     onClick={() => {
+                      // setShow(false);
                       setHideIfInAGroup(false);
+                      setShowSort(true);
                     }}
                     type={TypesIcon.REMOVEALPHABET}
                     viewBox="0 0 26 41"
@@ -827,7 +975,9 @@ console.log(postData.fishingType)
                 <RoundedButton bgShadow>
                   <Icon
                     onClick={() => {
+                      // setShow(false);
                       setHideIfInAGroup(true);
+                      setShowSort(true);
                     }}
                     type={TypesIcon.ALPHABET}
                     viewBox="0 0 8.939 40.957"
@@ -840,6 +990,14 @@ console.log(postData.fishingType)
           </div>
         </div>
       </Modal>
+      <DraggableModal show={showSort} onClose={handleCloseSort}>
+        <SortModal
+          title="Сортировка"
+          data={sortValues}
+          selectedOption={selectedOption}
+          handleOptionChange={handleOptionChange}
+        />
+      </DraggableModal>
     </>
   );
 };

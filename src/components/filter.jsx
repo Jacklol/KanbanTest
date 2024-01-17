@@ -1,7 +1,8 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { sectionPost } from '../actions/section';
+import { getSections, sectionPost } from '../actions/section';
+import { sectionUpdate } from '../api/section/update-section';
 import {
   bedObjectCountData,
   capacityCountData,
@@ -14,7 +15,10 @@ import {
   menuObjectFiltersData,
   sleepingPlaceCountData,
 } from '../constants/Component';
+import { alphabet, assistantData, sectorData } from '../constants/Component/date-picker';
+import { createObjectDram } from '../constants/Function';
 import { px } from '../constants/Px';
+import { sectionsNumbersSelector, sectionsSelector } from '../selectors/section';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
@@ -27,6 +31,7 @@ import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
 
 export const Filter = ({
+  id,
   modalType,
   selectedOptionsObjectFilters,
   setSelectedOptionsObjectFilters,
@@ -37,9 +42,20 @@ export const Filter = ({
   formData,
   setImgUrl,
   setSchemaUrl,
+  imgUrl,
+  schemaUrl,
+  saveDescription,
+  setSaveDescription,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
+  date,
   setDate,
+  similarSector,
+  setShowFilters,
 }) => {
-  const [showModal, setSowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [save, setSave] = useState(false);
   const [scrollIndex, setScrollIndex] = useState([1]);
   const [isShowAllFilters, setIsShowAllFilters] = useState(0);
@@ -48,10 +64,13 @@ export const Filter = ({
   const [saveRest, setSaveRest] = useState(false);
   const [scrollIndexRest, setScrollIndexRest] = useState([1]);
   const [scrollIndexService, setScrollIndexService] = useState([1]);
-
-  const [sectorValue, setSectorValue] = useState('0');
   const [show, setShow] = useState(false);
   const [dataPickerId, setDataPickerId] = useState(0);
+  const sectionsNumber = useSelector(sectionsNumbersSelector);
+  const sections = useSelector(sectionsSelector);
+  const [currentSector, setCurrentSector] = useState();
+
+  console.log(sections);
 
   const [oneSelectedOption, setOneSelectedOption] = useState({
     1: [],
@@ -62,31 +81,8 @@ export const Filter = ({
     5: [],
     8: [],
   });
+  const [saveService, setSaveService] = useState(false);
   const [filterRadiobutton, setFilterRadiobutton] = useState([]);
-
-  const [intervalStartsCountData, setIntervalStartsCountData] = useState({
-    propagateIntervalStarts: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
-  });
-
-  const [intervalEndsCountData, setIntervalEndsCountData] = useState({
-    propagateIntervalEnds: [...Array.from({ length: 100 }).keys()].map(i => (i + 1).toString()),
-  });
-  const handleIntervalStartsChange = newValue => {
-    setIntervalStartsCountData(prevData => ({
-      ...prevData,
-      propagateIntervalStarts: [
-        ...Array.from({ length: 100 - Number.parseInt(newValue, 10) }).keys(),
-      ].map(i => (i + Number.parseInt(newValue, 10) + 1).toString()),
-    }));
-  };
-  const handleIntervalEndsChange = newValue => {
-    setIntervalEndsCountData(prevData => ({
-      ...prevData,
-      propagateIntervalEnds: [
-        ...Array.from({ length: Number.parseInt(newValue, 10) - 1 }).keys(),
-      ].map(i => (i + 1).toString()),
-    }));
-  };
   useEffect(() => {
     if (isShowAllFilters !== 0) {
       if (save && scrollRef.current) {
@@ -125,16 +121,41 @@ export const Filter = ({
     }
   };
 
-const sendData = () =>{
- if(modalType===1){
-  scrollToBlock
- }
+  const sendData = () => {
+    if (modalType === 1) {
+      scrollToBlock();
+    }
 
-  if(save && scrollIndex.length===0 || saveRest && scrollIndexRest.length===0 || saveRest && scrollIndexService.length===0 )
-  console.log('erger')
- { dispatch(sectionPost( formData ));}
-}
+    if (
+      (save && scrollIndex.length === 0) ||
+      (saveRest && scrollIndexRest.length === 0) ||
+      (saveRest && scrollIndexService.length === 0)
+    ) {
+      dispatch(sectionPost(formData));
+    }
+  };
 
+  if (modalType === 2) {
+    setSaveRest(true);
+  }
+
+  if (modalType === 3) {
+    setSaveService(true);
+  }
+
+  const shouldDispatchSectionPost =
+    (save && scrollIndex.length === 0) ||
+    (saveRest && scrollIndexRest.length === 0) ||
+    (saveService && scrollIndexService.length === 0);
+
+  if (shouldDispatchSectionPost) {
+    dispatch(sectionPost(formData));
+    setShowFilters(false);
+  }
+  // const updateData = () => {
+  //   dispatch(sectionUpdate(formData));
+  //   setShowFilters(false);
+  // };
 
   const onChangeValue = value => {
     if (dataPickerId === 0) {
@@ -176,17 +197,30 @@ const sendData = () =>{
     if (dataPickerId === 6) {
       setDate({
         ...date,
-        propagateIntervalStarts: value?.propagateIntervalStarts,
+        intervalStartingFromNumber: value?.intervalStartingFromNumber,
       });
     }
     if (dataPickerId === 7) {
       setDate({
         ...date,
-        propagateIntervalEnds: value?.intervalEndsCountData,
+        intervalEndsFromNumber: value?.intervalEndsFromNumber,
+      });
+    }
+    if (dataPickerId === 8) {
+      setDate({
+        ...date,
+        sectorShoreSide: value?.sectorShoreSide,
+        sectorShoreNumber: value?.sectorShoreNumber,
+        sectorShoreLetter: value?.sectorShoreLetter,
+      });
+    }
+    if (dataPickerId === 9) {
+      setDate({
+        ...date,
+        similarSector: value?.similarSector,
       });
     }
   };
-
   const dataPickersFilters = [
     {
       pickerId: '0',
@@ -227,16 +261,61 @@ const sendData = () =>{
     {
       pickerId: '6',
       title: 'Начало от номера',
-      data: intervalStartsCountData,
+      data: createObjectDram(
+        ['intervalStartingFromNumber'],
+        assistantData?.assistant
+          .filter(item => Number(item) <= Number(date?.intervalEndsFromNumber))
+          .map(mappedItem => mappedItem.toString()),
+      ),
       pickerValue: date,
     },
     {
       pickerId: '7',
       title: 'Конец от номера',
-      data: bedObjectCountData,
+      data: createObjectDram(
+        ['intervalEndsFromNumber'],
+        assistantData?.assistant
+          .filter(item => Number(item) >= Number(date?.intervalStartingFromNumber))
+          .map(mappedItem => mappedItem.toString()),
+      ),
+      pickerValue: date,
+    },
+    {
+      pickerId: '8',
+      title: 'Номер сектора',
+      data: createObjectDram(
+        ['sectorShoreSide', 'sectorShoreNumber', 'sectorShoreLetter'],
+        sectorData?.sectorSide,
+        assistantData?.assistant,
+        alphabet?.letters,
+      ),
+      pickerValue: date,
+    },
+    {
+      pickerId: '9',
+      title: 'Похожие сектора',
+      data: createObjectDram(['similarSector'], sectionsNumber),
       pickerValue: date,
     },
   ];
+  const sectorValue = useMemo(() => {
+    if (
+      dataPickersFilters[8]?.pickerValue.sectorShoreSide === '' &&
+      dataPickersFilters[8]?.pickerValue.sectorShoreNumber === '' &&
+      dataPickersFilters[8]?.pickerValue.sectorShoreLetter === ''
+    ) {
+      return '0';
+    }
+    return `${dataPickersFilters[8]?.pickerValue.sectorShoreSide}${dataPickersFilters[8]?.pickerValue.sectorShoreNumber}${dataPickersFilters[8]?.pickerValue.sectorShoreLetter}`;
+  }, [
+    dataPickersFilters[8]?.pickerValue.sectorShoreSide,
+    dataPickersFilters[8]?.pickerValue.sectorShoreNumber,
+    dataPickersFilters[8]?.pickerValue.sectorShoreLetter,
+  ]);
+
+  useEffect(() => {
+    dispatch(getSections({ id }));
+  }, []);
 
   return (
     <>
@@ -259,12 +338,23 @@ const sendData = () =>{
             <p className="font-normal opacity-50" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Сектор
             </p>
-            <p
-              className="font-normal text-[#0A84FE]"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
-            >
-              Сбросить
-            </p>
+            {sectorValue !== '0' && (
+              <p
+                aria-hidden
+                onClick={() => {
+                  setDate({
+                    ...date,
+                    sectorShoreSide: '',
+                    sectorShoreNumber: '',
+                    sectorShoreLetter: '',
+                  });
+                }}
+                className="cursor-pointer font-normal text-[#0A84FE]"
+                style={{ fontSize: px(15), lineHeight: px(20) }}
+              >
+                Сбросить
+              </p>
+            )}
           </div>
           <div className="flex flex-row items-center">
             <p
@@ -274,7 +364,12 @@ const sendData = () =>{
               Номер
             </p>
             <p
-              className="font-normal text-[#0A84FE]"
+              aria-hidden
+              onClick={() => {
+                setDataPickerId(8);
+                setShow(true);
+              }}
+              className="cursor-pointer font-normal text-[#0A84FE]"
               style={{ fontSize: px(15), lineHeight: px(20) }}
             >
               {sectorValue}
@@ -286,6 +381,10 @@ const sendData = () =>{
         {modalType === 1 ? (
           menuObjectFiltersData.map(item => (
             <FiltersFilterFishing
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
               key={item.id}
               id={item.id}
               isShowAllFilters={isShowAllFilters}
@@ -301,7 +400,10 @@ const sendData = () =>{
               setOneSelectedOption={setOneSelectedOption}
               filterRadiobutton={filterRadiobutton}
               setFilterRadiobutton={setFilterRadiobutton}
-              
+              imgUrl={imgUrl}
+              schemaUrl={schemaUrl}
+              saveDescription={saveDescription}
+              setSaveDescription={setSaveDescription}
               arr={
                 item.id === 1
                   ? filterPlaceData
@@ -309,11 +411,13 @@ const sendData = () =>{
                     ? filterObjectData
                     : fishingFilterData
               }
-              show={show}
+              showFilt={show}
               setShow={setShow}
               date={date}
               setDataPickerId={setDataPickerId}
-              setImgUrl={setImgUrl} setSchemaUrl={setSchemaUrl}
+              setImgUrl={setImgUrl}
+              setSchemaUrl={setSchemaUrl}
+              sectorValue={sectorValue}
             />
           ))
         ) : modalType === 2 ? (
@@ -328,28 +432,50 @@ const sendData = () =>{
             setOneSelectedOptionRest={setOneSelectedOptionRest}
             show={show}
             setShow={setShow}
+            imgUrl={imgUrl}
+            schemaUrl={schemaUrl}
+            setImgUrl={setImgUrl}
+            setSchemaUrl={setSchemaUrl}
+            saveDescription={saveDescription}
+            setSaveDescription={setSaveDescription}
             date={date}
             setDataPickerId={setDataPickerId}
+            sectorValue={sectorValue}
           />
         ) : (
           <FiltersFilterService
             scrollIndex={scrollIndexService}
             setScrollIndex={setScrollIndexService}
-            save={saveRest}
-            setSave={setSaveRest}
+            save={saveService}
+            setSave={setSaveService}
             selectedObjectFiltersService={selectedObjectFiltersService}
             setSelectedObjectFiltersService={setSelectedObjectFiltersService}
             show={show}
             setShow={setShow}
+            saveDescription={saveDescription}
+            setSaveDescription={setSaveDescription}
+            imgUrl={imgUrl}
+            setImgUrl={setImgUrl}
             date={date}
             setDataPickerId={setDataPickerId}
+            sectorValue={sectorValue}
           />
         )}
       </div>
       {modalType === 1 && (
         <>
-          <CreateSimilarFilters />
-          <PropagateFilter date={date} setDataPickerId={setDataPickerId} setShow={setShow} />
+          <CreateSimilarFilters
+            setDate={setDate}
+            date={date}
+            setDataPickerId={setDataPickerId}
+            setShow={setShow}
+          />
+          <PropagateFilter
+            setDate={setDate}
+            setDataPickerId={setDataPickerId}
+            setShow={setShow}
+            date={date}
+          />
         </>
       )}
 
@@ -360,15 +486,17 @@ const sendData = () =>{
           lineHeight={26}
           height={60}
           borderRadius={0}
-          onClick={sendData}
+          // onClick={sectorId ? updateData : sendData}
+          onCLick={sendData}
         >
           Сохранить
         </Button>
         <p
+          aria-hidden
           className="w-full text-center font-normal text-[#FA0303]"
           style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(20) }}
           onClick={() => {
-            setSowModal(true);
+            setShowModal(true);
           }}
         >
           Удалить
@@ -376,7 +504,7 @@ const sendData = () =>{
       </div>
       {showModal && (
         <Modal
-          onClose={setSowModal}
+          onClose={setShowModal}
           data={{
             title: 'Вы действительно хотите удалить',
             buttonLeftText: 'Нет',

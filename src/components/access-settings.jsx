@@ -174,6 +174,7 @@ export const AccessSettings = ({ data, sectors }) => {
                 fontSize: px(15),
                 lineHeight: px(20),
                 color: '#0A84FE',
+                cursor: 'pointer',
               }}
             >
               {hide ? 'показать' : 'скрыть'}
