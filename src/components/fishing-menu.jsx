@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState } from 'react';
 
 import { getEvent } from '../actions/event';
 import { px } from '../constants/Px';
@@ -11,6 +10,7 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
 export const FishingMenu = ({
+  id,
   objectDropdownList,
   index,
   modalType,
@@ -32,16 +32,19 @@ export const FishingMenu = ({
   setSaveDescription,
   setActiveIndex,
   similarSector,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
 }) => {
-  const eventObject = useSelector(galleryObjectSelector);
-  const dispatch = useDispatch();
   const [showFilters, setShowFilters] = useState(false);
-  useEffect(() => {
-    dispatch(getEvent({ id: 12 }));
-  }, []);
+
   return (
-    <div className=" relative  h-[100%] overflow-y-scroll">
-      <div className="flex-column absolute  top-0 flex items-center justify-center">
+    <div className=" relative h-[100%] w-full overflow-y-scroll">
+      <div
+        className="flex-column absolute  top-0 flex items-center justify-center"
+        style={{ width: '100%' }}
+      >
         <p
           className="font-light"
           style={{
@@ -53,7 +56,14 @@ export const FishingMenu = ({
         >
           {modalType === 1 ? 'Рыбалка' : modalType === 2 ? 'Отдых' : 'Услуги'}
         </p>
-        <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
+        <div
+          style={{
+            paddingRight: px(15),
+            paddingLeft: px(15),
+            paddingBottom: px(80),
+            width: '100%',
+          }}
+        >
           <div
             style={{
               width: px(290),
@@ -67,6 +77,7 @@ export const FishingMenu = ({
           </div>
           {showFilters && (
             <Filter
+              id={id}
               setSelectedObjectFiltersService={setSelectedObjectFiltersService}
               selectedObjectFiltersService={selectedObjectFiltersService}
               selectedObjectFiltersRest={selectedObjectFiltersRest}
@@ -85,6 +96,10 @@ export const FishingMenu = ({
               saveDescription={saveDescription}
               setSaveDescription={setSaveDescription}
               similarSector={similarSector}
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
             />
           )}
         </div>

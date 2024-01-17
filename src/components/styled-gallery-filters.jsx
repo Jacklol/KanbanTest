@@ -22,6 +22,7 @@ export const StyledGalleryFilters = ({
   addSlide,
   setUrl,
   setSave,
+  closeModal,
 }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
@@ -82,6 +83,7 @@ export const StyledGalleryFilters = ({
 
     setUrl(croppedImg);
     setSave(false);
+    handleClose();
   };
 
   const handleDeletePhoto = () => {
@@ -200,6 +202,7 @@ export const StyledGalleryFilters = ({
               onClick={e => {
                 handleSave(e);
                 setAddSlide(false);
+                closeModal();
               }}
               bgShadow
               disabled={!filesSrc}

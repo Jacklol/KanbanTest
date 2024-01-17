@@ -1,5 +1,6 @@
+/* eslint-disable unicorn/no-array-for-each */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -17,6 +18,7 @@ import {
 } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
@@ -26,8 +28,8 @@ import { TypesIcon } from '../../types/TypesIcon';
 const toFormData = object => {
   const formData = new FormData();
   for (const key of Object.keys(object)) {
-    if (key === 'images') formData.append('images', object[key]);
-    else if (key === 'schemas') formData.append('schemas', object[key]);
+    if (key === 'images') object[key].forEach(item => formData.append('images', item));
+    else if (key === 'schemas') object[key].forEach(item => formData.append('schemas', item));
     else if (Array.isArray(object[key])) {
       if (typeof object[key][0] === 'object') {
         for (const [index, item] of object[key].entries()) {
@@ -57,13 +59,16 @@ export const OfferMenuPage = () => {
   const auth = useSelector(authSelector);
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
-  const allowGroup = useSelector(allowGroupSelector);
   const [type, setType] = useState();
 
   const [modalType, setModalType] = useState(1);
   const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
-  const [imgUrl, setImgUrl] = useState('');
-  const [schemaUrl, setSchemaUrl] = useState('');
+  const [imgUrl, setImgUrl] = useState(); // current image we chose
+  const [imgArr, setImgArr] = useState([]); // array for post request
+  const [tempImgArr, setTempImgArr] = useState([]); // array for addied but not sent images
+  const [schemaUrl, setSchemaUrl] = useState(); // current schema we chose
+  const [schemaArr, setSchemaArr] = useState([]); // array for post request
+  const [tempSchemaArr, setTempSchemaArr] = useState([]); // array for addied but not sent schemas
   const [selectedOptionsObjectFilters, setSelectedOptionsObjectFilters] = useState({
     1: [],
     2: [],
@@ -71,7 +76,7 @@ export const OfferMenuPage = () => {
     4: [],
     5: [],
     6: [],
-    7: [''],
+    7: [],
     8: '',
     9: [],
     10: [],
@@ -186,39 +191,6 @@ export const OfferMenuPage = () => {
     dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
   }, [activeIndex, locations]);
 
-  /* const [modalType, setModalType] = useState(1);
-  const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
-  const [imgUrl, setImgUrl] = useState('');
-  const [schemaUrl, setSchemaUrl] = useState('');
-  const [postData, setPostData] = useState({
-    number: '11',
-    name: '',
-    description: '',
-    place: {
-      freeZone: selectedOptionsObjectFilters[1].includes('free') || false,
-      bridge: selectedOptionsObjectFilters[1].includes('bridge'),
-      pontoon: selectedOptionsObjectFilters[1].includes('pontoon'),
-      english: selectedOptionsObjectFilters[1].includes('english'),
-      wild: selectedOptionsObjectFilters[1].includes('wild') || false,
-    },
-    landscape: [],
-    conditions: [],
-    objects: [],
-    objectType: {},
-    conveniences: [{}],
-    fishingType: '',
-    discipline: [],
-    direction: [],
-    additionalConditions: [],
-    fishType: [],
-    aquazone: [],
-    forRest: [],
-    services: [],
-    locationId: '',
-    images: '',
-    schemas: '',
-  }); */
-
   useEffect(() => {
     const data =
       modalType === 1
@@ -280,14 +252,16 @@ export const OfferMenuPage = () => {
       services: modalType === 1 || modalType === 2 ? [] : data[1],
       //  locationId:locationsNameId?.id,
       locationId: locations && locations[activeIndex]?.id,
-      images: imgUrl,
-      schemas: schemaUrl,
+      images: imgArr,
+      schemas: schemaArr,
     });
   }, [
     selectedOptionsObjectFilters,
     selectedObjectFiltersService,
     selectedObjectFiltersRest,
     imgUrl,
+    imgArr,
+    schemaArr,
     schemaUrl,
     saveDescription,
     activeIndex,
@@ -301,7 +275,40 @@ export const OfferMenuPage = () => {
 
   const formData = toFormData(postData);
 
-  console.log('images', imgUrl);
+  // useEffects for add images and schemas to array for request and array for temporary view
+  useEffect(() => {
+    if (imgUrl) setImgArr([...imgArr, imgUrl]);
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (imgUrl)
+      blobToBase64(imgUrl).then(res => {
+        setTempImgArr([...tempImgArr, res]);
+      });
+  }, [imgUrl]);
+
+  useEffect(() => {
+    if (schemaUrl) setSchemaArr([...schemaArr, schemaUrl]);
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (schemaUrl)
+      blobToBase64(schemaUrl).then(res => {
+        setTempSchemaArr([...tempSchemaArr, res]);
+      });
+  }, [schemaUrl]);
 
   return (
     <>
@@ -492,6 +499,7 @@ export const OfferMenuPage = () => {
 
       <Modal isOpen={fishingMenu} onClose={closeFishingMenu}>
         <FishingMenu
+          id={locations && locations[activeIndex]?.id}
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
           index={activeIndex}
           selectedObjectFiltersService={selectedObjectFiltersService}
@@ -513,6 +521,10 @@ export const OfferMenuPage = () => {
           date={dataPickerFilters}
           setDate={setDataPickerFilters}
           similarSector={similarSector}
+          imgArr={imgArr}
+          tempImgArr={tempImgArr}
+          schemaArr={schemaArr}
+          tempSchemaArr={tempSchemaArr}
         />
       </Modal>
 
