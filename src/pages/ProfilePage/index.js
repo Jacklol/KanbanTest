@@ -10,11 +10,13 @@ import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
+import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 
 export const ProfilePage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
+  const events = useSelector(eventsSelector);
 
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -45,18 +47,20 @@ export const ProfilePage = () => {
     setShowAlert(false);
   }
 
-  const PROFILE = [
-    { id: 1, name: profile?.name, iconName: '' },
-    //   { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-    // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-    // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-    // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-    // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-  ];
+  const PROFILE = events
+    ? [
+        { id: 100_000_000, name: profile?.name, iconName: '' },
+        //   { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
+        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
+      ]?.concat(events)
+    : [];
 
   const onClickButtonSubmit = async () => {
     try {
@@ -66,6 +70,9 @@ export const ProfilePage = () => {
     }
     navigate('/');
   };
+  const onClickButtonEnter = () => {
+    navigate(active === 100_000_000 ? '/user-profile' : `/object-description/${active}`);
+  };
 
   useEffect(() => {
     if (!profile?.id) {
@@ -74,7 +81,7 @@ export const ProfilePage = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    if (!profile?.id) {
+    if (profile?.id) {
       dispatch(getEvents({ profileId: profile?.id }));
     }
   }, [profile?.id]);
@@ -115,7 +122,9 @@ export const ProfilePage = () => {
               className={`relative w-full font-normal ${
                 item?.id === active
                   ? 'border-[2px] border-solid border-[#0A84FE]'
-                  : 'border-[2px] border-solid border-[#04B810]'
+                  : item?.id === 100_000_000
+                    ? 'border-[2px] border-solid border-[#04B810]'
+                    : 'border-[2px] border-solid border-[#000000] border-opacity-30'
               }`}
             >
               {item.iconName && (
@@ -152,6 +161,7 @@ export const ProfilePage = () => {
               height={60}
               borderRadius={0}
               disabled={!active}
+              onClick={onClickButtonEnter}
             >
               Войти
             </Button>
