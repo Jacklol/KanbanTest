@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 
 import { selectionsDate, userCardMonthDate } from '../Component';
+import { headers } from '../Component/modal-price';
 
 export const getFormatDate = (dateString, isHours, feedback) => {
   if (dateString) {
@@ -125,3 +126,34 @@ export const toISO8601 = (data, hour) => {
 };
 
 export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
+
+export function createObjectDram(keys, ...arrays) {
+  return keys?.reduce((obj, key, i) => {
+    obj[key] = arrays[i];
+    return obj;
+  }, {});
+}
+
+export function sumThreeStrings(str1, str2, str3) {
+  let sum = 0;
+
+  if (!Number.isNaN(str1)) {
+    sum += Number(str1);
+  }
+
+  if (!Number.isNaN(str2)) {
+    sum += Number(str2);
+  }
+
+  if (!Number.isNaN(str3)) {
+    sum += Number(str3);
+  }
+
+  return sum;
+}
+
+export function getHeader(type, priceDiscountAction) {
+  return headers
+    ?.find(el => el?.type === type)
+    ?.titles?.find(item => item?.priceDiscountAction === priceDiscountAction);
+}

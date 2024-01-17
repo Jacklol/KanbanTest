@@ -3,11 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { deleteBiometric } from '../../actions/profile';
 import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { Icon } from '../../components/Icon';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { isBiometricSelector } from '../../selectors/auth';
 
 const cbor = require('cbor');
 
@@ -15,9 +17,9 @@ export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  // const isBiometric = useSelector(isBiometricSelector);
-
-  const [toggle, setToggle] = useState(false);
+  const isBiometric = useSelector(isBiometricSelector);
+  const [toggle, setToggle] = useState(!!isBiometric);
+  console.log(toggle, 'toggle');
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
@@ -68,6 +70,8 @@ export const VerifyFaceIdPage = () => {
   const onClickToggle = event => {
     if (!toggle) {
       genKey(event);
+    } else {
+      dispatch(deleteBiometric());
     }
   };
 

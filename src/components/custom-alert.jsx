@@ -1,7 +1,7 @@
 import React from 'react';
-import { px } from '../constants/Px';
-import Button from './button';
 
+import { px } from '../constants/Px';
+import { Button } from './button';
 
 export const CustomAlert = ({
   title,
@@ -11,56 +11,65 @@ export const CustomAlert = ({
   buttonLeftText,
   buttonRightText,
   single,
-  hidden
-}) => {
-  return (
-    <>
-      <div
-        className={`fixed top-0 left-0 right-0 bottom-0 flex justify-center items-center z-[100] `}
-        onClick={onClickButtonClose}
-        style={{
-          background: 'rgba(0, 0, 0, 0.5)',
-        }}
-      >
-        <div
-          className='bg-[white] grid grid-rows-[3fr_1fr] '
+}) => (
+  <div
+    className={`fixed bottom-0 left-0 right-0 top-0 z-[100] flex items-center justify-center `}
+    onClick={onClickButtonClose}
+    onKeyDown={onClickButtonClose}
+    style={{
+      background: 'rgba(0, 0, 0, 0.5)',
+    }}
+  >
+    <div
+      className="grid grid-rows-[3fr_1fr] bg-[white] "
+      style={{
+        width: px(290),
+        height: px(184),
+      }}
+      onClick={e => e.stopPropagation()}
+      onKeyDown={e => e.stopPropagation()}
+    >
+      {title && (
+        <p
+          className="self-center text-center font-[400]"
           style={{
-            width: px(290),
-            height:px(184)
+            fontSize: px(20),
+            lineHeight: px(26),
+            padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
           }}
-          onClick={(e) => e.stopPropagation()}
         >
-
-            {title && (
-              <p
-                className='text-center font-[400] self-center'
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
-                }}
-              >
-                {title}
-              </p>
-            )}
-            {children}
-          <div className='flex flex-row'>
-            {buttonLeftText && (
-
-              <Button bgColor="#FFFFFF"  color={'#000'} onClick={onClickButtonClose}  style={{padding: ` 0 ${px(15)}`,}} borderRadius={0} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
-                {buttonLeftText}
-              </Button>
-            )}
-            {buttonRightText && (
-              <Button bgColor="#FFFFFF" borderRadius={0} onClick={onClickButtonSubmit}  style={{padding: ` 0 ${px(15)}`,}}  color={single? '#0A84FE':'#000'} className='w-full border-solid border-[#dddddd] border-[1px] flex items-center justify-center cursor-pointer' >
-                {buttonRightText}
-              </Button>
-            )}
-          </div>
-        </div>
+          {title}
+        </p>
+      )}
+      {children}
+      <div className="flex flex-row">
+        {buttonLeftText && (
+          <Button
+            bgColor="#FFFFFF"
+            color="#000"
+            onClick={onClickButtonClose}
+            style={{ padding: ` 0 ${px(15)}` }}
+            borderRadius={0}
+            className="flex w-full cursor-pointer items-center justify-center border-[1px] border-solid border-[#dddddd]"
+          >
+            {buttonLeftText}
+          </Button>
+        )}
+        {buttonRightText && (
+          <Button
+            bgColor="#FFFFFF"
+            borderRadius={0}
+            onClick={onClickButtonSubmit}
+            style={{ padding: ` 0 ${px(15)}` }}
+            color={single ? '#0A84FE' : '#000'}
+            className="flex w-full cursor-pointer items-center justify-center border-[1px] border-solid border-[#dddddd]"
+          >
+            {buttonRightText}
+          </Button>
+        )}
       </div>
-    </>
-  );
-};
+    </div>
+  </div>
+);
 
 export default CustomAlert;

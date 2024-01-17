@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getEvent, locationEvent, getProfileEvent } from '../../actions/event';
+import { getEvent, getEvents, locationEvent, getProfileEvent } from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
@@ -16,6 +16,10 @@ export const event = createReducer({}, builder => {
   builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
     ...state,
     profileEvent: payload?.data,
+  }));
+  builder.addCase(getEvents.fulfilled, (state, { payload }) => ({
+    ...state,
+    events: payload?.data,
   }));
 });
 
@@ -34,21 +38,23 @@ export const eventObject = createReducer({}, builder => {
           }
         : { id: index_, src: '', type: 'blueBg' },
     ),
-    gallery: payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').length > 0 ? payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').map(
-      item => ({
-        id: item?.id,
-        src: `https://spx.yudgin.com${item?.imageUrl}`,
-        type: item?.type,
-      }),
-    ) : [{ id: undefined, src: '', type: 'blueBg' }],
+    gallery:
+      payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').length > 0
+        ? payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').map(item => ({
+            id: item?.id,
+            src: `https://spx.yudgin.com${item?.imageUrl}`,
+            type: item?.type,
+          }))
+        : [{ id: undefined, src: '', type: 'blueBg' }],
 
-    schema: payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').length > 0 ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').map(
-      item => ({
-        id: item?.id,
-        src: `https://spx.yudgin.com${item?.imageUrl}`,
-        type: item?.type,
-      }),
-    ) : [{ id: undefined, src: '', type: 'blueBg' }],
+    schema:
+      payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').length > 0
+        ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').map(item => ({
+            id: item?.id,
+            src: `https://spx.yudgin.com${item?.imageUrl}`,
+            type: item?.type,
+          }))
+        : [{ id: undefined, src: '', type: 'blueBg' }],
 
     emptyIndex: objectImageTypeSlider
       .map((type, index_) =>
@@ -61,6 +67,7 @@ export const eventObject = createReducer({}, builder => {
               type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
             }
           : undefined,
-    ).indexOf(undefined),
+      )
+      .indexOf(undefined),
   }));
 });

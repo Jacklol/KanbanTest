@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
-import user from '../assets/images/jonnyDeph.jpg';
 import { px } from '../constants/Px';
+import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
@@ -13,6 +14,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const dispatch = useDispatch();
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
+  const profileById = useSelector(profileByIdSelector);
 
   const handleControl = () => {
     if (admin.status === 'PENDING') setControl(!control);
@@ -28,6 +30,10 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
     dispatch(blockAdmin({ profileAdminId: admin.id, status: 'PENDING' }));
   };
 
+  useEffect(() => {
+    dispatch(getProfileById({ id: admin?.adminId }));
+  }, []);
+
   return (
     <div className={className} style={style}>
       <div
@@ -39,7 +45,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       >
         <img
           className="rounded-[50%]"
-          src={user}
+          src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
           alt="user"
           style={{
             height: px(60),

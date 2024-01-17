@@ -7,7 +7,6 @@ import { saveEmptyFile } from '../constants/Function';
 import { numberPx, px } from '../constants/Px';
 import { Button } from './button';
 import { Modal } from './portals';
-import { StateContext } from './state-provider';
 
 export const DatePicker = ({
   show,
