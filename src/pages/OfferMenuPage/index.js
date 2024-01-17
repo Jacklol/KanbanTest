@@ -28,8 +28,8 @@ import { TypesIcon } from '../../types/TypesIcon';
 const toFormData = object => {
   const formData = new FormData();
   for (const key of Object.keys(object)) {
-    if (key === 'images') formData.append('images', object[key]);
-    else if (key === 'schemas') formData.append('schemas', object[key]);
+    if (key === 'images') object[key].forEach(item => formData.append('images', item));
+    else if (key === 'schemas') object[key].forEach(item => formData.append('schemas', item));
     else if (Array.isArray(object[key])) {
       if (typeof object[key][0] === 'object') {
         for (const [index, item] of object[key].entries()) {
