@@ -499,6 +499,7 @@ export const OfferMenuPage = () => {
 
       <Modal isOpen={fishingMenu} onClose={closeFishingMenu}>
         <FishingMenu
+          id={locations && locations[activeIndex]?.id}
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
           index={activeIndex}
           selectedObjectFiltersService={selectedObjectFiltersService}

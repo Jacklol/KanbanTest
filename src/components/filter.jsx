@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { sectionPost } from '../actions/section';
+import { getSections, sectionPost } from '../actions/section';
 import {
   bedObjectCountData,
   capacityCountData,
@@ -27,8 +27,10 @@ import { FiltersFilterService } from './filters-filter-service';
 import { Modal } from './Modal/modal';
 import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
+import { sectionsSelector, sectionsNumbersSelector } from '../selectors/section';
 
 export const Filter = ({
+  id,
   modalType,
   selectedOptionsObjectFilters,
   setSelectedOptionsObjectFilters,
@@ -62,6 +64,11 @@ export const Filter = ({
   const [scrollIndexService, setScrollIndexService] = useState([1]);
   const [show, setShow] = useState(false);
   const [dataPickerId, setDataPickerId] = useState(0);
+  const sectionsNumber = useSelector(sectionsNumbersSelector);
+  const sections = useSelector(sectionsSelector);
+  const [currentSector, setCurrentSector] = useState();
+
+  console.log(sections);
 
   const [oneSelectedOption, setOneSelectedOption] = useState({
     1: [],
@@ -280,7 +287,7 @@ export const Filter = ({
     {
       pickerId: '9',
       title: 'Похожие сектора',
-      data: createObjectDram(['similarSector'], similarSector),
+      data: createObjectDram(['similarSector'], sectionsNumber),
       pickerValue: date,
     },
   ];
@@ -304,6 +311,9 @@ export const Filter = ({
     dataPickersFilters[8]?.pickerValue.sectorShoreNumber,
     dataPickersFilters[8]?.pickerValue.sectorShoreLetter,
   ]);
+
+  useEffect(() => {dispatch(getSections({id: id}))}, []);
+
   return (
     <>
       <AvatarFilter

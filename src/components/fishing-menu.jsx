@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
 export const FishingMenu = ({
+  id,
   objectDropdownList,
   index,
   modalType,
@@ -76,6 +77,7 @@ export const FishingMenu = ({
           </div>
           {showFilters && (
             <Filter
+              id={id}
               setSelectedObjectFiltersService={setSelectedObjectFiltersService}
               selectedObjectFiltersService={selectedObjectFiltersService}
               selectedObjectFiltersRest={selectedObjectFiltersRest}

@@ -17,6 +17,7 @@ import { notification } from './notification';
 import { profile } from './profile';
 import { profileAdmin } from './profile-admin';
 import { searchedValue } from './search';
+import { section } from './section';
 import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
@@ -51,6 +52,7 @@ export const createRootReducer = () => {
     sector,
     location,
     allowGroup,
+    section,
   });
 
   return (state, action) =>

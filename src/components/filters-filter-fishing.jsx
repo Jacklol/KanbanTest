@@ -69,7 +69,8 @@ export const FiltersFilterFishing = ({
   const dispatch = useDispatch();
 
   const [isShowFilters, setIsShowFilters] = useState(false);
-  const { setSelectedOptionsTitle, selectedOptionsTitle, handleClose, show } = useContext(StateContext);
+  const { setSelectedOptionsTitle, selectedOptionsTitle, handleClose, show } =
+    useContext(StateContext);
 
   const data = useSelector(eventObjectSelector);
 
@@ -124,7 +125,6 @@ export const FiltersFilterFishing = ({
               setIsShowFilters(!isShowFilters);
               setIsShowAllFilters(0);
             }}
-            aria-hidden
           >
             {isShowFilters || isShowAllFilters === id ? 'скрыть' : 'показать'}
           </p>
@@ -286,9 +286,6 @@ export const FiltersFilterFishing = ({
                   height={60}
                   borderRadius={0}
                   color="#fff"
-                  onClick={() =>
-                    setSaveDescription({ ...saveDescription, saveFishingDescription: true })
-                  }
                   onClick={() =>
                     setSaveDescription({ ...saveDescription, saveFishingDescription: true })
                   }
