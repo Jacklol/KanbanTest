@@ -71,7 +71,7 @@ export const ProfilePage = () => {
     navigate('/');
   };
   const onClickButtonEnter = () => {
-    navigate(active === 100_000_000 ? '/user-profile' : `/object-description/${active}`);
+    navigate(active === 100_000_000 ? '/user-profile' : `/user-object/${active}`);
   };
 
   useEffect(() => {

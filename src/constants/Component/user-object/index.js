@@ -8,7 +8,7 @@ export const userObjectData = [
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
-    link: 'settings-profile',
+    link: 'user-object',
     bottom: px(25),
   },
   {
@@ -18,7 +18,7 @@ export const userObjectData = [
     width: 26.596,
     height: 29.892,
     viewBox: '0 0 26.596 29.892',
-    link: 'verify-face-id',
+    link: 'offer-menu',
     bottom: px(20.9),
   },
   {
@@ -28,7 +28,7 @@ export const userObjectData = [
     width: 28.501,
     height: 22.6272,
     viewBox: '0 0 28.501 22.6272',
-    link: 'notification',
+    link: 'user-object',
     bottom: px(23.2),
   },
   {
@@ -38,7 +38,7 @@ export const userObjectData = [
     width: 26.004,
     height: 25.951,
     viewBox: '0 0 26.004 25.951',
-    link: 'account-control',
+    link: 'user-object',
     bottom: px(22.3),
   },
   {
@@ -48,7 +48,7 @@ export const userObjectData = [
     width: 16,
     height: 24,
     viewBox: '0 0 16 24',
-    link: 'add-card',
+    link: 'user-object',
     bottom: px(23.9),
   },
 
@@ -59,7 +59,7 @@ export const userObjectData = [
     width: 29.117,
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
-    link: 'finance',
+    link: 'user-object',
     bottom: px(25),
   },
   {
@@ -69,7 +69,7 @@ export const userObjectData = [
     width: 27.41,
     height: 19.172,
     viewBox: '0 0 27.41 19.172',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(22.9),
   },
   {
@@ -79,7 +79,7 @@ export const userObjectData = [
     width: 23.19,
     height: 23.19,
     viewBox: '0 0 23.188 23.188',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(23.6),
   },
   {
@@ -89,7 +89,7 @@ export const userObjectData = [
     width: 20.851,
     height: 23.127,
     viewBox: '0 0 20.851 23.127',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(25),
   },
   {
@@ -99,7 +99,7 @@ export const userObjectData = [
     width: 18.013,
     height: 23,
     viewBox: '0 0 18.013 23',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(25),
   },
   {
@@ -109,7 +109,7 @@ export const userObjectData = [
     width: 23.423,
     height: 23.423,
     viewBox: '0 0 23.423 23.423',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(23.8),
   },
   {
@@ -170,7 +170,7 @@ export const userObjectData = [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'user-profile',
+    link: 'user-object',
     bottom: px(25),
   },
   {

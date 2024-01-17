@@ -1,8 +1,9 @@
 import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
+import { getEvent } from '../../actions/event';
 import { getProfile } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
@@ -19,6 +20,7 @@ export const UserObjectPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { id } = useParams();
   const prevScrollTop = useRef(0);
 
   const profile = useSelector(profileSelector);
@@ -35,7 +37,13 @@ export const UserObjectPage = () => {
   };
 
   const navigeRoute = link => {
-    navigate(`/${link}`, { state: { prevPath: pathname } });
+    if (link === 'user-object') {
+      navigate(`/user-object/${id}`);
+    } else {
+      navigate(`/${link}`, {
+        state: { prevPath: pathname },
+      });
+    }
   };
 
   const zeroId = addLeadingZeros(profile?.id);
@@ -71,6 +79,10 @@ export const UserObjectPage = () => {
       enableBodyScroll(document.querySelector('body'));
     }
   }, [show, showSearch]);
+
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
 
   return (
     <div>
@@ -108,7 +120,7 @@ export const UserObjectPage = () => {
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile.surname}` : profile?.name}
+            {number <= 15 ? `${profile?.name} ${profile?.surname}` : profile?.name}
           </h1>
 
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
