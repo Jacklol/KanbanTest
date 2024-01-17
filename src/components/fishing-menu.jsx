@@ -13,6 +13,7 @@ import { RoundedButton } from './rounded-button';
 import { Sector } from './sector';
 
 export const FishingMenu = ({
+  id,
   objectDropdownList,
   index,
   modalType,
@@ -44,6 +45,10 @@ export const FishingMenu = ({
   sectors,
   setCurrentSector,
   setCurrentSectorData,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
 }) => {
   const eventObject = useSelector(galleryObjectSelector);
   const dispatch = useDispatch();
@@ -54,8 +59,11 @@ export const FishingMenu = ({
     console.log('ALL SECTORS:', sectors);
   }, [sectors]);
   return (
-    <div className=" relative  h-[100%] overflow-y-scroll">
-      <div className="flex-column absolute  top-0 flex items-center justify-center">
+    <div className=" relative h-full w-full overflow-y-auto">
+      <div
+        className="flex-column absolute  top-0 flex items-center justify-center"
+        style={{ width: '100%' }}
+      >
         <p
           className="font-light"
           style={{
@@ -67,7 +75,18 @@ export const FishingMenu = ({
         >
           {modalType === 1 ? 'Рыбалка' : modalType === 2 ? 'Отдых' : 'Услуги'}
         </p>
-        <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
+        <div
+          style={{
+            paddingRight: px(11),
+            paddingLeft: px(11),
+            paddingBottom: px(80),
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <div
             style={{
               width: px(290),
@@ -107,6 +126,7 @@ export const FishingMenu = ({
 
           {showFilters && (
             <Filter
+              id={id}
               setSelectedObjectFiltersService={setSelectedObjectFiltersService}
               selectedObjectFiltersService={selectedObjectFiltersService}
               selectedObjectFiltersRest={selectedObjectFiltersRest}
@@ -124,6 +144,10 @@ export const FishingMenu = ({
               saveDescription={saveDescription}
               setSaveDescription={setSaveDescription}
               similarSector={similarSector}
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
               setShowFilters={setShowFilters}
             />
           )}

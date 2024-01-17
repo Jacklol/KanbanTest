@@ -44,7 +44,7 @@ export const FishingMenu = ({
  
 
   return (
-    <div className=" relative  h-[100%] overflow-y-scroll">
+    <div className=" relative w-full h-[100%] overflow-y-scroll">
       <div className="flex-column absolute  top-0 flex items-center justify-center">
         <p
           className="font-light"
@@ -57,7 +57,7 @@ export const FishingMenu = ({
         >
           {modalType === 1 ? 'Рыбалка' : modalType === 2 ? 'Отдых' : 'Услуги'}
         </p>
-        <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80) }}>
+        <div style={{ paddingRight: px(15), paddingLeft: px(15), paddingBottom: px(80), width: '100%' }} >
           <div
             style={{
               width: px(290),

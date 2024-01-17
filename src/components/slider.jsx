@@ -24,10 +24,12 @@ export const Slider = ({
   setShowSearch,
   sliderInRegistrationCard,
   index,
+  map,
   setIndex,
   setStyledComponent,
   gallery,
   setAddSlide,
+  openModal,
 }) => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -138,7 +140,12 @@ export const Slider = ({
                 <Icon
                   onClick={() => {
                     handleShow();
-                    gallery ? setStyledComponent('Gallery') : setStyledComponent('Attachment');
+                    if (openModal) openModal();
+                    gallery
+                      ? setStyledComponent('Gallery')
+                      : map
+                        ? setStyledComponent('Map')
+                        : setStyledComponent('Attachment');
                   }}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
@@ -157,8 +164,13 @@ export const Slider = ({
                     onClick={() => {
                       /* setIndex(emptyIndex); */
                       handleShow();
+                      if (openModal) openModal();
                       setAddSlide(true);
-                      gallery ? setStyledComponent('Gallery') : setStyledComponent('Attachment');
+                      gallery
+                        ? setStyledComponent('Gallery')
+                        : map
+                          ? setStyledComponent('Map')
+                          : setStyledComponent('Attachment');
                     }}
                     type={TypesIcon.ADDPLUS}
                     viewBox="0 0 26.95 26.95"
@@ -399,6 +411,7 @@ export const Slider = ({
                   onClick={() => {
                     setAddSlide(false);
                     handleShow();
+                    openModal();
                     setStyledComponent('Gallery');
                   }}
                   type={TypesIcon.PENSIL}
@@ -418,7 +431,62 @@ export const Slider = ({
                     setAddSlide(true);
                     setIndex(gallery ? null : emptyIndex);
                     handleShow();
+                    if (openModal) openModal();
                     setStyledComponent('Gallery');
+                  }}
+                  type={TypesIcon.ADDPLUS}
+                  viewBox="0 0 26.95 26.95"
+                  width={px(26.95)}
+                  height={px(26.95)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <img
+                src={img.src}
+                className="slider__image"
+                style={{
+                  width: px(320),
+                  height: px(290),
+                }}
+                alt={`slider-${index_}`}
+              />
+            </div>
+          ) : img.type === 'MAP' ? (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290), width: '100%' }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(105), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setAddSlide(false);
+                    handleShow();
+                    if (openModal) openModal();
+                    setStyledComponent('Map');
+                  }}
+                  type={TypesIcon.PENSIL}
+                  viewBox="0 0 18.51 23.873"
+                  width={px(18.51)}
+                  height={px(23.873)}
+                  fill="#0A84FE"
+                />
+              </RoundedButton>
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(165), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={() => {
+                    setAddSlide(true);
+                    setIndex(map ? null : emptyIndex);
+                    handleShow();
+                    openModal();
+                    setStyledComponent('Map');
                   }}
                   type={TypesIcon.ADDPLUS}
                   viewBox="0 0 26.95 26.95"

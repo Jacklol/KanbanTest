@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { sectionPost } from '../actions/section';
+import { getSections, sectionPost } from '../actions/section';
 import { sectionUpdate } from '../api/section/update-section';
 import {
   bedObjectCountData,
@@ -18,6 +18,7 @@ import {
 import { alphabet, assistantData, sectorData } from '../constants/Component/date-picker';
 import { createObjectDram } from '../constants/Function';
 import { px } from '../constants/Px';
+import { sectionsNumbersSelector, sectionsSelector } from '../selectors/section';
 import { AvatarFilter } from './avatar-filter';
 import { Button } from './button';
 import { CreateSimilarFilters } from './create-similar-filters';
@@ -30,6 +31,7 @@ import { PropagateFilter } from './propagate-filter';
 import { StateContext } from './state-provider';
 
 export const Filter = ({
+  id,
   modalType,
   selectedOptionsObjectFilters,
   setSelectedOptionsObjectFilters,
@@ -44,6 +46,10 @@ export const Filter = ({
   schemaUrl,
   saveDescription,
   setSaveDescription,
+  imgArr,
+  tempImgArr,
+  schemaArr,
+  tempSchemaArr,
   date,
   setDate,
   similarSector,
@@ -60,6 +66,11 @@ export const Filter = ({
   const [scrollIndexService, setScrollIndexService] = useState([1]);
   const [show, setShow] = useState(false);
   const [dataPickerId, setDataPickerId] = useState(0);
+  const sectionsNumber = useSelector(sectionsNumbersSelector);
+  const sections = useSelector(sectionsSelector);
+  const [currentSector, setCurrentSector] = useState();
+
+  console.log(sections);
 
   const [oneSelectedOption, setOneSelectedOption] = useState({
     1: [],
@@ -111,9 +122,36 @@ export const Filter = ({
   };
 
   const sendData = () => {
+    if (modalType === 1) {
+      scrollToBlock();
+    }
+
+    if (
+      (save && scrollIndex.length === 0) ||
+      (saveRest && scrollIndexRest.length === 0) ||
+      (saveRest && scrollIndexService.length === 0)
+    ) {
+      dispatch(sectionPost(formData));
+    }
+  };
+
+  if (modalType === 2) {
+    setSaveRest(true);
+  }
+
+  if (modalType === 3) {
+    setSaveService(true);
+  }
+
+  const shouldDispatchSectionPost =
+    (save && scrollIndex.length === 0) ||
+    (saveRest && scrollIndexRest.length === 0) ||
+    (saveService && scrollIndexService.length === 0);
+
+  if (shouldDispatchSectionPost) {
     dispatch(sectionPost(formData));
     setShowFilters(false);
-  };
+  }
   // const updateData = () => {
   //   dispatch(sectionUpdate(formData));
   //   setShowFilters(false);
@@ -256,7 +294,7 @@ export const Filter = ({
     {
       pickerId: '9',
       title: 'Похожие сектора',
-      data: createObjectDram(['similarSector'], similarSector),
+      data: createObjectDram(['similarSector'], sectionsNumber),
       pickerValue: date,
     },
   ];
@@ -274,6 +312,11 @@ export const Filter = ({
     dataPickersFilters[8]?.pickerValue.sectorShoreNumber,
     dataPickersFilters[8]?.pickerValue.sectorShoreLetter,
   ]);
+
+  useEffect(() => {
+    dispatch(getSections({ id }));
+  }, []);
+
   return (
     <>
       <AvatarFilter
@@ -338,6 +381,10 @@ export const Filter = ({
         {modalType === 1 ? (
           menuObjectFiltersData.map(item => (
             <FiltersFilterFishing
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
               key={item.id}
               id={item.id}
               isShowAllFilters={isShowAllFilters}
@@ -364,7 +411,7 @@ export const Filter = ({
                     ? filterObjectData
                     : fishingFilterData
               }
-              show={show}
+              showFilt={show}
               setShow={setShow}
               date={date}
               setDataPickerId={setDataPickerId}
