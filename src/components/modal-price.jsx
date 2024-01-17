@@ -27,6 +27,10 @@ export const ModalPrice = ({
   handleTypeChange,
   priceDiscountAction,
   handlePriceDiscountActionChange,
+  groups,
+  handleOpenGroup,
+  handleCloseGroup,
+  selectedGroupId,
 }) => {
   const { pathname } = useLocation();
 
@@ -64,144 +68,160 @@ export const ModalPrice = ({
           />
         </div>
         {dropdownTitle && <Dropdown title={dropdownTitle} />}
-
-        <p
-          style={{ fontSize: px(32), lineHeight: px(43), paddingTop: px(20) }}
-          className="font-light"
-        >
-          A
-        </p>
-        <div
-          style={{
-            gap: px(10),
-            paddingTop: px(10),
-            paddingBottom: px(20),
-          }}
-          className="flex flex-wrap"
-        >
-          {priceModalSectors?.map(item => (
-            <Sector
-              key={item?.id}
-              sectorNumber={item?.sectorNumber}
-              discount={item?.discount}
-              type={item?.type}
-              price={item?.price}
-            />
-          ))}
-        </div>
-
-        <div
-          style={{
-            gap: px(10),
-          }}
-          className="flex flex-wrap"
-        />
-        <div className="flex items-center justify-between">
-          <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
-            Тарифы
-          </p>
-          <p
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="font-normal text-[#0A84FE]"
-          >
-            скрыть
-          </p>
-        </div>
-
-        <p
-          style={{ fontSize: px(15), lineHeight: px(20) }}
-          className=" whitespace-pre-wrap font-normal"
-        >
-          {`Выберите периоды. Установите\nцены и условия:`}
-        </p>
-        <div
-          style={{
-            paddingBottom: px(20),
-            paddingTop: px(20),
-          }}
-          className="flex items-center justify-between"
-        >
-          <div />
-          <div
-            style={{
-              paddingLeft: px(100),
-              paddingRight: px(69),
-            }}
-          >
-            <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
-          </div>
-          <Checkbox
-            margin
-            checked
-            onChange={e => handleOptionChange(e)}
-            style={{
-              margin: '0px',
-            }}
-          />
-        </div>
-        <div
-          className="flex flex-col"
-          style={{
-            gap: px(10),
-          }}
-        >
-          <div>
-            <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
-              Период
+        {groups?.map(element => (
+          <div key={element?.id}>
+            <p
+              style={{ fontSize: px(32), lineHeight: px(43), paddingTop: px(20) }}
+              className="font-light"
+            >
+              {element?.name}
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-              Указать время работы
-            </p>
-          </div>
-          <Period
-            onlyTime
-            openPicker={openPicker}
-            pickerDate={pickerDate}
-            type={type}
-            paddingBottom={13}
-            priceDiscountAction={priceDiscountAction}
-          />
-        </div>
-        <div
-          style={{
-            paddingTop: px(40),
-            paddingBottom: px(40),
-          }}
-        >
-          <TarifInfo
-            header={getHeader(type, priceDiscountAction)?.title}
-            activeIds={getHeader(type, priceDiscountAction)?.activeIds}
-            type={type}
-            priceDiscountAction={priceDiscountAction}
-            openPicker={openPicker}
-            pickerDate={pickerDate}
-            drumData={drumData}
-          />
-        </div>
-        <div style={{ gap: px(20) }} className="flex flex-col">
-          {tarifCardValues?.map(item => (
-            <div key={item?.id} className="flex items-center">
-              <div />
-              <div
-                style={{
-                  paddingLeft: px(100),
-                  paddingRight: px(69),
-                }}
-              >
-                <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
-              </div>
-              <Checkbox
-                margin
-                checked={selectedOption === item?.value}
-                value={item?.value}
-                onChange={e => handleOptionChange(e)}
-                style={{
-                  margin: '0px',
-                }}
-              />
+            <div
+              style={{
+                gap: px(10),
+                paddingTop: px(10),
+                paddingBottom: px(20),
+              }}
+              className="flex flex-wrap"
+            >
+              {priceModalSectors?.map(item => (
+                <Sector
+                  key={item?.id}
+                  sectorNumber={item?.sectorNumber}
+                  discount={item?.discount}
+                  type={item?.type}
+                  price={item?.price}
+                />
+              ))}
             </div>
-          ))}
-        </div>
+
+            <div
+              style={{
+                gap: px(10),
+              }}
+              className="flex flex-wrap"
+            />
+            <div className="flex items-center justify-between">
+              <p style={{ fontSize: px(32), lineHeight: px(43) }} className="font-light">
+                Тарифы
+              </p>
+              <div
+                style={{ fontSize: px(15), lineHeight: px(20) }}
+                className="font-normal text-[#0A84FE]"
+                onClick={
+                  element?.id === selectedGroupId
+                    ? () => handleCloseGroup()
+                    : () => handleOpenGroup(element?.id)
+                }
+                onKeyDown={
+                  element?.id === selectedGroupId
+                    ? () => handleCloseGroup()
+                    : () => handleOpenGroup(element?.id)
+                }
+              >
+                {element?.id === selectedGroupId ? 'Cкрыть' : 'Показать'}
+              </div>
+            </div>
+            <p
+              style={{ fontSize: px(15), lineHeight: px(20) }}
+              className=" whitespace-pre-wrap font-normal"
+            >
+              {`Выберите периоды. Установите\nцены и условия:`}
+            </p>
+            {element?.id === selectedGroupId && (
+              <>
+                <div
+                  style={{
+                    paddingBottom: px(20),
+                    paddingTop: px(20),
+                  }}
+                  className="flex items-center justify-between"
+                >
+                  <div />
+                  <div
+                    style={{
+                      paddingLeft: px(100),
+                      paddingRight: px(69),
+                    }}
+                  >
+                    <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+                  </div>
+                  <Checkbox
+                    margin
+                    checked
+                    onChange={e => handleOptionChange(e)}
+                    style={{
+                      margin: '0px',
+                    }}
+                  />
+                </div>
+                <div
+                  className="flex flex-col"
+                  style={{
+                    gap: px(10),
+                  }}
+                >
+                  <div>
+                    <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+                      Период
+                    </p>
+                    <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                      Указать время работы
+                    </p>
+                  </div>
+                  <Period
+                    onlyTime
+                    openPicker={openPicker}
+                    pickerDate={pickerDate}
+                    type={type}
+                    paddingBottom={13}
+                    priceDiscountAction={priceDiscountAction}
+                  />
+                </div>
+                <div
+                  style={{
+                    paddingTop: px(40),
+                    paddingBottom: px(40),
+                  }}
+                >
+                  <TarifInfo
+                    header={getHeader(type, priceDiscountAction)?.title}
+                    activeIds={getHeader(type, priceDiscountAction)?.activeIds}
+                    type={type}
+                    priceDiscountAction={priceDiscountAction}
+                    openPicker={openPicker}
+                    pickerDate={pickerDate}
+                    drumData={drumData}
+                  />
+                </div>
+                <div style={{ gap: px(20) }} className="flex flex-col">
+                  {tarifCardValues?.map(item => (
+                    <div key={item?.id} className="flex items-center">
+                      <div />
+                      <div
+                        style={{
+                          paddingLeft: px(100),
+                          paddingRight: px(69),
+                        }}
+                      >
+                        <TarifCard price="2500" time="09:00" endTime="10:00" typeTime="ДЕНЬ" />
+                      </div>
+                      <Checkbox
+                        margin
+                        checked={selectedOption === item?.value}
+                        value={item?.value}
+                        onChange={e => handleOptionChange(e)}
+                        style={{
+                          margin: '0px',
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        ))}
 
         {buttonTitle && (
           <div>
