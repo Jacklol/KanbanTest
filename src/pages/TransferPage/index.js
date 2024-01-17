@@ -1,27 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { getProfileEvent } from '../../actions/event';
 import { getProfileById } from '../../actions/profile';
-import user from '../../assets/images/jonnyDeph.jpg';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
-import Checkbox from '../../components/checkbox';
+import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
-import StyledInput from '../../components/styled-input';
-import Switch from '../../components/switch';
+import { StyledInput } from '../../components/styled-input';
+import { Switch } from '../../components/switch';
 import {
-  appealsPage,
   getDaysInMonth,
   selectionsDate,
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { profileEventSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
-import { profileSelector, profileByIdSelector } from '../../selectors/profile';
-import { profileEventSelector } from '../../selectors/event';
-import { getProfileById } from '../../actions/profile';
-import { getProfileEvent } from '../../actions/event';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
@@ -38,8 +34,6 @@ export const TransferPage = () => {
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(profileEventSelector);
 
-  console.log(profile);
-
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -55,7 +49,7 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    profileEvent?.map((elem) => {
+    profileEvent?.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
@@ -89,7 +83,7 @@ export const TransferPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getProfileEvent({id: profile?.id}));
+    dispatch(getProfileEvent({ id: profile?.id }));
   }, []);
 
   return (

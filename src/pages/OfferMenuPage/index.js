@@ -885,7 +885,7 @@ export const OfferMenuPage = () => {
 
           <div className="container">
             <DropdownList
-              // objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+              objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
               index={activeIndex}
               setActiveIndex={setActiveIndex}
             />
@@ -924,7 +924,7 @@ export const OfferMenuPage = () => {
             alternativeTitle="Рыбалка"
             dropdownTitle="Выберите сектор"
             selectedItems={selectedItems}
-            handleNavigateBack={closeChoise}
+            handleNavigateBack={closeChoice}
             data={
               locations && (hideIfInAGroup
                 ? locations[activeIndex]?.sections?.filter(item => !item?.sectionAllowanceGroupId)

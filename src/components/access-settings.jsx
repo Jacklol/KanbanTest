@@ -155,9 +155,9 @@ export const AccessSettings = ({ data, sectors }) => {
         {sectors?.map(item => (
           <Sector
             key={item?.id}
-            sectorNumber={item?.sectorNumber}
+            sectorNumber={item?.number}
             discount={item?.discount}
-            type={item?.type}
+            type={item}
             price={item?.price}
           />
         ))}
