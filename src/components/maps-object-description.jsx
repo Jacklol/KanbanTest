@@ -16,6 +16,8 @@ export const MapsObjectDescription = ({
 }) => {
   const schema = useSelector(schemaObjectSelector);
 
+  console.log(schema);
+
   return (
     <>
       <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
@@ -32,25 +34,18 @@ export const MapsObjectDescription = ({
           marginBottom: px(40),
         }}
       >
-        <Slider
+        {/* <Slider
           images={schema}
           sliderInRegistrationCard
           index={schemaIndex}
           setIndex={setSchemaIndex}
           setStyledComponent={setStyledComponent}
           setAddSlide={setAddSlide}
-        />
-        {/* <SingleSlider
-          images={[
-            { id: 1, src: '', type: 'blueBg' },
-            { id: 2, src: '', type: 'blueBg' },
-            { id: 3, src: '', type: 'blueBg' },
-            { id: 4, src: '', type: 'blueBg' },
-          ]}
         /> */}
+        <SingleSlider images={schema} />
       </div>
     </>
   );
-}
+};
 
 export default MapsObjectDescription;
