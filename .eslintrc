@@ -88,6 +88,8 @@
         "input[type=\"image\"]": ["InputImage"]
       }
     ],
-    "react/no-danger": "off"
+    "react/no-danger": "off",
+    "sonarjs/cognitive-complexity": "off",
+    "react/display-name": "off"
   }
 }
