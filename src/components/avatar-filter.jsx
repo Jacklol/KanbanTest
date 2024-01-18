@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
-import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
-export const AvatarFilter = ({ sectorValue, selectedOptionsObjectFilters }) => {
-  // console.log(
-  //   'OBJECT HAVE VALUES',
-  //   Object.values(selectedOptionsObjectFilters).some(array => array.length > 0),
-  //   selectedOptionsObjectFilters,
-  // );
-
-  return selectedOptionsObjectFilters[1].includes('free') ? (
+export const AvatarFilter = ({ sectorValue, selectedOptionsObjectFilters }) =>
+  selectedOptionsObjectFilters[1].includes('free') ? (
     <div
       className="m-auto rounded-[15%] border-[1px] border-solid border-[black] bg-[#212B35]"
       style={{
@@ -178,6 +172,5 @@ export const AvatarFilter = ({ sectorValue, selectedOptionsObjectFilters }) => {
       }}
     />
   );
-};
 
 export default AvatarFilter;

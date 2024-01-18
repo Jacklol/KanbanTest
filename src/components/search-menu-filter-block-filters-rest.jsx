@@ -23,13 +23,8 @@ export const SearchMenuFilterBlockFiltersRest = ({
 }) => {
   const { selectedOptions, setSelectedOptions } = useContext(StateContext);
   const { scrollRef } = useContext(StateContext);
- 
-   //console.log(selectedObjectFiltersRest[3])
 
-
-  console.log('DATE', date);
   const toggleOption = (filter, option, title) => {
-    
     setSave(false);
     setSelectedOptionsTitle(prev => [...prev, title]);
     if (filter !== 1 && filter !== 5 && filter !== 8) {
@@ -72,7 +67,6 @@ export const SearchMenuFilterBlockFiltersRest = ({
     }
 
     if (filter === 5 || filter === 8) {
-      
       const newOptions = selectedObjectFiltersRest[filter]?.includes(option)
         ? selectedObjectFiltersRest[filter]?.filter(item => item !== option)
         : [option];
@@ -98,15 +92,17 @@ export const SearchMenuFilterBlockFiltersRest = ({
           setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: [...b, option] });
         }
       }
-    } if(filter !==5 && filter!==8 && filter!==1){
-    if (selectedObjectFiltersRest[filter].includes(option)) {
-      const newOpt = selectedObjectFiltersRest[filter].filter(item => item !== option);
-      setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: newOpt });
-    } else
-      setSelectedObjectFiltersRest({
-        ...selectedObjectFiltersRest,
-        [filter]: [...selectedObjectFiltersRest[filter], option],
-      });}
+    }
+    if (filter !== 5 && filter !== 8 && filter !== 1) {
+      if (selectedObjectFiltersRest[filter].includes(option)) {
+        const newOpt = selectedObjectFiltersRest[filter].filter(item => item !== option);
+        setSelectedObjectFiltersRest({ ...selectedObjectFiltersRest, [filter]: newOpt });
+      } else
+        setSelectedObjectFiltersRest({
+          ...selectedObjectFiltersRest,
+          [filter]: [...selectedObjectFiltersRest[filter], option],
+        });
+    }
   };
 
   const cleanOptions = (e, filterTitle, value) => {
@@ -137,7 +133,6 @@ export const SearchMenuFilterBlockFiltersRest = ({
 
     setSelectedOptionsTitle(selectedOptionsTitle.filter(item => item !== filterTitle));
   };
-
 
   useEffect(() => {
     if (save && scrollRef.current) {

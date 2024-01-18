@@ -1,6 +1,7 @@
 import React from 'react';
 import { px } from '../constants/Px';
 import StyledInput from './styled-input';
+import { addLeadingZeros } from '../constants/Function';
 
 export const SettingProfileInfo = ({
   isBigMarginBottom,
@@ -21,7 +22,10 @@ export const SettingProfileInfo = ({
   const handleInputChange = (key, value) => {
     setValues(prevInputs => ({
       ...prevInputs,
-      [key]: value,
+      [key]:
+        key === 'recommendedId' || key === 'recommendedId2'
+          ? value?.toString?.()?.replaceAll?.(/[^\d]/g, '')
+          : value,
     }));
   };
   return (
@@ -56,15 +60,22 @@ export const SettingProfileInfo = ({
                 isBigMarginBottom={isBigMarginBottom && index === 1 ? isBigMarginBottom : null}
                 placeholder={onePlaceholder ? onePlaceholder : placeholders[index]}
                 value={
-                  typeof values[key] === 'string' && values[key]
-                    ? values[key]?.charAt(0)?.toUpperCase() + values[key]?.slice(1)
+                  values[key]
+                    ? key === 'number'
+                      ? `ID: ${addLeadingZeros(values[key]?.split?.(' ')?.[1])}`
+                      : values[key]?.toString()?.charAt(0)?.toUpperCase() +
+                        values[key]?.toString()?.slice(1)
                     : ''
                 }
                 onChange={e => handleInputChange(key, e.target.value)}
                 isMarginBottom={isMarginBottom}
                 isSettingsProfilePage={isSettingsProfilePage}
                 textOpacity={50}
-                disabled={placeholders?.[index] === 'Введите телефон…'}
+                disabled={
+                  placeholders?.[index] === 'Введите телефон…' ||
+                  placeholders?.[index] === '04.06.2021' ||
+                  placeholders?.[index] === 'ID 87548475'
+                }
                 placeholderOpacity={50}
               />
             </div>

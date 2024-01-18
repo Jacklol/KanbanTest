@@ -83,7 +83,7 @@ export const SettingProfileComponent = ({ profile }) => {
   });
 
   const handleInputChange = (key, value) => {
-    setCheckboxes((prevInputs) => ({
+    setCheckboxes(prevInputs => ({
       ...prevInputs,
       [key]: value,
     }));
@@ -109,8 +109,13 @@ export const SettingProfileComponent = ({ profile }) => {
           divisionCode: inputsPassport?.divisionCode,
         }),
       );
-      await dispatch(addRecommendation({ recommendedId: 1 }));
-      await dispatch(addRecommendation({ recommendedId: 2 }));
+      await dispatch(
+        addRecommendation({
+          recommendedId: Number.parseInt(inputRecomendation?.recommendedId),
+          recommendedId2: Number.parseInt(inputRecomendation?.recommendedId2),
+        }),
+      );
+      // await dispatch(addRecommendation({ recommendedId: Number.parseInt(inputRecomendation?.recommendedId2) }));
       await dispatch(
         profileSocials({
           whatsappLink: inputNetwork?.whatsupLink,
@@ -145,13 +150,13 @@ export const SettingProfileComponent = ({ profile }) => {
   return (
     <>
       <div
-        className='w-full '
+        className="w-full "
         style={{
           height: px(60),
         }}
       >
         <div
-          className=' cursor-pointer flex flex-column justify-center'
+          className=" flex-column flex cursor-pointer justify-center"
           style={{
             height: px(60),
             width: px(60),
@@ -161,7 +166,7 @@ export const SettingProfileComponent = ({ profile }) => {
         >
           <Icon
             type={TypesIcon.COLORBACK}
-            viewBox='0 0 11.6 19.76'
+            viewBox="0 0 11.6 19.76"
             width={px(11.6)}
             height={px(19.76)}
           />
@@ -174,7 +179,7 @@ export const SettingProfileComponent = ({ profile }) => {
         }}
       >
         <p
-          className='font-light'
+          className="font-light"
           style={{
             fontSize: px(32),
             lineHeight: px(32),
@@ -189,11 +194,11 @@ export const SettingProfileComponent = ({ profile }) => {
             lineHeight: px(20),
             paddingRight: px(13),
           }}
-          className='font-normal'
+          className="font-normal"
         >
           Работа с сервисом будет еще удобнее, если Вы заполните все формы
         </p>
-        <div className='flex flex-col '>
+        <div className="flex flex-col ">
           <SettingProfileInfo
             setValues={setInputsPersonalInfo}
             placeholders={placeholdersPersonalInfo}
@@ -204,7 +209,7 @@ export const SettingProfileComponent = ({ profile }) => {
             navigateChangeEmail={navigateChangeEmail}
           />
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -214,7 +219,7 @@ export const SettingProfileComponent = ({ profile }) => {
             Документы. Паспорт
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -248,7 +253,7 @@ export const SettingProfileComponent = ({ profile }) => {
               marginLeft: px(17),
               marginBottom: px(15),
             }}
-            className='opacity-50 font-normal text-[black] '
+            className="font-normal text-[black] opacity-50 "
           >
             Копия первого разворота
           </p>
@@ -271,7 +276,7 @@ export const SettingProfileComponent = ({ profile }) => {
               lineHeight: px(26),
               marginBottom: px(10),
             }}
-            className='opacity-50 text-center font-normal'
+            className="text-center font-normal opacity-50"
           >
             Лицензии. Права. Прочее…
           </p>
@@ -297,10 +302,10 @@ export const SettingProfileComponent = ({ profile }) => {
               paddingBottom: px(34),
             }}
           >
-            <p className='font-normal' style={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Регистрационная карта
             </p>
-            <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
               Гарантия для сложных бронирований
             </p>
           </div>
@@ -316,7 +321,7 @@ export const SettingProfileComponent = ({ profile }) => {
           />
 
           <p
-            className='font-normal opacity-50'
+            className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -333,30 +338,30 @@ export const SettingProfileComponent = ({ profile }) => {
               marginLeft: px(-15),
               marginRight: px(-15),
             }}
-            className='grid grid-cols-2 grid-rows-2 '
+            className="grid grid-cols-2 grid-rows-2 "
           >
             <div>
-              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+              <img className="h-full w-full" src={sliderImage1} alt="photo" />
             </div>
             <div>
-              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+              <img className="h-full w-full" src={sliderImage1} alt="photo" />
             </div>
             <div>
-              <img className='w-full h-full' src={sliderImage1} alt='photo' />
+              <img className="h-full w-full" src={sliderImage1} alt="photo" />
             </div>
 
-            <div className='flex justify-center items-center w-full h-full  '>
+            <div className="flex h-full w-full items-center justify-center  ">
               <RoundedButton
                 bgShadow
                 style={{
                   width: px(50),
                   height: px(50),
                 }}
-                className='flex justify-center items-center'
+                className="flex items-center justify-center"
               >
                 <Icon
                   type={TypesIcon.GALLERY}
-                  viewBox='0 0 26.827 23.512'
+                  viewBox="0 0 26.827 23.512"
                   width={px(26.83)}
                   height={px(23.51)}
                 />
@@ -403,7 +408,7 @@ export const SettingProfileComponent = ({ profile }) => {
           />
 
           <p
-            className='font-normal opacity-50'
+            className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -448,7 +453,7 @@ export const SettingProfileComponent = ({ profile }) => {
             title={'Ваша соц. сеть'}
           />
 
-          <div className='flex flex-row'>
+          <div className="flex flex-row">
             <div
               style={{
                 width: px(255),
@@ -464,7 +469,7 @@ export const SettingProfileComponent = ({ profile }) => {
               />
             </div>
             <div
-              className='flex flex-column  justify-center'
+              className="flex-column flex  justify-center"
               style={{
                 gap: px(53),
               }}
@@ -474,15 +479,15 @@ export const SettingProfileComponent = ({ profile }) => {
           </div>
         </div>
         <section
-          className='home__ad home__ad--2'
+          className="home__ad home__ad--2"
           style={{
             marginRight: px(-15),
             marginLeft: px(-15),
           }}
         >
-          <div className='container'>
-            <Link to='https://yudginstudio.by' target="_blank">
-              <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
+          <div className="container">
+            <Link to="https://yudginstudio.by" target="_blank">
+              <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>
