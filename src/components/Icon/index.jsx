@@ -62,6 +62,7 @@ import { ReactComponent as dotsMore } from './icons/dots-more.svg';
 import { ReactComponent as dropdown } from './icons/dropdown.svg';
 import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as envelop } from './icons/envelop.svg';
+import { ReactComponent as eraser } from './icons/eraser.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
 import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
@@ -92,6 +93,7 @@ import { ReactComponent as key } from './icons/key.svg';
 import { ReactComponent as lamp } from './icons/lamp.svg';
 import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 import { ReactComponent as line } from './icons/line.svg';
+import { ReactComponent as list } from './icons/list.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
@@ -121,6 +123,7 @@ import { ReactComponent as headerProfile } from './icons/person-in-circle-header
 import { ReactComponent as personalInfo } from './icons/personalInfo.svg';
 import { ReactComponent as phone } from './icons/phone.svg';
 import { ReactComponent as plus } from './icons/plus.svg';
+import { ReactComponent as plusBig } from './icons/plus-big.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
@@ -147,6 +150,7 @@ import { ReactComponent as stats } from './icons/stats.svg';
 import { ReactComponent as subscriptions } from './icons/subscriptions.svg';
 import { ReactComponent as sun } from './icons/sun.svg';
 import { ReactComponent as support } from './icons/support.svg';
+import { ReactComponent as surprise } from './icons/surprise.svg';
 import { ReactComponent as telegram } from './icons/telegram.svg';
 import { ReactComponent as telegramWithoutBg } from './icons/telegram-without-bg.svg';
 import { ReactComponent as touchId } from './icons/touch-id.svg';
@@ -336,6 +340,10 @@ const sprite = {
   [TypesIcon.STATISTICS]: statistics,
   [TypesIcon.HALLOFGLORY]: hallOfGlory,
   [TypesIcon.AD]: ad,
+  [TypesIcon.SURPRISE]: surprise,
+  [TypesIcon.LIST]: list,
+  [TypesIcon.PLUSBIG]: plusBig,
+  [TypesIcon.ERASER]: eraser,
 };
 
 export const Icon = props => {

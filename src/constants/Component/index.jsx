@@ -704,7 +704,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579087',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2024`,
@@ -713,7 +713,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579088',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2023`,
