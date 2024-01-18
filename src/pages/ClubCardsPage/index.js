@@ -16,6 +16,10 @@ export const ClubCardsPage = () => {
   const handleNavigateBack = () => {
     navigate(-1);
   };
+  const handleNavigateSort = () => {
+    navigate('/sort');
+  };
+
   return (
     <div className="global-container ">
       <HeaderColorBack onClick={handleNavigateBack} />
@@ -104,20 +108,20 @@ export const ClubCardsPage = () => {
           >
             <RoundedButton bgShadow>
               <Icon
-                // onClick={handleSelectedAll}
+                onClick={handleNavigateSort}
                 type={TypesIcon.SORT}
                 viewBox="0 0 25 23.607"
                 width={px(25)}
                 height={px(23.607)}
               />
             </RoundedButton>
-            <RoundedButton bgShadow>
+            <RoundedButton bgShadow bgColor="#39CA1C">
               <Icon
                 // onClick={handleSelectedAll}
-                type={TypesIcon.GROUP}
-                viewBox="0 0 24.846 24.847"
-                width={px(24.846)}
-                height={px(24.847)}
+                type={TypesIcon.CARDBACK}
+                viewBox="0 0 30.477 26.632"
+                width={px(30.477)}
+                height={px(26.632)}
               />
             </RoundedButton>
 

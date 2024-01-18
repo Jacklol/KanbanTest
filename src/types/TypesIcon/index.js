@@ -164,4 +164,5 @@ export const TypesIcon = {
   LIST: 'LIST',
   PLUSBIG: 'PLUSBIG',
   ERASER: 'ERASER',
+  CARDBACK: 'CARDBACK',
 };

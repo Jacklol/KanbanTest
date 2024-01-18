@@ -168,6 +168,7 @@ import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
+import { ReactComponent as cardBack } from './icons/card-back.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -344,6 +345,7 @@ const sprite = {
   [TypesIcon.LIST]: list,
   [TypesIcon.PLUSBIG]: plusBig,
   [TypesIcon.ERASER]: eraser,
+  [TypesIcon.CARDBACK]: cardBack,
 };
 
 export const Icon = props => {
