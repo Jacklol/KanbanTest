@@ -37,7 +37,7 @@ export const AddLocation = ({ openFishingMenu, setActiveIndex, closeLocation, se
   const dispatch = useDispatch();
   const {
     data: { locations },
-    setData: updateUserProfile,
+    updateFunction: updateUserProfile,
   } = useUserProfile();
 
   const changeLocationTitle = e => {

@@ -217,7 +217,7 @@ export const OffersPage = () => {
         />
       </Modal>
 
-      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+      {/* <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
         <FishingMenu
           id={locations && locations[activeIndex]?.id}
           objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
@@ -252,7 +252,7 @@ export const OffersPage = () => {
           schemaArr={schemaArr}
           tempSchemaArr={tempSchemaArr}
         />
-      </Modal>
+      </Modal> */}
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
         <Access

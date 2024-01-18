@@ -71,6 +71,7 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
+import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (
@@ -126,6 +127,14 @@ export const Router = () => (
             </RootRouter>
           }
         /> */}
+      <Route
+        path={`${routes.userObject}/:id`}
+        element={
+          <RootRouter>
+            <UserObjectPage />
+          </RootRouter>
+        }
+      />
       <Route
         path={routes.userAccount}
         element={

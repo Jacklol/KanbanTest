@@ -37,7 +37,7 @@ const Stack = () => {
   const { setData: setUserProfile, setUpdateFunction: setUpdateUserProfileFunction } =
     useUserProfile();
 
-  const update = () => getData().then(data => setUserProfile(data));
+  const update = () => getData().then(setUserProfile);
 
   useEffect(() => {
     if (onStack) {

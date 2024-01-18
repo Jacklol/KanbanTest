@@ -68,4 +68,5 @@ export const routes = {
   sector: '/sector',
   offerMenu: '/offer-menu',
   selection: '/selection',
+  userObject: '/user-object',
 };
