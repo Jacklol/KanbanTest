@@ -535,6 +535,7 @@ export const ObjectPage = () => {
                             width={px(23.4)}
                             height={px(23.4)}
                             viewBox="0 0 23.4 23.4"
+                            fill="#0A84FE"
                           />
                         </RoundedButton>
                       </div>

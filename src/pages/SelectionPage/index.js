@@ -42,6 +42,26 @@ export const SelectionPage = () => {
   const [type, setType] = useState('fishing');
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
 
+  const groups = [
+    { id: 1, name: 'A' },
+    { id: 2, name: 'B' },
+    { id: 3, name: 'C' },
+    { id: 4, name: 'D' },
+    { id: 5, name: 'E' },
+    { id: 6, name: 'F' },
+  ];
+
+  const [selectedGroupId, setSelectedGroupId] = useState();
+  console.log(selectedGroupId);
+
+  const handleOpenGroup = id => {
+    setSelectedGroupId(id);
+  };
+
+  const handleCloseGroup = () => {
+    setSelectedGroupId(null);
+  };
+
   const [pickerDate, setPickerDate] = useState({
     timeStart: '07:00',
     timeEnd: '09:00',
@@ -1044,7 +1064,7 @@ export const SelectionPage = () => {
         ...pickerDate,
         fishingActionLimit: value?.fishingActionLimit,
       });
-    } 
+    }
 
     // fishingActionFree: '1%',
     // fishingActionNoLimit: '2%',
@@ -1096,6 +1116,10 @@ export const SelectionPage = () => {
 
       <Modal title="Цена. Скидка. Акции" key={0} isOpen={price} onClose={closePrice}>
         <ModalPrice
+          groups={groups}
+          handleOpenGroup={handleOpenGroup}
+          handleCloseGroup={handleCloseGroup}
+          selectedGroupId={selectedGroupId}
           modalId={0}
           dropdownTitle="Пруд бобровый"
           type={type}
