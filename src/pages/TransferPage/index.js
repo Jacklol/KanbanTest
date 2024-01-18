@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { getProfileEvent } from '../../actions/event';
 import { getProfileById } from '../../actions/profile';
-import user from '../../assets/images/jonnyDeph.jpg';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
-import Checkbox from '../../components/checkbox';
+import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
-import StyledInput from '../../components/styled-input';
-import Switch from '../../components/switch';
+import { StyledInput } from '../../components/styled-input';
+import { Switch } from '../../components/switch';
 import {
-  appealsPage,
   getDaysInMonth,
   selectionsDate,
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { profileEventSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -32,6 +32,7 @@ export const TransferPage = () => {
   const [submit, setSubmit] = useState(false);
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
+  const profileEvent = useSelector(profileEventSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -48,15 +49,15 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    appealsPage.map(elem => {
-      if (e === elem?.id) setSelectedOption(elem?.title);
+    profileEvent?.map(elem => {
+      if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
     if (isOpen) {
-      setSelectedOption(appealsPage[0]?.title);
+      setSelectedOption(profileEvent[0]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -81,11 +82,9 @@ export const TransferPage = () => {
     setConfirm(true);
   };
 
-  /* useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]); */
+  useEffect(() => {
+    dispatch(getProfileEvent({ id: profile?.id }));
+  }, []);
 
   return (
     <Main
@@ -154,7 +153,7 @@ export const TransferPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen ? appealsPage[0].title : selectedOption || 'Выбрать кабинет'}
+            {isOpen && profileEvent ? profileEvent[0].name : selectedOption ? selectedOption : 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -162,8 +161,8 @@ export const TransferPage = () => {
         </div>
       </div>
       {isOpen &&
-        appealsPage?.map(
-          item =>
+        profileEvent?.map(
+          (item) =>
             item?.id !== 1 && (
               <div>
                 <div
@@ -182,7 +181,7 @@ export const TransferPage = () => {
                     }}
                     className="font-normal"
                   >
-                    {item.title}
+                    {item.name}
                   </p>
                 </div>
               </div>
@@ -417,7 +416,7 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title="Временно"
+          title={'Смена управляющего произошла успешно'}
           single
           buttonRightText="Ок"
         />

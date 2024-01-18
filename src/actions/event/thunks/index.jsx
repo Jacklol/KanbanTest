@@ -5,3 +5,4 @@ export { GET_EVENT, getEvent } from './get-event';
 export { GET_EVENTS, getEvents } from './get-events';
 export { LOCATION_EVENT, locationEvent } from './location-event';
 export { UPDATE_EVENT, updateEvent } from './update-event';
+export { getProfileEvent, GET_PROFILE_EVENT } from './get-profile-event';
