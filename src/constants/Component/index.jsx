@@ -509,7 +509,7 @@ export const UserProfilePageMenuOptions = [
   {
     id: 8,
     name: 'Подписки',
-    iconName: 'SYBSCRIPTIONS',
+    iconName: 'SUBSCRIPTIONS',
     width: 25.83,
     height: 25.83,
     viewBox: '0 0 25.827 25.827',

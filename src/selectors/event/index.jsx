@@ -4,3 +4,4 @@ export const selectRoot = ({ event }) => event;
 export const cardsSelector = createSelector(selectRoot, event => event?.cards);
 export const eventSelector = createSelector(selectRoot, event => event?.event);
 export const eventsSelector = createSelector(selectRoot, event => event?.events);
+export const eventActiveIdSelector = createSelector(selectRoot, event => event?.eventActiveId);

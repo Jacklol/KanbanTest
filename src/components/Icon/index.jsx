@@ -5,6 +5,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { ReactComponent as access } from './icons/access.svg';
 import { ReactComponent as activeNight } from './icons/active-night.svg';
 import { ReactComponent as activeSun } from './icons/active-sun.svg';
+import { ReactComponent as ad } from './icons/ad.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
@@ -73,9 +74,11 @@ import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
 import { ReactComponent as freeZone } from './icons/free-zone.svg';
 import { ReactComponent as freeZoneAvatar } from './icons/free-zone-avatar.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
+import { ReactComponent as galleryObject } from './icons/gallery-object.svg';
 import { ReactComponent as games } from './icons/games.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as group } from './icons/group.svg';
+import { ReactComponent as hallOfGlory } from './icons/hall-of-glory.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
@@ -102,6 +105,7 @@ import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as mir } from './icons/mir.svg';
 import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
+import { ReactComponent as news } from './icons/news.svg';
 import { ReactComponent as night } from './icons/night.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
@@ -127,6 +131,7 @@ import { ReactComponent as removeAlphabet } from './icons/remove-alphabet.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
+import { ReactComponent as rules } from './icons/rules.svg';
 import { ReactComponent as search } from './icons/search.svg';
 import { ReactComponent as sector } from './icons/sector.svg';
 import { ReactComponent as security } from './icons/security.svg';
@@ -137,6 +142,7 @@ import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as star } from './icons/star.svg';
+import { ReactComponent as statistics } from './icons/statistics.svg';
 import { ReactComponent as stats } from './icons/stats.svg';
 import { ReactComponent as subscriptions } from './icons/subscriptions.svg';
 import { ReactComponent as sun } from './icons/sun.svg';
@@ -180,7 +186,7 @@ const sprite = {
   [TypesIcon.CARDS]: cards,
   [TypesIcon.FINANCE]: finance,
   [TypesIcon.ANALYTICS]: analytics,
-  [TypesIcon.SYBSCRIPTIONS]: subscriptions,
+  [TypesIcon.SUBSCRIPTIONS]: subscriptions,
   [TypesIcon.CLUBCARTS]: clubCarts,
   [TypesIcon.SERTIFICATE]: sertificate,
   [TypesIcon.SUPPORT]: support,
@@ -324,6 +330,12 @@ const sprite = {
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
+  [TypesIcon.GALLERYOBJECT]: galleryObject,
+  [TypesIcon.NEWS]: news,
+  [TypesIcon.RULES]: rules,
+  [TypesIcon.STATISTICS]: statistics,
+  [TypesIcon.HALLOFGLORY]: hallOfGlory,
+  [TypesIcon.AD]: ad,
 };
 
 export const Icon = props => {
