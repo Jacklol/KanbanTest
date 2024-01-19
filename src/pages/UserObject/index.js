@@ -131,10 +131,10 @@ export const UserObjectPage = () => {
             paddingBottom: px(10),
           }}
         >
-          {userObjectData?.map(item => (
+          {userObjectData?.(id)?.map(item => (
             <div
               className={`flex cursor-pointer flex-row items-center  ${
-                item.id === userObjectData.length
+                item.id === userObjectData?.(id).length
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
               }`}

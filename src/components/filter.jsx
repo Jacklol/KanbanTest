@@ -122,6 +122,7 @@ export const Filter = ({
   };
 
   const sendData = () => {
+    console.log('modalType:', modalType);
     if (modalType === 1) {
       scrollToBlock();
     }
@@ -487,7 +488,7 @@ export const Filter = ({
           height={60}
           borderRadius={0}
           // onClick={sectorId ? updateData : sendData}
-          onCLick={sendData}
+          onClick={sendData}
         >
           Сохранить
         </Button>
