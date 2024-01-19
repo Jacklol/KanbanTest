@@ -81,7 +81,7 @@ export const UserObjectPage = () => {
   useEffect(() => {
     dispatch(addActiveObjectId({ id }));
   }, [id]);
-  console.log(event);
+
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -173,19 +173,13 @@ export const UserObjectPage = () => {
             </div>
           ))}
         </div>
-        <Banner />
+
         <div
           style={{
             paddingBottom: px(10),
           }}
         >
-          <section className="home__ad home__ad--2">
-            <div className="container">
-              <Link to="https://https://yudginstudio.by" target="_blank">
-                <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-              </Link>
-            </div>
-          </section>
+          <Banner />
         </div>
         <Footer />
         <ScrollUpToTopArrow
