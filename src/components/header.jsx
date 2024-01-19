@@ -17,6 +17,8 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const navigate = useNavigate();
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
+  console.log(unreadNotificationsCount);
+
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
@@ -139,7 +141,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link notifications" to="/notifications">
-                <span>{unreadNotificationsCount || 0}</span>
+                <span
+                  style={{
+                    width: unreadNotificationsCount < 10 ? px(23) : px(31),
+                    right: unreadNotificationsCount < 10 ? px(-4) : px(-12.5),
+                    display: unreadNotificationsCount ? 'flex' : 'none',
+                  }}
+                >
+                  {unreadNotificationsCount || 0}
+                </span>
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
