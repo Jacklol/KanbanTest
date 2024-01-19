@@ -13,10 +13,14 @@ import {
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
   RoundedButton,
+  Slider,
   StyledAttachment,
+  StyledSchema,
+  StyledShema,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
+import { Modal, useModal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import {
   getDaysInMonth,
@@ -30,13 +34,14 @@ import { px } from '../../constants/Px';
 import { eventObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const ObjectNewsPage = () => {
+export const ObjectNewsPage = ({ id }) => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
-  const { id } = useParams();
   const [index, setIndex] = useState(0);
   const { show, handleClose } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
+  const [croppedImage, setCroppedImage] = useState();
+  const [filesSrc, setFilesSrc] = useState();
 
   const date = new Date();
   const hour = date?.getHours();
@@ -47,6 +52,14 @@ export const ObjectNewsPage = () => {
   const [scrollValue, setScrollValue] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [pickerId, setPickerId] = useState(1);
+  const [styledComponent, setStyledComponent] = useState('Gallery');
+  const [addSlide, setAddSlide] = useState(false);
+
+  const {
+    isOpen: imageGalery,
+    openModal: openImageGalery,
+    closeModal: closeImageGalery,
+  } = useModal();
 
   const [time, setTime] = useState({
     hour: `${hour}:00` || '1',
@@ -222,14 +235,20 @@ export const ObjectNewsPage = () => {
     <div className="global-container ">
       <main>
         <div>
-          <DraggableModal show={show} onClose={handleClose}>
-            <StyledAttachment
+          <Modal isOpen={imageGalery} onClose={closeImageGalery}>
+            {/* <StyledSchema
               index={index}
               data={data?.EventNews}
               hadleSave={hadleSave}
               setIndex={setIndex}
+            /> */}
+            <StyledSchema
+              index={6}
+              setCroppedImage={setCroppedImage}
+              setFilesSrc={setFilesSrc}
+              filesSrc={filesSrc}
             />
-          </DraggableModal>
+          </Modal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack onClick={() => {}} />
@@ -263,6 +282,22 @@ export const ObjectNewsPage = () => {
               {`Создавайте и Привлекайте.\nСамая важная часть вашего мира`}
             </p>
           </div>
+
+          <Slider
+            /* images={
+              tempImgArr?.length === 0
+                ? [{ id: undefined, src: '', type: 'blueBg' }]
+                : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+            } */
+            images={[{id: 1, src: '', type: 'blueBg'}]}
+            sliderInRegistrationCard
+            index={index}
+            setIndex={setIndex}
+            gallery
+            openModal={openImageGalery}
+            setStyledComponent={setStyledComponent}
+            setAddSlide={setAddSlide}
+          />
 
           {data && (
             <GalleryObjectDescription
