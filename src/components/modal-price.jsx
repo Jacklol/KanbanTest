@@ -84,7 +84,7 @@ export const ModalPrice = ({
               }}
               className="flex flex-wrap"
             >
-              {priceModalSectors?.map(item => (
+              {/* {priceModalSectors?.map(item => (
                 <Sector
                   key={item?.id}
                   sectorNumber={item?.sectorNumber}
@@ -92,7 +92,7 @@ export const ModalPrice = ({
                   type={item?.type}
                   price={item?.price}
                 />
-              ))}
+              ))} */}
             </div>
 
             <div
