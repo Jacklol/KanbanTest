@@ -36,7 +36,7 @@ export const UserObjectPage = () => {
   };
 
   const navigeRoute = link => {
-    if (link === 'user-object' || link === 'object-description' || link === 'club-cards') {
+    if (link === 'user-object' || link === 'object-description' || link === 'card-types') {
       navigate(`/${link}/${id}`);
     } else {
       navigate(`/${link}`, {

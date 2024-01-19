@@ -69,7 +69,7 @@ export const userObjectData = [
     width: 27.41,
     height: 19.172,
     viewBox: '0 0 27.41 19.172',
-    link: 'club-cards',
+    link: 'card-types',
     bottom: px(22.9),
   },
   {

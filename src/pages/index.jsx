@@ -346,7 +346,7 @@ export const Router = () => (
       />
       <Route path={routes.test} element={<Test />} />
       <Route
-        path={routes.cardTypes}
+        path={`${routes.cardTypes}/:id`}
         element={
           <RootRouter>
             <CardsTypesPage />

@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { FooterSlider, HeaderColorBack } from '../../components';
+import { FooterSlider, HeaderColorBack, RoundedButton } from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
+import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
 import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
   const navigate = useNavigate();
@@ -23,7 +25,8 @@ export const CardsTypesPage = () => {
           style={{
             fontSize: px(32),
             lineHeight: px(32),
-            marginTop: px(20),
+            paddingTop: px(26),
+            paddingBottom: px(5),
           }}
           className="text-center font-light"
         >
@@ -89,8 +92,8 @@ export const CardsTypesPage = () => {
               labelFontSize={item.labelFontSize || 15}
               labelLineHeight={item.labelLineHeight || 20}
               fill="black"
-              paddingTop={item.paddingTop || 24}
-              paddingBottom={item.paddingBottom || 26}
+              paddingTop={item.paddingTop || 20}
+              paddingBottom={item.paddingBottom || 22}
               borderBottom
               borderTop={false}
               fontSize={15}
@@ -98,7 +101,8 @@ export const CardsTypesPage = () => {
             />
           ))}
         </div>
-        <p
+
+        <div
           className="text-center font-normal text-[#0a84fe]"
           style={{
             fontSize: px(15),
@@ -108,7 +112,54 @@ export const CardsTypesPage = () => {
           }}
         >
           Редактировать карту
-        </p>
+        </div>
+        <div className="bottom_overlay-buttons">
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex"
+          >
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.SORT}
+                viewBox="0 0 25 23.607"
+                width={px(25)}
+                height={px(23.607)}
+              />
+            </RoundedButton>
+            <RoundedButton bgShadow bgColor="#39CA1C">
+              <Icon
+                // onClick={handleSelectedAll}
+                type={TypesIcon.CARDBACK}
+                viewBox="0 0 30.477 26.632"
+                width={px(30.477)}
+                height={px(26.632)}
+              />
+            </RoundedButton>
+
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.ERASER}
+                viewBox="0 0 29.516 23.866"
+                width={px(29.516)}
+                height={px(23.866)}
+              />
+            </RoundedButton>
+
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.SEARCH}
+                viewBox="0 0 22.357 22.357"
+                width={px(22.357)}
+                height={px(22.357)}
+              />
+            </RoundedButton>
+          </div>
+        </div>
       </main>
     </div>
   );
