@@ -35,10 +35,28 @@ import RoundedButton from './rounded-button';
 import Footer from './footer';
 import { getFormatDate } from '../constants/Function';
 import Checkboxes from './checkboxes';
+import StyledGalleryFilters from './styled-gallery-filters';
+import { Modal, useModal } from './portals';
+import StyledGalleryDocs from './styled-gallery-docs';
+import { addDeparture } from '../actions/departure/thunks/add-departure';
+import { addDocument } from '../actions/document/thunks';
 
 export const SettingProfileComponent = ({ profile }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const [documentsIndex, setDocumentsIndex] = useState(0);
+  const [departureIndex, setDepartureIndex] = useState(0);
+  const [addSlide, setAddSlide] = useState(false);
+  const [addSlideDoc, setAddSlideDoc] = useState(false);
+  const [styledComponent, setStyledComponent] = useState('Gallery');
+  const {
+    isOpen: imageGalery,
+    openModal: openImageGalery,
+    closeModal: closeImageGalery,
+  } = useModal();
+
+  const { isOpen: imageDocs, openModal: openImageDocs, closeModal: closeImageDocs } = useModal();
 
   const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
     name: profile?.name,
@@ -53,6 +71,7 @@ export const SettingProfileComponent = ({ profile }) => {
     issuedBy: profile?.passportDetails?.issuedBy,
     issueDate: profile?.passportDetails?.issueDate,
     divisionCode: profile?.passportDetails?.divisionCode,
+    images: profile?.passportDetails?.images,
   });
 
   const [inputRecomendation, setInputRecomendation] = useState({
@@ -62,7 +81,11 @@ export const SettingProfileComponent = ({ profile }) => {
   const [inputSport, setInputSport] = useState({
     club: profile?.sportAchivments?.club,
     team: profile?.sportAchivments?.team,
+    /* image: profile?.sportAchivments?.image, */
   });
+
+  const [sportImage, setSportImage] = useState(profile?.sportAchivments?.image);
+
   const [inputOthers, setInputOthers] = useState({
     other1: '',
     other2: '',
@@ -82,6 +105,11 @@ export const SettingProfileComponent = ({ profile }) => {
     viberLinkVisible: profile?.socials?.viberLinkVisible,
   });
 
+  const [departureImg, setDepartureImg] = useState(profile?.departure?.images);
+  const [tempDep, setTempDep] = useState([]);
+  const [documentsImg, setDocumentsImg] = useState(profile?.documents?.images);
+  const [tempDoc, setTempDoc] = useState([]);
+
   const handleInputChange = (key, value) => {
     setCheckboxes(prevInputs => ({
       ...prevInputs,
@@ -89,8 +117,28 @@ export const SettingProfileComponent = ({ profile }) => {
     }));
   };
 
+  console.log(tempDep);
+
   const onSubmitProfile = async () => {
     try {
+      const formData = new FormData();
+      formData.append('passportNumber', inputsPassport?.passportNumber);
+      formData.append('issuedBy', inputsPassport?.issuedBy);
+      formData.append('divisionCode', inputsPassport?.divisionCode);
+      formData.append('issueDate', inputsPassport?.issueDate);
+      formData.append('file', inputsPassport?.images);
+
+      const achivmentData = new FormData();
+      achivmentData.append('club', inputSport?.club);
+      achivmentData.append('team', inputSport?.team);
+      achivmentData.append('image', sportImage);
+
+      const departureData = new FormData();
+      departureImg.forEach(item => departureData.append('files', item));
+
+      const documentsData = new FormData();
+      documentsImg.forEach(item => documentsData('files', item));
+
       await dispatch(
         updateProfile({
           name: inputsPersonalInfo?.name,
@@ -101,14 +149,9 @@ export const SettingProfileComponent = ({ profile }) => {
           town: inputsPersonalInfo?.town,
         }),
       );
-      await dispatch(
-        profilePassport({
-          passportNumber: inputsPassport?.passportNumber,
-          issuedBy: inputsPassport?.issuedBy,
-          issueDate: inputsPassport?.issueDate,
-          divisionCode: inputsPassport?.divisionCode,
-        }),
-      );
+      await dispatch(profilePassport(formData));
+      await dispatch(addDeparture(departureData));
+      await dispatch(addDocument(documentsData));
       await dispatch(
         addRecommendation({
           recommendedId: Number.parseInt(inputRecomendation?.recommendedId),
@@ -127,13 +170,7 @@ export const SettingProfileComponent = ({ profile }) => {
         }),
       );
 
-      await dispatch(
-        addAchievement({
-          club: inputSport?.club,
-          team: inputSport?.team,
-          image: inputSport?.image,
-        }),
-      );
+      await dispatch(addAchievement(achivmentData));
       await dispatch(getProfile());
     } catch (error) {}
   };
@@ -163,6 +200,7 @@ export const SettingProfileComponent = ({ profile }) => {
             paddingLeft: px(15),
           }}
           onClick={handleNavigateBack}
+          aria-hidden
         >
           <Icon
             type={TypesIcon.COLORBACK}
@@ -232,10 +270,10 @@ export const SettingProfileComponent = ({ profile }) => {
             gap={px(21.9)}
             bottom={px(11)}
             iconType={TypesIcon.PASSPORT}
-            iconViewBox={'0 0 26.116 34.821'}
+            iconViewBox="0 0 26.116 34.821"
             iconWidth={px(26.116)}
             iconHeight={px(34.821)}
-            title={'Паспорт'}
+            title="Паспорт"
           />
           <SettingProfileInfo
             setValues={setInputsPassport}
@@ -258,16 +296,16 @@ export const SettingProfileComponent = ({ profile }) => {
             Копия первого разворота
           </p>
 
-          <SettingProfileAddPhoto />
+          <SettingProfileAddPhoto images={inputsPassport.images} setValues={setInputsPassport} />
 
           <SettingProfileTitles
             gap={px(27)}
             bottom={px(29.7)}
             iconType={TypesIcon.DOCUMENT}
-            iconViewBox={'0 0 20.819 27.331'}
+            iconViewBox="0 0 20.819 27.331"
             iconWidth={px(20.819)}
             iconHeight={px(27.331)}
-            title={'Документы'}
+            title="Документы"
           />
 
           <p
@@ -286,13 +324,27 @@ export const SettingProfileComponent = ({ profile }) => {
               marginLeft: px(-15),
             }}
           >
-            <Slider
+            {/* <Slider
               images={[
                 { type: 'image', src: sliderImage1 },
                 { type: 'image', src: sliderImage2 },
                 { type: 'image', src: sliderImage3 },
               ]}
               sliderInRegistrationCard
+            /> */}
+            <Slider
+              images={
+                tempDep?.length === 0
+                  ? [{ id: undefined, src: '', type: 'blueBg' }]
+                  : tempDep?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+              }
+              sliderInRegistrationCard
+              index={departureIndex}
+              setIndex={setDepartureIndex}
+              gallery
+              openModal={openImageGalery}
+              setStyledComponent={setStyledComponent}
+              setAddSlide={setAddSlide}
             />
           </div>
 
@@ -314,10 +366,10 @@ export const SettingProfileComponent = ({ profile }) => {
             gap={px(17)}
             bottom={px(31.3)}
             iconType={TypesIcon.GALLERY}
-            iconViewBox={'0 0 26.827 23.512'}
+            iconViewBox="0 0 26.827 23.512"
             iconWidth={px(31.14)}
             iconHeight={px(27.74)}
-            title={'Фотографии (не > 4 шт.)'}
+            title="Фотографии (не > 4 шт.)"
           />
 
           <p
@@ -338,9 +390,22 @@ export const SettingProfileComponent = ({ profile }) => {
               marginLeft: px(-15),
               marginRight: px(-15),
             }}
-            className="grid grid-cols-2 grid-rows-2 "
           >
-            <div>
+            <Slider
+              images={
+                tempDoc?.length === 0
+                  ? [{ id: undefined, src: '', type: 'blueBg' }]
+                  : tempDoc?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+              }
+              sliderInRegistrationCard
+              index={documentsIndex}
+              setIndex={setDocumentsIndex}
+              gallery
+              openModal={openImageDocs}
+              setStyledComponent={setStyledComponent}
+              setAddSlide={setAddSlide}
+            />
+            {/* <div>
               <img className="h-full w-full" src={sliderImage1} alt="photo" />
             </div>
             <div>
@@ -366,23 +431,23 @@ export const SettingProfileComponent = ({ profile }) => {
                   height={px(23.51)}
                 />
               </RoundedButton>
-            </div>
+            </div> */}
           </div>
           <SettingProfileTitles
             gap={px(17)}
             bottom={px(8)}
             top={px(27)}
             iconType={TypesIcon.PERSONINCIRCLE}
-            iconViewBox={'0 0 30.936 30.936'}
+            iconViewBox="0 0 30.936 30.936"
             iconWidth={px(30.5)}
             iconHeight={px(30.936)}
-            title={'Рекомендации'}
+            title="Рекомендации"
           />
 
           <SettingProfileInfo
             isSettingsProfilePage
             setValues={setInputRecomendation}
-            onePlaceholder={'Введите ID кабинета'}
+            onePlaceholder="Введите ID кабинета"
             valuesObj={inputRecomendation}
             values={inputRecomendation}
             isMarginBottom
@@ -393,10 +458,10 @@ export const SettingProfileComponent = ({ profile }) => {
             bottom={px(7)}
             top={px(17)}
             iconType={TypesIcon.REWARD}
-            iconViewBox={'0 0 30.198 30.936'}
+            iconViewBox="0 0 30.198 30.936"
             iconWidth={px(30.2)}
             iconHeight={px(30.94)}
-            title={'Спортивные достижения'}
+            title="Спортивные достижения"
           />
           <SettingProfileInfo
             setValues={setInputSport}
@@ -404,7 +469,7 @@ export const SettingProfileComponent = ({ profile }) => {
             isMarginBottom
             titles={titlesSport}
             valuesObj={inputSport}
-            onePlaceholder={'Название или ссылка'}
+            onePlaceholder="Название или ссылка"
           />
 
           <p
@@ -420,16 +485,16 @@ export const SettingProfileComponent = ({ profile }) => {
             Книжка спортсмена
           </p>
 
-          <SettingProfileAddPhoto withBgImage />
+          <SettingProfileAddPhoto images={sportImage} setValues={setSportImage} />
 
           <SettingProfileTitles
             gap={px(21.9)}
             bottom={px(6)}
             iconType={TypesIcon.PASSPORT}
-            iconViewBox={'0 0 26.116 34.821'}
+            iconViewBox="0 0 26.116 34.821"
             iconWidth={px(26.116)}
             iconHeight={px(34.821)}
-            title={'Другое'}
+            title="Другое"
           />
 
           <SettingProfileInfo
@@ -447,10 +512,10 @@ export const SettingProfileComponent = ({ profile }) => {
             bottom={px(12.8)}
             top={px(15)}
             iconType={TypesIcon.MAIL}
-            iconViewBox={'0 0 31.611 22.227'}
+            iconViewBox="0 0 31.611 22.227"
             iconWidth={px(31.61)}
             iconHeight={px(22.23)}
-            title={'Ваша соц. сеть'}
+            title="Ваша соц. сеть"
           />
 
           <div className="flex flex-row">
@@ -500,6 +565,36 @@ export const SettingProfileComponent = ({ profile }) => {
         >
           <Footer />
         </div>
+        <Modal isOpen={imageGalery} onClose={closeImageGalery}>
+          <StyledGalleryDocs
+            data={profile?.departure?.images}
+            index={departureIndex}
+            setIndex={setDepartureIndex}
+            setAddSlide={setAddSlide}
+            addSlide={addSlide}
+            img={departureImg}
+            setUrl={setDepartureImg}
+            setTemp={setTempDep}
+            temp={tempDep}
+            /* setSave={setSave} */
+            closeModal={closeImageGalery}
+          />
+        </Modal>
+        <Modal isOpen={imageDocs} onClose={closeImageDocs}>
+          <StyledGalleryDocs
+            data={profile?.documents?.images}
+            index={documentsIndex}
+            setIndex={setDocumentsIndex}
+            setAddSlide={setAddSlide}
+            addSlide={addSlide}
+            img={documentsImg}
+            setUrl={setDocumentsImg}
+            setTemp={setTempDoc}
+            temp={tempDoc}
+            /* setSave={setSave} */
+            closeModal={closeImageDocs}
+          />
+        </Modal>
       </main>
     </>
   );
