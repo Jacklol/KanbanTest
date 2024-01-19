@@ -121,8 +121,8 @@ export const StyledGalleryFilters = ({
         <div />
         <div
           style={{
-            width: '320px',
-            height: '304px',
+            width: `${numberPx(320)}px`,
+            height: `${numberPx(304)}px`,
           }}
           className="relative overflow-y-scroll bg-[#0A84FE4D]  "
         >

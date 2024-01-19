@@ -31,7 +31,7 @@ export const StyledAvatar = ({ index }) => {
   const [zoom, setZoom] = useState(1);
 
   // handle Change
-  const handleImgChange = (e) => {
+  const handleImgChange = e => {
     if (e?.target?.files[0]) {
       if (e.target.files) {
         const { files } = e.target;
@@ -52,8 +52,8 @@ export const StyledAvatar = ({ index }) => {
 
             const reader = new FileReader();
 
-            reader.onload = (ev) => {
-              setFilesSrc((prevState) => ({
+            reader.onload = ev => {
+              setFilesSrc(prevState => ({
                 ...prevState,
                 [file.name]: String(ev.target?.result) || '',
                 url: String(ev.target?.result) || '',
@@ -74,7 +74,7 @@ export const StyledAvatar = ({ index }) => {
   }, []);
 
   //handle save
-  const handleSave = async (e) => {
+  const handleSave = async e => {
     e.preventDefault();
     // const clearFormDateFile = new FormData();
     // const clear = await getClear(filesSrc?.url, croppedAreaPixels, 0);
@@ -107,7 +107,7 @@ export const StyledAvatar = ({ index }) => {
     setDisabled(false);
   };
 
-  const handleDeletePhoto = (e) => {
+  const handleDeletePhoto = e => {
     setCroppedImage(null);
     setCrop({ x: 0, y: 0 });
     setFilesSrc(null);
@@ -143,49 +143,47 @@ export const StyledAvatar = ({ index }) => {
 
   return (
     <>
-      <div className='search'>
+      <div className="search">
         <div
-          className='search-container-overflow'
+          className="search-container-overflow"
           style={{
             paddingBottom: px(80),
           }}
         >
-          <div className='flex flex-column justify-center items-center w-full'>
-        <div
-          style={{
-            padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
-          }}
-          className={`flex items-center ${
-           'justify-center'
-          }  w-full`}
-        >
-        <div>
-          {(slideIndex !== 9 && slideIndex !== 0) && (
-            <Icon
-              type={TypesIcon.ARROWLEFT}
-              viewBox='0 0 21 14'
-              width={px(21)}
-              height={px(14)}
-              className={`${disabled && 'opacity-30'}`}
-              onClick={!disabled ? changeSlideIndexMinus : null}
-            />
-          )}
-          </div>
-          <div>
-            <p
-              className={`text-center font-light w-full`}
+          <div className="flex-column flex w-full items-center justify-center">
+            <div
               style={{
-                fontSize: px(20),
-                lineHeight: px(26),
+                padding: `${px(2)} ${px(15)} ${px(12)} ${px(15)} `,
               }}
-              onPointerDown={(e) => {
-                dragControls.start(e);
-              }}
+              className={`flex items-center ${'justify-center'}  w-full`}
             >
-              {styledAvatar?.[slideIndex]?.title}
-            </p>
-          </div>
-          {/* {slideIndex !== 9 && (
+              <div>
+                {slideIndex !== 9 && slideIndex !== 0 && (
+                  <Icon
+                    type={TypesIcon.ARROWLEFT}
+                    viewBox="0 0 21 14"
+                    width={px(21)}
+                    height={px(14)}
+                    className={`${disabled && 'opacity-30'}`}
+                    onClick={!disabled ? changeSlideIndexMinus : null}
+                  />
+                )}
+              </div>
+              <div>
+                <p
+                  className={`w-full text-center font-light`}
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  onPointerDown={e => {
+                    dragControls.start(e);
+                  }}
+                >
+                  {styledAvatar?.[slideIndex]?.title}
+                </p>
+              </div>
+              {/* {slideIndex !== 9 && (
             <Icon
               type={TypesIcon.ARROWRIGHT}
               viewBox='0 0 21 14'
@@ -195,16 +193,16 @@ export const StyledAvatar = ({ index }) => {
               onClick={!disabled ? changeSlideIndexPlus : null}
             />
           )} */}
-        </div>
-        <div
-          style={{
-            width: '320px',
-            height: '304px',
-          }}
-          className='relative bg-[#0A84FE4D] overflow-y-scroll  '
-          key={slideIndex}
-        >
-          {/* {!filesSrc && (
+            </div>
+            <div
+              style={{
+                width: `${numberPx(320)}px`,
+                height: `${numberPx(304)}px`,
+              }}
+              className="relative overflow-y-scroll bg-[#0A84FE4D]  "
+              key={slideIndex}
+            >
+              {/* {!filesSrc && (
             <div
               style={{
                 width: px(styledAvatar?.[slideIndex]?.cropWidth),
@@ -248,7 +246,7 @@ export const StyledAvatar = ({ index }) => {
             {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
             <>
               <div
-                className=' flex flex-row justify-center items-center'
+                className=" flex flex-row items-center justify-center"
                 style={{
                   padding: `${px(0)} ${px(15)}`,
                   paddingTop: px(14),
@@ -258,12 +256,12 @@ export const StyledAvatar = ({ index }) => {
                   style={{
                     gap: px(10),
                   }}
-                  className='flex items-center'
+                  className="flex items-center"
                 >
                   <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
                     <Icon
                       type={TypesIcon.CONFIRM}
-                      viewBox='0 0 19.59 24.806'
+                      viewBox="0 0 19.59 24.806"
                       width={px(19.59)}
                       height={px(50)}
                     />
@@ -272,27 +270,27 @@ export const StyledAvatar = ({ index }) => {
                   <RoundedButton onClick={() => handleNavigate()} bgShadow>
                     <Icon
                       type={TypesIcon.INFO}
-                      viewBox='0 0 17 50'
+                      viewBox="0 0 17 50"
                       width={px(17)}
                       height={px(50)}
                     />
                   </RoundedButton>
-                  <label className='flex'>
+                  <label className="flex">
                     <RoundedButton onClick={() => {}} bgShadow>
                       <Icon
                         fill={'#0A84FE'}
                         type={TypesIcon.GALLERY}
-                        viewBox='0 0 26.827 23.512'
+                        viewBox="0 0 26.827 23.512"
                         width={px(26.827)}
                         height={px(23.512)}
                       />
                     </RoundedButton>
                     <input
-                      className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0'
+                      className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
                       ref={inputRef}
-                      id='upload-photo'
-                      type='file'
-                      accept='image/*'
+                      id="upload-photo"
+                      type="file"
+                      accept="image/*"
                       multiple
                       onChange={handleImgChange}
                     />
@@ -301,7 +299,7 @@ export const StyledAvatar = ({ index }) => {
                     <RoundedButton onClick={() => {}} bgShadow bgColor={'#39CA1C'} disabled>
                       <Icon
                         type={TypesIcon.FIRST}
-                        viewBox='0 0 8.734 22.859'
+                        viewBox="0 0 8.734 22.859"
                         width={px(8.734)}
                         height={px(22.859)}
                       />
@@ -310,7 +308,7 @@ export const StyledAvatar = ({ index }) => {
                   <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
                     <Icon
                       type={TypesIcon.SMALLBASKET}
-                      viewBox='0 0 20.5 25.231'
+                      viewBox="0 0 20.5 25.231"
                       width={px(20.5)}
                       height={px(25.231)}
                     />
@@ -320,7 +318,7 @@ export const StyledAvatar = ({ index }) => {
             </>
           </div>
         </div>
-          </div>
+      </div>
     </>
   );
 };
