@@ -114,7 +114,7 @@ export const StyledGalleryFilters = ({
 
   return (
     <div
-      className="search"
+      className="search overflow-y-auto"
       style={{ marginLeft: px(-15), paddingLeft: px(0), marginRight: px(-15), paddingRight: px(0) }}
     >
       <div className="flex-column flex w-full items-center justify-center">

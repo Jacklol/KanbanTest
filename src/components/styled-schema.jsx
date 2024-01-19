@@ -38,15 +38,15 @@ export const StyledSchema = ({ index, data, setIndex, setAddSlide, addSlide }) =
   const handleImgChange = event => {
     if (event?.target?.files[0]) {
       if (event.target.files) {
-      const { files } = event.target;
-      // eslint-disable-next-line no-underscore-dangle
+        const { files } = event.target;
+        // eslint-disable-next-line no-underscore-dangle
         for (let index_ = 0; index_ < files.length; index_++) {
           const file = files.item(index_);
 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = (event_) => {
+            reader.onload = event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
@@ -139,7 +139,7 @@ export const StyledSchema = ({ index, data, setIndex, setAddSlide, addSlide }) =
   }, []);
 
   return (
-    <div className="search" style={{ padding: px(0) }}>
+    <div className="search overflow-y-auto" style={{ padding: px(0) }}>
       <div
         className="search-container-overflow"
         style={{
@@ -170,13 +170,13 @@ export const StyledSchema = ({ index, data, setIndex, setAddSlide, addSlide }) =
           </div>
           <div
             style={{
-              width: '320px',
-              height: '304px',
+              width: `${numberPx(320)}px`,
+              height: `${numberPx(304)}px`,
             }}
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
             key={index}
           >
-            {!filesSrc && !eventObject[index]?.src || addSlide ? (
+            {(!filesSrc && !eventObject[index]?.src) || addSlide ? (
               <div
                 style={{
                   width: px(styledSchema.cropWidth),
@@ -250,7 +250,7 @@ export const StyledSchema = ({ index, data, setIndex, setAddSlide, addSlide }) =
               className="flex items-center"
             >
               <RoundedButton
-                onClick={(e) => {
+                onClick={e => {
                   handleSave(e);
                   setAddSlide(false);
                 }}

@@ -143,7 +143,7 @@ export const StyledAvatar = ({ index }) => {
 
   return (
     <>
-      <div className="search">
+      <div className="search overflow-y-auto">
         <div
           className="search-container-overflow"
           style={{
