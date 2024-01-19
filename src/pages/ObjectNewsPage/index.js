@@ -31,10 +31,10 @@ import {
 } from '../../constants/Component';
 import { getMonth, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { eventObjectSelector } from '../../selectors/get-event';
+import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 
-export const ObjectNewsPage = ({ id }) => {
+export const ObjectNewsPage = ({ id = 30 }) => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
@@ -54,6 +54,17 @@ export const ObjectNewsPage = ({ id }) => {
   const [pickerId, setPickerId] = useState(1);
   const [styledComponent, setStyledComponent] = useState('Gallery');
   const [addSlide, setAddSlide] = useState(false);
+  const news = useSelector(newsObjectSelector);
+
+  const [imgArray, setImgArray] = useState(news);
+
+  const [tempImg, setTempImg] = useState();
+
+  useEffect(() => {
+    setImgArray(news);
+  }, [news]);
+
+  console.log('imgArray', imgArray);
 
   const {
     isOpen: imageGalery,
@@ -88,6 +99,8 @@ export const ObjectNewsPage = ({ id }) => {
     startsAt: data?.startsAt,
     endsAt: data?.endsAt,
   });
+
+  console.log('inputsData', inputsData);
 
   function scrollHandler() {
     if (window.scrollY > scrollValue && scrollValue > 500) {
@@ -208,12 +221,46 @@ export const ObjectNewsPage = ({ id }) => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    if (index) setInputsData({
+      title: imgArray[index]?.title,
+      subtitle: imgArray[index]?.subtitle,
+      body: imgArray[index]?.body,
+    });
+  }, [index]);
+
+  /* const hadleSave = async (imageId, croppedImg) => {
+    if (croppedImg) {
+      const formDateFile = new FormData();
+      formDateFile.append('files', croppedImg);
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('eventId', id);
+      
+      const { payload } = await dispatch(addAttachment(formDateFile));
+      if (payload?.status === 201) {
+        handleNavigateObject();
+      }
+    } else {
+      const formDateFile = new FormData();
+      formDateFile.append('title', inputsData?.title);
+      dispatch(updateAttachment({ data: formDateFile, id: schema[ind]?.id }));
+    }
+  }; */
+
   window?.addEventListener('scroll', scrollHandler);
 
   const hadleSave = async (imageId, croppedImg, type) => {
     if (imageId) {
       const formDateFile = new FormData();
-      formDateFile.append('file', croppedImg);
+      formDateFile.append('files', croppedImage);
+      formDateFile.append('title', inputsData?.title);
+      formDateFile.append('subtitle', inputsData?.subtitle);
+      formDateFile.append('body', inputsData?.body);
+      formDateFile.append('startsAt', toISO8601(startDate, time));
+      formDateFile.append('endsAt', toISO8601(endDate, endTime));
+      formDateFile.append('eventId', data?.id);
+      /* formDateFile.append('type', type); */
+      dispatch(addNews(formDateFile));
       // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
       handleClose();
     } else {
@@ -231,18 +278,48 @@ export const ObjectNewsPage = ({ id }) => {
     }
   };
 
+  useEffect(() => {
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (croppedImage)
+      blobToBase64(croppedImage).then(res => {
+        setTempImg(res);
+      });
+  }, [croppedImage]);
+
+  useEffect(() => {
+    if (tempImg)
+      setImgArray(
+        [...news, { title: '', subtitle: '', body: '', images: [{id: news.length, src: tempImg, type: 'SCHEMA', title: ''}] }].filter(
+          item => item.type !== 'blueBg',
+        ),
+      );
+  }, [tempImg]);
+
   return (
     <div className="global-container ">
       <main>
         <div>
-          <Modal isOpen={imageGalery} onClose={closeImageGalery}>
+          <Modal isOpen={imageGalery} onClose={() => {
+            closeImageGalery();
+            setIndex(news?.length);
+            }}>
             {/* <StyledSchema
               index={index}
               data={data?.EventNews}
               hadleSave={hadleSave}
               setIndex={setIndex}
             /> */}
-            <StyledSchema
+            <StyledShema
+              news
+              id={id}
               index={6}
               setCroppedImage={setCroppedImage}
               setFilesSrc={setFilesSrc}
@@ -289,7 +366,17 @@ export const ObjectNewsPage = ({ id }) => {
                 ? [{ id: undefined, src: '', type: 'blueBg' }]
                 : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
             } */
-            images={[{id: 1, src: '', type: 'blueBg'}]}
+            images={
+              imgArray?.length === 0
+                ? [{ id: undefined, src: '', type: 'blueBg' }]
+                : imgArray?.map(item => ({
+                    id: item.images.id,
+                    src: item?.images[0]?.url
+                      ? `${process.env.REACT_APP_STATIC_URL}${item?.images[0]?.url}`
+                      : item?.images[0]?.src,
+                    type: 'GALLERY',
+                  }))
+            }
             sliderInRegistrationCard
             index={index}
             setIndex={setIndex}
@@ -299,7 +386,7 @@ export const ObjectNewsPage = ({ id }) => {
             setAddSlide={setAddSlide}
           />
 
-          {data && (
+          {/* {data && (
             <GalleryObjectDescription
               data={objectNewsGallery}
               // title=" Логотип. Открытка, … "
@@ -307,7 +394,7 @@ export const ObjectNewsPage = ({ id }) => {
               index={index}
               setIndex={setIndex}
             />
-          )}
+          )} */}
           <ObjectNameObjectDescriptionPage
             setInputsData={setInputsData}
             inputsData={inputsData}
@@ -359,7 +446,7 @@ export const ObjectNewsPage = ({ id }) => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            onClick={() => {}}
+            onClick={hadleSave}
           >
             Применить
           </Button>
@@ -394,7 +481,7 @@ export const ObjectNewsPage = ({ id }) => {
             </div>
           </div>
         </div>
-        <div
+        {/* <div
           id="scroll"
           style={{
             bottom: px(-8),
@@ -410,7 +497,7 @@ export const ObjectNewsPage = ({ id }) => {
               height={px(26.164)}
             />
           </RoundedButton>
-        </div>
+        </div> */}
       </main>
     </div>
   );

@@ -1,7 +1,13 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getEvent, getEvents, locationEvent, getProfileEvent, addActiveObjectId } from '../../actions/event';
+import {
+  addActiveObjectId,
+  getEvent,
+  getEvents,
+  getProfileEvent,
+  locationEvent,
+} from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
@@ -60,6 +66,8 @@ export const eventObject = createReducer({}, builder => {
             type: item?.type,
           }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
+
+    news: payload?.data?.EventNews,
 
     emptyIndex: objectImageTypeSlider
       .map((type, index_) =>
