@@ -13,8 +13,8 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
 
   const handleFileSelect = event => {
     const files = [...event.target.files];
-
-    if (selectedFiles?.length === 3) {
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    if (files?.length + selectedFiles?.length > 3) {
       setShowMaxLinitAlert(true);
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
