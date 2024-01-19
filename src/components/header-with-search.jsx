@@ -136,13 +136,13 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar__item navbar-item"
             >
               <a href="/notifications" className="navbar-item__link notifications">
-                <span
+                {/* <span
                   style={{
                     right: px(-15),
                   }}
                 >
                   {unreadNotificationsCount || 0}
-                </span>
+                </span> */}
 
                 <Icon
                   type={TypesIcon.HEADERBELL}
