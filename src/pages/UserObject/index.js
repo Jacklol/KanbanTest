@@ -3,7 +3,6 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { addActiveObjectId } from '../../actions/auth';
 import { getEvent } from '../../actions/event';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
@@ -14,7 +13,6 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 
 export const UserObjectPage = () => {
@@ -24,8 +22,6 @@ export const UserObjectPage = () => {
   const { id } = useParams();
   const prevScrollTop = useRef(0);
   const event = useSelector(eventSelector);
-  const eventActiveId = useSelector(authActiveIdSelector);
-  console.log(eventActiveId);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
 
@@ -80,10 +76,6 @@ export const UserObjectPage = () => {
     dispatch(getEvent({ id }));
   }, [id]);
 
-  useEffect(() => {
-    dispatch(addActiveObjectId({ id }));
-  }, [id]);
-  console.log(event);
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
