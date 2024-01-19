@@ -35,8 +35,6 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
     dispatch(getProfileById({ id: admin?.adminId })).then(res => setAvatar(res.payload.data.avatar.url));
   }, []);
 
-  console.log(profileById?.avatar?.url);
-
   return (
     <div className={className} style={style}>
       <div

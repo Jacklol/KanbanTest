@@ -78,7 +78,7 @@ export const ExtractBookingPage = () => {
 
   const array = [
     { id: 0, label: 'Стартовое время' },
-    { id: 1, label: 'Конец периода' },
+    { id: 1, label: 'Период' },
   ];
 
   const datePickerArray = [
@@ -122,7 +122,7 @@ export const ExtractBookingPage = () => {
 
   return (
     <Main
-      title={`Бронирование.\nРассылка копий`}
+      // title={`Бронирование.\nРассылка копий`}
       fontSize={32}
       lineHeight={32}
       light
@@ -146,9 +146,27 @@ export const ExtractBookingPage = () => {
         changeDocumentType={datePickerArray?.[dataPickerId]?.changeDocumentType}
         isLine
       />
+      <div
+        style={{
+          gap: px(10),
+          paddingTop: px(10),
+        }}
+        className="flex items-center justify-center"
+      >
+        <p
+          style={{
+            fontSize: px(32),
+            lineHeight: px(32),
+          }}
+          className={`font-light text-[#000000]  `}
+        >
+          {`Бронирования.\nРассылка копий`}
+        </p>
+      </div>
 
       <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-        Контролируйте в единой таблице информацию по тарифам, условиям, ценам и допускам
+        Дополнительная уверенность в ваших Бронированиях. Отправляйте копии и выписки на свою
+        электронную почту
       </p>
       <div className="flex-column flex" style={{ marginTop: px(36), gap: px(39) }}>
         {distributionPageToggleData.map(element => (
@@ -172,7 +190,7 @@ export const ExtractBookingPage = () => {
             key={element.id}
             style={{
               width: px(125),
-              height: px(90),
+              height: px(65),
             }}
             onClick={() => {
               openPicker(element?.id);

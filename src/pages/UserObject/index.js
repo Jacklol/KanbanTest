@@ -3,7 +3,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { addActiveObjectId, getEvent } from '../../actions/event';
+import { getEvent } from '../../actions/event';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
@@ -13,7 +13,7 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { eventActiveIdSelector, eventSelector } from '../../selectors/event';
+import { eventSelector } from '../../selectors/event';
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
@@ -22,8 +22,6 @@ export const UserObjectPage = () => {
   const { id } = useParams();
   const prevScrollTop = useRef(0);
   const event = useSelector(eventSelector);
-  const eventActiveId = useSelector(eventActiveIdSelector);
-  console.log(eventActiveId);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
 
@@ -78,10 +76,6 @@ export const UserObjectPage = () => {
     dispatch(getEvent({ id }));
   }, [id]);
 
-  useEffect(() => {
-    dispatch(addActiveObjectId({ id }));
-  }, [id]);
-  console.log(event);
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -173,19 +167,13 @@ export const UserObjectPage = () => {
             </div>
           ))}
         </div>
-        <Banner />
+
         <div
           style={{
             paddingBottom: px(10),
           }}
         >
-          <section className="home__ad home__ad--2">
-            <div className="container">
-              <Link to="https://https://yudginstudio.by" target="_blank">
-                <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-              </Link>
-            </div>
-          </section>
+          <Banner />
         </div>
         <Footer />
         <ScrollUpToTopArrow
