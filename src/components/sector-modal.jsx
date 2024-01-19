@@ -90,7 +90,7 @@ export const SectorModal = ({
               onClick={() => {
                 handleComponentClick(item?.id);
               }}
-              type={item?.type}
+              type={item}
               price={item?.price}
               active={selectedItems?.includes(item?.id)}
             />

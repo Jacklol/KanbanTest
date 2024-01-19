@@ -1,6 +1,6 @@
 import { px } from '../../Px';
 
-export const userObjectData = [
+export const userObjectData = id => [
   {
     id: 1,
     name: 'Имя. Логотип. Описание',
@@ -18,7 +18,7 @@ export const userObjectData = [
     width: 26.596,
     height: 29.892,
     viewBox: '0 0 26.596 29.892',
-    link: 'offer-menu',
+    link: `offer-menu/${id}`,
     bottom: px(20.9),
   },
   {
