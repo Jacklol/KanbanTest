@@ -212,8 +212,14 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
           <RoundedButton onClick={() => handleNavigate()} bgShadow>
             <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
           </RoundedButton>
-          <label className="flex">
-            <RoundedButton onClick={() => {}} bgShadow>
+          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
+            <label
+              style={{
+                width: px(26.827),
+                height: px(23.512),
+              }}
+              className="flex items-center justify-center"
+            >
               <Icon
                 fill="#0A84FE"
                 type={TypesIcon.GALLERY}
@@ -221,17 +227,17 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
                 width={px(26.827)}
                 height={px(23.512)}
               />
-            </RoundedButton>
-            <input
-              className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-              ref={inputRef}
-              id="upload-photo"
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleImgChange}
-            />
-          </label>
+              <input
+                className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
+                ref={inputRef}
+                id="upload-photo"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImgChange}
+              />
+            </label>
+          </RoundedButton>
           <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
             <Icon
               type={TypesIcon.SMALLBASKET}

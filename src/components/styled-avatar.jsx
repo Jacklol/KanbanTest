@@ -260,11 +260,9 @@ export const StyledAvatar = ({ index }) => {
                   height={px(50)}
                 />
               </RoundedButton>
-
               <RoundedButton onClick={() => handleNavigate()} bgShadow>
                 <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
               </RoundedButton>
-
               <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
                 <label
                   style={{
