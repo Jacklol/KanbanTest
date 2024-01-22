@@ -18,7 +18,6 @@ import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
@@ -185,7 +184,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {profile?.profileImage?.url ? (
+                  {(activeId ? logo : profile?.profileImage?.url) ? (
                     <img
                       alt="avatar"
                       style={{
