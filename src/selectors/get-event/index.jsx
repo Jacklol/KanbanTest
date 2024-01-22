@@ -6,6 +6,7 @@ export const eventObjectSelector = createSelector(selectRoot, eventObject => eve
 
 export const imagesObjectSelector = createSelector(selectRoot, eventObject => eventObject?.images);
 export const logoObjectSelector = createSelector(selectMainRoot, event => event?.logoImageUrl);
+export const nameObjectSelector = createSelector(selectMainRoot, event => event?.name);
 export const galleryObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.gallery,
