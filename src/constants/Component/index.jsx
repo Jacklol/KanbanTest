@@ -612,39 +612,6 @@ export const UserProfilePageOptions = [
   { id: 2, name: 'Гиды. Обучение. Туры' },
   { id: 3, name: 'Турниры. Соревнования' },
 ];
-export const menuComponentMenuItems = [
-  {},
-  {
-    icon: TypesIcon.SETTINGS,
-    width: px(28.214),
-    height: px(28.214),
-    viewBox: '0 0 28.214 28.214',
-    link: '/user-profile',
-  },
-  {
-    icon: TypesIcon.STAR,
-    width: px(27.5),
-    height: px(26.233),
-    viewBox: '0 0 27.5 26.233',
-    link: '/favourites',
-  },
-  {
-    icon: TypesIcon.PENSIL,
-    title: 'дневник',
-    link: '',
-    width: px(18.51),
-    height: px(23.873),
-    viewBox: '0 0 18.51 23.873',
-  },
-  { title: 'зал<br>славы' },
-  { title: 'Новости' },
-  {},
-  { title: 'Отчеты' },
-  { icon: TypesIcon.BOOKING, width: px(51.919), height: px(61.411), viewBox: '0 0 51.919 61.411' },
-  { icon: TypesIcon.SEVEN, width: px(24.5), height: px(31), viewBox: '0 0 24.5 31' },
-  { icon: TypesIcon.LAMP, width: px(24.715), height: px(29.646), viewBox: '0 0 24.715 29.646' },
-  { icon: TypesIcon.DOTSMORE, width: px(28), height: px(6), viewBox: '0 0 28 6' },
-];
 
 export const footerNetworkIcons = [
   {
@@ -704,7 +671,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579087',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2024`,
@@ -713,7 +680,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579088',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2023`,
@@ -843,12 +810,34 @@ const options = [
 ];
 
 export const cardTypesPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
-  { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false },
+  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 17, isDropdownIcon: false },
+  {
+    id: 2,
+    label: 'Статус карты',
+    value: '10%',
+
+    isDropdownIcon: false,
+  },
   { id: 3, label: 'Срок действия', value: 'Бессрочно', isDropdownIcon: false },
   { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false },
-  { id: 5, label: 'Где применяется', value: '', option: options, isDropdownIcon: true },
-  { id: 6, label: 'Соглашение', value: '', option: options, isDropdownIcon: true },
+  {
+    id: 5,
+    label: 'Где применяется',
+    value: '',
+    paddingBottom: 26,
+    paddingTop: 24,
+    option: options,
+    isDropdownIcon: true,
+  },
+  {
+    id: 6,
+    label: 'Соглашение',
+    value: '',
+    paddingBottom: 26,
+    paddingTop: 24,
+    option: options,
+    isDropdownIcon: true,
+  },
   {
     id: 7,
     label: 'Регламент использования',
