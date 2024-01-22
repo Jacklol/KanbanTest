@@ -73,6 +73,7 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { ObjectStack } from '../new-architecture/object';
 
 export const Router = () => (
   <StateProvider>
@@ -529,7 +530,7 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={`${routes.object}/:id`} element={<ObjectPage />} />
+      {/* <Route path={`${routes.object}/:id`} element={<ObjectPage />} /> */}
       <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
@@ -538,5 +539,6 @@ export const Router = () => (
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
     <UserProfileStack />
+    <ObjectStack />
   </StateProvider>
 );
