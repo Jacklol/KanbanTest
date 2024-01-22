@@ -34,12 +34,15 @@ export const LocationCreator = ({
   setActiveIndex,
   closeLocation,
   setModalType,
+  id,
 }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
+
+  console.log('locations', locations);
 
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
@@ -48,8 +51,8 @@ export const LocationCreator = ({
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
-        await dispatch(createLocation({ name: locationTitle, eventId: 17 }));
-        await dispatch(getLocations({ id: 17 }));
+        await dispatch(createLocation({ name: locationTitle, eventId: +id }));
+        await dispatch(getLocations({ id }));
       };
       create();
       setLocationTitle('');
@@ -57,7 +60,7 @@ export const LocationCreator = ({
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 17 }));
+    dispatch(getLocations({ id }));
   }, []);
 
   useEffect(() => {

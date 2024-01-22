@@ -3,12 +3,24 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { Icon } from './Icon';
 
-export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, link }) => {
+export const MenuItem = ({
+  iconType,
+  iconWidth,
+  iconHeight,
+  iconViewBox,
+  title,
+  link,
+  activeId,
+}) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
   function navigateTo() {
-    navigate(link);
+    if (link === 'user-object') {
+      navigate(`/user-object/${activeId}`);
+    } else {
+      navigate(link);
+    }
   }
 
   useEffect(() => {

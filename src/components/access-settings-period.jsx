@@ -5,12 +5,8 @@ import { px } from '../constants/Px';
 // eslint-disable-next-line import/no-cycle
 import { DatePicker, Switch } from '.';
 
-export const AccessSettingsPeriod = ({ date, setDate }) => {
-  const [toggle, setToggle] = useState(false);
-  const [id, setId] = useState();
-  /* const [value, setValue] = useState('1 час'); */
+export const AccessSettingsPeriod = ({ date, setDate, leaveToggle, setLeaveToggle }) => {
   const [show, setShow] = useState(false);
-  /* const [dataPickerId, setDataPickerId] = useState(0); */
 
   const onChangeValue = value => {
     setDate({
@@ -39,10 +35,10 @@ export const AccessSettingsPeriod = ({ date, setDate }) => {
           </p>
         </div>
         <div>
-          <Switch toggle={toggle} setToggle={setToggle} />
+          <Switch toggle={leaveToggle} setToggle={setLeaveToggle} />
         </div>
       </div>
-      {toggle && (
+      {leaveToggle && (
         <div
           style={{
             gap: px(14),

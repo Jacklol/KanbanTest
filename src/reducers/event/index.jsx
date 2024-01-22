@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { addActiveObjectId, getEvent, getEvents, locationEvent } from '../../actions/event';
+import { getEvent, getEvents, getProfileEvent, locationEvent } from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
@@ -12,15 +12,16 @@ export const event = createReducer({}, builder => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
     event: payload?.data,
+    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO')?.imageUrl,
+    name: payload?.data?.name,
+  }));
+  builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
+    ...state,
+    profileEvent: payload?.data,
   }));
   builder.addCase(getEvents.fulfilled, (state, { payload }) => ({
     ...state,
     events: payload?.data,
-  }));
-
-  builder.addCase(addActiveObjectId, (state, { payload }) => ({
-    ...state,
-    eventActiveId: payload,
   }));
 });
 

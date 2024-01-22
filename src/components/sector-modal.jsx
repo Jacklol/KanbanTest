@@ -82,7 +82,7 @@ export const SectorModal = ({
           }}
           className="flex flex-wrap"
         >
-          {data?.map(item => (
+          {/* {data?.map(item => (
             <Sector
               key={item?.id}
               sectorNumber={item?.sectorNumber}
@@ -90,11 +90,11 @@ export const SectorModal = ({
               onClick={() => {
                 handleComponentClick(item?.id);
               }}
-              type={item?.type}
+              type={item}
               price={item?.price}
               active={selectedItems?.includes(item?.id)}
             />
-          ))}
+          ))} */}
           {buttonTitle && (
             <div
               style={{

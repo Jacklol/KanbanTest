@@ -2,7 +2,7 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 import { createGroup, getGroup } from '../../actions/allow-group/thunks';
 import { getLocations } from '../../actions/location/thunks';
@@ -71,6 +71,8 @@ export const OfferMenuPage = () => {
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
   const [type, setType] = useState();
+  const { id } = useParams();
+  const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
   const [modalType, setModalType] = useState(1);
   const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });
   const [imgUrl, setImgUrl] = useState(); // current image we chose
@@ -110,6 +112,7 @@ export const OfferMenuPage = () => {
     10: [],
     11: [''],
   });
+  const [selectedAll, setSelectedAll] = useState(false);
   useEffect(() => {
     console.log('selectedObjectFiltersRest:', selectedObjectFiltersRest);
   }, [selectedObjectFiltersRest]);
@@ -182,9 +185,10 @@ export const OfferMenuPage = () => {
     openModal: openFishingMenu,
     closeModal: closeFishingMenu,
   } = useModal();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState();
 
   const [selectedItems, setSelectedItems] = useState([]);
+
   const handleComponentClick = id => {
     if (selectedItems.includes(id)) {
       setSelectedItems(selectedItems.filter(item => item !== id));
@@ -202,16 +206,36 @@ export const OfferMenuPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getLocations({ id: 17 }));
+    dispatch(getLocations({ id }));
   }, []);
 
   useEffect(() => {
     if (!auth) navigate('/login');
   }, []);
   useEffect(() => {
-    dispatch(getGroup({ id: locations && locations[activeIndex]?.id }));
-  }, [activeIndex, locations]);
-  const mapObjectType = data => ({
+    if (locations) {
+      const index = locations?.findIndex(item => item?.sections?.length > 0);
+      setActiveIndex(index === -1 ? 0 : index);
+    }
+  }, [locations]); // change
+
+  useEffect(() => {console.log(activeIndex);}, [activeIndex])
+
+  /*   useEffect(() => {
+    if (locations) dispatch(getGroup({ id: locations[activeIndex]?.id }));
+  }, [activeIndex]); */
+
+  const handleSelectedAll = () => {
+    if (selectedAll) {
+      const allId = locations[activeIndex]?.sections?.map(item => item.id);
+      setSelectedItems([]);
+      setSelectedAll(false);
+    } else {
+      const allId = locations[activeIndex]?.sections?.map(item => item.id);
+      setSelectedItems(allId);
+      setSelectedAll(true);
+    }
+  };  const mapObjectType = data => ({
     opened:
       modalType === 1 ? data.includes('opened') : modalType === 2 && data?.includes('openedObject'),
     closed:
@@ -464,6 +488,7 @@ export const OfferMenuPage = () => {
 
         <RoundedButton
           bgShadow
+          disabled={!locations || locations.lenght === 0} // chech condition
           className="absolute"
           style={{ top: px(346), left: px(102), zIndex: 6, backgroundColor: '#39CA1C' }}
         >
@@ -479,12 +504,13 @@ export const OfferMenuPage = () => {
         <RoundedButton
           bgShadow
           className="absolute"
+          disabled={!locations || locations.lenght === 0} // chech condition
           style={{ top: px(346), left: px(169), zIndex: 6 }}
         >
           <Icon
             onClick={() => {
               // временно
-              openAccess();
+              if (locations && locations?.lenght !== 0) openAccess();  // chech condition
             }}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
@@ -495,6 +521,7 @@ export const OfferMenuPage = () => {
         </RoundedButton>
         <RoundedButton
           bgShadow
+          disabled={!locations || locations.lenght === 0} // chech condition
           className="absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
         >
@@ -515,6 +542,7 @@ export const OfferMenuPage = () => {
           setActiveIndex={setActiveIndex}
           closeLocation={closeLocation}
           setModalType={setModalType}
+          id={id}
         />
       </Modal>
 
@@ -556,7 +584,7 @@ export const OfferMenuPage = () => {
       </Modal>
 
       <Modal isOpen={access} onClose={closeAccess}>
-        <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+        <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(65) }}>
           <p
             className="mb-[20px] text-center"
             style={{
@@ -857,14 +885,12 @@ export const OfferMenuPage = () => {
 
           <div className="container">
             <DropdownList
-              // objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+              objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
               index={activeIndex}
               setActiveIndex={setActiveIndex}
             />
           </div>
 
-          {/* <AccessSettings /> */}
-          {/* {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.allowanceSectionGroups?.filter((it => it.sectionAllowanceGroupId === item.id))} />)} */}
           {locations &&
             locations[activeIndex]?.allowanceSectionGroups?.map(item => (
               <AccessSettings
@@ -898,7 +924,12 @@ export const OfferMenuPage = () => {
             alternativeTitle="Рыбалка"
             dropdownTitle="Выберите сектор"
             selectedItems={selectedItems}
-            data={locations && locations[activeIndex]?.sections}
+            handleNavigateBack={closeChoice}
+            data={
+              locations && (hideIfInAGroup
+                ? locations[activeIndex]?.sections?.filter(item => !item?.sectionAllowanceGroupId)
+                : locations[activeIndex]?.sections)
+            }
             handleComponentClick={handleComponentClick}
             buttonTitle="Применить"
             onClick={() => {
@@ -918,7 +949,7 @@ export const OfferMenuPage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
+              <RoundedButton bgShadow onClick={handleSelectedAll}>
                 <Icon
                   type={TypesIcon.GROUP}
                   viewBox="0 0 30.783 30.783"
@@ -926,11 +957,12 @@ export const OfferMenuPage = () => {
                   height={px(30.783)}
                 />
               </RoundedButton>
-              {selectedItems?.length ? (
+              {hideIfInAGroup ? (
                 <RoundedButton bgShadow>
                   <Icon
                     onClick={() => {
                       // setShow(false);
+                      setHideIfInAGroup(false);
                       setShowSort(true);
                     }}
                     type={TypesIcon.REMOVEALPHABET}
@@ -944,6 +976,7 @@ export const OfferMenuPage = () => {
                   <Icon
                     onClick={() => {
                       // setShow(false);
+                      setHideIfInAGroup(true);
                       setShowSort(true);
                     }}
                     type={TypesIcon.ALPHABET}
