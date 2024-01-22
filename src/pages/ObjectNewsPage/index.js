@@ -2,39 +2,31 @@
 import { debounce } from 'lodash';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useParams } from 'react-router';
+import { useLocation } from 'react-router';
 
 import { getEvent } from '../../actions/event';
-import { addNews } from '../../actions/news';
+import { addNews, deleteNews, updateNews } from '../../actions/news';
 import {
   Button,
-  GalleryObjectDescription,
   HeaderColorBack,
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
-  RoundedButton,
-  Slider,
-  StyledAttachment,
-  StyledSchema,
   StyledShema,
 } from '../../components';
-import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
+import { SingleSlider } from '../../components/single-slider';
 import { StateContext } from '../../components/state-provider';
 import {
   getDaysInMonth,
-  objectNewsGallery,
   objectNewsPage,
   selectionsDate,
   timeDate,
 } from '../../constants/Component';
-import { getMonth, toISO8601 } from '../../constants/Function';
+import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
-import { TypesIcon } from '../../types/TypesIcon';
 
-export const ObjectNewsPage = ({ id = 30 }) => {
+export const ObjectNewsPage = ({ id = 31 }) => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
@@ -49,11 +41,7 @@ export const ObjectNewsPage = ({ id = 30 }) => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
   const [showPicker, setShowPicker] = useState(false);
-  const [scrollValue, setScrollValue] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
   const [pickerId, setPickerId] = useState(1);
-  const [styledComponent, setStyledComponent] = useState('Gallery');
-  const [addSlide, setAddSlide] = useState(false);
   const news = useSelector(newsObjectSelector);
 
   const [imgArray, setImgArray] = useState(news);
@@ -64,7 +52,55 @@ export const ObjectNewsPage = ({ id = 30 }) => {
     setImgArray(news);
   }, [news]);
 
-  console.log('imgArray', imgArray);
+  const getMonth = month =>
+    month === '01'
+      ? 'Январь'
+      : month === '02'
+        ? 'Февраль'
+        : month === '03'
+          ? 'Март'
+          : month === '04'
+            ? 'Апрель'
+            : month === '05'
+              ? 'Май'
+              : month === '06'
+                ? 'Июнь'
+                : month === '07'
+                  ? 'Июль'
+                  : month === '08'
+                    ? 'Август'
+                    : month === '09'
+                      ? 'Сентябрь'
+                      : month === '10'
+                        ? 'Октябрь'
+                        : month === '11'
+                          ? 'Ноябрь'
+                          : 'Декабрь';
+
+  const getNextMonth = month =>
+    month === 'Январь'
+      ? 'Февраль'
+      : month === 'Февраль'
+        ? 'Март'
+        : month === 'Март'
+          ? 'Апрель'
+          : month === 'Апрель'
+            ? 'Май'
+            : month === 'Май'
+              ? 'Июнь'
+              : month === 'Июнь'
+                ? 'Июль'
+                : month === 'Июль'
+                  ? 'Август'
+                  : month === 'Август'
+                    ? 'Сентябрь'
+                    : month === 'Сентябрь'
+                      ? 'Октябрь'
+                      : month === 'Октябрь'
+                        ? 'Ноябрь'
+                        : month === 'Ноябрь'
+                          ? 'Декабрь'
+                          : 'Январь';
 
   const {
     isOpen: imageGalery,
@@ -72,44 +108,58 @@ export const ObjectNewsPage = ({ id = 30 }) => {
     closeModal: closeImageGalery,
   } = useModal();
 
+  /* function parseISO8601WithTimezone(dateString, timezoneOffset) {
+    const date = new Date(dateString);
+    const offsetInMillis = timezoneOffset * 60 * 60 * 1000;
+    const adjustedDate = new Date(date.getTime() + offsetInMillis);
+    return adjustedDate;
+  } */
+
   const [time, setTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.startsAt ? data?.startsAt.slice(16, 21) : `${hour}:00` || '1',
   });
 
   const [startDate, setStartDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: data?.startsAt ? data?.startsAt.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.startsAt
+      ? getMonth(data?.startsAt.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.startsAt ? data?.startsAt.slice(0, 4) : `${currentYear}` || '2024',
   });
 
   const [endTime, setEndTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: data?.endsAt ? data?.endsAt.slice(16, 21) : `${hour}:00` || '1',
   });
 
   const [endDate, setEndDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023  ',
+    day: data?.endsAt ? data?.endsAt.slice(8, 10) : `${currentDay}` || '1',
+    month: data?.endsAt
+      ? getMonth(data?.endsAt.slice(5, 7))
+      : selectionsDate?.month[currentMonth] || 'Январь',
+    year: data?.endsAt ? data?.endsAt.slice(0, 4) : `${currentYear}` || '2024',
   });
 
   const [inputsData, setInputsData] = useState({
     title: data?.title,
     subtitle: data?.subtitle,
     body: data?.body,
-    startsAt: data?.startsAt,
-    endsAt: data?.endsAt,
   });
 
-  console.log('inputsData', inputsData);
-
-  function scrollHandler() {
-    if (window.scrollY > scrollValue && scrollValue > 500) {
-      setIsVisible(false);
-    } else {
-      setIsVisible(true);
-    }
-    setScrollValue(window.scrollY);
-  }
+  const longTerm = () => {
+    setTime({ hour: `${hour}:00` });
+    setEndTime({ hour: `${hour}:00` });
+    setStartDate({
+      day: `${currentDay}`,
+      month: selectionsDate?.month[currentMonth],
+      year: `${currentYear}`,
+    });
+    setEndDate({
+      day: `${currentDay}`,
+      month: getNextMonth(selectionsDate?.month[currentMonth]),
+      year: `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}`,
+    });
+    /* console.log(selectionsDate?.month[currentMonth]); */
+  };
 
   const openPicker = value => {
     setPickerId(value);
@@ -138,7 +188,16 @@ export const ObjectNewsPage = ({ id = 30 }) => {
     [],
   );
 
-  const handleClear = () => {
+  const del = async () => {
+    await dispatch(deleteNews({ id: news[index]?.id }));
+    await dispatch(getEvent({ id }));
+  };
+
+  const handleDelete = () => {
+    del();
+  };
+
+  /* const handleClear = () => {
     setInputsData({
       title: '',
       subtitle: '',
@@ -166,7 +225,7 @@ export const ObjectNewsPage = ({ id = 30 }) => {
       month: selectionsDate?.month[currentMonth] || 'Январь',
       year: `${currentYear}` || '2023  ',
     });
-  };
+  }; */
 
   const datePickerArray = [
     {
@@ -222,12 +281,47 @@ export const ObjectNewsPage = ({ id = 30 }) => {
   }, [pathname]);
 
   useEffect(() => {
-    if (index) setInputsData({
-      title: imgArray[index]?.title,
-      subtitle: imgArray[index]?.subtitle,
-      body: imgArray[index]?.body,
-    });
-  }, [index]);
+    if (index !== null && index !== undefined && imgArray) {
+      setInputsData({
+        title: imgArray[index]?.title,
+        subtitle: imgArray[index]?.subtitle,
+        body: imgArray[index]?.body,
+      });
+      /* parseISO8601WithTimezone(data?.startsAt.slice(16, 21)) */
+      setTime({
+        hour: imgArray[index]?.startsAt
+          ? imgArray[index]?.startsAt.slice(11, 16)
+          : `${hour}:00` || '1',
+      });
+      setEndTime({
+        hour: imgArray[index]?.endsAt ? imgArray[index]?.endsAt.slice(11, 16) : `${hour}:00` || '1',
+      });
+      setStartDate({
+        day: imgArray[index]?.startsAt
+          ? imgArray[index]?.startsAt.slice(8, 10)
+          : `${currentDay}` || '1',
+        month: imgArray[index]?.startsAt
+          ? getMonth(imgArray[index]?.startsAt.slice(5, 7))
+          : selectionsDate?.month[currentMonth] || 'Январь',
+        year: imgArray[index]?.startsAt
+          ? imgArray[index]?.startsAt.slice(0, 4)
+          : `${currentYear}` || '2024',
+      });
+      setEndDate({
+        day: imgArray[index]?.endsAt
+          ? imgArray[index]?.endsAt.slice(8, 10)
+          : `${currentDay}` || '1',
+        month: imgArray[index]?.endsAt
+          ? getMonth(imgArray[index]?.endsAt.slice(5, 7))
+          : selectionsDate?.month[currentMonth] || 'Январь',
+        year: imgArray[index]?.endsAt
+          ? imgArray[index]?.endsAt.slice(0, 4)
+          : `${currentYear}` || '2024',
+      });
+    }
+  }, [index, imgArray]);
+
+  console.log(imgArray);
 
   /* const hadleSave = async (imageId, croppedImg) => {
     if (croppedImg) {
@@ -247,10 +341,13 @@ export const ObjectNewsPage = ({ id = 30 }) => {
     }
   }; */
 
-  window?.addEventListener('scroll', scrollHandler);
+  const checkDisabled = () => {
+    if (index === news?.length) return !croppedImage || !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
+      else return !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
+  };
 
-  const hadleSave = async (imageId, croppedImg, type) => {
-    if (imageId) {
+  const hadleSave = async (imageId, croppedImg) => {
+    if (croppedImg) {
       const formDateFile = new FormData();
       formDateFile.append('files', croppedImage);
       formDateFile.append('title', inputsData?.title);
@@ -265,20 +362,18 @@ export const ObjectNewsPage = ({ id = 30 }) => {
       handleClose();
     } else {
       const formDateFile = new FormData();
-      formDateFile.append('files', croppedImg);
       formDateFile.append('title', inputsData?.title);
       formDateFile.append('subtitle', inputsData?.subtitle);
       formDateFile.append('body', inputsData?.body);
       formDateFile.append('startsAt', toISO8601(startDate, time));
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
       formDateFile.append('eventId', data?.id);
-      formDateFile.append('type', type);
-      await dispatch(addNews(formDateFile));
+      await dispatch(updateNews({ id: news[index]?.id, data: formDateFile }));
       handleClose();
     }
   };
 
-  useEffect(() => {
+  /* useEffect(() => {
     const blobToBase64 = blob => {
       const reader = new FileReader();
       reader.readAsDataURL(blob);
@@ -292,14 +387,20 @@ export const ObjectNewsPage = ({ id = 30 }) => {
       blobToBase64(croppedImage).then(res => {
         setTempImg(res);
       });
-  }, [croppedImage]);
+  }, [croppedImage]); */
 
   useEffect(() => {
     if (tempImg)
       setImgArray(
-        [...news, { title: '', subtitle: '', body: '', images: [{id: news.length, src: tempImg, type: 'SCHEMA', title: ''}] }].filter(
-          item => item.type !== 'blueBg',
-        ),
+        [
+          ...news,
+          {
+            title: '',
+            subtitle: '',
+            body: '',
+            images: [{ id: news.length, src: tempImg, type: 'SCHEMA', title: '' }],
+          },
+        ].filter(item => item.type !== 'blueBg'),
       );
   }, [tempImg]);
 
@@ -307,10 +408,12 @@ export const ObjectNewsPage = ({ id = 30 }) => {
     <div className="global-container ">
       <main>
         <div>
-          <Modal isOpen={imageGalery} onClose={() => {
-            closeImageGalery();
-            setIndex(news?.length);
-            }}>
+          <Modal
+            isOpen={imageGalery}
+            onClose={() => {
+              closeImageGalery();
+            }}
+          >
             {/* <StyledSchema
               index={index}
               data={data?.EventNews}
@@ -319,8 +422,12 @@ export const ObjectNewsPage = ({ id = 30 }) => {
             /> */}
             <StyledShema
               news
-              id={id}
-              index={6}
+              setTempImg={setTempImg}
+              setIndex={setIndex}
+              images={news}
+              setInputsData={setInputsData}
+              /* id={id}
+              index={6} */
               setCroppedImage={setCroppedImage}
               setFilesSrc={setFilesSrc}
               filesSrc={filesSrc}
@@ -360,12 +467,12 @@ export const ObjectNewsPage = ({ id = 30 }) => {
             </p>
           </div>
 
-          <Slider
-            /* images={
+          {/* <Slider
+            images={
               tempImgArr?.length === 0
                 ? [{ id: undefined, src: '', type: 'blueBg' }]
                 : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
-            } */
+            }
             images={
               imgArray?.length === 0
                 ? [{ id: undefined, src: '', type: 'blueBg' }]
@@ -384,17 +491,29 @@ export const ObjectNewsPage = ({ id = 30 }) => {
             openModal={openImageGalery}
             setStyledComponent={setStyledComponent}
             setAddSlide={setAddSlide}
+          /> */}
+
+          <SingleSlider
+            tempImg={tempImg}
+            images={
+              imgArray?.length === 0
+                ? [{ id: undefined, src: '', type: 'blueBg' }]
+                : imgArray?.map(item => ({
+                    id: item.images.id,
+                    src: item?.images[0]?.url
+                      ? `${process.env.REACT_APP_STATIC_URL}${item?.images[0]?.url}`
+                      : item?.images[0]?.src,
+                    type: 'GALLERY',
+                  }))
+            }
+            /* images={imgArray} */
+            handleShow={openImageGalery}
+            index={index}
+            setIndex={setIndex}
+            setInputsData={setInputsData}
+            news
           />
 
-          {/* {data && (
-            <GalleryObjectDescription
-              data={objectNewsGallery}
-              // title=" Логотип. Открытка, … "
-
-              index={index}
-              setIndex={setIndex}
-            />
-          )} */}
           <ObjectNameObjectDescriptionPage
             setInputsData={setInputsData}
             inputsData={inputsData}
@@ -447,6 +566,7 @@ export const ObjectNewsPage = ({ id = 30 }) => {
             height={60}
             borderRadius={0}
             onClick={hadleSave}
+            disabled={checkDisabled()}
           >
             Применить
           </Button>
@@ -463,7 +583,9 @@ export const ObjectNewsPage = ({ id = 30 }) => {
                 lineHeight: px(20),
               }}
               className="cursor-pointer font-normal text-[#0A84FE]"
-              onClick={() => {}}
+              onClick={() => {
+                longTerm();
+              }}
               onKeyDown={() => {}}
             >
               Продлить
@@ -474,30 +596,17 @@ export const ObjectNewsPage = ({ id = 30 }) => {
                 lineHeight: px(20),
               }}
               className="font-normal text-[#FA0303]"
-              onClick={() => {}}
-              onKeyDown={() => {}}
+              onClick={() => {
+                handleDelete();
+              }}
+              onKeyDown={() => {
+                handleDelete();
+              }}
             >
               Удалить новость
             </div>
           </div>
         </div>
-        {/* <div
-          id="scroll"
-          style={{
-            bottom: px(-8),
-          }}
-          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-        >
-          <RoundedButton onClick={handleClear} bgShadow>
-            <Icon
-              type={TypesIcon.ROUNDEDRETURN}
-              viewBox="0 0 28.451 26.164"
-              width={px(28.451)}
-              height={px(26.164)}
-            />
-          </RoundedButton>
-        </div> */}
       </main>
     </div>
   );

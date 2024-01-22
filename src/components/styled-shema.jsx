@@ -9,7 +9,16 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledShema = ({ news, id, setCroppedImage, filesSrc, setFilesSrc }) => {
+export const StyledShema = ({
+  news,
+  images,
+  setCroppedImage,
+  setTempImg,
+  filesSrc,
+  setIndex,
+  setFilesSrc,
+  setInputsData,
+}) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -67,9 +76,27 @@ export const StyledShema = ({ news, id, setCroppedImage, filesSrc, setFilesSrc }
 
   const handleSave = async event_ => {
     event_.preventDefault();
+    setIndex(null);
 
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
     setCroppedImage(croppedImg);
+
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (croppedImg)
+      blobToBase64(croppedImg)
+        .then(res => {
+          setTempImg(res);
+        })
+        .then(rez => setIndex(images?.length))
+        .then(r => setInputsData({ title: '' }));
     handleClose();
   };
 
@@ -122,7 +149,7 @@ export const StyledShema = ({ news, id, setCroppedImage, filesSrc, setFilesSrc }
                 dragControls.start(event_);
               }}
             >
-              Карты. Схемы
+              {news ? 'Новости' : 'Карты. Схемы'}
             </p>
           </div>
           <div

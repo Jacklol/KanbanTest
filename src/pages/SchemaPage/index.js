@@ -13,56 +13,45 @@ import { StyledShema } from '../../components/styled-shema';
 import { objectShemaPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
-import { set } from 'lodash';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { id, index } = useParams();
+  const { id } = useParams();
 
-  const schema = useSelector(schemaObjectSelector);
-  const [imgArray, setImgArray] = useState(schema);
-  const [ind, setInd] = useState(0);
+  const schema = useSelector(schemaObjectSelector); //  данные с сервера - массив схем
+  const [imgArray, setImgArray] = useState(schema); // массив данных - изначально то, что получено с сервера
+  const [index, setIndex] = useState(0); // индекс (для данных)
 
   const { show, handleShow, handleClose } = useContext(StateContext);
-  const data = useSelector(eventObjectSelector);
+  const data = useSelector(eventObjectSelector); // данные об объекте
 
-  const [tempImg, setTempImg] = useState();
+  const [tempImg, setTempImg] = useState(); // загруженное(добавленное) изображение - для отображенія на страніце
 
-  const [scrollValue, setScrollValue] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const [croppedImage, setCroppedImage] = useState();
+  const [croppedImage, setCroppedImage] = useState(); // загруженное(добавленное) изображение - для отправки с запросом
   const [filesSrc, setFilesSrc] = useState();
   const [inputsData, setInputsData] = useState({
-    title: imgArray[ind]?.title,
+    title: imgArray[index]?.title,
   });
 
-  /* function scrollHandler() {
-    if (window.scrollY > scrollValue && scrollValue > 500) {
-      setIsVisible(false);
-    } else {
-      setIsVisible(true);
-    }
-    setScrollValue(window.scrollY);
-  } */
-  const croppedImageUrl = croppedImage ? URL.createObjectURL(croppedImage) : '';
-
-  const handleClear = () => {
-    const del = async () => {
-      await dispatch(deleteAttachment({ id: schema[ind]?.id }));
-      await dispatch(getEvent({ id: data?.id }));
-    };
-    del();
-  };
-
-  /* window?.addEventListener('scroll', scrollHandler); */
+  console.log(schema);
 
   const handleNavigateObject = () => {
     navigate(`/object-description/${id}`);
   };
 
-  const hadleSave = async (imageId, croppedImg) => {
+  const del = async () => {
+    await dispatch(deleteAttachment({ id: schema[index]?.id }));
+    await dispatch(getEvent({ id: data?.id }));
+    handleNavigateObject();
+  };
+
+  const handleClear = () => {
+    del();
+  };
+
+  const hadleSave = async croppedImg => {
     if (croppedImg) {
       const formDateFile = new FormData();
       formDateFile.append('file', croppedImg);
@@ -76,7 +65,7 @@ export const SchemaPage = () => {
     } else {
       const formDateFile = new FormData();
       formDateFile.append('title', inputsData?.title);
-      dispatch(updateAttachment({ data: formDateFile, id: schema[ind]?.id }));
+      dispatch(updateAttachment({ data: formDateFile, id: schema[index]?.id }));
     }
   };
 
@@ -99,7 +88,7 @@ export const SchemaPage = () => {
     }
   }; */
 
-  useEffect(() => {
+  /* useEffect(() => {
     const blobToBase64 = blob => {
       const reader = new FileReader();
       reader.readAsDataURL(blob);
@@ -113,7 +102,7 @@ export const SchemaPage = () => {
       blobToBase64(croppedImage).then(res => {
         setTempImg(res);
       });
-  }, [croppedImage]);
+  }, [croppedImage]); */
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -121,18 +110,26 @@ export const SchemaPage = () => {
 
   useEffect(() => {
     setInputsData({
-      title: imgArray[ind]?.title,
+      title: imgArray[index]?.title,
     });
-  }, [ind]);
+  }, [index]);
 
   useEffect(() => {
-    if (tempImg)
+    if (tempImg) {
       setImgArray(
         [...schema, { id: schema.length, src: tempImg, type: 'SCHEMA', title: '' }].filter(
           item => item.type !== 'blueBg',
         ),
       );
+    }
   }, [tempImg]);
+
+  const checkDisabled = () => {
+    if (index === schema?.length) {
+      return !croppedImage || !inputsData?.title;
+    }
+    return inputsData?.title === imgArray[index]?.title || !inputsData?.title;
+  };
 
   return (
     <div className="global-container ">
@@ -140,15 +137,22 @@ export const SchemaPage = () => {
         <div>
           <DraggableModal show={show} onClose={handleClose}>
             <StyledShema
-              setIndex={setInd}
+              setTempImg={setTempImg}
+              setIndex={setIndex}
               setCroppedImage={setCroppedImage}
               setFilesSrc={setFilesSrc}
               filesSrc={filesSrc}
+              images={schema}
+              setInputsData={setInputsData}
             />
           </DraggableModal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => {navigate(`/object-description/${id}`)}} />
+          <HeaderColorBack
+            onClick={() => {
+              navigate(`/object-description/${id}`);
+            }}
+          />
         </div>
         <div
           style={{
@@ -181,15 +185,11 @@ export const SchemaPage = () => {
           </div>
 
           <SingleSlider
-            /* images={
-              tempImg
-                ? [...schema, { id: schema.length, src: tempImg, type: 'SCHEMA', title: '' }]
-                : schema
-            } */
+            tempImg={tempImg}
             images={imgArray}
             handleShow={handleShow}
-            index={ind}
-            setIndex={setInd}
+            index={index}
+            setIndex={setIndex}
             setInputsData={setInputsData}
           />
 
@@ -211,9 +211,10 @@ export const SchemaPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            disabled={(!croppedImage || !inputsData?.title) && ind === schema.length}
+            /* disabled={!croppedImage || !inputsData?.title} */
+            disabled={checkDisabled()}
             onClick={() => {
-              hadleSave(index, croppedImage);
+              hadleSave(croppedImage);
             }}
           >
             Применить

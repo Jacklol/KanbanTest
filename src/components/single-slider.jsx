@@ -1,7 +1,7 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,14 +11,38 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
-export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) => {
+export const SingleSlider = ({
+  tempImg,
+  index,
+  images,
+  handleShow,
+  setIndex,
+  setInputsData,
+  news,
+}) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const sliderReference = useRef(null);
 
+  const [ind, setInd] = useState(index);
+
   const handleNavigateShema = () => {
     navigate(`/object-description/${id}/shema/new`);
   };
+
+  useEffect(() => {
+    setInd(index);
+  }, [index]);
+
+  useEffect(() => {
+    setInd(index);
+  }, [tempImg]);
+
+  useEffect(() => {
+    setInd(index);
+  }, [images]);
+
+  if (ind === null) return <div />;
 
   return (
     <Swiper
@@ -29,10 +53,16 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
         prevEl: '.swiper-button-prev',
         nextEl: '.swiper-button-next',
       }}
+      initialSlide={ind}
       className="home_page-hero"
       ref={sliderReference}
       onRealIndexChange={element => {
+        /* element.initialSlide={ind}
+        console.log('init', element.initialSlide); */
+        /* element.activeIndex = ind;
+        console.log(element.activeIndex); */
         if (setIndex) setIndex(element.activeIndex);
+        /* setInd(element.activeIndex); */
       }}
     >
       {images?.map((img, index) => (
@@ -61,8 +91,8 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
                   src={img.src}
                   className="slider__image"
                   style={{
-                    width: px(141),
-                    height: px(216),
+                    width: news ? px(320) : px(141),
+                    height: news ? px(304) : px(216),
                     borderTopLeftRadius: px(0),
                     borderTopRightRadius: px(0),
                   }}
@@ -78,7 +108,11 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: images?.length === 0 ? px(135) : px(105), zIndex: 5 }}
+                style={{
+                  top: px(120),
+                  left: images?.length === 0 ? px(135) : px(105),
+                  zIndex: 5,
+                }}
               >
                 <Icon
                   onClick={handleShow}
@@ -91,10 +125,17 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
               </RoundedButton>
               <RoundedButton
                 onClick={() => {
-                  if (setInputsData)
-                    setInputsData({
-                      title: '',
-                    });
+                  if (setInputsData) {
+                    if (news)
+                      setInputsData({
+                        title: '',
+                        subtitle: '',
+                        body: '',
+                        startsAt: '',
+                        endsAt: '',
+                      });
+                    else setInputsData({ title: '' });
+                  }
                 }}
                 bgShadow
                 className="absolute"
@@ -112,8 +153,8 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
                   src={img.src}
                   className="slider__image"
                   style={{
-                    width: px(141),
-                    height: px(216),
+                    width: news ? px(320) : px(141),
+                    height: news ? px(304) : px(216),
                     borderTopLeftRadius: px(0),
                     borderTopRightRadius: px(0),
                   }}
