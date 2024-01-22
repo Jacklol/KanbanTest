@@ -23,8 +23,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
-import Banner from '../../components/banner';
-import EventsCards from '../../components/events-cards';
+import { Banner } from '../../components/banner';
+import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';

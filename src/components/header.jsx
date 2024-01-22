@@ -65,7 +65,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       };
     }
   }, []);
-
   return (
     <header className="header">
       <nav className="header__navbar navbar">
@@ -141,15 +140,13 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link notifications" to="/notifications">
-                <span
-                  style={{
-                    width: unreadNotificationsCount < 10 ? px(23) : px(31),
-                    right: unreadNotificationsCount < 10 ? px(-4) : px(-12.5),
-                    display: unreadNotificationsCount ? 'flex' : 'none',
-                  }}
-                >
-                  {unreadNotificationsCount || 0}
-                </span>
+                {unreadNotificationsCount > 0 ? (
+                  <span className="circle">{unreadNotificationsCount || 0}</span>
+                ) : unreadNotificationsCount >= 10 ? (
+                  <span>{unreadNotificationsCount || 0}</span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}

@@ -62,6 +62,8 @@ import { ReactComponent as dotsMore } from './icons/dots-more.svg';
 import { ReactComponent as dropdown } from './icons/dropdown.svg';
 import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as envelop } from './icons/envelop.svg';
+import { ReactComponent as eyeClose } from './icons/eye-close.svg';
+import { ReactComponent as eyeOpen } from './icons/eye-open.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
 import { ReactComponent as feedbackStarBorder } from './icons/feedback-star-border.svg';
 import { ReactComponent as feedbackStarFill } from './icons/feedback-star-fill.svg';
@@ -76,6 +78,7 @@ import { ReactComponent as freeZoneAvatar } from './icons/free-zone-avatar.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
 import { ReactComponent as galleryObject } from './icons/gallery-object.svg';
 import { ReactComponent as games } from './icons/games.svg';
+import { ReactComponent as gamesWhite } from './icons/games-white.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as group } from './icons/group.svg';
 import { ReactComponent as hallOfGlory } from './icons/hall-of-glory.svg';
@@ -330,6 +333,9 @@ const sprite = {
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
+  [TypesIcon.EYEOPEN]: eyeOpen,
+  [TypesIcon.EYECLOSE]: eyeClose,
+  [TypesIcon.GAMESWHITE]: gamesWhite,
   [TypesIcon.GALLERYOBJECT]: galleryObject,
   [TypesIcon.NEWS]: news,
   [TypesIcon.RULES]: rules,

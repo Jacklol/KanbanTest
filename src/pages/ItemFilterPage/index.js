@@ -5,7 +5,8 @@ import { useLocation } from 'react-router-dom';
 import { enableBodyScroll } from 'body-scroll-lock';
 
 export const ItemFilterPage = () => {
-  const {   setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen} = useContext(StateContext);
+  const { setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen } =
+    useContext(StateContext);
   const { pathname, state } = useLocation();
 
   useEffect(() => {
@@ -13,15 +14,15 @@ export const ItemFilterPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    enableBodyScroll(document.querySelector('body'))
-  }, [])
-  
+    enableBodyScroll(document.querySelector('body'));
+  }, []);
+
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-      <SearchMenuItemFilter
+        <SearchMenuItemFilter
           selectedItem={state?.selectedItem}
-          setSelectedItem={setSelectedItem}          
+          setSelectedItem={setSelectedItem}
           setResultsListItems={setResultsListItems}
           resultsListItems={resultsListItems}
           setResultsListOpen={setResultsListOpen}

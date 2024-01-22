@@ -8,6 +8,9 @@
         height: 100vh;
         background-color: #fff;
         z-index: 32;
+        & ::-webkit-scrollbar {
+            display: none;
+        }
         .close-popup-line {
             cursor: pointer;
             width: 100%;

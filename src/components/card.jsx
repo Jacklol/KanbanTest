@@ -21,7 +21,7 @@ export const Card = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  const handleClick = (id) => {
+  const handleClick = id => {
     blocked === 'BLOCKED' ? navigate('/open-soon') : navigate('/object/' + id);
   };
 
@@ -29,7 +29,7 @@ export const Card = ({
     <>
       {link ? (
         <Link
-          target='_blank'
+          target="_blank"
           to={link}
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
@@ -37,13 +37,15 @@ export const Card = ({
           <img
             src={`${image ? image : cardImage}`}
             className={`card__image ${fullSize ? 'card__image--full' : ''}`}
-            alt='card-pic'
+            alt="card-pic"
           />
         </Link>
       ) : (
         <div
           {...props}
-          className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card cursor-pointer`}
+          className={`card ${outlined ? 'card--outlined' : ''} ${
+            className || ''
+          } home-events-card cursor-pointer`}
           onClick={() => handleClick(id)}
         >
           <div
@@ -53,19 +55,19 @@ export const Card = ({
               lineHeight: px(20),
               textAlign: 'center',
             }}
-            className='text-center '
+            className="text-center "
           >
             {title && (
-              <p className={`font-bold opacity-100 line-clamp-2`}>
+              <p className={`line-clamp-2 font-bold opacity-100`}>
                 {title?.length > 18 ? `${title.substring(0, 16)}...` : title}
               </p>
             )}
           </div>
-          <div className='relative mx-auto'>
+          <div className="relative mx-auto">
             {blocked !== 'ACTIVE' ? (
               <Icon
-                className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10'
-                viewBox='0 0 68 68'
+                className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform"
+                viewBox="0 0 68 68"
                 width={px(68)}
                 height={px(68)}
                 type={TypesIcon.BIGLOCK}
@@ -77,7 +79,7 @@ export const Card = ({
             <img
               src={`${image ? image : cardImage}`}
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
-              alt='card-pic'
+              alt="card-pic"
             />
           </div>
 
@@ -85,21 +87,21 @@ export const Card = ({
             style={{
               padding: `${px(14)} ${px(8)} ${px(8)} ${px(8)}`,
             }}
-            className='h-full'
+            className="h-full"
           >
             {
               <p
                 style={{
                   paddingBottom: px(2),
                 }}
-                className='card__address-title   line-clamp-2'
+                className="card__address-title   line-clamp-2"
               >
                 {addressTitle?.length > 31 ? `${addressTitle.substring(0, 31)}...` : addressTitle}
               </p>
             }
 
             {
-              <p className='card__address  line-clamp-2'>
+              <p className="card__address  line-clamp-2">
                 {address?.length > 35 ? `${address.substring(0, 35)}...` : address}
               </p>
             }

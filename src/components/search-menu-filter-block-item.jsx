@@ -13,10 +13,11 @@ export const SearchMenuFilterBlockItem = ({
   setDataPickerId,
 }) => (
   <div
+    aria-hidden
     className={`search-menu-filter-block-item ${isSelected ? 'selected' : ''}`}
     onClick={
       option?.withoutCheckbox
-        ? null
+        ? undefined
         : () => {
             toggleOption(option);
           }
@@ -34,6 +35,7 @@ export const SearchMenuFilterBlockItem = ({
     )}
     {option?.withNumber && option?.value === 'free' && (
       <p
+        aria-hidden
         onClick={() => {
           setDataPickerId(0);
           setShow(true);
@@ -48,6 +50,7 @@ export const SearchMenuFilterBlockItem = ({
     )}
     {option?.withoutCheckbox && option?.withNumber && option?.value === 'capacity' && (
       <p
+        aria-hidden
         onClick={() => {
           setDataPickerId(1);
           setShow(true);
@@ -62,6 +65,7 @@ export const SearchMenuFilterBlockItem = ({
     )}
     {option?.withNumber && option?.value === 'bed' && (
       <p
+        aria-hidden
         onClick={() => {
           setDataPickerId(2);
           setShow(true);
@@ -76,6 +80,7 @@ export const SearchMenuFilterBlockItem = ({
     )}
     {option?.withoutCheckbox && option?.withNumber && option?.value === 'capacityObject' && (
       <p
+        aria-hidden
         onClick={() => {
           setDataPickerId(4);
           setShow(true);

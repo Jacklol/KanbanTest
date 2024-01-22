@@ -24,6 +24,8 @@ import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
+import { ObjectOffersModal } from '../../components/object-offers-modal';
+import { Modal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -52,17 +54,18 @@ export const ObjectPage = () => {
   const feedback = useSelector(feedbackSelector);
   const rating = useSelector(feedbackRatingSelector);
   const gallery = useSelector(galleryObjectSelector);
-
+  const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
 
   const handleFavourites = () => {
-    if (!auth) navigate('/login');
-    else {
+    if (auth) {
       if (favouritesCards?.some(item => item?.eventId === event?.id))
         dispatch(deleteFavourites({ id: event?.id }));
       else dispatch(addFavourites({ ...event, eventId: event?.id }));
+    } else {
+      navigate('/login');
     }
   };
 
@@ -106,11 +109,25 @@ export const ObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
+  useEffect(() => {
+    console.log('EVENT:', event);
+  }, [event]);
+  const [offersOpen, setOffersOpen] = useState(false);
+  const [activeLocation, setActiveLocation] = useState(0);
+  const sectors = [
+    { id: 1, number: '44P' },
+    { id: 2, number: '54B' },
+    { id: 3, number: '63C' },
+    { id: 4, number: '79' },
+    { id: 5, number: '81D' },
+  ];
+  const locationDropdownList = eventType === 'FISHING' && event?.Location;
 
+  const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
   return (
     <>
       <div className="global-container">
-        {!showAdPopup && (
+        {!(showAdPopup || offersOpen) && (
           <Header
             menuToggleOpen={menuToggleOpen}
             setMenuToggleOpen={setMenuToggleOpen}
@@ -123,6 +140,7 @@ export const ObjectPage = () => {
             setShowAdd={setShowAdd}
           />
         )}
+
         <main>
           <div className="relative mb-[65px]">
             <div>
@@ -152,19 +170,21 @@ export const ObjectPage = () => {
           >
             {event?.name || ''}
           </p>
-          <p
-            style={{
-              marginBottom: px(10),
-              gap: px(5),
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="flex justify-center"
-          >
-            <span>{event?.EventContact?.country || ''}</span>
-            <span>/</span>
-            <span>{event?.address || ''}</span>
-          </p>
+          {event?.EventContact?.country && event?.address && (
+            <p
+              style={{
+                marginBottom: px(10),
+                gap: px(5),
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="flex justify-center"
+            >
+              <span>{event?.EventContact?.country || ''}</span>
+              <span>/</span>
+              <span>{event?.address || ''}</span>
+            </p>
+          )}
           <div
             className="flex items-center justify-center font-normal text-[#39CA1C]"
             style={{
@@ -249,27 +269,28 @@ export const ObjectPage = () => {
                 title: 'Описание',
                 body: (
                   <div className="container">
-                    <p
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Описание
-                    </p>
-                    <p
-                      style={{
-                        marginBottom: px(27),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                    >
-                      Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были
-                      не достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот
-                      раз. При заселении были не достаточно любезны…д. Долго происходил заезд. Не
-                      так вкусно готовили в этот раз. При заселении были не достаточно любезны…д
-                    </p>
+                    {event?.description && (
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Описание
+                      </p>
+                    )}
+                    {event?.description && (
+                      <p
+                        style={{
+                          marginBottom: px(27),
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        {event?.description}
+                      </p>
+                    )}
                   </div>
                 ),
               },
@@ -288,6 +309,11 @@ export const ObjectPage = () => {
                     </p>
                     <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
                       <div
+                        aria-hidden
+                        onClick={() => {
+                          setEventType('FISHING');
+                          setOffersOpen(true);
+                        }}
                         className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141) }}
                       >
@@ -295,7 +321,7 @@ export const ObjectPage = () => {
                           {images && (
                             <img
                               src={images[3]?.src}
-                              alt="Игра"
+                              alt="Рыбалка"
                               className="w-full"
                               style={{ height: px(110) }}
                             />
@@ -305,10 +331,15 @@ export const ObjectPage = () => {
                           className="text-center font-normal"
                           style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
                         >
-                          Игра
+                          Рыбалка
                         </p>
                       </div>
                       <div
+                        aria-hidden
+                        onClick={() => {
+                          setEventType('REST');
+                          setOffersOpen(true);
+                        }}
                         className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
@@ -330,6 +361,11 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
+                        aria-hidden
+                        onClick={() => {
+                          setEventType('SERVICES');
+                          setOffersOpen(true);
+                        }}
                         className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
@@ -461,7 +497,7 @@ export const ObjectPage = () => {
                     <div
                       className="rounded-[50%] bg-[#A1C935]"
                       style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
-                    ></div>
+                    />
                     <p className="mb-[28px] text-center text-[15px] font-normal leading-[20px]">
                       Аналитика. Опыт. Исследования
                     </p>
@@ -495,7 +531,7 @@ export const ObjectPage = () => {
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
-                        ></Map>
+                        />
                       </div>
                     </YMaps>
                     <div
@@ -651,6 +687,28 @@ export const ObjectPage = () => {
             </div>
           </div>
         </DraggableModal>
+      )}
+      {offersOpen && (
+        <Modal
+          isOpen={offersOpen}
+          onClose={() => {
+            setOffersOpen(false);
+          }}
+          title={`${
+            eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'
+          }`}
+        >
+          <ObjectOffersModal
+            sectors={sectors}
+            icons={icons}
+            activeLocation={activeLocation}
+            setActiveLocation={setActiveLocation}
+            activeTarifIndex={1}
+            setShowSearch={setShowSearch}
+            event={event}
+            locations={locationDropdownList}
+          />
+        </Modal>
       )}
     </>
   );
