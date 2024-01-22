@@ -99,7 +99,7 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
   }, []);
 
   return (
-    <div className="search">
+    <div className="search overflow-y-auto">
       <div
         className="search-container-overflow"
         style={{
@@ -128,8 +128,8 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
           </div>
           <div
             style={{
-              width: '320px',
-              height: '304px',
+              width: `${numberPx(320)}px`,
+              height: `${numberPx(304)}px`,
             }}
             className="relative overflow-y-scroll bg-[#0A84FE4D]  "
             key={index}
@@ -193,61 +193,59 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
             />
           </div>
         </div>
-        <div>
-          <div
-            className=" flex flex-row items-center justify-center"
-            style={{
-              padding: `${px(0)} ${px(15)}`,
-            }}
-          >
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex items-center"
-            >
-              <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
-                <Icon
-                  type={TypesIcon.CONFIRM}
-                  viewBox="0 0 19.59 24.806"
-                  width={px(19.59)}
-                  height={px(50)}
-                />
-              </RoundedButton>
+        <div
+          style={{
+            gap: px(10),
+            paddingTop: px(10),
+          }}
+          className="flex items-center justify-center"
+        >
+          <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
+            <Icon
+              type={TypesIcon.CONFIRM}
+              viewBox="0 0 19.59 24.806"
+              width={px(19.59)}
+              height={px(50)}
+            />
+          </RoundedButton>
 
-              <RoundedButton onClick={() => handleNavigate()} bgShadow>
-                <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-              </RoundedButton>
-              <label className="flex">
-                <RoundedButton onClick={() => {}} bgShadow>
-                  <Icon
-                    fill="#0A84FE"
-                    type={TypesIcon.GALLERY}
-                    viewBox="0 0 26.827 23.512"
-                    width={px(26.827)}
-                    height={px(23.512)}
-                  />
-                </RoundedButton>
-                <input
-                  className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputRef}
-                  id="upload-photo"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleImgChange}
-                />
-              </label>
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-                <Icon
-                  type={TypesIcon.SMALLBASKET}
-                  viewBox="0 0 20.5 25.231"
-                  width={px(20.5)}
-                  height={px(25.231)}
-                />
-              </RoundedButton>
-            </div>
-          </div>
+          <RoundedButton onClick={() => handleNavigate()} bgShadow>
+            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
+          </RoundedButton>
+          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
+            <label
+              style={{
+                width: px(26.827),
+                height: px(23.512),
+              }}
+              className="flex items-center justify-center"
+            >
+              <Icon
+                fill="#0A84FE"
+                type={TypesIcon.GALLERY}
+                viewBox="0 0 26.827 23.512"
+                width={px(26.827)}
+                height={px(23.512)}
+              />
+              <input
+                className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
+                ref={inputRef}
+                id="upload-photo"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImgChange}
+              />
+            </label>
+          </RoundedButton>
+          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+            <Icon
+              type={TypesIcon.SMALLBASKET}
+              viewBox="0 0 20.5 25.231"
+              width={px(20.5)}
+              height={px(25.231)}
+            />
+          </RoundedButton>
         </div>
       </div>
     </div>

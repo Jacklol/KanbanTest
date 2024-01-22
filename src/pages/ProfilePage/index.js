@@ -3,13 +3,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { logout } from '../../actions/auth';
+import { addActiveObjectId, logout } from '../../actions/auth';
 import { getEvents } from '../../actions/event';
 import { getProfile } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 
@@ -17,14 +18,14 @@ export const ProfilePage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
-
+  const activeId = useSelector(authActiveIdSelector);
+  console.log('activeId', activeId);
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
   const [active, setActive] = useState(false);
-
   const [showAlert, setShowAlert] = useState(false);
 
   const navigate = useNavigate();
@@ -71,6 +72,7 @@ export const ProfilePage = () => {
     navigate('/');
   };
   const onClickButtonEnter = () => {
+    dispatch(addActiveObjectId({ id: active }));
     navigate(active === 100_000_000 ? '/user-profile' : `/user-object/${active}`);
   };
 
