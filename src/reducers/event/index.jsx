@@ -58,6 +58,7 @@ export const eventObject = createReducer({}, builder => {
             id: item?.id,
             src: `https://spx.yudgin.com${item?.imageUrl}`,
             type: item?.type,
+            title: item?.title,
           }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
 

@@ -11,7 +11,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
-export const SingleSlider = ({ images }) => {
+export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const sliderReference = useRef(null);
@@ -31,10 +31,13 @@ export const SingleSlider = ({ images }) => {
       }}
       className="home_page-hero"
       ref={sliderReference}
+      onRealIndexChange={element => {
+        if (setIndex) setIndex(element.activeIndex);
+      }}
     >
-      {images.map((img, index) => (
+      {images?.map((img, index) => (
         <SwiperSlide key={img?.id}>
-          {img.type === 'blueBg' ? (
+          {!handleShow ? (
             <div
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290) }}
@@ -53,6 +56,19 @@ export const SingleSlider = ({ images }) => {
                   fill="#0A84FE"
                 />
               </RoundedButton>
+              {img.type !== 'blueBg' && (
+                <img
+                  src={img.src}
+                  className="slider__image"
+                  style={{
+                    width: px(141),
+                    height: px(216),
+                    borderTopLeftRadius: px(0),
+                    borderTopRightRadius: px(0),
+                  }}
+                  alt={`slider-${index}`}
+                />
+              )}
             </div>
           ) : (
             <div
@@ -62,9 +78,10 @@ export const SingleSlider = ({ images }) => {
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{ top: px(120), left: px(105), zIndex: 5 }}
+                style={{ top: px(120), left: images?.length === 0 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
+                  onClick={handleShow}
                   type={TypesIcon.PENSIL}
                   viewBox="0 0 18.51 23.873"
                   width={px(18.51)}
@@ -73,29 +90,36 @@ export const SingleSlider = ({ images }) => {
                 />
               </RoundedButton>
               <RoundedButton
+                onClick={() => {
+                  if (setInputsData)
+                    setInputsData({
+                      title: '',
+                    });
+                }}
                 bgShadow
                 className="absolute"
                 style={{ top: px(120), left: px(165), zIndex: 5 }}
               >
                 <Icon
-                  type={TypesIcon.SMALLBASKET}
-                  viewBox="0 0 20.5 25.231"
-                  width={px(20.5)}
-                  height={px(25.231)}
+                  type={TypesIcon.ROUNDEDRETURN}
+                  viewBox="0 0 28.451 26.164"
+                  width={px(28.451)}
+                  height={px(26.164)}
                 />
               </RoundedButton>
-
-              <img
-                src={img.src}
-                className="slider__image"
-                style={{
-                  width: px(141),
-                  height: px(110),
-                  borderTopLeftRadius: px(15),
-                  borderTopRightRadius: px(15),
-                }}
-                alt={`slider-${index}`}
-              />
+              {img.type !== 'blueBg' && (
+                <img
+                  src={img.src}
+                  className="slider__image"
+                  style={{
+                    width: px(141),
+                    height: px(216),
+                    borderTopLeftRadius: px(0),
+                    borderTopRightRadius: px(0),
+                  }}
+                  alt={`slider-${index}`}
+                />
+              )}
             </div>
           )}
         </SwiperSlide>
