@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
-import { px } from '../../constants/Px';
 import { mobilePageLinks as mobile } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const navigeRoute = (link) => {
+  const navigeRoute = link => {
     navigate(`/${link}`);
   };
 
@@ -18,20 +19,21 @@ export const MobilePage = () => {
   }, [pathname]);
 
   return (
-    <Main title='Мобильная версия' light navigatePatch={'/user-profile'}>
+    <Main title="Мобильная версия" light>
       <div
         style={{
           paddingTop: `${px(22)}`,
         }}
       >
-        {mobile?.map((item) => (
+        {mobile?.map(item => (
           <div
-            className='flex flex-row items-center   '
+            className="flex flex-row items-center   "
             style={{
               paddingBottom: item.paddingBottom,
             }}
             key={item.id}
-            onClick={()=>navigeRoute(item?.link)}
+            onClick={() => navigeRoute()}
+            onKeyDown={() => navigeRoute()}
           >
             {item?.iconName && (
               <div
@@ -48,7 +50,7 @@ export const MobilePage = () => {
               </div>
             )}
             <p
-              className='font-normal w-full'
+              className="w-full font-normal"
               style={{
                 fontSize: `${px(20)}`,
                 lineHeight: `${px(26)}`,
