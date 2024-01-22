@@ -386,6 +386,8 @@ export const SettingProfileComponent = ({ profile }) => {
             valuesObj={inputRecomendation}
             values={inputRecomendation}
             isMarginBottom
+            inputmode="numeric"
+            pattern="\d{4}"
           />
 
           <SettingProfileTitles
