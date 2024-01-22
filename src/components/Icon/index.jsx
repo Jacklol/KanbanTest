@@ -132,6 +132,7 @@ import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
+import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
 import { ReactComponent as sector } from './icons/sector.svg';
 import { ReactComponent as security } from './icons/security.svg';
@@ -141,6 +142,7 @@ import { ReactComponent as seven } from './icons/seven.svg';
 import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_avatar.svg';
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
+import { ReactComponent as speed } from './icons/speed.svg';
 import { ReactComponent as star } from './icons/star.svg';
 import { ReactComponent as statistics } from './icons/statistics.svg';
 import { ReactComponent as stats } from './icons/stats.svg';
@@ -336,6 +338,8 @@ const sprite = {
   [TypesIcon.STATISTICS]: statistics,
   [TypesIcon.HALLOFGLORY]: hallOfGlory,
   [TypesIcon.AD]: ad,
+  [TypesIcon.SPEED]: speed,
+  [TypesIcon.SCREEN]: screen,
 };
 
 export const Icon = props => {

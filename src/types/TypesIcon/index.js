@@ -160,4 +160,6 @@ export const TypesIcon = {
   STATISTICS: 'STATISTICS',
   HALLOFGLORY: 'HALLOFGLORY',
   AD: 'AD',
+  SPEED: 'SPEED',
+  SCREEN: 'SCREEN',
 };

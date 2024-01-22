@@ -124,7 +124,7 @@ export const ProfilePage = () => {
               className={`relative w-full font-normal ${
                 item?.id === active
                   ? 'border-[2px] border-solid border-[#0A84FE]'
-                  : item?.id === 100_000_000
+                  : item?.id === activeId
                     ? 'border-[2px] border-solid border-[#04B810]'
                     : 'border-[2px] border-solid border-[#000000] border-opacity-30'
               }`}
