@@ -103,7 +103,7 @@ export const FishingMenu = ({
               }}
               className="flex flex-wrap"
             >
-              {sectors?.map(item => (
+              {/* {sectors?.map(item => (
                 <Sector
                   key={item?.id}
                   sectorNumber={item?.number}
@@ -116,7 +116,7 @@ export const FishingMenu = ({
                   type={item}
                   price={item?.price}
                 />
-              ))}
+              ))} */}
             </div>
           )}
 

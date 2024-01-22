@@ -4,6 +4,10 @@ export const selectRoot = ({ eventObject }) => eventObject;
 export const eventObjectSelector = createSelector(selectRoot, eventObject => eventObject?.object);
 
 export const imagesObjectSelector = createSelector(selectRoot, eventObject => eventObject?.images);
+export const logoObjectSelector = createSelector(
+  selectRoot,
+  eventObject => eventObject?.logoImageUrl,
+);
 export const galleryObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.gallery,

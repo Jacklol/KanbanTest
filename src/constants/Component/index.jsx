@@ -671,7 +671,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579087',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2024`,
@@ -680,7 +680,7 @@ export const clubCards = [
   {
     name: 'ДЖОННИ КОЛЬТ',
     location: 'Франция, Марсель',
-    id: '7579086',
+    id: '7579088',
     type: 'Classic',
     startDate: `06:30 26 МАР 2022`,
     endDate: `06:30 26 МАР 2023`,
@@ -810,12 +810,34 @@ const options = [
 ];
 
 export const cardTypesPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 15, isDropdownIcon: false },
-  { id: 2, label: 'Статус карты', value: '10%', isDropdownIcon: false },
+  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 17, isDropdownIcon: false },
+  {
+    id: 2,
+    label: 'Статус карты',
+    value: '10%',
+
+    isDropdownIcon: false,
+  },
   { id: 3, label: 'Срок действия', value: 'Бессрочно', isDropdownIcon: false },
   { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false },
-  { id: 5, label: 'Где применяется', value: '', option: options, isDropdownIcon: true },
-  { id: 6, label: 'Соглашение', value: '', option: options, isDropdownIcon: true },
+  {
+    id: 5,
+    label: 'Где применяется',
+    value: '',
+    paddingBottom: 26,
+    paddingTop: 24,
+    option: options,
+    isDropdownIcon: true,
+  },
+  {
+    id: 6,
+    label: 'Соглашение',
+    value: '',
+    paddingBottom: 26,
+    paddingTop: 24,
+    option: options,
+    isDropdownIcon: true,
+  },
   {
     id: 7,
     label: 'Регламент использования',
