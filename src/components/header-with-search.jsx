@@ -5,7 +5,8 @@ import { Link } from 'react-router-dom';
 
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
-import { authSelector, isBiometricSelector } from '../selectors/auth';
+import { authActiveIdSelector, authSelector, isBiometricSelector } from '../selectors/auth';
+import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
@@ -21,6 +22,9 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const auth = useSelector(authSelector);
 
   const isBiometric = useSelector(isBiometricSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const logo = useSelector(logoObjectSelector);
+  const name = useSelector(nameObjectSelector);
 
   const closeSearch = () => {
     setSearchValue('');
@@ -82,7 +86,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     <header className="header">
       <nav className="header__navbar navbar">
         <div className="flex items-center">
-          <div onClick={handleClose} className="cursor-pointer">
+          <div onClick={handleClose} onKeyDown={handleClose} className="cursor-pointer">
             <Icon
               type={TypesIcon.COLORBACK}
               viewBox="0 0 11.61 19.762"
@@ -106,6 +110,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               'flex items-center border-[1px] border-solid  border-black border-opacity-30'
             } cursor-pointer`}
             onClick={handleChangeSearch}
+            onKeyDown={handleChangeSearch}
           >
             <Icon
               type={TypesIcon.BLACKSEARCH}
@@ -136,13 +141,13 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar__item navbar-item"
             >
               <a href="/notifications" className="navbar-item__link notifications">
-                <span
+                {/* <span
                   style={{
                     right: px(-15),
                   }}
                 >
                   {unreadNotificationsCount || 0}
-                </span>
+                </span> */}
 
                 <Icon
                   type={TypesIcon.HEADERBELL}
@@ -159,6 +164,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               style={{ height: px(38), width: px(40) }}
               className="flex cursor-pointer items-center justify-center"
               onClick={closeSearch}
+              onKeyDown={closeSearch}
             >
               <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
             </div>
@@ -167,12 +173,12 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar-item__link"
               to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && profile?.id ? (
+              {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {profile?.profileImage?.url ? (
+                  {(activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url) ? (
                     <img
                       alt="avatar"
                       style={{
@@ -180,14 +186,18 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                         height: px(40),
                         borderRadius: px(40),
                       }}
-                      src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                      src={`${process.env.REACT_APP_STATIC_URL}${
+                        activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url
+                      }`}
                     />
                   ) : (
                     <p
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {profile?.name?.charAt(0)?.toUpperCase()}
+                      {activeId && activeId !== 100_000_000
+                        ? name?.charAt(0)?.toUpperCase()
+                        : profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>

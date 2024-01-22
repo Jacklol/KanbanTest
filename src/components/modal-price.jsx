@@ -33,7 +33,6 @@ export const ModalPrice = ({
   selectedGroupId,
 }) => {
   const { pathname } = useLocation();
-  console.log(priceDiscountAction);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -84,7 +83,7 @@ export const ModalPrice = ({
               }}
               className="flex flex-wrap"
             >
-              {priceModalSectors?.map(item => (
+              {/* {priceModalSectors?.map(item => (
                 <Sector
                   key={item?.id}
                   sectorNumber={item?.sectorNumber}
@@ -92,7 +91,7 @@ export const ModalPrice = ({
                   type={item?.type}
                   price={item?.price}
                 />
-              ))}
+              ))} */}
             </div>
 
             <div

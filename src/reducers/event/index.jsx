@@ -18,6 +18,8 @@ export const event = createReducer({}, builder => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
     event: payload?.data,
+    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO')?.imageUrl,
+    name: payload?.data?.name,
   }));
   builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
     ...state,
@@ -26,11 +28,6 @@ export const event = createReducer({}, builder => {
   builder.addCase(getEvents.fulfilled, (state, { payload }) => ({
     ...state,
     events: payload?.data,
-  }));
-
-  builder.addCase(addActiveObjectId, (state, { payload }) => ({
-    ...state,
-    eventActiveId: payload,
   }));
 });
 
