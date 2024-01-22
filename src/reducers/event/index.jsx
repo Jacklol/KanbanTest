@@ -12,11 +12,11 @@ export const event = createReducer({}, builder => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
     event: payload?.data,
+    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO')?.imageUrl,
   }));
   builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
     ...state,
     profileEvent: payload?.data,
-    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO'),
   }));
   builder.addCase(getEvents.fulfilled, (state, { payload }) => ({
     ...state,

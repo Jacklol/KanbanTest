@@ -1,10 +1,9 @@
 import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getEvent } from '../../actions/event';
-import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -19,9 +18,7 @@ import { eventObjectSelector, logoObjectSelector } from '../../selectors/get-eve
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
   const data = useSelector(eventObjectSelector);
-  console.log('data', data);
   const logo = useSelector(logoObjectSelector);
-  console.log('log', logo);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { id } = useParams();
@@ -94,7 +91,7 @@ export const UserObjectPage = () => {
           className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
-          {event?.image ? (
+          {logo ? (
             <img
               alt="avatar"
               style={{
@@ -102,7 +99,7 @@ export const UserObjectPage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${event?.image}`}
+              src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
             />
           ) : (
             <Icon
