@@ -25,8 +25,6 @@ export const SettingProfileAddPhoto = ({withBgImage ,images, setValues}) => {
 
   const [temp, setTemp] = useState();
 
-  console.log('pass', images);
-
   const {
     isOpen: imageGalery,
     openModal: openImageGalery,

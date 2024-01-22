@@ -56,8 +56,6 @@ export const SettingProfileComponent = ({ profile }) => {
     closeModal: closeImageGalery,
   } = useModal();
 
-  console.log(profile);
-
   const { isOpen: imageDocs, openModal: openImageDocs, closeModal: closeImageDocs } = useModal();
 
   const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
@@ -110,9 +108,9 @@ export const SettingProfileComponent = ({ profile }) => {
   });
 
   const [departureImg, setDepartureImg] = useState(profile?.departure?.images);
-  const [tempDep, setTempDep] = useState([]);
+  const [tempDep, setTempDep] = useState(profile?.departure?.images);
   const [documentsImg, setDocumentsImg] = useState(profile?.documents?.images);
-  const [tempDoc, setTempDoc] = useState([]);
+  const [tempDoc, setTempDoc] = useState(profile?.documents?.images);
 
   const handleInputChange = (key, value) => {
     setCheckboxes(prevInputs => ({
@@ -186,6 +184,8 @@ export const SettingProfileComponent = ({ profile }) => {
     onSubmitProfile();
     navigate('/user-profile');
   };
+
+  console.log(documentsImg);
 
   return (
     <>
@@ -337,11 +337,11 @@ export const SettingProfileComponent = ({ profile }) => {
             /> */}
             <Slider
               images={
-                documentsImg?.length === 0
+                tempDoc?.length === 0
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : documentsImg?.map(item => ({
+                  : tempDoc?.map(item => ({
                       id: item.id,
-                      src: `${process.env.REACT_APP_STATIC_URL}${item.url}`,
+                      src: item.url ? `${process.env.REACT_APP_STATIC_URL}${item.url}` : item,
                       type: 'GALLERY',
                     }))
               }
@@ -400,11 +400,11 @@ export const SettingProfileComponent = ({ profile }) => {
           >
             <Slider
               images={
-                departureImg?.length === 0
+                tempDep?.length === 0
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : departureImg?.map(item => ({
+                  : tempDep?.map(item => ({
                       id: item.id,
-                      src: `${process.env.REACT_APP_STATIC_URL}${item.url}`,
+                      src: item.url ? `${process.env.REACT_APP_STATIC_URL}${item.url}` : item,
                       type: 'GALLERY',
                     }))
               }

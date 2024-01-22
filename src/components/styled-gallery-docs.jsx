@@ -25,7 +25,7 @@ export const StyledGalleryDocs = ({
   setSave,
   closeModal,
   setTemp,
-  temp
+  temp,
 }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
@@ -83,8 +83,8 @@ export const StyledGalleryDocs = ({
 
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
-    setUrl(prevInputs => ({ ...prevInputs, images: croppedImg }));
-
+    /* setUrl(prevInputs => ({ ...prevInputs, images: croppedImg })); */
+    setUrl([...img, croppedImg]);
     const blobToBase64 = blob => {
       const reader = new FileReader();
       reader.readAsDataURL(blob);
@@ -100,7 +100,7 @@ export const StyledGalleryDocs = ({
       setTemp([...temp, res]);
     });
 
-    setUrl([...img, croppedImg]);
+    /* setUrl([...img, croppedImg]); */
     if (setSave) setSave(false);
     handleClose();
   };
