@@ -95,7 +95,6 @@ export const StyledAvatar = ({ index, data }) => {
 
       const id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
 
-      console.log('id', id);
       if (index === 1) {
         if (id) {
           /* formDateFile.append('files', croppedImage); */
