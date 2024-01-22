@@ -81,7 +81,7 @@ export const StyledDocs = ({
 
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
-    setUrl(prevInputs => ({ ...prevInputs, images: croppedImg }));
+    setUrl(croppedImg);
 
     const blobToBase64 = blob => {
       const reader = new FileReader();
@@ -94,7 +94,7 @@ export const StyledDocs = ({
     };
 
     blobToBase64(croppedImg).then(res => {
-      setUrl(prevInputs => ({ ...prevInputs, images: croppedImg }));
+      /* setUrl(croppedImg); */
       setTemp(res);
     });
 

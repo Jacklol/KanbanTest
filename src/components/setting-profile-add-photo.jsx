@@ -25,7 +25,7 @@ export const SettingProfileAddPhoto = ({withBgImage ,images, setValues}) => {
 
   const [temp, setTemp] = useState();
 
-  console.log(temp);
+  console.log('pass', images);
 
   const {
     isOpen: imageGalery,
@@ -51,7 +51,7 @@ export const SettingProfileAddPhoto = ({withBgImage ,images, setValues}) => {
             style={{height: px(290), width: px(320) }}
           /> 
           ) : (
-          <img src={`${process.env.REACT_APP_STATIC_URL}${images[1]?.url}`}  // - will be changed
+          <img src={`${process.env.REACT_APP_STATIC_URL}${images[0]?.url}`}  // - will be changed
             style={{ height: px(290), width: px(320) }}
           />
         )

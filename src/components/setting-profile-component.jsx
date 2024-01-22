@@ -56,6 +56,8 @@ export const SettingProfileComponent = ({ profile }) => {
     closeModal: closeImageGalery,
   } = useModal();
 
+  console.log(profile);
+
   const { isOpen: imageDocs, openModal: openImageDocs, closeModal: closeImageDocs } = useModal();
 
   const [inputsPersonalInfo, setInputsPersonalInfo] = useState({
@@ -71,8 +73,10 @@ export const SettingProfileComponent = ({ profile }) => {
     issuedBy: profile?.passportDetails?.issuedBy,
     issueDate: profile?.passportDetails?.issueDate,
     divisionCode: profile?.passportDetails?.divisionCode,
-    images: profile?.passportDetails?.images,
+    // images: profile?.passportDetails?.images,
   });
+
+  const [passportImage, setPassportImage] = useState(profile?.passportDetails?.images);
 
   const [inputRecomendation, setInputRecomendation] = useState({
     recommendedId: profile?.recommends?.[0]?.id || '',
@@ -117,8 +121,6 @@ export const SettingProfileComponent = ({ profile }) => {
     }));
   };
 
-  console.log(tempDep);
-
   const onSubmitProfile = async () => {
     try {
       const formData = new FormData();
@@ -126,18 +128,17 @@ export const SettingProfileComponent = ({ profile }) => {
       formData.append('issuedBy', inputsPassport?.issuedBy);
       formData.append('divisionCode', inputsPassport?.divisionCode);
       formData.append('issueDate', inputsPassport?.issueDate);
-      formData.append('file', inputsPassport?.images);
-
+      formData.append('file', passportImage);
       const achivmentData = new FormData();
       achivmentData.append('club', inputSport?.club);
       achivmentData.append('team', inputSport?.team);
-      achivmentData.append('image', sportImage);
+      /* achivmentData.append('files', sportImage); */
 
       const departureData = new FormData();
       departureImg.forEach(item => departureData.append('files', item));
 
       const documentsData = new FormData();
-      documentsImg.forEach(item => documentsData('files', item));
+      documentsImg.forEach(item => documentsData.append('files', item));
 
       await dispatch(
         updateProfile({
@@ -172,7 +173,9 @@ export const SettingProfileComponent = ({ profile }) => {
 
       await dispatch(addAchievement(achivmentData));
       await dispatch(getProfile());
-    } catch (error) {}
+    } catch (error) {
+      console.log('error');
+    }
   };
 
   const navigateChangeEmail = () => {
@@ -296,7 +299,7 @@ export const SettingProfileComponent = ({ profile }) => {
             Копия первого разворота
           </p>
 
-          <SettingProfileAddPhoto images={inputsPassport.images} setValues={setInputsPassport} />
+          <SettingProfileAddPhoto images={passportImage} setValues={setPassportImage} />
 
           <SettingProfileTitles
             gap={px(27)}
@@ -334,15 +337,19 @@ export const SettingProfileComponent = ({ profile }) => {
             /> */}
             <Slider
               images={
-                tempDep?.length === 0
+                documentsImg?.length === 0
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempDep?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+                  : documentsImg?.map(item => ({
+                      id: item.id,
+                      src: `${process.env.REACT_APP_STATIC_URL}${item.url}`,
+                      type: 'GALLERY',
+                    }))
               }
               sliderInRegistrationCard
-              index={departureIndex}
-              setIndex={setDepartureIndex}
+              index={documentsIndex}
+              setIndex={setDocumentsIndex}
               gallery
-              openModal={openImageGalery}
+              openModal={openImageDocs}
               setStyledComponent={setStyledComponent}
               setAddSlide={setAddSlide}
             />
@@ -393,15 +400,19 @@ export const SettingProfileComponent = ({ profile }) => {
           >
             <Slider
               images={
-                tempDoc?.length === 0
+                departureImg?.length === 0
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempDoc?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
+                  : departureImg?.map(item => ({
+                      id: item.id,
+                      src: `${process.env.REACT_APP_STATIC_URL}${item.url}`,
+                      type: 'GALLERY',
+                    }))
               }
               sliderInRegistrationCard
-              index={documentsIndex}
-              setIndex={setDocumentsIndex}
+              index={departureIndex}
+              setIndex={setDepartureIndex}
               gallery
-              openModal={openImageDocs}
+              openModal={openImageGalery}
               setStyledComponent={setStyledComponent}
               setAddSlide={setAddSlide}
             />
