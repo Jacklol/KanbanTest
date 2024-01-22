@@ -3,10 +3,10 @@ import React, { useMemo, useState } from 'react';
 import { sectorModal } from '../../../../../../constants/Component/sector-modal';
 import { px } from '../../../../../../constants/Px';
 import { TypesIcon } from '../../../../../../types/TypesIcon';
+import { sortOptions } from '../../../../../constants/sort-options';
 import { Dropdown, Icon, RoundedButton } from '../../../../../shared';
 import { useUserProfile } from '../../../../hooks';
 import { Filter, Sector, SortModal } from './components';
-import { sortOptions } from './constants/sort-options';
 
 export const FishingMenu = () => {
   const {

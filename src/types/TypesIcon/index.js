@@ -164,3 +164,5 @@ export const TypesIcon = {
   EYECLOSE: 'EYECLOSE',
   FILTER: 'FILTER',
 };
+
+export default TypesIcon;

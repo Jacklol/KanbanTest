@@ -13,7 +13,6 @@ import {
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
-import DraggableModal from '@components/draggable-modal';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -23,9 +22,6 @@ import { getEvent } from '../../actions/event';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { RoundedButton } from '../../components';
-import { Icon } from '../../components/Icon';
-import { ObjectOffersModal } from '../../components/object-offers-modal';
-import { Modal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -34,7 +30,9 @@ import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-
 import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import { useObject } from './hooks';
+import { Icon, Modal } from '../shared';
+import { GetDirectionsModal } from './components/get-directions-modal';
+import { ObjectOffersModal } from './components/object-offers-modal';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -59,12 +57,6 @@ export const ObjectPage = () => {
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
-
-  const {
-    data: { locations },
-  } = useObject();
-
-  console.log('locations', locations);
 
   const handleFavourites = () => {
     if (auth) {
@@ -116,11 +108,14 @@ export const ObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
-  useEffect(() => {
-    console.log('EVENT:', event);
-  }, [event]);
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
+  const directions = [
+    { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
+    { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
+    { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
+    { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
+  ];
   const sectors = [
     { id: 1, number: '44P' },
     { id: 2, number: '54B' },
@@ -128,11 +123,9 @@ export const ObjectPage = () => {
     { id: 4, number: '79' },
     { id: 5, number: '81D' },
   ];
-  const locationDropdownList = eventType === 'FISHING' && event?.Location;
-
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
   return (
-    <>
+    <main>
       <div className="global-container">
         {!(showAdPopup || offersOpen) && (
           <Header
@@ -617,106 +610,29 @@ export const ObjectPage = () => {
             ]}
           />
         </main>
-
-        {/* <ScrollUpToTopArrow
-          scrollActive={scrollActiveBottom}
-          handleScrollToTop={handleScrollToTop}
-        />
-        <div
-          className={`bottom_overlay-buttons ${
-            scrollActive ? 'scroll-active' : 'scroll-no-active'
-          }`}
-        >
-          <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-          <MapButton onClick={handleNavigateMap} />
-        </div>
-
-        {showAdPopup && (
-          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
-            <div className='home__ad-container-overflow'>
-              <div className='home__ad home__ad--5'>
-                <div className='container'>
-                  <Link to='https://yudginstudio.by'>
-                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </DraggableModal>
-        )} */}
       </div>
-
-      {showAdPopup && (
-        <DraggableModal
-          setShowAdPopup={setShowAdPopup}
-          toggleLockClass={toggleLockClass}
-          show={showAdPopup}
-          onClose={() => {
-            setShowAdPopup(false);
-          }}
-        >
-          <div>
-            <p className="mb-[20px] border-b-[1px] border-b-[#B1B1B1] pb-[12px] pt-[5px] text-center">
-              Проложить маршрут
-            </p>
-            <div className="container">
-              <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
-                Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
-              </p>
-              <div className="mb-[5px] flex justify-center gap-[13px]">
-                <div>
-                  <img src={map1} alt="apple-maps" />
-                </div>
-                <div>
-                  <img src={map2} alt="yandex-nav" />
-                </div>
-                <div>
-                  <img src={map3} alt="yandex-maps" />
-                </div>
-                <div>
-                  <img src={map4} alt="google-maps" />
-                </div>
-              </div>
-              <div className="flex justify-center">
-                <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Apple Maps
-                </p>
-                <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Навигатор
-                </p>
-                <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Карты
-                </p>
-                <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Google Maps
-                </p>
-              </div>
-            </div>
-          </div>
-        </DraggableModal>
-      )}
-      {offersOpen && (
-        <Modal
-          isOpen={offersOpen}
-          onClose={() => {
-            setOffersOpen(false);
-          }}
-          title={`${
-            eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'
-          }`}
-        >
-          <ObjectOffersModal
-            sectors={sectors}
-            icons={icons}
-            activeLocation={activeLocation}
-            setActiveLocation={setActiveLocation}
-            activeTarifIndex={1}
-            setShowSearch={setShowSearch}
-            event={event}
-            locations={locationDropdownList}
-          />
-        </Modal>
-      )}
-    </>
+      <GetDirectionsModal
+        show={showAdPopup}
+        onClose={() => setShowAdPopup(false)}
+        title="Проложить маршрут"
+        directions={directions}
+      />
+      <ObjectOffersModal
+        show={offersOpen}
+        onClose={() => {
+          setOffersOpen(false);
+        }}
+        title={`${eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'}`}
+        eventType={eventType}
+        icons={icons}
+        activeLocation={activeLocation}
+        setActiveLocation={setActiveLocation}
+        activeTarifIndex={1}
+        setShowSearch={setShowSearch}
+        event={event}
+      />
+    </main>
   );
 };
+
+export default ObjectPage;

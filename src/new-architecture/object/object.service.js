@@ -26,6 +26,7 @@ export const getObject = async ({ objectId }) => {
 
   return {
     locations: injectedLocations,
+    selectedLocation: locations[0],
     object,
   };
 };
