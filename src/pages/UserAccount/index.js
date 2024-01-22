@@ -15,7 +15,8 @@ export const UserAccount = () => {
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
 
-  const data = activeId === 100_000_000 ? menuProfileItems : menuObjectItems;
+  const data =
+    activeId === 100_000_000 || activeId === undefined ? menuProfileItems : menuObjectItems;
 
   useEffect(() => {
     if (!profile?.id) {
