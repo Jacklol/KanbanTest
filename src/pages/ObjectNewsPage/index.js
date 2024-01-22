@@ -2,7 +2,7 @@
 import { debounce } from 'lodash';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
@@ -24,16 +24,20 @@ import {
 } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { eventActiveIdSelector } from '../../selectors/event';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
-export const ObjectNewsPage = ({ id = 31 }) => {
+export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
   const { show, handleClose } = useContext(StateContext);
   const data = useSelector(eventObjectSelector);
+  const navigate = useNavigate();
   const [croppedImage, setCroppedImage] = useState();
   const [filesSrc, setFilesSrc] = useState();
+
+  const id = useSelector(eventActiveIdSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -435,7 +439,7 @@ export const ObjectNewsPage = ({ id = 31 }) => {
           </Modal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => {}} />
+          <HeaderColorBack onClick={() => navigate('/user-object')} />
         </div>
         <div
           style={{
