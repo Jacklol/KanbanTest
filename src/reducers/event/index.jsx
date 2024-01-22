@@ -16,6 +16,7 @@ export const event = createReducer({}, builder => {
   builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
     ...state,
     profileEvent: payload?.data,
+    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO'),
   }));
   builder.addCase(getEvents.fulfilled, (state, { payload }) => ({
     ...state,

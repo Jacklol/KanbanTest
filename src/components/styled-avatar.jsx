@@ -3,6 +3,8 @@ import Cropper from 'react-easy-crop';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
+import { addAttachment, updateAttachment } from '../actions/attachment';
+import { getEvent } from '../actions/event';
 import { getProfile, profileAvatar } from '../actions/profile';
 import { styledAvatar } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
@@ -13,7 +15,7 @@ import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
 // Container
-export const StyledAvatar = ({ index }) => {
+export const StyledAvatar = ({ index, data }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -27,6 +29,7 @@ export const StyledAvatar = ({ index }) => {
   const [disabled, setDisabled] = useState(false);
   const [croppedImage, setCroppedImage] = useState();
   const [slideIndex, setslideIndex] = useState(index || 0);
+
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
 
@@ -69,6 +72,7 @@ export const StyledAvatar = ({ index }) => {
     setDisabled(true);
   };
 
+  // eslint-disable-next-line no-shadow
   const handleCropComplete = useCallback((croppedArea, croppedAreaPixels) => {
     setcroppedAreaPixels(croppedAreaPixels);
   }, []);
@@ -84,10 +88,36 @@ export const StyledAvatar = ({ index }) => {
     try {
       const formDateFile = new FormData();
 
+      // eslint-disable-next-line no-shadow
       const croppedImage = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
       setCroppedImage(croppedImage);
-      if (slideIndex === 0) {
+
+      const id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+
+      console.log('id', id);
+      if (index === 1) {
+        if (id) {
+          /* formDateFile.append('files', croppedImage); */
+          const upd = async () => {
+            await formDateFile.append('file', croppedImage);
+            await dispatch(updateAttachment({ data: formDateFile, id }));
+          };
+          await upd();
+          dispatch(getEvent({ id: data?.id }));
+          handleClose();
+        } else {
+          const add = async () => {
+            await formDateFile.append('file', croppedImage);
+            await formDateFile.append('eventId', data?.id);
+            await formDateFile.append('type', 'LOGO');
+            await dispatch(addAttachment(formDateFile));
+          };
+          await add();
+          dispatch(getEvent({ id: data?.id }));
+          handleClose();
+        }
+      } else {
         formDateFile.append('files', croppedImage);
         formDateFile.append('files', croppedImage);
         dispatch(profileAvatar(formDateFile));
@@ -101,8 +131,9 @@ export const StyledAvatar = ({ index }) => {
     } catch (error) {
       console.error(error);
     }
-
-    dispatch(getProfile());
+    if (index === 0) {
+      dispatch(getProfile());
+    }
 
     setDisabled(false);
   };
@@ -121,7 +152,7 @@ export const StyledAvatar = ({ index }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  
+
   const changeSlideIndexPlus = () => {
     if (slideIndex < 9) {
       setslideIndex(slideIndex + 1);

@@ -14,9 +14,14 @@ import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { eventSelector } from '../../selectors/event';
+import { eventObjectSelector, logoObjectSelector } from '../../selectors/get-event';
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
+  const data = useSelector(eventObjectSelector);
+  console.log('data', data);
+  const logo = useSelector(logoObjectSelector);
+  console.log('log', logo);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { id } = useParams();
@@ -79,7 +84,7 @@ export const UserObjectPage = () => {
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <div>
         <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={0} />
+          <StyledAvatar index={1} data={data} />
         </DraggableModal>
       </div>
       <main>
