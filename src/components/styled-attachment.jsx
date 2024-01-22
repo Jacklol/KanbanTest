@@ -5,7 +5,7 @@ import Cropper from 'react-easy-crop';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { addAttachment, deleteAttachment, updateAttachment } from '../actions/attachment';
+import { addAttachment, updateAttachment } from '../actions/attachment';
 import { getEvent } from '../actions/event';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
@@ -111,7 +111,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
         };
         await upd();
         dispatch(getEvent({ id: data?.id }));
-        handleClose();
       } else {
         const add = async () => {
           await formDateFile.append('file', croppedImg);
@@ -121,7 +120,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
         };
         await add();
         dispatch(getEvent({ id: data?.id }));
-        handleClose();
       }
 
       setCroppedImage(null);
@@ -204,7 +202,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
             className="flex w-full items-center justify-between"
           >
             <div>
-              {index !== 0 && (
+              {index !== 0 ? (
                 <Icon
                   type={TypesIcon.ARROWLEFT}
                   viewBox="0 0 21 14"
@@ -213,6 +211,8 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   className={`${disabled && 'opacity-30'}`}
                   onClick={disabled ? null : changeSlideIndexMinus}
                 />
+              ) : (
+                <div style={{ width: px(24) }} />
               )}
             </div>
             <div>
