@@ -2,9 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
-import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
+import {
+  authActiveIdSelector,
+  authSelector,
+  isBiometricSelector,
+  isCodeSelector,
+} from '../selectors/auth';
+import { eventObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
@@ -15,16 +22,19 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
-  console.log(unreadNotificationsCount);
 
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const data = useSelector(eventObjectSelector);
+
+  console.log(data, 'data');
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -43,6 +53,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    if (activeId) {
+      dispatch(getEvent({ id: activeId }));
+    }
+  }, [activeId]);
 
   useEffect(() => {
     if (profile?.id) {
