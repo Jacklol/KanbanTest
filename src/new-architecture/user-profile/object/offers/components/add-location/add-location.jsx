@@ -30,14 +30,16 @@ const LocationButton = ({ item, onClick }) => (
   </button>
 );
 
-export const AddLocation = ({ openFishingMenu, setActiveIndex, closeLocation, setModalType }) => {
+export const AddLocation = ({ onClose }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
+
   const [locationTitle, setLocationTitle] = useState('');
   const dispatch = useDispatch();
   const {
-    data: { locations },
+    data: { locations, object },
     updateFunction: updateUserProfile,
+    setData: setUserProfile,
   } = useUserProfile();
 
   const changeLocationTitle = e => {
@@ -47,7 +49,9 @@ export const AddLocation = ({ openFishingMenu, setActiveIndex, closeLocation, se
   const handleKeyPress = e => {
     if (e.key === 'Enter') {
       const create = async () => {
-        const creation = await dispatch(createLocation({ name: locationTitle, eventId: 17 }));
+        const creation = await dispatch(
+          createLocation({ name: locationTitle, eventId: object?.id }),
+        );
         console.log('creation', creation);
         await updateUserProfile();
       };
@@ -60,11 +64,9 @@ export const AddLocation = ({ openFishingMenu, setActiveIndex, closeLocation, se
     if (!auth) navigate('/login');
   }, []);
 
-  const handleButtonClick = (index, modalType) => {
-    openFishingMenu();
-    closeLocation();
-    setActiveIndex(index);
-    setModalType(modalType);
+  const handleButtonClick = item => {
+    setUserProfile({ selectedLocation: item });
+    if (onClose) onClose();
   };
 
   return (
@@ -105,25 +107,9 @@ export const AddLocation = ({ openFishingMenu, setActiveIndex, closeLocation, se
             onKeyDown={e => handleKeyPress(e)}
           />
         </div>
-        {locations?.map((item, index) => (
-          <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(index, 1)} />
+        {locations?.map(item => (
+          <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
         ))}
-        <LocationButton
-          item={{ id: 'common', name: 'Общая территория' }}
-          onClick={() => {
-            openFishingMenu();
-            closeLocation();
-            setModalType(2);
-          }}
-        />
-        <LocationButton
-          item={{ id: 'services', name: 'Типо услуги' }}
-          onClick={() => {
-            openFishingMenu();
-            closeLocation();
-            setModalType(3);
-          }}
-        />
       </div>
     </div>
   );

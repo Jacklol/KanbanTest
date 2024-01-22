@@ -6,25 +6,15 @@ import { useNavigate } from 'react-router-dom';
 import { TypesIcon } from '../../../../types/TypesIcon'; // TODO: To new arch
 import { Icon, Modal, RoundedButton } from '../../../shared';
 import { px } from '../../../utils';
-import { useUserProfile } from '../../hooks';
-import { Access, AddLocation } from './components';
+import { Access, AddLocation, FishingMenu } from './components';
 
 export const OffersPage = () => {
-  const {
-    data: { locations },
-    setData: setUserProfile,
-  } = useUserProfile();
   const navigate = useNavigate();
   const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [showChoiceModal, setShowChoiceModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
-  const [modalType, setModalType] = useState(1);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  console.log('showAddLocaionModal', showAddLocaionModal);
-
-  console.log('locations', locations);
 
   return (
     <>
@@ -179,12 +169,7 @@ export const OffersPage = () => {
           style={{ top: px(346), left: px(169), zIndex: 6 }}
         >
           <Icon
-            onClick={() => {
-              // временно
-              // TODO: open access
-              // openAccess();
-              setShowAccessMenuModal(true);
-            }}
+            onClick={() => setShowAccessMenuModal(true)}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
             width={px(24.703)}
@@ -210,49 +195,16 @@ export const OffersPage = () => {
 
       <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
         <AddLocation
-          openFishingMenu={() => setShowFishingMenuModal(true)}
-          setActiveIndex={setActiveIndex}
-          closeLocation={() => setShowAddLocationModal(false)}
-          setModalType={setModalType}
+          onClose={() => {
+            setShowFishingMenuModal(true);
+            setShowAddLocationModal(false);
+          }}
         />
       </Modal>
 
-      {/* <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
-        <FishingMenu
-          id={locations && locations[activeIndex]?.id}
-          objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
-          index={activeIndex}
-          selectedObjectFiltersService={selectedObjectFiltersService}
-          setSelectedObjectFiltersService={setSelectedObjectFiltersService}
-          selectedObjectFiltersRest={selectedObjectFiltersRest}
-          setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-          selectedOptionsObjectFilters={selectedOptionsObjectFilters}
-          setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
-          modalType={modalType}
-          setLocationsNameId={setLocationsNameId}
-          setImgUrl={setImgUrl}
-          setSchemaUrl={setSchemaUrl}
-          schemaUrl={schemaUrl}
-          formData={formData}
-          imgUrl={imgUrl}
-          saveDescription={saveDescription}
-          setSaveDescription={setSaveDescription}
-          setActiveIndex={setActiveIndex}
-          date={dataPickerFilters}
-          setDate={setDataPickerFilters}
-          similarSector={similarSector}
-          showFilters={showFilters}
-          setShowFilters={setShowFilters}
-          setShowSort={setShowSort}
-          sectors={locations && locations[activeIndex]?.sections}
-          handleComponentClick={handleComponentClick}
-          setCurrentSector={setCurrentSector}
-          imgArr={imgArr}
-          tempImgArr={tempImgArr}
-          schemaArr={schemaArr}
-          tempSchemaArr={tempSchemaArr}
-        />
-      </Modal> */}
+      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+        <FishingMenu />
+      </Modal>
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
         <Access

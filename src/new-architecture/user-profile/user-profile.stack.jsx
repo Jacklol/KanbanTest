@@ -2,12 +2,12 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-import { getLocations } from '../../api/location';
-import { authSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authSelector } from '../../selectors/auth';
 import { UserProfileProvider } from './context';
 import { useUserProfile } from './hooks';
 import { OffersPage } from './object/offers';
 import { UserProfilePage } from './user-profile.page';
+import { getUserProfile } from './user-profile.service';
 
 const ROUTES = [
   {
@@ -22,29 +22,28 @@ const ROUTES = [
   },
 ];
 
-const getData = async () => {
-  const [locations] = await Promise.all([getLocations({ id: 17 }).then(({ data }) => data)]); // TODO: current object
-
-  return {
-    locations,
-  };
-};
-
 const Stack = () => {
   const auth = useSelector(authSelector);
+  const activeId = useSelector(authActiveIdSelector);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
-  const { setData: setUserProfile, setUpdateFunction: setUpdateUserProfileFunction } =
-    useUserProfile();
 
-  const update = () => getData().then(setUserProfile);
+  const {
+    data: userProfileData,
+    setData: setUserProfile,
+    setUpdateFunction: setUpdateUserProfileFunction,
+  } = useUserProfile();
+
+  const getData = () => getUserProfile({ objectId: activeId }).then(setUserProfile);
 
   useEffect(() => {
     if (onStack) {
-      setUpdateUserProfileFunction(update);
-      update();
+      setUpdateUserProfileFunction(() => getData);
+      getData();
     }
   }, [onStack]);
+
+  console.log('USER PROFILE STACK STATE:', userProfileData);
 
   return (
     <Routes>

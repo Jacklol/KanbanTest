@@ -1,55 +1,29 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useMemo, useState } from 'react';
 
-import { getEvent } from '../../../../../../actions/event';
-import { DropdownList } from '../../../../../../components/dropdown-list';
-import { Filter } from '../../../../../../components/filter';
-import { RoundedButton } from '../../../../../../components/rounded-button';
-import { Sector } from '../../../../../../components/sector';
 import { sectorModal } from '../../../../../../constants/Component/sector-modal';
+import { px } from '../../../../../../constants/Px';
 import { TypesIcon } from '../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../shared';
-import { px } from '../../../../../utils';
+import { Dropdown, Icon, RoundedButton } from '../../../../../shared';
+import { useUserProfile } from '../../../../hooks';
+import { Filter, Sector, SortModal } from './components';
+import { sortOptions } from './constants/sort-options';
 
-export const FishingMenu = ({
-  id,
-  objectDropdownList,
-  index,
-  modalType,
-  selectedOptionsObjectFilters,
-  setSelectedOptionsObjectFilters,
-  selectedObjectFiltersRest,
-  setSelectedObjectFiltersRest,
-  selectedObjectFiltersService,
-  setSelectedObjectFiltersService,
-  date,
-  setDate,
-  formData,
-  setSchemaUrl,
-  setImgUrl,
-  setLocationsNameId,
-  imgUrl,
-  schemaUrl,
-  saveDescription,
-  setSaveDescription,
-  setActiveIndex,
-  similarSector,
-  setShowSort,
-  handleComponentClick,
-  sectors,
-  setCurrentSector,
-  imgArr,
-  tempImgArr,
-  schemaArr,
-  tempSchemaArr,
-}) => {
-  const dispatch = useDispatch();
-
+export const FishingMenu = () => {
+  const {
+    data: { locations, selectedLocation },
+    setData: setUserProfile,
+  } = useUserProfile();
   const [showFilters, setShowFilters] = useState(false);
+  const [currentSector, setCurrentSector] = useState();
+  const [showSortModal, setShowSortModal] = useState(false);
+  const [sortOption, setSortOption] = useState(sortOptions[0]);
 
-  useEffect(() => {
-    dispatch(getEvent({ id: 12 }));
-  }, []);
+  const { sections: sectors, type: locationCategory } = selectedLocation;
+
+  const sortedSectors = useMemo(
+    () => sectors?.sort(sortOption?.cb),
+    [sortOption, selectedLocation],
+  );
 
   return (
     <div className=" relative h-full w-full overflow-y-auto">
@@ -66,12 +40,16 @@ export const FishingMenu = ({
             paddingBottom: px(12),
           }}
         >
-          {modalType === 1 ? 'Рыбалка' : modalType === 2 ? 'Отдых' : 'Услуги'}
+          {locationCategory === 'FISHING'
+            ? 'Рыбалка'
+            : locationCategory === 'REST'
+              ? 'Отдых'
+              : 'Услуги'}
         </p>
         <div
           style={{
-            paddingRight: px(11),
-            paddingLeft: px(12),
+            paddingRight: px(15),
+            paddingLeft: px(15),
             paddingBottom: px(80),
             width: '100%',
           }}
@@ -81,10 +59,13 @@ export const FishingMenu = ({
               width: px(290),
             }}
           >
-            <DropdownList
-              setActiveIndex={setActiveIndex}
-              index={index}
-              objectDropdownList={objectDropdownList}
+            <Dropdown
+              items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+              // eslint-disable-next-line unicorn/consistent-destructuring
+              value={selectedLocation?.id}
+              onChange={id =>
+                setUserProfile({ selectedLocation: locations?.find(i => i?.id === id) })
+              }
             />
           </div>
           {!showFilters && (
@@ -96,50 +77,20 @@ export const FishingMenu = ({
               }}
               className="flex flex-wrap"
             >
-              {sectors?.map(item => (
+              {sortedSectors?.map(item => (
                 <Sector
                   key={item?.id}
-                  sectorNumber={item?.number}
-                  discount={item?.discount}
+                  sector={item}
                   onClick={() => {
-                    handleComponentClick(item?.id);
-                    setShowFilters(true);
                     setCurrentSector(item);
+                    setShowFilters(true);
                   }}
-                  type={item}
-                  price={item?.price}
                 />
               ))}
             </div>
           )}
 
-          {showFilters && (
-            <Filter
-              id={id}
-              setSelectedObjectFiltersService={setSelectedObjectFiltersService}
-              selectedObjectFiltersService={selectedObjectFiltersService}
-              selectedObjectFiltersRest={selectedObjectFiltersRest}
-              setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
-              selectedOptionsObjectFilters={selectedOptionsObjectFilters}
-              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
-              modalType={modalType}
-              date={date}
-              setDate={setDate}
-              setImgUrl={setImgUrl}
-              imgUrl={imgUrl}
-              setSchemaUrl={setSchemaUrl}
-              schemaUrl={schemaUrl}
-              formData={formData}
-              saveDescription={saveDescription}
-              setSaveDescription={setSaveDescription}
-              similarSector={similarSector}
-              imgArr={imgArr}
-              tempImgArr={tempImgArr}
-              schemaArr={schemaArr}
-              tempSchemaArr={tempSchemaArr}
-              setShowFilters={setShowFilters}
-            />
-          )}
+          {showFilters && <Filter sector={currentSector} />}
         </div>
       </div>
       {!showFilters && (
@@ -154,10 +105,6 @@ export const FishingMenu = ({
             bgShadow
             onClick={() => {
               setShowFilters(true);
-              setLocationsNameId({
-                id: objectDropdownList[0].id,
-                title: objectDropdownList[0].title,
-              });
             }}
           >
             <Icon
@@ -171,9 +118,7 @@ export const FishingMenu = ({
           {sectorModal.length > 0 && (
             <RoundedButton bgShadow>
               <Icon
-                onClick={() => {
-                  setShowSort(true);
-                }}
+                onClick={() => setShowSortModal(true)}
                 type={TypesIcon.FILTER}
                 viewBox="0 0 25 24"
                 width={px(25)}
@@ -183,6 +128,16 @@ export const FishingMenu = ({
           )}
         </div>
       )}
+
+      <SortModal
+        show={showSortModal}
+        onClose={() => setShowSortModal(false)}
+        options={sortOptions}
+        onChange={option => {
+          setSortOption(option);
+          setShowSortModal(false);
+        }}
+      />
     </div>
   );
 };
