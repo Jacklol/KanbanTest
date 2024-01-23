@@ -6,18 +6,13 @@ import { Button } from './button';
 import { Modal } from './portals';
 import { SettingProfileInfo } from './setting-profile-info';
 
-export const SearchCard = ({ show, setShow, title, buttonTitle }) => {
+export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
   const [inputRecomendation, setInputRecomendation] = useState({
     recommendedId: '',
     recommendedId2: '',
   });
   return (
-    <Modal
-      show={show}
-      onClose={() => {
-        setShow(false);
-      }}
-    >
+    <Modal isOpen={isOpen} onClose={onClose}>
       {title && (
         <p
           style={{
