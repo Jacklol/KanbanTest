@@ -1,23 +1,18 @@
 import React, { useState } from 'react';
-import { px } from '../constants/Px';
-import Button from './button';
-import DraggableModal from './draggable-modal';
-import SettingProfileInfo from './setting-profile-info';
+
 import { sortPlaceholder } from '../constants/Component';
+import { px } from '../constants/Px';
+import { Button } from './button';
+import { Modal } from './portals';
+import { SettingProfileInfo } from './setting-profile-info';
 
-export const SearchCard = ({
-  show,
-  setShow,
-
-  title,
-  buttonTitle,
-}) => {
+export const SearchCard = ({ show, setShow, title, buttonTitle }) => {
   const [inputRecomendation, setInputRecomendation] = useState({
-    recommendedId:  '',
-    recommendedId2:  '',
+    recommendedId: '',
+    recommendedId2: '',
   });
   return (
-    <DraggableModal
+    <Modal
       show={show}
       onClose={() => {
         setShow(false);
@@ -31,12 +26,12 @@ export const SearchCard = ({
             marginTop: px(2),
             marginBottom: px(12),
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           {title}
         </p>
       )}
-      <hr className='opacity-30 text-[black]' />
+      <hr className="text-[black] opacity-30" />
       <div
         style={{
           padding: `${px(80)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -46,7 +41,7 @@ export const SearchCard = ({
           style={{
             gap: px(10),
           }}
-          className='flex flex-col '
+          className="flex flex-col "
         >
           <SettingProfileInfo
             isSettingsProfilePage
@@ -63,14 +58,14 @@ export const SearchCard = ({
             lineHeight: px(20),
             paddingTop: px(10),
           }}
-          className='font-normal '
+          className="font-normal "
         >
           Поиск Клубной карты по номеру телефона или ID кабинета владельца
         </p>
 
         {buttonTitle && (
           <Button
-            className='border-solid border-[#dddddd] border-[1px] w-full'
+            className="w-full border-[1px] border-solid border-[#dddddd]"
             marginTop={43}
             height={60}
             borderRadius={0}
@@ -82,7 +77,7 @@ export const SearchCard = ({
           </Button>
         )}
       </div>
-    </DraggableModal>
+    </Modal>
   );
 };
 
