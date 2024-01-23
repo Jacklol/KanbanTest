@@ -38,7 +38,7 @@ export const userObjectData = id => [
     width: 26.004,
     height: 25.951,
     viewBox: '0 0 26.004 25.951',
-    link: 'user-object',
+    link: 'object-news',
     bottom: px(22.3),
   },
   {

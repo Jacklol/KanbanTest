@@ -1,7 +1,7 @@
 import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { getEvent } from '../../actions/event';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
@@ -12,6 +12,7 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 import { eventObjectSelector, logoObjectSelector } from '../../selectors/get-event';
 
@@ -21,7 +22,7 @@ export const UserObjectPage = () => {
   const logo = useSelector(logoObjectSelector);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { id } = useParams();
+  const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
   const event = useSelector(eventSelector);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
@@ -36,13 +37,9 @@ export const UserObjectPage = () => {
   };
 
   const navigeRoute = link => {
-    if (link === 'user-object' || link === 'object-description' || link === 'card-types') {
-      navigate(`/${link}/${id}`);
-    } else {
-      navigate(`/${link}`, {
-        state: { prevPath: pathname },
-      });
-    }
+    navigate(`/${link}`, {
+      state: { prevPath: pathname },
+    });
   };
 
   const zeroId = addLeadingZeros(id);

@@ -23,6 +23,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
+
   const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
 
