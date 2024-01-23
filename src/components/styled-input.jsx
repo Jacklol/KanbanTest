@@ -153,7 +153,7 @@ export const StyledInput = ({
       ) : (
         <input
           maxLength={maxLength}
-          value={number ? value?.replace(/[^0-9]/g, '') : value}
+          value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
