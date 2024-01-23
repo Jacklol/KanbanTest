@@ -169,7 +169,7 @@ export const ObjectNewsPage = () => {
     setShowPicker(true);
   };
 
-  const updatedNameAndDescription = () => {
+  /*   const updatedNameAndDescription = () => {
     setInputsData(inputData => {
       dispatch(
         addNews({
@@ -184,12 +184,12 @@ export const ObjectNewsPage = () => {
       );
       return inputData;
     });
-  };
+  }; */
 
-  const updateNameAndDescription = useCallback(
+  /*   const updateNameAndDescription = useCallback(
     debounce(() => updatedNameAndDescription(), 2000),
     [],
-  );
+  ); */
 
   const del = async () => {
     await dispatch(deleteNews({ id: news[index]?.id }));
@@ -293,15 +293,17 @@ export const ObjectNewsPage = () => {
       /* parseISO8601WithTimezone(data?.startsAt.slice(16, 21)) */
       setTime({
         hour: imgArray[index]?.startsAt
-          ? imgArray[index]?.startsAt.slice(11, 16)
+          ? new Date(imgArray[index]?.startsAt).toString().slice(16, 21)
           : `${hour}:00` || '1',
       });
       setEndTime({
-        hour: imgArray[index]?.endsAt ? imgArray[index]?.endsAt.slice(11, 16) : `${hour}:00` || '1',
+        hour: imgArray[index]?.endsAt
+          ? new Date(imgArray[index]?.endsAt).toString().slice(16, 21)
+          : `${hour}:00` || '1',
       });
       setStartDate({
         day: imgArray[index]?.startsAt
-          ? imgArray[index]?.startsAt.slice(8, 10)
+          ? new Date(imgArray[index]?.startsAt).toString().slice(8, 10)
           : `${currentDay}` || '1',
         month: imgArray[index]?.startsAt
           ? getMonth(imgArray[index]?.startsAt.slice(5, 7))
@@ -312,7 +314,7 @@ export const ObjectNewsPage = () => {
       });
       setEndDate({
         day: imgArray[index]?.endsAt
-          ? imgArray[index]?.endsAt.slice(8, 10)
+          ? new Date(imgArray[index]?.endsAt).toString().slice(8, 10)
           : `${currentDay}` || '1',
         month: imgArray[index]?.endsAt
           ? getMonth(imgArray[index]?.endsAt.slice(5, 7))
@@ -324,7 +326,7 @@ export const ObjectNewsPage = () => {
     }
   }, [index, imgArray]);
 
-  console.log('active id: ', id);
+  console.log('time: ', croppedImage);
 
   /* const hadleSave = async (imageId, croppedImg) => {
     if (croppedImg) {
@@ -349,8 +351,8 @@ export const ObjectNewsPage = () => {
       else return !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
   };
 
-  const hadleSave = async (imageId, croppedImg) => {
-    if (croppedImg) {
+  const hadleSave = async () => {
+    if (croppedImage) {
       const formDateFile = new FormData();
       formDateFile.append('files', croppedImage);
       formDateFile.append('title', inputsData?.title);
@@ -360,7 +362,9 @@ export const ObjectNewsPage = () => {
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
       formDateFile.append('eventId', id);
       /* formDateFile.append('type', type); */
-      dispatch(addNews(formDateFile));
+      await dispatch(addNews(formDateFile));
+      setCroppedImage();
+      setFilesSrc();
       // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
       handleClose();
     } else {
@@ -374,6 +378,7 @@ export const ObjectNewsPage = () => {
       await dispatch(updateNews({ id: news[index]?.id, data: formDateFile }));
       handleClose();
     }
+    await dispatch(getEvent({ id }));
   };
 
   /* useEffect(() => {
@@ -521,7 +526,7 @@ export const ObjectNewsPage = () => {
             setInputsData={setInputsData}
             inputsData={inputsData}
             data={objectNewsPage}
-            update={updateNameAndDescription}
+            /* update={updateNameAndDescription} */
           />
         </div>
         <div
