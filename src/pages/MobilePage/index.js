@@ -1,14 +1,17 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
 import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const activeId = useSelector(authActiveIdSelector);
 
   const navigeRoute = link => {
     navigate(`/${link}`);
@@ -19,7 +22,11 @@ export const MobilePage = () => {
   }, [pathname]);
 
   return (
-    <Main title="Мобильная версия" light>
+    <Main
+      title="Мобильная версия"
+      light
+      navigatePatch={`${activeId ? 'user-object' : 'user-profile'}`}
+    >
       <div
         style={{
           paddingTop: `${px(22)}`,
