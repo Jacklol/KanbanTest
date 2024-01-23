@@ -1,18 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
+import { getCards } from '../../actions/card';
 import { FooterSlider, HeaderColorBack, RoundedButton, SearchCard } from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
 import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
-  const [show, setShow] = useState(true);
+  const dispatch = useDispatch();
+  const activeId = useSelector(authActiveIdSelector);
+  const cards = useSelector(authActiveIdSelector);
+  const [show, setShow] = useState(false);
+
   const navigate = useNavigate();
 
   const handleNavigate = path => {
@@ -26,6 +33,12 @@ export const CardsTypesPage = () => {
   const onOpen = () => {
     setShow(true);
   };
+
+  useEffect(() => {
+    if (activeId) {
+      dispatch(getCards({ objectId: activeId }));
+    }
+  }, [activeId]);
 
   return (
     <div className="global-container">
@@ -163,7 +176,7 @@ export const CardsTypesPage = () => {
 
               <RoundedButton bgShadow>
                 <Icon
-                  onClick={() => {}}
+                  onClick={() => navigate(`/club-cards`)}
                   type={TypesIcon.LIST}
                   viewBox="0 0 23.113 16.403"
                   width={px(23.113)}
