@@ -2,7 +2,6 @@ import React, { useCallback, useContext, useEffect, useRef, useState } from 'rea
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
-import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -10,7 +9,16 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) => {
+export const StyledShema = ({
+  news,
+  images,
+  setCroppedImage,
+  setTempImg,
+  filesSrc,
+  setIndex,
+  setFilesSrc,
+  setInputsData,
+}) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -68,9 +76,27 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
 
   const handleSave = async event_ => {
     event_.preventDefault();
+    setIndex(null);
 
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
     setCroppedImage(croppedImg);
+
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (croppedImg)
+      blobToBase64(croppedImg)
+        .then(res => {
+          setTempImg(res);
+        })
+        .then(rez => setIndex(images?.length))
+        .then(r => setInputsData({ title: '' }));
     handleClose();
   };
 
@@ -123,7 +149,7 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
                 dragControls.start(event_);
               }}
             >
-              {styledAttachment?.[index]?.title}
+              {news ? 'Новости' : 'Карты. Схемы'}
             </p>
           </div>
           <div
@@ -131,34 +157,33 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
               width: `${numberPx(320)}px`,
               height: `${numberPx(304)}px`,
             }}
-            className="relative overflow-y-scroll bg-[#0A84FE4D]  "
-            key={index}
+            className="relative overflow-y-scroll bg-[#0A84FE4D]"
           >
-            {filesSrc ? (
+            {!filesSrc ? (
               <div
                 style={{
-                  width: px(styledAttachment?.[index]?.cropWidth),
-                  height: px(styledAttachment?.[index]?.cropHeight),
-                  borderRadius: px(styledAttachment?.[index]?.borderRadius),
+                  width: news ? px(320) : px(141),
+                  height: news ? px(304) : px(216),
+                  borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
               >
-                {/* <img
-                  src={eventObject[index]?.src}
+                {/* {<img
+                  src={schema[index]?.src}
                   alt="cropp"
                   style={{
-                    width: px(styledAttachment?.[index]?.cropWidth),
-                    height: px(styledAttachment?.[index]?.cropHeight),
-                    borderRadius: px(styledAttachment?.[index]?.borderRadius),
+                    width: px(141),
+                    height: px(216),
+                    borderRadius: px(0),
                   }}
-                /> */}
+                />} */}
               </div>
             ) : (
               <div
                 style={{
-                  width: px(styledAttachment?.[index]?.cropWidth),
-                  height: px(styledAttachment?.[index]?.cropHeight),
-                  borderRadius: px(styledAttachment?.[index]?.borderRadius),
+                  width: news ? px(320) : px(141),
+                  height: news ? px(304) : px(216),
+                  borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
               >
@@ -167,7 +192,6 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
             )}
 
             <Cropper
-              key={index}
               imageRef={cropRef}
               image={filesSrc?.url}
               crop={crop}
@@ -181,33 +205,40 @@ export const StyledShema = ({ index, setCroppedImage, filesSrc, setFilesSrc }) =
                   boxShadow: 'none',
                   background: '#ffffff80',
                   border: 'none',
-                  borderRadius: numberPx(styledAttachment?.[index]?.borderRadius),
+                  borderRadius: numberPx(0),
                 },
               }}
               restrictPosition={false}
               cropSize={{
-                width: numberPx(styledAttachment?.[index]?.cropWidth),
-                height: numberPx(styledAttachment?.[index]?.cropHeight),
+                width: news ? numberPx(320) : numberPx(141),
+                height: news ? numberPx(290) : numberPx(216),
               }}
               showGrid={false}
             />
           </div>
         </div>
-        <div
-          style={{
-            gap: px(10),
-            paddingTop: px(10),
-          }}
-          className="flex items-center justify-center"
-        >
-          <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
-            <Icon
-              type={TypesIcon.CONFIRM}
-              viewBox="0 0 19.59 24.806"
-              width={px(19.59)}
-              height={px(50)}
-            />
-          </RoundedButton>
+            <div
+              style={{
+                gap: px(10),
+                paddingTop: px(10),
+              }}
+              className="flex items-center justify-center"
+            >
+              <RoundedButton
+                onClick={(e) => {
+                  handleSave(e);
+                  /* setIndex(); */
+                }}
+                bgShadow
+                disabled={!filesSrc}
+              >
+                <Icon
+                  type={TypesIcon.CONFIRM}
+                  viewBox="0 0 19.59 24.806"
+                  width={px(19.59)}
+                  height={px(50)}
+                />
+              </RoundedButton>
 
           <RoundedButton onClick={() => handleNavigate()} bgShadow>
             <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />

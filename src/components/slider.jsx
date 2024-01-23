@@ -105,6 +105,7 @@ export const Slider = ({
       className={`home_page-hero   ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
+      initialSlide={index}
       ref={sliderReference}
       onRealIndexChange={element => {
         setActiveIndex(element.activeIndex);

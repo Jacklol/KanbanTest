@@ -101,14 +101,12 @@ export const formatTime = value => {
 };
 
 export const getPeriod = (id, time, endTime, startDate, endDate) => {
-  if (id === 1 || id === 3) {
-    const period =
-      id === 1 || id === 3
-        ? formatTime(id === 1 ? time?.hour : endTime?.hour)
-        : formatDate(id === 2 ? startDate : endDate);
+  const period =
+    id === 1 || id === 3
+      ? formatTime(id === 1 ? time?.hour : endTime?.hour)
+      : formatDate(id === 2 ? startDate : endDate);
 
-    return `${period}`;
-  }
+  return `${period}`;
 };
 
 export const getMonth = date => {

@@ -471,7 +471,7 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id/:index`}
+        path={`${routes.objectNews}`}
         element={
           <RootRouter>
             <ObjectNewsPage />

@@ -1,20 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import { px } from '../constants/Px';
-import { ObjectDescriptionTitles } from './object-description-titles';
-import { Slider } from './slider';
-import { useSelector } from 'react-redux';
 import { schemaObjectSelector } from '../selectors/get-event';
-import SingleSlider from './single-slider';
+import { ObjectDescriptionTitles } from './object-description-titles';
+import { SingleSlider } from './single-slider';
 
-export const MapsObjectDescription = ({
-  schemaIndex,
-  setSchemaIndex,
-  styledComponent,
-  setStyledComponent,
-  setAddSlide,
-}) => {
+export const MapsObjectDescription = () => {
   const schema = useSelector(schemaObjectSelector);
+  /* const [index, setIndex] = useState(0); */
 
   return (
     <>
@@ -32,25 +26,10 @@ export const MapsObjectDescription = ({
           marginBottom: px(40),
         }}
       >
-        <Slider
-          images={schema}
-          sliderInRegistrationCard
-          index={schemaIndex}
-          setIndex={setSchemaIndex}
-          setStyledComponent={setStyledComponent}
-          setAddSlide={setAddSlide}
-        />
-        {/* <SingleSlider
-          images={[
-            { id: 1, src: '', type: 'blueBg' },
-            { id: 2, src: '', type: 'blueBg' },
-            { id: 3, src: '', type: 'blueBg' },
-            { id: 4, src: '', type: 'blueBg' },
-          ]}
-        /> */}
+        <SingleSlider images={schema} />
       </div>
     </>
   );
-}
+};
 
 export default MapsObjectDescription;

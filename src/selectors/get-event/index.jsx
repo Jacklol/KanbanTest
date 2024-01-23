@@ -16,3 +16,4 @@ export const emptyIndexObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.emptyIndex,
 );
+export const newsObjectSelector = createSelector(selectRoot, eventObject => eventObject?.news);
