@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { UserProfileStack } from '../new-architecture/user-profile';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
@@ -71,13 +72,20 @@ import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
-import { UserProfile } from './UserProfile';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (
   <StateProvider>
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route
+        path="/old-offers"
+        element={
+          <RootRouter>
+            <OfferMenuPage />
+          </RootRouter>
+        }
+      />
       <Route
         path={routes.profile}
         element={
@@ -111,14 +119,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.userProfile}
-        element={
-          <RootRouter>
-            <UserProfile />
-          </RootRouter>
-        }
-      />
+      {/* <Route
+          path={routes.userProfile}
+          element={
+            <RootRouter>
+              <UserProfile />
+            </RootRouter>
+          }
+        /> */}
       <Route
         path={routes.userObject}
         element={
@@ -487,14 +495,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={`${routes.offerMenu}/:id`}
         element={
           <RootRouter>
             <OfferMenuPage />
           </RootRouter>
         }
-      />
+      /> */}
 
       <Route
         path={routes.sector}
@@ -528,5 +536,6 @@ export const Router = () => (
       <Route path={routes.privacy} element={<PrivacyPage />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
+    <UserProfileStack />
   </StateProvider>
 );

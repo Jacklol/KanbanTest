@@ -88,7 +88,6 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
         };
         await upd();
         dispatch(getEvent({ id: data?.id }));
-        handleClose();
       } else {
         const add = async () => {
           await formDateFile.append('file', croppedImg);
@@ -98,7 +97,6 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
         };
         await add();
         dispatch(getEvent({ id: data?.id }));
-        handleClose();
       }
 
       setCroppedImage(null);

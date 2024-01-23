@@ -1,0 +1,77 @@
+import React, { useEffect, useState } from 'react';
+
+import { TypesIcon } from '../../../types/TypesIcon';
+import { px } from '../../utils';
+import { Icon } from '../icon';
+
+export const Dropdown = ({ items, value, onChange }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState(items?.find(i => i?.value === value));
+
+  useEffect(() => {
+    console.log('SELECTED:', selected);
+    if (onChange) onChange(selected?.value);
+    setIsOpen(false);
+  }, [selected]);
+
+  return (
+    <div
+      style={{
+        paddingTop: px(19),
+      }}
+    >
+      <div
+        className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-hidden
+        style={{
+          height: isOpen ? px(70) : px(60),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+      >
+        <p
+          className="font-normal"
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+          }}
+        >
+          {selected?.label}
+        </p>
+        {!isOpen && (
+          <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+        )}
+      </div>
+
+      {isOpen &&
+        items
+          ?.filter(i => i?.label !== selected?.label)
+          ?.map(item => (
+            <div
+              key={item?.label}
+              aria-hidden
+              className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
+              onClick={() => setSelected(item)}
+              style={{
+                height: px(70),
+                paddingLeft: px(18),
+                paddingRight: px(18),
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="font-normal"
+              >
+                {item?.label}
+              </p>
+            </div>
+          ))}
+    </div>
+  );
+};
+
+export default Dropdown;

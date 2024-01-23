@@ -9,16 +9,7 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledShema = ({
-  news,
-  images,
-  setCroppedImage,
-  setTempImg,
-  filesSrc,
-  setIndex,
-  setFilesSrc,
-  setInputsData,
-}) => {
+export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -149,7 +140,7 @@ export const StyledShema = ({
                 dragControls.start(event_);
               }}
             >
-              {news ? 'Новости' : 'Карты. Схемы'}
+              Карты. Схемы
             </p>
           </div>
           <div
@@ -162,8 +153,8 @@ export const StyledShema = ({
             {!filesSrc ? (
               <div
                 style={{
-                  width: news ? px(320) : px(141),
-                  height: news ? px(304) : px(216),
+                  width: px(141),
+                  height: px(216),
                   borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
@@ -181,8 +172,8 @@ export const StyledShema = ({
             ) : (
               <div
                 style={{
-                  width: news ? px(320) : px(141),
-                  height: news ? px(304) : px(216),
+                  width: px(141),
+                  height: px(216),
                   borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
@@ -210,8 +201,8 @@ export const StyledShema = ({
               }}
               restrictPosition={false}
               cropSize={{
-                width: news ? numberPx(320) : numberPx(141),
-                height: news ? numberPx(290) : numberPx(216),
+                width: numberPx(141),
+                height: numberPx(216),
               }}
               showGrid={false}
             />

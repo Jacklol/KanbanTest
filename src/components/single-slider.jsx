@@ -57,12 +57,7 @@ export const SingleSlider = ({
       className="home_page-hero"
       ref={sliderReference}
       onRealIndexChange={element => {
-        /* element.initialSlide={ind}
-        console.log('init', element.initialSlide); */
-        /* element.activeIndex = ind;
-        console.log(element.activeIndex); */
         if (setIndex) setIndex(element.activeIndex);
-        /* setInd(element.activeIndex); */
       }}
     >
       {images?.map((img, index) => (
@@ -91,8 +86,8 @@ export const SingleSlider = ({
                   src={img.src}
                   className="slider__image"
                   style={{
-                    width: news ? px(320) : px(141),
-                    height: news ? px(304) : px(216),
+                    width: px(141),
+                    height: px(216),
                     borderTopLeftRadius: px(0),
                     borderTopRightRadius: px(0),
                   }}
@@ -108,11 +103,7 @@ export const SingleSlider = ({
               <RoundedButton
                 bgShadow
                 className="absolute"
-                style={{
-                  top: px(120),
-                  left: images?.length === 0 ? px(135) : px(105),
-                  zIndex: 5,
-                }}
+                style={{ top: px(120), left: images?.length === 0 ? px(135) : px(105), zIndex: 5 }}
               >
                 <Icon
                   onClick={handleShow}
@@ -125,17 +116,10 @@ export const SingleSlider = ({
               </RoundedButton>
               <RoundedButton
                 onClick={() => {
-                  if (setInputsData) {
-                    if (news)
-                      setInputsData({
-                        title: '',
-                        subtitle: '',
-                        body: '',
-                        startsAt: '',
-                        endsAt: '',
-                      });
-                    else setInputsData({ title: '' });
-                  }
+                  if (setInputsData)
+                    setInputsData({
+                      title: '',
+                    });
                 }}
                 bgShadow
                 className="absolute"
@@ -153,8 +137,8 @@ export const SingleSlider = ({
                   src={img.src}
                   className="slider__image"
                   style={{
-                    width: news ? px(320) : px(141),
-                    height: news ? px(304) : px(216),
+                    width: px(141),
+                    height: px(216),
                     borderTopLeftRadius: px(0),
                     borderTopRightRadius: px(0),
                   }}
