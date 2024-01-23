@@ -155,3 +155,26 @@ export function getHeader(type, priceDiscountAction) {
     ?.find(el => el?.type === type)
     ?.titles?.find(item => item?.priceDiscountAction === priceDiscountAction);
 }
+
+const months = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
+
+export function formatDateForCard(month, year) {
+  console.log(month, year);
+  const formattedMonth = months?.[month];
+  console.log(formattedMonth);
+  const formattedYear = year?.toString()?.slice(-2);
+  return `${formattedMonth}/${formattedYear}`;
+}

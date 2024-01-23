@@ -33,7 +33,7 @@ export const ObjectNameObjectDescriptionPage = ({
           }}
           className="whitespace-pre-wrap  font-light"
         >
-          
+          {title}
         </p>
       )}
       {subTitle && (

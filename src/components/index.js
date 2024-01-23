@@ -1,3 +1,5 @@
+import { CardInformation } from './card-information';
+
 export { AccessSettings } from './access-settings';
 export { AccessSettingsAll } from './access-settings-all';
 export { AccessSettingsBooking } from './access-settings-booking';
@@ -12,6 +14,7 @@ export { Avatar } from './avatar';
 export { Banner } from './banner';
 export { Button } from './button';
 export { Card } from './card';
+export { CardInformation } from './card-information';
 export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';
 export { ContactsObjectDescriptionPage } from './contacts-object-description-page';

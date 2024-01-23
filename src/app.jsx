@@ -11,24 +11,6 @@ import Modals from './components/modals';
 
 export const App = () => {
   const persistor = persistStore(store);
-  // const [isLocked, setIsLocked] = useState(false)
-
-  // useEffect(() => {
-  //   // if (isLocked)
-  //   // {
-  //     document.documentElement.classList.add("lock")
-  //   // } else {
-  //   //   document.documentElement.classList.remove("lock")
-  //   // }
-  //   // return () => {
-  //   //   document.documentElement.classList.remove("lock")
-  //   // }
-  // }, [])
-
-  // const toggleLockClass = () => {
-  //   setIsLocked(!isLocked)
-  // }
-
 
   return (
     <Provider store={store}>

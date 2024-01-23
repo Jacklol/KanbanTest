@@ -82,7 +82,7 @@ export const StyledGalleryFilters = ({
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
 
     setUrl(croppedImg);
-    setSave(false);
+    if (setSave) setSave(false);
     handleClose();
   };
 
@@ -108,7 +108,7 @@ export const StyledGalleryFilters = ({
     window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('resize', handleResize);
-      setIndex(index);
+      if (setIndex) setIndex(index);
     };
   }, []);
 
@@ -196,7 +196,7 @@ export const StyledGalleryFilters = ({
         <RoundedButton
           onClick={e => {
             handleSave(e);
-            setAddSlide(false);
+            if (setAddSlide) setAddSlide(false);
             closeModal();
           }}
           bgShadow

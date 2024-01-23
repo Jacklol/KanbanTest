@@ -1,0 +1,24 @@
+import { AnimatePresence } from 'framer-motion';
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import { DraggableModal } from './components';
+
+export const Modal = ({ show, onClose, noDraggable, children, title, isLine }) => {
+  const modalRoot = document.querySelector('#modal');
+
+  return modalRoot
+    ? noDraggable
+      ? ReactDOM.createPortal(<div>{children}</div>, modalRoot)
+      : ReactDOM.createPortal(
+          <AnimatePresence>
+            {show && (
+              <DraggableModal onClose={onClose} title={title} isLine={isLine}>
+                {children}
+              </DraggableModal>
+            )}
+          </AnimatePresence>,
+          modalRoot,
+        )
+    : undefined;
+};

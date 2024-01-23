@@ -1,8 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
-import { addModal } from '../../modal/addModal';
+
 import * as authApi from '@/api/auth';
+import { createRequest } from '@/helpers/api/createRequest';
+
+import { addModal } from '../../modal/addModal';
 import { getProfile } from '../../profile';
+import { clearActiveId } from '../clear-activeId';
 import { clearBiometric } from '../clear-biometric';
 import { clearCode } from '../clear-code';
 
@@ -36,6 +39,7 @@ const onSuccess = () => async dispatch => {
   await dispatch(clearBiometric());
   await dispatch(clearCode());
   await dispatch(getProfile());
+  await dispatch(clearActiveId());
 };
 
 export const verify = createAsyncThunk(
