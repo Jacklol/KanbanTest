@@ -38,7 +38,7 @@ export const SchemaPage = () => {
   console.log(schema);
 
   const handleNavigateObject = () => {
-    navigate(`/object-description/${id}`);
+    navigate(`/object-description`);
   };
 
   const del = async () => {
