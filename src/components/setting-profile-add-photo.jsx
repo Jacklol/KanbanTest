@@ -11,7 +11,7 @@ import { Modal, useModal } from './portals';
 import StyledDocs from './styled-docs';
 
 
-export const SettingProfileAddPhoto = ({withBgImage ,images, setValues}) => {
+export const SettingProfileAddPhoto = ({ withBgImage, images, setValues, single }) => {
 
   const buttonData=[
     {id:1,type:TypesIcon.CHECK, viewBox:'0 0 19.59 24.806',width:px(19.59),height:px(24.81),background:'#39ca1c'},
@@ -49,6 +49,10 @@ export const SettingProfileAddPhoto = ({withBgImage ,images, setValues}) => {
             style={{height: px(290), width: px(320) }}
           /> 
           ) : (
+            single ? 
+            <img src={`${process.env.REACT_APP_STATIC_URL}${images?.url}`}  // - will be changed
+            style={{ height: px(290), width: px(320) }}
+          /> :
           <img src={`${process.env.REACT_APP_STATIC_URL}${images[0]?.url}`}  // - will be changed
             style={{ height: px(290), width: px(320) }}
           />

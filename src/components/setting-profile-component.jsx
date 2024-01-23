@@ -130,7 +130,7 @@ export const SettingProfileComponent = ({ profile }) => {
       const achivmentData = new FormData();
       achivmentData.append('club', inputSport?.club);
       achivmentData.append('team', inputSport?.team);
-      /* achivmentData.append('files', sportImage); */
+      achivmentData.append('file', sportImage);
 
       const departureData = new FormData();
       departureImg.forEach(item => departureData.append('files', item));
@@ -185,7 +185,7 @@ export const SettingProfileComponent = ({ profile }) => {
     navigate('/user-profile');
   };
 
-  console.log(documentsImg);
+  console.log(passportImage);
 
   return (
     <>
@@ -496,7 +496,7 @@ export const SettingProfileComponent = ({ profile }) => {
             Книжка спортсмена
           </p>
 
-          <SettingProfileAddPhoto images={sportImage} setValues={setSportImage} />
+          <SettingProfileAddPhoto images={sportImage} setValues={setSportImage} single />
 
           <SettingProfileTitles
             gap={px(21.9)}
