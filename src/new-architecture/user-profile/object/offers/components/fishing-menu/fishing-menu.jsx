@@ -91,6 +91,33 @@ export const FishingMenu = () => {
           )}
 
           {showSectorForm && <SectorForm sector={currentSector} />}
+          {/* {showSectorForm && (
+            <Filter
+              id={id}
+              setSelectedObjectFiltersService={setSelectedObjectFiltersService}
+              selectedObjectFiltersService={selectedObjectFiltersService}
+              selectedObjectFiltersRest={selectedObjectFiltersRest}
+              setSelectedObjectFiltersRest={setSelectedObjectFiltersRest}
+              selectedOptionsObjectFilters={selectedOptionsObjectFilters}
+              setSelectedOptionsObjectFilters={setSelectedOptionsObjectFilters}
+              modalType={modalType}
+              date={date}
+              setDate={setDate}
+              setImgUrl={setImgUrl}
+              imgUrl={imgUrl}
+              setSchemaUrl={setSchemaUrl}
+              schemaUrl={schemaUrl}
+              formData={formData}
+              saveDescription={saveDescription}
+              setSaveDescription={setSaveDescription}
+              similarSector={similarSector}
+              imgArr={imgArr}
+              tempImgArr={tempImgArr}
+              schemaArr={schemaArr}
+              tempSchemaArr={tempSchemaArr}
+              setShowFilters={setShowFilters}
+            />
+          )} */}
         </div>
       </div>
       {!showSectorForm && (
