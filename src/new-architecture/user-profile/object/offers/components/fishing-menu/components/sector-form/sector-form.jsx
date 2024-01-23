@@ -37,7 +37,7 @@ import {
 import { Picker } from '../../../../../../../shared';
 import { px } from '../../../../../../../utils';
 import { Sector } from '../sector';
-import { CreateSimilar, Propagate, SectorFormFishingFields } from './components';
+import { CreateSimilar, Propagate, FishingFields } from './components';
 import { useUserProfile } from '../../../../../../hooks';
 
 // date
@@ -99,6 +99,9 @@ export const SectorForm = ({ sector: defaultSector }) => {
       sectorFields: {
         number: numberStringToArray(defaultSector?.number),
         type: defaultSector?.type,
+        capacityNumber: 1,
+        sleepPlaces: 1,
+        objectDescription: '',
       },
     });
   }, []);
@@ -189,9 +192,7 @@ export const SectorForm = ({ sector: defaultSector }) => {
           </div>
         </div>
       )}
-      <div style={{ paddingBottom: px(20) }}>
-        {/* {type === 'FISHING' && <SectorFormFishingFields />} */}
-      </div>
+      <div style={{ paddingBottom: px(20) }}>{type === 'FISHING' && <FishingFields />}</div>
 
       {type === 'FISHING' && (
         <>
