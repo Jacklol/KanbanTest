@@ -112,7 +112,7 @@ export const StyledInput = ({
           }
           className={`font-normal outline-none focus:outline-none  ${
             placeholderOpacity ? `placeholder:opacity-50` : 'placeholder:opacity-30'
-          } min-w-full  placeholder:text-black disabled:text-black`}
+          } min-w-full  placeholder:text-black disabled:text-black disabled:opacity-100`}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -153,7 +153,7 @@ export const StyledInput = ({
       ) : (
         <input
           maxLength={maxLength}
-          value={number ? value?.replace(/[^0-9]/g, '') : value}
+          value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
