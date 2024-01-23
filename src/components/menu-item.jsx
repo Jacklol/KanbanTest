@@ -16,11 +16,7 @@ export const MenuItem = ({
   const navigate = useNavigate();
 
   function navigateTo() {
-    if (link === 'user-object') {
-      navigate(`/user-object/${activeId}`);
-    } else {
-      navigate(link);
-    }
+    navigate(link);
   }
 
   useEffect(() => {

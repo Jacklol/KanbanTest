@@ -73,7 +73,7 @@ export const ProfilePage = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    navigate(active === 100_000_000 ? '/user-profile' : `/user-object/${active}`);
+    navigate(active === 100_000_000 ? '/user-profile' : `/user-object`);
   };
 
   useEffect(() => {
