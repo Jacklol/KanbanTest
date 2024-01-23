@@ -13,12 +13,14 @@ import { StyledShema } from '../../components/styled-shema';
 import { objectShemaPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
+import { authActiveIdSelector } from '../../selectors/auth';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { id } = useParams();
+
+  const id = useSelector(authActiveIdSelector);
 
   const schema = useSelector(schemaObjectSelector); //  данные с сервера - массив схем
   const [imgArray, setImgArray] = useState(schema); // массив данных - изначально то, что получено с сервера
