@@ -24,8 +24,8 @@ export const Checkbox = ({
     <label className={`checkbox-label ${className || ''}`}>
       <input
         {...props}
-        type='checkbox'
-        className='checkbox-input'
+        type="checkbox"
+        className="checkbox-input"
         value={value}
         checked={checked}
         onChange={onChange}

@@ -163,6 +163,7 @@ export const TypesIcon = {
   EYEOPEN: 'EYEOPEN',
   EYECLOSE: 'EYECLOSE',
   FILTER: 'FILTER',
+  ICEAVATAR: 'ICEAVATAR',
 };
 
 export default TypesIcon;

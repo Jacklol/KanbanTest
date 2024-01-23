@@ -8,6 +8,9 @@
             color: rgba(0, 0, 0, 0.5);
             font-size: px(20);
             line-height: px(26);
+            &.view {
+                color: #ffffff80;
+            }
         }
     }
     &-reset {
@@ -22,6 +25,14 @@
             visibility: hidden;
             transition: all 0.3s;
         }
+    }
+    &-show {
+        font-size: px(15);
+        line-height: px(20);
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 400;
     }
     &-bottom {
         padding-top: px(15);

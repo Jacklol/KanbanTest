@@ -1,33 +1,39 @@
-import 'swiper/swiper-bundle.css';
-
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../../../../../utils';
 
 export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
-  const swiperRef = React.useRef(null);
-  const handleSectorClick = (index, sector) => {
-    setCurrentSector(sector);
-    swiperRef.current.swiper.slideTo(index);
-    console.log(sector);
+  const [swiper, setSwiper] = useState(null);
+
+  useEffect(() => {
+    setCurrentSector(sectors?.[0]);
+  }, [sectors]);
+  const handleSlideChange = () => {
+    if (swiper) {
+      setCurrentSector(sectors[swiper.activeIndex]);
+    }
+  };
+
+  const handleClick = index => {
+    if (swiper) {
+      swiper.slideTo(index);
+    }
   };
 
   return (
     <Swiper
-      ref={swiperRef}
+      onSlideChange={handleSlideChange}
+      onSwiper={setSwiper}
       spaceBetween={0}
       slidesPerView={5}
-      loop
-      effect="slide"
-      allowTouchMove={false}
+      centeredSlides
     >
       {sectors?.map((sector, index) => (
         <SwiperSlide key={sector.id}>
           {({ isActive }) => (
             <div
               aria-hidden
-              onClick={() => handleSectorClick(index, sector)}
               className={`flex cursor-pointer items-center justify-center ${
                 isActive ? 'text-[#39CA1C]' : 'text-[#707070]'
               }`}
@@ -38,8 +44,9 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
                 paddingTop: px(10),
                 paddingBottom: px(10),
               }}
+              onClick={() => handleClick(index)}
             >
-              {sector.number}
+              {sector?.number}
             </div>
           )}
         </SwiperSlide>

@@ -116,13 +116,6 @@ export const ObjectPage = () => {
     { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
-  const sectors = [
-    { id: 1, number: '44P' },
-    { id: 2, number: '54B' },
-    { id: 3, number: '63C' },
-    { id: 4, number: '79' },
-    { id: 5, number: '81D' },
-  ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
   return (
     <main>
