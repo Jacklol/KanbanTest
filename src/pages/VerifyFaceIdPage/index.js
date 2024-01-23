@@ -105,7 +105,7 @@ export const VerifyFaceIdPage = () => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              width: px(218),
+              width: px(219),
             }}
             className="font-normal"
           >
