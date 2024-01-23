@@ -16,6 +16,7 @@ import {
   validityAddLoyalCardPage,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { createObjectDram } from '../../constants/Function';
 
 export const AddLoyalCardPage = () => {
   const navigate = useNavigate();
@@ -24,21 +25,92 @@ export const AddLoyalCardPage = () => {
   };
 
   const [show, setShow] = useState(false);
-  const [id, setId] = useState(null);
-  const [cardStatus, setCardStatus] = useState({ status: '10%' });
-  const [validity, setValidity] = useState({ validity: '00/00' });
-  const [cardKind, setCardKind] = useState({ kind: 'Скидочная' });
-  const [cardType, setCardType] = useState({ type: 'Платная' });
-  const [cardName, setCardName] = useState({ name: 'Classic' });
+  const [drumId, setDrumId] = useState(1);
 
   const openPicker = value => {
-    setId(value);
+    setDrumId(value);
     setShow(true);
   };
 
+  const [value, setValue] = useState({
+    status: '10%',
+    validity: '00/00',
+    kind: 'Скидочная',
+    type: 'Платная',
+    name: 'Classic',
+  });
+
+  const drumData = [
+    {
+      pickerId: 1,
+      title: '',
+      data: createObjectDram(['status'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 2,
+      title: startPeriod,
+      data: createObjectDram(['validity'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 3,
+      title: startPeriod,
+      data: createObjectDram(['kind'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 4,
+      title: startPeriod,
+      data: createObjectDram(['type'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 5,
+      title: startPeriod,
+      data: createObjectDram(['name'], periodEndData?.periodEnd),
+    },
+  ];
+
+  const onchangeValue = value => {
+    if (drumId === 1) {
+      setValue({
+        ...value,
+        status: value?.status,
+      });
+    } else if (drumId === 2) {
+      setValue({
+        ...value,
+        validity: value?.validity,
+      });
+    } else if (drumId === 3) {
+      setValue({
+        ...value,
+        kind: value?.kind,
+      });
+    } else if (drumId === 4) {
+      setValue({
+        ...value,
+        type: value?.type,
+      });
+    } else if (drumId === 5) {
+      setValue({
+        ...value,
+        name: value?.name,
+      });
+    }
+  };
   return (
     <div className="global-container ">
       <DatePicker
+        isLine
+        modalId={1}
+        singleItem
+        title={drumData?.[drumId - 1]?.title}
+        show={show}
+        setShow={setShow}
+        data={drumData?.[drumId - 1]?.data}
+        setPickerValue={onchangeValue}
+        pickerValue={value}
+        buttonTitle="Применить"
+      />
+      {/* <DatePicker
         singleItem
         title={pickerTitleAddLoyalCardPage.map(item => item.id === id && item.title)}
         setShow={setShow}
@@ -78,7 +150,7 @@ export const AddLoyalCardPage = () => {
         }
         buttonTitle="Применить"
         isLine
-      />
+      /> */}
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
