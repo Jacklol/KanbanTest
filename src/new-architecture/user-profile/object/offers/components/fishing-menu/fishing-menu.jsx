@@ -5,7 +5,7 @@ import { px } from '../../../../../../constants/Px';
 import { TypesIcon } from '../../../../../../types/TypesIcon';
 import { Dropdown, Icon, RoundedButton } from '../../../../../shared';
 import { useUserProfile } from '../../../../hooks';
-import { Filter, Sector, SortModal } from './components';
+import { Sector, SectorForm, SortModal } from './components';
 import { sortOptions } from './constants/sort-options';
 
 export const FishingMenu = () => {
@@ -13,7 +13,7 @@ export const FishingMenu = () => {
     data: { locations, selectedLocation },
     setData: setUserProfile,
   } = useUserProfile();
-  const [showFilters, setShowFilters] = useState(false);
+  const [showSectorForm, setShowSectorForm] = useState(false);
   const [currentSector, setCurrentSector] = useState();
   const [showSortModal, setShowSortModal] = useState(false);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
@@ -68,7 +68,7 @@ export const FishingMenu = () => {
               }
             />
           </div>
-          {!showFilters && (
+          {!showSectorForm && (
             <div
               style={{
                 paddingTop: px(20),
@@ -83,17 +83,17 @@ export const FishingMenu = () => {
                   sector={item}
                   onClick={() => {
                     setCurrentSector(item);
-                    setShowFilters(true);
+                    setShowSectorForm(true);
                   }}
                 />
               ))}
             </div>
           )}
 
-          {showFilters && <Filter sector={currentSector} />}
+          {showSectorForm && <SectorForm sector={currentSector} />}
         </div>
       </div>
-      {!showFilters && (
+      {!showSectorForm && (
         <div
           className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
@@ -104,7 +104,7 @@ export const FishingMenu = () => {
           <RoundedButton
             bgShadow
             onClick={() => {
-              setShowFilters(true);
+              setShowSectorForm(true);
             }}
           >
             <Icon

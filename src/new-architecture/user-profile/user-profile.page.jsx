@@ -103,7 +103,7 @@ export const UserProfilePage = () => {
           )}
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile.surname}` : profile?.name}
+            {number <= 15 ? `${profile?.name} ${profile?.surname}` : profile?.name}
           </h1>
 
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
