@@ -2,11 +2,13 @@
 import 'swiper/scss';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../constants/Px';
+import { authActiveIdSelector } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
@@ -20,7 +22,7 @@ export const SingleSlider = ({
   setInputsData,
   news,
 }) => {
-  const { id } = useParams();
+  const id = useSelector(authActiveIdSelector);
   const navigate = useNavigate();
   const sliderReference = useRef(null);
 
@@ -62,40 +64,7 @@ export const SingleSlider = ({
     >
       {images?.map((img, index) => (
         <SwiperSlide key={img?.id}>
-          {!handleShow ? (
-            <div
-              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
-              style={{ height: px(290) }}
-            >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={handleNavigateShema}
-                  type={TypesIcon.ADDPLUS}
-                  viewBox="0 0 26.95 26.95"
-                  width={px(26.95)}
-                  height={px(26.95)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
-              {img.type !== 'blueBg' && (
-                <img
-                  src={img.src}
-                  className="slider__image"
-                  style={{
-                    width: px(141),
-                    height: px(216),
-                    borderTopLeftRadius: px(0),
-                    borderTopRightRadius: px(0),
-                  }}
-                  alt={`slider-${index}`}
-                />
-              )}
-            </div>
-          ) : (
+          {handleShow ? (
             <div
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
@@ -130,6 +99,39 @@ export const SingleSlider = ({
                   viewBox="0 0 28.451 26.164"
                   width={px(28.451)}
                   height={px(26.164)}
+                />
+              </RoundedButton>
+              {img.type !== 'blueBg' && (
+                <img
+                  src={img.src}
+                  className="slider__image"
+                  style={{
+                    width: px(141),
+                    height: px(216),
+                    borderTopLeftRadius: px(0),
+                    borderTopRightRadius: px(0),
+                  }}
+                  alt={`slider-${index}`}
+                />
+              )}
+            </div>
+          ) : (
+            <div
+              className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
+              style={{ height: px(290) }}
+            >
+              <RoundedButton
+                bgShadow
+                className="absolute"
+                style={{ top: px(120), left: px(135), zIndex: 5 }}
+              >
+                <Icon
+                  onClick={handleNavigateShema}
+                  type={TypesIcon.ADDPLUS}
+                  viewBox="0 0 26.95 26.95"
+                  width={px(26.95)}
+                  height={px(26.95)}
+                  fill="#0A84FE"
                 />
               </RoundedButton>
               {img.type !== 'blueBg' && (
