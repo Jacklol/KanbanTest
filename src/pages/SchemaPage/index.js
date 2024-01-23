@@ -150,7 +150,11 @@ export const SchemaPage = () => {
           </DraggableModal>
         </div>
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => {navigate(`/object-description/${id}`)}} />
+          <HeaderColorBack
+            onClick={() => {
+              navigate(`/object-description`);
+            }}
+          />
         </div>
         <div
           style={{

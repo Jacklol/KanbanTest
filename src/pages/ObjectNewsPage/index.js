@@ -24,7 +24,7 @@ import {
 } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { eventActiveIdSelector } from '../../selectors/event';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
 export const ObjectNewsPage = () => {
@@ -37,7 +37,7 @@ export const ObjectNewsPage = () => {
   const [croppedImage, setCroppedImage] = useState();
   const [filesSrc, setFilesSrc] = useState();
 
-  const id = useSelector(eventActiveIdSelector);
+  const id = useSelector(authActiveIdSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -162,7 +162,6 @@ export const ObjectNewsPage = () => {
       month: getNextMonth(selectionsDate?.month[currentMonth]),
       year: `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}`,
     });
-    /* console.log(selectionsDate?.month[currentMonth]); */
   };
 
   const openPicker = value => {
@@ -170,7 +169,7 @@ export const ObjectNewsPage = () => {
     setShowPicker(true);
   };
 
-  const updatedNameAndDescription = () => {
+  /*   const updatedNameAndDescription = () => {
     setInputsData(inputData => {
       dispatch(
         addNews({
@@ -185,12 +184,12 @@ export const ObjectNewsPage = () => {
       );
       return inputData;
     });
-  };
+  }; */
 
-  const updateNameAndDescription = useCallback(
+  /*   const updateNameAndDescription = useCallback(
     debounce(() => updatedNameAndDescription(), 2000),
     [],
-  );
+  ); */
 
   const del = async () => {
     await dispatch(deleteNews({ id: news[index]?.id }));
@@ -294,15 +293,17 @@ export const ObjectNewsPage = () => {
       /* parseISO8601WithTimezone(data?.startsAt.slice(16, 21)) */
       setTime({
         hour: imgArray[index]?.startsAt
-          ? imgArray[index]?.startsAt.slice(11, 16)
+          ? new Date(imgArray[index]?.startsAt).toString().slice(16, 21)
           : `${hour}:00` || '1',
       });
       setEndTime({
-        hour: imgArray[index]?.endsAt ? imgArray[index]?.endsAt.slice(11, 16) : `${hour}:00` || '1',
+        hour: imgArray[index]?.endsAt
+          ? new Date(imgArray[index]?.endsAt).toString().slice(16, 21)
+          : `${hour}:00` || '1',
       });
       setStartDate({
         day: imgArray[index]?.startsAt
-          ? imgArray[index]?.startsAt.slice(8, 10)
+          ? new Date(imgArray[index]?.startsAt).toString().slice(8, 10)
           : `${currentDay}` || '1',
         month: imgArray[index]?.startsAt
           ? getMonth(imgArray[index]?.startsAt.slice(5, 7))
@@ -313,7 +314,7 @@ export const ObjectNewsPage = () => {
       });
       setEndDate({
         day: imgArray[index]?.endsAt
-          ? imgArray[index]?.endsAt.slice(8, 10)
+          ? new Date(imgArray[index]?.endsAt).toString().slice(8, 10)
           : `${currentDay}` || '1',
         month: imgArray[index]?.endsAt
           ? getMonth(imgArray[index]?.endsAt.slice(5, 7))
@@ -325,7 +326,7 @@ export const ObjectNewsPage = () => {
     }
   }, [index, imgArray]);
 
-  console.log(imgArray);
+  console.log('time: ', croppedImage);
 
   /* const hadleSave = async (imageId, croppedImg) => {
     if (croppedImg) {
@@ -350,8 +351,8 @@ export const ObjectNewsPage = () => {
       else return !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
   };
 
-  const hadleSave = async (imageId, croppedImg) => {
-    if (croppedImg) {
+  const hadleSave = async () => {
+    if (croppedImage) {
       const formDateFile = new FormData();
       formDateFile.append('files', croppedImage);
       formDateFile.append('title', inputsData?.title);
@@ -359,9 +360,11 @@ export const ObjectNewsPage = () => {
       formDateFile.append('body', inputsData?.body);
       formDateFile.append('startsAt', toISO8601(startDate, time));
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
-      formDateFile.append('eventId', data?.id);
+      formDateFile.append('eventId', id);
       /* formDateFile.append('type', type); */
-      dispatch(addNews(formDateFile));
+      await dispatch(addNews(formDateFile));
+      setCroppedImage();
+      setFilesSrc();
       // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
       handleClose();
     } else {
@@ -371,10 +374,11 @@ export const ObjectNewsPage = () => {
       formDateFile.append('body', inputsData?.body);
       formDateFile.append('startsAt', toISO8601(startDate, time));
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
-      formDateFile.append('eventId', data?.id);
+      formDateFile.append('eventId', id);
       await dispatch(updateNews({ id: news[index]?.id, data: formDateFile }));
       handleClose();
     }
+    await dispatch(getEvent({ id }));
   };
 
   /* useEffect(() => {
@@ -522,7 +526,7 @@ export const ObjectNewsPage = () => {
             setInputsData={setInputsData}
             inputsData={inputsData}
             data={objectNewsPage}
-            update={updateNameAndDescription}
+            /* update={updateNameAndDescription} */
           />
         </div>
         <div

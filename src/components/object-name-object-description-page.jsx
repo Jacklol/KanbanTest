@@ -18,9 +18,9 @@ export const ObjectNameObjectDescriptionPage = ({
       ...previousInputs,
       [key]: value,
     }));
-    if (!isUpdate) {
+    /* if (!isUpdate) {
       update();
-    }
+    } */
   };
 
   return (
