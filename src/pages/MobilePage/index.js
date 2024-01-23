@@ -32,8 +32,8 @@ export const MobilePage = () => {
               paddingBottom: item.paddingBottom,
             }}
             key={item.id}
-            onClick={() => navigeRoute()}
-            onKeyDown={() => navigeRoute()}
+            onClick={() => navigeRoute(item?.link)}
+            onKeyDown={() => navigeRoute(item?.link)}
           >
             {item?.iconName && (
               <div
