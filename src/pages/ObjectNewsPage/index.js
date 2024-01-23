@@ -24,7 +24,7 @@ import {
 } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { eventActiveIdSelector } from '../../selectors/event';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
 export const ObjectNewsPage = () => {
@@ -37,7 +37,7 @@ export const ObjectNewsPage = () => {
   const [croppedImage, setCroppedImage] = useState();
   const [filesSrc, setFilesSrc] = useState();
 
-  const id = useSelector(eventActiveIdSelector);
+  const id = useSelector(authActiveIdSelector);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -162,7 +162,6 @@ export const ObjectNewsPage = () => {
       month: getNextMonth(selectionsDate?.month[currentMonth]),
       year: `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}`,
     });
-    /* console.log(selectionsDate?.month[currentMonth]); */
   };
 
   const openPicker = value => {
@@ -325,7 +324,7 @@ export const ObjectNewsPage = () => {
     }
   }, [index, imgArray]);
 
-  console.log(imgArray);
+  console.log('active id: ', id);
 
   /* const hadleSave = async (imageId, croppedImg) => {
     if (croppedImg) {
@@ -359,7 +358,7 @@ export const ObjectNewsPage = () => {
       formDateFile.append('body', inputsData?.body);
       formDateFile.append('startsAt', toISO8601(startDate, time));
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
-      formDateFile.append('eventId', data?.id);
+      formDateFile.append('eventId', id);
       /* formDateFile.append('type', type); */
       dispatch(addNews(formDateFile));
       // dispatch(updateAttachment({ data: formDateFile, id: imageId }));
@@ -371,7 +370,7 @@ export const ObjectNewsPage = () => {
       formDateFile.append('body', inputsData?.body);
       formDateFile.append('startsAt', toISO8601(startDate, time));
       formDateFile.append('endsAt', toISO8601(endDate, endTime));
-      formDateFile.append('eventId', data?.id);
+      formDateFile.append('eventId', id);
       await dispatch(updateNews({ id: news[index]?.id, data: formDateFile }));
       handleClose();
     }
