@@ -266,19 +266,17 @@ export const ObjectOffersModal = ({
               <div className="container flex flex-col" style={{ gap: px(40) }}>
                 <FieldGroup
                   title="Сектор"
-                  items={[
-                    { id: 1, label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true },
-                  ]}
+                  items={[{ label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true }]}
                 />
                 {currentSector?.place && Object?.values(currentSector?.place).includes('true') && (
                   <FieldGroup
                     title="Место"
                     items={[
-                      { id: 1, label: 'FREE ZONE', value: 'free', withNumber: true },
-                      { id: 2, label: 'Мостик', value: 'bridge' },
-                      { id: 3, label: 'Понтон', value: 'pontoon' },
-                      { id: 4, label: 'Английский', value: 'english' },
-                      { id: 5, label: 'Дикий берег', value: 'wild' },
+                      { label: 'FREE ZONE', value: 'free', withNumber: true },
+                      { label: 'Мостик', value: 'bridge' },
+                      { label: 'Понтон', value: 'pontoon' },
+                      { label: 'Английский', value: 'english' },
+                      { label: 'Дикий берег', value: 'wild' },
                     ].filter(item => currentSector?.place[item.value] === 'true')}
                   />
                 )}
@@ -286,13 +284,13 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Ландшафт"
                     items={[
-                      { id: 1, label: 'Поле, равнина', value: 'field' },
-                      { id: 2, label: 'Редкие деревья', value: 'tree' },
-                      { id: 3, label: 'Лесопосадка', value: 'trees' },
-                      { id: 4, label: 'Лес', value: 'forest' },
-                      { id: 5, label: 'Газон', value: 'lawn' },
-                      { id: 6, label: 'Возвышенность', value: 'hill' },
-                      { id: 7, label: 'Низменность', value: 'lowland' },
+                      { label: 'Поле, равнина', value: 'field' },
+                      { label: 'Редкие деревья', value: 'tree' },
+                      { label: 'Лесопосадка', value: 'trees' },
+                      { label: 'Лес', value: 'forest' },
+                      { label: 'Газон', value: 'lawn' },
+                      { label: 'Возвышенность', value: 'hill' },
+                      { label: 'Низменность', value: 'lowland' },
                     ].filter(item => currentSector?.landscape?.includes(item?.value))}
                   />
                 )}
@@ -300,12 +298,12 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Условия на берегу"
                     items={[
-                      { id: 1, label: 'Навес, шатер, зонт,...', value: 'tent' },
-                      { id: 2, label: 'Беседка', value: 'alcove' },
-                      { id: 3, label: 'Домик', value: 'house' },
-                      { id: 4, label: 'Эко-Домик', value: 'ecoHouse' },
-                      { id: 5, label: 'Вагончик', value: 'trailer' },
-                      { id: 6, label: 'Сафари - тент,лодж,...', value: 'safari' },
+                      { label: 'Навес, шатер, зонт,...', value: 'tent' },
+                      { label: 'Беседка', value: 'alcove' },
+                      { label: 'Домик', value: 'house' },
+                      { label: 'Эко-Домик', value: 'ecoHouse' },
+                      { label: 'Вагончик', value: 'trailer' },
+                      { label: 'Сафари - тент,лодж,...', value: 'safari' },
                     ].filter(item => currentSector?.objects?.includes(item?.value))}
                   />
                 )}
@@ -314,10 +312,9 @@ export const ObjectOffersModal = ({
                     <FieldGroup
                       title="Тип объекта"
                       items={[
-                        { id: 1, label: 'Открытый', value: 'opened' },
-                        { id: 2, label: 'Закрытый', value: 'closed' },
+                        { label: 'Открытый', value: 'opened' },
+                        { label: 'Закрытый', value: 'closed' },
                         {
-                          id: 3,
                           label: 'Вместимость',
                           value: 'capacity',
                           withoutCheckbox: true,
@@ -330,30 +327,29 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Удобства в объекте"
                     items={[
-                      { id: 1, label: 'С проживанием', value: 'accommodation' },
-                      { id: 2, label: 'Отдых с детьми', value: 'children' },
-                      { id: 3, label: 'С домашними животными', value: 'pets' },
-                      { id: 4, label: 'Электричество', value: 'electricityInObject' },
-                      { id: 5, label: 'Кондиционер', value: 'conditioner' },
-                      { id: 6, label: 'Отопление', value: 'heating' },
+                      { label: 'С проживанием', value: 'accommodation' },
+                      { label: 'Отдых с детьми', value: 'children' },
+                      { label: 'С домашними животными', value: 'pets' },
+                      { label: 'Электричество', value: 'electricityInObject' },
+                      { label: 'Кондиционер', value: 'conditioner' },
+                      { label: 'Отопление', value: 'heating' },
                       {
-                        id: 7,
                         label: 'Спальное место',
                         value: 'bed',
                         pickerValue: '1',
                       },
-                      { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
-                      { id: 9, label: 'Постельное белье', value: 'bedSheets' },
-                      { id: 10, label: 'Телевизор', value: 'tv' },
-                      { id: 11, label: 'Электрическая плита', value: 'plate' },
-                      { id: 12, label: 'Чайник', value: 'kettle' },
-                      { id: 13, label: 'Туалет', value: 'toiletInObject' },
-                      { id: 14, label: 'Водопровод', value: 'water' },
-                      { id: 15, label: 'Душ', value: 'shower' },
-                      { id: 16, label: 'Wi-Fi', value: 'wifiInObject' },
-                      { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
-                      { id: 18, label: 'Охрана', value: 'guard' },
-                      { id: 19, label: 'Уборка мусора', value: 'cleaning' },
+                      { label: 'Мебель (минимум)', value: 'furniture' },
+                      { label: 'Постельное белье', value: 'bedSheets' },
+                      { label: 'Телевизор', value: 'tv' },
+                      { label: 'Электрическая плита', value: 'plate' },
+                      { label: 'Чайник', value: 'kettle' },
+                      { label: 'Туалет', value: 'toiletInObject' },
+                      { label: 'Водопровод', value: 'water' },
+                      { label: 'Душ', value: 'shower' },
+                      { label: 'Wi-Fi', value: 'wifiInObject' },
+                      { label: 'Видеонаблюдение', value: 'videoInObject' },
+                      { label: 'Охрана', value: 'guard' },
+                      { label: 'Уборка мусора', value: 'cleaning' },
                     ].filter(item => currentSector?.conditions?.includes(item?.value))}
                   />
                 )}
@@ -362,8 +358,8 @@ export const ObjectOffersModal = ({
                     radio
                     title="Рыбалка"
                     items={[
-                      { id: 1, label: 'Спортивная', value: 'sport' },
-                      { id: 2, label: 'Любительская', value: 'love' },
+                      { label: 'Спортивная', value: 'sport' },
+                      { label: 'Любительская', value: 'love' },
                     ].filter(item => currentSector?.fishingType === item?.value)}
                   />
                 )}
@@ -372,22 +368,22 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Дисциплина"
                     items={[
-                      { id: 1, label: 'Карпфишинг', value: 'carpfishing' },
-                      { id: 2, label: 'Ловля форели', value: 'troutFishing' },
-                      { id: 3, label: 'Фидер. Донка ', value: 'fider' },
-                      { id: 4, label: 'Матч', value: 'match' },
-                      { id: 5, label: 'Поплавок', value: 'float' },
-                      { id: 6, label: 'Спиннинг с берега', value: 'spinningShore' },
-                      { id: 7, label: 'Спиннинг с лодок', value: 'spinningBoat' },
-                      { id: 8, label: 'Троллинг', value: 'trolling' },
-                      { id: 9, label: 'Джиг', value: 'jig' },
-                      { id: 10, label: 'Квок', value: 'kvock' },
-                      { id: 11, label: 'На живца', value: 'forLiveBait' },
-                      { id: 12, label: 'Нахлыст', value: 'flyFishing' },
-                      { id: 13, label: 'Тенкара', value: 'tenkara' },
-                      { id: 14, label: 'Херабуна', value: 'herabuna' },
-                      { id: 15, label: 'Танаго', value: 'tanago' },
-                      { id: 16, label: 'Подводная охота', value: 'spearfishing' },
+                      { label: 'Карпфишинг', value: 'carpfishing' },
+                      { label: 'Ловля форели', value: 'troutFishing' },
+                      { label: 'Фидер. Донка ', value: 'fider' },
+                      { label: 'Матч', value: 'match' },
+                      { label: 'Поплавок', value: 'float' },
+                      { label: 'Спиннинг с берега', value: 'spinningShore' },
+                      { label: 'Спиннинг с лодок', value: 'spinningBoat' },
+                      { label: 'Троллинг', value: 'trolling' },
+                      { label: 'Джиг', value: 'jig' },
+                      { label: 'Квок', value: 'kvock' },
+                      { label: 'На живца', value: 'forLiveBait' },
+                      { label: 'Нахлыст', value: 'flyFishing' },
+                      { label: 'Тенкара', value: 'tenkara' },
+                      { label: 'Херабуна', value: 'herabuna' },
+                      { label: 'Танаго', value: 'tanago' },
+                      { label: 'Подводная охота', value: 'spearfishing' },
                     ].filter(item => currentSector?.discipline?.includes(item?.value))}
                   />
                 )}
@@ -395,19 +391,19 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Направление"
                     items={[
-                      { id: 1, label: 'Платная', value: 'pay' },
-                      { id: 2, label: 'Трофейная (от 20 кг)', value: 'trofei' },
-                      { id: 3, label: 'Зимняя со льда', value: 'winter' },
-                      { id: 4, label: 'В городе', value: 'city' },
-                      { id: 5, label: 'Дикие места', value: 'wildPlace' },
-                      { id: 6, label: 'На реках с берега', value: 'river' },
-                      { id: 7, label: 'На реках с лодки', value: 'riverBoat' },
-                      { id: 8, label: 'На озерах с берега', value: 'lake' },
-                      { id: 9, label: 'На озерах с лодки', value: 'lakeBoat' },
-                      { id: 10, label: 'Морская с пляжа', value: 'sea' },
-                      { id: 11, label: 'Морская в море', value: 'seaSea' },
-                      { id: 12, label: 'На затонувших судах', value: 'suda' },
-                      { id: 13, label: 'Морская на рифах', value: 'rifs' },
+                      { label: 'Платная', value: 'pay' },
+                      { label: 'Трофейная (от 20 кг)', value: 'trofei' },
+                      { label: 'Зимняя со льда', value: 'winter' },
+                      { label: 'В городе', value: 'city' },
+                      { label: 'Дикие места', value: 'wildPlace' },
+                      { label: 'На реках с берега', value: 'river' },
+                      { label: 'На реках с лодки', value: 'riverBoat' },
+                      { label: 'На озерах с берега', value: 'lake' },
+                      { label: 'На озерах с лодки', value: 'lakeBoat' },
+                      { label: 'Морская с пляжа', value: 'sea' },
+                      { label: 'Морская в море', value: 'seaSea' },
+                      { label: 'На затонувших судах', value: 'suda' },
+                      { label: 'Морская на рифах', value: 'rifs' },
                     ].filter(item => currentSector?.discipline?.includes(item?.value))}
                   />
                 )}
@@ -415,9 +411,9 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Доп. условия"
                     items={[
-                      { id: 1, label: 'Использовать кораблик', value: 'boat' },
-                      { id: 2, label: 'Со своей лодкой', value: 'yourBoat' },
-                      { id: 3, label: 'Со своей палаткой', value: 'yourTent' },
+                      { label: 'Использовать кораблик', value: 'boat' },
+                      { label: 'Со своей лодкой', value: 'yourBoat' },
+                      { label: 'Со своей палаткой', value: 'yourTent' },
                     ].filter(item => currentSector?.additionalConditions?.includes(item?.value))}
                   />
                 )}
@@ -425,61 +421,118 @@ export const ObjectOffersModal = ({
                   <FieldGroup
                     title="Виды рыб"
                     items={[
-                      { id: 1, label: 'Карп', value: 'carp' },
-                      { id: 2, label: 'Сазан', value: 'sazan' },
-                      { id: 3, label: 'Белый амур', value: 'whiteAmur' },
-                      { id: 4, label: 'Черный амур', value: 'blackAmur' },
-                      { id: 5, label: 'Сом обыковенный', value: 'commonCatfish' },
-                      { id: 6, label: 'Сом канальный', value: 'channelCatfish' },
-                      { id: 7, label: 'Толстолобик', value: 'silverCarp' },
-                      { id: 8, label: 'Форель радужная', value: 'rainbowTrout' },
-                      { id: 9, label: 'Форель золотая', value: 'goldenTrout' },
-                      { id: 10, label: 'Щука', value: 'pike' },
-                      { id: 11, label: 'Осетр', value: 'sturgeon' },
-                      { id: 12, label: 'Белуга', value: 'belugaSturgeon' },
-                      { id: 13, label: 'Линь', value: 'tench' },
-                      { id: 14, label: 'Сиг', value: 'grayling' },
-                      { id: 15, label: 'Судак', value: 'zander' },
-                      { id: 16, label: 'Карась', value: 'crucianCarp' },
-                      { id: 17, label: 'Окунь', value: 'perch' },
-                      { id: 18, label: 'Жерех', value: 'roach' },
-                      { id: 19, label: 'Лещ', value: 'bream' },
-                      { id: 20, label: 'Хариус европейский', value: 'EuropeanChub' },
-                      { id: 21, label: 'Таймень', value: 'taimen' },
-                      { id: 22, label: 'Налим', value: 'salmon' },
-                      { id: 23, label: 'Язь', value: 'grayling' },
-                      { id: 24, label: 'Нельма', value: 'nelma' },
-                      { id: 25, label: 'Плотва', value: 'roach' },
-                      { id: 26, label: 'Муксун', value: 'muksun' },
-                      { id: 27, label: 'Пелядь', value: 'vendace' },
-                      { id: 28, label: 'Красноперка', value: 'ruffe' },
-                      { id: 29, label: 'Морской карась', value: 'seaBream' },
-                      { id: 30, label: 'Каранакс', value: 'crappie' },
-                      { id: 31, label: 'Марлин', value: 'marlin' },
-                      { id: 32, label: 'Желтохвост', value: 'yellowtail' },
-                      { id: 33, label: 'Ваху', value: 'wahoo' },
-                      { id: 34, label: 'Корифена (махи-махи)', value: 'dorado' },
-                      { id: 35, label: 'Луциан-кубера', value: 'cuberaSnapper' },
-                      { id: 36, label: 'Красный луциан', value: 'redSnapper' },
-                      { id: 37, label: 'Снук', value: 'snook' },
-                      { id: 38, label: 'Пермит', value: 'permit' },
-                      { id: 39, label: 'Тунец', value: 'tuna' },
-                      { id: 40, label: 'Камбала', value: 'flounder' },
-                      { id: 41, label: 'Кобия', value: 'cobia' },
-                      { id: 42, label: 'Королевская макрель', value: 'kingMackerel' },
-                      { id: 43, label: 'Горбыль', value: 'mullet' },
-                      { id: 44, label: 'Амберджек', value: 'amberjack' },
-                      { id: 45, label: 'Рыба-петух', value: 'triggerfish' },
-                      { id: 46, label: 'Желтопёрый групер', value: 'yellowfinGrouper' },
-                      { id: 47, label: 'Парусник', value: 'sailfish' },
-                      { id: 48, label: 'Пятнистая форель', value: 'speckledTrout' },
-                      { id: 49, label: 'Барракуда', value: 'barracuda' },
-                      { id: 50, label: 'Бонито', value: 'bonito' },
-                      { id: 51, label: 'Спинорог', value: 'spinnerShark' },
-                      { id: 52, label: 'Черноперая акула', value: 'blacktipShark' },
+                      { label: 'Карп', value: 'carp' },
+                      { label: 'Сазан', value: 'sazan' },
+                      { label: 'Белый амур', value: 'whiteAmur' },
+                      { label: 'Черный амур', value: 'blackAmur' },
+                      { label: 'Сом обыковенный', value: 'commonCatfish' },
+                      { label: 'Сом канальный', value: 'channelCatfish' },
+                      { label: 'Толстолобик', value: 'silverCarp' },
+                      { label: 'Форель радужная', value: 'rainbowTrout' },
+                      { label: 'Форель золотая', value: 'goldenTrout' },
+                      { label: 'Щука', value: 'pike' },
+                      { label: 'Осетр', value: 'sturgeon' },
+                      { label: 'Белуга', value: 'belugaSturgeon' },
+                      { label: 'Линь', value: 'tench' },
+                      { label: 'Сиг', value: 'grayling' },
+                      { label: 'Судак', value: 'zander' },
+                      { label: 'Карась', value: 'crucianCarp' },
+                      { label: 'Окунь', value: 'perch' },
+                      { label: 'Жерех', value: 'roach' },
+                      { label: 'Лещ', value: 'bream' },
+                      { label: 'Хариус европейский', value: 'EuropeanChub' },
+                      { label: 'Таймень', value: 'taimen' },
+                      { label: 'Налим', value: 'salmon' },
+                      { label: 'Язь', value: 'grayling' },
+                      { label: 'Нельма', value: 'nelma' },
+                      { label: 'Плотва', value: 'roach' },
+                      { label: 'Муксун', value: 'muksun' },
+                      { label: 'Пелядь', value: 'vendace' },
+                      { label: 'Красноперка', value: 'ruffe' },
+                      { label: 'Морской карась', value: 'seaBream' },
+                      { label: 'Каранакс', value: 'crappie' },
+                      { label: 'Марлин', value: 'marlin' },
+                      { label: 'Желтохвост', value: 'yellowtail' },
+                      { label: 'Ваху', value: 'wahoo' },
+                      { label: 'Корифена (махи-махи)', value: 'dorado' },
+                      { label: 'Луциан-кубера', value: 'cuberaSnapper' },
+                      { label: 'Красный луциан', value: 'redSnapper' },
+                      { label: 'Снук', value: 'snook' },
+                      { label: 'Пермит', value: 'permit' },
+                      { label: 'Тунец', value: 'tuna' },
+                      { label: 'Камбала', value: 'flounder' },
+                      { label: 'Кобия', value: 'cobia' },
+                      { label: 'Королевская макрель', value: 'kingMackerel' },
+                      { label: 'Горбыль', value: 'mullet' },
+                      { label: 'Амберджек', value: 'amberjack' },
+                      { label: 'Рыба-петух', value: 'triggerfish' },
+                      { label: 'Желтопёрый групер', value: 'yellowfinGrouper' },
+                      { label: 'Парусник', value: 'sailfish' },
+                      { label: 'Пятнистая форель', value: 'speckledTrout' },
+                      { label: 'Барракуда', value: 'barracuda' },
+                      { label: 'Бонито', value: 'bonito' },
+                      { label: 'Спинорог', value: 'spinnerShark' },
+                      { label: 'Черноперая акула', value: 'blacktipShark' },
                     ].filter(item => currentSector?.fishType?.includes(item?.value))}
                   />
                 )}
+                <FieldGroup
+                  title="Виды рыб"
+                  items={[
+                    { label: 'Карп', value: 'carp' },
+                    { label: 'Сазан', value: 'sazan' },
+                    { label: 'Белый амур', value: 'whiteAmur' },
+                    { label: 'Черный амур', value: 'blackAmur' },
+                    { label: 'Сом обыковенный', value: 'commonCatfish' },
+                    { label: 'Сом канальный', value: 'channelCatfish' },
+                    { label: 'Толстолобик', value: 'silverCarp' },
+                    { label: 'Форель радужная', value: 'rainbowTrout' },
+                    { label: 'Форель золотая', value: 'goldenTrout' },
+                    { label: 'Щука', value: 'pike' },
+                    { label: 'Осетр', value: 'sturgeon' },
+                    { label: 'Белуга', value: 'belugaSturgeon' },
+                    { label: 'Линь', value: 'tench' },
+                    { label: 'Сиг', value: 'grayling' },
+                    { label: 'Судак', value: 'zander' },
+                    { label: 'Карась', value: 'crucianCarp' },
+                    { label: 'Окунь', value: 'perch' },
+                    { label: 'Жерех', value: 'roach' },
+                    { label: 'Лещ', value: 'bream' },
+                    { label: 'Хариус европейский', value: 'EuropeanChub' },
+                    { label: 'Таймень', value: 'taimen' },
+                    { label: 'Налим', value: 'salmon' },
+                    { label: 'Язь', value: 'grayling' },
+                    { label: 'Нельма', value: 'nelma' },
+                    { label: 'Плотва', value: 'roach' },
+                    { label: 'Муксун', value: 'muksun' },
+                    { label: 'Пелядь', value: 'vendace' },
+                    { label: 'Красноперка', value: 'ruffe' },
+                    { label: 'Морской карась', value: 'seaBream' },
+                    { label: 'Каранакс', value: 'crappie' },
+                    { label: 'Марлин', value: 'marlin' },
+                    { label: 'Желтохвост', value: 'yellowtail' },
+                    { label: 'Ваху', value: 'wahoo' },
+                    { label: 'Корифена (махи-махи)', value: 'dorado' },
+                    { label: 'Луциан-кубера', value: 'cuberaSnapper' },
+                    { label: 'Красный луциан', value: 'redSnapper' },
+                    { label: 'Снук', value: 'snook' },
+                    { label: 'Пермит', value: 'permit' },
+                    { label: 'Тунец', value: 'tuna' },
+                    { label: 'Камбала', value: 'flounder' },
+                    { label: 'Кобия', value: 'cobia' },
+                    { label: 'Королевская макрель', value: 'kingMackerel' },
+                    { label: 'Горбыль', value: 'mullet' },
+                    { label: 'Амберджек', value: 'amberjack' },
+                    { label: 'Рыба-петух', value: 'triggerfish' },
+                    { label: 'Желтопёрый групер', value: 'yellowfinGrouper' },
+                    { label: 'Парусник', value: 'sailfish' },
+                    { label: 'Пятнистая форель', value: 'speckledTrout' },
+                    { label: 'Барракуда', value: 'barracuda' },
+                    { label: 'Бонито', value: 'bonito' },
+                    { label: 'Спинорог', value: 'spinnerShark' },
+                    { label: 'Черноперая акула', value: 'blacktipShark' },
+                  ].filter(item => currentSector?.fishType?.includes(item?.value))}
+                />
               </div>
             </div>
             <div style={{ paddingTop: px(20) }}>

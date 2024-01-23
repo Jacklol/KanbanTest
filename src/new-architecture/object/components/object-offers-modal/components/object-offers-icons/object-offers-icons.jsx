@@ -6,14 +6,26 @@ import { px } from '../../../../../utils';
 
 export const ObjectOffersIcons = currentSector => {
   console.log('currentSector icon:>', currentSector);
-  const icon = useMemo(() => {
-    'shore';
-  }, [currentSector]);
+  const icon = useMemo(
+    () =>
+      currentSector?.objects?.includes('house')
+        ? 'house'
+        : currentSector?.place?.freeZone === 'true'
+          ? 'free'
+          : currentSector?.objects?.includes('alcove')
+            ? 'alcove'
+            : 'bath',
+    [currentSector],
+  );
+
+  console.log('.icon:', icon);
+  console.log(currentSector?.objects?.includes('house'));
   return (
     <div style={{ gap: px(8) }} className="flex items-center justify-center">
       <div style={{ gap: px(8) }} className="flex items-center justify-center">
         <div
           className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
+            // eslint-disable-next-line sonarjs/no-duplicate-string
             icon !== 'shore' && 'opacity-30'
           }`}
           style={{ width: px(42), height: px(43) }}
@@ -65,7 +77,12 @@ export const ObjectOffersIcons = currentSector => {
           style={{ width: px(42), height: px(43) }}
           disabled
         >
-          <Icon type={TypesIcon.ICEAVATAR} viewBox="0 0 36 33" width={px(36)} height={px(33)} />
+          <Icon
+            type={TypesIcon.BATHHOUSEAVATAR}
+            viewBox="0 0 36 33"
+            width={px(36)}
+            height={px(33)}
+          />
         </div>
       </div>
     </div>

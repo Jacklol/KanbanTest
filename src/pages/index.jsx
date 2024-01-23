@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { ObjectStack } from '../new-architecture/object';
 import { UserProfileStack } from '../new-architecture/user-profile';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
@@ -73,7 +74,6 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { ObjectStack } from '../new-architecture/object';
 
 export const Router = () => (
   <StateProvider>
