@@ -13,13 +13,14 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
   const navigate = useNavigate();
-  const handleNavigateBack = () => {
-    navigate(-1);
+
+  const handleNavigate = path => {
+    navigate(path);
   };
 
   return (
     <div className="global-container ">
-      <HeaderColorBack onClick={handleNavigateBack} />
+      <HeaderColorBack onClick={() => handleNavigate(-1)} />
       <main>
         <p
           style={{
@@ -122,20 +123,20 @@ export const CardsTypesPage = () => {
           >
             <RoundedButton bgShadow>
               <Icon
-                onClick={() => {}}
-                type={TypesIcon.SORT}
-                viewBox="0 0 25 23.607"
-                width={px(25)}
-                height={px(23.607)}
+                onClick={() => navigate(`/add-loyal-card`)}
+                type={TypesIcon.PLUSBIG}
+                viewBox="0 0 24.846 24.847"
+                width={px(24.846)}
+                height={px(24.847)}
               />
             </RoundedButton>
-            <RoundedButton bgShadow bgColor="#39CA1C">
+            <RoundedButton bgShadow>
               <Icon
                 // onClick={handleSelectedAll}
-                type={TypesIcon.CARDBACK}
-                viewBox="0 0 30.477 26.632"
-                width={px(30.477)}
-                height={px(26.632)}
+                type={TypesIcon.SEARCH}
+                viewBox="0 0 22.357 22.357"
+                width={px(22.357)}
+                height={px(22.357)}
               />
             </RoundedButton>
 
