@@ -104,7 +104,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={`${routes.objectDescription}/:id`}
+        path={routes.objectDescription}
         element={
           <RootRouter>
             <ObjectDescriptionPage />
@@ -120,7 +120,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={`${routes.userObject}/:id`}
+        path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />

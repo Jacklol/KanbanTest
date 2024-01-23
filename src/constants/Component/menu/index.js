@@ -47,7 +47,7 @@ export const menuObjectItems = [
     width: px(28.214),
     height: px(28.214),
     viewBox: '0 0 28.214 28.214',
-    link: 'user-object',
+    link: '/user-object',
   },
   {
     icon: TypesIcon.SCREEN,
