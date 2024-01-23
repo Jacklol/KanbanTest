@@ -1,22 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Button, DatePicker, HeaderColorBack } from '../../components';
+import { Button, CardInformation, DatePicker, HeaderColorBack } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
-import { AddLoyalCardPageClientsService } from '../../components/add-loyal-card-page-clients-service';
-import { AddLoyalCardPageTextarea } from '../../components/add-loyal-card-page-textarea';
-import { FooterDropdown } from '../../components/footer-dropdown';
-import {
-  addLoyalCardPageLabels,
-  kindAddLoyalCardPage,
-  nameAddLoyalCardPage,
-  pickerTitleAddLoyalCardPage,
-  statusAddLoyalCardPage,
-  typeAddLoyalCardPage,
-  validityAddLoyalCardPage,
-} from '../../constants/Component';
+import { kinds, names, status, types } from '../../constants/Component/add-loyal-card';
+import { periodData, priceData } from '../../constants/Component/date-picker';
+import { createObjectDram, formatDateForCard, sumThreeStrings } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { createObjectDram } from '../../constants/Function';
 
 export const AddLoyalCardPage = () => {
   const navigate = useNavigate();
@@ -32,67 +22,101 @@ export const AddLoyalCardPage = () => {
     setShow(true);
   };
 
-  const [value, setValue] = useState({
-    status: '10%',
-    validity: '00/00',
-    kind: 'Скидочная',
-    type: 'Платная',
+  const [values, setValues] = useState({
     name: 'Classic',
+    kind: 'Скидочная',
+    status: '10%',
+    priceFirstNumber: '0',
+    priceSecondNumber: '0',
+    priceThirdNumber: '0',
+    month: 'Март',
+    year: '2023',
+    type: 'С оплатой',
   });
 
   const drumData = [
     {
-      pickerId: 1,
-      title: '',
-      data: createObjectDram(['status'], periodEndData?.periodEnd),
+      drumId: 1,
+      title: 'Имя карты',
+      data: {
+        name: names,
+      },
+      value: values?.name,
     },
     {
-      pickerId: 2,
-      title: startPeriod,
-      data: createObjectDram(['validity'], periodEndData?.periodEnd),
+      drumId: 2,
+      title: 'Вид карты',
+      data: createObjectDram(['kind'], kinds),
+      value: values?.kind,
     },
     {
-      pickerId: 3,
-      title: startPeriod,
-      data: createObjectDram(['kind'], periodEndData?.periodEnd),
+      drumId: 3,
+      title: 'Тип карты',
+      data: createObjectDram(['type'], types),
+      value: values?.type,
     },
     {
-      pickerId: 4,
-      title: startPeriod,
-      data: createObjectDram(['type'], periodEndData?.periodEnd),
+      drumId: 4,
+      title: 'Условия получения',
+      data: createObjectDram(
+        ['priceFirstNumber', 'priceSecondNumber', 'priceThirdNumber'],
+        priceData?.freeFirstNumber,
+        priceData?.freeSecondNumber,
+        priceData?.freeThirdNumber,
+      ),
+      value: sumThreeStrings(
+        values?.priceFirstNumber,
+        values?.priceSecondNumber,
+        values?.priceThirdNumber,
+      ),
     },
     {
-      pickerId: 5,
-      title: startPeriod,
-      data: createObjectDram(['name'], periodEndData?.periodEnd),
+      drumId: 5,
+      title: 'Статус карты',
+      data: createObjectDram(['status'], status),
+      value: values?.status,
+    },
+    {
+      drumId: 6,
+      title: 'Срок действия',
+      data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
+      value: formatDateForCard(values?.month, values?.year),
     },
   ];
 
-  const onchangeValue = value => {
+  const onchangeValue = element => {
     if (drumId === 1) {
-      setValue({
-        ...value,
-        status: value?.status,
+      setValues({
+        ...element,
+        name: element?.name,
       });
     } else if (drumId === 2) {
-      setValue({
-        ...value,
-        validity: value?.validity,
+      setValues({
+        ...element,
+        kind: element?.kind,
       });
     } else if (drumId === 3) {
-      setValue({
-        ...value,
-        kind: value?.kind,
+      setValues({
+        ...element,
+        type: element?.type,
       });
     } else if (drumId === 4) {
-      setValue({
-        ...value,
-        type: value?.type,
+      setValues({
+        ...element,
+        priceFirstNumber: element?.priceFirstNumber,
+        priceSecondNumber: element?.priceSecondNumber,
+        priceThirdNumber: element?.priceThirdNumber,
       });
     } else if (drumId === 5) {
-      setValue({
-        ...value,
-        name: value?.name,
+      setValues({
+        ...element,
+        status: element?.status,
+      });
+    } else if (drumId === 6) {
+      setValues({
+        ...element,
+        month: element?.month,
+        year: element?.year,
       });
     }
   };
@@ -102,55 +126,15 @@ export const AddLoyalCardPage = () => {
         isLine
         modalId={1}
         singleItem
-        title={drumData?.[drumId - 1]?.title}
+        title={`Создать карту. ${drumData?.[drumId - 1]?.title}`}
         show={show}
         setShow={setShow}
         data={drumData?.[drumId - 1]?.data}
         setPickerValue={onchangeValue}
-        pickerValue={value}
+        pickerValue={values}
         buttonTitle="Применить"
       />
-      {/* <DatePicker
-        singleItem
-        title={pickerTitleAddLoyalCardPage.map(item => item.id === id && item.title)}
-        setShow={setShow}
-        show={show}
-        data={
-          id === 1
-            ? nameAddLoyalCardPage
-            : id === 2
-              ? kindAddLoyalCardPage
-              : id === 3
-                ? typeAddLoyalCardPage
-                : id === 5
-                  ? statusAddLoyalCardPage
-                  : id === 6 && validityAddLoyalCardPage
-        }
-        setPickerValue={
-          id === 1
-            ? setCardName
-            : id === 2
-              ? setCardKind
-              : id === 3
-                ? setCardType
-                : id === 5
-                  ? setCardStatus
-                  : id === 6 && setValidity
-        }
-        pickerValue={
-          id === 1
-            ? cardName
-            : id === 2
-              ? cardKind
-              : id === 3
-                ? cardType
-                : id === 5
-                  ? cardStatus
-                  : id === 6 && validity
-        }
-        buttonTitle="Применить"
-        isLine
-      /> */}
+
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
@@ -173,22 +157,22 @@ export const AddLoyalCardPage = () => {
         >
           Создавайте сколько угодно карт с <br /> разными номиналами и условиями.
         </p>
-
         <AddLoyalCard
-          status={cardStatus?.status}
-          name={cardName?.name}
-          validity={validity?.validity}
+          status={values?.status}
+          name={values?.name}
+          validity={formatDateForCard(values?.month, values?.year)}
         />
-
         <div
           className=" footer__dropdowns "
           style={{
             background: 'white',
           }}
         >
-          {addLoyalCardPageLabels?.map(item =>
+          <CardInformation data={drumData} onChange={openPicker} />
+          {/* {addLoyalCardPageLabels?.map(item =>
             item.id === 8 ? (
               <div
+                key={item?.id}
                 className="flex-column flex"
                 style={{
                   gap: px(10),
@@ -251,7 +235,7 @@ export const AddLoyalCardPage = () => {
                 )}
               </FooterDropdown>
             ),
-          )}
+          )} */}
         </div>
         <div
           style={{
