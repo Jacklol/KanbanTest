@@ -954,24 +954,6 @@ export const addLoyalCardPageLabels = [
     paddingBottom: 30,
   },
 ];
-export const statusAddLoyalCardPage = {
-  status: ['5%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
-};
-export const validityAddLoyalCardPage = {
-  validity: ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'],
-};
-
-export const kindAddLoyalCardPage = {
-  kind: ['Скидочная', 'Клубная', 'Льготная'],
-};
-
-export const typeAddLoyalCardPage = {
-  type: ['-', 'С оплатой', 'Бесплатная', '-'],
-};
-
-export const nameAddLoyalCardPage = {
-  name: ['-', 'Gold', 'Classic', 'Premium', '-'],
-};
 
 export const pickerTitleAddLoyalCardPage = [
   { id: 1, title: 'Создать карту.Имя карты' },
