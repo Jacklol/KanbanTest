@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { FooterSlider, HeaderColorBack, RoundedButton } from '../../components';
+import { FooterSlider, HeaderColorBack, RoundedButton, SearchCard } from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
@@ -12,6 +12,7 @@ import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
+  const [show, setShow] = useState(false);
   const navigate = useNavigate();
 
   const handleNavigate = path => {
@@ -114,6 +115,7 @@ export const CardsTypesPage = () => {
         >
           Редактировать карту
         </div>
+        <SearchCard title="Клубные карты" setShow={setShow} show={show} buttonTitle="Найти" />
         <div className="bottom_overlay-buttons">
           <div
             style={{
