@@ -12,155 +12,165 @@ import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
   const navigate = useNavigate();
 
   const handleNavigate = path => {
     navigate(path);
   };
 
+  const onClose = () => {
+    setShow(false);
+  };
+
+  const onOpen = () => {
+    setShow(true);
+  };
+
   return (
-    <div className="global-container ">
+    <div className="global-container">
       <HeaderColorBack onClick={() => handleNavigate(-1)} />
       <main>
-        <p
-          style={{
-            fontSize: px(32),
-            lineHeight: px(32),
-            paddingTop: px(26),
-            paddingBottom: px(5),
-          }}
-          className="text-center font-light"
-        >
-          Виды карт
-          <br /> и привилегии
-        </p>
-
-        <p
-          className="text-center font-normal"
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-        >
-          Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
-        </p>
-
-        <div
-          className="w-full"
-          style={{
-            padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
-          }}
-        >
-          <FooterSlider slidesPerView={2} gap={20} cards pagination>
-            {cardTypesPageCardData.map(item => (
-              <SwiperSlide key={item?.id} className="swiper-slide">
-                <div
-                  style={{
-                    width: px(135),
-                    height: px(100),
-                  }}
-                >
-                  <LoyalCard
-                    color={item?.textColor}
-                    bgColor={item?.bgColor}
-                    bgImg={item?.bgImg}
-                    cardNumber={item?.cardNumber}
-                    ownerName={item?.ownerName}
-                    cardType={item?.cardType}
-                    percent={item?.percent}
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </FooterSlider>
-        </div>
-
-        <div
-          className=" footer__dropdowns "
-          style={{
-            background: 'white',
-          }}
-        >
-          {cardTypesPageLabels.map(item => (
-            <FooterDropdown
-              key={item?.id}
-              label={item.label}
-              isDropdownIcon={item.isDropdownIcon}
-              color="#000"
-              value={item.value}
-              options={item.option}
-              optionsColorBlack
-              labelFontSize={item.labelFontSize || 15}
-              labelLineHeight={item.labelLineHeight || 20}
-              fill="black"
-              paddingTop={item.paddingTop || 20}
-              paddingBottom={item.paddingBottom || 22}
-              borderBottom
-              borderTop={false}
-              fontSize={15}
-              lineHeight={20}
-            />
-          ))}
-        </div>
-
-        <div
-          className="text-center font-normal text-[#0a84fe]"
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-            paddingTop: px(20),
-            paddingBottom: px(24),
-          }}
-        >
-          Редактировать карту
-        </div>
-        <SearchCard title="Клубные карты" setShow={setShow} show={show} buttonTitle="Найти" />
-        <div className="bottom_overlay-buttons">
-          <div
+        <div style={{ paddingBottom: px(80) }}>
+          <p
             style={{
-              gap: px(10),
+              fontSize: px(32),
+              lineHeight: px(32),
+              paddingTop: px(26),
+              paddingBottom: px(5),
             }}
-            className="flex"
+            className="text-center font-light"
           >
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={() => navigate(`/add-loyal-card`)}
-                type={TypesIcon.PLUSBIG}
-                viewBox="0 0 24.846 24.847"
-                width={px(24.846)}
-                height={px(24.847)}
-              />
-            </RoundedButton>
-            <RoundedButton bgShadow>
-              <Icon
-                // onClick={handleSelectedAll}
-                type={TypesIcon.SEARCH}
-                viewBox="0 0 22.357 22.357"
-                width={px(22.357)}
-                height={px(22.357)}
-              />
-            </RoundedButton>
+            Виды карт
+            <br /> и привилегии
+          </p>
 
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={() => {}}
-                type={TypesIcon.ERASER}
-                viewBox="0 0 29.516 23.866"
-                width={px(29.516)}
-                height={px(23.866)}
-              />
-            </RoundedButton>
+          <p
+            className="text-center font-normal"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
+          </p>
 
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={() => {}}
-                type={TypesIcon.SEARCH}
-                viewBox="0 0 22.357 22.357"
-                width={px(22.357)}
-                height={px(22.357)}
+          <div
+            className="w-full"
+            style={{
+              padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+            }}
+          >
+            <FooterSlider slidesPerView={2} gap={20} cards pagination>
+              {cardTypesPageCardData.map(item => (
+                <SwiperSlide key={item?.id} className="swiper-slide">
+                  <div
+                    style={{
+                      width: px(135),
+                      height: px(100),
+                    }}
+                  >
+                    <LoyalCard
+                      color={item?.textColor}
+                      bgColor={item?.bgColor}
+                      bgImg={item?.bgImg}
+                      cardNumber={item?.cardNumber}
+                      ownerName={item?.ownerName}
+                      cardType={item?.cardType}
+                      percent={item?.percent}
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </FooterSlider>
+          </div>
+
+          <div
+            className=" footer__dropdowns "
+            style={{
+              background: 'white',
+            }}
+          >
+            {cardTypesPageLabels.map(item => (
+              <FooterDropdown
+                key={item?.id}
+                label={item.label}
+                isDropdownIcon={item.isDropdownIcon}
+                color="#000"
+                value={item.value}
+                options={item.option}
+                optionsColorBlack
+                labelFontSize={item.labelFontSize || 15}
+                labelLineHeight={item.labelLineHeight || 20}
+                fill="black"
+                paddingTop={item.paddingTop || 20}
+                paddingBottom={item.paddingBottom || 22}
+                borderBottom
+                borderTop={false}
+                fontSize={15}
+                lineHeight={20}
               />
-            </RoundedButton>
+            ))}
+          </div>
+
+          <div
+            className="text-center font-normal text-[#0a84fe]"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              paddingTop: px(20),
+              paddingBottom: px(24),
+            }}
+          >
+            Редактировать карту
+          </div>
+          <SearchCard title="Клубные карты" isOpen={show} onClose={onClose} buttonTitle="Найти" />
+          <div className="bottom_overlay-buttons">
+            <div
+              style={{
+                gap: px(10),
+              }}
+              className="flex"
+            >
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => navigate(`/add-loyal-card`)}
+                  type={TypesIcon.PLUSBIG}
+                  viewBox="0 0 24.846 24.847"
+                  width={px(24.846)}
+                  height={px(24.847)}
+                />
+              </RoundedButton>
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={onOpen}
+                  type={TypesIcon.SEARCH}
+                  viewBox="0 0 22.357 22.357"
+                  width={px(22.357)}
+                  height={px(22.357)}
+                />
+              </RoundedButton>
+
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => {}}
+                  type={TypesIcon.SURPRISE}
+                  viewBox="0 0 23.072 22.972"
+                  width={px(23.072)}
+                  height={px(22.972)}
+                />
+              </RoundedButton>
+
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => {}}
+                  type={TypesIcon.LIST}
+                  viewBox="0 0 23.113 16.403"
+                  width={px(23.113)}
+                  height={px(16.403)}
+                />
+              </RoundedButton>
+            </div>
           </div>
         </div>
       </main>

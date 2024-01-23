@@ -64,9 +64,7 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
             marginTop={43}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              setShow(false);
-            }}
+            onClick={onClose}
           >
             Применить
           </Button>
