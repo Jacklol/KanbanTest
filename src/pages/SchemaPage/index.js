@@ -26,7 +26,7 @@ export const SchemaPage = () => {
   const [ind, setInd] = useState(0);
 
   const { show, handleShow, handleClose } = useContext(StateContext);
-  const data = useSelector(eventObjectSelector);
+  const data = useSelector(eventObjectSelector); // данные об объекте
 
   const [tempImg, setTempImg] = useState();
 
@@ -144,6 +144,8 @@ export const SchemaPage = () => {
               setCroppedImage={setCroppedImage}
               setFilesSrc={setFilesSrc}
               filesSrc={filesSrc}
+              images={schema}
+              setInputsData={setInputsData}
             />
           </DraggableModal>
         </div>
@@ -213,7 +215,7 @@ export const SchemaPage = () => {
             borderRadius={0}
             disabled={(!croppedImage || !inputsData?.title) && ind === schema.length}
             onClick={() => {
-              hadleSave(index, croppedImage);
+              hadleSave(croppedImage);
             }}
           >
             Применить

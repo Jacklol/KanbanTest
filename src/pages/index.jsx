@@ -112,7 +112,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={`${routes.objectDescription}/:id`}
+        path={routes.objectDescription}
         element={
           <RootRouter>
             <ObjectDescriptionPage />
@@ -128,7 +128,7 @@ export const Router = () => (
           }
         /> */}
       <Route
-        path={`${routes.userObject}/:id`}
+        path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />
@@ -329,7 +329,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.clubCards}
+        path={`${routes.clubCards}/:id`}
         element={
           <RootRouter>
             <ClubCardsPage />
@@ -479,7 +479,7 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id/:index`}
+        path={`${routes.objectNews}`}
         element={
           <RootRouter>
             <ObjectNewsPage />

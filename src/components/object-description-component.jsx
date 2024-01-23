@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/no-null */
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { updateContacts } from '../actions/contacts';
 import { updateEvent } from '../actions/event';
@@ -22,6 +22,8 @@ import { MapsObjectDescription } from './maps-object-description';
 import { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
 import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
+import { useNavigate } from 'react-router';
+import { authActiveIdSelector } from '../selectors/auth';
 
 export const ObjectDescriptionComponent = ({
   data,
@@ -41,6 +43,9 @@ export const ObjectDescriptionComponent = ({
   const [id, setId] = useState(null);
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
+  const navigate = useNavigate();
+
+  const eventId = useSelector(authActiveIdSelector);
 
   const [timePhone1, setTimePhone1] = useState({
     hour: contacts?.mainPhoneStartTime || 'Время.',
@@ -278,7 +283,11 @@ export const ObjectDescriptionComponent = ({
         isLine
       />
       <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack onClick={() => {}} />
+        <HeaderColorBack
+          onClick={() => {
+            navigate(`/user-object`);
+          }}
+        />
       </div>
 
       <div

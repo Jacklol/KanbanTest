@@ -1,7 +1,13 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getEvent, getEvents, getProfileEvent, locationEvent } from '../../actions/event';
+import {
+  addActiveObjectId,
+  getEvent,
+  getEvents,
+  getProfileEvent,
+  locationEvent,
+} from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
@@ -12,6 +18,8 @@ export const event = createReducer({}, builder => {
   builder.addCase(getEvent.fulfilled, (state, { payload }) => ({
     ...state,
     event: payload?.data,
+    logoImageUrl: payload?.data?.EventAttachment?.find(index => index.type === 'LOGO')?.imageUrl,
+    name: payload?.data?.name,
   }));
   builder.addCase(getProfileEvent.fulfilled, (state, { payload }) => ({
     ...state,
@@ -31,7 +39,7 @@ export const eventObject = createReducer({}, builder => {
       payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
-            src: `https://spx.yudgin.com${
+            src: `${process.env.REACT_APP_STATIC_URL}${
               payload?.data?.EventAttachment?.filter(index => index.type === type)[0].imageUrl
             }`,
             type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
@@ -42,7 +50,7 @@ export const eventObject = createReducer({}, builder => {
       payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').length > 0
         ? payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').map(item => ({
             id: item?.id,
-            src: `https://spx.yudgin.com${item?.imageUrl}`,
+            src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
             type: item?.type,
           }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
@@ -51,18 +59,20 @@ export const eventObject = createReducer({}, builder => {
       payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').length > 0
         ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').map(item => ({
             id: item?.id,
-            src: `https://spx.yudgin.com${item?.imageUrl}`,
+            src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
             type: item?.type,
             title: item?.title,
           }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
+
+    news: payload?.data?.EventNews,
 
     emptyIndex: objectImageTypeSlider
       .map((type, index_) =>
         payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
           ? {
               id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
-              src: `https://spx.yudgin.com${
+              src: `${process.env.REACT_APP_STATIC_URL}${
                 payload?.data?.EventAttachment?.filter(index => index.type === type)[0].imageUrl
               }`,
               type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,

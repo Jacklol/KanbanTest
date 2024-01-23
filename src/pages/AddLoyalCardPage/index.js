@@ -1,9 +1,11 @@
-import { Button, DatePicker, HeaderColorBack } from '../../components';
-import FooterDropdown from '../../components/footer-dropdown';
 import React, { useState } from 'react';
-import { px } from '../../constants/Px';
 import { useNavigate } from 'react-router';
-import AddLoyalCard from '../../components/add-loyal-card';
+
+import { Button, DatePicker, HeaderColorBack } from '../../components';
+import { AddLoyalCard } from '../../components/add-loyal-card';
+import { AddLoyalCardPageClientsService } from '../../components/add-loyal-card-page-clients-service';
+import { AddLoyalCardPageTextarea } from '../../components/add-loyal-card-page-textarea';
+import { FooterDropdown } from '../../components/footer-dropdown';
 import {
   addLoyalCardPageLabels,
   kindAddLoyalCardPage,
@@ -13,8 +15,8 @@ import {
   typeAddLoyalCardPage,
   validityAddLoyalCardPage,
 } from '../../constants/Component';
-import AddLoyalCardPageTextarea from '../../components/add-loyal-card-page-textarea';
-import AddLoyalCardPageClientsService from '../../components/add-loyal-card-page-clients-service';
+import { px } from '../../constants/Px';
+import { createObjectDram } from '../../constants/Function';
 
 export const AddLoyalCardPage = () => {
   const navigate = useNavigate();
@@ -23,63 +25,132 @@ export const AddLoyalCardPage = () => {
   };
 
   const [show, setShow] = useState(false);
-  const [id, setId] = useState(null);
-  const [cardStatus, setCardStatus] = useState({ status: '10%' });
-  const [validity, setValidity] = useState({ validity: '00/00' });
-  const [cardKind, setCardKind] = useState({ kind: 'Скидочная' });
-  const [cardType, setCardType] = useState({ type: 'Платная' });
-  const [cardName, setCardName] = useState({ name: 'Classic' });
+  const [drumId, setDrumId] = useState(1);
 
-  const openPicker = (value) => {
-    setId(value);
+  const openPicker = value => {
+    setDrumId(value);
     setShow(true);
   };
 
+  const [value, setValue] = useState({
+    status: '10%',
+    validity: '00/00',
+    kind: 'Скидочная',
+    type: 'Платная',
+    name: 'Classic',
+  });
+
+  const drumData = [
+    {
+      pickerId: 1,
+      title: '',
+      data: createObjectDram(['status'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 2,
+      title: startPeriod,
+      data: createObjectDram(['validity'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 3,
+      title: startPeriod,
+      data: createObjectDram(['kind'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 4,
+      title: startPeriod,
+      data: createObjectDram(['type'], periodEndData?.periodEnd),
+    },
+    {
+      pickerId: 5,
+      title: startPeriod,
+      data: createObjectDram(['name'], periodEndData?.periodEnd),
+    },
+  ];
+
+  const onchangeValue = value => {
+    if (drumId === 1) {
+      setValue({
+        ...value,
+        status: value?.status,
+      });
+    } else if (drumId === 2) {
+      setValue({
+        ...value,
+        validity: value?.validity,
+      });
+    } else if (drumId === 3) {
+      setValue({
+        ...value,
+        kind: value?.kind,
+      });
+    } else if (drumId === 4) {
+      setValue({
+        ...value,
+        type: value?.type,
+      });
+    } else if (drumId === 5) {
+      setValue({
+        ...value,
+        name: value?.name,
+      });
+    }
+  };
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <DatePicker
-        singleItem={true}
-        title={pickerTitleAddLoyalCardPage.map((item) => {
-          return item.id === id && item.title;
-        })}
+        isLine
+        modalId={1}
+        singleItem
+        title={drumData?.[drumId - 1]?.title}
+        show={show}
+        setShow={setShow}
+        data={drumData?.[drumId - 1]?.data}
+        setPickerValue={onchangeValue}
+        pickerValue={value}
+        buttonTitle="Применить"
+      />
+      {/* <DatePicker
+        singleItem
+        title={pickerTitleAddLoyalCardPage.map(item => item.id === id && item.title)}
         setShow={setShow}
         show={show}
         data={
           id === 1
             ? nameAddLoyalCardPage
             : id === 2
-            ? kindAddLoyalCardPage
-            : id === 3
-            ? typeAddLoyalCardPage
-            : id === 5
-            ? statusAddLoyalCardPage
-            : id === 6 && validityAddLoyalCardPage
+              ? kindAddLoyalCardPage
+              : id === 3
+                ? typeAddLoyalCardPage
+                : id === 5
+                  ? statusAddLoyalCardPage
+                  : id === 6 && validityAddLoyalCardPage
         }
         setPickerValue={
           id === 1
             ? setCardName
             : id === 2
-            ? setCardKind
-            : id === 3
-            ? setCardType
-            : id === 5
-            ? setCardStatus
-            : id === 6 && setValidity
+              ? setCardKind
+              : id === 3
+                ? setCardType
+                : id === 5
+                  ? setCardStatus
+                  : id === 6 && setValidity
         }
         pickerValue={
           id === 1
             ? cardName
             : id === 2
-            ? cardKind
-            : id === 3
-            ? cardType
-            : id === 5
-            ? cardStatus
-            : id === 6 && validity
+              ? cardKind
+              : id === 3
+                ? cardType
+                : id === 5
+                  ? cardStatus
+                  : id === 6 && validity
         }
-        buttonTitle='Применить'
+        buttonTitle="Применить"
         isLine
-      />
+      /> */}
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
@@ -88,13 +159,13 @@ export const AddLoyalCardPage = () => {
             lineHeight: px(32),
             marginTop: px(20),
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           Создать карту
         </p>
 
         <p
-          className='font-normal text-center'
+          className="text-center font-normal"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -110,13 +181,34 @@ export const AddLoyalCardPage = () => {
         />
 
         <div
-          className=' footer__dropdowns '
+          className=" footer__dropdowns "
           style={{
             background: 'white',
           }}
         >
-          {addLoyalCardPageLabels?.map((item) =>
-            item.id !== 8 ? (
+          {addLoyalCardPageLabels?.map(item =>
+            item.id === 8 ? (
+              <div
+                className="flex-column flex"
+                style={{
+                  gap: px(10),
+                  paddingTop: px(10),
+                  paddingBottom: px(10),
+                }}
+              >
+                {item?.links.map(element => (
+                  <p
+                    className="font-normal text-[#0a84fe]"
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                  >
+                    {element?.label}
+                  </p>
+                ))}
+              </div>
+            ) : (
               <FooterDropdown
                 onClick={
                   item.id === 1 || item.id === 2 || item.id === 3 || item.id === 5 || item.id === 6
@@ -126,28 +218,28 @@ export const AddLoyalCardPage = () => {
                 noOpenOption={item.id < 7}
                 label={item?.label}
                 isDropdownIcon={item?.isDropdownIcon}
-                color={'#000'}
+                color="#000"
                 value={
                   item?.id === 1
                     ? cardName?.name
                     : item?.id === 2
-                    ? cardKind?.kind
-                    : item?.id === 3
-                    ? cardType?.type
-                    : item?.id === 5
-                    ? cardStatus?.status
-                    : item?.id === 6
-                    ? validity?.validity
-                    : item?.value
+                      ? cardKind?.kind
+                      : item?.id === 3
+                        ? cardType?.type
+                        : item?.id === 5
+                          ? cardStatus?.status
+                          : item?.id === 6
+                            ? validity?.validity
+                            : item?.value
                 }
                 options={item?.option}
                 optionsColorBlack
                 labelFontSize={item?.labelFontSize || 15}
                 labelLineHeight={item?.labelLineHeight || 20}
-                fill={'black'}
+                fill="black"
                 paddingTop={item?.paddingTop || 24}
                 paddingBottom={item?.paddingBottom || 26}
-                borderBottom={true}
+                borderBottom
                 borderTop={item?.bottomTop || false}
                 fontSize={15}
                 lineHeight={20}
@@ -158,27 +250,6 @@ export const AddLoyalCardPage = () => {
                   item?.id === 12 && <AddLoyalCardPageClientsService />
                 )}
               </FooterDropdown>
-            ) : (
-              <div
-                className='flex flex-column'
-                style={{
-                  gap: px(10),
-                  paddingTop: px(10),
-                  paddingBottom: px(10),
-                }}
-              >
-                {item?.links.map((element) => (
-                  <p
-                    className='text-[#0a84fe] font-normal'
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                    }}
-                  >
-                    {element?.label}
-                  </p>
-                ))}
-              </div>
             ),
           )}
         </div>
@@ -188,11 +259,11 @@ export const AddLoyalCardPage = () => {
             paddingLeft: px(15),
           }}
         >
-          <Button className='w-full' height={60} borderRadius={0} marginTop={20} marginBottom={20}>
+          <Button className="w-full" height={60} borderRadius={0} marginTop={20} marginBottom={20}>
             Создать
           </Button>
           <p
-            className='text-[#fa0303] text-center font-normal'
+            className="text-center font-normal text-[#fa0303]"
             style={{
               fontSize: px(15),
               lineHeight: px(20),

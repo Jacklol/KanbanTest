@@ -33,7 +33,6 @@ export const ModalPrice = ({
   selectedGroupId,
 }) => {
   const { pathname } = useLocation();
-  console.log(priceDiscountAction);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);

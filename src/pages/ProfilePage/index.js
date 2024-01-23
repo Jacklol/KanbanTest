@@ -73,7 +73,7 @@ export const ProfilePage = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    navigate(active === 100_000_000 ? '/user-profile' : `/user-object/${active}`);
+    navigate(active === 100_000_000 ? '/user-profile' : `/user-object`);
   };
 
   useEffect(() => {
@@ -108,7 +108,7 @@ export const ProfilePage = () => {
             padding: `${px(10)} ${px(15)} ${px(80)} ${px(15)}`,
           }}
         >
-          {PROFILE.map(item => (
+          {PROFILE.map((item, index) => (
             <div
               style={{
                 fontSize: px(20),
@@ -124,9 +124,11 @@ export const ProfilePage = () => {
               className={`relative w-full font-normal ${
                 item?.id === active
                   ? 'border-[2px] border-solid border-[#0A84FE]'
-                  : item?.id === 100_000_000
+                  : item?.id === activeId
                     ? 'border-[2px] border-solid border-[#04B810]'
-                    : 'border-[2px] border-solid border-[#000000] border-opacity-30'
+                    : activeId === undefined && index === 0
+                      ? 'border-[2px] border-solid border-[#04B810]'
+                      : 'border-[2px] border-solid border-[#000000] border-opacity-30'
               }`}
             >
               {item.iconName && (

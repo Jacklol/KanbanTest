@@ -9,6 +9,7 @@ export const StyledInput = ({
   isBigMarginBottom,
   title,
   number,
+  pattern,
   value,
   onChange,
   placeholder,
@@ -152,7 +153,7 @@ export const StyledInput = ({
       ) : (
         <input
           maxLength={maxLength}
-          value={value}
+          value={number ? value?.replace(/[^0-9]/g, '') : value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation

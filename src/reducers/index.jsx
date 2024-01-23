@@ -4,6 +4,7 @@ import storage from 'redux-persist/lib/storage';
 
 import { allowGroup } from './allow-group';
 import { auth } from './auth';
+import { card } from './card';
 import { contacts } from './contacts';
 import { event, eventObject } from './event';
 import { eventReview } from './event-review';
@@ -53,6 +54,7 @@ export const createRootReducer = () => {
     location,
     allowGroup,
     section,
+    card,
   });
 
   return (state, action) =>

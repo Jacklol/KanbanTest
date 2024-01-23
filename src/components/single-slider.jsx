@@ -1,7 +1,7 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,14 +11,38 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 
-export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) => {
+export const SingleSlider = ({
+  tempImg,
+  index,
+  images,
+  handleShow,
+  setIndex,
+  setInputsData,
+  news,
+}) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const sliderReference = useRef(null);
 
+  const [ind, setInd] = useState(index);
+
   const handleNavigateShema = () => {
     navigate(`/object-description/${id}/shema/new`);
   };
+
+  useEffect(() => {
+    setInd(index);
+  }, [index]);
+
+  useEffect(() => {
+    setInd(index);
+  }, [tempImg]);
+
+  useEffect(() => {
+    setInd(index);
+  }, [images]);
+
+  if (ind === null) return <div />;
 
   return (
     <Swiper
@@ -29,6 +53,7 @@ export const SingleSlider = ({ images, handleShow, setIndex, setInputsData }) =>
         prevEl: '.swiper-button-prev',
         nextEl: '.swiper-button-next',
       }}
+      initialSlide={ind}
       className="home_page-hero"
       ref={sliderReference}
       onRealIndexChange={element => {
