@@ -22,7 +22,10 @@ export const CardInformation = ({ data, onChange }) => (
         >
           {el?.title}
         </p>
-        <div onClick={() => onChange(el?.drumId)} onKeyDown={() => onChange(el?.drumId)}>
+        <div
+          onClick={() => onChange && onChange(el?.drumId)}
+          onKeyDown={() => onChange && onChange(el?.drumId)}
+        >
           <p
             className="font-normal"
             style={{
