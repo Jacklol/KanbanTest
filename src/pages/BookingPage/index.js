@@ -2,12 +2,13 @@ import { Icon } from '../../components/Icon';
 import { HomeAddPopup } from '../../components/home-add-popup';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { RoundedButton } from '../../components';
 
 export const BookingPage = () => {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -23,6 +24,7 @@ export const BookingPage = () => {
             <button
               className='flex bg-white font-normal border-[1px] border-[#0A84FE] text-[#0A84FE] rounded-[100px] items-center overflow-hidden'
               style={{ height: px(50), fontSize: px(20) }}
+              onClick={() => navigate('/registration')}
             >
               <span
                 className='flex items-center h-full bg-[#0A84FE]'
