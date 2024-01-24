@@ -640,21 +640,21 @@ export const footerNetworkIcons = [
   },
 ];
 export const footerProjectXOptions = [
-  { id: 1, value: 'option1', label: 'Option 1', link: 'link' },
-  { id: 2, value: 'option2', label: 'Option 2', link: 'link' },
-  { id: 3, value: 'option3', label: 'Option 3', link: 'link' },
+  { id: 1, value: 'option1', label: 'Option 1', link: '#' },
+  { id: 2, value: 'option2', label: 'Option 2', link: '#' },
+  { id: 3, value: 'option3', label: 'Option 3', link: '#' },
 ];
 
 export const footerAdvertOptions = [
   {
     value: 'Скачать MEDIA KIT',
     label: 'Скачать MEDIA KIT',
-    link: 'link',
+    link: '#',
   },
   {
     value: 'Разместить рекламу',
     label: 'Разместить рекламу',
-    link: 'link',
+    link: '#',
   },
 ];
 
@@ -810,16 +810,6 @@ const options = [
 ];
 
 export const cardTypesPageLabels = [
-  { id: 1, label: 'Имя карты', value: 'Classic', paddingTop: 17, isDropdownIcon: false },
-  {
-    id: 2,
-    label: 'Статус карты',
-    value: '10%',
-
-    isDropdownIcon: false,
-  },
-  { id: 3, label: 'Срок действия', value: 'Бессрочно', isDropdownIcon: false },
-  { id: 4, label: 'Условия получения', value: '5000.00', isDropdownIcon: false },
   {
     id: 5,
     label: 'Где применяется',

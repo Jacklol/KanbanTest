@@ -5,7 +5,13 @@ import { useNavigate } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
 
 import { getCards } from '../../actions/card';
-import { FooterSlider, HeaderColorBack, RoundedButton, SearchCard } from '../../components';
+import {
+  CardInformation,
+  FooterSlider,
+  HeaderColorBack,
+  RoundedButton,
+  SearchCard,
+} from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
@@ -33,6 +39,28 @@ export const CardsTypesPage = () => {
   const onOpen = () => {
     setShow(true);
   };
+  const drumData = [
+    {
+      drumId: 1,
+      title: 'Имя карты',
+      value: 'Classic',
+    },
+    {
+      drumId: 2,
+      title: 'Статус карты',
+      value: '10%',
+    },
+    {
+      drumId: 3,
+      title: 'Срок действия',
+      value: '03/23',
+    },
+    {
+      drumId: 4,
+      title: 'Условия получения',
+      value: '5000',
+    },
+  ];
 
   useEffect(() => {
     if (activeId) {
@@ -96,6 +124,14 @@ export const CardsTypesPage = () => {
                 </SwiperSlide>
               ))}
             </FooterSlider>
+          </div>
+          <div
+            className=" footer__dropdowns "
+            style={{
+              background: 'white',
+            }}
+          >
+            <CardInformation data={drumData} />
           </div>
 
           <div
