@@ -28,7 +28,7 @@ export const AddAdministratorPage = () => {
   return (
     <Main title="Добавить Администратора" light lineHeight={32}>
       <div>
-        <div className='mb-[10px] mt-[56px]'>
+        <div className="mb-[10px] mt-[56px]">
           <StyledInput
             onChange={e => changeNameHandler(e)}
             value={nameValue}
@@ -40,7 +40,7 @@ export const AddAdministratorPage = () => {
         </div>
         <div style={{ marginBottom: px(10) }}>
           <StyledInput
-            number
+            numberType
             onChange={e => changeRoomHandler(e)}
             value={roomValue}
             placeholder="Введите ID кабинета Адм…"
