@@ -8,6 +8,7 @@ export const SettingProfileInfo = ({
   isSettingsProfilePage,
   onePlaceholder,
   valuesObj,
+  numberType,
   titles,
   placeholders,
   values,
@@ -52,7 +53,7 @@ export const SettingProfileInfo = ({
               key={key}
             >
               <StyledInput
-                number
+                numberType={numberType}
                 isBorder={isBorder}
                 cursorPointer={index === 3}
                 phoneInput={key === 'phone'}
