@@ -24,7 +24,7 @@ export const FooterDropdown = ({
 
   return (
     <div
-      className=" border-b-solid flex w-full cursor-pointer flex-col items-start justify-start border-b-[1px] border-b-[#363d45] font-normal transition-all duration-300"
+      className=" border-b-solid flex w-full cursor-pointer flex-col items-start justify-start border-b-[1px] border-b-[#363d45] font-normal"
       style={{
         paddingTop: px(14),
         paddingBottom: px(isOpen ? 20 : 30),
@@ -34,6 +34,9 @@ export const FooterDropdown = ({
         className="flex w-full items-center justify-between"
         onClick={handleClose}
         onKeyDown={handleClose}
+        style={{
+          paddingBottom: px(isOpen ? 20 : 0),
+        }}
       >
         {label && (
           <p
@@ -41,7 +44,6 @@ export const FooterDropdown = ({
               fontSize: px(labelFontSize || 20),
               lineHeight: px(labelLineHeight || 26),
               color: color || '#ffffff',
-              paddingBottom: px(isOpen && 20),
             }}
             className="font-normal"
           >
