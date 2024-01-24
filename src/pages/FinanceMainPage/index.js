@@ -48,7 +48,7 @@ export const FinanceMainPage = () => {
   };
 
   const handleNavigateBack = () => {
-    navigate(state?.prevPath);
+    navigate('/user-profile');
   };
 
   const handleFileUpload = event => {
