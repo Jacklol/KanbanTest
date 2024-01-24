@@ -6,7 +6,7 @@ import { px } from '../constants/Px';
 export const FooterDropdown = ({
   options,
   label,
-  labelFontSize,
+  fontLabelSize,
   labelLineHeight,
   optionsColorBlack,
   fill,
@@ -36,7 +36,7 @@ export const FooterDropdown = ({
   return (
     <div
       className={`border-solid border-black  ${
-        borderTop && 'border-t-[1px] border-t-opacity-30'
+        borderTop && 'border-t-opacity-30 border-t-[1px]'
       }   dropdown-container ${isOpen ? 'active' : ''}`}
       style={{
         paddingTop: paddingTop && px(paddingTop),
@@ -51,7 +51,7 @@ export const FooterDropdown = ({
         {label && (
           <h3
             style={{
-              fontSize: labelFontSize && px(labelFontSize),
+              fontSize: fontLabelSize && px(fontLabelSize),
               lineHeight: labelLineHeight && px(labelLineHeight),
               color: color && color,
             }}
@@ -61,7 +61,7 @@ export const FooterDropdown = ({
         )}
 
         {footerIcon || isDropdownIcon ? (
-          <div className='footer-dropdown-svg'>
+          <div className="footer-dropdown-svg">
             {footerIcon ? (
               <Icon
                 type={TypesIcon.DROPDOWN}
@@ -71,12 +71,12 @@ export const FooterDropdown = ({
                 fill={fill || 'white'}
               />
             ) : (
-              <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+              <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
             )}
           </div>
         ) : (
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -91,7 +91,7 @@ export const FooterDropdown = ({
           children
         ) : (
           <>
-            <ul className='dropdown-options'>
+            <ul className="dropdown-options">
               {options?.map((option, key) => (
                 <a href={option?.link} key={key}>
                   <li

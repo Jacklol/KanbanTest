@@ -1,15 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useMemo, useState } from 'react';
 
 import offersBackground from '../../../../assets/images/offers-bg.png';
 import { Icon } from '../../../../components/Icon';
 import { Slider } from '../../../../components/slider';
-import {
-  filterObjectData,
-  filterPlaceData,
-  fishingFilterData,
-} from '../../../../constants/Component/index';
-import { galleryObjectSelector } from '../../../../selectors/get-event';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
 import { Dropdown, Modal } from '../../../shared';
@@ -17,7 +10,6 @@ import FieldGroup from '../../../shared/field-group-view/field-group-view';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import {
-  ObjectOffersCharacteristics,
   ObjectOffersIcons,
   ObjectOffersSectors,
   ObjectOffersTarifCards,
@@ -51,11 +43,24 @@ export const ObjectOffersModal = ({
     () => sectors?.sort(sortOption?.cb),
     [sortOption, selectedLocation],
   );
-  const characteristicsItems = useState([
-    ...filterPlaceData,
-    ...filterObjectData,
-    ...fishingFilterData,
-  ]);
+  const icon = useMemo(() => {
+    if (currentSector?.objects?.includes('house')) {
+      return 'house';
+    }
+    if (currentSector?.place?.freeZone === 'true') {
+      return 'free';
+    }
+    if (currentSector?.objects?.includes('tent')) {
+      return 'tent';
+    }
+    if (currentSector?.objects?.includes('alcove')) {
+      return 'alcove';
+    }
+    if (currentSector?.objects?.includes('alcove')) {
+      return 'bath';
+    }
+    return 'shore';
+  }, [currentSector]);
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -164,7 +169,7 @@ export const ObjectOffersModal = ({
                     setCurrentSector={setCurrentSector}
                   />
                   <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
-                    <ObjectOffersIcons currentSector={currentSector} />
+                    <ObjectOffersIcons icon={icon} />
                   </div>
                   <ObjectOffersTarifCards activeTarifIndex={activeTarifIndex} />
                 </>
@@ -202,7 +207,18 @@ export const ObjectOffersModal = ({
                   className="font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20) }}
                 >
-                  Сектор&nbsp;{currentSector?.number}, навес
+                  Сектор&nbsp;{currentSector?.number},{' '}
+                  {icon === 'alcove'
+                    ? 'Беседка'
+                    : icon === 'house'
+                      ? 'Домик'
+                      : icon === 'free'
+                        ? 'FREE ZONE'
+                        : icon === 'bath'
+                          ? 'Баня'
+                          : icon === 'tent'
+                            ? 'Навес, шатер, зонт,...'
+                            : 'Сектор'}
                 </p>
               </div>
             </div>
@@ -363,7 +379,6 @@ export const ObjectOffersModal = ({
                     ].filter(item => currentSector?.fishingType === item?.value)}
                   />
                 )}
-
                 {currentSector?.discipline?.length > 0 && (
                   <FieldGroup
                     title="Дисциплина"
@@ -477,61 +492,49 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 <FieldGroup
-                  title="Виды рыб"
-                  items={[
-                    { label: 'Карп', value: 'carp' },
-                    { label: 'Сазан', value: 'sazan' },
-                    { label: 'Белый амур', value: 'whiteAmur' },
-                    { label: 'Черный амур', value: 'blackAmur' },
-                    { label: 'Сом обыковенный', value: 'commonCatfish' },
-                    { label: 'Сом канальный', value: 'channelCatfish' },
-                    { label: 'Толстолобик', value: 'silverCarp' },
-                    { label: 'Форель радужная', value: 'rainbowTrout' },
-                    { label: 'Форель золотая', value: 'goldenTrout' },
-                    { label: 'Щука', value: 'pike' },
-                    { label: 'Осетр', value: 'sturgeon' },
-                    { label: 'Белуга', value: 'belugaSturgeon' },
-                    { label: 'Линь', value: 'tench' },
-                    { label: 'Сиг', value: 'grayling' },
-                    { label: 'Судак', value: 'zander' },
-                    { label: 'Карась', value: 'crucianCarp' },
-                    { label: 'Окунь', value: 'perch' },
-                    { label: 'Жерех', value: 'roach' },
-                    { label: 'Лещ', value: 'bream' },
-                    { label: 'Хариус европейский', value: 'EuropeanChub' },
-                    { label: 'Таймень', value: 'taimen' },
-                    { label: 'Налим', value: 'salmon' },
-                    { label: 'Язь', value: 'grayling' },
-                    { label: 'Нельма', value: 'nelma' },
-                    { label: 'Плотва', value: 'roach' },
-                    { label: 'Муксун', value: 'muksun' },
-                    { label: 'Пелядь', value: 'vendace' },
-                    { label: 'Красноперка', value: 'ruffe' },
-                    { label: 'Морской карась', value: 'seaBream' },
-                    { label: 'Каранакс', value: 'crappie' },
-                    { label: 'Марлин', value: 'marlin' },
-                    { label: 'Желтохвост', value: 'yellowtail' },
-                    { label: 'Ваху', value: 'wahoo' },
-                    { label: 'Корифена (махи-махи)', value: 'dorado' },
-                    { label: 'Луциан-кубера', value: 'cuberaSnapper' },
-                    { label: 'Красный луциан', value: 'redSnapper' },
-                    { label: 'Снук', value: 'snook' },
-                    { label: 'Пермит', value: 'permit' },
-                    { label: 'Тунец', value: 'tuna' },
-                    { label: 'Камбала', value: 'flounder' },
-                    { label: 'Кобия', value: 'cobia' },
-                    { label: 'Королевская макрель', value: 'kingMackerel' },
-                    { label: 'Горбыль', value: 'mullet' },
-                    { label: 'Амберджек', value: 'amberjack' },
-                    { label: 'Рыба-петух', value: 'triggerfish' },
-                    { label: 'Желтопёрый групер', value: 'yellowfinGrouper' },
-                    { label: 'Парусник', value: 'sailfish' },
-                    { label: 'Пятнистая форель', value: 'speckledTrout' },
-                    { label: 'Барракуда', value: 'barracuda' },
-                    { label: 'Бонито', value: 'bonito' },
-                    { label: 'Спинорог', value: 'spinnerShark' },
-                    { label: 'Черноперая акула', value: 'blacktipShark' },
-                  ].filter(item => currentSector?.fishType?.includes(item?.value))}
+                  options={{ fontLabel: 15 }}
+                  title="Предоплата"
+                  items={
+                    [{ label: 'Размер аванса', value: '100%' }]
+                    // .filter(item => currentSector?.fishType?.includes(item?.value),)
+                  }
+                />
+                <FieldGroup
+                  title="Возврат денег"
+                  options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
+                  items={
+                    [
+                      { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      {
+                        label: `${75}% возврат в период (часов)`,
+                        value: '49-120',
+                        checkBox: false,
+                      },
+                      {
+                        label: `50 % возврат за (часов)`,
+                        value: '24-48',
+                        checkBox: false,
+                      },
+                      { label: '0 % возврат за менее (часов)', value: '0-24', checkBox: false },
+                      { label: '100 % при отказе в заезде', checkBox: 'green' },
+                    ]
+                    // .filter(item => currentSector?.fishType?.includes(item?.value),)
+                  }
+                />
+                <FieldGroup
+                  title="Скидки при бронировании"
+                  options={{ fontLabel: 15, noHide: true }}
+                  items={
+                    [
+                      { label: 'Клубные Карты' },
+                      { label: 'Подарочные сертификаты' },
+                      { label: 'Клубные Карты' },
+                      { label: 'Промокоды' },
+                      { label: 'Купоны' },
+                    ]
+                    // .filter(item => currentSector?.fishType?.includes(item?.value),)
+                  }
                 />
               </div>
             </div>

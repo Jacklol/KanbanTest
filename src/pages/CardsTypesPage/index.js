@@ -14,7 +14,7 @@ export const CardsTypesPage = () => {
   };
 
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
@@ -23,14 +23,14 @@ export const CardsTypesPage = () => {
             lineHeight: px(32),
             marginTop: px(20),
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           Виды карт
           <br /> и привилегии
         </p>
 
         <p
-          className='font-normal text-center'
+          className="text-center font-normal"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -40,14 +40,14 @@ export const CardsTypesPage = () => {
         </p>
 
         <div
-          className='w-full'
+          className="w-full"
           style={{
             padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
           }}
         >
           <FooterSlider slidesPerView={2} gap={20} cards pagination>
-            {cardTypesPageCardData.map((item) => (
-              <SwiperSlide key={item?.id} className='swiper-slide'>
+            {cardTypesPageCardData.map(item => (
+              <SwiperSlide key={item?.id} className="swiper-slide">
                 <div
                   style={{
                     width: px(135),
@@ -70,12 +70,12 @@ export const CardsTypesPage = () => {
         </div>
 
         <div
-          className=' footer__dropdowns '
+          className=" footer__dropdowns "
           style={{
             background: 'white',
           }}
         >
-          {cardTypesPageLabels.map((item) => (
+          {cardTypesPageLabels.map(item => (
             <FooterDropdown
               label={item.label}
               isDropdownIcon={item.isDropdownIcon}
@@ -83,7 +83,7 @@ export const CardsTypesPage = () => {
               value={item.value}
               options={item.option}
               optionsColorBlack
-              labelFontSize={item.labelFontSize || 15}
+              fontLabelSize={item.fontLabelSize || 15}
               labelLineHeight={item.labelLineHeight || 20}
               fill={'black'}
               paddingTop={item.paddingTop || 24}
@@ -96,7 +96,7 @@ export const CardsTypesPage = () => {
           ))}
         </div>
         <p
-          className='text-[#0a84fe] text-center font-normal'
+          className="text-center font-normal text-[#0a84fe]"
           style={{
             fontSize: px(15),
             lineHeight: px(20),

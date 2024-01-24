@@ -3,10 +3,31 @@ import React from 'react';
 import { Checkbox } from '../../../components/checkbox';
 import { px } from '../../utils';
 
-export const FieldView = ({ label, pickerValue, noCheckbox }) => (
+export const FieldView = ({ label, pickerValue, checkBox = true, fontLabel, value }) => (
   <div className="search-menu-filter-block-item disabled">
-    <h5 className="text-[#ffffff]">{label}</h5>
-    {!noCheckbox && <Checkbox className="search-menu-filter-block-checkbox" checked />}
+    <h5
+      className="text-[#ffffff]"
+      style={{
+        fontSize: px(fontLabel),
+      }}
+    >
+      {label}
+    </h5>
+    {!checkBox && value
+      ? (
+          <p
+            className="whitespace-nowrap font-normal text-[#ffffff]"
+            style={{ fontSize: px(20), lineHeight: px(26) }}
+          >
+            {value}
+          </p>
+        ) || ''
+      : checkBox && (
+          <Checkbox
+            className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
+            checked
+          />
+        )}
     {pickerValue && label !== 'Номер' ? (
       <p
         className=" absolute z-[2] font-normal text-[#ffffff]"

@@ -105,7 +105,7 @@ export const PresentCardPage = () => {
               value={item?.value}
               options={item?.option}
               optionsColorBlack
-              labelFontSize={item?.labelFontSize || 15}
+              fontLabelSize={item?.fontLabelSize || 15}
               labelLineHeight={item?.labelLineHeight || 20}
               fill={'black'}
               paddingTop={item?.paddingTop || 24}

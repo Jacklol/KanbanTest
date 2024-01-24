@@ -30,16 +30,16 @@ export const AddLoyalCardPage = () => {
   const [cardType, setCardType] = useState({ type: 'Платная' });
   const [cardName, setCardName] = useState({ name: 'Classic' });
 
-  const openPicker = (value) => {
+  const openPicker = value => {
     setId(value);
     setShow(true);
   };
 
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <DatePicker
         singleItem={true}
-        title={pickerTitleAddLoyalCardPage.map((item) => {
+        title={pickerTitleAddLoyalCardPage.map(item => {
           return item.id === id && item.title;
         })}
         setShow={setShow}
@@ -48,36 +48,36 @@ export const AddLoyalCardPage = () => {
           id === 1
             ? nameAddLoyalCardPage
             : id === 2
-            ? kindAddLoyalCardPage
-            : id === 3
-            ? typeAddLoyalCardPage
-            : id === 5
-            ? statusAddLoyalCardPage
-            : id === 6 && validityAddLoyalCardPage
+              ? kindAddLoyalCardPage
+              : id === 3
+                ? typeAddLoyalCardPage
+                : id === 5
+                  ? statusAddLoyalCardPage
+                  : id === 6 && validityAddLoyalCardPage
         }
         setPickerValue={
           id === 1
             ? setCardName
             : id === 2
-            ? setCardKind
-            : id === 3
-            ? setCardType
-            : id === 5
-            ? setCardStatus
-            : id === 6 && setValidity
+              ? setCardKind
+              : id === 3
+                ? setCardType
+                : id === 5
+                  ? setCardStatus
+                  : id === 6 && setValidity
         }
         pickerValue={
           id === 1
             ? cardName
             : id === 2
-            ? cardKind
-            : id === 3
-            ? cardType
-            : id === 5
-            ? cardStatus
-            : id === 6 && validity
+              ? cardKind
+              : id === 3
+                ? cardType
+                : id === 5
+                  ? cardStatus
+                  : id === 6 && validity
         }
-        buttonTitle='Применить'
+        buttonTitle="Применить"
         isLine
       />
       <HeaderColorBack onClick={handleNavigateBack} />
@@ -88,13 +88,13 @@ export const AddLoyalCardPage = () => {
             lineHeight: px(32),
             marginTop: px(20),
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           Создать карту
         </p>
 
         <p
-          className='font-normal text-center'
+          className="text-center font-normal"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -110,12 +110,12 @@ export const AddLoyalCardPage = () => {
         />
 
         <div
-          className=' footer__dropdowns '
+          className=" footer__dropdowns "
           style={{
             background: 'white',
           }}
         >
-          {addLoyalCardPageLabels?.map((item) =>
+          {addLoyalCardPageLabels?.map(item =>
             item.id !== 8 ? (
               <FooterDropdown
                 onClick={
@@ -131,18 +131,18 @@ export const AddLoyalCardPage = () => {
                   item?.id === 1
                     ? cardName?.name
                     : item?.id === 2
-                    ? cardKind?.kind
-                    : item?.id === 3
-                    ? cardType?.type
-                    : item?.id === 5
-                    ? cardStatus?.status
-                    : item?.id === 6
-                    ? validity?.validity
-                    : item?.value
+                      ? cardKind?.kind
+                      : item?.id === 3
+                        ? cardType?.type
+                        : item?.id === 5
+                          ? cardStatus?.status
+                          : item?.id === 6
+                            ? validity?.validity
+                            : item?.value
                 }
                 options={item?.option}
                 optionsColorBlack
-                labelFontSize={item?.labelFontSize || 15}
+                fontLabelSize={item?.fontLabelSize || 15}
                 labelLineHeight={item?.labelLineHeight || 20}
                 fill={'black'}
                 paddingTop={item?.paddingTop || 24}
@@ -160,16 +160,16 @@ export const AddLoyalCardPage = () => {
               </FooterDropdown>
             ) : (
               <div
-                className='flex flex-column'
+                className="flex-column flex"
                 style={{
                   gap: px(10),
                   paddingTop: px(10),
                   paddingBottom: px(10),
                 }}
               >
-                {item?.links.map((element) => (
+                {item?.links.map(element => (
                   <p
-                    className='text-[#0a84fe] font-normal'
+                    className="font-normal text-[#0a84fe]"
                     style={{
                       fontSize: px(15),
                       lineHeight: px(20),
@@ -188,11 +188,11 @@ export const AddLoyalCardPage = () => {
             paddingLeft: px(15),
           }}
         >
-          <Button className='w-full' height={60} borderRadius={0} marginTop={20} marginBottom={20}>
+          <Button className="w-full" height={60} borderRadius={0} marginTop={20} marginBottom={20}>
             Создать
           </Button>
           <p
-            className='text-[#fa0303] text-center font-normal'
+            className="text-center font-normal text-[#fa0303]"
             style={{
               fontSize: px(15),
               lineHeight: px(20),

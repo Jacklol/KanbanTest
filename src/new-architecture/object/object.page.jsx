@@ -71,24 +71,6 @@ export const ObjectPage = () => {
   const openBooking = () => {
     navigate('/booking');
   };
-
-  /* useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
-      if (scrollTop > prevScrollTop.current) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
-
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []); */
-
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -117,6 +99,7 @@ export const ObjectPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
+
   return (
     <main>
       <div className="global-container">
@@ -135,23 +118,34 @@ export const ObjectPage = () => {
         )}
 
         <main>
-          <div className="relative mb-[65px]">
+          <div className="relative" style={{ marginBottom: px(65) }}>
             <div>
-              {images ? (
+              {images && images[2]?.src ? (
                 <img src={images[2]?.src} alt="heroImage" className="w-full" />
               ) : (
                 <div
                   style={{
+                    backgroundColor: '#ffffff',
                     height: px(183),
                   }}
                 />
               )}
             </div>
             <div
-              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px] overflow-hidden rounded-[15px] border-[1px] border-[#707070] bg-white"
-              style={{ left: 'calc(50% - 65px)' }}
+              className="absolute z-10 overflow-hidden  border-[1px] border-[#707070] bg-white"
+              style={{
+                left: `calc(50% - ${px(65)})`,
+                bottom: `${px(-65)}`,
+                height: px(130),
+                width: px(130),
+                borderRadius: px(15),
+              }}
             >
-              {images ? <img src={images[0]?.src} alt="heroImage" className="w-full" /> : <div />}
+              {images && images[0]?.src ? (
+                <img src={images[0]?.src} alt="heroImage" className="w-full" />
+              ) : (
+                <div style={{ height: px(128), backgroundColor: '#ffffff' }} />
+              )}
             </div>
           </div>
           <p
@@ -213,8 +207,8 @@ export const ObjectPage = () => {
           >
             <button
               type="button"
-              className="flex cursor-pointer items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-              style={{ height: px(50), fontSize: px(20) }}
+              className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+              style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
               onClick={openBooking}
             >
               <span
@@ -300,24 +294,26 @@ export const ObjectPage = () => {
                     >
                       Предложения
                     </p>
-                    <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
+                    <div className="grid grid-cols-2" style={{ gap: px(8), marginBottom: px(22) }}>
                       <div
                         aria-hidden
                         onClick={() => {
                           setEventType('FISHING');
                           setOffersOpen(true);
                         }}
-                        className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-                        style={{ height: px(192), width: px(141) }}
+                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && (
+                          {images && images[3]?.src ? (
                             <img
                               src={images[3]?.src}
                               alt="Рыбалка"
                               className="w-full"
                               style={{ height: px(110) }}
                             />
+                          ) : (
+                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
                           )}
                         </div>
                         <p
@@ -337,13 +333,15 @@ export const ObjectPage = () => {
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && (
+                          {images && images[4]?.src ? (
                             <img
                               src={images[4]?.src}
                               alt="Игра"
                               className="w-full"
                               style={{ height: px(110) }}
                             />
+                          ) : (
+                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
                           )}
                         </div>
                         <p
@@ -363,13 +361,15 @@ export const ObjectPage = () => {
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && (
+                          {images && images[5]?.src ? (
                             <img
                               src={images[5]?.src}
                               alt="Игра"
                               className="w-full"
                               style={{ height: px(110) }}
                             />
+                          ) : (
+                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
                           )}
                         </div>
                         <p
@@ -385,7 +385,7 @@ export const ObjectPage = () => {
               },
               {
                 title: 'Галерея',
-                body: gallery && (
+                body: gallery && gallery.length > 0 && (
                   <div style={{ marginBottom: px(20) }}>
                     <p
                       className="container"
@@ -489,12 +489,18 @@ export const ObjectPage = () => {
                   <div className="container" style={{ marginBottom: px(20) }}>
                     <div
                       className="rounded-[50%] bg-[#A1C935]"
-                      style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
+                      style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
                     />
-                    <p className="mb-[28px] text-center text-[15px] font-normal leading-[20px]">
+                    <p
+                      className="text-center font-normal"
+                      style={{ marginBottom: px(28), fontSize: px(15), lineHeight: px(20) }}
+                    >
                       Аналитика. Опыт. Исследования
                     </p>
-                    <p className="text-center text-[15px] font-normal leading-[20px] text-[#0A84FE]">
+                    <p
+                      className="text-center font-normal text-[#0A84FE]"
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                    >
                       Доступна в Текущих и Прошлых Бронях
                     </p>
                   </div>
