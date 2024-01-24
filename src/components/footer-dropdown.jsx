@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
+
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
 export const FooterDropdown = ({
   options,
@@ -26,9 +27,6 @@ export const FooterDropdown = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleOptionClick = () => {
-    setIsOpen(false);
-  };
   const handleClose = () => {
     setIsOpen(!isOpen);
   };
@@ -36,8 +34,8 @@ export const FooterDropdown = ({
   return (
     <div
       className={`border-solid border-black  ${
-        borderTop && 'border-t-[1px] border-t-opacity-30'
-      }   dropdown-container ${isOpen ? 'active' : ''}`}
+        borderTop && 'border-t-opacity-30 border-t-[1px]'
+      } dropdown-container ${isOpen ? 'active' : ''}`}
       style={{
         paddingTop: paddingTop && px(paddingTop),
         paddingBottom: paddingBottom && px(paddingBottom),
@@ -45,7 +43,8 @@ export const FooterDropdown = ({
         borderBottom: !borderBottom && 0,
         borderColor: 'rgb(0,0,0,0.3)',
       }}
-      onClick={noOpenOption ? (onClick ? onClick : null) : handleClose}
+      onClick={noOpenOption ? onClick : handleClose}
+      onKeyDown={noOpenOption ? onClick : handleClose}
     >
       <div className={` dropdown-header ${isOpen && 'active'}`}>
         {label && (
@@ -53,7 +52,7 @@ export const FooterDropdown = ({
             style={{
               fontSize: labelFontSize && px(labelFontSize),
               lineHeight: labelLineHeight && px(labelLineHeight),
-              color: color && color,
+              color,
             }}
           >
             {label}
@@ -61,22 +60,22 @@ export const FooterDropdown = ({
         )}
 
         {footerIcon || isDropdownIcon ? (
-          <div className='footer-dropdown-svg'>
+          <div className="footer-dropdown-svg">
             {footerIcon ? (
               <Icon
                 type={TypesIcon.DROPDOWN}
                 width={px(12)}
                 height={px(7)}
-                viewBox={'0 0 12 7'}
+                viewBox="0 0 12 7"
                 fill={fill || 'white'}
               />
             ) : (
-              <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+              <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
             )}
           </div>
         ) : (
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -87,16 +86,12 @@ export const FooterDropdown = ({
         )}
       </div>
       {isOpen &&
-        (children ? (
-          children
-        ) : (
+        (children || (
           <>
-            <ul className='dropdown-options'>
-              {options?.map((option, key) => (
-                <a href={option?.link} key={key}>
+            <ul className="dropdown-options">
+              {options?.map(option => (
+                <a href={option?.link} key={option?.value}>
                   <li
-                    key={option?.value}
-                    onClick={() => handleOptionClick(option)}
                     className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
                     style={{
                       fontSize: fontSize && px(fontSize),

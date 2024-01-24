@@ -1,11 +1,11 @@
 import { request } from '../../helpers/api/request';
 
-export const sendCards = async ({ profileId }) => {
+export const sendCards = async ({ objectId }) => {
   // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
     url: `card/email`,
     method: 'PUT',
-    params: { profileId },
+    params: { objectId },
   });
 
   return response;

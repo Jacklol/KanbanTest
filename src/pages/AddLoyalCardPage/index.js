@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Button, CardInformation, DatePicker, HeaderColorBack } from '../../components';
+import {
+  Button,
+  CardInformation,
+  DatePicker,
+  FooterDropdown,
+  HeaderColorBack,
+} from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { kinds, names, status, types } from '../../constants/Component/add-loyal-card';
 import { periodData, priceData } from '../../constants/Component/date-picker';
@@ -169,7 +175,18 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <CardInformation data={drumData} onChange={openPicker} />
-          {/* {addLoyalCardPageLabels?.map(item =>
+        </div>
+        <div
+          className="footer__dropdowns"
+          // style={{
+          //   background: 'white',
+          // }}
+        >
+          <FooterDropdown footerIcon label="Реклама" options={[]} />
+        </div>
+        {/* {addLoyalCardPageLabels?.map(item =>   style={{
+            background: 'white',
+          }}
             item.id === 8 ? (
               <div
                 key={item?.id}
@@ -236,7 +253,7 @@ export const AddLoyalCardPage = () => {
               </FooterDropdown>
             ),
           )} */}
-        </div>
+
         <div
           style={{
             paddingRight: px(15),
