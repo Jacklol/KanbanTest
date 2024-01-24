@@ -8,8 +8,7 @@ import { type } from '@testing-library/user-event/dist/type';
 export const StyledInput = ({
   isBigMarginBottom,
   title,
-  number,
-  pattern,
+  numberType,
   value,
   onChange,
   placeholder,
@@ -81,7 +80,7 @@ export const StyledInput = ({
             style={{ gap: px(20), marginRight: bigTitle && withDatePicker && px(-18) }}
           >
             <p
-              className={`font-normal text-[black]`}
+              className="font-normal text-[black]"
               style={{
                 lineHeight: `${px(26)}`,
                 fontSize: `${px(20)}`,
@@ -141,15 +140,51 @@ export const StyledInput = ({
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
         >
-          <option value={'Выбор из списка'} selected>
+          <option value="Выбор из списка" selected>
             Выбор из списка
           </option>
           {options?.map(e => (
-            <option className="text-[black] " value={e}>
+            <option className="text-[black] " value={e} key={e}>
               {e}
             </option>
           ))}
         </select>
+      ) : numberType ? (
+        <input
+          maxLength={maxLength}
+          value={value?.replace(/[^0-9]/g, '')}
+          onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
+          onChange={
+            letEmailValidation
+              ? e => {
+                  onChange(e, title);
+                  setIsValidEmail(regexEmail.test(e.target.value));
+                }
+              : e => {
+                  onChange(e, title);
+                }
+          }
+          style={{
+            lineHeight: `${px(26)}`,
+            fontSize: `${px(20)}`,
+            height: `${px(26)}`,
+          }}
+          className={`outline-none ${
+            cursorPointer && 'cursor-pointer'
+          } font-normal focus:outline-none  ${
+            bluePlaceholder
+              ? ''
+              : placeholderOpacity
+                ? `placeholder:opacity-50`
+                : 'placeholder:opacity-30'
+          }  ${
+            bluePlaceholder ? 'placeholder:text-[#0A84FE]' : 'placeholder:text-black'
+          } min-w-full `}
+          placeholder={placeholder}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          disabled={navigate || disabled ? true : false}
+        />
       ) : (
         <input
           maxLength={maxLength}
