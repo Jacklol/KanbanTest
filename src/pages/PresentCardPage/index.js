@@ -1,6 +1,6 @@
 import { useState } from 'react';
+
 import { DatePicker, FooterDropdown, Main, Switch } from '../../components';
-import { px } from '../../constants/Px';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
@@ -8,6 +8,7 @@ import {
   selectionsDate,
   timeDate,
 } from '../../constants/Component';
+import { px } from '../../constants/Px';
 
 export const PresentCardPage = () => {
   const date = new Date();
@@ -101,13 +102,13 @@ export const PresentCardPage = () => {
             <FooterDropdown
               label={item?.label}
               isDropdownIcon={item?.isDropdownIcon}
-              color={'#000'}
+              color="#000"
               value={item?.value}
               options={item?.option}
               optionsColorBlack
               labelFontSize={item?.labelFontSize || 15}
               labelLineHeight={item?.labelLineHeight || 20}
-              fill={'black'}
+              fill="black"
               paddingTop={item?.paddingTop || 24}
               paddingBottom={item?.paddingBottom || 26}
               borderBottom
@@ -215,26 +216,28 @@ export const PresentCardPage = () => {
                                 }}
                               >
                                 {el?.id === 1
-                                  ? `${time?.hour < 10 ? '0' + time?.hour : time?.hour}`
+                                  ? `${time?.hour < 10 ? `0${time?.hour}` : time?.hour}`
                                   : el?.id === 3
-                                    ? `${endTime?.hour < 10 ? '0' + endTime?.hour : endTime?.hour}`
+                                    ? `${endTime?.hour < 10 ? `0${endTime?.hour}` : endTime?.hour}`
                                     : el?.id === 2
                                       ? `${
                                           +startDate?.day < 10
-                                            ? '0' + startDate?.day
+                                            ? `0${startDate?.day}`
                                             : startDate?.day
                                         }.${
                                           selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                            ? '0' +
-                                              (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                            ? `0${
+                                                selectionsDate?.month?.indexOf(startDate?.month) + 1
+                                              }`
                                             : selectionsDate?.month?.indexOf(startDate?.month) + 1
                                         }.${String(startDate?.year).slice(2, 4)}`
                                       : `${
-                                          +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
+                                          +endDate?.day < 10 ? `0${endDate?.day}` : endDate?.day
                                         }.${
                                           selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                            ? '0' +
-                                              (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                                            ? `0${
+                                                selectionsDate?.month?.indexOf(endDate?.month) + 1
+                                              }`
                                             : selectionsDate?.month?.indexOf(endDate?.month) + 1
                                         }.${String(endDate?.year).slice(2, 4)}`}
                               </p>

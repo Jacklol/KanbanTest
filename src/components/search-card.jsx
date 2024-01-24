@@ -3,14 +3,25 @@ import React, { useState } from 'react';
 import { sortPlaceholder } from '../constants/Component';
 import { px } from '../constants/Px';
 import { Button } from './button';
+import { CustomAlert } from './custom-alert';
 import { Modal } from './portals';
 import { SettingProfileInfo } from './setting-profile-info';
 
 export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
+  const [showAlert, setShowAlert] = useState(false);
   const [inputRecomendation, setInputRecomendation] = useState({
     recommendedId: '',
     recommendedId2: '',
   });
+
+  const onOpenAlert = () => {
+    setShowAlert(true);
+  };
+
+  const onCloseAlert = () => {
+    setShowAlert(false);
+  };
+
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       {title && (
@@ -64,14 +75,20 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
             marginTop={43}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              setShow(false);
-            }}
+            onClick={onClose}
           >
             Применить
           </Button>
         )}
       </div>
+      {showAlert && (
+        <CustomAlert
+          onClickButtonSubmit={onCloseAlert}
+          title="Поиск не дал результатов"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </Modal>
   );
 };
