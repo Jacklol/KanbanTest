@@ -25,7 +25,7 @@ export const MobilePage = () => {
     <Main
       title="Мобильная версия"
       light
-      navigatePatch={`${activeId ? '/user-object' : '/user-profile'}`}
+      navigatePatch={`${activeId && activeId !== 100_000_000 ? '/user-object' : '/user-profile'}`}
     >
       <div
         style={{
