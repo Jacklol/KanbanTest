@@ -163,16 +163,16 @@ export const SearchMenuItemFilter = ({
           </p>
           <div className="search-menu-item-filter-horiz-slider">
             <div className="search-menu-item-filter-horiz-slider-data">
-              <div>
-                <p>
+              <div style={{ display: 'block', width: px(78), textAlign: 'right' }}>
+                <p style={{ display: 'inline' }}>
                   {filterTotalOptions?.location?.preferredDistance === 10_000
                     ? '\u221E'
                     : filterTotalOptions?.location?.preferredDistance}
                 </p>
                 <span>км</span>
               </div>
-              <div>
-                <p>{isLoaded && fetchedData?.length}</p>
+              <div style={{ display: 'block', width: px(78), textAlign: 'right' }}>
+                <p style={{ display: 'inline' }}>{isLoaded && fetchedData?.length}</p>
                 <span>шт.</span>
               </div>
             </div>
