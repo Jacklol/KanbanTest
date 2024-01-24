@@ -97,7 +97,7 @@ export const FooterDropdown = ({
                   <li
                     key={option?.value}
                     onClick={() => handleOptionClick(option)}
-                    className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
+                    className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'} hover:text-white duration-300`}
                     style={{
                       fontSize: fontSize && px(fontSize),
                       lineHeight: lineHeight && px(lineHeight),
