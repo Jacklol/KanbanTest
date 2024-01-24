@@ -94,7 +94,7 @@ export const FinanceMainPage = () => {
   };
 
   const handleNavigateInfo = () => {
-    navigate('/demand');
+    navigate('/demand', { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
