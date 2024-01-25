@@ -1,14 +1,13 @@
-import * as authApi from '@/api/event';
-import { createRequest } from '@/helpers/api/createRequest';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { addModal } from '../../modal/addModal';
 
+import * as authApi from '../../../api/event';
+import { createRequest } from '../../../helpers/api/createRequest';
+import { clearActiveId } from '../../auth';
+import { addModal } from '../../modal/addModal';
 
 export const DELETE_EVENT = 'event/deleteEvent';
 
-
-
-const onFail = () => async (dispatch) => {
+const onFail = () => async dispatch => {
   await dispatch(
     addModal({
       id: 31,
@@ -19,13 +18,18 @@ const onFail = () => async (dispatch) => {
       },
     }),
   );
-  };
+};
+
+const onSuccess = () => async dispatch => {
+  await dispatch(clearActiveId());
+};
 
 export const deleteEvent = createAsyncThunk(
   DELETE_EVENT,
-    createRequest({
-        type: DELETE_EVENT,
-        loader: (data) => authApi.deleteEvent(data),
-        onFail
-    }),
+  createRequest({
+    type: DELETE_EVENT,
+    loader: data => authApi.deleteEvent(data),
+    onFail,
+    onSuccess,
+  }),
 );
