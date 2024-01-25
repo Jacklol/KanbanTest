@@ -172,9 +172,23 @@ const months = {
 };
 
 export function formatDateForCard(month, year) {
-  console.log(month, year);
   const formattedMonth = months?.[month];
-  console.log(formattedMonth);
+
   const formattedYear = year?.toString()?.slice(-2);
   return `${formattedMonth}/${formattedYear}`;
 }
+export const formatMonth = sring => {
+  const formattedMonth = months?.[sring];
+
+  return `${formattedMonth}`;
+};
+
+export const formatYear = str => {
+  if (str?.length === 2) {
+    return `20${str}`;
+  }
+  if (str?.length === 4) {
+    return str.slice(2);
+  }
+  return str;
+};
