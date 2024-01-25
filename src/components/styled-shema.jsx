@@ -217,34 +217,35 @@ export const StyledShema = ({
             />
           </div>
         </div>
-            <div
-              style={{
-                gap: px(10),
-                paddingTop: px(10),
-              }}
-              className="flex items-center justify-center"
-            >
-              <RoundedButton
-                onClick={(e) => {
-                  handleSave(e);
-                  /* setIndex(); */
-                }}
-                bgShadow
-                disabled={!filesSrc}
-              >
-                <Icon
-                  type={TypesIcon.CONFIRM}
-                  viewBox="0 0 19.59 24.806"
-                  width={px(19.59)}
-                  height={px(50)}
-                />
-              </RoundedButton>
+        <div
+          style={{
+            gap: px(10),
+            paddingTop: px(10),
+          }}
+          className="flex items-center justify-center"
+        >
+          <RoundedButton
+            onClick={e => {
+              handleSave(e);
+              /* setIndex(); */
+            }}
+            bgShadow
+            disabled={!filesSrc}
+          >
+            <Icon
+              type={TypesIcon.CONFIRM}
+              viewBox="0 0 19.59 24.806"
+              width={px(19.59)}
+              height={px(50)}
+            />
+          </RoundedButton>
 
           <RoundedButton onClick={() => handleNavigate()} bgShadow>
             <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
           </RoundedButton>
           <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
+              htmlFor="upload-photo"
               style={{
                 width: px(26.827),
                 height: px(23.512),
