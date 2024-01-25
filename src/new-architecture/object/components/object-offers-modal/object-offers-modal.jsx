@@ -28,7 +28,6 @@ export const ObjectOffersModal = ({
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
-  console.log('CURRENT SECTOR: >', currentSector);
   const {
     data: { locations, object, selectedLocation },
     setData: setObject,

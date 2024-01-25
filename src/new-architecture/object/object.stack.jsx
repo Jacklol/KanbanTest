@@ -21,8 +21,6 @@ const Stack = () => {
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
-  console.log('ACTIVE ID', activeId);
-
   const {
     data: objectData,
     setData: setObject,

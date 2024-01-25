@@ -17,8 +17,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const navigate = useNavigate();
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
-  console.log(unreadNotificationsCount);
-
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
