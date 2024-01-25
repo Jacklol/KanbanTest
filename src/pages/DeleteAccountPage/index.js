@@ -27,9 +27,10 @@ export const DeleteAccountPage = () => {
     try {
       const { payload } = await dispatch(deleteEvent({ id: activeId }));
 
-      if (payload?.status === 201) {
+      if (payload?.status === 200) {
         navigate('/profile');
       }
+
       handleClose();
     } catch {
       console.log('deleteEvent console;');
