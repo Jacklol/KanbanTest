@@ -340,6 +340,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
           </RoundedButton>
           <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
+              htmlFor="upload-photo"
               style={{
                 width: px(26.827),
                 height: px(23.512),
