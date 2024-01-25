@@ -12,7 +12,7 @@ export const FinancePage = () => {
     navigate('/finance/main');
   };
   return (
-    <Main title={`Финансы`} light lineHeight={32}   navigatePatch='/user-profile'>
+    <Main title={`Финансы`} light lineHeight={32} navigatePatch='/user-profile'>
       <p
         className='font-normal'
         style={{
