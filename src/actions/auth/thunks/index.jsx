@@ -1,18 +1,15 @@
-export { signUp, SIGNUP } from './sign-up';
-export { verify, VERIFY } from './verify';
-export { loginStart, LOGIN_START } from './login-start';
-export { loginEnd, LOGIN_END } from './login-end';
-export { refresh, REFRESH } from './refresh';
-export { signupChallenge, SIGNUP_CHALLENGE } from './signup-challenge';
-export { signupBiometric, SIGNUP_BIOMETRIC } from './signup-biometric';
-export { loginChallenge, LOGIN_CHALLENGE } from './login-challenge';
-export { loginBiometric, LOGIN_BIOMETRIC } from './login-biometric';
-export { loginCode, LOGIN_CODE } from './login-code';
-export { codeRestore, CODE_RESTORE } from './code-restore';
-export { signUpCodeRefresh, SIGNUPCODEREFRESH } from './sign-up-code-refresh';
-export { logout, LOGOUT } from './logout';
-export { authCodeUpdate, AUTH_CODE_UPDATE } from './auth-code-update';
-export { authCodeDelete, AUTH_CODE_DELETE } from './auth-code-delete';
-
-
-
+export { AUTH_CODE_DELETE, authCodeDelete } from './auth-code-delete';
+export { AUTH_CODE_UPDATE, authCodeUpdate } from './auth-code-update';
+export { CODE_RESTORE, codeRestore } from './code-restore';
+export { LOGIN_BIOMETRIC, loginBiometric } from './login-biometric';
+export { LOGIN_CHALLENGE, loginChallenge } from './login-challenge';
+export { LOGIN_CODE, loginCode } from './login-code';
+export { LOGIN_END, loginEnd } from './login-end';
+export { LOGIN_START, loginStart } from './login-start';
+export { LOGOUT, logout } from './logout';
+export { REFRESH, refresh } from './refresh';
+export { SIGNUP, signUp } from './sign-up';
+export { SIGNUPCODEREFRESH, signUpCodeRefresh } from './sign-up-code-refresh';
+export { SIGNUP_BIOMETRIC, signupBiometric } from './signup-biometric';
+export { SIGNUP_CHALLENGE, signupChallenge } from './signup-challenge';
+export { VERIFY, verify } from './verify';
