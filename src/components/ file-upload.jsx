@@ -13,8 +13,9 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
 
   const handleFileSelect = event => {
     const files = [...event.target.files];
-    // eslint-disable-next-line no-unsafe-optional-chaining
-    if (files?.length + selectedFiles?.length > 3) {
+
+    const fileCount = (files?.length || 0) + (selectedFiles?.length || 0);
+    if (fileCount > 3) {
       setShowMaxLinitAlert(true);
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
@@ -136,18 +137,18 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
                   buttonRightText="Да"
                 />
               )}
-              {showMaxLinitAlert && (
-                <CustomAlert
-                  onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
-                  title="Максимальное колличество  фaйлов  3"
-                  single
-                  buttonRightText="Ок"
-                />
-              )}
             </div>
           </div>
         ))}
       </div>
+      {showMaxLinitAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
+          title="Максимальное колличество  фaйлов  3"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };
