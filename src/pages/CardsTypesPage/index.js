@@ -21,15 +21,19 @@ import { authActiveIdSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(authActiveIdSelector);
   const [show, setShow] = useState(false);
-
-  const navigate = useNavigate();
+  const [cardId, setCardId] = useState();
+  const [activeIndex, setActiveIndex] = useState();
 
   const handleNavigate = path => {
-    navigate(path);
+    navigate(path, { state: { cardId } });
+  };
+  const onRealIndexChange = element => {
+    setActiveIndex(element);
   };
 
   const onClose = () => {
@@ -102,7 +106,13 @@ export const CardsTypesPage = () => {
               padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
             }}
           >
-            <FooterSlider slidesPerView={2} gap={20} cards pagination>
+            <FooterSlider
+              slidesPerView={2}
+              gap={20}
+              cards
+              pagination
+              onRealIndexChange={onRealIndexChange}
+            >
               {cardTypesPageCardData.map(item => (
                 <SwiperSlide key={item?.id} className="swiper-slide">
                   <div
@@ -144,20 +154,11 @@ export const CardsTypesPage = () => {
               <FooterDropdown
                 key={item?.id}
                 label={item.label}
-                isDropdownIcon={item.isDropdownIcon}
                 color="#000"
                 value={item.value}
                 options={item.option}
                 optionsColorBlack
-                labelFontSize={item.labelFontSize || 15}
-                labelLineHeight={item.labelLineHeight || 20}
                 fill="black"
-                paddingTop={item.paddingTop || 20}
-                paddingBottom={item.paddingBottom || 22}
-                borderBottom
-                borderTop={false}
-                fontSize={15}
-                lineHeight={20}
               />
             ))}
           </div>
@@ -170,6 +171,8 @@ export const CardsTypesPage = () => {
               paddingTop: px(20),
               paddingBottom: px(24),
             }}
+            onClick={() => navigate(`/add-loyal-card`)}
+            onKeyDown={() => {}}
           >
             Редактировать карту
           </div>
