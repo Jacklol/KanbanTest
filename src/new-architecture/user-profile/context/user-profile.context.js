@@ -1,9 +1,11 @@
 import React, { createContext, useMemo, useState } from 'react';
 
-export const userProfileContext = createContext(undefined);
+import { INITIAL_STATE } from '../constants';
+
+export const userProfileContext = createContext();
 
 export const UserProfileProvider = ({ children }) => {
-  const [data, setData] = useState({});
+  const [data, setData] = useState(INITIAL_STATE);
   const [updateFunction, setUpdateFunction] = useState(() => {});
 
   const value = useMemo(
@@ -16,6 +18,7 @@ export const UserProfileProvider = ({ children }) => {
         })),
       updateFunction,
       setUpdateFunction,
+      initialState: INITIAL_STATE,
     }),
     [data, updateFunction],
   );

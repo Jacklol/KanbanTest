@@ -88,9 +88,10 @@ export const TransferPage = () => {
 
   return (
     <Main
-      title="Перевод кабинета"
+      title={`Перевод\nкабинета`}
       light
       lineHeight={32}
+      marginTop={px(10)}
       titleClassName="pt-[7px] pr-[30px] pb-[4px]"
     >
       <DatePicker

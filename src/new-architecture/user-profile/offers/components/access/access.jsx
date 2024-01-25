@@ -1,0 +1,354 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+import React, { useState } from 'react';
+
+// TODO: move to new arch (everything) and alias
+import { AccessSettings, Checkbox, DropdownList } from '../../../../../components';
+import { TypesIcon } from '../../../../../types/TypesIcon';
+import { Button, Icon } from '../../../../shared';
+import { px } from '../../../../utils';
+import { useUserProfile } from '../../../hooks';
+
+export const Access = ({ activeIndex, setActiveIndex, openChoice }) => {
+  const [type, setType] = useState();
+  const {
+    data: { locations },
+  } = useUserProfile();
+
+  return (
+    <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+      <p
+        className="mb-[20px] text-center"
+        style={{
+          paddingTop: px(5),
+          marginBottom: px(22),
+        }}
+      >
+        Допуск. Условия
+      </p>
+      <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(19.9),
+              paddingLeft: px(19.9),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.BIGFISH}
+              viewBox="0 0 50.226 22.966"
+              width={px(50.226)}
+              height={px(22.966)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>МОСТИК</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            НАВЕС
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ДОМИК
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            FREE ZONE
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            РЫБАЛКА
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
+          </div>
+        </div>
+
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(36),
+              paddingLeft: px(36),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.RELAX}
+              viewBox="0 0 17.987 42.916"
+              width={px(17.987)}
+              height={px(42.916)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ОТЕЛЬ</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            КОТТЕДЖ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            БЕСЕДКА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            БАНЯ, САУНА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            ОТДЫХ
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox checked={type === 'RELAX'} onChange={() => setType('RELAX')} />
+          </div>
+        </div>
+
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(16.5),
+              paddingLeft: px(21.1),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.BOAT}
+              viewBox="0 0 52.429 42.517"
+              width={px(52.429)}
+              height={px(42.517)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ЛОДКА</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            СНАСТИ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ПРИКОРМКА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ОБОРУДОВАНИЕ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            УСЛУГИ
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
+          </div>
+        </div>
+      </div>
+
+      <div className="container" style={{ marginBottom: px(20) }}>
+        <div
+          style={{
+            width: px(90),
+            height: px(90),
+            border: '1px solid black',
+            borderRadius: px(15),
+            paddingTop: px(15),
+            paddingBottom: px(15),
+            paddingLeft: px(12),
+            paddingRight: px(12),
+          }}
+        >
+          <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4) }}>
+            <Icon
+              type={TypesIcon.ACCESS}
+              viewBox="0 0 24.703 26.238"
+              width={px(24.703)}
+              height={px(26.238)}
+              fill="#000000"
+            />
+          </div>
+          <p
+            style={{
+              opacity: 0.5,
+              textAlign: 'center',
+              fontSize: px(20),
+              lineHeight: px(27),
+            }}
+          >
+            Допуск
+          </p>
+        </div>
+      </div>
+
+      <div className="container">
+        <DropdownList
+          objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
+          index={activeIndex}
+          setActiveIndex={setActiveIndex}
+        />
+      </div>
+
+      {/* <AccessSettings /> */}
+      {/* {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.allowanceSectionGroups?.filter((it => it.sectionAllowanceGroupId === item.id))} />)} */}
+      {locations &&
+        locations?.[activeIndex]?.allowanceSectionGroups?.map(item => (
+          <AccessSettings
+            key={item.id}
+            data={item}
+            sectors={locations?.[activeIndex]?.sections?.filter(
+              it => it.sectionAllowanceGroupId === item.id,
+            )}
+          />
+        ))}
+      <div className="container">
+        <Button
+          marginTop={0}
+          borderRadius={0}
+          height={60}
+          className="w-full"
+          onClick={() => {
+            if (openChoice) openChoice();
+          }}
+        >
+          Создать новую группу
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default Access;
