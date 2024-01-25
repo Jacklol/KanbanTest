@@ -1,9 +1,10 @@
 import { request } from '../../helpers/api/request';
 
-export const updateCard = async ({ data, id }) => {
+
+export const updateCard = async ({ data, cardId }) => {
   // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
-    url: `card/${id}`,
+    url: `card/${cardId}`,
     method: 'PUT',
     data,
   });

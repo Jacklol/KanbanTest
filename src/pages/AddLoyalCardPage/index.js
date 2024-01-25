@@ -9,7 +9,7 @@ import {
   HeaderColorBack,
 } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
-import { kinds, names, status, types } from '../../constants/Component/add-loyal-card';
+import { cardDiscount, kinds, names, types } from '../../constants/Component/add-loyal-card';
 import { periodData, priceData } from '../../constants/Component/date-picker';
 import { createObjectDram, formatDateForCard, sumThreeStrings } from '../../constants/Function';
 import { px } from '../../constants/Px';
@@ -31,7 +31,7 @@ export const AddLoyalCardPage = () => {
   const [values, setValues] = useState({
     name: 'Classic',
     kind: 'Скидочная',
-    status: '10%',
+    cardDiscount: '10%',
     priceFirstNumber: '0',
     priceSecondNumber: '0',
     priceThirdNumber: '0',
@@ -79,8 +79,8 @@ export const AddLoyalCardPage = () => {
     {
       drumId: 5,
       title: 'Статус карты',
-      data: createObjectDram(['status'], status),
-      value: values?.status,
+      data: createObjectDram(['cardDiscount'], cardDiscount),
+      value: values?.cardDiscount,
     },
     {
       drumId: 6,
@@ -91,39 +91,59 @@ export const AddLoyalCardPage = () => {
   ];
 
   const onchangeValue = element => {
-    if (drumId === 1) {
-      setValues({
-        ...element,
-        name: element?.name,
-      });
-    } else if (drumId === 2) {
-      setValues({
-        ...element,
-        kind: element?.kind,
-      });
-    } else if (drumId === 3) {
-      setValues({
-        ...element,
-        type: element?.type,
-      });
-    } else if (drumId === 4) {
-      setValues({
-        ...element,
-        priceFirstNumber: element?.priceFirstNumber,
-        priceSecondNumber: element?.priceSecondNumber,
-        priceThirdNumber: element?.priceThirdNumber,
-      });
-    } else if (drumId === 5) {
-      setValues({
-        ...element,
-        status: element?.status,
-      });
-    } else if (drumId === 6) {
-      setValues({
-        ...element,
-        month: element?.month,
-        year: element?.year,
-      });
+    switch (drumId) {
+      case 1: {
+        setValues({
+          ...element,
+          name: element?.name,
+        });
+
+        break;
+      }
+      case 2: {
+        setValues({
+          ...element,
+          kind: element?.kind,
+        });
+
+        break;
+      }
+      case 3: {
+        setValues({
+          ...element,
+          type: element?.type,
+        });
+
+        break;
+      }
+      case 4: {
+        setValues({
+          ...element,
+          priceFirstNumber: element?.priceFirstNumber,
+          priceSecondNumber: element?.priceSecondNumber,
+          priceThirdNumber: element?.priceThirdNumber,
+        });
+
+        break;
+      }
+      case 5: {
+        setValues({
+          ...element,
+          cardDiscount: element?.cardDiscount,
+        });
+
+        break;
+      }
+      case 6: {
+        setValues({
+          ...element,
+          month: element?.month,
+          year: element?.year,
+        });
+
+        break;
+      }
+      // No default
     }
   };
   return (
@@ -164,7 +184,7 @@ export const AddLoyalCardPage = () => {
           Создавайте сколько угодно карт с <br /> разными номиналами и условиями.
         </p>
         <AddLoyalCard
-          status={values?.status}
+          cardDiscount={values?.cardDiscount}
           name={values?.name}
           validity={formatDateForCard(values?.month, values?.year)}
         />
@@ -228,7 +248,7 @@ export const AddLoyalCardPage = () => {
                       : item?.id === 3
                         ? cardType?.type
                         : item?.id === 5
-                          ? cardStatus?.status
+                          ? cardStatus?.cardDiscount
                           : item?.id === 6
                             ? validity?.validity
                             : item?.value

@@ -32,6 +32,7 @@ export const CardsTypesPage = () => {
   const handleNavigate = path => {
     navigate(path, { state: { cardId } });
   };
+
   const onRealIndexChange = element => {
     setActiveIndex(element);
   };
