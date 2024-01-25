@@ -1,8 +1,9 @@
-import { request } from '@/helpers/api/request';
+import { request } from '../../helpers/api/request';
 
-export const loginBiometric = async (data) => {
+export const loginBiometric = async data => {
+  // eslint-disable-next-line sonarjs/prefer-immediate-return
   const response = await request({
-    url: `auth/login/biometric`,    
+    url: `auth/login/biometric`,
     method: 'POST',
     headers: {
       'content-type': 'application/cbor',
