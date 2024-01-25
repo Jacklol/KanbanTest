@@ -21,4 +21,17 @@ export const INITIAL_STATE = {
     addConditions: undefined,
     fish: undefined,
   },
+  allowanceGroup: {
+    groupNumber: undefined,
+    payment: undefined,
+    blockEnd: undefined,
+    blockStart: undefined,
+    booking: undefined,
+    discount: undefined,
+    isBlocked: false,
+    isOpen: false,
+    isPrefDeparture: false,
+    openEnd: undefined,
+    openStart: undefined,
+  },
 };

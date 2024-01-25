@@ -1,18 +1,24 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 // TODO: move to new arch (everything) and alias
 import { AccessSettings, Checkbox, DropdownList } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Icon } from '../../../../shared';
+import { Button, Dropdown, Icon } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 
 export const Access = ({ activeIndex, setActiveIndex, openChoice }) => {
   const [type, setType] = useState();
   const {
-    data: { locations },
+    data: { locations, selectedLocationId },
+    setData: setUserProfile,
   } = useUserProfile();
+
+  const selectedLocation = useMemo(
+    () => locations?.find(location => location.id === selectedLocationId) || locations[0],
+    [locations, selectedLocationId],
+  );
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -315,21 +321,22 @@ export const Access = ({ activeIndex, setActiveIndex, openChoice }) => {
       </div>
 
       <div className="container">
-        <DropdownList
-          objectDropdownList={locations?.map(item => ({ id: item.id, title: item.name }))}
-          index={activeIndex}
-          setActiveIndex={setActiveIndex}
+        <Dropdown
+          items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+          // eslint-disable-next-line unicorn/consistent-destructuring
+          value={selectedLocation?.id}
+          onChange={id =>
+            setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
+          }
         />
       </div>
 
-      {/* <AccessSettings /> */}
-      {/* {allowGroup?.map(item => <AccessSettings data={item} sectors={locations[activeIndex]?.allowanceSectionGroups?.filter((it => it.sectionAllowanceGroupId === item.id))} />)} */}
       {locations &&
-        locations?.[activeIndex]?.allowanceSectionGroups?.map(item => (
+        selectedLocation.allowanceSectionGroups?.map(item => (
           <AccessSettings
             key={item.id}
             data={item}
-            sectors={locations?.[activeIndex]?.sections?.filter(
+            sectors={selectedLocation.sections?.filter(
               it => it.sectionAllowanceGroupId === item.id,
             )}
           />

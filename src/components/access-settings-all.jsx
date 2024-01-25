@@ -13,6 +13,8 @@ import {
   Checkbox,
   DatePicker,
 } from '.';
+import { FieldGroup } from '../new-architecture/user-profile/offers/components/fishing-menu/components/sector-form/components';
+import { useUserProfile } from '../new-architecture/user-profile/hooks';
 
 export const AccessSettingsAll = ({
   data,
@@ -270,6 +272,14 @@ export const AccessSettingsAll = ({
     endTimeBlock,
   ]);
 
+  /* const {
+    data: { sectorFields },
+    setData: setUserProfile,
+    initialState: { sectorFields: defaultSectorFields },
+  } = useUserProfile();
+
+  const { payment } = sectorFields || {}; */
+
   return (
     <div>
       <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
@@ -349,6 +359,23 @@ export const AccessSettingsAll = ({
           </div>
         ))}
       </div>
+
+      {/* <FieldGroup
+        multiple
+        freeZone
+        title="Оплата при заезде"
+        items={[
+          {
+            label: 'Банковские карты',
+            value: 'card',
+          },
+          { label: 'Денежные переводы', value: 'money' },
+          { label: 'Наличные', value: 'cash' },
+        ]}
+        value={payment}
+        onChange={payment => setSectorFields({ payment })}
+        onClear={() => setSectorFields({ freeZoneNumber: defaultSectorFields?.freeZoneNumber })}
+      /> */}
 
       <div style={{ marginBottom: px(37) }}>
         <p

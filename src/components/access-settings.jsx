@@ -4,6 +4,7 @@ import { selectionsDate } from '../constants/Component';
 import { px } from '../constants/Px';
 // eslint-disable-next-line import/no-cycle
 import { AccessSettingsAll, Sector } from '.';
+import { useUserProfile } from '../new-architecture/user-profile/hooks';
 
 export const AccessSettings = ({ data, sectors }) => {
   /* const dispatch = useDispatch(); */
@@ -35,7 +36,25 @@ export const AccessSettings = ({ data, sectors }) => {
     data?.workdays[6] === true ? 'workday' : data?.weekends[6] === true ? 'weekday' : '',
   );
 
+  const {
+    data: { allowanceGroup },
+    setData: setUserProfile,
+    updateFunction: updateUserProfile,
+    initialState: { allowanceGroup: defaultAllowanceGroup },
+  } = useUserProfile();
+
+  const setAllownaceGroup = fields =>
+    setUserProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...fields,
+      },
+    });
+
+  console.log('ALLOWANCE GROUP', allowanceGroup);
+
   const [hide, setHide] = useState(true);
+  /* const [currentAllownaceGroup, setCurrentAllowanceGroup] =  */
 
   const [cash, setCash] = useState(data?.payment?.includes('cash'));
   const [money, setMoney] = useState(data?.payment?.includes('money'));
@@ -169,7 +188,10 @@ export const AccessSettings = ({ data, sectors }) => {
             <button
               type="button"
               className="font-normal"
-              onClick={() => setHide(!hide)}
+              onClick={() => {
+                /* setHide(!hide); */
+                setAllownaceGroup(data);
+              }}
               style={{
                 fontSize: px(15),
                 lineHeight: px(20),
@@ -177,7 +199,7 @@ export const AccessSettings = ({ data, sectors }) => {
                 cursor: 'pointer',
               }}
             >
-              {hide ? 'показать' : 'скрыть'}
+              {allowanceGroup.id === data.id ? 'скрыть' : 'показать'}
             </button>
           </div>
         </div>
@@ -188,7 +210,7 @@ export const AccessSettings = ({ data, sectors }) => {
           Выберите периоды. Установите права и условия:
         </p>
 
-        {!hide && (
+        {allowanceGroup.id === data.id && (
           <AccessSettingsAll
             data={data}
             monday={monday}
