@@ -15,10 +15,12 @@ export const FooterDropdown = ({
   fontSize,
   lineHeight,
   children,
+  handleComponentClick,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleClose = () => {
+    handleComponentClick();
     setIsOpen(!isOpen);
   };
 

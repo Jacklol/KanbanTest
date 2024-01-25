@@ -18,17 +18,22 @@ import { LoyalCard } from '../../components/loyal-card';
 import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { cardsSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const activeId = useSelector(authActiveIdSelector);
-  const cards = useSelector(authActiveIdSelector);
+  const cards = useSelector(cardsSelector);
+  console.log(cards, 'cards');
+
   const [show, setShow] = useState(false);
   const [cardId, setCardId] = useState();
-  const [activeIndex, setActiveIndex] = useState();
-
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  console.log(activeIndex, 'activeIndex');
+  console.log(cards?.[activeIndex], 'data');
   const handleNavigate = path => {
     navigate(path, { state: { cardId } });
   };
@@ -48,12 +53,12 @@ export const CardsTypesPage = () => {
     {
       drumId: 1,
       title: 'Имя карты',
-      value: 'Classic',
+      value: cards?.[activeIndex]?.name,
     },
     {
       drumId: 2,
       title: 'Статус карты',
-      value: '10%',
+      value: `${cards?.[activeIndex]?.cardDiscount} %`,
     },
     {
       drumId: 3,
@@ -63,13 +68,13 @@ export const CardsTypesPage = () => {
     {
       drumId: 4,
       title: 'Условия получения',
-      value: '5000',
+      value: cards?.[activeIndex]?.receiptConditions,
     },
   ];
 
   useEffect(() => {
     if (activeId) {
-      dispatch(getCards({ objectId: activeId }));
+      dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
 
@@ -108,7 +113,7 @@ export const CardsTypesPage = () => {
             }}
           >
             <FooterSlider
-              slidesPerView={2}
+              slidesPerView={1}
               gap={20}
               cards
               pagination
@@ -142,7 +147,7 @@ export const CardsTypesPage = () => {
               background: 'white',
             }}
           >
-            <CardInformation data={drumData} />
+            <CardInformation key={activeIndex} data={drumData} />
           </div>
 
           <div
@@ -153,6 +158,7 @@ export const CardsTypesPage = () => {
           >
             {cardTypesPageLabels.map(item => (
               <FooterDropdown
+                change
                 key={item?.id}
                 label={item.label}
                 color="#000"

@@ -18,6 +18,18 @@ const onSuccess = () => async dispatch => {
     }),
   );
 };
+const onFail = () => async dispatch => {
+  await dispatch(
+    addModal({
+      id: 41,
+      data: {
+        title: 'Необходимо добавить электронную почту',
+        buttonLeftText: 'Ok',
+        single: true,
+      },
+    }),
+  );
+};
 
 export const sendCards = createAsyncThunk(
   SEND_CARDS,
@@ -25,5 +37,6 @@ export const sendCards = createAsyncThunk(
     type: SEND_CARDS,
     loader: data => authApi.sendCards(data),
     onSuccess,
+    onFail,
   }),
 );

@@ -192,3 +192,5 @@ export const formatYear = str => {
   }
   return str;
 };
+
+export const removePercent = string => string.replace('%', '');
