@@ -266,6 +266,7 @@ export const StyledSchema = ({ index, data, setIndex, setAddSlide, addSlide }) =
           </RoundedButton>
           <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
+              htmlFor="upload-photo"
               style={{
                 width: px(26.827),
                 height: px(23.512),
