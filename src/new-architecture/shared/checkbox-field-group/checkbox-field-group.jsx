@@ -1,13 +1,13 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 
-import { Checkbox } from '../../../../../../../../../components/checkbox';
-import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../../../../shared';
-import { px } from '../../../../../../../../utils';
-import { Field } from '../field';
+import { Checkbox } from '../../../components/checkbox';
+import { TypesIcon } from '../../../types/TypesIcon';
+import { px } from '../../utils';
+import { Icon } from '..';
+import { CheckboxField } from '../checkbox-field';
 
-export const FieldGroup = ({
+export const CheckboxFieldGroup = ({
   items,
   onChange,
   onClear,
@@ -16,20 +16,16 @@ export const FieldGroup = ({
   value: defaultValue,
   title,
 }) => {
-  const [value, setValue] = useState(multiple ? defaultValue || [] : [defaultValue || '']);
+  const [value, setValue] = useState();
 
-  useEffect(() => {
-    if (defaultValue) {
-      if (Array.isArray(defaultValue)) {
-        if (defaultValue?.join('') !== value?.join('')) setValue([defaultValue]);
-      } else setValue([defaultValue]);
-    }
-  }, [defaultValue]);
+  useLayoutEffect(() => {
+    setValue(multiple ? defaultValue || [] : [defaultValue || '']);
+  }, [JSON.stringify(defaultValue)]);
 
-  useEffect(() => {
-    console.log('onCHANGE', value);
-    if (onChange) onChange(multiple ? value : value[0]);
-  }, [value]);
+  const handleChange = v => {
+    setValue(v);
+    if (onChange) onChange(multiple ? v : v[0]);
+  };
 
   return radio ? (
     <div
@@ -46,7 +42,7 @@ export const FieldGroup = ({
             aria-hidden
             key={option.label}
             className={`search-menu-filter-block-game-item ${checked ? 'selected' : ''}`}
-            onClick={() => setValue([option.value])}
+            onClick={() => handleChange([option.value])}
           >
             <div className="search-menu-filter-block-game-content">
               <div className="search-menu-filter-block-game-svg">
@@ -84,7 +80,7 @@ export const FieldGroup = ({
             className="search-menu-filter-block-reset"
             onClick={() => {
               if (onClear) onClear();
-              setValue([]);
+              handleChange([]);
             }}
           >
             сбросить
@@ -96,19 +92,19 @@ export const FieldGroup = ({
           const checked = value?.includes(option.value);
 
           return (
-            <Field
+            <CheckboxField
               {...option}
               checked={checked}
               key={option.label}
               onChange={c =>
-                setValue(
+                handleChange(
                   multiple
                     ? c
                       ? [...value?.filter(i => i !== option?.value), option?.value]
                       : value?.filter(i => i !== option?.value)
                     : c
                       ? [option?.value]
-                      : value?.filter(i => i !== option?.value),
+                      : [],
                 )
               }
             />
@@ -119,4 +115,4 @@ export const FieldGroup = ({
   );
 };
 
-export default FieldGroup;
+export default CheckboxFieldGroup;

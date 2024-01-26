@@ -6,10 +6,10 @@ import { ObjectDescriptionTextarea } from '../../../../../../../../../components
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
 import { Button } from '../../../../../../../../shared';
+import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
-import { FieldGroup } from '../field-group';
 
 export const FishingFields = () => {
   const {
@@ -57,7 +57,7 @@ export const FishingFields = () => {
           viewBox: '0 0 31 30',
         }}
       >
-        <FieldGroup
+        <CheckboxFieldGroup
           multiple
           freeZone
           title="Место"
@@ -73,7 +73,7 @@ export const FishingFields = () => {
                 value: {
                   freeZoneNumber,
                 },
-                onChange: c => setSectorFields({ freeZoneNumber: c }),
+                onChange: setSectorFields,
                 formatValue: c => c?.freeZoneNumber,
               },
             },
@@ -86,7 +86,7 @@ export const FishingFields = () => {
           onChange={place => setSectorFields({ place })}
           onClear={() => setSectorFields({ freeZoneNumber: defaultSectorFields?.freeZoneNumber })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           multiple
           title="Ландшафт"
           items={[
@@ -101,7 +101,7 @@ export const FishingFields = () => {
           value={landscape}
           onChange={landscape => setSectorFields({ landscape })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           multiple
           title="Условия на месте"
           items={[
@@ -126,7 +126,7 @@ export const FishingFields = () => {
           viewBox: '0 0 27 30',
         }}
       >
-        <FieldGroup
+        <CheckboxFieldGroup
           multiple
           title="Объект на берегу"
           items={[
@@ -140,7 +140,7 @@ export const FishingFields = () => {
           value={watersideObject}
           onChange={watersideObject => setSectorFields({ watersideObject })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Тип объекта"
           items={[
             { label: 'Открытый', value: 'opened' },
@@ -157,7 +157,7 @@ export const FishingFields = () => {
                 value: {
                   capacityNumber,
                 },
-                onChange: c => setSectorFields({ capacityNumber: c }),
+                onChange: setSectorFields,
                 formatValue: c => c?.capacityNumber,
               },
             },
@@ -166,7 +166,7 @@ export const FishingFields = () => {
           onChange={objectType => setSectorFields({ objectType })}
           onClear={() => setSectorFields({ capacityNumber: defaultSectorFields?.capacityNumber })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           multiple
           title="Удобства в объекте"
           items={[
@@ -188,7 +188,7 @@ export const FishingFields = () => {
                 value: {
                   sleepPlaces,
                 },
-                onChange: c => setSectorFields({ sleepPlaces: c }),
+                onChange: setSectorFields,
                 formatValue: c => c?.sleepPlaces,
               },
             },
@@ -364,7 +364,7 @@ export const FishingFields = () => {
           viewBox: '0 0 43 25',
         }}
       >
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Рыбалка"
           items={[
             { id: 1, label: 'Спортивная', value: 'sport' },
@@ -374,7 +374,7 @@ export const FishingFields = () => {
           value={fishing}
           onChange={fishing => setSectorFields({ fishing })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Дисциплина"
           multiple
           items={[
@@ -398,7 +398,7 @@ export const FishingFields = () => {
           value={discipline}
           onChange={discipline => setSectorFields({ discipline })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Направление"
           multiple
           items={[
@@ -419,7 +419,7 @@ export const FishingFields = () => {
           value={direction}
           onChange={direction => setSectorFields({ direction })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Доп. условия"
           multiple
           items={[
@@ -430,7 +430,7 @@ export const FishingFields = () => {
           value={addConditions}
           onChange={addConditions => setSectorFields({ addConditions })}
         />
-        <FieldGroup
+        <CheckboxFieldGroup
           title="Виды рыб"
           multiple
           items={[
