@@ -59,7 +59,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   }, [activeId]);
 
   useEffect(() => {
-    if (profile?.id) {
+    if (auth) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
         withCredentials: true,
       });
