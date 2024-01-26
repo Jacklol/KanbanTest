@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { getCards } from '../../actions/card';
+import { deleteCard, getCards } from '../../actions/card';
+import landRover from '../../assets/images/land-rover-card.png';
 import {
   CardInformation,
   FooterSlider,
@@ -15,10 +16,10 @@ import {
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
-import { cardTypesPageCardData, cardTypesPageLabels } from '../../constants/Component';
+import { cardTypesPageLabels } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
-import { cardsSelector } from '../../selectors/card';
+import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesPage = () => {
@@ -26,14 +27,13 @@ export const CardsTypesPage = () => {
   const dispatch = useDispatch();
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(cardsSelector);
-  console.log(cards, 'cards');
+  const slider = useSelector(cardsSliderSelector);
 
   const [show, setShow] = useState(false);
   const [cardId, setCardId] = useState();
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
-  console.log(activeIndex, 'activeIndex');
-  console.log(cards?.[activeIndex], 'data');
+
   const handleNavigate = path => {
     navigate(path, { state: { cardId } });
   };
@@ -49,6 +49,19 @@ export const CardsTypesPage = () => {
   const onOpen = () => {
     setShow(true);
   };
+  console.log('cards?.[activeIndex]?', cards?.[activeIndex]);
+
+  const handleComponentClick = id => {
+    if (openDropdownIds.includes(id)) {
+      setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
+    } else {
+      setOpenDropdownIds([...openDropdownIds, id]);
+    }
+  };
+
+  const onClickButtonDelete = async () => {
+    await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+  };
   const drumData = [
     {
       drumId: 1,
@@ -63,7 +76,11 @@ export const CardsTypesPage = () => {
     {
       drumId: 3,
       title: 'Срок действия',
-      value: '03/23',
+      value: `${
+        cards?.[activeIndex]?.endMonth >= 10
+          ? cards?.[activeIndex]?.endMonth
+          : `0${cards?.[activeIndex]?.endMonth}`
+      }/${cards?.[activeIndex]?.endDay}`,
     },
     {
       drumId: 4,
@@ -105,86 +122,135 @@ export const CardsTypesPage = () => {
           >
             Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
           </p>
+          {cards?.length ? (
+            <>
+              <div
+                className="w-full"
+                style={{
+                  padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                }}
+              >
+                <FooterSlider
+                  slidesPerView={1}
+                  gap={20}
+                  cards
+                  pagination
+                  onRealIndexChange={onRealIndexChange}
+                >
+                  {slider?.map(item => (
+                    <SwiperSlide key={item?.id} className="swiper-slide">
+                      <div
+                        style={{
+                          width: px(135),
+                          height: px(100),
+                        }}
+                      >
+                        <LoyalCard
+                          color="#fff"
+                          bgImg={landRover}
+                          cardNumber={item?.cardDate}
+                          ownerName="Имя владельца"
+                          cardType={item?.name}
+                          percent={item?.percent}
+                        />
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </FooterSlider>
+              </div>
+              <div
+                className=" footer__dropdowns "
+                style={{
+                  background: 'white',
+                }}
+              >
+                <CardInformation key={activeIndex} data={drumData} />
+              </div>
 
-          <div
-            className="w-full"
-            style={{
-              padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
-            }}
-          >
-            <FooterSlider
-              slidesPerView={1}
-              gap={20}
-              cards
-              pagination
-              onRealIndexChange={onRealIndexChange}
-            >
-              {cardTypesPageCardData.map(item => (
-                <SwiperSlide key={item?.id} className="swiper-slide">
-                  <div
-                    style={{
-                      width: px(135),
-                      height: px(100),
-                    }}
-                  >
-                    <LoyalCard
-                      color={item?.textColor}
-                      bgColor={item?.bgColor}
-                      bgImg={item?.bgImg}
-                      cardNumber={item?.cardNumber}
-                      ownerName={item?.ownerName}
-                      cardType={item?.cardType}
-                      percent={item?.percent}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </FooterSlider>
-          </div>
-          <div
-            className=" footer__dropdowns "
-            style={{
-              background: 'white',
-            }}
-          >
-            <CardInformation key={activeIndex} data={drumData} />
-          </div>
-
-          <div
-            className=" footer__dropdowns "
-            style={{
-              background: 'white',
-            }}
-          >
-            {cardTypesPageLabels.map(item => (
+              <div
+                className=" footer__dropdowns "
+                style={{
+                  background: 'white',
+                }}
+              >
+                {cardTypesPageLabels.map(item => (
+                  <FooterDropdown
+                    change
+                    key={item?.id}
+                    label={item.label}
+                    color="#000"
+                    value={item.value}
+                    options={item.option}
+                    optionsColorBlack
+                    fill="black"
+                    isBorderOpacity
+                  />
+                ))}
+              </div>
+              {/* {Object.keys(values)
+            .slice(0, 4)
+            .map(item => (
               <FooterDropdown
-                change
-                key={item?.id}
-                label={item.label}
+                handleComponentClick={() => handleComponentClick(item)}
+                key={item}
+                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
+                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
+                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
+                footerIcon
+                label={titles?.[item]}
                 color="#000"
-                value={item.value}
-                options={item.option}
                 optionsColorBlack
                 fill="black"
                 isBorderOpacity
-              />
-            ))}
-          </div>
+              >
+                <div
+                  style={{
+                    paddingBottom: px(5),
+                    width: '100%',
+                  }}
+                >
+                 
+                </div>
+              </FooterDropdown>
+            ))} */}
 
-          <div
-            className="text-center font-normal text-[#0a84fe]"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              paddingTop: px(20),
-              paddingBottom: px(24),
-            }}
-            onClick={() => navigate(`/add-loyal-card`)}
-            onKeyDown={() => {}}
-          >
-            Редактировать карту
-          </div>
-          <SearchCard title="Клубные карты" isOpen={show} onClose={onClose} buttonTitle="Найти" />
+              <div
+                className="text-center font-normal text-[#0a84fe]"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  paddingTop: px(20),
+                  paddingBottom: px(24),
+                }}
+                onClick={onClickButtonDelete}
+                onKeyDown={onClickButtonDelete}
+              >
+                Удалить карту
+              </div>
+              <SearchCard
+                title="Клубные карты"
+                isOpen={show}
+                onClose={onClose}
+                buttonTitle="Найти"
+              />
+            </>
+          ) : (
+            <div
+              style={{
+                paddingTop: px(20),
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="text-center font-normal opacity-50"
+              >
+                Карты не найдены
+              </p>
+            </div>
+          )}
           <div className="bottom_overlay-buttons">
             <div
               style={{

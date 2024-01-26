@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -29,7 +29,6 @@ export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { state } = useLocation();
-  console.log(state, 'pathname');
   const activeId = useSelector(authActiveIdSelector);
 
   const [show, setShow] = useState(false);
@@ -51,6 +50,7 @@ export const AddLoyalCardPage = () => {
     type: 'С оплатой',
     text: '',
   });
+
   const titles = {
     allowance: 'Допуск',
     generalInformation: 'Общая информация',
@@ -132,7 +132,7 @@ export const AddLoyalCardPage = () => {
     },
   ];
 
-  const onClickButtonSubmit = useCallback(() => {
+  const onClickButtonSubmit = () => {
     dispatch(
       createCard({
         allowance: values?.allowance,
@@ -155,7 +155,7 @@ export const AddLoyalCardPage = () => {
         eventId: activeId?.toString(),
       }),
     );
-  }, [dispatch]);
+  };
 
   const onchangeValue = element => {
     switch (drumId) {
@@ -232,7 +232,11 @@ export const AddLoyalCardPage = () => {
       />
 
       <HeaderColorBack onClick={handleNavigateBack} />
-      <main>
+      <main
+        style={{
+          paddingBottom: px(80),
+        }}
+      >
         <p
           style={{
             fontSize: px(32),
@@ -241,7 +245,7 @@ export const AddLoyalCardPage = () => {
           }}
           className="text-center font-light"
         >
-          Создать карту
+          {state?.id ? 'Редактировать карту' : 'Создать карту'}
         </p>
 
         <p
@@ -376,16 +380,6 @@ export const AddLoyalCardPage = () => {
           >
             Создать
           </Button>
-          <p
-            className="text-center font-normal text-[#fa0303]"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              paddingBottom: px(7),
-            }}
-          >
-            Удалить карту
-          </p>
         </div>
       </main>
     </div>
