@@ -166,6 +166,7 @@ export const CardsTypesPage = () => {
                 options={item.option}
                 optionsColorBlack
                 fill="black"
+                isBorderOpacity
               />
             ))}
           </div>

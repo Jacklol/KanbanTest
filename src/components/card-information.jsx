@@ -7,8 +7,8 @@ export const CardInformation = ({ data, onChange }) => (
     {data?.map(el => (
       <div
         style={{
-          paddingTop: px(24),
-          paddingBottom: px(22),
+          paddingTop: px(19),
+          paddingBottom: px(25),
         }}
         key={el?.drumId}
         className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "

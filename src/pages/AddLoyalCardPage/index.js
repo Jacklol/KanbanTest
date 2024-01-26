@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
 import {
@@ -28,13 +28,18 @@ import { authActiveIdSelector } from '../../selectors/auth';
 export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
+  const { state } = useLocation();
+  console.log(state, 'pathname');
   const activeId = useSelector(authActiveIdSelector);
 
   const [show, setShow] = useState(false);
   const [drumId, setDrumId] = useState(1);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [values, setValues] = useState({
+    allowance: '',
+    generalInformation: '',
+    applicationScope: '',
+    agreement: '',
     name: 'Classic',
     kind: 'Скидочная',
     cardDiscount: '10%',
@@ -46,6 +51,19 @@ export const AddLoyalCardPage = () => {
     type: 'С оплатой',
     text: '',
   });
+  const titles = {
+    allowance: 'Допуск',
+    generalInformation: 'Общая информация',
+    applicationScope: 'Где применяется',
+    agreement: 'Cоглашение',
+  };
+
+  const handleInputChange = (key, value) => {
+    setValues(previousInputs => ({
+      ...previousInputs,
+      [key]: value,
+    }));
+  };
 
   const handleNavigateBack = () => {
     navigate(-1);
@@ -117,6 +135,10 @@ export const AddLoyalCardPage = () => {
   const onClickButtonSubmit = useCallback(() => {
     dispatch(
       createCard({
+        allowance: values?.allowance,
+        generalInformation: values?.generalInformation,
+        applicationScope: values?.applicationScope,
+        agreement: values?.agreement,
         name: values?.name,
         ///  три значения
         receiptConditions: sumThreeStrings(
@@ -251,53 +273,90 @@ export const AddLoyalCardPage = () => {
             background: 'white',
           }}
         >
+          {Object.keys(values)
+            .slice(0, 4)
+            .map(item => (
+              <FooterDropdown
+                handleComponentClick={() => handleComponentClick(item)}
+                key={item}
+                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
+                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
+                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
+                footerIcon
+                label={titles?.[item]}
+                color="#000"
+                optionsColorBlack
+                fill="black"
+                isBorderOpacity
+              >
+                <div
+                  style={{
+                    paddingBottom: px(5),
+                    width: '100%',
+                  }}
+                >
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey={item}
+                    value={values?.[item]}
+                    setValue={handleInputChange}
+                    handleInputChange
+                  />
+                </div>
+              </FooterDropdown>
+            ))}
           <FooterDropdown
-            handleComponentClick={() => handleComponentClick('5')}
-            key={5}
-            labelFontSize={15}
-            labelLineHeight={20}
+            handleComponentClick={() => handleComponentClick()}
+            key="info"
+            paddingTop={openDropdownIds.includes('info') ? 24 : 22}
+            labelFontSize={openDropdownIds.includes('info') ? 20 : 15}
+            labelLineHeight={openDropdownIds.includes('info') ? 26 : 20}
             footerIcon
-            label="Общая информация"
+            label="Обслуживание клиентов"
             color="#000"
             optionsColorBlack
             fill="black"
+            isBorderOpacity
           >
-            <ObjectDescriptionTextarea
-              objectStyles={{
-                height: 194,
-                placeholder: 'Описание: с заглавной,  ….',
-                paddingTop: 4,
-                paddingLeft: 18,
-                paddingRight: 18,
-                bottom: 20,
-              }}
-              value={values.text}
-              setValue={(_, text) => setValues({ ...values, text })}
-            />
-          </FooterDropdown>
-          <FooterDropdown
-            handleComponentClick={() => handleComponentClick('6')}
-            key={5}
-            labelFontSize={15}
-            labelLineHeight={20}
-            footerIcon
-            label="Общая информация"
-            color="#000"
-            optionsColorBlack
-            fill="black"
-          >
-            <ObjectDescriptionTextarea
-              objectStyles={{
-                height: 194,
-                placeholder: 'Описание: с заглавной,  ….',
-                paddingTop: 4,
-                paddingLeft: 18,
-                paddingRight: 18,
-                bottom: 20,
-              }}
-              value={values.text}
-              setValue={(_, text) => setValues({ ...values, text })}
-            />
+            <div>
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="font-normal text-[#0A84FE]"
+              >
+                +7 800 5009000
+              </p>
+              <div className="flex items-center">
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    paddingRight: px(10),
+                  }}
+                  className="font-normal"
+                >
+                  Email:
+                </p>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                  className="font-normal text-[#0A84FE]"
+                >
+                  help@skolkovo.com
+                </p>
+              </div>
+            </div>
           </FooterDropdown>
         </div>
 
