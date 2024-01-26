@@ -7,7 +7,7 @@ export const CardInformation = ({ data, onChange }) => (
     {data?.map(el => (
       <div
         style={{
-          paddingTop: px(19),
+          paddingTop: px(25),
           paddingBottom: px(25),
         }}
         key={el?.drumId}

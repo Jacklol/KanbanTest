@@ -7,6 +7,7 @@ import { SwiperSlide } from 'swiper/react';
 import { deleteCard, getCards } from '../../actions/card';
 import landRover from '../../assets/images/land-rover-card.png';
 import {
+  Button,
   CardInformation,
   FooterSlider,
   HeaderColorBack,
@@ -49,6 +50,7 @@ export const CardsTypesPage = () => {
   const onOpen = () => {
     setShow(true);
   };
+
   console.log('cards?.[activeIndex]?', cards?.[activeIndex]);
 
   const handleComponentClick = id => {
@@ -62,6 +64,7 @@ export const CardsTypesPage = () => {
   const onClickButtonDelete = async () => {
     await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
   };
+
   const drumData = [
     {
       drumId: 1,
@@ -95,6 +98,12 @@ export const CardsTypesPage = () => {
     }
   }, [activeId]);
 
+  const titles = {
+    allowance: 'Допуск',
+    generalInformation: 'Общая информация',
+    applicationScope: 'Где применяется',
+    agreement: 'Cоглашение',
+  };
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => handleNavigate(-1)} />
@@ -165,68 +174,43 @@ export const CardsTypesPage = () => {
                 }}
               >
                 <CardInformation key={activeIndex} data={drumData} />
-              </div>
 
-              <div
-                className=" footer__dropdowns "
-                style={{
-                  background: 'white',
-                }}
-              >
-                {cardTypesPageLabels.map(item => (
+                {['allowance', 'generalInformation', 'applicationScope', 'agreement'].map(item => (
                   <FooterDropdown
-                    change
-                    key={item?.id}
-                    label={item.label}
+                    handleComponentClick={() => handleComponentClick(item)}
+                    key={item}
+                    paddingTop={openDropdownIds.includes(item) ? 22 : 26}
+                    labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
+                    labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
+                    footerIcon
+                    label={titles?.[item]}
                     color="#000"
-                    value={item.value}
-                    options={item.option}
                     optionsColorBlack
                     fill="black"
                     isBorderOpacity
-                  />
+                  >
+                    <div
+                      style={{
+                        width: '100%',
+                      }}
+                    >
+                      {cards?.[activeIndex]?.[item]}
+                    </div>
+                  </FooterDropdown>
                 ))}
-              </div>
-              {/* {Object.keys(values)
-            .slice(0, 4)
-            .map(item => (
-              <FooterDropdown
-                handleComponentClick={() => handleComponentClick(item)}
-                key={item}
-                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                footerIcon
-                label={titles?.[item]}
-                color="#000"
-                optionsColorBlack
-                fill="black"
-                isBorderOpacity
-              >
-                <div
-                  style={{
-                    paddingBottom: px(5),
-                    width: '100%',
-                  }}
+                <Button
+                  onClick={onClickButtonDelete}
+                  className="w-full"
+                  height={60}
+                  borderRadius={0}
+                  marginTop={20}
+                  marginBottom={20}
+                  bgColor="#FA0303"
                 >
-                 
-                </div>
-              </FooterDropdown>
-            ))} */}
-
-              <div
-                className="text-center font-normal text-[#0a84fe]"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  paddingTop: px(20),
-                  paddingBottom: px(24),
-                }}
-                onClick={onClickButtonDelete}
-                onKeyDown={onClickButtonDelete}
-              >
-                Удалить карту
+                  Удалить карту
+                </Button>
               </div>
+
               <SearchCard
                 title="Клубные карты"
                 isOpen={show}
