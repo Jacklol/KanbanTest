@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useState } from 'react';
 
-import { Checkbox } from '../../../../../../../../../components/checkbox';
-import { Picker } from '../../../../../../../../shared';
-import { px } from '../../../../../../../../utils';
+import { Checkbox } from '../../../components/checkbox';
+import { px } from '../../utils';
+import { Picker } from '..';
 
-export const Field = ({
+export const CheckboxField = ({
   label,
   checked: defaultChecked = false,
   onChange,
@@ -12,36 +12,28 @@ export const Field = ({
   noCheckbox,
   freeZone,
 }) => {
-  const [checked, setChecked] = useState(defaultChecked);
+  const [checked, setChecked] = useState();
   const [showPicker, setShowPicker] = useState(false);
-  const [pickerValue, setPickerValue] = useState(picker?.value);
 
   const formattedPickerValue = useMemo(
-    () => picker?.formatValue(pickerValue),
-    [pickerValue, picker?.formatValue],
+    () => picker?.formatValue(picker?.value),
+    [picker?.value, picker?.formatValue],
   );
 
-  useEffect(() => {
-    setPickerValue(picker?.value);
-  }, [picker?.value]);
-
-  useEffect(() => {
-    if (picker?.onChange) picker?.onChange(formattedPickerValue);
-  }, [formattedPickerValue]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     setChecked(defaultChecked);
   }, [defaultChecked]);
 
-  useEffect(() => {
-    if (onChange) onChange(checked);
-  }, [checked]);
+  const handleChange = c => {
+    setChecked(c);
+    if (onChange) onChange(c);
+  };
 
   return (
     <div
       aria-hidden
       className={`search-menu-filter-block-item ${checked ? 'selected' : ''}`}
-      onClick={() => !noCheckbox && setChecked(!checked)}
+      onClick={() => !noCheckbox && handleChange(!checked)}
     >
       <h5
         style={{
@@ -66,9 +58,9 @@ export const Field = ({
           <Picker
             title={picker?.title}
             data={picker?.data}
-            value={pickerValue}
+            value={picker?.value}
             singleItem
-            onChange={setPickerValue}
+            onChange={value => picker?.onChange(value)}
             show={showPicker}
             onClose={() => setShowPicker(false)}
             button
@@ -80,4 +72,4 @@ export const Field = ({
   );
 };
 
-export default Field;
+export default CheckboxField;
