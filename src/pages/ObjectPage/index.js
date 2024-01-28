@@ -24,6 +24,7 @@ import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
+import { Modal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -58,11 +59,12 @@ export const ObjectPage = () => {
   };
 
   const handleFavourites = () => {
-    if (!auth) navigate('/login');
-    else {
+    if (auth) {
       if (favouritesCards?.some(item => item?.eventId === event?.id))
         dispatch(deleteFavourites({ id: event?.id }));
       else dispatch(addFavourites({ ...event, eventId: event?.id }));
+    } else {
+      navigate('/login');
     }
   };
 
@@ -461,7 +463,7 @@ export const ObjectPage = () => {
                     <div
                       className="rounded-[50%] bg-[#A1C935]"
                       style={{ margin: '0 auto 20px auto', width: px(250), height: px(250) }}
-                    ></div>
+                    />
                     <p className="mb-[28px] text-center text-[15px] font-normal leading-[20px]">
                       Аналитика. Опыт. Исследования
                     </p>
@@ -495,7 +497,7 @@ export const ObjectPage = () => {
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
-                        ></Map>
+                        />
                       </div>
                     </YMaps>
                     <div
@@ -602,56 +604,47 @@ export const ObjectPage = () => {
           </DraggableModal>
         )} */}
       </div>
-
-      {showAdPopup && (
-        <DraggableModal
-          setShowAdPopup={setShowAdPopup}
-          toggleLockClass={toggleLockClass}
-          show={showAdPopup}
-          onClose={() => {
-            setShowAdPopup(false);
-          }}
-        >
-          <div>
-            <p className="mb-[20px] border-b-[1px] border-b-[#B1B1B1] pb-[12px] pt-[5px] text-center">
-              Проложить маршрут
-            </p>
-            <div className="container">
-              <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
-                Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
-              </p>
-              <div className="mb-[5px] flex justify-center gap-[13px]">
-                <div>
-                  <img src={map1} alt="apple-maps" />
-                </div>
-                <div>
-                  <img src={map2} alt="yandex-nav" />
-                </div>
-                <div>
-                  <img src={map3} alt="yandex-maps" />
-                </div>
-                <div>
-                  <img src={map4} alt="google-maps" />
-                </div>
-              </div>
-              <div className="flex justify-center">
-                <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Apple Maps
-                </p>
-                <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Навигатор
-                </p>
-                <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Карты
-                </p>
-                <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Google Maps
-                </p>
-              </div>
+      <Modal
+        isOpen={showAdPopup}
+        onClose={() => {
+          setShowAdPopup(false);
+        }}
+        title="Проложить маршрут"
+      >
+        <div className="container">
+          <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
+            Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+          </p>
+          <div className="mb-[5px] flex justify-center gap-[13px]">
+            <div>
+              <img src={map1} alt="apple-maps" />
+            </div>
+            <div>
+              <img src={map2} alt="yandex-nav" />
+            </div>
+            <div>
+              <img src={map3} alt="yandex-maps" />
+            </div>
+            <div>
+              <img src={map4} alt="google-maps" />
             </div>
           </div>
-        </DraggableModal>
-      )}
+          <div className="flex justify-center">
+            <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
+              Apple Maps
+            </p>
+            <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
+              Яндекс Навигатор
+            </p>
+            <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
+              Яндекс Карты
+            </p>
+            <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
+              Google Maps
+            </p>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 };

@@ -249,7 +249,10 @@ export const NotificationsPage = () => {
                                 }}
                                 className="flex  flex-1 flex-col rounded-[10px] bg-[#F7F9FC]"
                               >
-                                <p>{item?.content}</p>
+                                <p>
+                                  {item?.content}
+                                  <p onClick={() => handleAcceptClick(item?.additionalLink)}>Ок</p>
+                                </p>
                               </div>
                             </div>
                           ))}

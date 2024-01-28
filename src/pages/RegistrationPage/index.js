@@ -118,16 +118,14 @@ export const RegistrationPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    const overflowClass = 'overflow-hidden';
-
     if (showAlert) {
-      document.body.classList.add(overflowClass);
+      document.documentElement.classList.add('overflow-hidden');
     } else {
-      document.body.classList.remove(overflowClass);
+      document.documentElement.classList.remove('overflow-hidden');
     }
 
     return () => {
-      document.body.classList.remove(overflowClass);
+      document.documentElement.classList.remove('overflow-hidden');
     };
   }, [showAlert]);
 

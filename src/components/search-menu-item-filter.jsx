@@ -1,5 +1,5 @@
 import { debounce } from 'lodash';
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -92,20 +92,8 @@ export const SearchMenuItemFilter = ({
   useEffect(() => {
     setFilerData();
     setResultsListItems(fetchedData);
-    // fetch(${process.env.REACT_APP_API_URL}/event, requestObject)
-    //   .then((response) => {
-    //     if (!response.ok) {
-    //       throw new Error("response isn't Ok");
-    //     }
-    //     return response.json();
-    //   })
-    //   .then((data) => {
-    //     setResultsListItems(data);
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //   });
   }, [filterTotalOptions]);
+  const filtersCount = useMemo(() => (isLoaded ? fetchedData?.length : 0), [isLoaded, fetchedData]);
 
   useEffect(() => {
     const hasSelectedFilters = Object.values(filterTotalOptions).some(value => {
@@ -172,7 +160,7 @@ export const SearchMenuItemFilter = ({
                 <span>км</span>
               </div>
               <div style={{ display: 'block', width: px(78), textAlign: 'right' }}>
-                <p style={{ display: 'inline' }}>{isLoaded && fetchedData?.length}</p>
+                <p style={{ display: 'inline' }}>{filtersCount}</p>
                 <span>шт.</span>
               </div>
             </div>

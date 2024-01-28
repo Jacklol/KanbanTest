@@ -20,6 +20,8 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
+    // eslint-disable-next-line no-param-reassign
+    event.target.value = '';
   };
 
   const handleFileRemove = file => {
