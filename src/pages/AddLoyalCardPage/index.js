@@ -10,9 +10,11 @@ import {
   FooterDropdown,
   HeaderColorBack,
   ObjectDescriptionTextarea,
+  SelectPhotoForCard,
 } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { cardDiscount, kinds, names, types } from '../../constants/Component/add-loyal-card';
+import { titles } from '../../constants/Component/cards-types';
 import { periodData, priceData } from '../../constants/Component/date-picker';
 import {
   createObjectDram,
@@ -34,11 +36,13 @@ export const AddLoyalCardPage = () => {
   const [show, setShow] = useState(false);
   const [drumId, setDrumId] = useState(1);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [selectedOption, setSelectedOption] = useState('logo');
   const [values, setValues] = useState({
     allowance: '',
     generalInformation: '',
     applicationScope: '',
     agreement: '',
+    termsOfUse: '',
     name: 'Classic',
     kind: 'Скидочная',
     cardDiscount: '10%',
@@ -51,19 +55,14 @@ export const AddLoyalCardPage = () => {
     text: '',
   });
 
-  const titles = {
-    allowance: 'Допуск',
-    generalInformation: 'Общая информация',
-    applicationScope: 'Где применяется',
-    agreement: 'Cоглашение',
-  };
-
   const handleInputChange = (key, value) => {
     setValues(previousInputs => ({
       ...previousInputs,
       [key]: value,
     }));
   };
+
+  const handleOptionChange = event => setSelectedOption(event.target.value);
 
   const handleNavigateBack = () => {
     navigate(-1);
@@ -133,7 +132,7 @@ export const AddLoyalCardPage = () => {
   ];
 
   const onClickButtonSubmit = () => {
-    dispatch(
+    const { payload } = dispatch(
       createCard({
         allowance: values?.allowance,
         generalInformation: values?.generalInformation,
@@ -155,6 +154,7 @@ export const AddLoyalCardPage = () => {
         eventId: activeId?.toString(),
       }),
     );
+    console.log(payload, payload);
   };
 
   const onchangeValue = element => {
@@ -269,16 +269,59 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <CardInformation data={drumData} onChange={openPicker} />
-        </div>
-
-        <div
-          className="footer__dropdowns"
-          style={{
-            background: 'white',
-          }}
-        >
           {Object.keys(values)
-            .slice(0, 4)
+            .slice(0, 1)
+            .map(item => (
+              <FooterDropdown
+                handleComponentClick={() => handleComponentClick(item)}
+                key={item}
+                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
+                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
+                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
+                footerIcon
+                label={titles?.[item]}
+                color="#000"
+                optionsColorBlack
+                fill="black"
+                isBorderOpacity
+              >
+                <div
+                  style={{
+                    paddingBottom: px(5),
+                    width: '100%',
+                  }}
+                >
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey={item}
+                    value={values?.[item]}
+                    setValue={handleInputChange}
+                    handleInputChange
+                  />
+                </div>
+              </FooterDropdown>
+            ))}
+          <div
+            style={{
+              paddingTop: px(23),
+              paddingBottom: px(15),
+            }}
+            className="border-b-[1px] border-solid border-black border-opacity-30"
+          >
+            <SelectPhotoForCard
+              selectedOption={selectedOption}
+              handleOptionChange={handleOptionChange}
+            />
+          </div>
+          {Object.keys(values)
+            .slice(1, 5)
             .map(item => (
               <FooterDropdown
                 handleComponentClick={() => handleComponentClick(item)}
@@ -362,14 +405,6 @@ export const AddLoyalCardPage = () => {
               </div>
             </div>
           </FooterDropdown>
-        </div>
-
-        <div
-          style={{
-            paddingRight: px(15),
-            paddingLeft: px(15),
-          }}
-        >
           <Button
             onClick={onClickButtonSubmit}
             className="w-full"

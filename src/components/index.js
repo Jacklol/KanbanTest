@@ -85,6 +85,7 @@ export { SearchMenuItemFilter } from './search-menu-item-filter';
 export { Sector } from './sector';
 export { SectorModal } from './sector-modal';
 export { Select } from './select';
+export { SelectPhotoForCard } from './select-photo-for-card';
 export { SettingProfileAddPhoto } from './setting-profile-add-photo';
 export { SettingProfileBlackArrowSquare } from './setting-profile-black-arrow-square';
 export { SettingProfileComponent } from './setting-profile-component';
