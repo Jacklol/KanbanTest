@@ -34,6 +34,15 @@ export const CardsTypesPage = () => {
   const [cardId, setCardId] = useState();
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [searchValue, setSearchValue] = useState({
+    cardId: '',
+    profileId: '',
+  });
+  console.log('searchValue?', searchValue);
+
+  const onChangeValues = value => {
+    setSearchValue(value);
+  };
 
   const handleNavigate = path => {
     navigate(path, { state: { cardId } });
@@ -214,6 +223,8 @@ export const CardsTypesPage = () => {
                 isOpen={show}
                 onClose={onClose}
                 buttonTitle="Найти"
+                onChangeValues={onChangeValues}
+                values={searchValue}
               />
             </>
           ) : (

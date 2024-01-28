@@ -405,7 +405,7 @@ export const settingsProfilePagePlaceholderOthers = [
   'ID 87548475',
 ];
 
-export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
+export const sortPlaceholder = ['Номер карты', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = ['https://', 'https://', 'https://'];
 

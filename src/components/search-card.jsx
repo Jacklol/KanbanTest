@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { findCard } from '../actions/card';
 import { sortPlaceholder } from '../constants/Component';
 import { px } from '../constants/Px';
 import { Button } from './button';
@@ -7,12 +9,9 @@ import { CustomAlert } from './custom-alert';
 import { Modal } from './portals';
 import { SettingProfileInfo } from './setting-profile-info';
 
-export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
+export const SearchCard = ({ isOpen, onClose, buttonTitle, values, onChangeValues }) => {
+  const dispatch = useDispatch();
   const [showAlert, setShowAlert] = useState(false);
-  const [inputRecomendation, setInputRecomendation] = useState({
-    recommendedId: '',
-    recommendedId2: '',
-  });
 
   const onOpenAlert = () => {
     setShowAlert(true);
@@ -22,22 +21,18 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
     setShowAlert(false);
   };
 
+  const onCLickButtonSubmit = async () => {
+    const { payload } = await dispatch(findCard({ cardId: values?.cardId }));
+    console.log('payload', payload?.data?.id);
+    if (payload?.data?.id) {
+      console.log('payload', payload?.data?.id);
+    } else {
+      onOpenAlert();
+    }
+  };
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      {title && (
-        <p
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-            marginTop: px(2),
-            marginBottom: px(12),
-          }}
-          className="text-center font-light"
-        >
-          {title}
-        </p>
-      )}
-      <hr className="text-[black] opacity-30" />
+    <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
       <div
         style={{
           padding: `${px(80)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -51,10 +46,10 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
         >
           <SettingProfileInfo
             isSettingsProfilePage
-            setValues={setInputRecomendation}
+            setValues={onChangeValues}
             placeholders={sortPlaceholder}
-            valuesObj={inputRecomendation}
-            values={inputRecomendation}
+            valuesObj={values}
+            values={values}
             isMarginBottom
           />
         </div>
@@ -66,7 +61,7 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
           }}
           className="font-normal "
         >
-          Поиск Клубной карты по номеру телефона или ID кабинета владельца
+          Поиск Клубной карты по номеру карты или ID кабинета владельца
         </p>
 
         {buttonTitle && (
@@ -75,7 +70,7 @@ export const SearchCard = ({ isOpen, onClose, title, buttonTitle }) => {
             marginTop={43}
             height={60}
             borderRadius={0}
-            onClick={onClose}
+            onClick={onCLickButtonSubmit}
           >
             Применить
           </Button>
