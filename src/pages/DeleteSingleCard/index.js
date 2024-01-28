@@ -133,7 +133,7 @@ export const DeleteSingleCard = () => {
                 className="w-full"
                 style={{
                   padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
-                }}
+                }
               >
                 <FooterSlider
                   slidesPerView={1}

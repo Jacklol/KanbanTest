@@ -5,3 +5,9 @@ export const titles = {
   agreement: 'Cоглашение',
   termsOfUse: 'Регламент использования',
 };
+
+export const cardTypes = {
+  Скидочная: 'DISCOUNT',
+  Клубная: 'CLUB',
+  Льготная: 'PREFERENTIAL',
+};

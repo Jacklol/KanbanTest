@@ -17,7 +17,7 @@ import {
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
-import { cardTypesPageLabels } from '../../constants/Component';
+import { titles } from '../../constants/Component/cards-types';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
@@ -63,6 +63,7 @@ export const CardsTypesPage = () => {
 
   const onClickButtonDelete = async () => {
     await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+    await dispatch(getCards({ eventId: activeId }));
   };
 
   const drumData = [
@@ -98,12 +99,6 @@ export const CardsTypesPage = () => {
     }
   }, [activeId]);
 
-  const titles = {
-    allowance: 'Допуск',
-    generalInformation: 'Общая информация',
-    applicationScope: 'Где применяется',
-    agreement: 'Cоглашение',
-  };
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => handleNavigate(-1)} />
@@ -170,7 +165,13 @@ export const CardsTypesPage = () => {
               >
                 <CardInformation key={activeIndex} data={drumData} />
 
-                {['allowance', 'generalInformation', 'applicationScope', 'agreement'].map(item => (
+                {[
+                  'allowance',
+                  'generalInformation',
+                  'applicationScope',
+                  'agreement',
+                  'termsOfUse',
+                ].map(item => (
                   <FooterDropdown
                     handleComponentClick={() => handleComponentClick(item)}
                     key={item}
@@ -195,32 +196,6 @@ export const CardsTypesPage = () => {
                     </div>
                   </FooterDropdown>
                 ))}
-                <FooterDropdown
-                  handleComponentClick={() => handleComponentClick('Регламент')}
-                  key="Регламент"
-                  paddingTop={openDropdownIds.includes('Регламент') ? 22 : 26}
-                  labelFontSize={openDropdownIds.includes('Регламент') ? 20 : 15}
-                  labelLineHeight={openDropdownIds.includes('Регламент') ? 26 : 20}
-                  footerIcon
-                  label="Регламент использования"
-                  color="#000"
-                  optionsColorBlack
-                  fill="black"
-                  isBorderOpacity
-                >
-                  <div
-                    className="font-normal"
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                    }}
-                  >
-                    Карты лояльности не действуют, когда вы покупаете товары брендов или секций:
-                    Apple, Baden, Chanel, Dior, корнер Fendi, Глобус Гурмэ, корнер Gucci, LOUIS
-                    VUITTON, Prada/miu miu, ресторан BURO, кафе ЦУМ (2 и 4 этаж), секция подарочной
-                    упаковки, Stephen Webster,
-                  </div>
-                </FooterDropdown>
                 <Button
                   onClick={onClickButtonDelete}
                   className="w-full"

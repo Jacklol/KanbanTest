@@ -14,7 +14,7 @@ import {
 } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { cardDiscount, kinds, names, types } from '../../constants/Component/add-loyal-card';
-import { titles } from '../../constants/Component/cards-types';
+import { cardTypes, titles } from '../../constants/Component/cards-types';
 import { periodData, priceData } from '../../constants/Component/date-picker';
 import {
   createObjectDram,
@@ -131,8 +131,8 @@ export const AddLoyalCardPage = () => {
     },
   ];
 
-  const onClickButtonSubmit = () => {
-    const { payload } = dispatch(
+  const onClickButtonSubmit = async () => {
+    const { payload } = await dispatch(
       createCard({
         allowance: values?.allowance,
         generalInformation: values?.generalInformation,
@@ -147,14 +147,17 @@ export const AddLoyalCardPage = () => {
         ).toString(),
         cardDiscount: removePercent(values?.cardDiscount),
         cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
-        cardType: 'DISCOUNT',
+        cardType: cardTypes?.[values?.kind],
         endMonth: formatMonth(values?.month),
         endDay: formatYear(values?.year),
         displayLogo: false,
         eventId: activeId?.toString(),
       }),
     );
-    console.log(payload, payload);
+
+    if (payload?.status === 201) {
+      navigate('/card-types');
+    }
   };
 
   const onchangeValue = element => {

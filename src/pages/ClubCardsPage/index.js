@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
@@ -11,6 +11,8 @@ import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { cardTypesPageCardData, clubCards } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { SortModal } from '../../new-architecture/user-profile/offers/components/fishing-menu/components';
+import { sortOptions } from '../../new-architecture/user-profile/offers/constants/sort-options';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -21,6 +23,8 @@ export const ClubCardsPage = () => {
   const activeId = useSelector(authActiveIdSelector);
 
   const [showAlert, setShowAlert] = useState(false);
+  const [showSortModal, setShowSortModal] = useState(false);
+  const [sortOption, setSortOption] = useState(sortOptions[0]);
 
   const handleNavigateBack = () => {
     navigate(-1);
@@ -37,6 +41,11 @@ export const ClubCardsPage = () => {
   const onCloseAlert = () => {
     setShowAlert(false);
   };
+
+  // const sortedSectors = useMemo(
+  //   () => sectors?.sort(sortOption?.cb),
+  //   [sortOption, selectedLocation],
+  // );
 
   const onClickButtonSubmit = useCallback(() => {
     setShowAlert(false);
@@ -133,6 +142,16 @@ export const ClubCardsPage = () => {
             buttonRightText="Да"
           />
         )}
+
+        <SortModal
+          show={showSortModal}
+          onClose={() => setShowSortModal(false)}
+          options={sortOptions}
+          onChange={option => {
+            setSortOption(option);
+            setShowSortModal(false);
+          }}
+        />
         <div className="bottom_overlay-buttons">
           <div
             style={{
@@ -142,7 +161,7 @@ export const ClubCardsPage = () => {
           >
             <RoundedButton bgShadow>
               <Icon
-                onClick={handleNavigateSort}
+                onClick={() => setShowSortModal(true)}
                 type={TypesIcon.SORT}
                 viewBox="0 0 25 23.607"
                 width={px(25)}
