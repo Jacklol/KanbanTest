@@ -4,6 +4,7 @@ export const titles = {
   applicationScope: 'Где применяется',
   agreement: 'Cоглашение',
   termsOfUse: 'Регламент использования',
+  comment: 'Комментарий',
 };
 
 export const cardTypes = {

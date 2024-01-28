@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import { findCard } from '../actions/card';
 import { sortPlaceholder } from '../constants/Component';
@@ -12,6 +13,7 @@ import { SettingProfileInfo } from './setting-profile-info';
 export const SearchCard = ({ isOpen, onClose, buttonTitle, values, onChangeValues }) => {
   const dispatch = useDispatch();
   const [showAlert, setShowAlert] = useState(false);
+  const navigate = useNavigate();
 
   const onOpenAlert = () => {
     setShowAlert(true);
@@ -25,7 +27,7 @@ export const SearchCard = ({ isOpen, onClose, buttonTitle, values, onChangeValue
     const { payload } = await dispatch(findCard({ cardId: values?.cardId }));
     console.log('payload', payload?.data?.id);
     if (payload?.data?.id) {
-      console.log('payload', payload?.data?.id);
+      navigate('/delete-card', { state: { cardId: values?.cardId } });
     } else {
       onOpenAlert();
     }

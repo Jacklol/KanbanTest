@@ -31,6 +31,7 @@ export const CardInformation = ({ data, onChange }) => (
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              color: el?.color,
             }}
           >
             {el?.value}

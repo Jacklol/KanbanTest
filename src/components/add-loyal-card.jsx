@@ -4,7 +4,7 @@ import qrCode from '../assets/images/qr-code.png';
 import { px } from '../constants/Px';
 import { SettingProfileBlackArrowSquare } from './setting-profile-black-arrow-square';
 
-export const AddLoyalCard = ({ cardDiscount, name, validity }) => (
+export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
   <div
     className="shadow-md"
     style={{
@@ -120,7 +120,7 @@ export const AddLoyalCard = ({ cardDiscount, name, validity }) => (
         <img src={qrCode} alt="qr-code" />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-        000000000000
+        {cardId ? `0000000000${cardId}` : '000000000000'}
       </p>
     </div>
   </div>

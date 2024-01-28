@@ -524,7 +524,7 @@ export const Router = () => (
       />
 
       <Route
-        path={routes.selection}
+        path={routes.deleteCard}
         element={
           <RootRouter>
             <DeleteCardPage />

@@ -1,9 +1,9 @@
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getCard, getCards } from '../../actions/card';
+import { findCard, getCards } from '../../actions/card';
 
 export const card = createReducer({}, builder => {
-  builder.addCase(getCard.fulfilled, (state, { payload }) => ({
+  builder.addCase(findCard.fulfilled, (state, { payload }) => ({
     ...state,
     card: payload?.data,
   }));
