@@ -14,10 +14,10 @@ export const SearchMenu = ({ selectedPreferences, searchMenuOpen, setSearchMenuO
   };
   useEffect(() => {
     searchMenuOpen
-      ? document.documentElement.classList.add('overflow-hidden')
-      : document.documentElement.classList.remove('overflow-hidden');
+      ? document.documentElement.classList.add('lock')
+      : document.documentElement.classList.remove('lock');
 
-    return () => document.documentElement.classList.remove('overflow-hidden');
+    return () => document.documentElement.classList.remove('lock');
   }, [searchMenuOpen]);
   return (
     <div className="search-menu-container">

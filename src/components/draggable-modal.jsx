@@ -61,17 +61,19 @@ export const DraggableModal = ({
               dragControls.start(e);
             }}
           />
-          {title && (
-            <ModalHeader
-              title={title}
-              isLine={isLine}
-              onPointerDown={e => {
-                dragControls.start(e);
-              }}
-            />
-          )}
+          <div className="scrollable-container">
+            {title && (
+              <ModalHeader
+                title={title}
+                isLine={isLine}
+                onPointerDown={e => {
+                  dragControls.start(e);
+                }}
+              />
+            )}
 
-          {children}
+            {children}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

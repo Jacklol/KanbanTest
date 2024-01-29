@@ -35,8 +35,12 @@ main {
   flex-direction: column;
 }
 
-.overflow-hidden {
-  overflow: hidden;
+.scrollable-container {
+  overflow-y: auto;
+  max-height: calc(100% - px(20));
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .lock {

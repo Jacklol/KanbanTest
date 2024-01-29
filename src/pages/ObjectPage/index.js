@@ -139,7 +139,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px] overflow-hidden rounded-[15px] border-[1px] border-[#707070] bg-white"
+              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px]  rounded-[15px] border-[1px] border-[#707070] bg-white"
               style={{ left: 'calc(50% - 65px)' }}
             >
               {images ? <img src={images[0]?.src} alt="heroImage" className="w-full" /> : <div />}
@@ -202,7 +202,7 @@ export const ObjectPage = () => {
           >
             <button
               type="button"
-              className="flex cursor-pointer items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+              className="flex cursor-pointer items-center  rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
               style={{ height: px(50), fontSize: px(20) }}
               onClick={openBooking}
             >
@@ -290,7 +290,7 @@ export const ObjectPage = () => {
                     </p>
                     <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
                       <div
-                        className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        className="cursor-pointer  rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
@@ -311,7 +311,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        className="cursor-pointer  shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
@@ -332,7 +332,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        className="cursor-pointer  shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>

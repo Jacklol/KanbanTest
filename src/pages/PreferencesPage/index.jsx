@@ -1,4 +1,3 @@
-import { enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
@@ -35,7 +34,7 @@ export const PreferencesPage = () => {
   }, [pathname]);
 
   return (
-    <div className="overflow-y-scroll">
+    <div className="">
       <Main light title="Предпочтения" registration isIconRegistretion>
         <div className="search-menu-item-preferences-inputs ">
           <SearchMenuItemPreferencesSelect

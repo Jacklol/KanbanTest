@@ -6,12 +6,22 @@ import { px } from '../../constants/Px';
 
 export const DemandPage = () => {
   const { pathname, state } = useLocation();
+  useEffect(() => {
+    if (document.documentElement.classList.contains('lock')) {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => {
+      if (document.documentElement.classList.contains('lock')) {
+        document.documentElement.classList.add('lock');
+      }
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <div className="overflow-y-scroll">
+    <div className="">
       <div className="w-full">
         <Main
           title="Требования"

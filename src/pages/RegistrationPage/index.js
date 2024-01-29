@@ -119,13 +119,13 @@ export const RegistrationPage = () => {
 
   useEffect(() => {
     if (showAlert) {
-      document.documentElement.classList.add('overflow-hidden');
+      document.documentElement.classList.add('lock');
     } else {
-      document.documentElement.classList.remove('overflow-hidden');
+      document.documentElement.classList.remove('lock');
     }
 
     return () => {
-      document.documentElement.classList.remove('overflow-hidden');
+      document.documentElement.classList.remove('lock');
     };
   }, [showAlert]);
 

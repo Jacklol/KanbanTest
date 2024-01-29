@@ -254,7 +254,7 @@ export const NotificationsPage = () => {
                                   </p>
                                 </div>
                                 <div
-                                  className="overflow-hidden rounded-[100px]"
+                                  className=" rounded-[100px]"
                                   style={{ width: px(40), height: px(40) }}
                                 >
                                   {item?.notificationAvatar ? (
