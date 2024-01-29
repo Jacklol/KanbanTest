@@ -202,3 +202,44 @@ export const formatYear = str => {
 };
 
 export const removePercent = string => string.replace('%', '');
+
+export function addYearsToDate(years) {
+  const currentDate = new Date();
+  let newDate;
+
+  switch (years) {
+    case '2 года':
+      newDate = new Date(
+        currentDate.getFullYear() + 2,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    case '1 год':
+      newDate = new Date(
+        currentDate.getFullYear() + 1,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    case '5 лет':
+      newDate = new Date(
+        currentDate.getFullYear() + 5,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    case 'Точная дата':
+      return 'Точная дата';
+      break;
+    case 'Бессрочно':
+      return '00/00';
+    default:
+      return 'Некорректный параметр!';
+  }
+
+  return `${(newDate.getMonth() + 1).toString().padStart(2, '0')}/${newDate
+    .getFullYear()
+    .toString()
+    .slice(-2)}`;
+}

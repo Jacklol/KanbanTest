@@ -75,7 +75,7 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
         className="flex flex-row items-start justify-between"
       >
         <div
-          className="flex-column flex justify-start"
+          className="flex-column flex w-full"
           style={{
             gap: px(5),
           }}
@@ -89,25 +89,27 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
           >
             ИМЯ ВЛАДЕЛЬЦА
           </p>
-          <p
-            className="font-light"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-          >
-            {validity}
-          </p>
+          <div className="flex items-center justify-between">
+            <p
+              className="font-light"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              {validity}
+            </p>
+            <p
+              className="flex self-end font-light"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              {name}
+            </p>
+          </div>
         </div>
-        <p
-          className="flex self-end font-light"
-          style={{
-            fontSize: px(20),
-            lineHeight: px(26),
-          }}
-        >
-          {name}
-        </p>
       </div>
     </div>
 

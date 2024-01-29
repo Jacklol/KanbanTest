@@ -52,7 +52,8 @@ export const cardDiscount = [
   '49%',
   '50%',
 ];
-export const validityPeriods = ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'];
+
+export const period = ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'];
 export const kinds = ['Скидочная', 'Клубная', 'Льготная'];
 export const types = ['С оплатой', 'Бесплатная'];
 export const names = ['Gold', 'Classic', 'Premium', 'Diamond', 'Platinum'];
