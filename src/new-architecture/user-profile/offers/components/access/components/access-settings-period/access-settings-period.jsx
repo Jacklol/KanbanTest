@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 
 import { Switch } from '../../../../../../../components';
 import { period } from '../../../../../../../constants/Component/date-picker';
-import { px } from '../../../../../../../constants/Px';
 import { Picker } from '../../../../../../shared';
+import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 
 export const AccessSettingsPeriod = ({ pause }) => {

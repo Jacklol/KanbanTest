@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
 import { Sector } from '../../../../../../../components';
-import { px } from '../../../../../../../constants/Px';
+import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 import { AccessSettings } from '../access-settings';
 

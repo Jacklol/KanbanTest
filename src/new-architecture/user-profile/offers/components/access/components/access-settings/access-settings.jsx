@@ -5,9 +5,9 @@ import { useDispatch } from 'react-redux';
 import { updateGroup } from '../../../../../../../actions/allow-group/thunks';
 import { AccessSettingsTime, Checkbox } from '../../../../../../../components';
 import { hoursNumber, interestData } from '../../../../../../../constants/Component/date-picker';
-import { px } from '../../../../../../../constants/Px';
 import { Picker } from '../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../shared/checkbox-field-group';
+import { px } from '../../../../../../utils';
 // eslint-disable-next-line import/no-cycle
 import { useUserProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';

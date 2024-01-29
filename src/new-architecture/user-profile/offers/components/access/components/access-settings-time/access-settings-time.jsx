@@ -10,7 +10,7 @@ import {
   selectionsDate,
   timeDate,
 } from '../../../../../../../constants/Component';
-import { px } from '../../../../../../../constants/Px';
+import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 
 export const AccessSettingsTime = ({
