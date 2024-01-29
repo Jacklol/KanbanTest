@@ -4,9 +4,18 @@ import React, { useEffect } from 'react';
 import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { ModalHeader } from './modal-header';
 
-export const DraggableModal = ({ children, onClose, isDragControls = true, title, isLine }) => {
+export const DraggableModal = ({
+  children,
+  onClose,
+  isDragControls = true,
+  title,
+  isLine,
+  customHeader,
+  customHeaderProps,
+}) => {
   const dragControls = useDragControls();
   const controls = useAnimation();
+  const CustomHeader = customHeader;
 
   useEffect(() => {
     controls.start({ y: 0 });
@@ -49,14 +58,18 @@ export const DraggableModal = ({ children, onClose, isDragControls = true, title
           dragControls.start(e);
         }}
       />
-      {title && (
-        <ModalHeader
-          title={title}
-          isLine={isLine}
-          onPointerDown={e => {
-            dragControls.start(e);
-          }}
-        />
+      {customHeader ? (
+        <CustomHeader {...customHeaderProps} isLine={isLine} dragControls={dragControls} />
+      ) : (
+        title && (
+          <ModalHeader
+            title={title}
+            isLine={isLine}
+            onPointerDown={e => {
+              dragControls.start(e);
+            }}
+          />
+        )
       )}
 
       {children}
