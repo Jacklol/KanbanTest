@@ -250,8 +250,8 @@ export const NotificationsPage = () => {
                                 className="flex  flex-1 flex-col rounded-[10px] bg-[#F7F9FC]"
                               >
                                 <p>
-                                  {item?.content}
-                                  <p onClick={() => handleAcceptClick(item?.additionalLink)}>Ок</p>
+                                  {item?.content}&nbsp;
+                                  <span>Ок</span>
                                 </p>
                               </div>
                             </div>
