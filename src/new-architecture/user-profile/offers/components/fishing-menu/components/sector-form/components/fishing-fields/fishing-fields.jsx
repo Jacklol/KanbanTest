@@ -45,6 +45,8 @@ export const FishingFields = () => {
     freeZoneNumber,
   } = sectorFields || {};
 
+  console.log(place);
+
   return (
     <>
       <Division

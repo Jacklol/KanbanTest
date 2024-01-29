@@ -2,14 +2,17 @@
 import React, { useMemo, useState } from 'react';
 
 // TODO: move to new arch (everything) and alias
-import { AccessSettings, Checkbox, DropdownList } from '../../../../../components';
+import { Checkbox } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, Dropdown, Icon } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
+import { GroupModal } from './components';
+import { AccessGroup } from './components/access-group';
 
-export const Access = ({ activeIndex, setActiveIndex, openChoice }) => {
+export const Access = () => {
   const [type, setType] = useState();
+  const [showGroupModal, setShowGroupModal] = useState(false);
   const {
     data: { locations, selectedLocationId },
     setData: setUserProfile,
@@ -320,40 +323,46 @@ export const Access = ({ activeIndex, setActiveIndex, openChoice }) => {
         </div>
       </div>
 
-      <div className="container">
+      <div className="container" style={{ marginBottom: px(20) }}>
         <Dropdown
           items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
           // eslint-disable-next-line unicorn/consistent-destructuring
           value={selectedLocation?.id}
-          onChange={id =>
-            setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
-          }
+          onChange={id => {
+            setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
+          }}
         />
       </div>
 
       {locations &&
-        selectedLocation.allowanceSectionGroups?.map(item => (
-          <AccessSettings
-            key={item.id}
-            data={item}
-            sectors={selectedLocation.sections?.filter(
-              it => it.sectionAllowanceGroupId === item.id,
-            )}
-          />
-        ))}
+        selectedLocation.allowanceSectionGroups
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <AccessGroup
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(
+                it => it.sectionAllowanceGroupId === item.id,
+              )}
+            />
+          ))}
       <div className="container">
         <Button
           marginTop={0}
           borderRadius={0}
           height={60}
           className="w-full"
-          onClick={() => {
-            if (openChoice) openChoice();
-          }}
+          onClick={() => setShowGroupModal(true)}
         >
           Создать новую группу
         </Button>
       </div>
+
+      {showGroupModal && (
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} noDraggable />
+      )}
     </div>
   );
 };

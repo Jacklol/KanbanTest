@@ -1,0 +1,84 @@
+import React, { useEffect, useState } from 'react';
+
+// eslint-disable-next-line import/no-cycle
+import { Sector } from '../../../../../../../components';
+import { px } from '../../../../../../../constants/Px';
+import { useUserProfile } from '../../../../../hooks';
+import { AccessSettings } from '../access-settings';
+
+export const AccessGroup = ({ data, sectors, type }) => {
+  const {
+    data: { allowanceGroup },
+    setData: setUserProfile,
+    updateFunction: updateUserProfile,
+  } = useUserProfile();
+
+  const setAllownaceGroup = fields =>
+    setUserProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...fields,
+      },
+    });
+
+  const [hide, setHide] = useState(false);
+
+  useEffect(() => {
+    if (allowanceGroup.id !== data.id) setHide(false);
+  }, [allowanceGroup]);
+
+  return (
+    <section className="container">
+      <div>
+        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(10) }}>
+          {data?.groupNumber}
+        </p>
+      </div>
+      <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
+        {sectors?.map(item => (
+          <Sector
+            key={item?.id}
+            sectorNumber={item?.number}
+            discount={item?.discount}
+            type={item}
+            price={item?.price}
+          />
+        ))}
+      </div>
+      <div>
+        <div className="flex items-center justify-between">
+          <p style={{ fontSize: px(32), lineHeight: px(32) }}>Допуск</p>
+          <div>
+            <button
+              type="button"
+              className="font-normal"
+              onClick={async () => {
+                await updateUserProfile();
+                setHide(!hide);
+                setAllownaceGroup(data);
+              }}
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                color: '#0A84FE',
+                cursor: 'pointer',
+              }}
+            >
+              {allowanceGroup.id === data.id && hide ? 'скрыть' : 'показать'}
+            </button>
+          </div>
+        </div>
+        <p
+          style={{ width: px(260), fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
+          className="font-normal"
+        >
+          Выберите периоды. Установите права и условия:
+        </p>
+
+        {allowanceGroup.id === data.id && hide && <AccessSettings type={type} />}
+      </div>
+    </section>
+  );
+};
+
+export default AccessGroup;

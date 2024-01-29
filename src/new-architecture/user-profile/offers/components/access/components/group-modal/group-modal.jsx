@@ -1,0 +1,126 @@
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import { createGroup } from '../../../../../../../actions/allow-group/thunks';
+import { SectorModal } from '../../../../../../../components';
+import { TypesIcon } from '../../../../../../../types/TypesIcon';
+import { Icon, Modal, RoundedButton } from '../../../../../../shared';
+import { px } from '../../../../../../utils';
+import { useUserProfile } from '../../../../../hooks';
+
+export const GroupModal = ({ options, onChange, onClose, ...props }) => {
+  const dispatch = useDispatch();
+  /* const [selectedOption, setSelectedOption] = useState(options[0]);
+
+  useEffect(() => {
+    if (onChange) onChange(selectedOption);
+  }, [selectedOption]); */
+  const [selectedItems, setSelectedItems] = useState([]);
+  const [selectedAll, setSelectedAll] = useState(false);
+  const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
+
+  const {
+    data: { locations, selectedLocationId },
+    updateFunction: updateUserProfile,
+  } = useUserProfile();
+
+  const handleComponentClick = item => {
+    if (selectedItems.includes(item))
+      setSelectedItems([
+        ...selectedItems.slice(0, selectedItems.indexOf(item)),
+        ...selectedItems.slice(selectedItems.indexOf(item) + 1),
+      ]);
+    else setSelectedItems([...selectedItems, item]);
+  };
+
+  const handleSelectedAll = () => {
+    if (selectedAll) {
+      setSelectedItems([]);
+      setSelectedAll(false);
+    } else {
+      const allId = locations
+        ?.filter(item => item.id === selectedLocationId)[0]
+        .sections?.map(item => item.id);
+      setSelectedItems(allId);
+      setSelectedAll(true);
+    }
+  };
+
+  return (
+    <Modal {...props}>
+      <div className="absolute left-0 top-0 z-50 w-full bg-white">
+        <SectorModal
+          subTitle="Выбор"
+          alternativeTitle="Рыбалка"
+          dropdownTitle="Выберите сектор"
+          selectedItems={selectedItems}
+          handleNavigateBack={() => onClose()}
+          data={
+            hideIfInAGroup
+              ? locations
+                  ?.filter(item => item.id === selectedLocationId)[0]
+                  ?.sections.filter(section => !section?.sectionAllowanceGroupId)
+              : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+          }
+          handleComponentClick={handleComponentClick}
+          buttonTitle="Применить"
+          onClick={async () => {
+            await dispatch(
+              createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+            );
+            await updateUserProfile();
+          }}
+        />
+
+        <div className="bottom_overlay-buttons">
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex"
+          >
+            <RoundedButton bgShadow onClick={handleSelectedAll}>
+              <Icon
+                type={TypesIcon.GROUP}
+                viewBox="0 0 30.783 30.783"
+                width={px(30.783)}
+                height={px(30.783)}
+              />
+            </RoundedButton>
+            {hideIfInAGroup ? (
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => {
+                    // setShow(false);
+                    setHideIfInAGroup(false);
+                    /* setShowSort(true); */
+                  }}
+                  type={TypesIcon.REMOVEALPHABET}
+                  viewBox="0 0 26 41"
+                  width={px(26)}
+                  height={px(41)}
+                />
+              </RoundedButton>
+            ) : (
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => {
+                    // setShow(false);
+                    setHideIfInAGroup(true);
+                    /* setShowSort(true); */
+                  }}
+                  type={TypesIcon.ALPHABET}
+                  viewBox="0 0 8.939 40.957"
+                  width={px(8.939)}
+                  height={px(40.957)}
+                />
+              </RoundedButton>
+            )}
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default GroupModal;

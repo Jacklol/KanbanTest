@@ -208,11 +208,7 @@ export const OffersPage = () => {
       </Modal>
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-        <Access
-          activeIndex={activeIndex}
-          setActiveIndex={setActiveIndex}
-          openChoice={() => setShowChoiceModal(true)}
-        />
+        <Access />
       </Modal>
     </>
   );
