@@ -20,7 +20,7 @@ export const SettingProfileInfo = ({
   onClick,
 }) => {
   const valuesEntries = Object.entries(valuesObj);
-
+  console.log(valuesEntries);
   const handleInputChange = (key, value) => {
     setValues(prevInputs => ({
       ...prevInputs,

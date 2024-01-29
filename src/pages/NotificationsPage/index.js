@@ -5,6 +5,7 @@ import { useLocation } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
 
 import { getNotification } from '../../actions/notification';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
 import { StateContext } from '../../components/state-provider';
@@ -36,7 +37,26 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
-
+  const handleClick = url => {
+    fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log(data);
+      })
+      .catch(error => {
+        console.error('There was a problem with the fetch operation:', error);
+      });
+  };
   const handleChangeId = id => {
     setId(id);
     setEventId(0);
@@ -233,15 +253,32 @@ export const NotificationsPage = () => {
                                     {getFormatDateHours(item?.createdAt)}
                                   </p>
                                 </div>
-                                <img
-                                  alt="avatar"
-                                  style={{
-                                    width: px(40),
-                                    height: px(40),
-                                    borderRadius: px(40),
-                                  }}
-                                  src={user}
-                                />
+                                <div
+                                  className="overflow-hidden rounded-[100px]"
+                                  style={{ width: px(40), height: px(40) }}
+                                >
+                                  {item?.notificationAvatar ? (
+                                    <img
+                                      alt="avatar"
+                                      style={{
+                                        width: px(40),
+                                        height: px(40),
+                                        borderRadius: px(40),
+                                      }}
+                                      src={item?.notificationAvatar}
+                                    />
+                                  ) : (
+                                    <img
+                                      alt="avatar"
+                                      style={{
+                                        width: px(40),
+                                        height: px(40),
+                                        borderRadius: px(40),
+                                      }}
+                                      src={avatarPlaceholder}
+                                    />
+                                  )}
+                                </div>
                               </div>
                               <div
                                 style={{
@@ -251,7 +288,15 @@ export const NotificationsPage = () => {
                               >
                                 <p>
                                   {item?.content}&nbsp;
-                                  <span>Ок</span>
+                                  <span
+                                    aria-hidden
+                                    className="cursor-pointer"
+                                    onClick={() => {
+                                      handleClick(item?.additionalLink);
+                                    }}
+                                  >
+                                    Ок
+                                  </span>
                                 </p>
                               </div>
                             </div>
