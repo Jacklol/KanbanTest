@@ -278,6 +278,7 @@ export const DeleteSingleCard = () => {
                   viewBox="0 0 22.357 22.357"
                   width={px(22.357)}
                   height={px(22.357)}
+                  fill="#0a84fe"
                 />
               </RoundedButton>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 import { DatePicker, FooterDropdown, Main, Switch } from '../../components';
 import {
@@ -85,6 +85,12 @@ export const PresentCardPage = () => {
         buttonTitle="Применить"
         isLine
       />
+      {/* <AddLoyalCard
+        cardId={card?.id}
+        cardDiscount={`${card?.cardDiscount}%`}
+        name={card?.name}
+        validity={formatDateForCardGet(card?.endMonth, card?.endDay)}
+      /> */}
       <div
         style={{
           gap: px(39),

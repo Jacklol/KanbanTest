@@ -60,8 +60,6 @@ export const CardsTypesPage = () => {
     setShow(true);
   };
 
-  console.log('cards?.[activeIndex]?', cards?.[activeIndex]);
-
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -212,7 +210,6 @@ export const CardsTypesPage = () => {
                   borderRadius={0}
                   marginTop={20}
                   marginBottom={20}
-                  bgColor="#FA0303"
                 >
                   Удалить карту
                 </Button>
@@ -272,7 +269,8 @@ export const CardsTypesPage = () => {
 
               <RoundedButton bgShadow>
                 <Icon
-                  onClick={() => {}}
+                  onClick={() => navigate(`/present-card`)}
+                  PresentCardPage
                   type={TypesIcon.SURPRISE}
                   viewBox="0 0 23.072 22.972"
                   width={px(23.072)}

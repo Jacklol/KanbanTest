@@ -5,8 +5,10 @@ import { useNavigate } from 'react-router';
 import { findCard } from '../actions/card';
 import { sortPlaceholder } from '../constants/Component';
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CustomAlert } from './custom-alert';
+import { Icon } from './Icon';
 import { Modal } from './portals';
 import { SettingProfileInfo } from './setting-profile-info';
 
@@ -37,9 +39,34 @@ export const SearchCard = ({ isOpen, onClose, buttonTitle, values, onChangeValue
     <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
       <div
         style={{
-          padding: `${px(80)} ${px(15)} ${px(49)} ${px(15)}`,
+          padding: `${px(0)} ${px(15)} ${px(49)} ${px(15)}`,
         }}
       >
+        <div
+          style={{
+            paddingTop: px(19),
+            paddingBottom: px(3),
+          }}
+          className="flex items-center justify-center"
+        >
+          <Icon
+            type={TypesIcon.BLACKSEARCH}
+            viewBox="0 0 22.357 22.357"
+            width={px(22.357)}
+            height={px(22.357)}
+            fill="#0a84fe"
+          />
+          <p
+            style={{
+              fontSize: px(32),
+              lineHeight: px(43),
+              paddingLeft: px(10),
+            }}
+            className="font-light"
+          >
+            Поиск
+          </p>
+        </div>
         <div
           style={{
             gap: px(10),
