@@ -4,7 +4,16 @@ import ReactDOM from 'react-dom';
 
 import { DraggableModal } from './components';
 
-export const Modal = ({ show, onClose, noDraggable, children, title, isLine }) => {
+export const Modal = ({
+  show,
+  onClose,
+  noDraggable,
+  children,
+  title,
+  isLine,
+  customHeader,
+  customHeaderProps,
+}) => {
   const modalRoot = document.querySelector('#modal');
 
   return modalRoot
@@ -13,7 +22,13 @@ export const Modal = ({ show, onClose, noDraggable, children, title, isLine }) =
       : ReactDOM.createPortal(
           <AnimatePresence>
             {show && (
-              <DraggableModal onClose={onClose} title={title} isLine={isLine}>
+              <DraggableModal
+                onClose={onClose}
+                title={title}
+                isLine={isLine}
+                customHeader={customHeader}
+                customHeaderProps={customHeaderProps}
+              >
                 {children}
               </DraggableModal>
             )}
