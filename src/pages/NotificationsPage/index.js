@@ -36,7 +36,7 @@ export const NotificationsPage = () => {
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
   const [showFilter, setShowFilter] = useState(false);
-
+  console.log('eventId:>', eventId);
   const handleChangeId = id => {
     setId(id);
     setEventId(0);
@@ -240,7 +240,7 @@ export const NotificationsPage = () => {
                                     height: px(40),
                                     borderRadius: px(40),
                                   }}
-                                  src={user}
+                                  src={item?.profileId}
                                 />
                               </div>
                               <div

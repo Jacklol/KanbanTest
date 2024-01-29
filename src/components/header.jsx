@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -16,6 +16,8 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
+
+  console.log(unreadNotificationsCount);
 
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
@@ -42,27 +44,37 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [profile?.id]);
 
+  const onMessage = useCallback(event => {
+    try {
+      const data = JSON.parse(event.data);
+      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
+    } catch (error) {
+      console.error('Error parsing event data:', error);
+    }
+  }, []);
+
+  const onError = useCallback(error => {
+    console.error('EventSource error:', error);
+  }, []);
+
   useEffect(() => {
+    // Check if profile.id is truthy before proceeding
     if (profile?.id) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
         withCredentials: true,
       });
 
-      const onMessage = event => {
-        const data = JSON.parse(event.data);
-        setUnreadNotificationsCount(unreadNotificationsCount => {
-          const nextCount = (unreadNotificationsCount ?? 0) + data.unreadCount;
-          return nextCount || null;
-        });
-      };
       eventSource.addEventListener('message', onMessage);
+      eventSource.addEventListener('error', onError);
 
       return () => {
         eventSource.close();
         eventSource.removeEventListener('message', onMessage);
+        eventSource.removeEventListener('error', onError);
       };
     }
-  }, []);
+  }, [profile, onMessage, onError]);
+
   return (
     <header className="header">
       <nav className="header__navbar navbar">
@@ -138,10 +150,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link notifications" to="/notifications">
-                {unreadNotificationsCount > 0 ? (
-                  <span className="circle">{unreadNotificationsCount || 0}</span>
-                ) : unreadNotificationsCount >= 10 ? (
-                  <span>{unreadNotificationsCount || 0}</span>
+                {unreadNotificationsCount >= 10 ? (
+                  <span className="">{unreadNotificationsCount}</span>
+                ) : unreadNotificationsCount > 0 ? (
+                  <span className="circle flex items-center justify-center">
+                    {unreadNotificationsCount}
+                  </span>
                 ) : (
                   ''
                 )}

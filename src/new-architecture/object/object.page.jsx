@@ -21,6 +21,8 @@ import { Map, YMaps } from 'react-yandex-maps';
 import { getEvent } from '../../actions/event';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
+import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { RoundedButton } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
@@ -123,12 +125,7 @@ export const ObjectPage = () => {
               {images && images[2]?.src ? (
                 <img src={images[2]?.src} alt="heroImage" className="w-full" />
               ) : (
-                <div
-                  style={{
-                    backgroundColor: '#ffffff',
-                    height: px(183),
-                  }}
-                />
+                <img src={bannerPlaceholder} alt="banner-placeholder" />
               )}
             </div>
             <div
@@ -144,7 +141,7 @@ export const ObjectPage = () => {
               {images && images[0]?.src ? (
                 <img src={images[0]?.src} alt="heroImage" className="w-full" />
               ) : (
-                <div style={{ height: px(128), backgroundColor: '#ffffff' }} />
+                <img src={avatarPlaceholder} alt="avatar-placeholder" />
               )}
             </div>
           </div>
@@ -313,7 +310,7 @@ export const ObjectPage = () => {
                               style={{ height: px(110) }}
                             />
                           ) : (
-                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
+                            <img src={bannerPlaceholder} alt="banner-placeholder" />
                           )}
                         </div>
                         <p
@@ -341,7 +338,7 @@ export const ObjectPage = () => {
                               style={{ height: px(110) }}
                             />
                           ) : (
-                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
+                            <img src={bannerPlaceholder} alt="banner-placeholder" />
                           )}
                         </div>
                         <p
@@ -369,7 +366,7 @@ export const ObjectPage = () => {
                               style={{ height: px(110) }}
                             />
                           ) : (
-                            <div style={{ height: px(110), backgroundColor: '#ffffff' }} />
+                            <img src={bannerPlaceholder} alt="banner-placeholder" />
                           )}
                         </div>
                         <p
@@ -383,56 +380,52 @@ export const ObjectPage = () => {
                   </div>
                 ),
               },
-              {
-                title: 'Галерея',
-                body: gallery && gallery.length > 0 && (
-                  <div style={{ marginBottom: px(20) }}>
-                    <p
-                      className="container"
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Галерея
-                    </p>
-                    <Slider
-                      images={gallery?.map(image => ({ type: 'image', src: image.src }))}
-                      setShowSearch={setShowSearch}
-                      sliderInRegistrationCard
-                    />
-                  </div>
-                ),
-              },
-              {
-                title: 'Новости',
-                body: (
-                  <div style={{ marginBottom: px(20) }}>
-                    <p
-                      className="container"
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Новости
-                    </p>
-                    <SliderNews
-                      images={[
-                        { type: 'image', src: sliderImage1 },
-                        { type: 'image', src: sliderImage2 },
-                        { type: 'image', src: sliderImage3 },
-                        { type: 'image', src: sliderImage4 },
-                        { type: 'image', src: sliderImage5 },
-                      ]}
-                      setShowSearch={setShowSearch}
-                      sliderInRegistrationCard
-                    />
-                  </div>
-                ),
-              },
+              gallery &&
+                gallery.some(image => image.src) && {
+                  title: 'Галерея',
+                  body: (
+                    <div style={{ marginBottom: px(20) }}>
+                      <p
+                        className="container"
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Галерея
+                      </p>
+                      <Slider
+                        images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                        setShowSearch={setShowSearch}
+                        sliderInRegistrationCard
+                      />
+                    </div>
+                  ),
+                },
+              gallery &&
+                gallery.some(image => image.src) && {
+                  title: 'Новости',
+                  body: (
+                    <div style={{ marginBottom: px(20) }}>
+                      <p
+                        className="container"
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Новости
+                      </p>
+                      <SliderNews
+                        images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                        setShowSearch={setShowSearch}
+                        sliderInRegistrationCard
+                      />
+                    </div>
+                  ),
+                },
               {
                 title: 'Условия и правила',
                 body: (

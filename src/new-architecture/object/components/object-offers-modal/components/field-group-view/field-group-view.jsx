@@ -1,10 +1,10 @@
 /* eslint-disable no-unsafe-optional-chaining */
 import React, { useEffect, useState } from 'react';
 
-import { Checkbox } from '../../../components/checkbox';
-import { Icon } from '../../../components/Icon';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { px } from '../../utils';
+import { Checkbox } from '../../../../../../components/checkbox';
+import { Icon } from '../../../../../../components/Icon';
+import { TypesIcon } from '../../../../../../types/TypesIcon';
+import { px } from '../../../../../utils';
 import { FieldView } from '../field-view';
 
 export const FieldGroupView = ({

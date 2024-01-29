@@ -80,10 +80,13 @@
         border: px(1) solid #fff;
         font-size: px(17);
         line-height: px(23);
+        display: flex;
         align-items: center;
         justify-content: center;
         top: 0;
         right: px(-12.5);
+        width: px(31);
+        height: px(23);
         &.circle {
           width: px(23.8);
           height: px(23);

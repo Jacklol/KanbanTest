@@ -6,10 +6,10 @@ import { Slider } from '../../../../components/slider';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
 import { Dropdown, Modal } from '../../../shared';
-import FieldGroup from '../../../shared/field-group-view/field-group-view';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import {
+  FieldGroupView,
   ObjectOffersIcons,
   ObjectOffersSectors,
   ObjectOffersTarifCards,
@@ -279,12 +279,12 @@ export const ObjectOffersModal = ({
                 Характеристики
               </p>
               <div className="container flex flex-col" style={{ gap: px(40) }}>
-                <FieldGroup
+                <FieldGroupView
                   title="Сектор"
                   items={[{ label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true }]}
                 />
                 {currentSector?.place && Object?.values(currentSector?.place).includes('true') && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Место"
                     items={[
                       { label: 'FREE ZONE', value: 'free', withNumber: true },
@@ -296,7 +296,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.landscape?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Ландшафт"
                     items={[
                       { label: 'Поле, равнина', value: 'field' },
@@ -310,7 +310,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.objects?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Условия на берегу"
                     items={[
                       { label: 'Навес, шатер, зонт,...', value: 'tent' },
@@ -324,7 +324,7 @@ export const ObjectOffersModal = ({
                 )}
                 {currentSector?.objectType &&
                   Object?.values(currentSector?.objectType).includes('true') && (
-                    <FieldGroup
+                    <FieldGroupView
                       title="Тип объекта"
                       items={[
                         { label: 'Открытый', value: 'opened' },
@@ -339,7 +339,7 @@ export const ObjectOffersModal = ({
                     />
                   )}
                 {currentSector?.conditions?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Удобства в объекте"
                     items={[
                       { label: 'С проживанием', value: 'accommodation' },
@@ -369,7 +369,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.fishingType && (
-                  <FieldGroup
+                  <FieldGroupView
                     radio
                     title="Рыбалка"
                     items={[
@@ -379,7 +379,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.discipline?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Дисциплина"
                     items={[
                       { label: 'Карпфишинг', value: 'carpfishing' },
@@ -402,7 +402,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.discipline?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Направление"
                     items={[
                       { label: 'Платная', value: 'pay' },
@@ -422,7 +422,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.additionalConditions?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Доп. условия"
                     items={[
                       { label: 'Использовать кораблик', value: 'boat' },
@@ -432,7 +432,7 @@ export const ObjectOffersModal = ({
                   />
                 )}
                 {currentSector?.fishType?.length > 0 && (
-                  <FieldGroup
+                  <FieldGroupView
                     title="Виды рыб"
                     items={[
                       { label: 'Карп', value: 'carp' },
@@ -490,7 +490,7 @@ export const ObjectOffersModal = ({
                     ].filter(item => currentSector?.fishType?.includes(item?.value))}
                   />
                 )}
-                <FieldGroup
+                <FieldGroupView
                   options={{ fontLabel: 15 }}
                   title="Предоплата"
                   items={
@@ -498,7 +498,7 @@ export const ObjectOffersModal = ({
                     // .filter(item => currentSector?.fishType?.includes(item?.value),)
                   }
                 />
-                <FieldGroup
+                <FieldGroupView
                   title="Возврат денег"
                   options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
                   items={
@@ -521,7 +521,7 @@ export const ObjectOffersModal = ({
                     // .filter(item => currentSector?.fishType?.includes(item?.value),)
                   }
                 />
-                <FieldGroup
+                <FieldGroupView
                   title="Скидки при бронировании"
                   options={{ fontLabel: 15, noHide: true }}
                   items={

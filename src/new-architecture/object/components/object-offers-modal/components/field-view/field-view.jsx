@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { Checkbox } from '../../../components/checkbox';
-import { px } from '../../utils';
+import { Checkbox } from '../../../../../../components/checkbox';
+import { px } from '../../../../../utils';
 
 export const FieldView = ({ label, pickerValue, checkBox = true, fontLabel, value }) => (
   <div className="search-menu-filter-block-item disabled">
