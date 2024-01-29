@@ -13,12 +13,12 @@ import {
   SelectPhotoForCard,
 } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
-import { cardDiscount, kinds, names, types } from '../../constants/Component/add-loyal-card';
+import { cardDiscount, kinds, period, types } from '../../constants/Component/add-loyal-card';
 import { cardTypes, titles } from '../../constants/Component/cards-types';
-import { periodData, priceData } from '../../constants/Component/date-picker';
+import { priceData } from '../../constants/Component/date-picker';
 import {
+  addYearsToDate,
   createObjectDram,
-  formatDateForCard,
   formatMonth,
   formatYear,
   removePercent,
@@ -49,8 +49,9 @@ export const AddLoyalCardPage = () => {
     priceFirstNumber: '0',
     priceSecondNumber: '0',
     priceThirdNumber: '0',
-    month: 'Март',
-    year: '2023',
+    // month: 'Март',
+    // year: '2023',
+    period: 'Точная дата',
     type: 'С оплатой',
     text: '',
   });
@@ -69,6 +70,7 @@ export const AddLoyalCardPage = () => {
   };
 
   const openPicker = value => {
+    console.log(value);
     setDrumId(value);
     setShow(true);
   };
@@ -81,29 +83,36 @@ export const AddLoyalCardPage = () => {
     }
   };
 
+  const handleChangeCode = event => {
+    setValues({
+      ...values,
+      name: event.target.value,
+    });
+  };
+
   const drumData = [
+    // {
+    //   drumId: 1,
+    //   title: 'Имя карты',
+    //   data: {
+    //     name: names,
+    //   },
+    //   value: values?.name,
+    // },
     {
       drumId: 1,
-      title: 'Имя карты',
-      data: {
-        name: names,
-      },
-      value: values?.name,
-    },
-    {
-      drumId: 2,
       title: 'Вид карты',
       data: createObjectDram(['kind'], kinds),
       value: values?.kind,
     },
     {
-      drumId: 3,
+      drumId: 2,
       title: 'Тип карты',
       data: createObjectDram(['type'], types),
       value: values?.type,
     },
     {
-      drumId: 4,
+      drumId: 3,
       title: 'Условия получения',
       data: createObjectDram(
         ['priceFirstNumber', 'priceSecondNumber', 'priceThirdNumber'],
@@ -118,16 +127,17 @@ export const AddLoyalCardPage = () => {
       ),
     },
     {
-      drumId: 5,
+      drumId: 4,
       title: 'Статус карты',
       data: createObjectDram(['cardDiscount'], cardDiscount),
       value: values?.cardDiscount,
     },
     {
-      drumId: 6,
+      drumId: 5,
       title: 'Срок действия',
-      data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
-      value: formatDateForCard(values?.month, values?.year),
+      // data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
+      data: createObjectDram(['period'], period),
+      value: values?.period,
     },
   ];
 
@@ -140,11 +150,14 @@ export const AddLoyalCardPage = () => {
         agreement: values?.agreement,
         name: values?.name,
         ///  три значения
-        receiptConditions: sumThreeStrings(
-          values.priceFirstNumber,
-          values.priceSecondNumber,
-          values.priceThirdNumber,
-        ).toString(),
+        receiptConditions:
+          values?.type === 'С оплатой'
+            ? sumThreeStrings(
+                values.priceFirstNumber,
+                values.priceSecondNumber,
+                values.priceThirdNumber,
+              ).toString()
+            : 0,
         cardDiscount: removePercent(values?.cardDiscount),
         cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
         cardType: cardTypes?.[values?.kind],
@@ -162,15 +175,15 @@ export const AddLoyalCardPage = () => {
 
   const onchangeValue = element => {
     switch (drumId) {
-      case 1: {
-        setValues({
-          ...element,
-          name: element?.name,
-        });
+      // case 1: {
+      //   setValues({
+      //     ...element,
+      //     name: element?.name,
+      //   });
 
-        break;
-      }
-      case 2: {
+      //   break;
+      // }
+      case 1: {
         setValues({
           ...element,
           kind: element?.kind,
@@ -178,7 +191,7 @@ export const AddLoyalCardPage = () => {
 
         break;
       }
-      case 3: {
+      case 2: {
         setValues({
           ...element,
           type: element?.type,
@@ -186,17 +199,18 @@ export const AddLoyalCardPage = () => {
 
         break;
       }
-      case 4: {
-        setValues({
-          ...element,
-          priceFirstNumber: element?.priceFirstNumber,
-          priceSecondNumber: element?.priceSecondNumber,
-          priceThirdNumber: element?.priceThirdNumber,
-        });
-
+      case 3: {
+        if (values?.type === 'С оплатой') {
+          setValues({
+            ...element,
+            priceFirstNumber: element?.priceFirstNumber,
+            priceSecondNumber: element?.priceSecondNumber,
+            priceThirdNumber: element?.priceThirdNumber,
+          });
+        }
         break;
       }
-      case 5: {
+      case 4: {
         setValues({
           ...element,
           cardDiscount: element?.cardDiscount,
@@ -204,11 +218,12 @@ export const AddLoyalCardPage = () => {
 
         break;
       }
-      case 6: {
+      case 5: {
         setValues({
           ...element,
-          month: element?.month,
-          year: element?.year,
+          period: element?.period,
+          // month: element?.month,
+          // year: element?.year,
         });
 
         break;
@@ -218,6 +233,7 @@ export const AddLoyalCardPage = () => {
       }
     }
   };
+  console.log('2', addYearsToDate('1 год'));
 
   return (
     <div className="global-container ">
@@ -263,7 +279,7 @@ export const AddLoyalCardPage = () => {
         <AddLoyalCard
           cardDiscount={values?.cardDiscount}
           name={values?.name}
-          validity={formatDateForCard(values?.month, values?.year)}
+          validity={addYearsToDate(values?.period)}
         />
         <div
           style={{
@@ -271,8 +287,45 @@ export const AddLoyalCardPage = () => {
             paddingRight: px(15),
           }}
         >
+          <div
+            style={{
+              paddingTop: px(25),
+              paddingBottom: px(25),
+            }}
+            className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "
+          >
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="font-normal"
+            >
+              Имя карты
+            </p>
+            <div>
+              <input
+                type="text"
+                name="my-input"
+                className="font-normal"
+                style={{
+                  height: px(36),
+                  width: px(180),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  textAlign: 'right',
+                  border: 'none',
+                  appearance: 'none',
+                  outline: 'none',
+                }}
+                maxLength="10"
+                value={values.name}
+                onChange={handleChangeCode}
+              />
+            </div>
+          </div>
           <CardInformation data={drumData} onChange={openPicker} />
-          {Object.keys(values)
+          {/* {Object.keys(values)
             .slice(0, 1)
             .map(item => (
               <FooterDropdown
@@ -310,7 +363,7 @@ export const AddLoyalCardPage = () => {
                   />
                 </div>
               </FooterDropdown>
-            ))}
+            ))} */}
           <div
             style={{
               paddingTop: px(23),
