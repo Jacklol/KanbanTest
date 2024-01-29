@@ -1,6 +1,8 @@
 export { Button } from './button';
+export { CircleButton } from './circle-button';
 export { Dropdown } from './dropdown';
 export { Icon } from './icon';
+export { ImageLoaderModal } from './image-loader-modal';
 export { Modal } from './modal';
 export { Picker } from './picker';
 export { Popup } from './popup';

@@ -1,11 +1,11 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
-import { Button } from '../../../../../../../../shared';
+import { Button, ImageLoaderModal } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
@@ -17,6 +17,13 @@ export const FishingFields = () => {
     setData: setUserProfile,
     initialState: { sectorFields: defaultSectorFields },
   } = useUserProfile();
+
+  const [images, setImages] = useState();
+  const [showGalleryLoaderModal, setShowGalleryLoaderModal] = useState(true);
+
+  useEffect(() => {
+    console.log('IMAGES', images);
+  }, [JSON.stringify(images)]);
 
   const setSectorFields = payload =>
     setUserProfile({
@@ -273,6 +280,37 @@ export const FishingFields = () => {
             /> */}
           </div>
         </div>
+        <ImageLoaderModal
+          show={showGalleryLoaderModal}
+          onClose={() => setShowGalleryLoaderModal(false)}
+          onChange={v => setImages(v)}
+          canBeFirst
+          items={[
+            {
+              label: 'Аватар',
+              key: 'avatar',
+              image: images?.avatar,
+              crop: {
+                width: 100,
+                height: 100,
+                style: {
+                  borderRadius: px(9999),
+                },
+              },
+            },
+            {
+              label: 'Обложка',
+              key: 'oblozhka',
+              crop: {
+                width: 200,
+                height: 150,
+                style: {
+                  borderRadius: px(10),
+                },
+              },
+            },
+          ]}
+        />
         {/* <Modal show={showImageGalleryModal} onClose={() => setShowImageGalleryModal(false)}>
           <StyledGalleryFilters
             index={galleryIndexPhoto}

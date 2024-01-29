@@ -38,7 +38,7 @@ export const OffersPage = () => {
             </p>
             <div
               className="search-menu-item-preferences-close"
-              onClick={() => navigate(-1)}
+              onClick={() => navigate('/user-object')}
               aria-hidden
             >
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />

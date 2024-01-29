@@ -93,6 +93,7 @@
     "react/display-name": "off",
     "unicorn/consistent-function-scoping": "off",
     "unicorn/no-await-expression-member": "off",
-    "security/detect-object-injection": "off"
+    "security/detect-object-injection": "off",
+    "unicorn/no-array-reduce": "off"
   }
 }
