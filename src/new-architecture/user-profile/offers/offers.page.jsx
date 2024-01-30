@@ -243,7 +243,7 @@ export const OffersPage = () => {
             height: px(26.228),
             className: '[&_*]:!stroke-[#0A84FE]',
           }}
-          onClick={() => navigate('/selection')}
+          onClick={() => setShowPriceMenuModal(true)}
         />
       </section>
 
