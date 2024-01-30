@@ -12,7 +12,7 @@ export const CreateSimilar = ({ onSubmit }) => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId),
-    [locations, selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId],
   );
 
   const [value, setValue] = useState();

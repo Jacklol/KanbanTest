@@ -1,4 +1,3 @@
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -63,9 +62,9 @@ export const UserObjectPage = () => {
 
   useEffect(() => {
     if (show || showSearch) {
-      disableBodyScroll(document.querySelector('body'));
+      document.documentElement.classList.add('lock');
     } else {
-      enableBodyScroll(document.querySelector('body'));
+      document.documentElement.classList.remove('lock');
     }
   }, [show, showSearch]);
 

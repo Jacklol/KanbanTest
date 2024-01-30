@@ -17,11 +17,11 @@ import {
 } from '../../../../helpers/sector.helpers';
 import { propagateSector, sectorRequest } from '../../../../services/sector.service';
 import { Sector } from '../sector';
-import { CreateSimilar, FishingFields, Propagate } from './components';
+import { CreateSimilar, FishingFields, Propagate, RestFields, ServiceFields } from './components';
 
 export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const {
-    data: { sectorFields, selectedLocationId },
+    data: { sectorFields, selectedLocationId, locations },
     setData: setUserProfile,
     updateFunction: updateUserProfile,
     initialState: { sectorFields: defaultSectorFields },
@@ -39,13 +39,22 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [creation, setCreation] = useState(!defaultSector);
   const [similar, setSimilar] = useState();
+  const [loading, setLoading] = useState(false);
+
+  const selectedLocation = useMemo(
+    () => locations?.find(location => location.id === selectedLocationId),
+    [JSON.stringify(locations), selectedLocationId],
+  );
+
+  const { number } = sectorFields || {};
+  const { type: locationCategory } = selectedLocation;
 
   useEffect(() => {
-    setSectorFields(mapSectorToFields(defaultSector));
+    setSectorFields(mapSectorToFields(defaultSector, locationCategory));
   }, [defaultSector]);
 
   useEffect(() => {
-    if (similar) setSectorFields(mapSectorToFields(similar));
+    if (similar) setSectorFields(mapSectorToFields(similar, locationCategory));
   }, [similar]);
 
   useEffect(() => {
@@ -55,11 +64,11 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
     }
   }, [defaultSector?.locationId, selectedLocationId]);
 
-  const { type, number } = sectorFields || {};
-
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
 
   console.log('SECTOR FIELDS', sectorFields);
+
+  console.log('DEFAULT SECTOR', defaultSector);
 
   return (
     <>
@@ -78,7 +87,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
         Создайте Условия и Описание
       </p>
-      {type === 'FISHING' && (
+      {locationCategory === 'FISHING' && (
         <div
           className="flex-column flex"
           style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
@@ -143,9 +152,13 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           </div>
         </div>
       )}
-      <div style={{ paddingBottom: px(20) }}>{type === 'FISHING' && <FishingFields />}</div>
+      <div style={{ paddingBottom: px(20) }}>
+        {locationCategory === 'FISHING' && <FishingFields />}
+        {locationCategory === 'REST' && <RestFields />}
+        {locationCategory === 'SERVICE' && <ServiceFields />}
+      </div>
 
-      {type === 'FISHING' && (
+      {locationCategory === 'FISHING' && (
         <>
           <CreateSimilar onSubmit={v => setSimilar(v)} />
           <Propagate
@@ -165,14 +178,18 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           lineHeight={26}
           height={60}
           borderRadius={0}
+          disabled={loading}
           // onClick={sectorId ? updateData : sendData}
-          onClick={() =>
+          onClick={() => {
+            setLoading(true);
             sectorRequest(
               sectorFields,
               creation ? selectedLocationId : undefined,
               creation ? undefined : defaultSector?.id,
-            )?.then(() => updateUserProfile().then(onClose))
-          }
+            )
+              ?.then(() => updateUserProfile()?.then(onClose))
+              .finally(() => setLoading(false));
+          }}
         >
           Сохранить
         </Button>
