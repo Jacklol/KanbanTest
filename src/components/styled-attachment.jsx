@@ -187,9 +187,8 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
   }, []);
 
   return (
-    <div className="search overflow-y-auto" style={{ padding: px(0) }}>
+    <div className="search" style={{ padding: px(0) }}>
       <div
-        className="search-container-overflow"
         style={{
           paddingBottom: px(80),
         }}
@@ -247,7 +246,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               width: `${numberPx(320)}px`,
               height: `${numberPx(304)}px`,
             }}
-            className="relative overflow-y-scroll bg-[#0A84FE4D]  "
+            className="relative  bg-[#0A84FE4D]  "
             key={index}
           >
             {!filesSrc && !eventObject[index]?.src ? (
@@ -355,7 +354,7 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 height={px(23.512)}
               />
               <input
-                className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
+                className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
                 ref={inputRef}
                 id="upload-photo"
                 type="file"

@@ -59,7 +59,7 @@ export const FishingMenu = ({
     console.log('ALL SECTORS:', sectors);
   }, [sectors]);
   return (
-    <div className=" relative h-full w-full overflow-y-auto">
+    <div className=" relative h-full w-full">
       <div
         className="flex-column absolute  top-0 flex items-center justify-center"
         style={{ width: '100%' }}
