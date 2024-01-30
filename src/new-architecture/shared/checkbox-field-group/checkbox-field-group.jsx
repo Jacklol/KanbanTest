@@ -13,10 +13,13 @@ export const CheckboxFieldGroup = ({
   onClear,
   multiple,
   radio,
+  freeZone,
   value: defaultValue,
   title,
 }) => {
   const [value, setValue] = useState();
+
+  console.log('val', value);
 
   useLayoutEffect(() => {
     setValue(multiple ? defaultValue || [] : [defaultValue || '']);
@@ -100,7 +103,9 @@ export const CheckboxFieldGroup = ({
                 handleChange(
                   multiple
                     ? c
-                      ? [...value?.filter(i => i !== option?.value), option?.value]
+                      ? freeZone
+                        ? [...value?.filter(i => i === 'free'), option?.value]
+                        : [...value?.filter(i => i !== option?.value), option?.value]
                       : value?.filter(i => i !== option?.value)
                     : c
                       ? [option?.value]
