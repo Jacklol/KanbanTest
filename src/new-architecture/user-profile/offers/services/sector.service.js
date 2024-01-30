@@ -1,12 +1,11 @@
-import { toFormData } from 'axios';
-
 import { sectionPost } from '../../../../api/section';
 import { sectionUpdate } from '../../../../api/section/update-section';
 import { request } from '../../../../helpers/api/request';
+import { toFormData } from '../../../utils';
 import { mapFieldsToPayload } from '../helpers/sector.helpers';
 
 export const sectorRequest = async (fields, locationId, sectorId) => {
-  const formData = toFormData(mapFieldsToPayload(fields, locationId));
+  const formData = toFormData(await mapFieldsToPayload(fields, locationId));
 
   return sectorId ? sectionUpdate(sectorId, formData) : sectionPost(formData);
 };

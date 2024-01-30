@@ -2,7 +2,7 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable unicorn/no-null */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -15,10 +15,8 @@ import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
 
-const defaultItemsMapper = (item, index, array) => ({
+const defaultItemsMapper = item => ({
   ...item,
-  prevKey: array?.[index - 1]?.key,
-  nextKey: array?.[index + 1]?.key,
   cropPos: { x: 0, y: 0 },
   zoom: 1,
   croppedAreaPixels: undefined,
@@ -32,10 +30,16 @@ const itemsSorter = (a, b) => {
   return 0;
 };
 
-export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange, canBeFirst }) => {
+export const ImageLoaderModal = ({
+  show,
+  onClose,
+  items: defaultItems,
+  onChange,
+  canBeFirst,
+  onController,
+}) => {
   const [items, setItems] = useState(defaultItems?.sort?.(itemsSorter)?.map?.(defaultItemsMapper));
   const [currentKey, setCurrentKey] = useState(defaultItems?.sort?.(itemsSorter)?.[0]?.key);
-  const firstUpdate = useRef(true);
 
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
@@ -61,19 +65,8 @@ export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange,
         ]?.sort?.(itemsSorter),
       );
     },
-    [currentItem],
+    [JSON.stringify(currentItem)],
   );
-
-  useEffect(() => {
-    if (firstUpdate.current) {
-      firstUpdate.current = false;
-      return;
-    }
-
-    if (onChange) {
-      onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
-    }
-  }, [JSON.stringify(items?.map(i => i?.savedImage))]);
 
   useEffect(() => {
     setItems(
@@ -88,7 +81,12 @@ export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange,
           image: items?.find?.(i => i?.key === item?.key)?.image,
         })),
     );
+    // setCurrentKey(defaultItems?.sort?.(itemsSorter)?.[0]?.key);
   }, [JSON.stringify(defaultItems)]);
+
+  useEffect(() => {
+    if (onController) onController({ currentKey, currentItem, setCurrentKey });
+  }, []);
 
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -108,16 +106,26 @@ export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange,
     event.target.value = '';
   };
 
+  const modalHeaderProps = useMemo(() => {
+    const prevItem = items?.[items?.findIndex?.(i => i?.key === currentKey) - 1];
+    const nextItem = items?.[items?.findIndex?.(i => i?.key === currentKey) + 1];
+
+    return {
+      title: currentItem?.label,
+      onBack: prevItem ? () => setCurrentKey(prevItem?.key) : undefined,
+      onNext: nextItem ? () => setCurrentKey(nextItem?.key) : undefined,
+    };
+  }, [JSON.stringify(items), currentKey]);
+
   return (
     <Modal
       show={show}
-      onClose={onClose}
-      customHeader={ImageLoaderModalHeader}
-      customHeaderProps={{
-        title: currentItem?.label,
-        onBack: currentItem?.prevKey ? () => setCurrentKey(currentItem?.prevKey) : undefined,
-        onNext: currentItem?.nextKey ? () => setCurrentKey(currentItem?.nextKey) : undefined,
+      onClose={() => {
+        if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
+        if (onClose) onClose();
       }}
+      customHeader={ImageLoaderModalHeader}
+      customHeaderProps={modalHeaderProps}
     >
       <div
         className="search h-full overflow-y-auto"
@@ -149,31 +157,33 @@ export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange,
               />
             ) : (
               <>
-                <Cropper
-                  image={currentItem?.image || emptyImage}
-                  crop={currentItem?.cropPos}
-                  zoom={currentItem?.zoom}
-                  onCropChange={cropPos => setCurrentItem({ cropPos })}
-                  onZoomChange={zoom => setCurrentItem({ zoom })}
-                  onCropComplete={(_, croppedAreaPixels) => setCurrentItem({ croppedAreaPixels })}
-                  style={{
-                    cropAreaStyle: {
-                      boxShadow: 'none',
-                      background: '#ffffff60',
-                      border: 'none',
-                      ...(currentItem?.crop?.style || {}),
-                    },
-                    mediaStyle: currentItem?.mediaStyle,
-                  }}
-                  restrictPosition={false}
-                  cropSize={{
-                    width: numberPx(currentItem?.crop?.width),
-                    height: numberPx(currentItem?.crop?.height),
-                  }}
-                  showGrid={false}
-                  minZoom={(currentItem?.crop?.width || 200) / 320}
-                  maxZoom={2}
-                />
+                {currentItem && (
+                  <Cropper
+                    image={currentItem?.image || emptyImage}
+                    crop={currentItem?.cropPos}
+                    zoom={currentItem?.zoom}
+                    onCropChange={cropPos => setCurrentItem({ cropPos })}
+                    onZoomChange={zoom => setCurrentItem({ zoom })}
+                    onCropComplete={(_, croppedAreaPixels) => setCurrentItem({ croppedAreaPixels })}
+                    style={{
+                      cropAreaStyle: {
+                        boxShadow: 'none',
+                        background: '#ffffff60',
+                        border: 'none',
+                        ...(currentItem?.crop?.style || {}),
+                      },
+                      mediaStyle: currentItem?.mediaStyle,
+                    }}
+                    restrictPosition={false}
+                    cropSize={{
+                      width: numberPx(currentItem?.crop?.width),
+                      height: numberPx(currentItem?.crop?.height),
+                    }}
+                    showGrid={false}
+                    minZoom={(currentItem?.crop?.width || 200) / 320}
+                    maxZoom={2}
+                  />
+                )}
                 <Icon
                   type={TypesIcon.RESIZE}
                   viewBox="0 0 70 70"
@@ -195,9 +205,9 @@ export const ImageLoaderModal = ({ show, onClose, items: defaultItems, onChange,
         >
           <CircleButton
             onClick={() =>
-              getCroppedImg(currentItem?.image, currentItem?.croppedAreaPixels).then(image => {
-                setCurrentItem({ savedImage: { src: URL.createObjectURL(image), blob: image } });
-              })
+              getCroppedImg(currentItem?.image, currentItem?.croppedAreaPixels).then(image =>
+                setCurrentItem({ savedImage: { src: URL.createObjectURL(image) } }),
+              )
             }
             disabled={currentItem?.savedImage || !currentItem?.image}
             icon={{

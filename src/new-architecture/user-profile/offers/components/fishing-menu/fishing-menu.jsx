@@ -20,7 +20,7 @@ export const FishingMenu = () => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId),
-    [locations, selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId],
   );
 
   const { sections: sectors, type: locationCategory } = selectedLocation;

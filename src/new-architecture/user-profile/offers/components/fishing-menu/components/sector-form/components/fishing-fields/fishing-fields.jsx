@@ -1,11 +1,11 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
-import { Button, ImageLoaderModal } from '../../../../../../../../shared';
+import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
@@ -17,13 +17,6 @@ export const FishingFields = () => {
     setData: setUserProfile,
     initialState: { sectorFields: defaultSectorFields },
   } = useUserProfile();
-
-  const [images, setImages] = useState();
-  const [showGalleryLoaderModal, setShowGalleryLoaderModal] = useState(true);
-
-  useEffect(() => {
-    console.log('IMAGES', images);
-  }, [JSON.stringify(images)]);
 
   const setSectorFields = payload =>
     setUserProfile({
@@ -50,9 +43,11 @@ export const FishingFields = () => {
     fish,
     capacityNumber,
     freeZoneNumber,
+    photos,
+    schemas,
   } = sectorFields || {};
 
-  console.log(place);
+  console.log(photos);
 
   return (
     <>
@@ -219,126 +214,41 @@ export const FishingFields = () => {
           onClear={() => setSectorFields({ sleepPlaces: defaultSectorFields?.sleepPlaces })}
         />
 
-        {/* TODO: Completely rewrite code inside fragment */}
-        <div className="w-full" style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <div className="w-full">
           <p
             className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               paddingBottom: px(15),
-              // color: save && Math.min(...scrollIndex) === 7 && !imgUrl && 'red',
             }}
-            // ref={Math.min(...scrollIndex) === 7 && !imgUrl ? scrollRef : null}
           >
             Фото. Видео
           </p>
           <div>
-            {/* <Slider
-              images={
-                tempImgArr?.length === 0
-                  ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
-              }
-              sliderInRegistrationCard
-              index={galleryIndexPhoto}
-              setIndex={setGalleryIndexPhoto}
-              gallery
-              openModal={() => setShowImageGalleryModal(true)}
-              setStyledComponent={setStyledComponent}
-              setAddSlide={setAddSlide}
-            /> */}
+            <DynamicImageSlider items={photos} onChange={photos => setSectorFields({ photos })} />
           </div>
         </div>
-        <div className="w-full" style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <div className="w-full">
           <p
             className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               paddingBottom: px(15),
-              // color: save && Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl && 'red',
             }}
-            // ref={Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl ? scrollRef : null}
           >
             Схема. Размещение на карте
           </p>
           <div>
-            {/* <Slider
-              images={
-                tempSchemaArr?.length === 0
-                  ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempSchemaArr?.map(item => ({ id: 1, src: item, type: 'MAP' }))
-              }
-              sliderInRegistrationCard
-              index={galleryIndexMap}
-              setIndex={setGalleryIndexMap}
-              map
-              openModal={() => setShowMapGalleryModal(true)}
-              setStyledComponent={setStyledComponent}
-              setAddSlide={setAddSlide}
-            /> */}
+            <DynamicImageSlider
+              items={schemas}
+              onChange={schemas => setSectorFields({ schemas })}
+            />
           </div>
         </div>
-        <ImageLoaderModal
-          show={showGalleryLoaderModal}
-          onClose={() => setShowGalleryLoaderModal(false)}
-          onChange={v => setImages(v)}
-          canBeFirst
-          items={[
-            {
-              label: 'Аватар',
-              key: 'avatar',
-              image: images?.avatar,
-              crop: {
-                width: 100,
-                height: 100,
-                style: {
-                  borderRadius: px(9999),
-                },
-              },
-            },
-            {
-              label: 'Обложка',
-              key: 'oblozhka',
-              crop: {
-                width: 200,
-                height: 150,
-                style: {
-                  borderRadius: px(10),
-                },
-              },
-            },
-          ]}
-        />
-        {/* <Modal show={showImageGalleryModal} onClose={() => setShowImageGalleryModal(false)}>
-          <StyledGalleryFilters
-            index={galleryIndexPhoto}
-            data={data}
-            setIndex={setGalleryIndexPhoto}
-            setAddSlide={setAddSlidePhoto}
-            addSlide={addSlidePhoto}
-            setUrl={i => setSectorFields({ imgUrl: i })}
-            setSave={setSave}
-            closeModal={() => setShowImageGalleryModal(false)}
-          />
-        </Modal>
-
-        <Modal show={showMapGalleryModal} onClose={() => setShowMapGalleryModal(false)}>
-          <StyledGalleryFilters
-            index={galleryIndexMap}
-            data={data}
-            setIndex={setGalleryIndexMap}
-            setAddSlide={setAddSlideMap}
-            addSlide={addSlideMap}
-            setUrl={s => setSectorFields({ schemaUrl: s })}
-            setSave={setSave}
-            closeModal={() => setShowMapGalleryModal(false)}
-          />
-        </Modal> */}
         <div
           className="w-full"
-          style={{ paddingTop: px(20), paddingBottom: px(20) }}
           // ref={Math.min(...scrollIndex) === 7 && imgUrl && schemaUrl ? scrollRef : null}
         >
           <p
