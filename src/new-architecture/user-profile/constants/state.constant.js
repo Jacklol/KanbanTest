@@ -4,7 +4,6 @@ export const INITIAL_STATE = {
   object: undefined,
   sectorFields: {
     number: '0',
-    type: 'FISHING',
     place: undefined,
     landscape: undefined,
     conditions: undefined,

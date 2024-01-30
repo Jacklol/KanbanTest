@@ -9,7 +9,7 @@ export const arrayToObject = arr =>
 
 export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'number');
 
-export const mapSectorToFields = (sector, locationCategory) => {
+export const mapSectorToFields = sector => {
   const def = INITIAL_STATE?.sectorFields;
 
   return {
@@ -21,7 +21,6 @@ export const mapSectorToFields = (sector, locationCategory) => {
     addConditions: sector?.additionalConditions ?? def?.addConditions,
     fish: sector?.fishType ?? def?.fish,
     number: sector?.number ?? def?.number,
-    type: sector?.type ?? locationCategory ?? def?.type,
     conditions: sector?.conditions ?? def?.conditions,
     landscape: sector?.landscape ?? def?.landscape,
     aquazone: sector?.aquazone ?? def?.aquazone,
@@ -47,10 +46,9 @@ export const mapSectorToFields = (sector, locationCategory) => {
   };
 };
 
-export const mapFieldsToPayload = async (fields, locationId) => {
+export const mapFieldsToPayload = async (fields, location) => {
   const {
     number,
-    type,
     landscape,
     conditions,
     objectDescription: description,
@@ -66,8 +64,6 @@ export const mapFieldsToPayload = async (fields, locationId) => {
     capacityNumber,
     freeZoneNumber,
     sleepPlaces,
-    photos,
-    schemas,
     forRest,
     aquazone,
     services,
@@ -75,9 +71,9 @@ export const mapFieldsToPayload = async (fields, locationId) => {
   } = fields;
 
   return {
-    locationId,
+    locationId: location?.id,
+    type: location?.type,
     number,
-    type,
     landscape,
     conditions,
     direction,

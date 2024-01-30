@@ -7,8 +7,8 @@ import { urlToBlob } from '../../../utils/blob';
 // import { toFormData } from '../../../utils';
 import { mapFieldsToPayload } from '../helpers/sector.helpers';
 
-export const sectorRequest = async (fields, locationId, sectorId) => {
-  const formData = toFormData(await mapFieldsToPayload(fields, locationId));
+export const sectorRequest = async (fields, location, sectorId) => {
+  const formData = toFormData(await mapFieldsToPayload(fields, location));
 
   const { schemas, photos } = fields;
 
