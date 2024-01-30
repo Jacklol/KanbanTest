@@ -24,7 +24,7 @@ export const ObjectOffersIcons = ({ icon }) => (
       </div>
       <div
         className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          icon !== 'canopy' && 'opacity-30'
+          icon !== 'tent' && 'opacity-30'
         }`}
         style={{ width: px(42), height: px(43) }}
         disabled

@@ -351,7 +351,7 @@ export const ObjectPage = () => {
                       <div
                         aria-hidden
                         onClick={() => {
-                          setEventType('SERVICES');
+                          setEventType('SERVICE');
                           setOffersOpen(true);
                         }}
                         className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"

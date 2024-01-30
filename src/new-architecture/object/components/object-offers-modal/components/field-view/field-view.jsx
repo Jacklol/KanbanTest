@@ -13,21 +13,25 @@ export const FieldView = ({ label, pickerValue, checkBox = true, fontLabel, valu
     >
       {label}
     </h5>
-    {!checkBox && value
-      ? (
-          <p
-            className="whitespace-nowrap font-normal text-[#ffffff]"
-            style={{ fontSize: px(20), lineHeight: px(26) }}
-          >
-            {value}
-          </p>
-        ) || ''
-      : checkBox && (
-          <Checkbox
-            className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
-            checked
-          />
-        )}
+    {!checkBox && value ? (
+      (
+        <p
+          className="whitespace-nowrap font-normal text-[#ffffff]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
+        >
+          {value}
+        </p>
+      ) || ''
+    ) : checkBox ? (
+      <Checkbox
+        className={`search-menu-filter-block-checkbox ${checkBox === 'green' && 'green'}`}
+        checked
+      />
+    ) : option?.number ? (
+      <p>{option?.number}</p>
+    ) : (
+      ''
+    )}
     {pickerValue && label !== 'Номер' ? (
       <p
         className=" absolute z-[2] font-normal text-[#ffffff]"
