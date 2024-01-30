@@ -55,7 +55,7 @@ export const ObjectOffersModal = ({
     if (currentSector?.objects?.includes('alcove')) {
       return 'alcove';
     }
-    if (currentSector?.objects?.includes('alcove')) {
+    if (currentSector?.objects?.includes('bath')) {
       return 'bath';
     }
     return 'shore';
@@ -206,18 +206,18 @@ export const ObjectOffersModal = ({
                   className="font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20) }}
                 >
-                  Сектор&nbsp;{currentSector?.number},{' '}
+                  Сектор&nbsp;{currentSector?.number}
                   {icon === 'alcove'
-                    ? 'Беседка'
+                    ? ', Беседка'
                     : icon === 'house'
-                      ? 'Домик'
+                      ? ', Домик'
                       : icon === 'free'
-                        ? 'FREE ZONE'
+                        ? ', FREE ZONE'
                         : icon === 'bath'
-                          ? 'Баня'
+                          ? ', Баня'
                           : icon === 'tent'
-                            ? 'Навес, шатер, зонт,...'
-                            : 'Сектор'}
+                            ? ', Навес, шатер, зонт,...'
+                            : ''}
                 </p>
               </div>
             </div>
@@ -401,7 +401,7 @@ export const ObjectOffersModal = ({
                     ].filter(item => currentSector?.discipline?.includes(item?.value))}
                   />
                 )}
-                {currentSector?.discipline?.length > 0 && (
+                {currentSector?.direction?.length > 0 && (
                   <FieldGroupView
                     title="Направление"
                     items={[
@@ -418,7 +418,7 @@ export const ObjectOffersModal = ({
                       { label: 'Морская в море', value: 'seaSea' },
                       { label: 'На затонувших судах', value: 'suda' },
                       { label: 'Морская на рифах', value: 'rifs' },
-                    ].filter(item => currentSector?.discipline?.includes(item?.value))}
+                    ].filter(item => currentSector?.direction?.includes(item?.value))}
                   />
                 )}
                 {currentSector?.additionalConditions?.length > 0 && (

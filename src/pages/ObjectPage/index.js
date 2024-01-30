@@ -308,16 +308,7 @@ export const ObjectPage = () => {
                     </p>
                     <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
                       <div
-<<<<<<< HEAD
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('FISHING');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-=======
                         className="cursor-pointer  rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
->>>>>>> develop
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
