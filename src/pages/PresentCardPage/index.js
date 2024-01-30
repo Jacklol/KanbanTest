@@ -24,6 +24,7 @@ import {
   createObjectDram,
   formatMonth,
   formatYear,
+  toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { cardSelector } from '../../selectors/card';
@@ -39,14 +40,14 @@ export const PresentCardPage = () => {
   const currentDay = date.getDate();
   const [show, setShow] = useState(false);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
-  const [toggle, setToggle] = useState(false);
+  const [toggle, setToggle] = useState(true);
   const [values, setValues] = useState({
     profileId: 'ID 0000',
     comment: '',
     endTime: `${hour}:00` || '1:00',
     day: `${currentDay}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    year: `${currentYear + 5}` || '2023',
   });
 
   const handleComponentClick = dropdownId => {
@@ -92,7 +93,12 @@ export const PresentCardPage = () => {
         cardId: state?.cardId?.toString(),
         message: values?.comment,
         status: 'INVITED',
-        openUntill: 'Бессрочно',
+        openUntill: toISO8601(
+          { month: values?.month, day: values?.day, year: values?.year },
+          {
+            hour: values?.endTime
+          },
+        ),
       }),
     );
     console.log('payload', payload?.data?.id);
@@ -284,6 +290,7 @@ export const PresentCardPage = () => {
                       month: formatMonth(selectionsDate?.month[currentMonth]),
                       year: formatYear(currentYear.toString()),
                     }}
+                    activeDate={card?.activeDate}
                     openPicker={openPicker}
                     pickerDate={values}
                   />

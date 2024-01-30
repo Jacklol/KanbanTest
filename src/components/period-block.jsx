@@ -3,8 +3,15 @@ import React from 'react';
 import { formatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 
-export const PeriodBlock = ({ openPicker, gap = 14, paddingBottom = 20, pickerDate, date }) => {
-  console.log('date', date);
+export const PeriodBlock = ({
+  openPicker,
+  gap = 14,
+  paddingBottom = 20,
+  pickerDate,
+  date,
+  activeDate,
+}) => {
+  console.log(activeDate);
   const data = [
     {
       id: 121,
@@ -95,12 +102,12 @@ export const PeriodBlock = ({ openPicker, gap = 14, paddingBottom = 20, pickerDa
                         element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
                       } `}
                       onClick={() => {
-                        if (element?.id === 1) {
+                        if (activeDate === 'Точная дата' && element?.id === 1) {
                           openPicker();
                         }
                       }}
                       onKeyDown={() => {
-                        if (element?.id === 1) {
+                        if (activeDate === 'Точная дата' && element?.id === 1) {
                           openPicker();
                         }
                       }}
