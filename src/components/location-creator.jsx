@@ -42,8 +42,6 @@ export const LocationCreator = ({
   const dispatch = useDispatch();
   const locations = useSelector(locationsSelector);
 
-  console.log('locations', locations);
-
   const changeLocationTitle = e => {
     setLocationTitle(e.target.value);
   };

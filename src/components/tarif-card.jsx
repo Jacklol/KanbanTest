@@ -4,7 +4,16 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const TarifCard = ({ price, time, endTime, typeTime, isSunActive }) => (
+export const TarifCard = ({
+  price,
+  time,
+  endTime,
+  typeTime,
+  isSunActive,
+  bgClassName,
+  activeCard,
+  priceColor,
+}) => (
   <div
     style={{
       width: px(90),
@@ -12,7 +21,9 @@ export const TarifCard = ({ price, time, endTime, typeTime, isSunActive }) => (
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
     }}
-    className="flex flex-col items-center bg-[#212B35]"
+    className={`${bgClassName || 'bg-[#212B35]'} ${
+      activeCard ? 'opacity-100' : 'opacity-30'
+    } flex flex-col items-center`}
   >
     <div
       style={{
@@ -73,7 +84,7 @@ export const TarifCard = ({ price, time, endTime, typeTime, isSunActive }) => (
         fontSize: px(20),
         lineHeight: px(26),
       }}
-      className="font-normal text-[#39CA1C]"
+      className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
     >
       {price}
     </p>

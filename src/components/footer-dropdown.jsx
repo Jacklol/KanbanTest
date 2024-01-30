@@ -7,7 +7,7 @@ import { Icon } from './Icon';
 export const FooterDropdown = ({
   options,
   label,
-  labelFontSize,
+  fontLabelSize,
   labelLineHeight,
   optionsColorBlack,
   fill,
@@ -41,7 +41,7 @@ export const FooterDropdown = ({
         {label && (
           <p
             style={{
-              fontSize: px(labelFontSize || 20),
+              fontSize: px(fontLabelSize || 20),
               lineHeight: px(labelLineHeight || 26),
               color: color || '#ffffff',
             }}

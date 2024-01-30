@@ -160,6 +160,10 @@ export const TypesIcon = {
   STATISTICS: 'STATISTICS',
   HALLOFGLORY: 'HALLOFGLORY',
   AD: 'AD',
+  EYEOPEN: 'EYEOPEN',
+  EYECLOSE: 'EYECLOSE',
+  FILTER: 'FILTER',
+  ICEAVATAR: 'ICEAVATAR',
   SPEED: 'SPEED',
   SCREEN: 'SCREEN',
   SURPRISE: 'SURPRISE',
@@ -168,3 +172,5 @@ export const TypesIcon = {
   ERASER: 'ERASER',
   CARDBACK: 'CARDBACK',
 };
+
+export default TypesIcon;

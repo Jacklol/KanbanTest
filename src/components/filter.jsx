@@ -70,8 +70,6 @@ export const Filter = ({
   const sections = useSelector(sectionsSelector);
   const [currentSector, setCurrentSector] = useState();
 
-  console.log(sections);
-
   const [oneSelectedOption, setOneSelectedOption] = useState({
     1: [],
     5: [],
@@ -122,7 +120,6 @@ export const Filter = ({
   };
 
   const sendData = () => {
-    console.log('modalType:', modalType);
     if (modalType === 1) {
       scrollToBlock();
     }

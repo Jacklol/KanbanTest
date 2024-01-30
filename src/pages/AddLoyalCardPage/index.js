@@ -91,39 +91,59 @@ export const AddLoyalCardPage = () => {
   ];
 
   const onchangeValue = element => {
-    if (drumId === 1) {
-      setValues({
-        ...element,
-        name: element?.name,
-      });
-    } else if (drumId === 2) {
-      setValues({
-        ...element,
-        kind: element?.kind,
-      });
-    } else if (drumId === 3) {
-      setValues({
-        ...element,
-        type: element?.type,
-      });
-    } else if (drumId === 4) {
-      setValues({
-        ...element,
-        priceFirstNumber: element?.priceFirstNumber,
-        priceSecondNumber: element?.priceSecondNumber,
-        priceThirdNumber: element?.priceThirdNumber,
-      });
-    } else if (drumId === 5) {
-      setValues({
-        ...element,
-        status: element?.status,
-      });
-    } else if (drumId === 6) {
-      setValues({
-        ...element,
-        month: element?.month,
-        year: element?.year,
-      });
+    switch (drumId) {
+      case 1: {
+        setValues({
+          ...element,
+          name: element?.name,
+        });
+
+        break;
+      }
+      case 2: {
+        setValues({
+          ...element,
+          kind: element?.kind,
+        });
+
+        break;
+      }
+      case 3: {
+        setValues({
+          ...element,
+          type: element?.type,
+        });
+
+        break;
+      }
+      case 4: {
+        setValues({
+          ...element,
+          priceFirstNumber: element?.priceFirstNumber,
+          priceSecondNumber: element?.priceSecondNumber,
+          priceThirdNumber: element?.priceThirdNumber,
+        });
+
+        break;
+      }
+      case 5: {
+        setValues({
+          ...element,
+          status: element?.status,
+        });
+
+        break;
+      }
+      case 6: {
+        setValues({
+          ...element,
+          month: element?.month,
+          year: element?.year,
+        });
+
+        break;
+      }
+      // No default
     }
   };
   return (
@@ -235,7 +255,7 @@ export const AddLoyalCardPage = () => {
                 }
                 options={item?.option}
                 optionsColorBlack
-                labelFontSize={item?.labelFontSize || 15}
+                fontLabelSize={item?.fontLabelSize || 15}
                 labelLineHeight={item?.labelLineHeight || 20}
                 fill="black"
                 paddingTop={item?.paddingTop || 24}
