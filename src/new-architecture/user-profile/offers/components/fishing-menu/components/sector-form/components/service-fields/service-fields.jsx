@@ -12,7 +12,7 @@ import {
 } from '../../../../../../../../../constants/Component/date-picker';
 import { Button, DynamicImageSlider, Picker } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
-import { px } from '../../../../../../../../utils';
+import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
 import { numberStringToArray } from '../../../../../../helpers/sector.helpers';
 import { Division } from '../division';
@@ -139,7 +139,9 @@ export const ServiceFields = () => {
             bottom: 20,
           }}
           value={objectDescription}
-          setValue={(_, objectDescription) => setSectorFields({ objectDescription })}
+          setValue={(_, objectDescription) =>
+            setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
+          }
         />
         <div className="flex flex-row items-center justify-between">
           <Button

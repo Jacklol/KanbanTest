@@ -13,7 +13,7 @@ import {
 import { useDidMountEffect } from '../../../../../../../../hooks';
 import { Button, DynamicImageSlider, Picker } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
-import { px } from '../../../../../../../../utils';
+import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
 import { numberStringToArray } from '../../../../../../helpers/sector.helpers';
 import { Division } from '../division';
@@ -62,11 +62,11 @@ export const RestFields = () => {
     }
 
     setSectorFields({
-      objectType: undefined,
-      aquazone: undefined,
-      facilities: undefined,
-      sleepPlaces: undefined,
-      forRest: undefined,
+      objectType: defaultSectorFields.objectType,
+      aquazone: defaultSectorFields.aquazone,
+      facilities: defaultSectorFields.facilities,
+      sleepPlaces: defaultSectorFields.sleepPlaces,
+      forRest: defaultSectorFields.forRest,
     });
   }, [JSON.stringify(watersideObject)]);
 
@@ -365,7 +365,9 @@ export const RestFields = () => {
             bottom: 20,
           }}
           value={objectDescription}
-          setValue={(_, objectDescription) => setSectorFields({ objectDescription })}
+          setValue={(_, objectDescription) =>
+            setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
+          }
         />
         <div className="flex flex-row items-center justify-between">
           <Button

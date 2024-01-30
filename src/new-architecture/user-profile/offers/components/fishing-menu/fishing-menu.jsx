@@ -7,6 +7,7 @@ import { Dropdown, Icon, RoundedButton } from '../../../../shared';
 import { useUserProfile } from '../../../hooks';
 import { sortOptions } from '../../constants/sort-options';
 import { Sector, SectorForm, SortModal } from './components';
+import { mapSectorToFields } from '../../helpers/sector.helpers';
 
 export const FishingMenu = () => {
   const {
@@ -85,7 +86,7 @@ export const FishingMenu = () => {
               {sortedSectors?.map(item => (
                 <Sector
                   key={item?.id}
-                  sector={item}
+                  sector={mapSectorToFields(item)}
                   onClick={() => {
                     setCurrentSector(item);
                     setShowSectorForm(true);

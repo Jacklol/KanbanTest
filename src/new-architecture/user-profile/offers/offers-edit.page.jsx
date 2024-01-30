@@ -1,10 +1,10 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal, RoundedButton } from '../../shared';
+import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useUserProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu } from './components';
@@ -31,11 +31,11 @@ export const OffersEditPage = () => {
   } = useUserProfile();
 
   const selectedLocation = useMemo(
-    () => locations?.find?.(location => location.id === selectedLocationId),
+    () => locations?.find?.(location => location.id === selectedLocationId) || locations[0],
     [JSON.stringify(locations), selectedLocationId],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!selectedLocationId) {
       setUserProfile({
         selectedLocationId: locations?.[0]?.id,
@@ -43,9 +43,7 @@ export const OffersEditPage = () => {
     }
   }, [JSON.stringify(locations), selectedLocationId]);
 
-  const { sections: sectors, type: locationCategory } = selectedLocation || {};
-
-  console.log('selected location', selectedLocation, selectedLocationId);
+  const { type: locationCategory } = selectedLocation || {};
 
   return (
     <div className="global-container">
