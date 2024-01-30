@@ -1,6 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
 
 import { findCard, getCards } from '../../actions/card';
+import { addYearsToDate } from '../../constants/Function';
 
 export const card = createReducer({}, builder => {
   builder.addCase(findCard.fulfilled, (state, { payload }) => ({
@@ -16,7 +17,7 @@ export const card = createReducer({}, builder => {
       ?.map(item => ({
         id: item?.id,
         percent: item?.cardDiscount,
-        cardDate: `${item?.endMonth > 10 ? item?.endMonth : `0${item?.endMonth}`}/${item?.endDay}`,
+        cardDate: addYearsToDate(item?.activeDate),
         name: item?.name,
       })),
   }));

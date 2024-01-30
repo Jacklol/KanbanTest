@@ -40,19 +40,17 @@ export const AddLoyalCardPage = () => {
     generalInformation: '',
     applicationScope: '',
     agreement: '',
-    termsOfUse: '',
+    useTerms: '',
     name: 'Classic',
     kind: 'Скидочная',
     cardDiscount: '10%',
     priceFirstNumber: '0',
     priceSecondNumber: '0',
     priceThirdNumber: '0',
-    // month: 'Март',
-    // year: '2023',
-    period: 'Точная дата',
+    activeDate: 'Точная дата',
     type: 'С оплатой',
-    text: '',
   });
+  console.log(values);
 
   const handleInputChange = (key, value) => {
     setValues(previousInputs => ({
@@ -89,14 +87,6 @@ export const AddLoyalCardPage = () => {
   };
 
   const drumData = [
-    // {
-    //   drumId: 1,
-    //   title: 'Имя карты',
-    //   data: {
-    //     name: names,
-    //   },
-    //   value: values?.name,
-    // },
     {
       drumId: 1,
       title: 'Вид карты',
@@ -134,8 +124,8 @@ export const AddLoyalCardPage = () => {
       drumId: 5,
       title: 'Срок действия',
       // data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
-      data: createObjectDram(['period'], period),
-      value: values?.period,
+      data: createObjectDram(['activeDate'], period),
+      value: values?.activeDate,
     },
   ];
 
@@ -146,7 +136,9 @@ export const AddLoyalCardPage = () => {
         generalInformation: values?.generalInformation,
         applicationScope: values?.applicationScope,
         agreement: values?.agreement,
+        useTerms: values?.useTerms,
         name: values?.name,
+        activeDate: values?.activeDate,
         ///  три значения
         receiptConditions:
           values?.type === 'С оплатой'
@@ -159,10 +151,9 @@ export const AddLoyalCardPage = () => {
         cardDiscount: removePercent(values?.cardDiscount),
         cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
         cardType: cardTypes?.[values?.kind],
-        endMonth: '1',
-        endDay: '24',
         displayLogo: false,
         eventId: activeId?.toString(),
+  
       }),
     );
 
@@ -284,7 +275,7 @@ export const AddLoyalCardPage = () => {
           <AddLoyalCard
             cardDiscount={values?.cardDiscount}
             name={values?.name}
-            validity={addYearsToDate(values?.period)}
+            validity={addYearsToDate(values?.activeDate)}
           />
           <div
             style={{
@@ -324,45 +315,6 @@ export const AddLoyalCardPage = () => {
             </div>
           </div>
           <CardInformation data={drumData} onChange={openPicker} />
-          {/* {Object.keys(values)
-            .slice(0, 1)
-            .map(item => (
-              <FooterDropdown
-                handleComponentClick={() => handleComponentClick(item)}
-                key={item}
-                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                footerIcon
-                label={titles?.[item]}
-                color="#000"
-                optionsColorBlack
-                fill="black"
-                isBorderOpacity
-              >
-                <div
-                  style={{
-                    paddingBottom: px(5),
-                    width: '100%',
-                  }}
-                >
-                  <ObjectDescriptionTextarea
-                    objectStyles={{
-                      height: 140,
-                      placeholder: 'Вставьте текст или напишите…',
-                      paddingTop: 4,
-                      paddingLeft: 18,
-                      paddingRight: 18,
-                      textareaHeight: 132,
-                    }}
-                    objectKey={item}
-                    value={values?.[item]}
-                    setValue={handleInputChange}
-                    handleInputChange
-                  />
-                </div>
-              </FooterDropdown>
-            ))} */}
           <div
             style={{
               paddingTop: px(23),

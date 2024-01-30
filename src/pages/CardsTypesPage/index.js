@@ -87,11 +87,7 @@ export const CardsTypesPage = () => {
     {
       drumId: 3,
       title: 'Срок действия',
-      value: `${
-        cards?.[activeIndex]?.endMonth >= 10
-          ? cards?.[activeIndex]?.endMonth
-          : `0${cards?.[activeIndex]?.endMonth}`
-      }/${cards?.[activeIndex]?.endDay}`,
+      value: cards?.[activeIndex]?.activeDate,
     },
     {
       drumId: 4,
@@ -172,7 +168,7 @@ export const CardsTypesPage = () => {
               >
                 <CardInformation key={activeIndex} data={drumData} />
 
-                {['generalInformation', 'applicationScope', 'agreement', 'termsOfUse'].map(item => (
+                {['generalInformation', 'applicationScope', 'agreement', 'useTerms'].map(item => (
                   <FooterDropdown
                     handleComponentClick={() => handleComponentClick(item)}
                     key={item}

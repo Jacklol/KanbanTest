@@ -3,7 +3,7 @@ export const titles = {
   generalInformation: 'Общая информация',
   applicationScope: 'Где применяется',
   agreement: 'Cоглашение',
-  termsOfUse: 'Регламент использования',
+  useTerms: 'Регламент использования',
   comment: 'Комментарий',
 };
 
