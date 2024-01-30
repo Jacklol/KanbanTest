@@ -1,22 +1,31 @@
 import React, { useRef, useState } from 'react';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
+import { CustomAlert } from './custom-alert';
 import { Icon } from './Icon';
-import CustomAlert from './custom-alert';
 
 export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
   const inputRef = useRef(null);
 
-
   const [showAlert, setShowAlert] = useState(false);
+  const [showMaxLinitAlert, setShowMaxLinitAlert] = useState(false);
 
-  const handleFileSelect = (event) => {
-    const files = Array.from(event.target.files);
-    setSelectedFiles((prevSelectedFiles) => [...prevSelectedFiles, ...files]);
+  const handleFileSelect = event => {
+    const files = [...event.target.files];
+
+    const fileCount = (files?.length || 0) + (selectedFiles?.length || 0);
+    if (fileCount > 3) {
+      setShowMaxLinitAlert(true);
+    } else {
+      setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
+    }
+    // eslint-disable-next-line no-param-reassign
+    event.target.value = '';
   };
 
-  const handleFileRemove = (file) => {
-    setSelectedFiles((prevSelectedFiles) => prevSelectedFiles.filter((f) => f !== file));
+  const handleFileRemove = file => {
+    setSelectedFiles(prevSelectedFiles => prevSelectedFiles.filter(f => f !== file));
     setShowAlert(false);
   };
 
@@ -35,15 +44,15 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
           height: px(60),
           paddingLeft: px(18),
         }}
-        className='flex   border-solid border-[1px] border-black border-opacity-30'
+        className="flex   border-[1px] border-solid border-black border-opacity-30"
       >
-        <label>
+        <label htmlFor="upload-photo">
           <p
             style={{
               fontSize: px(20),
               lineHeight: px(26),
             }}
-            className='opacity-50 font-normal'
+            className="font-normal opacity-50"
           >
             Карточка клиента
           </p>
@@ -52,16 +61,16 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
               fontSize: px(20),
               lineHeight: px(26),
             }}
-            className='text-[#0A84FE] font-normal'
+            className="font-normal text-[#0A84FE]"
           >
             Прикрепить файл
           </p>
           <input
-            className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0 '
+            className="leading-0 m-0 h-0 w-0  p-0 opacity-0 "
             ref={inputRef}
-            id='upload-photo'
-            type='file'
-            accept='image/*'
+            id="upload-photo"
+            type="file"
+            accept="image/*"
             multiple
             onChange={handleFileSelect}
           />
@@ -73,12 +82,12 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
           marginTop: px(13),
           marginBottom: px(20),
         }}
-        className='flex flex-col'
+        className="flex flex-col"
       >
-        {selectedFiles.map((file) => (
+        {selectedFiles.map(file => (
           <div
             key={file.name}
-            className='flex items-center'
+            className="flex items-center"
             style={{
               gap: px(12),
             }}
@@ -88,13 +97,13 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
                 gap: px(10),
                 width: px(159),
               }}
-              className='flex justify-between'
+              className="flex justify-between"
             >
               <Icon
                 type={TypesIcon.DOCUMENTFINANCE}
                 width={px(18.018)}
                 height={px(23.655)}
-                viewBox={'0 0 18.018 23.655'}
+                viewBox="0 0 18.018 23.655"
               />
 
               <p
@@ -103,12 +112,12 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
                   lineHeight: px(26),
                   width: px(131),
                 }}
-                className='text-[#0A84FE] font-normal'
+                className="font-normal text-[#0A84FE]"
               >
-                {file.name.substring(0, 13)}
+                {file.name.slice(0, 13)}
               </p>
             </div>
-            <div className='flex flex-1 justify-between  items-center'>
+            <div className="flex flex-1 items-center  justify-between">
               <p>{`${
                 (file.size / (1024 * 1024)).toFixed(1) >= 0.1
                   ? (file.size / (1024 * 1024)).toFixed(1)
@@ -119,21 +128,29 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
                 type={TypesIcon.CLOSERED}
                 width={px(40)}
                 height={px(40)}
-                viewBox={'0 0 40 40'}
+                viewBox="0 0 40 40"
               />
               {showAlert && (
                 <CustomAlert
                   onClickButtonSubmit={() => handleFileRemove(file)}
                   onClickButtonClose={handleCloseAlert}
-                  title={'Удалить файл?'}
-                  buttonLeftText={'Нет'}
-                  buttonRightText={'Да'}
+                  title="Удалить файл?"
+                  buttonLeftText="Нет"
+                  buttonRightText="Да"
                 />
               )}
             </div>
           </div>
         ))}
       </div>
+      {showMaxLinitAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
+          title="Максимальное колличество  фaйлов  3"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };

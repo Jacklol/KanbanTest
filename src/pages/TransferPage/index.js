@@ -88,9 +88,10 @@ export const TransferPage = () => {
 
   return (
     <Main
-      title="Перевод кабинета"
+      title={`Перевод\nкабинета`}
       light
       lineHeight={32}
+      marginTop={px(10)}
       titleClassName="pt-[7px] pr-[30px] pb-[4px]"
     >
       <DatePicker
@@ -333,7 +334,7 @@ export const TransferPage = () => {
                   </p>
                   <div className="mb-[10px]">
                     <StyledInput
-                      number
+                      numberType
                       onChange={e => changeHandler(e)}
                       value={value}
                       placeholder="Введите ID кабинета ..."

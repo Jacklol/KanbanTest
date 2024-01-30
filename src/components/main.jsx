@@ -22,6 +22,7 @@ export const Main = ({
   withUserId,
   withBanner,
   titleWidth,
+  marginTop,
   // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
@@ -91,6 +92,7 @@ export const Main = ({
           </div>
           <div
             style={{
+              marginTop: `${marginTop || 0}`,
               padding: `${withBanner ? px(10) : px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >

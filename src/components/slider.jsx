@@ -11,6 +11,7 @@ import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../constants/Px';
+import { authActiveIdSelector } from '../selectors/auth';
 import { emptyIndexObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { HeroSearch } from './hero-search';
@@ -32,7 +33,8 @@ export const Slider = ({
   openModal,
 }) => {
   const navigate = useNavigate();
-  const { id } = useParams();
+  const id = useSelector(authActiveIdSelector);
+
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
@@ -105,6 +107,7 @@ export const Slider = ({
       className={`home_page-hero   ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
+      initialSlide={index}
       ref={sliderReference}
       onRealIndexChange={element => {
         setActiveIndex(element.activeIndex);

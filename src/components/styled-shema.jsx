@@ -9,7 +9,16 @@ import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
-export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }) => {
+export const StyledShema = ({
+  news,
+  images,
+  setCroppedImage,
+  setTempImg,
+  filesSrc,
+  setIndex,
+  setFilesSrc,
+  setInputsData,
+}) => {
   const { handleClose, dragControls } = useContext(StateContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -67,9 +76,27 @@ export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }
 
   const handleSave = async event_ => {
     event_.preventDefault();
+    setIndex(null);
 
     const croppedImg = await getCroppedImg(filesSrc?.url, croppedAreaPixels, 0);
     setCroppedImage(croppedImg);
+
+    const blobToBase64 = blob => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      return new Promise(resolve => {
+        reader.onloadend = () => {
+          resolve(reader.result);
+        };
+      });
+    };
+    if (croppedImg)
+      blobToBase64(croppedImg)
+        .then(res => {
+          setTempImg(res);
+        })
+        .then(rez => setIndex(images?.length))
+        .then(r => setInputsData({ title: '' }));
     handleClose();
   };
 
@@ -100,7 +127,6 @@ export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }
   return (
     <div className="search">
       <div
-        className="search-container-overflow"
         style={{
           paddingBottom: px(80),
         }}
@@ -122,21 +148,21 @@ export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }
                 dragControls.start(event_);
               }}
             >
-              Карты. Схемы
+              {news ? 'Новости' : 'Карты. Схемы'}
             </p>
           </div>
           <div
             style={{
-              width: '320px',
-              height: '304px',
+              width: `${numberPx(320)}px`,
+              height: `${numberPx(304)}px`,
             }}
-            className="relative overflow-y-scroll bg-[#0A84FE4D]"
+            className="relative  bg-[#0A84FE4D]"
           >
             {!filesSrc ? (
               <div
                 style={{
-                  width: px(141),
-                  height: px(216),
+                  width: news ? px(320) : px(141),
+                  height: news ? px(304) : px(216),
                   borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
@@ -154,8 +180,8 @@ export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }
             ) : (
               <div
                 style={{
-                  width: px(141),
-                  height: px(216),
+                  width: news ? px(320) : px(141),
+                  height: news ? px(304) : px(216),
                   borderRadius: px(0),
                 }}
                 className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
@@ -183,75 +209,74 @@ export const StyledShema = ({ setIndex, setCroppedImage, filesSrc, setFilesSrc }
               }}
               restrictPosition={false}
               cropSize={{
-                width: numberPx(141),
-                height: numberPx(216),
+                width: news ? numberPx(320) : numberPx(141),
+                height: news ? numberPx(290) : numberPx(216),
               }}
               showGrid={false}
             />
           </div>
         </div>
-        <div>
-          <div
-            className=" flex flex-row items-center justify-center"
-            style={{
-              padding: `${px(0)} ${px(15)}`,
+        <div
+          style={{
+            gap: px(10),
+            paddingTop: px(10),
+          }}
+          className="flex items-center justify-center"
+        >
+          <RoundedButton
+            onClick={e => {
+              handleSave(e);
+              /* setIndex(); */
             }}
+            bgShadow
+            disabled={!filesSrc}
           >
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex items-center"
-            >
-              <RoundedButton
-                onClick={(e) => {
-                  handleSave(e);
-                  /* setIndex(); */
-                }}
-                bgShadow
-                disabled={!filesSrc}
-              >
-                <Icon
-                  type={TypesIcon.CONFIRM}
-                  viewBox="0 0 19.59 24.806"
-                  width={px(19.59)}
-                  height={px(50)}
-                />
-              </RoundedButton>
+            <Icon
+              type={TypesIcon.CONFIRM}
+              viewBox="0 0 19.59 24.806"
+              width={px(19.59)}
+              height={px(50)}
+            />
+          </RoundedButton>
 
-              <RoundedButton onClick={() => handleNavigate()} bgShadow>
-                <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-              </RoundedButton>
-              <label className="flex">
-                <RoundedButton onClick={() => {}} bgShadow>
-                  <Icon
-                    fill="#0A84FE"
-                    type={TypesIcon.GALLERY}
-                    viewBox="0 0 26.827 23.512"
-                    width={px(26.827)}
-                    height={px(23.512)}
-                  />
-                </RoundedButton>
-                <input
-                  className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputRef}
-                  id="upload-photo"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleImgChange}
-                />
-              </label>
-              <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-                <Icon
-                  type={TypesIcon.SMALLBASKET}
-                  viewBox="0 0 20.5 25.231"
-                  width={px(20.5)}
-                  height={px(25.231)}
-                />
-              </RoundedButton>
-            </div>
-          </div>
+          <RoundedButton onClick={() => handleNavigate()} bgShadow>
+            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
+          </RoundedButton>
+          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
+            <label
+              htmlFor="upload-photo"
+              style={{
+                width: px(26.827),
+                height: px(23.512),
+              }}
+              className="flex items-center justify-center"
+            >
+              <Icon
+                fill="#0A84FE"
+                type={TypesIcon.GALLERY}
+                viewBox="0 0 26.827 23.512"
+                width={px(26.827)}
+                height={px(23.512)}
+              />
+              <input
+                className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
+                ref={inputRef}
+                id="upload-photo"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImgChange}
+              />
+            </label>
+          </RoundedButton>
+          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+            <Icon
+              type={TypesIcon.SMALLBASKET}
+              viewBox="0 0 20.5 25.231"
+              width={px(20.5)}
+              height={px(25.231)}
+            />
+          </RoundedButton>
         </div>
       </div>
     </div>

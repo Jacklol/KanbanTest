@@ -3,15 +3,16 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useParams } from 'react-router';
 
+import { addAttachment, updateAttachment } from '../../actions/attachment';
 import { getContacts } from '../../actions/contacts';
 import { getEvent } from '../../actions/event';
 import { StyledAttachment, StyledGallery, StyledSchema } from '../../components';
 import DraggableModal from '../../components/draggable-modal';
 import ObjectDescriptionComponent from '../../components/object-description-component';
 import { StateContext } from '../../components/state-provider';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { contactsSelector } from '../../selectors/contacts';
 import { eventObjectSelector } from '../../selectors/get-event';
-import { addAttachment, updateAttachment } from '../../actions/attachment';
 
 export const ObjectDescriptionPage = () => {
   const dispatch = useDispatch();
@@ -25,8 +26,7 @@ export const ObjectDescriptionPage = () => {
   const [addSlide, setAddSlide] = useState(false);
 
   const { pathname } = useLocation();
-  const { id } = useParams();
-
+  const id = useSelector(authActiveIdSelector);
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);

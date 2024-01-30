@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
+
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
 export const FooterDropdown = ({
   options,
@@ -10,107 +11,76 @@ export const FooterDropdown = ({
   labelLineHeight,
   optionsColorBlack,
   fill,
-  paddingTop,
-  paddingBottom,
-  borderTop,
-  borderBottom,
   color,
-  footerIcon,
-  isDropdownIcon,
-  value,
   fontSize,
   lineHeight,
   children,
-  onClick,
-  noOpenOption,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleOptionClick = () => {
-    setIsOpen(false);
-  };
   const handleClose = () => {
     setIsOpen(!isOpen);
   };
 
   return (
     <div
-      className={`border-solid border-black  ${
-        borderTop && 'border-t-opacity-30 border-t-[1px]'
-      }   dropdown-container ${isOpen ? 'active' : ''}`}
+      className=" border-b-solid flex w-full cursor-pointer flex-col items-start justify-start border-b-[1px] border-b-[#363d45] font-normal"
       style={{
-        paddingTop: paddingTop && px(paddingTop),
-        paddingBottom: paddingBottom && px(paddingBottom),
-        borderTop: !borderTop && 0,
-        borderBottom: !borderBottom && 0,
-        borderColor: 'rgb(0,0,0,0.3)',
+        paddingTop: px(14),
+        paddingBottom: px(isOpen ? 20 : 30),
       }}
-      onClick={noOpenOption ? (onClick ? onClick : null) : handleClose}
     >
-      <div className={` dropdown-header ${isOpen && 'active'}`}>
+      <div
+        className="flex w-full items-center justify-between"
+        onClick={handleClose}
+        onKeyDown={handleClose}
+        style={{
+          paddingBottom: px(isOpen ? 20 : 0),
+        }}
+      >
         {label && (
-          <h3
+          <p
             style={{
-              fontSize: fontLabelSize && px(fontLabelSize),
-              lineHeight: labelLineHeight && px(labelLineHeight),
-              color: color && color,
+              fontSize: px(labelFontSize || 20),
+              lineHeight: px(labelLineHeight || 26),
+              color: color || '#ffffff',
             }}
+            className="font-normal"
           >
             {label}
-          </h3>
-        )}
-
-        {footerIcon || isDropdownIcon ? (
-          <div className="footer-dropdown-svg">
-            {footerIcon ? (
-              <Icon
-                type={TypesIcon.DROPDOWN}
-                width={px(12)}
-                height={px(7)}
-                viewBox={'0 0 12 7'}
-                fill={fill || 'white'}
-              />
-            ) : (
-              <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
-            )}
-          </div>
-        ) : (
-          <p
-            className="font-normal"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-          >
-            {value}
           </p>
         )}
+        <div className={`${isOpen && 'rotate-180 transform transition-all duration-300'}`}>
+          <Icon
+            type={TypesIcon.DROPDOWN}
+            width={px(12)}
+            height={px(7)}
+            viewBox="0 0 12 7"
+            fill={fill || 'white'}
+          />
+        </div>
       </div>
-      {isOpen &&
-        (children ? (
-          children
-        ) : (
-          <>
-            <ul className="dropdown-options">
-              {options?.map((option, key) => (
-                <a href={option?.link} key={key}>
-                  <li
-                    key={option?.value}
-                    onClick={() => handleOptionClick(option)}
-                    className={`${optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'}`}
-                    style={{
-                      fontSize: fontSize && px(fontSize),
-                      lineHeight: lineHeight && px(lineHeight),
-                    }}
-                  >
-                    {option.label}
-                  </li>
-                </a>
-              ))}
-            </ul>
-            {children}
-          </>
-        ))}
+      {isOpen && options?.length && (
+        <ul className="dropdown-options">
+          {options?.map(option => (
+            <a href={option?.link} key={option?.value}>
+              <li
+                key={option?.value}
+                className={`${
+                  optionsColorBlack ? 'text-[#000]' : 'text-[#9b9b9b]'
+                } duration-300 hover:text-white`}
+                style={{
+                  fontSize: fontSize && px(fontSize),
+                  lineHeight: lineHeight && px(lineHeight),
+                }}
+              >
+                {option.label}
+              </li>
+            </a>
+          ))}
+        </ul>
+      )}
+      {isOpen && children}
     </div>
   );
 };

@@ -5,9 +5,9 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 import { authActiveIdSelector, authSelector } from '../../selectors/auth';
 import { UserProfileProvider } from './context';
 import { useUserProfile } from './hooks';
-import { OffersPage } from './object/offers';
+import { OffersEditPage, OffersPage } from './offers';
+import { getUserProfile } from './services/user-profile.service';
 import { UserProfilePage } from './user-profile.page';
-import { getUserProfile } from './user-profile.service';
 
 const ROUTES = [
   {
@@ -18,6 +18,11 @@ const ROUTES = [
   {
     path: '/offers',
     element: OffersPage,
+    private_: true,
+  },
+  {
+    path: '/offers/edit',
+    element: OffersEditPage,
     private_: true,
   },
 ];

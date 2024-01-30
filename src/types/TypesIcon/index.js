@@ -164,6 +164,13 @@ export const TypesIcon = {
   EYECLOSE: 'EYECLOSE',
   FILTER: 'FILTER',
   ICEAVATAR: 'ICEAVATAR',
+  SPEED: 'SPEED',
+  SCREEN: 'SCREEN',
+  SURPRISE: 'SURPRISE',
+  LIST: 'LIST',
+  PLUSBIG: 'PLUSBIG',
+  ERASER: 'ERASER',
+  CARDBACK: 'CARDBACK',
 };
 
 export default TypesIcon;

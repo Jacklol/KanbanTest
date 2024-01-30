@@ -36,6 +36,7 @@ import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
 import { ReactComponent as call } from './icons/call.svg';
 import { ReactComponent as camera } from './icons/camera.svg';
 import { ReactComponent as canopyAvatar } from './icons/canopy_avatar.svg';
+import { ReactComponent as cardBack } from './icons/card-back.svg';
 import { ReactComponent as card } from './icons/card-icon.svg';
 import { ReactComponent as cards } from './icons/cards.svg';
 import { ReactComponent as cash } from './icons/cash.svg';
@@ -62,6 +63,7 @@ import { ReactComponent as dotsMore } from './icons/dots-more.svg';
 import { ReactComponent as dropdown } from './icons/dropdown.svg';
 import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as envelop } from './icons/envelop.svg';
+import { ReactComponent as eraser } from './icons/eraser.svg';
 import { ReactComponent as eyeClose } from './icons/eye-close.svg';
 import { ReactComponent as eyeOpen } from './icons/eye-open.svg';
 import { ReactComponent as faceId } from './icons/face-id.svg';
@@ -95,6 +97,7 @@ import { ReactComponent as key } from './icons/key.svg';
 import { ReactComponent as lamp } from './icons/lamp.svg';
 import { ReactComponent as lampBlue } from './icons/lamp-blue.svg';
 import { ReactComponent as line } from './icons/line.svg';
+import { ReactComponent as list } from './icons/list.svg';
 import { ReactComponent as littleFeedbackStarBorder } from './icons/little-feedback-star-border.svg';
 import { ReactComponent as littleFeedbackStarFill } from './icons/little-feedback-star-fill.svg';
 import { ReactComponent as lock } from './icons/lock.svg';
@@ -124,6 +127,7 @@ import { ReactComponent as headerProfile } from './icons/person-in-circle-header
 import { ReactComponent as personalInfo } from './icons/personalInfo.svg';
 import { ReactComponent as phone } from './icons/phone.svg';
 import { ReactComponent as plus } from './icons/plus.svg';
+import { ReactComponent as plusBig } from './icons/plus-big.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
@@ -135,6 +139,7 @@ import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
+import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
 import { ReactComponent as sector } from './icons/sector.svg';
 import { ReactComponent as security } from './icons/security.svg';
@@ -144,12 +149,14 @@ import { ReactComponent as seven } from './icons/seven.svg';
 import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_avatar.svg';
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
+import { ReactComponent as speed } from './icons/speed.svg';
 import { ReactComponent as star } from './icons/star.svg';
 import { ReactComponent as statistics } from './icons/statistics.svg';
 import { ReactComponent as stats } from './icons/stats.svg';
 import { ReactComponent as subscriptions } from './icons/subscriptions.svg';
 import { ReactComponent as sun } from './icons/sun.svg';
 import { ReactComponent as support } from './icons/support.svg';
+import { ReactComponent as surprise } from './icons/surprise.svg';
 import { ReactComponent as telegram } from './icons/telegram.svg';
 import { ReactComponent as telegramWithoutBg } from './icons/telegram-without-bg.svg';
 import { ReactComponent as touchId } from './icons/touch-id.svg';
@@ -342,6 +349,13 @@ const sprite = {
   [TypesIcon.STATISTICS]: statistics,
   [TypesIcon.HALLOFGLORY]: hallOfGlory,
   [TypesIcon.AD]: ad,
+  [TypesIcon.SPEED]: speed,
+  [TypesIcon.SCREEN]: screen,
+  [TypesIcon.SURPRISE]: surprise,
+  [TypesIcon.LIST]: list,
+  [TypesIcon.PLUSBIG]: plusBig,
+  [TypesIcon.ERASER]: eraser,
+  [TypesIcon.CARDBACK]: cardBack,
 };
 
 export const Icon = props => {

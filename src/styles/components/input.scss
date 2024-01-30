@@ -86,9 +86,12 @@
   input::placeholder {
     color: #000000;
     opacity: 0.5;
-    font-size: px(20);
+    /* font-size: px(20);
     line-height: px(26);
     position: relative;
-    top: px(-5);
+    top: px(-5); */
+  }
+  input:placeholder-shown {
+    font-size: px(20);
   }
 }

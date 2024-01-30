@@ -24,7 +24,6 @@ import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
-import { ObjectOffersModal } from '../../components/object-offers-modal';
 import { Modal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
@@ -155,7 +154,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px] overflow-hidden rounded-[15px] border-[1px] border-[#707070] bg-white"
+              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px]  rounded-[15px] border-[1px] border-[#707070] bg-white"
               style={{ left: 'calc(50% - 65px)' }}
             >
               {images ? <img src={images[0]?.src} alt="heroImage" className="w-full" /> : <div />}
@@ -220,7 +219,7 @@ export const ObjectPage = () => {
           >
             <button
               type="button"
-              className="flex cursor-pointer items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+              className="flex cursor-pointer items-center  rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
               style={{ height: px(50), fontSize: px(20) }}
               onClick={openBooking}
             >
@@ -309,12 +308,16 @@ export const ObjectPage = () => {
                     </p>
                     <div className="mb-[22px] grid grid-cols-2" style={{ gap: px(8) }}>
                       <div
+<<<<<<< HEAD
                         aria-hidden
                         onClick={() => {
                           setEventType('FISHING');
                           setOffersOpen(true);
                         }}
                         className="cursor-pointer overflow-hidden rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+=======
+                        className="cursor-pointer  rounded-[15px] shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+>>>>>>> develop
                         style={{ height: px(192), width: px(141) }}
                       >
                         <div>
@@ -335,12 +338,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('REST');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        className="cursor-pointer  shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
@@ -361,12 +359,7 @@ export const ObjectPage = () => {
                         </p>
                       </div>
                       <div
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('SERVICES');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
+                        className="cursor-pointer  shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
@@ -638,78 +631,47 @@ export const ObjectPage = () => {
           </DraggableModal>
         )} */}
       </div>
-
-      {showAdPopup && (
-        <DraggableModal
-          setShowAdPopup={setShowAdPopup}
-          toggleLockClass={toggleLockClass}
-          show={showAdPopup}
-          onClose={() => {
-            setShowAdPopup(false);
-          }}
-        >
-          <div>
-            <p className="mb-[20px] border-b-[1px] border-b-[#B1B1B1] pb-[12px] pt-[5px] text-center">
-              Проложить маршрут
-            </p>
-            <div className="container">
-              <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
-                Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
-              </p>
-              <div className="mb-[5px] flex justify-center gap-[13px]">
-                <div>
-                  <img src={map1} alt="apple-maps" />
-                </div>
-                <div>
-                  <img src={map2} alt="yandex-nav" />
-                </div>
-                <div>
-                  <img src={map3} alt="yandex-maps" />
-                </div>
-                <div>
-                  <img src={map4} alt="google-maps" />
-                </div>
-              </div>
-              <div className="flex justify-center">
-                <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Apple Maps
-                </p>
-                <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Навигатор
-                </p>
-                <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
-                  Яндекс Карты
-                </p>
-                <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
-                  Google Maps
-                </p>
-              </div>
+      <Modal
+        isOpen={showAdPopup}
+        onClose={() => {
+          setShowAdPopup(false);
+        }}
+        title="Проложить маршрут"
+      >
+        <div className="container">
+          <p className="mb-[40px] pl-[2px] pr-[1px] text-center text-[20px] font-normal leading-[26px]">
+            Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+          </p>
+          <div className="mb-[5px] flex justify-center gap-[13px]">
+            <div>
+              <img src={map1} alt="apple-maps" />
+            </div>
+            <div>
+              <img src={map2} alt="yandex-nav" />
+            </div>
+            <div>
+              <img src={map3} alt="yandex-maps" />
+            </div>
+            <div>
+              <img src={map4} alt="google-maps" />
             </div>
           </div>
-        </DraggableModal>
-      )}
-      {offersOpen && (
-        <Modal
-          isOpen={offersOpen}
-          onClose={() => {
-            setOffersOpen(false);
-          }}
-          title={`${
-            eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'
-          }`}
-        >
-          <ObjectOffersModal
-            sectors={sectors}
-            icons={icons}
-            activeLocation={activeLocation}
-            setActiveLocation={setActiveLocation}
-            activeTarifIndex={1}
-            setShowSearch={setShowSearch}
-            event={event}
-            locations={locationDropdownList}
-          />
-        </Modal>
-      )}
+          <div className="flex justify-center">
+            <p className="mr-[4px] w-[55px] text-center text-[15px] font-normal leading-[20px]">
+              Apple Maps
+            </p>
+            <p className="mr-[2px] w-[76px] text-center text-[15px] font-normal leading-[20px]">
+              Яндекс Навигатор
+            </p>
+            <p className="mr-[14px] w-[61px] text-center text-[15px] font-normal leading-[20px]">
+              Яндекс Карты
+            </p>
+            <p className="w-[55px] text-center text-[15px] font-normal leading-[20px]">
+              Google Maps
+            </p>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 };

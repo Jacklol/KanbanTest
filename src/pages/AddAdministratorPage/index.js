@@ -1,19 +1,21 @@
-import { Button, Main } from '../../components';
-import { useState } from 'react';
-import StyledInput from '../../components/styled-input';
+import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
+
 import { addAdmin } from '../../actions/profile-admin';
+import { Button, Main } from '../../components';
+import { StyledInput } from '../../components/styled-input';
+import { px } from '../../constants/Px';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
 
-  const changeNameHandler = (e) => {
+  const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
 
-  const changeRoomHandler = (e) => {
+  const changeRoomHandler = e => {
     setRoomValue(e.target.value);
   };
 
@@ -24,30 +26,30 @@ export const AddAdministratorPage = () => {
   };
 
   return (
-    <Main title='Добавить Администратора' light lineHeight={32}>
+    <Main title="Добавить Администратора" light lineHeight={32}>
       <div>
-        <div className='mb-[10px] mt-[56px]'>
+        <div className="mb-[10px] mt-[56px]">
           <StyledInput
-            onChange={(e) => changeNameHandler(e)}
+            onChange={e => changeNameHandler(e)}
             value={nameValue}
-            placeholder='Введите имя...'
+            placeholder="Введите имя..."
             textOpacity={50}
             placeholderOpacity={50}
             isSettingsProfilePage
           />
         </div>
-        <div className='mb-[10px]'>
+        <div style={{ marginBottom: px(10) }}>
           <StyledInput
-            number
-            onChange={(e) => changeRoomHandler(e)}
+            numberType
+            onChange={e => changeRoomHandler(e)}
             value={roomValue}
-            placeholder='Введите ID кабинета Адм…'
+            placeholder="Введите ID кабинета Адм…"
             textOpacity={50}
             placeholderOpacity={50}
             isSettingsProfilePage
           />
         </div>
-        <Button height={60} borderRadius={0} className='w-full' onClick={addAdministrator}>
+        <Button height={60} borderRadius={0} className="w-full" onClick={addAdministrator}>
           Отправить на заверение
         </Button>
       </div>

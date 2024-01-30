@@ -22,6 +22,7 @@ import { ChangePhonePage } from './ChangePhonePage';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
+import { DeleteCardPage } from './DeleteCardPage';
 import { DemandPage } from './DemandPage';
 import { Distribution } from './DistributionPage';
 import { ExtractBookingPage } from './ExtractBookingPage';
@@ -113,7 +114,7 @@ export const Router = () => (
         }
       />
       <Route
-        path={`${routes.objectDescription}/:id`}
+        path={routes.objectDescription}
         element={
           <RootRouter>
             <ObjectDescriptionPage />
@@ -129,7 +130,7 @@ export const Router = () => (
           }
         /> */}
       <Route
-        path={`${routes.userObject}/:id`}
+        path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />
@@ -480,7 +481,7 @@ export const Router = () => (
       />
 
       <Route
-        path={`${routes.objectNews}/:id/:index`}
+        path={`${routes.objectNews}`}
         element={
           <RootRouter>
             <ObjectNewsPage />
@@ -520,6 +521,15 @@ export const Router = () => (
         element={
           <RootRouter>
             <SelectionPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.selection}
+        element={
+          <RootRouter>
+            <DeleteCardPage />
           </RootRouter>
         }
       />

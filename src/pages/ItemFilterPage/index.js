@@ -1,8 +1,8 @@
 import { useContext, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
-import { useLocation } from 'react-router-dom';
-import { enableBodyScroll } from 'body-scroll-lock';
 
 export const ItemFilterPage = () => {
   const { setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen } =
@@ -14,7 +14,7 @@ export const ItemFilterPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    enableBodyScroll(document.querySelector('body'));
+    document.documentElement.classList.remove('lock');
   }, []);
 
   return (

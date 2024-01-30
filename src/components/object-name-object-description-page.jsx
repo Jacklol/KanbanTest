@@ -18,9 +18,9 @@ export const ObjectNameObjectDescriptionPage = ({
       ...previousInputs,
       [key]: value,
     }));
-    if (!isUpdate) {
+    /* if (!isUpdate) {
       update();
-    }
+    } */
   };
 
   return (
@@ -33,7 +33,7 @@ export const ObjectNameObjectDescriptionPage = ({
           }}
           className="whitespace-pre-wrap  font-light"
         >
-          
+          {title}
         </p>
       )}
       {subTitle && (

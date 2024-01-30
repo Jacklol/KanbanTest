@@ -9,7 +9,7 @@ const onSuccess = () => async (dispatch) => {
     addModal({
       id: 13,
       data: {
-        title: 'Объект (Услуга) зарегистрирован(а)',
+        title: 'Кабинет создан',
         buttonLeftText: 'Ok',
         single: true,
       },

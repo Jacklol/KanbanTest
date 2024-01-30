@@ -44,21 +44,19 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           !disabled && isSelectOpen
             ? 'border-none'
             : error
-            ? 'border-[1px]  border-solid border-[red]'
-            : isFocus
-            ? 'border-[1px]  border-solid border-[rgb(0,0,0,0.3)]'
-            : 'border-[1px] border-solid border-[rgb(0,0,0,0.3)]'
+              ? 'border-[1px]  border-solid border-[red]'
+              : isFocus
+                ? 'border-[1px]  border-solid border-[rgb(0,0,0,0.3)]'
+                : 'border-[1px] border-solid border-[rgb(0,0,0,0.3)]'
         }`}
         style={{
           height: px(60),
           marginBottom: !disabled && isSelectOpen ? px(0) : px(10),
         }}
       >
-        <div
-          className={` flex flex-row justify-between items-center  w-full  cursor-pointer `}
-        >
+        <div className={` flex w-full cursor-pointer flex-row  items-center  justify-between `}>
           <div
-            className=' flex flex-row items-center '
+            className=" flex flex-row items-center "
             style={{
               paddingLeft: px(10),
               columnGap: px(10),
@@ -66,20 +64,20 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
             }}
             onClick={() => setIsSelectOpen(!isSelectOpen)}
           >
-            <Icon type={country.svg} viewBox='0 0 22 14.667' width={px(30)} height={px(24)} />
+            <Icon type={country.svg} viewBox="0 0 22 14.667" width={px(30)} height={px(24)} />
 
             <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox={'0 0 8 6'} />
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
-            className='w-[90%] outline-none font-normal disabled:bg-[transparent]'
+            className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
             style={{
               fontSize: px(22),
               lineHeight: px(29),
               height: px(58),
             }}
             disabled={disabled}
-            onChange={(e) => handleChangePhone(e)}
+            onChange={e => handleChangePhone(e)}
             value={phone}
             onFocus={() => setIsFocus(true)}
             onBlur={() => setIsFocus(false)}
@@ -87,17 +85,17 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
         </div>
       </div>
       {isSelectOpen && !disabled && (
-        <div className='relative bg-[green]  z-[1000] h-[0px]'>
+        <div className="relative z-[1000]  h-[0px] bg-[green]">
           <div
-            className=' flex flex-column  overflow-y-scroll absolute w-full '
+            className=" flex-column absolute flex w-full "
             style={{
               height: px(210),
             }}
           >
-            {countryData.map((item) => (
+            {countryData.map(item => (
               <div
                 key={item?.id}
-                className=' bg-white cursor-pointer  border-b-[2px] border-solid border-black border-opacity-30 shrink-0 flex  justify-between'
+                className=" flex shrink-0  cursor-pointer justify-between border-b-[2px] border-solid border-black border-opacity-30  bg-white"
                 onClick={() => setSelectedCountry(item)}
                 style={{
                   height: px(70),
@@ -115,7 +113,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
                   {item.name}
                 </p>
                 <div
-                  className='flex flex-row'
+                  className="flex flex-row"
                   style={{
                     columnGap: px(10),
                   }}
@@ -130,7 +128,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
                   </p>
                   <Icon
                     type={item.svg}
-                    viewBox='0 0 22 14.667'
+                    viewBox="0 0 22 14.667"
                     width={px(30)}
                     height={px(24)}
                     onClick={() => setIsSelectOpen(!isSelectOpen)}

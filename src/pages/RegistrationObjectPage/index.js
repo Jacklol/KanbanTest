@@ -11,7 +11,6 @@ import { profileSelector } from '../../selectors/profile';
 export const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
-
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
@@ -50,10 +49,10 @@ export const RegistrationObjectPage = () => {
         </div>
 
         <PhoneInput
-          error={!isValidPhone || phone.length < 5}
           setPhone={setPhone}
           handleChangePhone={event => handleChangePhone(event)}
-          phone={phone}
+          phone={profile?.phone}
+          disabled
         />
 
         <Button

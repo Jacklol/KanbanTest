@@ -56,7 +56,7 @@ export const FishingMenu = ({
     dispatch(getEvent({ id: 12 }));
   }, []);
   return (
-    <div className=" relative h-full w-full overflow-y-auto">
+    <div className=" relative h-full w-full">
       <div
         className="flex-column absolute  top-0 flex items-center justify-center"
         style={{ width: '100%' }}
@@ -100,7 +100,7 @@ export const FishingMenu = ({
               }}
               className="flex flex-wrap"
             >
-              {sectors?.map(item => (
+              {/* {sectors?.map(item => (
                 <Sector
                   key={item?.id}
                   sectorNumber={item?.number}
@@ -113,7 +113,7 @@ export const FishingMenu = ({
                   type={item}
                   price={item?.price}
                 />
-              ))}
+              ))} */}
             </div>
           )}
 

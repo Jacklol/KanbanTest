@@ -16,7 +16,6 @@ import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -138,8 +137,8 @@ export const HomePage = () => {
 
   useEffect(() => {
     showSearch
-      ? disableBodyScroll(document.querySelector('body'))
-      : enableBodyScroll(document.querySelector('body'));
+      ? document.documentElement.classList.add('lock')
+      : document.documentElement.classList.remove('lock');
   }, [showSearch]);
 
   return (

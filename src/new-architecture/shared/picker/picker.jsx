@@ -1,7 +1,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 import React, { useEffect, useState } from 'react';
 import PickerComponent from 'react-mobile-picker';
-import { useLocation } from 'react-router';
 
 import { getData } from '../../../constants/Component';
 import { saveEmptyFile } from '../../../constants/Function';
@@ -10,7 +9,7 @@ import { Button } from '../button';
 import { Modal } from '../modal';
 
 export const Picker = ({
-  value,
+  value: defaultValue,
   onChange,
   data,
   button,
@@ -20,13 +19,16 @@ export const Picker = ({
   id,
   onClick,
   changeDocumentType,
-  setDataPickerId,
   onClose,
   type,
   ...rest
 }) => {
-  const modifierData = type === 'date' ? getData(value) : data;
+  const modifierData = type === 'date' ? getData(defaultValue) : data;
   const [fileType, setFileType] = useState('');
+
+  const [value, setValue] = useState(defaultValue);
+
+  // TODO: value doesnt go into columns
 
   const handleClick = () => {
     if (type === 'datePeriod') {
@@ -36,7 +38,6 @@ export const Picker = ({
       if (id === 1) onClose();
     } else if (isDocumentType && value?.statistic === 'Выбрать период') {
       setFileType(value?.documentType);
-      setDataPickerId(prev => prev + 1);
     } else if (isDocumentType) {
       saveEmptyFile(value?.documentType);
       onClose();
@@ -45,9 +46,9 @@ export const Picker = ({
     }
   };
 
-  // useEffect(() => {
-  //   window.scrollTo(0, 0);
-  // }, [pathname]);
+  useEffect(() => {
+    if (onChange) onChange(value);
+  }, [value]);
 
   return (
     <Modal onClose={onClose} {...rest}>
@@ -64,7 +65,7 @@ export const Picker = ({
           itemHeight={numberPx(43)}
           height={numberPx(216)}
           value={value}
-          onChange={onChange}
+          onChange={setValue}
         >
           {Object.keys(modifierData).map((name, index) => (
             <PickerComponent.Column

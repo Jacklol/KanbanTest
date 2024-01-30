@@ -2,9 +2,16 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
-import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
+import {
+  authActiveIdSelector,
+  authSelector,
+  isBiometricSelector,
+  isCodeSelector,
+} from '../selectors/auth';
+import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
@@ -15,16 +22,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
-
-  console.log(unreadNotificationsCount);
 
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const logo = useSelector(logoObjectSelector);
+  const name = useSelector(nameObjectSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -58,8 +66,13 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   }, []);
 
   useEffect(() => {
-    // Check if profile.id is truthy before proceeding
-    if (profile?.id) {
+    if (activeId && activeId !== 100_000_000) {
+      dispatch(getEvent({ id: activeId }));
+    }
+  }, [activeId]);
+
+  useEffect(() => {
+    if (auth) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
         withCredentials: true,
       });
@@ -174,12 +187,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               className="navbar-item__link"
               to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && profile?.id ? (
+              {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {profile?.profileImage?.url ? (
+                  {(activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url) ? (
                     <img
                       alt="avatar"
                       style={{
@@ -187,14 +200,18 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                         height: px(40),
                         borderRadius: px(40),
                       }}
-                      src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                      src={`${process.env.REACT_APP_STATIC_URL}${
+                        activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url
+                      }`}
                     />
                   ) : (
                     <p
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {profile?.name?.charAt(0)?.toUpperCase()}
+                      {activeId && activeId !== 100_000_000
+                        ? name?.charAt(0)?.toUpperCase()
+                        : profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
