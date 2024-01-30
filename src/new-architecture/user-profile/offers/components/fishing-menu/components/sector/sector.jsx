@@ -150,7 +150,8 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
-            ) : sector?.watersideObject?.includes?.('alcove') ? (
+            ) : sector?.watersideObject?.includes?.('alcove') ||
+              sector?.watersideObject?.includes?.('alcovObject') ? (
               <Icon
                 type={TypesIcon.ALCOVEAVATAR}
                 viewBox="0 0 35 27"
