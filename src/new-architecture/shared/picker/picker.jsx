@@ -42,6 +42,7 @@ export const Picker = ({
       saveEmptyFile(value?.documentType);
       onClose();
     } else {
+      if (onClick) onClick();
       onClose();
     }
   };

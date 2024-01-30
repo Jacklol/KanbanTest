@@ -10,6 +10,7 @@ export const CheckboxField = ({
   onChange,
   picker,
   noCheckbox,
+  allowance,
   redIfZero,
 }) => {
   const [checked, setChecked] = useState();
@@ -37,7 +38,9 @@ export const CheckboxField = ({
     >
       <h5
         style={{
-          color: noCheckbox && 'black',
+          color: (noCheckbox || allowance) && 'black',
+          fontSize: allowance && px(15),
+          lineHeight: allowance && px(20),
         }}
       >
         {label}

@@ -1,22 +1,22 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Icon, Modal, RoundedButton } from '../../shared';
+import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useUserProfile } from '../hooks';
-import { Access, AddLocation, FishingMenu } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
   const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
-  const [showChoiceModal, setShowChoiceModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
+
   const {
     data: { object },
   } = useUserProfile();
@@ -125,7 +125,9 @@ export const OffersPage = () => {
           }}
         >
           <img
-            src="/offer-menu-image.png"
+            src={
+              object?.EventAttachment?.find?.(e => e?.type === 'LOGO') || '/offer-menu-image.png'
+            }
             alt="map"
             style={{
               width: px(80),
@@ -186,10 +188,9 @@ export const OffersPage = () => {
           bgShadow
           className="absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
-          onClick={() => navigate('/selection')}
+          onClick={() => setShowPriceMenuModal(true)}
         >
           <Icon
-            onClick={() => {}}
             type={TypesIcon.PRICE}
             viewBox="0 0 23.355 26.228"
             width={px(23.355)}
@@ -244,7 +245,7 @@ export const OffersPage = () => {
             height: px(26.228),
             className: '[&_*]:!stroke-[#0A84FE]',
           }}
-          onClick={() => navigate('/selection')}
+          onClick={() => setShowPriceMenuModal(true)}
         />
       </section>
 
@@ -262,11 +263,11 @@ export const OffersPage = () => {
       </Modal>
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-        <Access
-          activeIndex={activeIndex}
-          setActiveIndex={setActiveIndex}
-          openChoice={() => setShowChoiceModal(true)}
-        />
+        <Access />
+      </Modal>
+
+      <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+        <Price />
       </Modal>
     </>
   );

@@ -24,7 +24,10 @@ export const Modal = ({
   }, [show]);
   return modalRoot
     ? noDraggable
-      ? ReactDOM.createPortal(<div>{children}</div>, modalRoot)
+      ? ReactDOM.createPortal(
+          <AnimatePresence>{show && <div>{children}</div>}</AnimatePresence>,
+          modalRoot,
+        )
       : ReactDOM.createPortal(
           <AnimatePresence>
             {show && (

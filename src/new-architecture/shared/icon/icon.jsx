@@ -103,6 +103,7 @@ import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as mir } from './icons/mir.svg';
 import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
+import { ReactComponent as moveanothergroup } from './icons/move-to-another-group.svg';
 import { ReactComponent as night } from './icons/night.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
@@ -327,6 +328,7 @@ const sprite = {
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.ICEAVATAR]: ice,
+  [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
   [TypesIcon.BOATAVATAR]: boatAvatar,
 };
 
