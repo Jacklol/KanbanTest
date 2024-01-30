@@ -10,8 +10,8 @@ export const CheckboxField = ({
   onChange,
   picker,
   noCheckbox,
-  allowance,
   redIfZero,
+  allowance,
 }) => {
   const [checked, setChecked] = useState();
   const [showPicker, setShowPicker] = useState(false);

@@ -68,7 +68,7 @@ export const Picker = ({
           value={value}
           onChange={setValue}
         >
-          {Object.keys(modifierData).map((name, index) => (
+          {Object?.keys(modifierData)?.map((name, index) => (
             <PickerComponent.Column
               style={{
                 display: 'flex',
@@ -79,7 +79,7 @@ export const Picker = ({
               key={name}
               name={name}
             >
-              {modifierData?.[name].map(option => (
+              {modifierData?.[name]?.map(option => (
                 <PickerComponent.Item
                   key={option}
                   value={option}
