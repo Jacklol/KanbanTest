@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { sectorModal } from '../../../../../constants/Component/sector-modal';
 import { px } from '../../../../../constants/Px';
@@ -7,6 +7,7 @@ import { Dropdown, Icon, RoundedButton } from '../../../../shared';
 import { useUserProfile } from '../../../hooks';
 import { sortOptions } from '../../constants/sort-options';
 import { Sector, SectorForm, SortModal } from './components';
+import { mapSectorToFields } from '../../helpers/sector.helpers';
 
 export const FishingMenu = () => {
   const {
@@ -20,7 +21,7 @@ export const FishingMenu = () => {
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId),
-    [locations, selectedLocationId],
+    [JSON.stringify(locations), selectedLocationId],
   );
 
   const { sections: sectors, type: locationCategory } = selectedLocation;
@@ -31,7 +32,7 @@ export const FishingMenu = () => {
   );
 
   return (
-    <div className=" relative h-full w-full overflow-y-auto">
+    <div className="relative h-full w-full overflow-y-scroll">
       <div
         className="flex-column absolute  top-0 flex items-center justify-center"
         style={{ width: '100%' }}
@@ -85,7 +86,7 @@ export const FishingMenu = () => {
               {sortedSectors?.map(item => (
                 <Sector
                   key={item?.id}
-                  sector={item}
+                  sector={mapSectorToFields(item)}
                   onClick={() => {
                     setCurrentSector(item);
                     setShowSectorForm(true);
@@ -123,7 +124,7 @@ export const FishingMenu = () => {
               fill="#0A84FE"
             />
           </RoundedButton>
-          {sectorModal.length > 0 && (
+          {sortedSectors.length > 0 && (
             <RoundedButton bgShadow>
               <Icon
                 onClick={() => setShowSortModal(true)}

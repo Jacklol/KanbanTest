@@ -7,55 +7,140 @@ import {
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
+import { useUserProfile } from '../new-architecture/user-profile/hooks';
 import { DatePicker } from './date-picker';
 import { Switch } from './switch';
 
-const sectorModal = [
-  {
-    id: 100,
-    price: '12470',
-    type: TypesIcon.SECTOR,
-    sectorNumber: 1,
-    discount: 40,
-  },
-  {
-    id: 101,
-    price: '12470',
-    type: TypesIcon.SECTOR,
-    sectorNumber: 2,
-  },
-  {
-    id: 102,
-    price: '10650',
-    type: TypesIcon.BUILDING,
-    sectorNumber: 3,
-  },
-];
-
 export const AccessSettingsTime = ({
-  time,
-  setTime,
-  startDate,
-  setStartDate,
-  endTime,
-  setEndTime,
-  endDate,
-  setEndDate,
   title,
   subTitle,
   description,
-  openToggle,
-  setOpenToggle,
+  checked,
+  start,
+  end,
+  block,
 }) => {
   /* const [openToggle, setOpenToggle] = useState(false); */
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
 
+  const date = new Date();
+  const hour = date?.getHours();
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth();
+  const currentDay = date.getDate();
+
+  console.log(selectionsDate?.month[currentMonth]);
+
+  const getMonth = month =>
+    month === '01'
+      ? 'Январь'
+      : month === '02'
+        ? 'Февраль'
+        : month === '03'
+          ? 'Март'
+          : month === '04'
+            ? 'Апрель'
+            : month === '05'
+              ? 'Май'
+              : month === '06'
+                ? 'Июнь'
+                : month === '07'
+                  ? 'Июль'
+                  : month === '08'
+                    ? 'Август'
+                    : month === '09'
+                      ? 'Сентябрь'
+                      : month === '10'
+                        ? 'Октябрь'
+                        : month === '11'
+                          ? 'Ноябрь'
+                          : 'Декабрь';
+
+  const getDay = day => (day?.length === 1 ? `0${day}` : day);
+
+  const getMonthBack = month =>
+    month === 'Январь'
+      ? '01'
+      : month === 'Февраль'
+        ? '02'
+        : month === 'Март'
+          ? '03'
+          : month === 'Апрель'
+            ? '04'
+            : month === 'Май'
+              ? '05'
+              : month === 'Июнь'
+                ? '06'
+                : month === 'Июль'
+                  ? '07'
+                  : month === 'Август'
+                    ? '08'
+                    : month === 'Сентябрь'
+                      ? '09'
+                      : month === 'Октябрь'
+                        ? '10'
+                        : month === 'Ноябрь'
+                          ? '11'
+                          : '12';
+
+  const {
+    data: { allowanceGroup },
+    setData: setUserProfile,
+  } = useUserProfile();
+
+  const setAllownaceGroup = payload => {
+    setUserProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...payload,
+      },
+    });
+  };
+
+  /* const { openStart, openEnd, isOpen } = allowanceGroup || {}; */
+
+  const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
+  const [startDate, setStartDate] = useState({
+    year: start?.slice(0, 4) || `${currentYear}`,
+    month:
+      (start && getMonth(start?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
+    day: start?.slice(8, 10) || `${currentDay}`,
+  });
+
+  const [endTime, setEndTime] = useState({ hour: end?.slice(11, 16) || `${hour}:00` });
+  const [endDate, setEndDate] = useState({
+    year: end?.slice(0, 4) || `${currentYear}`,
+    month: (end && getMonth(end?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
+    day: end?.slice(8, 10) || `${currentDay}`,
+  });
+
   const openPicker = value => {
     setId(value);
     setShow(true);
   };
+
+  useEffect(
+    () =>
+      block
+        ? setAllownaceGroup({
+            blockStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+              startDate.day,
+            )}T${time.hour}:00.085Z`,
+            blockEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+              endTime.hour
+            }:00.085Z`,
+          })
+        : setAllownaceGroup({
+            openStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+              startDate.day,
+            )}T${time.hour}:00.085Z`,
+            openEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+              endTime.hour
+            }:00.085Z`,
+          }),
+    [time, startDate, endTime, endDate],
+  );
 
   return (
     <>
@@ -116,10 +201,17 @@ export const AccessSettingsTime = ({
             </p>
           </div>
           <div>
-            <Switch toggle={openToggle} setToggle={setOpenToggle} />
+            <Switch
+              toggle={checked}
+              setToggle={checked =>
+                block
+                  ? setAllownaceGroup({ isBlocked: checked })
+                  : setAllownaceGroup({ isOpen: checked })
+              }
+            />
           </div>
         </div>
-        {openToggle && (
+        {checked && (
           <div
             style={{
               gap: px(14),
@@ -163,6 +255,7 @@ export const AccessSettingsTime = ({
                         }}
                         className="font-normal text-black"
                         onClick={() => openPicker(el?.id)}
+                        aria-hidden
                       >
                         {el?.id === 1
                           ? `${time?.hour}`

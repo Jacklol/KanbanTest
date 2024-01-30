@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom';
 
 import { DraggableModal } from './draggable-modal';
@@ -6,8 +6,13 @@ import { DraggableModal } from './draggable-modal';
 export const Modal = ({ noDraggable, children, isOpen, onClose, title, isLine }) => {
   const modalRoot = document.querySelector('#modal');
   const [isMounted, setIsMounted] = useState(false);
-
-  // создаем div для портала, если модальное окно открыто
+  useEffect(() => {
+    if (isOpen) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+  }, [isOpen]);
   if (isOpen) {
     if (!isMounted) {
       setIsMounted(true);

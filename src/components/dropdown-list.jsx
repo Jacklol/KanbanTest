@@ -4,12 +4,12 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
+export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
   function mainSelect() {
     if (isOpen) {
-      setSelectedOption(objectDropdownList[index]?.title);
+      setSelectedOption(objectDropdownList[index]?.title ?? objectDropdownList[index]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -17,7 +17,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
   function select(e) {
     objectDropdownList?.map((elem, i) => {
       if (e === elem?.id) {
-        setSelectedOption(elem?.title);
+        setSelectedOption(elem?.title ?? elem?.name);
         if (setActiveIndex) setActiveIndex(i);
       }
     });
@@ -30,7 +30,9 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
       }}
     >
       <div
-        className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
+        className={`${
+          light ? 'border-[#ffffff80]' : 'border-black'
+        } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-30`}
         onClick={mainSelect}
         aria-hidden
         style={{
@@ -40,18 +42,26 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
         }}
       >
         <p
-          className="font-normal"
+          className={`${light ? 'text-[#ffffff80]' : 'text-black'} font-normal`}
           style={{
             fontSize: px(20),
             lineHeight: px(26),
           }}
         >
           {isOpen
-            ? objectDropdownList[index]?.title
-            : selectedOption || objectDropdownList[index]?.title}
+            ? objectDropdownList[index]?.title || objectDropdownList[index]?.name
+            : selectedOption || objectDropdownList[index]?.title || objectDropdownList[index]?.name}
         </p>
         {!isOpen && (
-          <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+          <div className="">
+            <Icon
+              fill={light ? '#707070' : '#000000'}
+              width={px(8)}
+              height={px(6)}
+              viewBox="0 0 8 6"
+              type={TypesIcon.ARROWDOWN}
+            />
+          </div>
         )}
       </div>
 
@@ -59,9 +69,12 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
         objectDropdownList?.map(
           item =>
             item.id !== objectDropdownList[index]?.id && (
-              <div>
+              <div key={item.id}>
                 <div
-                  className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
+                  className={`${
+                    light ? 'border-[#ffffff80]' : 'border-black'
+                  } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-30`}
+                  aria-hidden
                   onClick={() => select(item?.id)}
                   style={{
                     height: px(70),
@@ -74,9 +87,9 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex }) => {
                       fontSize: px(20),
                       lineHeight: px(26),
                     }}
-                    className="font-normal"
+                    className={`${light ? 'text-[#ffffff80]' : 'text-black'} font-normal`}
                   >
-                    {item.title}
+                    {item?.title ?? item?.name}
                   </p>
                 </div>
               </div>

@@ -5,7 +5,6 @@ import { TypesIcon } from '../types/TypesIcon';
 import Checkbox from './checkbox';
 import { Icon } from './Icon';
 
-
 export const PriceMenu = () => {
   const [isChecked, setIsChecked] = useState({ 1: false, 2: false, 3: false });
   const [isCheckedPrice, setIsCheckedPrice] = useState({ 0: false, 1: false, 2: false });
@@ -27,7 +26,7 @@ export const PriceMenu = () => {
   };
 
   return (
-    <div className=" relative flex h-[100%] flex-row justify-center overflow-y-auto">
+    <div className=" relative flex h-[100%] flex-row justify-center">
       <div
         style={{ paddingBottom: px(40) }}
         className="flex-column absolute  top-0 flex items-center justify-center"

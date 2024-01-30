@@ -110,7 +110,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
             }}
             className="flex justify-between "
           >
-            <div className="flex  items-end">
+            {/* <div className="flex  items-end">
               {type.objects.includes('house') ? (
                 <Icon
                   type={TypesIcon.HOUSEAVATAR}
@@ -148,7 +148,7 @@ export const Sector = ({ type, sectorNumber, price, active, onClick, discount })
                   stroke={`${active ? '#000000' : '#FFFFFF'}`}
                 />
               )}
-            </div>
+            </div> */}
 
             <p
               style={{

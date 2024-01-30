@@ -2,19 +2,24 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { Icon, Modal, RoundedButton } from '../../shared';
+import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
-import { Access, AddLocation, FishingMenu } from './components';
+import { useUserProfile } from '../hooks';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
   const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
-  const [showChoiceModal, setShowChoiceModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
+
+  const {
+    data: { object },
+  } = useUserProfile();
 
   return (
     <>
@@ -38,7 +43,7 @@ export const OffersPage = () => {
             </p>
             <div
               className="search-menu-item-preferences-close"
-              onClick={() => navigate(-1)}
+              onClick={() => navigate('/user-object')}
               aria-hidden
             >
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
@@ -93,13 +98,13 @@ export const OffersPage = () => {
           }}
         >
           <p
-            className="font-normal text-white"
+            className="line-clamp-1 text-ellipsis break-words text-center align-middle font-normal text-white"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
             }}
           >
-            Москоу Кантр…
+            {object?.name}
           </p>
           <p
             className="text-center text-white"
@@ -108,7 +113,7 @@ export const OffersPage = () => {
               lineHeight: px(20),
             }}
           >
-            ID: 7579086
+            ID: {addLeadingZeros(object?.id)}
           </p>
         </div>
         <div
@@ -120,7 +125,9 @@ export const OffersPage = () => {
           }}
         >
           <img
-            src="/offer-menu-image.png"
+            src={
+              object?.EventAttachment?.find?.(e => e?.type === 'LOGO') || '/offer-menu-image.png'
+            }
             alt="map"
             style={{
               width: px(80),
@@ -129,7 +136,7 @@ export const OffersPage = () => {
           />
         </div>
 
-        <RoundedButton
+        {/* <RoundedButton
           bgShadow
           className="absolute"
           style={{ top: px(297), left: px(55), zIndex: 6 }}
@@ -155,7 +162,7 @@ export const OffersPage = () => {
           style={{ top: px(346), left: px(102), zIndex: 6, backgroundColor: '#39CA1C' }}
         >
           <Icon
-            onClick={() => {}}
+            onClick={() => navigate('/offers/edit')}
             type={TypesIcon.PENSIL}
             viewBox="0 0 18.51 23.873"
             width={px(18.51)}
@@ -181,17 +188,65 @@ export const OffersPage = () => {
           bgShadow
           className="absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
-          onClick={() => navigate('/selection')}
+          onClick={() => setShowPriceMenuModal(true)}
         >
           <Icon
-            onClick={() => {}}
             type={TypesIcon.PRICE}
             viewBox="0 0 23.355 26.228"
             width={px(23.355)}
             height={px(26.228)}
             fill="#0A84FE"
           />
-        </RoundedButton>
+        </RoundedButton> */}
+
+        <CircleButton
+          className="!absolute"
+          style={{ top: px(297), left: px(55), zIndex: 6 }}
+          icon={{
+            type: TypesIcon.ADDPLUS,
+            viewBox: '0 0 26.95 26.95',
+            width: px(26.95),
+            height: px(26.95),
+          }}
+          onClick={() => setShowAddLocationModal(true)}
+        />
+
+        <CircleButton
+          className="!absolute"
+          style={{ top: px(346), left: px(102), zIndex: 6 }}
+          onClick={() => navigate('/offers/edit')}
+          icon={{
+            type: TypesIcon.PENSIL,
+            viewBox: '0 0 18.51 23.873',
+            width: px(18.51),
+            height: px(23.873),
+            fill: '#0A84FE',
+          }}
+        />
+        <CircleButton
+          className="!absolute"
+          style={{ top: px(346), left: px(169), zIndex: 6 }}
+          onClick={() => setShowAccessMenuModal(true)}
+          icon={{
+            type: TypesIcon.ACCESS,
+            viewBox: '0 0 24.703 26.238',
+            width: px(24.703),
+            height: px(26.238),
+            fill: '#0A84FE',
+          }}
+        />
+        <CircleButton
+          className="!absolute"
+          style={{ top: px(297), left: px(216), zIndex: 6 }}
+          icon={{
+            type: TypesIcon.PRICE,
+            viewBox: '0 0 23.355 26.228',
+            width: px(23.355),
+            height: px(26.228),
+            className: '[&_*]:!stroke-[#0A84FE]',
+          }}
+          onClick={() => setShowPriceMenuModal(true)}
+        />
       </section>
 
       <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
@@ -208,11 +263,11 @@ export const OffersPage = () => {
       </Modal>
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-        <Access
-          activeIndex={activeIndex}
-          setActiveIndex={setActiveIndex}
-          openChoice={() => setShowChoiceModal(true)}
-        />
+        <Access />
+      </Modal>
+
+      <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+        <Price />
       </Modal>
     </>
   );

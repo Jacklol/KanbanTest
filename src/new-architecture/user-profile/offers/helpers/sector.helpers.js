@@ -1,7 +1,7 @@
 import { INITIAL_STATE } from '../../constants';
 
 export const arrayToObject = arr =>
-  arr === undefined
+  arr === undefined || arr?.length === 0
     ? undefined
     : Array?.isArray(arr)
       ? Object.assign(...arr.map(k => ({ [k]: true })))
@@ -21,10 +21,13 @@ export const mapSectorToFields = sector => {
     addConditions: sector?.additionalConditions ?? def?.addConditions,
     fish: sector?.fishType ?? def?.fish,
     number: sector?.number ?? def?.number,
-    type: sector?.type ?? def?.type,
     conditions: sector?.conditions ?? def?.conditions,
     landscape: sector?.landscape ?? def?.landscape,
+    aquazone: sector?.aquazone ?? def?.aquazone,
+    services: sector?.services ?? def?.services,
+    forRest: sector?.forRest ?? def?.forRest,
     objectDescription: sector?.description ?? def?.objectDescription,
+    name: sector?.name ?? def?.name,
     watersideObject: sector?.objects ?? def?.watersideObject,
     place: sector?.place ? objectToArray(sector?.place) : def?.place,
     objectType: sector?.objectType ? objectToArray(sector?.objectType)?.[0] : def?.objectType,
@@ -32,13 +35,20 @@ export const mapSectorToFields = sector => {
       sector?.conveniences?.find?.(({ name }) => name === 'bed')?.number ?? def?.sleepPlaces,
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,
     freeZoneNumber: sector?.place?.number ?? def?.freeZoneNumber,
+    photos:
+      sector?.images?.map?.(({ url }) => ({
+        src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+      })) ?? def?.photos,
+    schemas:
+      sector?.schemas?.map?.(({ url }) => ({
+        src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+      })) ?? def?.schemas,
   };
 };
 
-export const mapFieldsToPayload = (fields, locationId) => {
+export const mapFieldsToPayload = async (fields, location) => {
   const {
     number,
-    type,
     landscape,
     conditions,
     objectDescription: description,
@@ -54,17 +64,23 @@ export const mapFieldsToPayload = (fields, locationId) => {
     capacityNumber,
     freeZoneNumber,
     sleepPlaces,
+    forRest,
+    aquazone,
+    services,
+    name,
   } = fields;
 
   return {
-    locationId,
+    locationId: location?.id,
+    type: location?.type,
     number,
-    type,
     landscape,
     conditions,
     direction,
     fishType,
+    aquazone,
     discipline,
+    forRest,
     conveniences: conveniences?.map?.(convenience => ({
       name: convenience,
       number: convenience === 'bed' ? sleepPlaces : undefined,
@@ -76,6 +92,8 @@ export const mapFieldsToPayload = (fields, locationId) => {
       number: freeZoneNumber,
     },
     description,
+    name,
+    services,
     objects,
     objectType: {
       ...arrayToObject(objectType),

@@ -16,15 +16,14 @@ import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
-import Banner from '../../components/banner';
-import EventsCards from '../../components/events-cards';
+import { Banner } from '../../components/banner';
+import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
@@ -138,8 +137,8 @@ export const HomePage = () => {
 
   useEffect(() => {
     showSearch
-      ? disableBodyScroll(document.querySelector('body'))
-      : enableBodyScroll(document.querySelector('body'));
+      ? document.documentElement.classList.add('lock')
+      : document.documentElement.classList.remove('lock');
   }, [showSearch]);
 
   return (

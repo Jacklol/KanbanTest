@@ -1,5 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 
 import { Checkbox } from '../../../components/checkbox';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -15,6 +15,7 @@ export const CheckboxFieldGroup = ({
   radio,
   value: defaultValue,
   title,
+  allownce,
 }) => {
   const [value, setValue] = useState();
 
@@ -67,14 +68,15 @@ export const CheckboxFieldGroup = ({
     <div className="search-menu-filter-block">
       <div className="search-menu-filter-block-top">
         <h4
-        // style={{
-        //   color: save && filter.id !== 3 && scrollIndex.includes(filter.value) && 'red',
-        // }}
-        // ref={filter.value === Math.min(...scrollIndex) ? scrollRef : null}
+          style={{ color: allownce && 'black' }}
+          // style={{
+          //   color: save && filter.id !== 3 && scrollIndex.includes(filter.value) && 'red',
+          // }}
+          // ref={filter.value === Math.min(...scrollIndex) ? scrollRef : null}
         >
           {title}
         </h4>
-        {value && (
+        {value && !allownce && (
           <div
             aria-hidden
             className="search-menu-filter-block-reset"
@@ -87,12 +89,13 @@ export const CheckboxFieldGroup = ({
           </div>
         )}
       </div>
-      <div className="search-menu-filter-block-bottom">
+      <div className="search-menu-filter-block-bottom" style={{ rowGap: allownce && px(20) }}>
         {items.map(option => {
           const checked = value?.includes(option.value);
 
           return (
             <CheckboxField
+              allowance={allownce}
               {...option}
               checked={checked}
               key={option.label}

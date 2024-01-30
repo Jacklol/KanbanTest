@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { ObjectStack } from '../new-architecture/object';
 import { UserProfileStack } from '../new-architecture/user-profile';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
@@ -497,6 +498,7 @@ export const Router = () => (
         }
       />
       {/* <Route
+      <Route
         path={`${routes.offerMenu}/:id`}
         element={
           <RootRouter>
@@ -538,7 +540,7 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={`${routes.object}/:id`} element={<ObjectPage />} />
+      {/* <Route path={`${routes.object}/:id`} element={<ObjectPage />} /> */}
       <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
@@ -547,5 +549,6 @@ export const Router = () => (
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
     <UserProfileStack />
+    <ObjectStack />
   </StateProvider>
 );

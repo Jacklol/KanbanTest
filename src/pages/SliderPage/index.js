@@ -1,11 +1,12 @@
-import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
 import { StyledVideo } from '../../components';
 import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
 import { px } from '../../constants/Px';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const SliderPage = () => {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ export const SliderPage = () => {
     };
     checkScreenConditions();
 
-    const handleOutsideClick = (e) => {
+    const handleOutsideClick = e => {
       if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
         setIsVideoPlaying(false);
       }
@@ -63,13 +64,13 @@ export const SliderPage = () => {
   }, [pathname]);
 
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
-          <div className='home_page-hero-popup-overflow'>
+          <div className="home_page-hero-popup-overflow">
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
               <div
-                className='absolute top-0 right-0 '
+                className="absolute right-0 top-0 "
                 style={{
                   height: !screenWidthHorizontal && px(50),
                   width: !screenWidthHorizontal && px(50),
@@ -83,12 +84,7 @@ export const SliderPage = () => {
                       : 'search-menu-item-preferences-close'
                   }`}
                 >
-                  <Icon
-                    type={TypesIcon.CROSS}
-                    width={px(17)}
-                    height={px(17)}
-                    viewBox={'0 0 17 17'}
-                  />
+                  <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
                 </div>
               </div>
 
@@ -104,21 +100,21 @@ export const SliderPage = () => {
                     prevEl: '.popup-arrow-prev',
                     nextEl: '.popup-arrow-next',
                   }}
-                  className='home_page-hero horizontal'
+                  className="home_page-hero horizontal"
                   ref={sliderRef}
-                  zoom={true}
+                  zoom
                 >
                   {state.map((img, i) => (
                     <SwiperSlide key={i}>
                       <div
-                        className='swiper-zoom-container'
+                        className="swiper-zoom-container"
                         style={{ height: screenWidthHorizontal && '100%' }}
                       >
                         {img.type === 'image' ? (
-                          <img src={img.src} className='slider__image' alt={`slider-${i}`} />
+                          <img src={img.src} className="slider__image" alt={`slider-${i}`} />
                         ) : img.type === 'youtube' ? (
                           <div
-                            className='swiper-youtube'
+                            className="swiper-youtube"
                             style={{ height: screenWidthHorizontal && '100%' }}
                           >
                             <StyledVideo src={img.src} />
@@ -129,7 +125,7 @@ export const SliderPage = () => {
                   ))}
                 </Swiper>
                 <div
-                  className='swiper-button-prev popup-arrow-prev  '
+                  className="swiper-button-prev popup-arrow-prev  "
                   style={{
                     marginTop: px(0),
                     top: !screenWidthHorizontal && '65%',
@@ -137,7 +133,7 @@ export const SliderPage = () => {
                 />
 
                 <div
-                  className='swiper-button-next popup-arrow-next '
+                  className="swiper-button-next popup-arrow-next "
                   style={{
                     marginTop: px(0),
                     top: !screenWidthHorizontal && '65%',

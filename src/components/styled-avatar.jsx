@@ -173,22 +173,20 @@ export const StyledAvatar = ({ index, data }) => {
   }, []);
 
   return (
-    <div className="overflow-y-auto">
-      <div
-        className="search-container-overflow"
-        style={{
-          paddingBottom: px(80),
-        }}
-      >
-        <div className="flex-column flex w-full items-center justify-center">
-          <div
-            style={{
-              padding: `${px(2)} ${px(12)} `,
-            }}
-            className={`flex items-center ${'justify-center'}  w-full`}
-          >
-            <div>
-              {/* {slideIndex !== 9 && slideIndex !== 0 && (
+    <div
+      style={{
+        paddingBottom: px(80),
+      }}
+    >
+      <div className="flex-column flex w-full items-center justify-center">
+        <div
+          style={{
+            padding: `${px(2)} ${px(12)} `,
+          }}
+          className={`flex items-center ${'justify-center'}  w-full`}
+        >
+          <div>
+            {/* {slideIndex !== 9 && slideIndex !== 0 && (
                 <Icon
                   type={TypesIcon.ARROWLEFT}
                   viewBox="0 0 21 14"
@@ -198,22 +196,22 @@ export const StyledAvatar = ({ index, data }) => {
                   onClick={disabled ? null : changeSlideIndexMinus}
                 />
               )} */}
-            </div>
-            <div>
-              <p
-                className="w-full text-center font-light"
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                onPointerDown={e => {
-                  dragControls.start(e);
-                }}
-              >
-                {styledAvatar?.[slideIndex]?.title}
-              </p>
-            </div>
-            {/* {slideIndex !== 9 && (
+          </div>
+          <div>
+            <p
+              className="w-full text-center font-light"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              onPointerDown={e => {
+                dragControls.start(e);
+              }}
+            >
+              {styledAvatar?.[slideIndex]?.title}
+            </p>
+          </div>
+          {/* {slideIndex !== 9 && (
             <Icon
               type={TypesIcon.ARROWRIGHT}
               viewBox='0 0 21 14'
@@ -223,122 +221,121 @@ export const StyledAvatar = ({ index, data }) => {
               onClick={!disabled ? changeSlideIndexPlus : null}
             />
           )} */}
-          </div>
-          <div
-            style={{
-              width: `${numberPx(320)}px`,
-              height: `${numberPx(304)}px`,
-            }}
-            className="relative overflow-y-scroll bg-[#0A84FE4D]  "
-            key={slideIndex}
-          >
-            {!filesSrc && (
-              <div
-                style={{
-                  width: px(styledAvatar?.[slideIndex]?.cropWidth),
-                  height: px(styledAvatar?.[slideIndex]?.cropHeight),
-                  borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
-                }}
-                className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
-              >
-                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
-              </div>
-            )}
-
-            <Cropper
-              key={slideIndex}
-              imageRef={cropRef}
-              image={filesSrc?.url}
-              crop={crop}
-              zoom={zoom}
-              onCropChange={setCrop}
-              onCropComplete={handleCropComplete}
-              onZoomChange={setZoom}
-              cropShape={slideIndex === 0 ? 'round' : 'rect'}
-              style={{
-                cropAreaStyle: {
-                  boxShadow: 'none',
-                  background: '#ffffff80',
-                  border: 'none',
-                  borderRadius: numberPx(styledAvatar?.[slideIndex]?.borderRadius),
-                },
-              }}
-              restrictPosition={false}
-              cropSize={{
-                width: numberPx(styledAvatar?.[slideIndex]?.cropWidth),
-                height: numberPx(styledAvatar?.[slideIndex]?.cropHeight),
-              }}
-              showGrid={false}
-            />
-          </div>
         </div>
-        <div>
-          {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
+        <div
+          style={{
+            width: `${numberPx(320)}px`,
+            height: `${numberPx(304)}px`,
+          }}
+          className="relative  bg-[#0A84FE4D]  "
+          key={slideIndex}
+        >
+          {!filesSrc && (
+            <div
+              style={{
+                width: px(styledAvatar?.[slideIndex]?.cropWidth),
+                height: px(styledAvatar?.[slideIndex]?.cropHeight),
+                borderRadius: px(styledAvatar?.[slideIndex]?.borderRadius),
+              }}
+              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
+            >
+              <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
+            </div>
+          )}
 
-          <div
+          <Cropper
+            key={slideIndex}
+            imageRef={cropRef}
+            image={filesSrc?.url}
+            crop={crop}
+            zoom={zoom}
+            onCropChange={setCrop}
+            onCropComplete={handleCropComplete}
+            onZoomChange={setZoom}
+            cropShape={slideIndex === 0 ? 'round' : 'rect'}
             style={{
-              gap: px(10),
-              paddingTop: px(10),
+              cropAreaStyle: {
+                boxShadow: 'none',
+                background: '#ffffff80',
+                border: 'none',
+                borderRadius: numberPx(styledAvatar?.[slideIndex]?.borderRadius),
+              },
             }}
-            className="flex items-center justify-center"
-          >
-            <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
+            restrictPosition={false}
+            cropSize={{
+              width: numberPx(styledAvatar?.[slideIndex]?.cropWidth),
+              height: numberPx(styledAvatar?.[slideIndex]?.cropHeight),
+            }}
+            showGrid={false}
+          />
+        </div>
+      </div>
+      <div>
+        {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
+
+        <div
+          style={{
+            gap: px(10),
+            paddingTop: px(10),
+          }}
+          className="flex items-center justify-center"
+        >
+          <RoundedButton onClick={handleSave} bgShadow disabled={!filesSrc}>
+            <Icon
+              type={TypesIcon.CONFIRM}
+              viewBox="0 0 19.59 24.806"
+              width={px(19.59)}
+              height={px(50)}
+            />
+          </RoundedButton>
+          <RoundedButton onClick={() => handleNavigate()} bgShadow>
+            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
+          </RoundedButton>
+          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
+            <label
+              htmlFor="upload-photo"
+              style={{
+                width: px(26.827),
+                height: px(23.512),
+              }}
+              className="flex items-center justify-center"
+            >
               <Icon
-                type={TypesIcon.CONFIRM}
-                viewBox="0 0 19.59 24.806"
-                width={px(19.59)}
-                height={px(50)}
+                fill="#0A84FE"
+                type={TypesIcon.GALLERY}
+                viewBox="0 0 26.827 23.512"
+                width={px(26.827)}
+                height={px(23.512)}
+              />
+              <input
+                className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
+                ref={inputRef}
+                id="upload-photo"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImgChange}
+              />
+            </label>
+          </RoundedButton>
+          {slideIndex === 9 && (
+            <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
+              <Icon
+                type={TypesIcon.FIRST}
+                viewBox="0 0 8.734 22.859"
+                width={px(8.734)}
+                height={px(22.859)}
               />
             </RoundedButton>
-            <RoundedButton onClick={() => handleNavigate()} bgShadow>
-              <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-            </RoundedButton>
-            <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
-              <label
-                htmlFor="upload-photo"
-                style={{
-                  width: px(26.827),
-                  height: px(23.512),
-                }}
-                className="flex items-center justify-center"
-              >
-                <Icon
-                  fill="#0A84FE"
-                  type={TypesIcon.GALLERY}
-                  viewBox="0 0 26.827 23.512"
-                  width={px(26.827)}
-                  height={px(23.512)}
-                />
-                <input
-                  className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputRef}
-                  id="upload-photo"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={handleImgChange}
-                />
-              </label>
-            </RoundedButton>
-            {slideIndex === 9 && (
-              <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
-                <Icon
-                  type={TypesIcon.FIRST}
-                  viewBox="0 0 8.734 22.859"
-                  width={px(8.734)}
-                  height={px(22.859)}
-                />
-              </RoundedButton>
-            )}
-            <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-              <Icon
-                type={TypesIcon.SMALLBASKET}
-                viewBox="0 0 20.5 25.231"
-                width={px(20.5)}
-                height={px(25.231)}
-              />
-            </RoundedButton>
-          </div>
+          )}
+          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
+            <Icon
+              type={TypesIcon.SMALLBASKET}
+              viewBox="0 0 20.5 25.231"
+              width={px(20.5)}
+              height={px(25.231)}
+            />
+          </RoundedButton>
         </div>
       </div>
     </div>

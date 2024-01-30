@@ -20,6 +20,8 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
     } else {
       setSelectedFiles(prevSelectedFiles => [...prevSelectedFiles, ...files]);
     }
+    // eslint-disable-next-line no-param-reassign
+    event.target.value = '';
   };
 
   const handleFileRemove = file => {
@@ -64,7 +66,7 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
             Прикрепить файл
           </p>
           <input
-            className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0 "
+            className="leading-0 m-0 h-0 w-0  p-0 opacity-0 "
             ref={inputRef}
             id="upload-photo"
             type="file"

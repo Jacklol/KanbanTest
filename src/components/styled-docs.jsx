@@ -140,7 +140,7 @@ export const StyledDocs = ({
             width: '320px',
             height: '304px',
           }}
-          className="relative overflow-y-scroll bg-[#0A84FE4D]  "
+          className="relative  bg-[#0A84FE4D]  "
         >
           {!filesSrc || addSlide ? (
             <div
@@ -247,7 +247,7 @@ export const StyledDocs = ({
               height={px(23.512)}
             />
             <input
-              className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
+              className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
               ref={inputRef}
               id="upload-photo"
               type="file"

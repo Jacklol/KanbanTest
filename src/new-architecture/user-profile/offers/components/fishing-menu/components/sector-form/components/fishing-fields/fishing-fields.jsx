@@ -1,15 +1,16 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
-import { Button } from '../../../../../../../../shared';
+import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
-import { px } from '../../../../../../../../utils';
+import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
+import { useDidMountEffect } from '../../../../../../../../hooks';
 
 export const FishingFields = () => {
   const {
@@ -43,7 +44,18 @@ export const FishingFields = () => {
     fish,
     capacityNumber,
     freeZoneNumber,
+    photos,
+    schemas,
   } = sectorFields || {};
+
+  useLayoutEffect(() => {
+    if (place?.includes?.('free')) {
+      if (place?.length > 2)
+        setSectorFields({
+          place: ['free', place?.filter(p => p !== 'free')?.[1]],
+        });
+    } else if (place?.length > 1) setSectorFields({ place: [place[1]] });
+  }, [place]);
 
   return (
     <>
@@ -59,8 +71,8 @@ export const FishingFields = () => {
       >
         <CheckboxFieldGroup
           multiple
-          freeZone
-          title="Место"
+          redIfZero
+          title="Берег"
           items={[
             {
               label: 'FREE ZONE',
@@ -210,95 +222,41 @@ export const FishingFields = () => {
           onClear={() => setSectorFields({ sleepPlaces: defaultSectorFields?.sleepPlaces })}
         />
 
-        {/* TODO: Completely rewrite code inside fragment */}
-        <div className="w-full" style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <div className="w-full">
           <p
             className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               paddingBottom: px(15),
-              // color: save && Math.min(...scrollIndex) === 7 && !imgUrl && 'red',
             }}
-            // ref={Math.min(...scrollIndex) === 7 && !imgUrl ? scrollRef : null}
           >
             Фото. Видео
           </p>
           <div>
-            {/* <Slider
-              images={
-                tempImgArr?.length === 0
-                  ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempImgArr?.map(item => ({ id: 1, src: item, type: 'GALLERY' }))
-              }
-              sliderInRegistrationCard
-              index={galleryIndexPhoto}
-              setIndex={setGalleryIndexPhoto}
-              gallery
-              openModal={() => setShowImageGalleryModal(true)}
-              setStyledComponent={setStyledComponent}
-              setAddSlide={setAddSlide}
-            /> */}
+            <DynamicImageSlider items={photos} onChange={photos => setSectorFields({ photos })} />
           </div>
         </div>
-        <div className="w-full" style={{ paddingTop: px(20), paddingBottom: px(20) }}>
+        <div className="w-full">
           <p
             className="font-normal opacity-50"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               paddingBottom: px(15),
-              // color: save && Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl && 'red',
             }}
-            // ref={Math.min(...scrollIndex) === 7 && imgUrl && !schemaUrl ? scrollRef : null}
           >
             Схема. Размещение на карте
           </p>
           <div>
-            {/* <Slider
-              images={
-                tempSchemaArr?.length === 0
-                  ? [{ id: undefined, src: '', type: 'blueBg' }]
-                  : tempSchemaArr?.map(item => ({ id: 1, src: item, type: 'MAP' }))
-              }
-              sliderInRegistrationCard
-              index={galleryIndexMap}
-              setIndex={setGalleryIndexMap}
-              map
-              openModal={() => setShowMapGalleryModal(true)}
-              setStyledComponent={setStyledComponent}
-              setAddSlide={setAddSlide}
-            /> */}
+            <DynamicImageSlider
+              items={schemas}
+              onChange={schemas => setSectorFields({ schemas })}
+            />
           </div>
         </div>
-        {/* <Modal show={showImageGalleryModal} onClose={() => setShowImageGalleryModal(false)}>
-          <StyledGalleryFilters
-            index={galleryIndexPhoto}
-            data={data}
-            setIndex={setGalleryIndexPhoto}
-            setAddSlide={setAddSlidePhoto}
-            addSlide={addSlidePhoto}
-            setUrl={i => setSectorFields({ imgUrl: i })}
-            setSave={setSave}
-            closeModal={() => setShowImageGalleryModal(false)}
-          />
-        </Modal>
-
-        <Modal show={showMapGalleryModal} onClose={() => setShowMapGalleryModal(false)}>
-          <StyledGalleryFilters
-            index={galleryIndexMap}
-            data={data}
-            setIndex={setGalleryIndexMap}
-            setAddSlide={setAddSlideMap}
-            addSlide={addSlideMap}
-            setUrl={s => setSectorFields({ schemaUrl: s })}
-            setSave={setSave}
-            closeModal={() => setShowMapGalleryModal(false)}
-          />
-        </Modal> */}
         <div
           className="w-full"
-          style={{ paddingTop: px(20), paddingBottom: px(20) }}
           // ref={Math.min(...scrollIndex) === 7 && imgUrl && schemaUrl ? scrollRef : null}
         >
           <p
@@ -323,7 +281,9 @@ export const FishingFields = () => {
               bottom: 20,
             }}
             value={objectDescription}
-            setValue={(_, objectDescription) => setSectorFields({ objectDescription })}
+            setValue={(_, objectDescription) =>
+              setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
+            }
           />
           <div className="flex flex-row items-center justify-between">
             <Button

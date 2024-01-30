@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -31,7 +32,9 @@ export const AccountControl = () => {
   const removeAdmin = () => {
     dispatch(deleteAdmin({ profileAdminId: adminId }));
   };
-
+  useEffect(() => {
+    dispatch(getProfile());
+  }, []);
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
