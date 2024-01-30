@@ -330,6 +330,7 @@ const sprite = {
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
+  [TypesIcon.BOATAVATAR]: boatAvatar,
 };
 
 export const Icon = props => {

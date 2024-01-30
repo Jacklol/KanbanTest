@@ -7,7 +7,7 @@ import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useUserProfile } from '../hooks';
-import { Access, AddLocation, FishingMenu } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersEditPage = () => {
   const navigate = useNavigate();
@@ -24,6 +24,7 @@ export const OffersEditPage = () => {
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
 
   const {
     data: { locations, selectedLocationId },
@@ -415,7 +416,7 @@ export const OffersEditPage = () => {
               height: px(26.228),
               className: '[&_*]:!stroke-[#0A84FE]',
             }}
-            onClick={() => navigate('/selection')}
+            onClick={() => setShowPriceMenuModal(true)}
           />
         </div>
 
@@ -434,6 +435,10 @@ export const OffersEditPage = () => {
 
         <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
           <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
+        </Modal>
+
+        <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+          <Price />
         </Modal>
       </main>
     </div>
