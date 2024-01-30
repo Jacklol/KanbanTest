@@ -10,17 +10,19 @@ export const CircleButton = ({
   active,
   icon,
   children,
+  style,
   ...props
 }) => (
   <button
     {...props}
     type="button"
     aria-hidden
+    style={style}
     className={`rounded-button-container relative ${
       noShadow ? '' : '--shadow'
     } group bg-white active:bg-[#39ca1c] ${disabled ? 'opacity-30' : ''} ${
       active ? '!bg-[#39ca1c]' : ''
-    }`}
+    } ${className || ''}`}
     onClick={disabled ? () => {} : onClick}
   >
     {children}

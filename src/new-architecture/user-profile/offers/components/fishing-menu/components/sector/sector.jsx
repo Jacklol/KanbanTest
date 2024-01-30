@@ -82,7 +82,7 @@ export const Sector = ({ sector, active, onClick }) => (
         </svg>
       </div>
     )}
-    {sector?.place?.freeZone === 'true' ? (
+    {sector?.place?.includes?.('free') ? (
       <div
         style={{
           paddingTop: px(8),
@@ -102,8 +102,8 @@ export const Sector = ({ sector, active, onClick }) => (
           }}
           className="flex justify-between "
         >
-          <div className="flex  items-end">
-            {sector?.objects?.includes?.('house') ? (
+          <div className="flex items-end">
+            {sector?.watersideObject?.includes?.('littleHouse') ? (
               <Icon
                 type={TypesIcon.HOUSEAVATAR}
                 viewBox="0 0 27 30"
@@ -112,7 +112,7 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
-            ) : sector?.objects?.includes?.('alcove') ? (
+            ) : sector?.watersideObject?.includes?.('alcovObject') ? (
               <Icon
                 type={TypesIcon.ALCOVEAVATAR}
                 viewBox="0 0 35 27"
@@ -121,7 +121,7 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
-            ) : sector?.objects?.includes?.('tent') ? (
+            ) : sector?.watersideObject?.includes?.('tent') ? (
               <Icon
                 type={TypesIcon.CANOPYAVATAR}
                 viewBox="0 0 35 27"

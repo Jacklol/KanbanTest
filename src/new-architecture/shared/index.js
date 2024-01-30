@@ -1,6 +1,7 @@
 export { Button } from './button';
 export { CircleButton } from './circle-button';
 export { Dropdown } from './dropdown';
+export { DynamicImageSlider } from './dynamic-image-slider';
 export { Icon } from './icon';
 export { ImageLoaderModal } from './image-loader-modal';
 export { Modal } from './modal';
