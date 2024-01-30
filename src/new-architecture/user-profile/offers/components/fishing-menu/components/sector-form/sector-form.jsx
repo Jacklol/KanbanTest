@@ -50,11 +50,11 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const { type: locationCategory } = selectedLocation;
 
   useEffect(() => {
-    setSectorFields(mapSectorToFields(defaultSector, locationCategory));
+    setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
 
   useEffect(() => {
-    if (similar) setSectorFields(mapSectorToFields(similar, locationCategory));
+    if (similar) setSectorFields(mapSectorToFields(similar));
   }, [similar]);
 
   useEffect(() => {
@@ -163,8 +163,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           <CreateSimilar onSubmit={v => setSimilar(v)} />
           <Propagate
             onSubmit={(from, to) =>
-              propagateSector(mapFieldsToPayload(sectorFields), selectedLocationId, from, to).then(
-                onClose,
+              mapFieldsToPayload(sectorFields).then(sector =>
+                propagateSector(sector, selectedLocation, from, to)?.then(() =>
+                  updateUserProfile()?.then(onClose),
+                ),
               )
             }
           />
@@ -184,7 +186,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
             setLoading(true);
             sectorRequest(
               sectorFields,
-              creation ? selectedLocationId : undefined,
+              creation ? selectedLocation : undefined,
               creation ? undefined : defaultSector?.id,
             )
               ?.then(() => updateUserProfile()?.then(onClose))

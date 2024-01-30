@@ -1,13 +1,13 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal, RoundedButton } from '../../shared';
+import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useUserProfile } from '../hooks';
-import { Access, AddLocation, FishingMenu } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersEditPage = () => {
   const navigate = useNavigate();
@@ -24,6 +24,7 @@ export const OffersEditPage = () => {
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
 
   const {
     data: { locations, selectedLocationId },
@@ -31,11 +32,11 @@ export const OffersEditPage = () => {
   } = useUserProfile();
 
   const selectedLocation = useMemo(
-    () => locations?.find?.(location => location.id === selectedLocationId),
+    () => locations?.find?.(location => location.id === selectedLocationId) || locations[0],
     [JSON.stringify(locations), selectedLocationId],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!selectedLocationId) {
       setUserProfile({
         selectedLocationId: locations?.[0]?.id,
@@ -43,9 +44,7 @@ export const OffersEditPage = () => {
     }
   }, [JSON.stringify(locations), selectedLocationId]);
 
-  const { sections: sectors, type: locationCategory } = selectedLocation || {};
-
-  console.log('selected location', selectedLocation, selectedLocationId);
+  const { type: locationCategory } = selectedLocation || {};
 
   return (
     <div className="global-container">
@@ -417,7 +416,7 @@ export const OffersEditPage = () => {
               height: px(26.228),
               className: '[&_*]:!stroke-[#0A84FE]',
             }}
-            onClick={() => navigate('/selection')}
+            onClick={() => setShowPriceMenuModal(true)}
           />
         </div>
 
@@ -436,6 +435,10 @@ export const OffersEditPage = () => {
 
         <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
           <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
+        </Modal>
+
+        <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+          <Price />
         </Modal>
       </main>
     </div>

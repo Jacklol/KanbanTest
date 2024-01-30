@@ -53,7 +53,7 @@ export const ObjectPage = () => {
   const feedback = useSelector(feedbackSelector);
   const rating = useSelector(feedbackRatingSelector);
   const gallery = useSelector(galleryObjectSelector);
-
+  const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -108,11 +108,25 @@ export const ObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
+  useEffect(() => {
+    console.log('EVENT:', event);
+  }, [event]);
+  const [offersOpen, setOffersOpen] = useState(false);
+  const [activeLocation, setActiveLocation] = useState(0);
+  const sectors = [
+    { id: 1, number: '44P' },
+    { id: 2, number: '54B' },
+    { id: 3, number: '63C' },
+    { id: 4, number: '79' },
+    { id: 5, number: '81D' },
+  ];
+  const locationDropdownList = eventType === 'FISHING' && event?.Location;
 
+  const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
   return (
     <>
       <div className="global-container">
-        {!showAdPopup && (
+        {!(showAdPopup || offersOpen) && (
           <Header
             menuToggleOpen={menuToggleOpen}
             setMenuToggleOpen={setMenuToggleOpen}
@@ -125,6 +139,7 @@ export const ObjectPage = () => {
             setShowAdd={setShowAdd}
           />
         )}
+
         <main>
           <div className="relative mb-[65px]">
             <div>
@@ -154,19 +169,21 @@ export const ObjectPage = () => {
           >
             {event?.name || ''}
           </p>
-          <p
-            style={{
-              marginBottom: px(10),
-              gap: px(5),
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="flex justify-center"
-          >
-            <span>{event?.EventContact?.country || ''}</span>
-            <span>/</span>
-            <span>{event?.address || ''}</span>
-          </p>
+          {event?.EventContact?.country && event?.address && (
+            <p
+              style={{
+                marginBottom: px(10),
+                gap: px(5),
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className="flex justify-center"
+            >
+              <span>{event?.EventContact?.country || ''}</span>
+              <span>/</span>
+              <span>{event?.address || ''}</span>
+            </p>
+          )}
           <div
             className="flex items-center justify-center font-normal text-[#39CA1C]"
             style={{
@@ -251,27 +268,28 @@ export const ObjectPage = () => {
                 title: 'Описание',
                 body: (
                   <div className="container">
-                    <p
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Описание
-                    </p>
-                    <p
-                      style={{
-                        marginBottom: px(27),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                    >
-                      Долго происходил заезд. Не так вкусно готовили в этот раз. При заселении были
-                      не достаточно любезны. Долго происходил заезд. Не так вкусно готовили в этот
-                      раз. При заселении были не достаточно любезны…д. Долго происходил заезд. Не
-                      так вкусно готовили в этот раз. При заселении были не достаточно любезны…д
-                    </p>
+                    {event?.description && (
+                      <p
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Описание
+                      </p>
+                    )}
+                    {event?.description && (
+                      <p
+                        style={{
+                          marginBottom: px(27),
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }}
+                      >
+                        {event?.description}
+                      </p>
+                    )}
                   </div>
                 ),
               },
@@ -297,7 +315,7 @@ export const ObjectPage = () => {
                           {images && (
                             <img
                               src={images[3]?.src}
-                              alt="Игра"
+                              alt="Рыбалка"
                               className="w-full"
                               style={{ height: px(110) }}
                             />
@@ -307,7 +325,7 @@ export const ObjectPage = () => {
                           className="text-center font-normal"
                           style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
                         >
-                          Игра
+                          Рыбалка
                         </p>
                       </div>
                       <div

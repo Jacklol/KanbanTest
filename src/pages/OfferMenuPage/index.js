@@ -96,9 +96,6 @@ export const OfferMenuPage = () => {
     11: [],
     12: [],
   });
-  useEffect(() => {
-    console.log('selectedOptionsObjectFilters:', selectedOptionsObjectFilters);
-  }, [selectedOptionsObjectFilters]);
   const [selectedObjectFiltersRest, setSelectedObjectFiltersRest] = useState({
     1: [],
     2: [''],
@@ -113,17 +110,11 @@ export const OfferMenuPage = () => {
     11: [''],
   });
   const [selectedAll, setSelectedAll] = useState(false);
-  useEffect(() => {
-    console.log('selectedObjectFiltersRest:', selectedObjectFiltersRest);
-  }, [selectedObjectFiltersRest]);
   const [selectedObjectFiltersService, setSelectedObjectFiltersService] = useState({
     1: [],
     2: [''],
     3: [''],
   });
-  useEffect(() => {
-    console.log('selectedObjectFiltersService:', selectedObjectFiltersService);
-  }, [selectedObjectFiltersService]);
   // барабаны
   const [dataPickerFilters, setDataPickerFilters] = useState({
     freeZone: '2',
@@ -219,8 +210,6 @@ export const OfferMenuPage = () => {
     }
   }, [locations]); // change
 
-  useEffect(() => {console.log(activeIndex);}, [activeIndex])
-
   /*   useEffect(() => {
     if (locations) dispatch(getGroup({ id: locations[activeIndex]?.id }));
   }, [activeIndex]); */
@@ -235,7 +224,8 @@ export const OfferMenuPage = () => {
       setSelectedItems(allId);
       setSelectedAll(true);
     }
-  };  const mapObjectType = data => ({
+  };
+  const mapObjectType = data => ({
     opened:
       modalType === 1 ? data.includes('opened') : modalType === 2 && data?.includes('openedObject'),
     closed:
@@ -243,9 +233,6 @@ export const OfferMenuPage = () => {
     spaType: modalType === 2 && data[8][0],
   });
   const [showFilters, setShowFilters] = useState(false);
-  useEffect(() => {
-    console.log('currentSector:', currentSector);
-  });
   const mapData = (data, locationRest) => {
     const key =
       modalType === 1
@@ -510,7 +497,7 @@ export const OfferMenuPage = () => {
           <Icon
             onClick={() => {
               // временно
-              if (locations && locations?.lenght !== 0) openAccess();  // chech condition
+              if (locations && locations?.lenght !== 0) openAccess(); // chech condition
             }}
             type={TypesIcon.ACCESS}
             viewBox="0 0 24.703 26.238"
@@ -926,7 +913,8 @@ export const OfferMenuPage = () => {
             selectedItems={selectedItems}
             handleNavigateBack={closeChoice}
             data={
-              locations && (hideIfInAGroup
+              locations &&
+              (hideIfInAGroup
                 ? locations[activeIndex]?.sections?.filter(item => !item?.sectionAllowanceGroupId)
                 : locations[activeIndex]?.sections)
             }

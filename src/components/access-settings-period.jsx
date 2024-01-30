@@ -2,43 +2,60 @@ import React, { useState } from 'react';
 
 import { period } from '../constants/Component/date-picker';
 import { px } from '../constants/Px';
+import { Picker } from '../new-architecture/shared';
+import { useUserProfile } from '../new-architecture/user-profile/hooks';
 // eslint-disable-next-line import/no-cycle
-import { DatePicker, Switch } from '.';
+import { Switch } from '.';
 
-export const AccessSettingsPeriod = ({ date, setDate, leaveToggle, setLeaveToggle }) => {
+export const AccessSettingsPeriod = ({ pause }) => {
   const [show, setShow] = useState(false);
 
-  const onChangeValue = value => {
-    setDate({
-      ...date,
-      period: value,
+  const {
+    data: { allowanceGroup },
+    setData: setUserProfile,
+  } = useUserProfile();
+
+  const setAllownaceGroup = payload => {
+    setUserProfile({
+      allowanceGroup: {
+        ...allowanceGroup,
+        ...payload,
+      },
     });
   };
 
+  const { prefDeparture, isPrefDeparture } = allowanceGroup || {};
+
   return (
     <div style={{ marginBottom: px(19) }}>
-      <p style={{ fontSize: px(32), lineHeight: px(32) }}>Льготный</p>
-      <p style={{ fontSize: px(32), lineHeight: px(32) }}>период на выезд</p>
+      <p style={{ fontSize: px(32), lineHeight: px(32) }}>
+        {pause ? 'Пауза между бронированием' : 'Льготный период на выезд'}
+      </p>
       <p
         style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
         className="font-normal"
       >
-        Установите допустимое время на сборы и выезд без применения штрафа за поздний выезд
+        {pause
+          ? 'Установите свободный час на уборку, обслуживание или другие работы, между бронированием'
+          : 'Установите допустимое время на сборы и выезд без применения штрафа за поздний выезд'}
       </p>
       <div className="flex items-center justify-between">
         <div>
           <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
-            Льготное время
+            {pause ? 'Делать паузу' : 'Льготное время'}
           </p>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            Выезжайте с комфортом
+            {pause ? 'Пропускать в календаре' : 'Выезжайте с комфортом'}
           </p>
         </div>
         <div>
-          <Switch toggle={leaveToggle} setToggle={setLeaveToggle} />
+          <Switch // TODO
+            toggle={isPrefDeparture}
+            setToggle={isPrefDeparture => setAllownaceGroup({ isPrefDeparture })}
+          />
         </div>
       </div>
-      {leaveToggle && (
+      {isPrefDeparture && (
         <div
           style={{
             gap: px(14),
@@ -53,7 +70,7 @@ export const AccessSettingsPeriod = ({ date, setDate, leaveToggle, setLeaveToggl
               }}
               className="font-normal opacity-50"
             >
-              Период на сборы (выезд)
+              {pause ? 'Период между бронированием' : 'Период на сборы (выезд)'}
             </p>
 
             <div
@@ -82,7 +99,7 @@ export const AccessSettingsPeriod = ({ date, setDate, leaveToggle, setLeaveToggl
                   onClick={() => setShow(true)}
                   aria-hidden
                 >
-                  {date?.period.period}
+                  {prefDeparture || '1 час'}
                 </p>
                 <hr
                   className="text-black opacity-30"
@@ -93,15 +110,19 @@ export const AccessSettingsPeriod = ({ date, setDate, leaveToggle, setLeaveToggl
               </div>
             </div>
           </div>
-          <DatePicker
+          <Picker // TODO
             singleItem
             title="Период. Время"
             show={show}
-            setShow={setShow}
-            data={period}
-            setPickerValue={onChangeValue}
-            pickerValue={date.period}
-            buttonTitle="Применить"
+            onClose={() => setShow(false)}
+            data={{
+              prefDeparture: period.period,
+            }}
+            onChange={({ prefDeparture }) => setAllownaceGroup({ prefDeparture })}
+            value={{
+              prefDeparture,
+            }}
+            button
             isLine
           />
         </div>

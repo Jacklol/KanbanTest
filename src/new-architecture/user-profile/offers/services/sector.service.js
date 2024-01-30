@@ -7,8 +7,8 @@ import { urlToBlob } from '../../../utils/blob';
 // import { toFormData } from '../../../utils';
 import { mapFieldsToPayload } from '../helpers/sector.helpers';
 
-export const sectorRequest = async (fields, locationId, sectorId) => {
-  const formData = toFormData(await mapFieldsToPayload(fields, locationId));
+export const sectorRequest = async (fields, location, sectorId) => {
+  const formData = toFormData(await mapFieldsToPayload(fields, location));
 
   const { schemas, photos } = fields;
 
@@ -22,18 +22,19 @@ export const sectorRequest = async (fields, locationId, sectorId) => {
   return sectorId ? sectionUpdate(sectorId, formData) : sectionPost(formData);
 };
 
-export const propagateSector = async (sector, locationId, startingNumber, endingNumber) => {
+export const propagateSector = async (sector, location, startingNumber, endingNumber) => {
+  console.log(sector);
   const payload = {
     ...sector,
-    locationId,
-    startingNumber,
-    endingNumber,
+    locationId: location?.id,
+    startingNumber: Number(startingNumber),
+    endingNumber: Number(endingNumber),
   };
 
   return request({
     url: 'section/copy',
     headers: {
-      'Content-Type': 'application/json;',
+      'Content-Type': 'application/json',
     },
     method: 'POST',
     data: payload,

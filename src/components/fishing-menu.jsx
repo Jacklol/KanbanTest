@@ -55,9 +55,6 @@ export const FishingMenu = ({
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
   }, []);
-  useEffect(() => {
-    console.log('ALL SECTORS:', sectors);
-  }, [sectors]);
   return (
     <div className=" relative h-full w-full">
       <div

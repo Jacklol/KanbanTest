@@ -82,6 +82,7 @@ import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
 import { ReactComponent as house } from './icons/house.svg';
 import { ReactComponent as houseAvatar } from './icons/house_avatar.svg';
 import { ReactComponent as Human } from './icons/human.svg';
+import { ReactComponent as ice } from './icons/ice.svg';
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
 import { ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg';
@@ -102,6 +103,7 @@ import { ReactComponent as minusForButton } from './icons/minus-for-button.svg';
 import { ReactComponent as mir } from './icons/mir.svg';
 import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
+import { ReactComponent as moveanothergroup } from './icons/move-to-another-group.svg';
 import { ReactComponent as night } from './icons/night.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
@@ -158,6 +160,7 @@ import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
+import { ReactComponent as boatAvatar } from './icons/boat-avatar.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -324,6 +327,9 @@ const sprite = {
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
+  [TypesIcon.ICEAVATAR]: ice,
+  [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
+  [TypesIcon.BOATAVATAR]: boatAvatar,
 };
 
 export const Icon = props => {
@@ -366,3 +372,5 @@ export const Icon = props => {
     />
   );
 };
+
+export default Icon;
