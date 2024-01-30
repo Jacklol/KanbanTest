@@ -102,7 +102,12 @@ export const SearchMenuFilterBlock = ({
                 onClick={() => setSelectedOption(option?.value)}
               >
                 <div className="search-menu-filter-block-game-content">
-                  <div className="search-menu-filter-block-game-svg">
+                  <div
+                    className="search-menu-filter-block-game-svg"
+                    style={{
+                      color: '#000000',
+                    }}
+                  >
                     <Icon
                       type={TypesIcon.GAMES}
                       width={px(24.128)}

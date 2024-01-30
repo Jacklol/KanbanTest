@@ -3,9 +3,19 @@
     align-items: center;
     cursor: pointer;
     user-select: none;
+    &.green {
+        & .checkbox {
+            &-input:checked + &-custom:after,
+            &-input:checked + &-select-card:after {
+                background-color: #39ca1c;
+            }
+        }
+    }
 }
-
-
+.green .checkbox-input:checked + .checkbox-custom:after,
+.checkbox-input:checked + .checkbox-select-card:after {
+    background-color: #39ca1c;
+}
 
 .checkbox {
     &-input {
@@ -18,16 +28,13 @@
         border: px(1) solid #3f3f3f;
         background-color: white;
         border-radius: 50%;
- 
-        position: relative;
 
+        position: relative;
     }
     &-margin {
         margin-right: px(10);
-   
-
     }
-    &-select-card{
+    &-select-card {
         min-width: px(31);
         min-height: px(31);
         border: px(1) solid #3f3f3f;
@@ -36,7 +43,8 @@
         position: relative;
         margin-right: 0;
     }
-    &-input:checked + &-custom:after, &-input:checked + &-select-card:after  {
+    &-input:checked + &-custom:after,
+    &-input:checked + &-select-card:after {
         content: "";
         position: absolute;
         top: 50%;
@@ -52,28 +60,27 @@
             font-size: px(15);
             line-height: px(20);
             color: #000;
-            cursor: pointer;        
+            cursor: pointer;
         }
         &-checked {
             font-size: px(15);
             line-height: px(20);
             font-weight: 400;
-            color: #0A84FE;           
-       
-        }    
+            color: #0a84fe;
+        }
         &-link {
             font-size: px(15);
             line-height: px(20);
             color: #000;
-            cursor: pointer; 
-            text-decoration: underline;           
+            cursor: pointer;
+            text-decoration: underline;
         }
         &-underline {
             font-size: px(15);
             line-height: px(20);
-            color: #0a84fe;  
-            cursor: pointer; 
-            text-decoration: underline;           
+            color: #0a84fe;
+            cursor: pointer;
+            text-decoration: underline;
         }
     }
 }

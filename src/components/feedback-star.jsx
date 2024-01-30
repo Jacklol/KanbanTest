@@ -1,7 +1,8 @@
 import React from 'react';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
+
 import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
 export const FeedbackStar = ({
   estimate,
@@ -14,16 +15,16 @@ export const FeedbackStar = ({
   objectFeedback,
   feedbackEstimate,
 }) => {
-  const feedbackRound = (categoryName) => {
+  const feedbackRound = categoryName => {
     let sum = 0;
-    feedbackEstimate?.map((item) => {
+    feedbackEstimate?.map(item => {
       sum += item[categoryName];
     });
     return Math.round(sum / feedbackEstimate?.length);
   };
 
   const appEstimate = () => {
-    if (starId === selectedStar) setSelectedStar((selectedStar) => selectedStar - 1);
+    if (starId === selectedStar) setSelectedStar(selectedStar => selectedStar - 1);
     else setSelectedStar(starId);
   };
 
@@ -39,8 +40,8 @@ export const FeedbackStar = ({
       ? 'FEEDBACKSTARFILL'
       : 'FEEDBACKSTARBORDER'
     : starId <= selectedStar
-    ? 'FEEDBACKSTARFILL'
-    : 'FEEDBACKSTARBORDER';
+      ? 'FEEDBACKSTARFILL'
+      : 'FEEDBACKSTARBORDER';
 
   const objectFeedbackBgStar =
     objectFeedback &&
@@ -52,7 +53,7 @@ export const FeedbackStar = ({
         type={TypesIcon[objectFeedback ? objectFeedbackBgStar : starBg]}
         width={px(31)}
         height={px(31)}
-        viewBox={'0 0 31 31'}
+        viewBox="0 0 31 31"
       />
     </div>
   );

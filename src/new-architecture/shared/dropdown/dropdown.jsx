@@ -4,7 +4,7 @@ import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { Icon } from '../icon';
 
-export const Dropdown = ({ items, value, onChange }) => {
+export const Dropdown = ({ items, value, light, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState(items?.find(i => i?.value === value));
 
@@ -21,7 +21,9 @@ export const Dropdown = ({ items, value, onChange }) => {
       }}
     >
       <div
-        className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
+        className={`${
+          light ? 'border-[#ffffff80]' : 'border-black'
+        } flex flex-row items-center justify-between border-[1px] border-solid border-opacity-30`}
         onClick={() => setIsOpen(!isOpen)}
         aria-hidden
         style={{
@@ -31,7 +33,8 @@ export const Dropdown = ({ items, value, onChange }) => {
         }}
       >
         <p
-          className="font-normal"
+          // eslint-disable-next-line sonarjs/no-duplicate-string
+          className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
           style={{
             fontSize: px(20),
             lineHeight: px(26),
@@ -40,7 +43,9 @@ export const Dropdown = ({ items, value, onChange }) => {
           {selected?.label}
         </p>
         {!isOpen && (
-          <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+          <div className={`${light ? 'text-[#ffffff80]' : 'text-black text-opacity-50'}`}>
+            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
+          </div>
         )}
       </div>
 
@@ -51,7 +56,9 @@ export const Dropdown = ({ items, value, onChange }) => {
             <div
               key={item?.label}
               aria-hidden
-              className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
+              className={`${
+                light ? 'border-[#ffffff80]' : 'border-black'
+              } flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-opacity-30`}
               onClick={() => setSelected(item)}
               style={{
                 height: px(70),
@@ -64,7 +71,7 @@ export const Dropdown = ({ items, value, onChange }) => {
                   fontSize: px(20),
                   lineHeight: px(26),
                 }}
-                className="font-normal"
+                className={`font-normal ${light ? 'text-[#ffffff80]' : 'text-black'}`}
               >
                 {item?.label}
               </p>

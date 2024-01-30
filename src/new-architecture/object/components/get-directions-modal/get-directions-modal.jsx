@@ -1,0 +1,65 @@
+import React from 'react';
+
+import { Modal } from '../../../shared';
+import { px } from '../../../utils';
+
+export const GetDirectionsModal = ({ show, onClose, title, directions }) => (
+  <Modal show={show} onClose={onClose} title={title}>
+    <div className="container">
+      <p
+        className="text-center font-normal"
+        style={{
+          marginBottom: px(40),
+          paddingLeft: px(2),
+          paddingRight: px(1),
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+      >
+        Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+      </p>
+      <div className="flex justify-center" style={{ marginBottom: px(5), gap: px(13) }}>
+        {directions.map(item => (
+          <div key={item.id} style={{ width: px(58), height: px(58) }}>
+            <img src={item.imageSrc} alt="apple-maps" className="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+      <div className="flex justify-center">
+        {directions.map(item => (
+          <p
+            key={item.id}
+            className="text-center font-normal"
+            style={{
+              marginRight:
+                item.label === 'Apple Maps'
+                  ? px(4)
+                  : item.label === 'Яндекс Навигатор'
+                    ? px(2)
+                    : item.label === 'Яндекс Карты'
+                      ? px(14)
+                      : item.label === 'Google Maps'
+                        ? px(0)
+                        : '',
+              width:
+                item.label === 'Apple Maps'
+                  ? px(55)
+                  : item.label === 'Яндекс Навигатор'
+                    ? px(76)
+                    : item.label === 'Яндекс Карты'
+                      ? px(61)
+                      : item.label === 'Google Maps'
+                        ? px(55)
+                        : '',
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            {item.label}
+          </p>
+        ))}
+      </div>
+    </div>
+  </Modal>
+);
+export default GetDirectionsModal;

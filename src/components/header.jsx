@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -52,6 +52,19 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [profile?.id]);
 
+  const onMessage = useCallback(event => {
+    try {
+      const data = JSON.parse(event.data);
+      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
+    } catch (error) {
+      console.error('Error parsing event data:', error);
+    }
+  }, []);
+
+  const onError = useCallback(error => {
+    console.error('EventSource error:', error);
+  }, []);
+
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
       dispatch(getEvent({ id: activeId }));
@@ -64,21 +77,16 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
         withCredentials: true,
       });
 
-      const onMessage = event => {
-        const data = JSON.parse(event.data);
-        setUnreadNotificationsCount(unreadNotificationsCount => {
-          const nextCount = (unreadNotificationsCount ?? 0) + data.unreadCount;
-          return nextCount || null;
-        });
-      };
       eventSource.addEventListener('message', onMessage);
+      eventSource.addEventListener('error', onError);
 
       return () => {
         eventSource.close();
         eventSource.removeEventListener('message', onMessage);
+        eventSource.removeEventListener('error', onError);
       };
     }
-  }, []);
+  }, [profile, onMessage, onError]);
 
   return (
     <header className="header">
@@ -155,15 +163,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link notifications" to="/notifications">
-                <span
-                  style={{
-                    width: unreadNotificationsCount < 10 ? px(23) : px(31),
-                    right: unreadNotificationsCount < 10 ? px(-4) : px(-12.5),
-                    display: unreadNotificationsCount ? 'flex' : 'none',
-                  }}
-                >
-                  {unreadNotificationsCount || 0}
-                </span>
+                {unreadNotificationsCount >= 10 ? (
+                  <span className="">{unreadNotificationsCount}</span>
+                ) : unreadNotificationsCount > 0 ? (
+                  <span className="circle flex items-center justify-center">
+                    {unreadNotificationsCount}
+                  </span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}

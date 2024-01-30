@@ -82,6 +82,7 @@ import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
 import { ReactComponent as house } from './icons/house.svg';
 import { ReactComponent as houseAvatar } from './icons/house_avatar.svg';
 import { ReactComponent as Human } from './icons/human.svg';
+import { ReactComponent as ice } from './icons/ice.svg';
 import { ReactComponent as info } from './icons/info.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
 import { ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg';
@@ -325,6 +326,7 @@ const sprite = {
   [TypesIcon.BATHHOUSEAVATAR]: bathhouseAvatar,
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
+  [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
 };
 
@@ -368,3 +370,5 @@ export const Icon = props => {
     />
   );
 };
+
+export default Icon;
