@@ -12,7 +12,7 @@ import {
   HeaderColorBack,
 } from '../../components';
 import { titles } from '../../constants/Component/cards-types';
-import { formatDateForCardGet } from '../../constants/Function';
+import { addYearsToDate, formatDateForCardGet } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { cardSelector } from '../../selectors/card';
 
@@ -72,23 +72,34 @@ export const DeleteCardPage = () => {
     },
   ];
 
+  useEffect(() => {
+    if (document.documentElement.classList.contains('lock')) {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => {
+      if (document.documentElement.classList.contains('lock')) {
+        document.documentElement.classList.add('lock');
+      }
+    };
+  }, []);
+
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => handleNavigate(-1)} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
-          <AddLoyalCard
-            cardId={card?.id}
-            cardDiscount={`${card?.cardDiscount}%`}
-            name={card?.name}
-            validity={formatDateForCardGet(card?.endMonth, card?.endDay)}
-          />
           <div
             style={{
               paddingLeft: px(15),
               paddingRight: px(15),
             }}
           >
+            <AddLoyalCard
+              cardId={card?.id}
+              cardDiscount={`${card?.cardDiscount}%`}
+              name={card?.name}
+              validity={addYearsToDate(card?.activeDate)}
+            />
             <CardInformation key={card?.id} data={drumData} color="#0A84FE" />
             {['agreement', 'comment'].map(item => (
               <FooterDropdown
