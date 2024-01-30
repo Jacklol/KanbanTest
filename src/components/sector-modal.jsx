@@ -120,6 +120,7 @@ export const SectorModal = ({
               <div
                 style={{
                   marginRight: px(15),
+                  marginBottom: px(80),
                 }}
                 className="w-full"
               >

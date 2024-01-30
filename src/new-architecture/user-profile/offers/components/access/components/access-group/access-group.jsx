@@ -42,7 +42,9 @@ export const AccessGroup = ({ data, sectors, type }) => {
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
         {sectors?.map(item => (
           <Sector
-            onClick={() => setSelectedSector(item.id)}
+            onClick={() => {
+              setSelectedSector(item.id);
+            }}
             key={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}
