@@ -8,7 +8,7 @@ import { AccessSettings } from '../access-settings';
 
 export const AccessGroup = ({ data, sectors, type }) => {
   const {
-    data: { allowanceGroup },
+    data: { allowanceGroup, selectedSector },
     setData: setUserProfile,
     updateFunction: updateUserProfile,
   } = useUserProfile();
@@ -20,6 +20,11 @@ export const AccessGroup = ({ data, sectors, type }) => {
         ...fields,
       },
     });
+
+  const setSelectedSector = item =>
+    item === selectedSector
+      ? setUserProfile({ selectedSector: undefined })
+      : setUserProfile({ selectedSector: item });
 
   const [hide, setHide] = useState(false);
 
@@ -37,11 +42,13 @@ export const AccessGroup = ({ data, sectors, type }) => {
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
         {sectors?.map(item => (
           <Sector
+            onClick={() => setSelectedSector(item.id)}
             key={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}
             type={item}
             price={item?.price}
+            active={selectedSector === item?.id}
           />
         ))}
       </div>

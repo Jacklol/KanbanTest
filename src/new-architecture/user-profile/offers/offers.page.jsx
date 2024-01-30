@@ -6,15 +6,14 @@ import { useNavigate } from 'react-router-dom';
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
 import { Icon, Modal, RoundedButton } from '../../shared';
 import { px } from '../../utils';
-import { Access, AddLocation, FishingMenu } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
   const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
-  const [showChoiceModal, setShowChoiceModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
 
   return (
     <>
@@ -181,10 +180,9 @@ export const OffersPage = () => {
           bgShadow
           className="absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
-          onClick={() => navigate('/selection')}
+          onClick={() => setShowPriceMenuModal(true)}
         >
           <Icon
-            onClick={() => {}}
             type={TypesIcon.PRICE}
             viewBox="0 0 23.355 26.228"
             width={px(23.355)}
@@ -209,6 +207,10 @@ export const OffersPage = () => {
 
       <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
         <Access />
+      </Modal>
+
+      <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+        <Price />
       </Modal>
     </>
   );

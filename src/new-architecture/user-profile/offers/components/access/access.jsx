@@ -1,20 +1,25 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import React, { useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { sectionUpdate } from '../../../../../actions/section/thunks/section-update';
 // TODO: move to new arch (everything) and alias
 import { Checkbox } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Dropdown, Icon } from '../../../../shared';
+import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from './components';
 import { AccessGroup } from './components/access-group';
 
 export const Access = () => {
+  const dispatch = useDispatch();
   const [type, setType] = useState();
   const [showGroupModal, setShowGroupModal] = useState(false);
+  const [showGroupPicker, setShowGroupPicker] = useState(false);
+  const [groups, setGroups] = useState([]);
   const {
-    data: { locations, selectedLocationId },
+    data: { locations, selectedLocationId, selectedSector },
     setData: setUserProfile,
   } = useUserProfile();
 
@@ -22,6 +27,17 @@ export const Access = () => {
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId],
   );
+
+  const setSelectedSector = item =>
+    setUserProfile({
+      selectedSector: item,
+    });
+
+  const handleMoveSector = (sectionId, data) => {
+    dispatch(sectionUpdate(sectionId, data));
+  };
+
+  console.log('locations', selectedSector);
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -363,6 +379,61 @@ export const Access = () => {
       {showGroupModal && (
         <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} noDraggable />
       )}
+
+      {selectedSector && (
+        <div className="bottom_overlay-buttons">
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex"
+          >
+            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
+              <Icon
+                type={TypesIcon.MOVETOANOTHERGROUP}
+                viewBox="0 0 26.215 30.616"
+                width={px(26.215)}
+                height={px(30.616)}
+              />
+            </RoundedButton>
+            {/* TODO */}
+            <RoundedButton bgShadow onClick={() => {}}>
+              <Icon
+                type={TypesIcon.SMALLBASKET}
+                viewBox="0 0 20.5 25.231"
+                width={px(20.5)}
+                height={px(25.231)}
+              />
+            </RoundedButton>
+          </div>
+        </div>
+      )}
+
+      <Picker
+        singleItem
+        title="Группа"
+        show={showGroupPicker}
+        onClick={() => {
+          console.log('groups', groups); // TODO
+          const formData = new FormData();
+          formData.append('groupId', '1');
+          handleMoveSector(selectedSector, formData);
+        }}
+        onClose={() => setShowGroupPicker(false)}
+        data={{
+          groups: locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            ?.allowanceSectionGroups.map(item => item.groupNumber)
+            .slice()
+            .sort(),
+        }}
+        onChange={({ groups }) => setGroups(groups)}
+        value={{
+          groups,
+        }}
+        button
+        isLine
+      />
     </div>
   );
 };

@@ -1,14 +1,16 @@
+/* eslint-disable no-unused-expressions */
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
+import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
 import { SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Icon, Modal, RoundedButton } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 
-export const GroupModal = ({ options, onChange, onClose, ...props }) => {
+export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const dispatch = useDispatch();
   /* const [selectedOption, setSelectedOption] = useState(options[0]);
 
@@ -65,9 +67,13 @@ export const GroupModal = ({ options, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
-            await dispatch(
-              createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
-            );
+            price
+              ? await dispatch(
+                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                )
+              : await dispatch(
+                  createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                );
             await updateUserProfile();
           }}
         />
