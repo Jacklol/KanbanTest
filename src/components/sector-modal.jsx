@@ -3,11 +3,11 @@ import React, { useMemo } from 'react';
 import { px } from '../constants/Px';
 import { Button, Dropdown } from '../new-architecture/shared';
 import { useUserProfile } from '../new-architecture/user-profile/hooks';
+import { Sector } from '../new-architecture/user-profile/offers/components/fishing-menu/components';
+import { mapSectorToFields } from '../new-architecture/user-profile/offers/helpers/sector.helpers';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
-import { Sector } from '../new-architecture/user-profile/offers/components/fishing-menu/components';
-import { mapSectorToFields } from '../new-architecture/user-profile/offers/helpers/sector.helpers';
 
 export const SectorModal = ({
   data,
@@ -119,7 +119,7 @@ export const SectorModal = ({
             {buttonTitle && (
               <div
                 style={{
-                  marginRight: px(15),
+                  marginRight: px(0),
                   marginBottom: px(80),
                 }}
                 className="w-full"
