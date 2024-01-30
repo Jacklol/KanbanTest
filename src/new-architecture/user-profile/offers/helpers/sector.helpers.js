@@ -1,15 +1,11 @@
-import { urlToBlob } from '../../../utils/blob';
 import { INITIAL_STATE } from '../../constants';
 
-export const arrayToObject = arr => {
-  console.log('arr', arr);
-
-  return arr === undefined || arr?.length === 0
+export const arrayToObject = arr =>
+  arr === undefined || arr?.length === 0
     ? undefined
     : Array?.isArray(arr)
-      ? Object.assign(arr.map(k => ({ [k]: true })))
+      ? Object.assign(...arr.map(k => ({ [k]: true })))
       : { [arr]: true };
-};
 
 export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'number');
 
@@ -107,8 +103,6 @@ export const mapFieldsToPayload = async (fields, locationId) => {
       ...arrayToObject(objectType),
       number: capacityNumber,
     },
-    images: await Promise.all(photos?.map(({ src }) => urlToBlob(src))),
-    schemas: await Promise.all(schemas?.map(({ src }) => urlToBlob(src))),
   };
 };
 

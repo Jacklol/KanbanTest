@@ -1,4 +1,3 @@
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -62,8 +61,8 @@ export const UserProfile = () => {
 
   useEffect(() => {
     show || showSearch
-      ? disableBodyScroll(document.querySelector('body'))
-      : enableBodyScroll(document.querySelector('body'));
+      ? document.documentElement.classList.add('lock')
+      : document.documentElement.classList.remove('lock');
   }, [show, showSearch]);
 
   const zeroId = addLeadingZeros(profile?.id);

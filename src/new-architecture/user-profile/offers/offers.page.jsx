@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Icon, Modal, RoundedButton } from '../../shared';
+import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useUserProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';

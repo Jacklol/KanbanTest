@@ -111,8 +111,6 @@ export const ProfilePage = () => {
           {PROFILE.map((item, index) => (
             <div
               style={{
-                fontSize: px(20),
-                lineHeight: px(26),
                 height: px(60),
                 padding: `${px(17)} ${px(18)}`,
                 borderRadius: px(0),
@@ -133,7 +131,7 @@ export const ProfilePage = () => {
             >
               {item.iconName && (
                 <div
-                  className="absolute"
+                  className="absolute flex items-center justify-start"
                   style={{
                     top: px(-8),
                     left: px(-0.5),
@@ -148,7 +146,22 @@ export const ProfilePage = () => {
                 </div>
               )}
 
-              {item.name}
+              <div
+                className="line-clamp-1"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  display: '-webkit-box',
+                  WebkitBoxOrient: 'vertical',
+                  wordWrap: 'break-word',
+                  WebkitLineClamp: 1,
+                }}
+              >
+                {item.name}
+              </div>
             </div>
           ))}
           <div

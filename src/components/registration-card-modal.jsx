@@ -1,4 +1,3 @@
-
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -7,8 +6,7 @@ import {
 } from '@assets/images/slider/1.png';
 import Slider from './slider';
 import Banner from './banner';
-import { px } from '../constants/Px/index'
-
+import { px } from '../constants/Px/index';
 
 export const RegistrationCardModal = () => {
   const data = [
@@ -20,139 +18,147 @@ export const RegistrationCardModal = () => {
   ];
 
   return (
-    <div className='search ' style={{
-      paddingLeft:px(0),
-      paddingRight: px(0),
-      marginRight:px(-3),
-    }}>
-      <div  className='search-container-overflow ' >
-        <div className='flex flex-column outline-white' style={{
-          paddingBottom:px(20),
-        }}>
-          <p
-            className='font-light'
-            style={{
-              paddingTop: px(22),
-              paddingBottom: px(12),
-              fontSize: px(20),
-              lineHeight: px(26),
-              marginLeft:px(50)
-            }}
-          >
-            Регистрационная карта
-          </p>
-          <div  >
-            <Slider
-              images={[
-                { type: 'image', src: sliderImage1 },
-                { type: 'image', src: sliderImage2 },
-                { type: 'image', src: sliderImage3 },
-                { type: 'image', src: sliderImage4 },
-              ]}
-              sliderInRegistrationCard
-            />
-          </div>
-<div className='flex flex-column  ' style={{
-  paddingLeft:px(15),
-  paddingRight:px(15)
-}}>
-  <p
-    className='font-light'
-    style={{
-      fontSize: px(32),
-      lineHeight: px(43),
-      paddingLeft:px(51)
-    }}
-  >
-    Лариса Игра
-  </p>
-  <p
-    className='font-normal'
-    style={{
-      paddingBottom: px(20),
-      fontSize: px(20),
-      lineHeight: px(26),
-      paddingLeft:px(92)
-    }}
-  >
-    ID: 12643784
-  </p>
-
-
-      <p
-        className='font-light'
+    <div
+      className="search"
+      style={{
+        paddingLeft: px(0),
+        paddingRight: px(0),
+        marginRight: px(-3),
+      }}
+    >
+      <div
+        className="flex-column flex outline-white"
         style={{
-          paddingBottom: px(25),
-          fontSize: px(32),
-          lineHeight: px(43),
+          paddingBottom: px(20),
         }}
       >
-        Гарантии
-      </p>
-
-      {data.map((item) => (
-        <div
-          className=' flex flex-column'
+        <p
+          className="font-light"
           style={{
-            paddingBottom: item.id == [data.length] ? px(20) : px(24),
+            paddingTop: px(22),
+            paddingBottom: px(12),
+            fontSize: px(20),
+            lineHeight: px(26),
+            marginLeft: px(50),
+          }}
+        >
+          Регистрационная карта
+        </p>
+        <div>
+          <Slider
+            images={[
+              { type: 'image', src: sliderImage1 },
+              { type: 'image', src: sliderImage2 },
+              { type: 'image', src: sliderImage3 },
+              { type: 'image', src: sliderImage4 },
+            ]}
+            sliderInRegistrationCard
+          />
+        </div>
+        <div
+          className="flex-column flex  "
+          style={{
+            paddingLeft: px(15),
+            paddingRight: px(15),
           }}
         >
           <p
-            className='font-normal'
+            className="font-light"
             style={{
-              fontSize: px(20),
-              lineHeight: px(26),
+              fontSize: px(32),
+              lineHeight: px(43),
+              paddingLeft: px(51),
             }}
           >
-            {item.title}
+            Лариса Игра
+          </p>
+          <p
+            className="font-normal"
+            style={{
+              paddingBottom: px(20),
+              fontSize: px(20),
+              lineHeight: px(26),
+              paddingLeft: px(92),
+            }}
+          >
+            ID: 12643784
           </p>
 
-          {item.id == 1 ? (
-            item.info.map((element) => (
+          <p
+            className="font-light"
+            style={{
+              paddingBottom: px(25),
+              fontSize: px(32),
+              lineHeight: px(43),
+            }}
+          >
+            Гарантии
+          </p>
+
+          {data.map(item => (
+            <div
+              className=" flex-column flex"
+              style={{
+                paddingBottom: item.id == [data.length] ? px(20) : px(24),
+              }}
+            >
               <p
-                className='text-[#0a84fe] font-normal'
+                className="font-normal"
                 style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
+                  fontSize: px(20),
+                  lineHeight: px(26),
                 }}
               >
-                {element}
+                {item.title}
               </p>
-            ))
-          ) : item.id==5? <div className='flex flex-row' style={{
-            gap:px(40)
-          }}>{item.info.map((element) => (
 
-            <p
-              className='text-[#0a84fe] font-normal'
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              {element}
-            </p>
-          ))}</div>: (
-            <p
-              className='text-[#0a84fe] font-normal'
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              {item.info}
-            </p>
-          )}
+              {item.id == 1 ? (
+                item.info.map(element => (
+                  <p
+                    className="font-normal text-[#0a84fe]"
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                    }}
+                  >
+                    {element}
+                  </p>
+                ))
+              ) : item.id == 5 ? (
+                <div
+                  className="flex flex-row"
+                  style={{
+                    gap: px(40),
+                  }}
+                >
+                  {item.info.map(element => (
+                    <p
+                      className="font-normal text-[#0a84fe]"
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                    >
+                      {element}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p
+                  className="font-normal text-[#0a84fe]"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  {item.info}
+                </p>
+              )}
+            </div>
+          ))}
         </div>
-      ))}
-
-</div>
-           <Banner />
-
-        </div>
-
-    </div></div>
-
-
+        <Banner />
+      </div>
+    </div>
   );
 };
