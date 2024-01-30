@@ -20,6 +20,7 @@ import { cardRevertTypes, titles } from '../../constants/Component/cards-types';
 import { periodData } from '../../constants/Component/date-picker';
 import {
   addLeadingZeros,
+  addYearsToDate,
   createObjectDram,
   formatDateForCardGet,
   formatMonth,
@@ -148,7 +149,7 @@ export const PresentCardPage = () => {
         cardId={card?.id}
         cardDiscount={`${card?.cardDiscount}%`}
         name={card?.name}
-        validity={formatDateForCardGet(card?.endMonth, card?.endDay)}
+        validity={addYearsToDate(card?.activeDate)}
       />
       <div
         style={{
