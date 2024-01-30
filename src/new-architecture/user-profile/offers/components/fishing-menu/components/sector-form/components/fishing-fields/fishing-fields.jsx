@@ -1,15 +1,16 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
 import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
-import { px } from '../../../../../../../../utils';
+import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useUserProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
+import { useDidMountEffect } from '../../../../../../../../hooks';
 
 export const FishingFields = () => {
   const {
@@ -47,7 +48,14 @@ export const FishingFields = () => {
     schemas,
   } = sectorFields || {};
 
-  console.log(photos);
+  useLayoutEffect(() => {
+    if (place?.includes?.('free')) {
+      if (place?.length > 2)
+        setSectorFields({
+          place: ['free', place?.filter(p => p !== 'free')?.[1]],
+        });
+    } else if (place?.length > 1) setSectorFields({ place: [place[1]] });
+  }, [place]);
 
   return (
     <>
@@ -63,8 +71,8 @@ export const FishingFields = () => {
       >
         <CheckboxFieldGroup
           multiple
-          freeZone
-          title="Место"
+          redIfZero
+          title="Берег"
           items={[
             {
               label: 'FREE ZONE',
@@ -273,7 +281,9 @@ export const FishingFields = () => {
               bottom: 20,
             }}
             value={objectDescription}
-            setValue={(_, objectDescription) => setSectorFields({ objectDescription })}
+            setValue={(_, objectDescription) =>
+              setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
+            }
           />
           <div className="flex flex-row items-center justify-between">
             <Button

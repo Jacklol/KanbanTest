@@ -1,8 +1,18 @@
+/* eslint-disable no-param-reassign */
 import React from 'react';
 
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Icon } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
+import { INITIAL_STATE } from '../../../../../constants';
+
+const orderObject = unordered =>
+  Object.keys(unordered)
+    .sort()
+    .reduce((obj, key) => {
+      obj[key] = unordered[key];
+      return obj;
+    }, {});
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({ sector, active, onClick }) => (
@@ -11,9 +21,20 @@ export const Sector = ({ sector, active, onClick }) => (
       width: px(90),
       height: px(90),
       borderRadius: px(15),
-      border: active && `${px(1)} solid #0A84FE`,
+      border: active ? `${px(1)} solid #0A84FE` : `${px(1)} solid black`,
     }}
-    className={`relative ${active ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
+    className={`relative ${
+      active ||
+      JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
+        '"',
+        '',
+      ) ===
+        JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
+          v === undefined ? [] : v,
+        ).replaceAll('"', '')
+        ? 'bg-[#FFFFFF]'
+        : 'bg-[#212B35]'
+    }`}
     onClick={onClick}
     onKeyDown={onClick}
   >
@@ -90,7 +111,17 @@ export const Sector = ({ sector, active, onClick }) => (
         }}
         className="flex items-center justify-center"
       >
-        <Icon type={TypesIcon.FREEZONEAVATAR} viewBox="0 0 36 35" width={px(36)} height={px(35)} />
+        <Icon type={TypesIcon.FREEZONEAVATAR} viewBox="0 0 38 47" width={px(36)} height={px(45)} />
+      </div>
+    ) : sector?.services?.includes?.('boatService') ? (
+      <div
+        style={{
+          paddingTop: px(8),
+          paddingBottom: px(4),
+        }}
+        className="flex items-center justify-center"
+      >
+        <Icon type={TypesIcon.BOATAVATAR} viewBox="0 0 53 43" width={px(52)} height={px(42)} />
       </div>
     ) : (
       <>
@@ -103,7 +134,14 @@ export const Sector = ({ sector, active, onClick }) => (
           className="flex justify-between "
         >
           <div className="flex items-end">
-            {sector?.watersideObject?.includes?.('littleHouse') ? (
+            {sector?.watersideObject?.includes?.('house') ||
+            sector?.watersideObject?.includes?.('ecoHouse') ||
+            sector?.watersideObject?.includes?.('trailer') ||
+            sector?.watersideObject?.includes?.('cottage') ||
+            sector?.watersideObject?.includes?.('hotel') ||
+            sector?.watersideObject?.includes?.('safariTent') ||
+            sector?.watersideObject?.includes?.('littleHouse') ||
+            sector?.watersideObject?.includes?.('safari') ? (
               <Icon
                 type={TypesIcon.HOUSEAVATAR}
                 viewBox="0 0 27 30"
@@ -112,7 +150,7 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
-            ) : sector?.watersideObject?.includes?.('alcovObject') ? (
+            ) : sector?.watersideObject?.includes?.('alcove') ? (
               <Icon
                 type={TypesIcon.ALCOVEAVATAR}
                 viewBox="0 0 35 27"
@@ -130,7 +168,7 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
-            ) : (
+            ) : sector?.watersideObject?.includes?.('bath') ? (
               <Icon
                 type={TypesIcon.BATHHOUSEAVATAR}
                 viewBox="0 0 36 33"
@@ -139,6 +177,20 @@ export const Sector = ({ sector, active, onClick }) => (
                 fill={`${active ? '#000000' : '#FFFFFF'}`}
                 stroke={`${active ? '#000000' : '#FFFFFF'}`}
               />
+            ) : sector?.place?.includes?.('bridge') ||
+              sector?.place?.includes?.('wild') ||
+              sector?.place?.includes?.('english') ||
+              sector?.place?.includes?.('pontoon') ? (
+              <Icon
+                type={TypesIcon.SHORELANDSCAPEAVATAR}
+                viewBox="0 0 36 33"
+                width={px(36)}
+                height={px(33)}
+                fill={`${active ? '#000000' : '#FFFFFF'}`}
+                stroke={`${active ? '#000000' : '#FFFFFF'}`}
+              />
+            ) : (
+              <div />
             )}
           </div>
 
