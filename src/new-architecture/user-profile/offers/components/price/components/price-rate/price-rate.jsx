@@ -10,7 +10,7 @@ import { periodData } from '../../../../constants/picker-data';
 import { updatePrice } from '../../../../../../../actions/section-price';
 import { getHeader } from '../../../../../../../constants/Function';
 
-export const PriceRate = ({ checked: defaultChecked = false, onChange }) => {
+export const PriceRate = ({ priceInfo, checked: defaultChecked = false, onChange }) => {
   const [checked, setChecked] = useState();
   const [showStartPeriodPicker, setShowStartPeriodPicker] = useState(false);
   const [showEndPeriodPicker, setShowEndPeriodPicker] = useState(false);
@@ -96,11 +96,11 @@ export const PriceRate = ({ checked: defaultChecked = false, onChange }) => {
           }}
         >
           <TarifCard
-            price={priceGroup.cost || '0'}
+            price={priceInfo.cost || '0'}
             isSunActive
-            time={priceGroup.periodStart || '00:00'}
-            endTime={priceGroup.periodEnd || '00:00'}
-            typeTime={type}
+            time={priceInfo.periodStart || '00:00'}
+            endTime={priceInfo.periodEnd || '00:00'}
+            typeTime={priceInfo.type}
           />
         </div>
         <Checkbox

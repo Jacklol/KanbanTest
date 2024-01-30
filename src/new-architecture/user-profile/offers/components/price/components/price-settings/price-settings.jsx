@@ -40,48 +40,48 @@ export const PriceSettings = ({ type }) => {
     <div>
       {priceGroup && (
         <PriceRate
-          priceGroup={priceGroup[0]}
+          priceInfo={priceGroup.find(item => item.type === 'DAY')}
           type="День"
           checked={priceRate === 'DAY'}
           onChange={() => {
             setPriceRate('DAY');
-            setCurrentPriceGroup({ ...priceGroup[0] });
+            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'DAY') });
           }}
         />
       )}
 
       {priceGroup && (
         <PriceRate
-          priceGroup={priceGroup[2]}
+          priceInfo={priceGroup.find(item => item.type === 'TWHOUR')}
           type="Сутки"
           checked={priceRate === 'TWHOUR'}
           onChange={() => {
             setPriceRate('TWHOUR');
-            setCurrentPriceGroup({ ...priceGroup[2] });
+            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'TWHOUR') });
           }}
         />
       )}
 
       {priceGroup && (
         <PriceRate
-          priceGroup={priceGroup[1]}
+          priceInfo={priceGroup.find(item => item.type === 'NIGHT')}
           type="Ночь"
           checked={priceRate === 'NIGHT'}
           onChange={() => {
             setPriceRate('NIGHT');
-            setCurrentPriceGroup({ ...priceGroup[1] });
+            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'NIGHT') });
           }}
         />
       )}
 
       {priceGroup && (
         <PriceRate
-          priceGroup={priceGroup[3]}
+          priceInfo={priceGroup.find(item => item.type === 'HOUR')}
           type="Час"
           checked={priceRate === 'HOUR'}
           onChange={() => {
             setPriceRate('HOUR');
-            setCurrentPriceGroup({ ...priceGroup[3] });
+            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'HOUR') });
           }}
         />
       )}

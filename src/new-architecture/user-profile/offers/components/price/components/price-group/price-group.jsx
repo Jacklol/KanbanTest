@@ -15,10 +15,7 @@ export const PriceGroup = ({ data, sectors, type }) => {
 
   const setPriceGroup = fields =>
     setUserProfile({
-      priceGroup: {
-        ...priceGroup,
-        ...fields,
-      },
+      priceGroup: fields,
     });
 
   const setSelectedSector = item =>
