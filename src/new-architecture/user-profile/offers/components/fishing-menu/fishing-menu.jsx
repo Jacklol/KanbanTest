@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { sectorModal } from '../../../../../constants/Component/sector-modal';
 import { px } from '../../../../../constants/Px';
@@ -31,7 +31,7 @@ export const FishingMenu = () => {
   );
 
   return (
-    <div className=" relative h-full w-full">
+    <div className="relative h-full w-full overflow-y-scroll">
       <div
         className="flex-column absolute  top-0 flex items-center justify-center"
         style={{ width: '100%' }}

@@ -1,5 +1,5 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { addLeadingZeros } from '../../../constants/Function';
@@ -17,7 +17,6 @@ export const OffersPage = () => {
   const [showChoiceModal, setShowChoiceModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-
   const {
     data: { object },
   } = useUserProfile();
