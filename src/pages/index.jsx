@@ -16,6 +16,7 @@ import { BlockedPage } from './BlockedPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { BookingPage } from './BookingPage';
 import { CardsTypesPage } from './CardsTypesPage';
+import { CardsTypesProfilePage } from './CardsTypesProfilePage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ClubCardsPage } from './ClubCardsPage';
@@ -359,6 +360,14 @@ export const Router = () => (
         element={
           <RootRouter>
             <CardsTypesPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.cardsTypesProfile}
+        element={
+          <RootRouter>
+            <CardsTypesProfilePage />
           </RootRouter>
         }
       />

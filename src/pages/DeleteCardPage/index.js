@@ -21,7 +21,6 @@ export const DeleteCardPage = () => {
   const { state } = useLocation();
 
   const card = useSelector(cardSelector);
-  console.log('card', card);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [show, setShow] = useState(false);
 
@@ -66,7 +65,7 @@ export const DeleteCardPage = () => {
       color: '#0A84FE',
     },
     {
-      drumId: 2,
+      drumId: 3,
       title: 'Вид карты. Название',
       value: card.name,
       color: '#0A84FE',

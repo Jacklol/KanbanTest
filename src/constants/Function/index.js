@@ -123,7 +123,7 @@ export const toISO8601 = (data, hour) => {
   return date.toISOString();
 };
 
-export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
+export const addLeadingZeros = num => (num?.length < 4 ? `0000${num?.toString()}`?.slice(-4) : num);
 
 export function createObjectDram(keys, ...arrays) {
   return keys?.reduce((obj, key, i) => {

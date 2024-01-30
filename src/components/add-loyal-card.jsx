@@ -9,7 +9,7 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
     className="shadow-md"
     style={{
       height: px(360),
-      margin: `${px(16)} ${px(15)} ${px(6)} ${px(15)}`,
+      margin: `${px(16)} ${px(0)} ${px(6)} ${px(0)}`,
       borderRadius: px(10),
     }}
   >

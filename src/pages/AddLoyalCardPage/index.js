@@ -19,8 +19,6 @@ import { priceData } from '../../constants/Component/date-picker';
 import {
   addYearsToDate,
   createObjectDram,
-  formatMonth,
-  formatYear,
   removePercent,
   sumThreeStrings,
 } from '../../constants/Function';
@@ -161,8 +159,8 @@ export const AddLoyalCardPage = () => {
         cardDiscount: removePercent(values?.cardDiscount),
         cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
         cardType: cardTypes?.[values?.kind],
-        endMonth: formatMonth(values?.month),
-        endDay: formatYear(values?.year),
+        endMonth: '1',
+        endDay: '24',
         displayLogo: false,
         eventId: activeId?.toString(),
       }),
@@ -276,17 +274,18 @@ export const AddLoyalCardPage = () => {
         >
           Создавайте сколько угодно карт с <br /> разными номиналами и условиями.
         </p>
-        <AddLoyalCard
-          cardDiscount={values?.cardDiscount}
-          name={values?.name}
-          validity={addYearsToDate(values?.period)}
-        />
+
         <div
           style={{
             paddingLeft: px(15),
             paddingRight: px(15),
           }}
         >
+          <AddLoyalCard
+            cardDiscount={values?.cardDiscount}
+            name={values?.name}
+            validity={addYearsToDate(values?.period)}
+          />
           <div
             style={{
               paddingTop: px(25),

@@ -523,7 +523,7 @@ export const UserProfilePageMenuOptions = [
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
-    link: 'user-profile',
+    link: 'cards-types-profile',
     bottom: px(25),
   },
   {

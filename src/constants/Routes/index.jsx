@@ -43,6 +43,7 @@ export const routes = {
   clubCards: '/club-cards',
   sort: '/sort',
   cardTypes: 'card-types',
+  cardsTypesProfile: 'cards-types-profile',
   presentCard: 'present-card',
   addLoyalCard: '/add-loyal-card',
   transfer: '/transfer',

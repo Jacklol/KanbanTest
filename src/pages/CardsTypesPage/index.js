@@ -172,13 +172,7 @@ export const CardsTypesPage = () => {
               >
                 <CardInformation key={activeIndex} data={drumData} />
 
-                {[
-                  'allowance',
-                  'generalInformation',
-                  'applicationScope',
-                  'agreement',
-                  'termsOfUse',
-                ].map(item => (
+                {['generalInformation', 'applicationScope', 'agreement', 'termsOfUse'].map(item => (
                   <FooterDropdown
                     handleComponentClick={() => handleComponentClick(item)}
                     key={item}
@@ -269,7 +263,9 @@ export const CardsTypesPage = () => {
 
               <RoundedButton bgShadow>
                 <Icon
-                  onClick={() => navigate(`/present-card`)}
+                  onClick={() =>
+                    navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
+                  }
                   PresentCardPage
                   type={TypesIcon.SURPRISE}
                   viewBox="0 0 23.072 22.972"

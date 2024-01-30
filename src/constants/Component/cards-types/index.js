@@ -12,3 +12,9 @@ export const cardTypes = {
   Клубная: 'CLUB',
   Льготная: 'PREFERENTIAL',
 };
+
+export const cardRevertTypes = {
+  DISCOUNT: 'Скидочная',
+  CLUB: 'Клубная',
+  PREFERENTIAL: 'Льготная',
+};

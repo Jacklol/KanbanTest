@@ -61,6 +61,7 @@ export { ObjectPriceDiscountAction } from './object-price-discount-action';
 export { ObjectTypes } from './object-types';
 export { Option } from './option';
 export { Pagination } from './pagination';
+export { PeriodBlock } from './period-block';
 export { PeriodDatepicker } from './period-datepicker';
 export { Portal } from './portal';
 export { PriceMenu } from './price-menu';
