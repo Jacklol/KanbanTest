@@ -160,6 +160,7 @@ import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
+import { ReactComponent as boatAvatar } from './icons/boat-avatar.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -327,6 +328,7 @@ const sprite = {
   [TypesIcon.CANOPYAVATAR]: canopyAvatar,
   [TypesIcon.HOUSEAVATAR]: houseAvatar,
   [TypesIcon.ICEAVATAR]: ice,
+  [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
 };
 

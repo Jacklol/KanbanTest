@@ -1,5 +1,6 @@
 export const TypesIcon = {
   HUMAN: 'HUMAN',
+  BOATAVATAR: 'BOATAVATAR',
   CLOSE: 'CLOSE',
   BACK: 'BACK',
   REDCLOSE: 'REDCLOSE',
