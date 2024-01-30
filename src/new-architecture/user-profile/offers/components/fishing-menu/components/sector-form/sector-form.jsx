@@ -68,6 +68,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
 
   console.log('SECTOR FIELDS', sectorFields);
 
+  console.log('DEFAULT SECTOR', defaultSector);
+
   return (
     <>
       <div
