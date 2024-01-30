@@ -1,8 +1,18 @@
+/* eslint-disable no-param-reassign */
 import React from 'react';
 
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Icon } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
+import { INITIAL_STATE } from '../../../../../constants';
+
+const orderObject = unordered =>
+  Object.keys(unordered)
+    .sort()
+    .reduce((obj, key) => {
+      obj[key] = unordered[key];
+      return obj;
+    }, {});
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({ sector, active, onClick }) => (
@@ -15,9 +25,13 @@ export const Sector = ({ sector, active, onClick }) => (
     }}
     className={`relative ${
       active ||
-      ((!sector?.place || sector?.place?.length === 0) &&
-        (!sector?.watersideObject || sector?.watersideObject?.length === 0) &&
-        sector?.number === '0')
+      JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
+        '"',
+        '',
+      ) ===
+        JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
+          v === undefined ? [] : v,
+        ).replaceAll('"', '')
         ? 'bg-[#FFFFFF]'
         : 'bg-[#212B35]'
     }`}
@@ -97,7 +111,17 @@ export const Sector = ({ sector, active, onClick }) => (
         }}
         className="flex items-center justify-center"
       >
-        <Icon type={TypesIcon.FREEZONEAVATAR} viewBox="0 0 36 35" width={px(36)} height={px(35)} />
+        <Icon type={TypesIcon.FREEZONEAVATAR} viewBox="0 0 38 47" width={px(36)} height={px(45)} />
+      </div>
+    ) : sector?.services?.includes?.('boatService') ? (
+      <div
+        style={{
+          paddingTop: px(8),
+          paddingBottom: px(4),
+        }}
+        className="flex items-center justify-center"
+      >
+        <Icon type={TypesIcon.BOATAVATAR} viewBox="0 0 53 43" width={px(52)} height={px(42)} />
       </div>
     ) : (
       <>

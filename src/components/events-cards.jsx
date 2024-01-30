@@ -22,7 +22,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0, take: Infinity }));
+    dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);

@@ -10,7 +10,7 @@ export const CheckboxField = ({
   onChange,
   picker,
   noCheckbox,
-  freeZone,
+  redIfZero,
 }) => {
   const [checked, setChecked] = useState();
   const [showPicker, setShowPicker] = useState(false);
@@ -49,7 +49,7 @@ export const CheckboxField = ({
             aria-hidden
             onClick={() => setShowPicker(true)}
             className={`pointer-events-auto absolute z-[2] font-normal ${
-              freeZone && formattedPickerValue === '0' ? 'text-[#FA0303]' : 'text-[#0A84FE]'
+              redIfZero && formattedPickerValue === '0' ? 'text-[#FA0303]' : 'text-[#0A84FE]'
             }`}
             style={{ right: px(79), fontSize: px(20), lineHeight: px(26) }}
           >
