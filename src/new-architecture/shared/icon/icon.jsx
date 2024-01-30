@@ -29,6 +29,7 @@ import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
 import { ReactComponent as bluePrice } from './icons/blue-price.svg';
 import { ReactComponent as boat } from './icons/boat.svg';
+import { ReactComponent as boatAvatar } from './icons/boat-avatar.svg';
 import { ReactComponent as booking } from './icons/booking.svg';
 import { ReactComponent as building } from './icons/building.svg';
 import { ReactComponent as burgerMenu } from './icons/burger-menu.svg';
@@ -160,7 +161,6 @@ import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
-import { ReactComponent as boatAvatar } from './icons/boat-avatar.svg';
 
 const sprite = {
   [TypesIcon.HUMAN]: Human,
@@ -330,7 +330,6 @@ const sprite = {
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
-  [TypesIcon.BOATAVATAR]: boatAvatar,
 };
 
 export const Icon = props => {
