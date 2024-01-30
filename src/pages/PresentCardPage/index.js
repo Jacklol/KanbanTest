@@ -87,20 +87,24 @@ export const PresentCardPage = () => {
   };
 
   const onCLickButtonSubmit = async () => {
-    const { payload } = await dispatch(
-      cardHolderInvite({
-        profileId: values?.profileId?.replace(/[^1-9]/g, ''),
-        cardId: state?.cardId?.toString(),
-        message: values?.comment,
-        status: 'INVITED',
-        openUntill: toISO8601(
-          { month: values?.month, day: values?.day, year: values?.year },
-          {
-            hour: values?.endTime
-          },
-        ),
-      }),
+    const formDateFile = new FormData();
+    console.log('values', values);
+    formDateFile.append('profileId', values?.profileId?.replace(/[^1-9]/g, ''));
+    formDateFile.append('cardId', state?.cardId?.toString());
+    formDateFile.append('message', values?.comment);
+    formDateFile.append('status', 'INVITED');
+    formDateFile.append(
+      'openUntill',
+      toISO8601(
+        { month: values?.month, day: values?.day, year: values?.year },
+        {
+          hour: values?.endTime,
+        },
+      ),
     );
+    formDateFile.append('files', []);
+
+    const { payload } = await dispatch(cardHolderInvite(formDateFile));
     console.log('payload', payload?.data?.id);
   };
 

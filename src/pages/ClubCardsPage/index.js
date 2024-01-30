@@ -5,7 +5,13 @@ import { useNavigate } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
 
 import { sendCards } from '../../actions/card';
-import { CustomAlert, FooterSlider, HeaderColorBack, RoundedButton } from '../../components';
+import {
+  CustomAlert,
+  FooterSlider,
+  HeaderColorBack,
+  RoundedButton,
+  SearchCard,
+} from '../../components';
 import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
@@ -25,9 +31,28 @@ export const ClubCardsPage = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [showSortModal, setShowSortModal] = useState(false);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
+  const [show, setShow] = useState(false);
+  const [searchValue, setSearchValue] = useState({
+    cardId: '',
+    profileId: '',
+  });
+
+  const [activeCardId, setActiveCardId] = useState();
+  console.log('activeCardId?', activeCardId);
+  const onChangeCardId = value => {
+    setActiveCardId(value);
+  };
+
+  const onChangeValues = value => {
+    setSearchValue(value);
+  };
 
   const handleNavigateBack = () => {
     navigate(-1);
+  };
+
+  const onClose = () => {
+    setShow(false);
   };
 
   const handleNavigateSort = () => {
@@ -40,6 +65,10 @@ export const ClubCardsPage = () => {
 
   const onCloseAlert = () => {
     setShowAlert(false);
+  };
+
+  const onOpen = () => {
+    setShow(true);
   };
 
   // const sortedSectors = useMemo(
@@ -130,6 +159,8 @@ export const ClubCardsPage = () => {
               startDate={item.startDate}
               endDate={item.endDate}
               cardNumber={item.cardNumber}
+              onChangeCardId={() => onChangeCardId(item?.id)}
+              activeCardId={activeCardId}
             />
           ))}
         </div>
@@ -151,6 +182,14 @@ export const ClubCardsPage = () => {
             setSortOption(option);
             setShowSortModal(false);
           }}
+        />
+        <SearchCard
+          title="Клубные карты"
+          isOpen={show}
+          onClose={onClose}
+          buttonTitle="Найти"
+          onChangeValues={onChangeValues}
+          values={searchValue}
         />
         <div className="bottom_overlay-buttons">
           <div
@@ -190,7 +229,7 @@ export const ClubCardsPage = () => {
 
             <RoundedButton bgShadow>
               <Icon
-                onClick={() => {}}
+                onClick={onOpen}
                 type={TypesIcon.SEARCH}
                 viewBox="0 0 22.357 22.357"
                 width={px(22.357)}
