@@ -47,8 +47,6 @@ export const FishingFields = () => {
     schemas,
   } = sectorFields || {};
 
-  console.log(photos);
-
   return (
     <>
       <Division

@@ -125,7 +125,9 @@ export const OffersPage = () => {
           }}
         >
           <img
-            src="/offer-menu-image.png"
+            src={
+              object?.EventAttachment?.find?.(e => e?.type === 'LOGO') || '/offer-menu-image.png'
+            }
             alt="map"
             style={{
               width: px(80),

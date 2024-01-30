@@ -6,7 +6,8 @@ import { useUserProfile } from '../new-architecture/user-profile/hooks';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
-import { Sector } from './sector';
+import { Sector } from '../new-architecture/user-profile/offers/components/fishing-menu/components';
+import { mapSectorToFields } from '../new-architecture/user-profile/offers/helpers/sector.helpers';
 
 export const SectorModal = ({
   data,
@@ -104,13 +105,14 @@ export const SectorModal = ({
             {data?.map(item => (
               <Sector
                 key={item?.id}
-                sectorNumber={item?.sectorNumber}
-                discount={item?.discount}
+                sector={mapSectorToFields(item)}
+                // sectorNumber={item?.sectorNumber}
+                // discount={item?.discount}
                 onClick={() => {
                   handleComponentClick(item?.id);
                 }}
-                type={item}
-                price={item?.price}
+                // type={item}
+                // price={item?.price}
                 active={selectedItems?.includes(item?.id)}
               />
             ))}
@@ -137,6 +139,6 @@ export const SectorModal = ({
       </div>
     </div>
   );
-}
+};
 
 export default SectorModal;

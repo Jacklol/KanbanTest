@@ -123,7 +123,7 @@ export const FishingMenu = () => {
               fill="#0A84FE"
             />
           </RoundedButton>
-          {sectorModal.length > 0 && (
+          {sortedSectors.length > 0 && (
             <RoundedButton bgShadow>
               <Icon
                 onClick={() => setShowSortModal(true)}
