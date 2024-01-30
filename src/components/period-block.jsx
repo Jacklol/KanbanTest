@@ -91,7 +91,9 @@ export const PeriodBlock = ({ openPicker, gap = 14, paddingBottom = 20, pickerDa
                         fontSize: px(20),
                         lineHeight: px(26),
                       }}
-                      className="font-normal text-black"
+                      className={`font-normal ${
+                        element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
+                      } `}
                       onClick={() => {
                         if (element?.id === 1) {
                           openPicker();

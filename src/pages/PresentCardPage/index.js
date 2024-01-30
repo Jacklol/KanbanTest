@@ -22,7 +22,6 @@ import {
   addLeadingZeros,
   addYearsToDate,
   createObjectDram,
-  formatDateForCardGet,
   formatMonth,
   formatYear,
 } from '../../constants/Function';
