@@ -118,7 +118,7 @@ export const ObjectDescriptionComponent = ({
       dispatch(
         updateEvent({
           dataObj: {
-            name: inputsData.objectName,
+            name: inputsData?.objectName,
             eventType: data?.eventType,
             discipline: data?.discipline,
             discount: data?.discount,
@@ -284,11 +284,10 @@ export const ObjectDescriptionComponent = ({
       />
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <HeaderColorBack
-          onClick={() => {
-            // TODO REFACTOR THIS
+          onClick={async () => {
+            await updatedNameAndDescription();
+            await updatedData();
             navigate(`/user-object`);
-            updatedNameAndDescription();
-            updatedData();
           }}
         />
       </div>
