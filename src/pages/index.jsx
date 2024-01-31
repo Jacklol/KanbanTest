@@ -136,9 +136,7 @@ export const Router = () => (
       <Route
         path={routes.sms}
         element={
-          <RootRouter>
             <SMSPage />
-          </RootRouter>
         }
       />
 
