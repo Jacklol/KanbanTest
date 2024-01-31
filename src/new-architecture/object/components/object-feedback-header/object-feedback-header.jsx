@@ -43,7 +43,7 @@ const navigete = useNavigate();
                 className="absolute left-0 right-0 flex flex-row items-center justify-center"
               >
                 <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
-               { objectId}
+               ID: { objectId}
                 </p>
               </div>
             )}
