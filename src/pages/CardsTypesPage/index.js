@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -26,6 +26,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const CardsTypesPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(cardsSelector);
   const slider = useSelector(cardsSliderSelector);
@@ -101,6 +102,10 @@ export const CardsTypesPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="global-container">

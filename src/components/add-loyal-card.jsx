@@ -1,6 +1,7 @@
 import React from 'react';
 
 import qrCode from '../assets/images/qr-code.png';
+import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 import { SettingProfileBlackArrowSquare } from './setting-profile-black-arrow-square';
 
@@ -122,7 +123,7 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
         <img src={qrCode} alt="qr-code" />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-        {cardId ? `0000000000${cardId}` : '000000000000'}
+        {cardId ? addLeadingZeros(cardId?.toString()) : '000000000000'}
       </p>
     </div>
   </div>

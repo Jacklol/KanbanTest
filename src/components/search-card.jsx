@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { findCard } from '../actions/card';
+import { cardHolderFind } from '../actions/card-holder/thunks';
 import { sortPlaceholder } from '../constants/Component';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
@@ -26,12 +27,18 @@ export const SearchCard = ({ isOpen, onClose, buttonTitle, values, onChangeValue
   };
 
   const onCLickButtonSubmit = async () => {
-    const { payload } = await dispatch(findCard({ cardId: values?.cardId }));
-    console.log('payload', payload?.data?.id);
-    if (payload?.data?.id) {
-      navigate('/delete-card', { state: { cardId: values?.cardId } });
+    if (values?.cardId) {
+      const { payload } = await dispatch(findCard({ cardId: values?.cardId }));
+      if (payload?.data?.id) {
+        navigate('/delete-card', { state: { cardId: values?.cardId } });
+      } else {
+        onOpenAlert();
+      }
     } else {
-      onOpenAlert();
+      const { payload } = await dispatch(
+        cardHolderFind({ profileId: values?.profileId, phone: '' }),
+      );
+      console.log('payload2222', payload);
     }
   };
 

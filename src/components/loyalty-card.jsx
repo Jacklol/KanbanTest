@@ -1,10 +1,10 @@
 import React from 'react';
 import QRCode from 'react-qr-code';
+import { useNavigate } from 'react-router';
 
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { useNavigate } from 'react-router';
 
 export const LoyaltyCard = ({
   name,
@@ -18,6 +18,7 @@ export const LoyaltyCard = ({
   activeCardId,
 }) => {
   const navigate = useNavigate();
+
   return (
     <div
       style={{
@@ -25,7 +26,7 @@ export const LoyaltyCard = ({
         padding: `${px(6)} ${px(0)} ${px(8)}   ${px(10)}`,
       }}
       className={`border-[1px] border-solid  ${
-        activeCardId === id ? 'border-[#39CA1C]' : 'border-[#DDDDDD]'
+        activeCardId === cardNumber ? 'border-[#39CA1C]' : 'border-[#DDDDDD]'
       }`}
       onClick={() => onChangeCardId()}
       onKeyDown={() => onChangeCardId()}
@@ -82,7 +83,7 @@ export const LoyaltyCard = ({
             viewBox="0 0 256 256"
           />
           <p
-            className="font-normal"
+            className="text-center font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),

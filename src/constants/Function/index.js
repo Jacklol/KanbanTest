@@ -243,3 +243,31 @@ export function addYearsToDate(years) {
     .toString()
     .slice(-2)}`;
 }
+
+export function stadartDate(dateString) {
+  const shortMonths = [
+    'ЯНВ',
+    'ФЕВ',
+    'МАР',
+    'АПР',
+    'МАЙ',
+    'ИЮН',
+    'ИЮЛ',
+    'АВГ',
+    'СЕН',
+    'ОКТ',
+    'НОЯ',
+    'ДЕК',
+  ];
+
+  const date = new Date(dateString);
+  const hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
+  const day = date.getUTCDate();
+  const month = shortMonths[date.getUTCMonth()];
+  const year = date.getUTCFullYear();
+
+  return `${hours.toString().padStart(2, '0')}:${minutes
+    .toString()
+    .padStart(2, '0')} ${day} ${month} ${year}`;
+}

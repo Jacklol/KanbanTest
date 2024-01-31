@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
 import { cardHolderInvite } from '../../actions/card-holder/thunks';
@@ -31,7 +31,8 @@ import { cardSelector } from '../../selectors/card';
 
 export const PresentCardPage = () => {
   const dispatch = useDispatch();
-  const { state } = useLocation();
+  const navigate = useNavigate();
+  const { state, pathname } = useLocation();
   const card = useSelector(cardSelector);
   const date = new Date();
   const hour = date?.getHours();
@@ -105,7 +106,9 @@ export const PresentCardPage = () => {
     formDateFile.append('files', []);
 
     const { payload } = await dispatch(cardHolderInvite(formDateFile));
-    console.log('payload', payload?.data?.id);
+    if (payload?.status === 201) {
+      navigate(`/card-types`);
+    }
   };
 
   const drumData = [
@@ -126,6 +129,10 @@ export const PresentCardPage = () => {
       dispatch(findCard({ cardId: state?.cardId }));
     }
   }, [state?.cardId]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <Main title="Вручить карту" light center>
