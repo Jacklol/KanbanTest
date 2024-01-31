@@ -1,27 +1,31 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import { profile } from './profile';
-import { loaders } from './loaders/index';
-import { auth } from './auth';
 import { persistReducer } from 'redux-persist';
-import storage from 'redux-persist/lib/storage'
-import { image } from './image';
-import { modals } from './modal';
-import { event } from './event';
-import { isSubscription } from './subscription';
-import { searchedValue } from './search';
-import { favourites } from './favourites';
-import { visit } from './visit';
-import { notification } from './notification';
-import { profileAdmin } from './profile-admin';
+import storage from 'redux-persist/lib/storage';
+
+import { allowGroup } from './allow-group';
+import { auth } from './auth';
+import { card } from './card';
+import { contacts } from './contacts';
+import { event, eventObject } from './event';
 import { eventReview } from './event-review';
-import {eventObject} from './event'
-import { contacts} from './contacts';
+import { favourites } from './favourites';
+import { image } from './image';
+import { loaders } from './loaders/index';
+import { location } from './location';
+import { modals } from './modal';
+import { news } from './news';
+import { notification } from './notification';
+import { profile } from './profile';
+import { profileAdmin } from './profile-admin';
+import { searchedValue } from './search';
+import { section } from './section';
+import { sector } from './sector';
+import { isSubscription } from './subscription';
+import { visit } from './visit';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
   storage, // выбираем тип хранилища, например, local storage
-
-
 };
 
 // тут any потому-что не знаем какой еще стор и не ломаем динамическую типизацию
@@ -45,15 +49,17 @@ export const createRootReducer = () => {
     eventReview,
     eventObject,
     contacts,
-
-
+    news,
+    sector,
+    location,
+    allowGroup,
+    section,
+    card,
   });
 
-  return (state, action) => {
-/*     const realState = 'auth/logout'
+  return (state, action) =>
+    /*     const realState = 'auth/logout'
       ? getClearState(state, action.payload)
       : state; */
-    return reducers(state, action);
-  };
+    reducers(state, action);
 };
-

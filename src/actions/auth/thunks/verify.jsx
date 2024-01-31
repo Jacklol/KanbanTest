@@ -1,8 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
+import * as authApi from '../../../api/auth';
+import { createRequest } from '../../../helpers/api/createRequest';
 import { addModal } from '../../modal/addModal';
-import * as authApi from '@/api/auth';
+// eslint-disable-next-line import/no-cycle
 import { getProfile } from '../../profile';
+import { clearActiveId } from '../clear-activeId';
 import { clearBiometric } from '../clear-biometric';
 import { clearCode } from '../clear-code';
 
@@ -30,12 +33,13 @@ const onSuccess = () => async dispatch => {
         buttonLeftText: 'Ok',
         single: true,
       },
-      path: 'settings-profile',
+      path: 'add-code',
     }),
   );
   await dispatch(clearBiometric());
   await dispatch(clearCode());
   await dispatch(getProfile());
+  await dispatch(clearActiveId());
 };
 
 export const verify = createAsyncThunk(

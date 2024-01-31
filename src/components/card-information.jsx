@@ -1,0 +1,44 @@
+import React from 'react';
+
+import { px } from '../constants/Px';
+
+export const CardInformation = ({ data, onChange }) => (
+  <div className="w-full">
+    {data?.map(el => (
+      <div
+        style={{
+          paddingTop: px(24),
+          paddingBottom: px(22),
+        }}
+        key={el?.drumId}
+        className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "
+      >
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+          }}
+          className="font-normal"
+        >
+          {el?.title}
+        </p>
+        <div
+          onClick={() => onChange && onChange(el?.drumId)}
+          onKeyDown={() => onChange && onChange(el?.drumId)}
+        >
+          <p
+            className="font-normal"
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+            }}
+          >
+            {el?.value}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export default CardInformation;

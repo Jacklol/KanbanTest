@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import cardImage6 from '../assets/images/cards/6.png';
-import { px } from '../constants/Px';
-import Card from './card';
 import { useDispatch, useSelector } from 'react-redux';
-import { getEvent, locationEvent } from '../actions/event';
-import { cardsSelector } from '../selectors/event';
 import { useNavigate } from 'react-router';
 
+import { getEvent, locationEvent } from '../actions/event';
+import cardImage6 from '../assets/images/cards/6.png';
+import { px } from '../constants/Px';
+import { cardsSelector } from '../selectors/event';
+import Card from './card';
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
@@ -17,24 +17,26 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   ];
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const cards = useSelector(cardsSelector)
+  const cards = useSelector(cardsSelector);
 
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0, take: 8 }))
+    dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
-  const formattedEventsCards = useMemo(() => {
-    return cards
-      ?.map((eventCard, index) => {
-        if (index === 2) return [eventCard, advertCards[0]];
-        if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
-        return eventCard;
-      })
-      .flat();
-  }, [cards]);
+  const formattedEventsCards = useMemo(
+    () =>
+      cards
+        ?.map((eventCard, index) => {
+          if (index === 2) return [eventCard, advertCards[0]];
+          if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
+          return eventCard;
+        })
+        .flat(),
+    [cards],
+  );
 
   useEffect(() => {
     if (formattedEventsCards?.length > 8) {
@@ -43,18 +45,18 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   }, [formattedEventsCards]);
 
   const cardsToDisplay = useMemo(
-    () => (!showAllEventsCards ? formattedEventsCards?.slice(0, 8) : formattedEventsCards),
+    () => (showAllEventsCards ? formattedEventsCards : formattedEventsCards?.slice(0, 8)),
     [formattedEventsCards, showAllEventsCards],
   );
 
   return (
     <>
-      <div className='col w-1/2'>
+      <div className="col w-1/2">
         {cardsToDisplay
           ?.filter((_, index) => index % 2 !== 0)
-          .map((item, key) => {
-            return item.type === 'ad' ? (
-              <div    key={item?.id || key} onClick={(e) => setSelectedCard(item)}>
+          .map((item, key) =>
+            item.type === 'ad' ? (
+              <div key={item?.id || key} onClick={e => setSelectedCard(item)}>
                 <Card
                   blocked={item.status}
                   image={item?.image}
@@ -72,7 +74,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             ) : (
               <div
                 key={item?.id || key}
-                onClick={(e) => {
+                onClick={e => {
                   setSelectedCard(item);
                 }}
               >
@@ -89,22 +91,22 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   setShowPopup={SetShowPopup}
                 />
               </div>
-            );
-          })}
+            ),
+          )}
       </div>
       <div
         style={{
           paddingTop: px(20),
         }}
-        className='col w-1/2'
+        className="col w-1/2"
       >
         {cardsToDisplay
           ?.filter((_, index) => index % 2 === 0)
-          .map((item, key) => {
-            return item.type === 'ad' ? (
+          .map((item, key) =>
+            item.type === 'ad' ? (
               <div
                 key={item?.id || key}
-                onClick={(e) => {
+                onClick={e => {
                   setSelectedCard(item);
                 }}
               >
@@ -124,7 +126,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
-                onClick={(e) => {
+                onClick={e => {
                   setSelectedCard(item);
                 }}
                 key={item?.id || key}
@@ -142,8 +144,8 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   setShowPopup={SetShowPopup}
                 />
               </div>
-            );
-          })}
+            ),
+          )}
       </div>
     </>
   );

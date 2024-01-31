@@ -45,7 +45,7 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
                 <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
               </Link>
             </div>
-            <div className={`${book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc'} line-clamp-3`}>{children}</div>
+            <div className={`${book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc line-clamp-3'}`}>{children}</div>
 
             <div className='home-add-popup-search-btn-container'>
               {search && (

@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router';
-import { Button, FeedbackComponent, Main } from '../../components';
-import { px } from '../../constants/Px';
 import { useDispatch, useSelector } from 'react-redux';
-import { feedbackSelector } from '../../selectors/event-review';
+import { useLocation } from 'react-router';
+
 import { getObjectFeedback } from '../../actions/event-review';
-import { feedbackComponentCriterion } from '../../constants/Component';
+import { Button, FeedbackComponent, Main } from '../../components';
 import FeedbackStar from '../../components/feedback-star';
+import { feedbackComponentCriterion } from '../../constants/Component';
+import { px } from '../../constants/Px';
+import { feedbackSelector } from '../../selectors/event-review';
 
 export const ObjectFeedbackPage = () => {
   const { pathname } = useLocation();
@@ -27,23 +28,28 @@ export const ObjectFeedbackPage = () => {
   return (
     <Main
       feedback
-      title='Отзывы'
+      title="Отзывы"
       fontSize={32}
       lineHeight={43}
       light
-      navigatePatch='/about'
+      navigatePatch="/about"
       withUserId
       withBanner
     >
-      <div className='flex flex-column ' style={{ gap: px(10), marginTop: px(36) }}>
-        {feedbackComponentCriterion.map((item) => (
-          <div className='flex flex-row justify-between items-center' style={{ height: px(31) }}>
-            <p className='font-normal' style={{ fontSize: px(15), lineHeight: px(20) }}>
+      <div className="flex-column flex " style={{ gap: px(10), marginTop: px(36) }}>
+        {feedbackComponentCriterion.map(item => (
+          <div
+            key={item?.id}
+            className="flex flex-row items-center justify-between"
+            style={{ height: px(31) }}
+          >
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
               {item.title}
             </p>
-            <div className='flex flex-row justify-center items-center' style={{ gap: px(10) }}>
-              {arr.map((e) => (
+            <div className="flex flex-row items-center justify-center" style={{ gap: px(10) }}>
+              {arr.map(e => (
                 <FeedbackStar
+                  key={item.objectKey}
                   starId={e}
                   objectKey={item.objectKey}
                   objectFeedback
@@ -56,21 +62,21 @@ export const ObjectFeedbackPage = () => {
       </div>
       <div style={{ marginTop: px(20) }}>
         {seeAllFeedback
-          ? data?.map((item) => {
+          ? data?.map(item => {
               if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
             })
-          : data?.slice(0, 1)?.map((item) => {
+          : data?.slice(0, 1)?.map(item => {
               if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
             })}
 
         {data?.length > 1 && !seeAllFeedback && (
           <Button
-            className='border-solid border-black border-[1px] m-auto '
+            className="m-auto border-[1px] border-solid border-black "
             marginTop={12}
             fontSize={20}
             lineHeight={26}
-            bgColor={'transparent'}
-            color={'#000'}
+            bgColor="transparent"
+            color="#000"
             onClick={() => setSeeAllFeedback(true)}
           >
             Посмотреть все

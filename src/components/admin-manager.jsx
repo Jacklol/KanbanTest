@@ -1,17 +1,21 @@
-import { RoundedButton } from '../components';
-import { px } from '../constants/Px';
-import { Icon } from '../components/Icon';
-import user from '../assets/images/jonnyDeph.jpg';
-import { TypesIcon } from '../types/TypesIcon';
-import Switch from '../components/switch';
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
+import { px } from '../constants/Px';
+import { profileByIdSelector } from '../selectors/profile';
+import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
+import { RoundedButton } from './rounded-button';
+import { Switch } from './switch';
 
 export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
   const dispatch = useDispatch();
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
+  const profileById = useSelector(profileByIdSelector);
+  const [avatar, setAvatar] = useState();
 
   const handleControl = () => {
     if (admin.status === 'PENDING') setControl(!control);
@@ -21,25 +25,31 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
     dispatch(blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }));
     setControl(false);
     setToggle(false);
-  }
-  
+  };
+
   const handleUnlock = () => {
     dispatch(blockAdmin({ profileAdminId: admin.id, status: 'PENDING' }));
-  }
+  };
+
+  useEffect(() => {
+    dispatch(getProfileById({ id: admin?.adminId })).then(res =>
+      setAvatar(res.payload.data.avatar.url),
+    );
+  }, []);
 
   return (
     <div className={className} style={style}>
       <div
-        className='flex flex-row'
+        className="flex flex-row"
         style={{
           paddingBottom: px(10),
           gap: px(10),
         }}
       >
         <img
-          className='rounded-[50%]'
-          src={user}
-          alt='user'
+          className="rounded-[50%]"
+          src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+          alt="user"
           style={{
             height: px(60),
             width: px(60),
@@ -47,7 +57,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         />
         <div>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -56,7 +66,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             {admin.name}
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -65,7 +75,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             ID: {admin.adminId}
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -76,7 +86,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         </div>
       </div>
       <div
-        className='flex flex-row '
+        className="flex flex-row "
         style={{
           gap: px(10),
           marginBottom: px(28),
@@ -95,7 +105,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             type={TypesIcon.ADMINCONTROL}
             width={px(28.47)}
             height={px(28.47)}
-            viewBox='0 0 28.47 28.47'
+            viewBox="0 0 28.47 28.47"
             fill={`${control && admin.status === 'PENDING' ? 'white' : '#0a84fe'}`}
           />
         </RoundedButton>
@@ -108,7 +118,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(60),
             }}
           >
-            <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox='0 0 21 28' />
+            <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
           </RoundedButton>
         ) : (
           <RoundedButton
@@ -120,7 +130,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(60),
             }}
           >
-            <Icon type={TypesIcon.LOCKER} width={px(21)} height={px(28)} viewBox='0 0 21 28' />
+            <Icon type={TypesIcon.LOCKER} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
           </RoundedButton>
         )}
         <RoundedButton
@@ -134,19 +144,19 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             width: px(60),
           }}
         >
-          <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox='0 0 20.5 25.2' />
+          <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox="0 0 20.5 25.2" />
         </RoundedButton>
       </div>
       {control && admin.status === 'PENDING' && (
         <div>
-          <p className='text-[20px] leading-[26px] font-normal pl-[48px]'>Доступ к управлению</p>
-          <p className='text-[15px] leading-[20px] font-normal pl-[49px] mb-[24px]'>
+          <p className="pl-[48px] text-[20px] font-normal leading-[26px]">Доступ к управлению</p>
+          <p className="mb-[24px] pl-[49px] text-[15px] font-normal leading-[20px]">
             Делегирование полномочий
           </p>
-          <div className='flex gap-[17px] items-center'>
+          <div className="flex items-center gap-[17px]">
             <div>
-              <p className='text-[20px] leading-[26px] font-normal'>Все кабинеты</p>
-              <p className='text-[15px] leading-[20px] font-normal'>Вносить изменения, управлять</p>
+              <p className="text-[20px] font-normal leading-[26px]">Все кабинеты</p>
+              <p className="text-[15px] font-normal leading-[20px]">Вносить изменения, управлять</p>
             </div>
             <div>
               <Switch toggle={toggle} setToggle={setToggle} />

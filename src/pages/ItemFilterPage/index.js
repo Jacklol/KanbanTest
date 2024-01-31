@@ -1,11 +1,12 @@
 import { useContext, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
 import { SearchMenuItemFilter } from '../../components/search-menu-item-filter';
 import { StateContext } from '../../components/state-provider';
-import { useLocation } from 'react-router-dom';
-import { enableBodyScroll } from 'body-scroll-lock';
 
 export const ItemFilterPage = () => {
-  const {   setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen} = useContext(StateContext);
+  const { setSelectedItem, setResultsListItems, resultsListItems, setResultsListOpen } =
+    useContext(StateContext);
   const { pathname, state } = useLocation();
 
   useEffect(() => {
@@ -13,15 +14,15 @@ export const ItemFilterPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    enableBodyScroll(document.querySelector('body'))
-  }, [])
-  
+    document.documentElement.classList.remove('lock');
+  }, []);
+
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-      <SearchMenuItemFilter
+        <SearchMenuItemFilter
           selectedItem={state?.selectedItem}
-          setSelectedItem={setSelectedItem}          
+          setSelectedItem={setSelectedItem}
           setResultsListItems={setResultsListItems}
           resultsListItems={resultsListItems}
           setResultsListOpen={setResultsListOpen}

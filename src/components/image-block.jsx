@@ -1,29 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from './Icon';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
+import { Icon } from './Icon';
 
-export const ImageBlock = ({ className, video, src, adLink, ...props }) => {
-  return (
-    <>
-      <div {...props} className={`image-block ${className || ''}`}>
-        {!video && <img className='image-block__image' alt='block' src={src} />}
+export const ImageBlock = ({ className, video, src, adLink, ...properties }) => (
+  <div {...properties} className={`image-block ${className || ''}`}>
+    {!video && <img className="image-block__image" alt="block" src={src} />}
+    {video && (
+      <div className="image-block__image__video-add">
+        <Link to={adLink}>
+          <img className={`image-block__image video `} alt="block" src={src} />
+        </Link>
         {video && (
-          <div className='image-block__image__video-add'>
+          <div className="image-block__image__video-add">
             <Link to={adLink} target="_blank">
-              <img className={`image-block__image video `} alt='block' src={src} />
+              <img className={`image-block__image video `} alt="block" src={src} />
             </Link>
             {video && (
               <Link to={adLink} className={`image-block__play-button video `} target="_blank">
-                <Icon viewBox='0 0 50 50' width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
+                <Icon viewBox="0 0 50 50" width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
               </Link>
             )}
           </div>
         )}
       </div>
-    </>
-  );
-};
+    )}
+  </div>
+);
 
 export default ImageBlock;

@@ -6,6 +6,9 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
+        & .disabled {
+            cursor: default;
+        }
     }
     &-checkbox {
         .checkbox-custom {

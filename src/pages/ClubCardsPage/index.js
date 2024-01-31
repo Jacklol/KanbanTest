@@ -1,34 +1,68 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
-import { FooterSlider, HeaderColorBack } from '../../components';
-import LoyalCard from '../../components/loyal-card';
+
+import { sendCards } from '../../actions/card';
+import { CustomAlert, FooterSlider, HeaderColorBack, RoundedButton } from '../../components';
+import { Icon } from '../../components/Icon';
+import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { cardTypesPageCardData, clubCards } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const ClubCardsPage = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const activeId = useSelector(authActiveIdSelector);
+
+  const [showAlert, setShowAlert] = useState(false);
+
   const handleNavigateBack = () => {
     navigate(-1);
   };
+
+  const handleNavigateSort = () => {
+    navigate('/sort');
+  };
+
+  const onOpenAlert = () => {
+    setShowAlert(true);
+  };
+
+  const onCloseAlert = () => {
+    setShowAlert(false);
+  };
+
+  const onClickButtonSubmit = useCallback(() => {
+    setShowAlert(false);
+    if (activeId) {
+      dispatch(sendCards({ objectId: activeId }));
+    }
+  }, [dispatch, activeId]);
+
   return (
-    <div className='global-container '>
+    <div className="global-container ">
       <HeaderColorBack onClick={handleNavigateBack} />
       <main>
         <p
           style={{
             fontSize: px(32),
             lineHeight: px(32),
-            marginTop: px(20),
+            paddingTop: px(26),
+            paddingBottom: px(5),
           }}
-          className='font-light text-center'
+          className="text-center font-light"
         >
           Карты <br /> клубные
         </p>
 
         <p
-          className='font-normal text-center'
+          className="text-center font-normal"
           style={{
             fontSize: px(15),
             lineHeight: px(20),
@@ -38,14 +72,14 @@ export const ClubCardsPage = () => {
         </p>
 
         <div
-          className='w-full'
+          className="w-full"
           style={{
             padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
           }}
         >
           <FooterSlider slidesPerView={2} gap={20} pagination>
-            {cardTypesPageCardData.map((item) => (
-              <SwiperSlide key={item?.id} className='swiper-slide'>
+            {cardTypesPageCardData.map(item => (
+              <SwiperSlide key={item?.id} className="swiper-slide">
                 <div
                   style={{
                     width: px(135),
@@ -75,11 +109,11 @@ export const ClubCardsPage = () => {
             paddingLeft: px(15),
             paddingBottom: px(19),
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
-          {clubCards.map((item, index) => (
+          {clubCards.map(item => (
             <LoyaltyCard
-              key={index}
+              key={item?.id}
               name={item.name}
               location={item.location}
               id={item.id}
@@ -89,6 +123,62 @@ export const ClubCardsPage = () => {
               cardNumber={item.cardNumber}
             />
           ))}
+        </div>
+        {showAlert && (
+          <CustomAlert
+            onClickButtonSubmit={onClickButtonSubmit}
+            onClickButtonClose={onCloseAlert}
+            title="Отправить на почту список Клубных Карт"
+            buttonLeftText="Нет"
+            buttonRightText="Да"
+          />
+        )}
+        <div className="bottom_overlay-buttons">
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex"
+          >
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={handleNavigateSort}
+                type={TypesIcon.SORT}
+                viewBox="0 0 25 23.607"
+                width={px(25)}
+                height={px(23.607)}
+              />
+            </RoundedButton>
+            <RoundedButton bgShadow bgColor="#39CA1C">
+              <Icon
+                onClick={onOpenAlert}
+                type={TypesIcon.CARDBACK}
+                viewBox="0 0 30.477 26.632"
+                width={px(30.477)}
+                height={px(26.632)}
+              />
+            </RoundedButton>
+
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.ERASER}
+                viewBox="0 0 29.516 23.866"
+                width={px(29.516)}
+                height={px(23.866)}
+              />
+            </RoundedButton>
+
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.SEARCH}
+                viewBox="0 0 22.357 22.357"
+                width={px(22.357)}
+                height={px(22.357)}
+              />
+            </RoundedButton>
+          </div>
         </div>
       </main>
     </div>

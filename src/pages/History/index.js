@@ -15,7 +15,7 @@ export const History = () => {
   }, []);
 
   return (
-    <Main title='История посещен...' light>
+    <Main title='История посещен...' light paddingBottom>
       <p
         style={{
           fontSize: px(15),
@@ -29,31 +29,51 @@ export const History = () => {
       </p>
       <div
         style={{
-          gap: px(27),
+          gap: px(24),
         }}
         className='flex flex-col'
       >
         {visit?.map((item) => (
-          <div key={item?.id}>
+          <div key={item?.id} >
             <p
               className='font-normal'
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+
               }}
             >
               Мобильная версия
             </p>
-            <div className='flex flex-row'>
+            <div className='flex flex-row' >
               <p
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
+                  marginRight:px(9),
+                  marginTop:px(-1)
+
                 }}
-                className='font-normal'
+                className='font-normal '
               >
-                {`${getFormatDate(item?.createdAt)} | ID: ${item?.profileId}`}
+                {`${getFormatDate(item?.createdAt)} `}
               </p>
+              <p style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginRight:px(8),
+                marginTop:px(-1)
+
+              }}
+                 className='font-normal '>{'|'}</p>
+              <p style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                marginTop:px(-1)
+
+              }}
+                 className='font-normal '>{`ID: ${item?.profileId}`}</p>
+
             </div>
           </div>
         ))}

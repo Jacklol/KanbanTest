@@ -1,10 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
-import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
+import {
+  authActiveIdSelector,
+  authSelector,
+  isBiometricSelector,
+  isCodeSelector,
+} from '../selectors/auth';
+import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
@@ -20,8 +27,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const logo = useSelector(logoObjectSelector);
+  const name = useSelector(nameObjectSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -41,6 +52,42 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [profile?.id]);
 
+  const onMessage = useCallback(event => {
+    try {
+      const data = JSON.parse(event.data);
+      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
+    } catch (error) {
+      console.error('Error parsing event data:', error);
+    }
+  }, []);
+
+  const onError = useCallback(error => {
+    console.error('EventSource error:', error);
+  }, []);
+
+  useEffect(() => {
+    if (activeId && activeId !== 100_000_000) {
+      dispatch(getEvent({ id: activeId }));
+    }
+  }, [activeId]);
+
+  useEffect(() => {
+    if (auth) {
+      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+        withCredentials: true,
+      });
+
+      eventSource.addEventListener('message', onMessage);
+      eventSource.addEventListener('error', onError);
+
+      return () => {
+        eventSource.close();
+        eventSource.removeEventListener('message', onMessage);
+        eventSource.removeEventListener('error', onError);
+      };
+    }
+  }, [profile, onMessage, onError]);
+
   return (
     <header className="header">
       <nav className="header__navbar navbar">
@@ -49,7 +96,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
             className="navbar__item navbar-item "
             style={{ marginRight: px(6), marginLeft: px(-6) }}
           >
-            <div className="navbar-item__link " onClick={handleOpen} onKeyDown={handleOpen}>
+            <div className="navbar-item__link  " onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
                   type={TypesIcon.BLACKSEARCH}
@@ -115,8 +162,16 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/login">
-                <span>15</span>
+              <Link className="navbar-item__link notifications" to="/notifications">
+                {unreadNotificationsCount >= 10 ? (
+                  <span className="">{unreadNotificationsCount}</span>
+                ) : unreadNotificationsCount > 0 ? (
+                  <span className="circle flex items-center justify-center">
+                    {unreadNotificationsCount}
+                  </span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
@@ -132,17 +187,33 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               className="navbar-item__link"
               to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && profile?.id ? (
+              {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  <p
-                    className="font-light text-black"
-                    style={{ fontSize: px(32), lineHeight: px(43) }}
-                  >
-                    {profile?.name?.charAt(0)?.toUpperCase()}
-                  </p>
+                  {(activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url) ? (
+                    <img
+                      alt="avatar"
+                      style={{
+                        width: px(40),
+                        height: px(40),
+                        borderRadius: px(40),
+                      }}
+                      src={`${process.env.REACT_APP_STATIC_URL}${
+                        activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url
+                      }`}
+                    />
+                  ) : (
+                    <p
+                      className="font-light text-black"
+                      style={{ fontSize: px(32), lineHeight: px(43) }}
+                    >
+                      {activeId && activeId !== 100_000_000
+                        ? name?.charAt(0)?.toUpperCase()
+                        : profile?.name?.charAt(0)?.toUpperCase()}
+                    </p>
+                  )}
                 </div>
               ) : (
                 <Icon

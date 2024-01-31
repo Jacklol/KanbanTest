@@ -1,10 +1,20 @@
 import React, { useEffect } from 'react';
-import { Icon } from './Icon';
 import { useLocation, useNavigate } from 'react-router';
 
-export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, link }) => {
+import { Icon } from './Icon';
+
+export const MenuItem = ({
+  iconType,
+  iconWidth,
+  iconHeight,
+  iconViewBox,
+  title,
+  link,
+  activeId,
+}) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+
   function navigateTo() {
     navigate(link);
   }
@@ -12,21 +22,27 @@ export const MenuItem = ({ iconType, iconWidth, iconHeight, iconViewBox, title, 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const handleKeyDown = event => {
+    if (event.key === 'Enter') {
+      navigateTo();
+    }
+  };
+
   return (
-    <>
-      <div
-        className={` flex flex-cols justify-center items-center bg-[white] rounded-[100%]
-      ${(iconType || title) && ' cursor-pointer'}`}
-        onClick={navigateTo}
-      >
-        <div>
-          {iconType && (
-            <Icon type={iconType} width={iconWidth} height={iconHeight} viewBox={iconViewBox} />
-          )}
-          {title && <p dangerouslySetInnerHTML={{ __html: title }} />}
-        </div>
+    <div
+      className={`flex-cols flex items-center justify-center rounded-[100%] bg-[white] 
+      ${(iconType || title) && 'cursor-pointer'}`}
+      onClick={navigateTo}
+      onKeyDown={handleKeyDown}
+    >
+      <div>
+        {iconType && (
+          <Icon type={iconType} width={iconWidth} height={iconHeight} viewBox={iconViewBox} />
+        )}
+        {title && <p dangerouslySetInnerHTML={{ __html: title }} />}
       </div>
-    </>
+    </div>
   );
 };
 

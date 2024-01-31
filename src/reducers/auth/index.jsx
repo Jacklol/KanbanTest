@@ -1,6 +1,6 @@
 import { createReducer } from '@reduxjs/toolkit';
 
-import { clearBiometric } from '../../actions/auth';
+import { addActiveObjectId, clearActiveId, clearBiometric } from '../../actions/auth';
 import { clearAuth } from '../../actions/auth/clear-auth';
 import { clearCode } from '../../actions/auth/clear-code';
 import {
@@ -60,5 +60,13 @@ export const auth = createReducer({}, builder => {
   builder.addCase(clearCode, state => ({
     ...state,
     isCode: undefined,
+  }));
+  builder.addCase(addActiveObjectId, (state, { payload }) => ({
+    ...state,
+    eventActiveId: payload,
+  }));
+  builder.addCase(clearActiveId, state => ({
+    ...state,
+    eventActiveId: undefined,
   }));
 });

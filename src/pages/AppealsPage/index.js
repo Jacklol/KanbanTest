@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Checkbox, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { appealsPage } from '../../constants/Component';
@@ -36,12 +36,13 @@ export const AppealsPage = () => {
         }}
       >
         <div
-          className='flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
+          className='flex flex-row justify-between  border-solid border-[1px] border-black border-opacity-30'
           onClick={mainSelect}
           style={{
             height: isOpen ? px(70) : px(60),
             paddingLeft: px(18),
             paddingRight: px(18),
+            paddingTop:px(16)
           }}
         >
           <p
@@ -64,12 +65,13 @@ export const AppealsPage = () => {
             item?.id !== 1 && (
               <div>
                 <div
-                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
+                  className=' flex flex-row justify-start  border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
                   onClick={() => select(item?.id)}
                   style={{
-                    height: px(70),
+                    height: item.id === 4? px(60) : px(70),
                     paddingLeft: px(18),
                     paddingRight: px(18),
+                    paddingTop:px(16)
                   }}
                 >
                   <p

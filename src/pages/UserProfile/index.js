@@ -1,17 +1,18 @@
-import { useContext, useEffect, useRef, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { getProfile } from '../../actions/profile';
+import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
+import { Banner } from '../../components/banner';
+import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
-import Banner from '../../components/banner';
-import DraggableModal from '../../components/draggable-modal';
+import { StateContext } from '../../components/state-provider';
+import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
-import ad2Image from '../../assets/images/ad-2.png';
-import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
-import { getProfile } from '../../actions/profile';
-import { StateContext } from '../../components/state-provider';
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 export const UserProfile = () => {
   const dispatch = useDispatch();
@@ -31,17 +32,17 @@ export const UserProfile = () => {
     });
   };
 
-  const navigeRoute = (link) => {
+  const navigeRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
+      const { scrollTop, scrollHeight } = document.documentElement;
 
       prevScrollTop.current = scrollTop;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollableHeight = scrollHeight - window.innerHeight;
       setScrollActiveBottom(window.scrollY >= scrollableHeight - 800);
     };
     window.addEventListener('scroll', handleScroll);
@@ -59,11 +60,13 @@ export const UserProfile = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    (show || showSearch)
-      ? disableBodyScroll(document.querySelector('body'))
-      : enableBodyScroll(document.querySelector('body'));
-  }, [show,showSearch]);
+    show || showSearch
+      ? document.documentElement.classList.add('lock')
+      : document.documentElement.classList.remove('lock');
+  }, [show, showSearch]);
 
+  const zeroId = addLeadingZeros(profile?.id);
+  const number = profile?.name?.length + profile?.surname?.length;
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -75,12 +78,12 @@ export const UserProfile = () => {
       <main>
         <div
           onClick={handleShow}
-          className='  flex flex-col items-center cursor-pointer '
+          className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
           {profile?.profileImage?.url ? (
             <img
-              alt='avatar'
+              alt="avatar"
               style={{
                 width: px(40),
                 height: px(40),
@@ -90,16 +93,19 @@ export const UserProfile = () => {
             />
           ) : (
             <Icon
-              className='cursor-pointer'
+              className="cursor-pointer"
               width={px(40)}
               height={px(40)}
-              viewBox='0 0 40 40'
-              type={'USERPHOTO'}
+              viewBox="0 0 40 40"
+              type="USERPHOTO"
             />
           )}
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>{profile?.name}</h1>
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${profile?.id}`}</h1>
+          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
+            {number <= 15 ? `${profile?.name} ${profile.surname}` : profile?.name}
+          </h1>
+
+          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
 
         <div
@@ -110,9 +116,9 @@ export const UserProfile = () => {
             paddingBottom: px(10),
           }}
         >
-          {UserProfilePageMenuOptions?.map((item) => (
+          {UserProfilePageMenuOptions?.map(item => (
             <div
-              className={`flex flex-row items-center cursor-pointer  ${
+              className={`flex cursor-pointer flex-row items-center  ${
                 item.id === UserProfilePageMenuOptions.length
                   ? ''
                   : 'border-b-solid border-b-[1px] border-b-black'
@@ -140,7 +146,7 @@ export const UserProfile = () => {
                 </div>
               )}
               <h1
-                className='font-normal '
+                className="font-normal "
                 style={{
                   fontSize: `${px(20)}`,
                   lineHeight: `${px(26)}`,
@@ -153,11 +159,11 @@ export const UserProfile = () => {
         </div>
         <Banner />
         <div
-          className=' flex flex-col items-start'
+          className=" flex flex-col items-start"
           style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
         >
           <div
-            className='w-full'
+            className="w-full"
             style={{
               fontSize: `${px(32)}`,
               lineHeight: `${px(43)}`,
@@ -166,7 +172,7 @@ export const UserProfile = () => {
           >
             Добавить кабинет
           </div>
-          <p className='font-normal' style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
+          <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
             Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
           </p>
         </div>
@@ -183,18 +189,20 @@ export const UserProfile = () => {
               paddingLeft: `${px(15)}`,
             }}
           >
-            <div className='border-solid border-black border-[2px] border-opacity-30'>
-              {UserProfilePageOptions?.map((item) => (
+            <div className="border-[2px] border-solid border-black border-opacity-30">
+              {UserProfilePageOptions?.map(item => (
                 <div
                   key={item.id}
                   className={`flex  
                 flex-row items-center border-opacity-30 ${
-                  item.id === 3 ? 'border-b-0' : 'border-b-solid border-black border-b-[2px]'
+                  item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                 }`}
+                  onClick={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
+                  onKeyDown={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
                 >
                   <h1
-                    className='
-                    font-normal '
+                    className="
+                    font-normal "
                     style={{
                       fontSize: `${px(20)}`,
                       lineHeight: `${px(26)}`,
@@ -210,10 +218,10 @@ export const UserProfile = () => {
             </div>
           </div>
 
-          <section className='home__ad home__ad--2'>
-            <div className='container'>
-              <Link to='https://https://yudginstudio.by' target="_blank">
-                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
+          <section className="home__ad home__ad--2">
+            <div className="container">
+              <Link to="https://https://yudginstudio.by" target="_blank">
+                <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
               </Link>
             </div>
           </section>

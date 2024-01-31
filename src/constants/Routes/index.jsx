@@ -63,4 +63,11 @@ export const routes = {
   notificationExtractOffer: '/notification/extract/offer',
   booking: '/booking',
   objectDescription: '/object-description',
+  objectNews: '/object-news',
+  shema: '/object-description/:id/shema/:index',
+  sector: '/sector',
+  offerMenu: '/offer-menu',
+  selection: '/selection',
+  userObject: '/user-object',
+  deleteCard: '/delete-card',
 };

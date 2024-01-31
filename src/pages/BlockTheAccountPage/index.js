@@ -47,11 +47,11 @@ export const BlockTheAccountPage = () => {
     year: `${currentYear}` || '2023',
   });
 
-  const changeHandler = (e) => {
+  const changeHandler = e => {
     setValue(e.target.value);
   };
 
-  const openPicker = (value) => {
+  const openPicker = value => {
     setId(value);
     setShow(true);
   };
@@ -89,10 +89,10 @@ export const BlockTheAccountPage = () => {
   }, [pathname]);
 
   return (
-    <Main title='Заблокировать кабинет' light lineHeight={32}>
+    <Main title="Заблокировать кабинет" light lineHeight={32}>
       <DatePicker
         singleItem={id === 1 || id === 3}
-        title='Календарь'
+        title="Календарь"
         setShow={setShow}
         show={show}
         isDate={id === 2 || (id === 4 && true)}
@@ -115,20 +115,21 @@ export const BlockTheAccountPage = () => {
           id === 1
             ? setTime
             : id === 2
-            ? setStartDate
-            : id === 3
-            ? setEndTime
-            : id === 4
-            ? setEndDate
-            : () => {}
+              ? setStartDate
+              : id === 3
+                ? setEndTime
+                : id === 4
+                  ? setEndDate
+                  : () => {}
         }
         pickerValue={
           id === 1 ? time : id === 2 ? startDate : id === 3 ? endTime : id === 4 ? endDate : ''
         }
-        buttonTitle='Применить'
+        buttonTitle="Применить"
+        isLine
       />
       <p
-        className='font-normal'
+        className="font-normal"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
@@ -143,16 +144,17 @@ export const BlockTheAccountPage = () => {
         }}
       >
         <StyledInput
+          maxLength={60}
           textOpacity={50}
           placeholderOpacity={50}
           title={'Ваша надпись на входе'}
           value={value}
-          onChange={(e) => changeHandler(e)}
+          onChange={e => changeHandler(e)}
           placeholder={'Введите текст (не > 60 зн.)'}
         />
       </div>
 
-      <div className='flex flex-row items-center '>
+      <div className="flex flex-row items-center ">
         <div
           style={{
             paddingRight: px(17),
@@ -160,7 +162,7 @@ export const BlockTheAccountPage = () => {
           }}
         >
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -169,7 +171,7 @@ export const BlockTheAccountPage = () => {
             Заблокировать
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -178,13 +180,13 @@ export const BlockTheAccountPage = () => {
             Указать период
           </p>
         </div>
-        <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
+        <Checkbox onChange={e => setIsChecked(e.target.checked)} checked={isChecked} />
         <div
           style={{
             paddingLeft: px(36),
           }}
         >
-          <Switch  toggle={toggle} setToggle={setToggle} />
+          <Switch toggle={toggle} setToggle={setToggle} />
         </div>
       </div>
       {isChecked && (
@@ -192,16 +194,16 @@ export const BlockTheAccountPage = () => {
           style={{
             gap: px(14),
           }}
-          className='flex'
+          className="flex"
         >
-          {blockTheAccountPageTimeData.map((item) => (
-            <div key={item?.id} className='flex flex-col'>
+          {blockTheAccountPageTimeData.map(item => (
+            <div key={item?.id} className="flex flex-col">
               <p
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                 }}
-                className='opacity-50  font-normal'
+                className="font-normal  opacity-50"
               >
                 {item?.title}
               </p>
@@ -210,9 +212,9 @@ export const BlockTheAccountPage = () => {
                 style={{
                   gap: px(10),
                 }}
-                className='flex flex-row'
+                className="flex flex-row"
               >
-                {item?.data?.map((el) => (
+                {item?.data?.map(el => (
                   <div key={el?.id}>
                     <p
                       style={{
@@ -220,7 +222,7 @@ export const BlockTheAccountPage = () => {
                         lineHeight: px(20),
                         paddingBottom: px(20),
                       }}
-                      className='font-normal  opacity-50'
+                      className="font-normal  opacity-50"
                     >
                       {el?.subTitle}
                     </p>
@@ -229,7 +231,7 @@ export const BlockTheAccountPage = () => {
                         fontSize: px(20),
                         lineHeight: px(26),
                       }}
-                      className='text-black font-normal'
+                      className="font-normal text-black"
                       onClick={() => {
                         openPicker(el?.id);
                       }}
@@ -237,23 +239,21 @@ export const BlockTheAccountPage = () => {
                       {el?.id === 1
                         ? `${time?.hour}`
                         : el?.id === 3
-                        ? `${endTime?.hour}`
-                        : el?.id === 2
-                        ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
-                            selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                              ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
-                              : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                          }.${String(startDate?.year).slice(2, 4)}`
-                        : `${
-                            +endDate?.day < 10 ? '0' + endDate?.day : endDate?.day
-                          }.${       selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                              ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
-                              : selectionsDate?.month?.indexOf(endDate?.month) + 1}.${String(
-                            endDate?.year,
-                          ).slice(2, 4)}`}
+                          ? `${endTime?.hour}`
+                          : el?.id === 2
+                            ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                                selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
+                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                  : selectionsDate?.month?.indexOf(startDate?.month) + 1
+                              }.${String(startDate?.year).slice(2, 4)}`
+                            : `${+endDate?.day < 10 ? '0' + endDate?.day : endDate?.day}.${
+                                selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
+                                  ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                                  : selectionsDate?.month?.indexOf(endDate?.month) + 1
+                              }.${String(endDate?.year).slice(2, 4)}`}
                     </p>
                     <hr
-                      className='text-black opacity-30'
+                      className="text-black opacity-30"
                       style={{
                         marginTop: px(5),
                       }}

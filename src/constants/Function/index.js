@@ -1,9 +1,12 @@
-import { userCardMonthDate } from '../Component';
-import * as XLSX from 'xlsx'
-import { jsPDF } from "jspdf";
-export const getFormatDate = (dateStr, isHours, feedback) => {
-  if (dateStr) {
-    const date = new Date(dateStr);
+import { jsPDF } from 'jspdf';
+import * as XLSX from 'xlsx';
+
+import { selectionsDate, userCardMonthDate } from '../Component';
+import { headers } from '../Component/modal-price';
+
+export const getFormatDate = (dateString, isHours, feedback) => {
+  if (dateString) {
+    const date = new Date(dateString);
 
     const day = date?.getDate()?.toString()?.padStart(2, '0');
     const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
@@ -12,20 +15,18 @@ export const getFormatDate = (dateStr, isHours, feedback) => {
     const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
     if (!isHours && !feedback) {
       return `${day}.${month}.${year} ${hours}:${minutes}`;
-    } else if (feedback) {
+    }
+    if (feedback) {
       const isMonth = userCardMonthDate[month - 1];
 
       return `${day} ${isMonth} ${hours}:${minutes}`;
-    } else {
-      return `${day}.${month}.${year}`;
     }
-  } else {
-    return;
+    return `${day}.${month}.${year}`;
   }
 };
 
-export const getFormatDateHours = (dateStr) => {
-  const date = new Date(dateStr);
+export const getFormatDateHours = dateString => {
+  const date = new Date(dateString);
 
   const hours = date?.getHours()?.toString()?.padStart(2, '0');
   const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
@@ -35,41 +36,145 @@ export const getFormatDateHours = (dateStr) => {
 
 export const getFormatDateDayMonthYear = () => {
   const date = new Date();
-  const day = date?.getDate()?.toString()?.padStart(2, '0');
-  const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
-  const year = date?.getFullYear()?.toString();
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear().toString();
 
-  return ` ${day}.${month}.${year}`;
+  return `${day}.${month}.${year}`;
 };
 
-export const getMinutesString = (minutes) => {
+export const getMinutesString = minutes => {
   const lastDigit = minutes % 10;
   if (lastDigit === 1 && minutes !== 11) {
     return 'минуту';
-  } else if ([2, 3, 4].includes(lastDigit) && ![12, 13, 14].includes(minutes)) {
+  }
+  if ([2, 3, 4].includes(lastDigit) && ![12, 13, 14].includes(minutes)) {
     return 'минуты';
-  } else {
-    return 'минут';
+  }
+  return 'минут';
+};
+
+export const saveEmptyFile = fileType => {
+  switch (fileType) {
+    case 'EXCEL': {
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet([]);
+      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+      XLSX.writeFile(wb, 'empty.xlsx');
+
+      break;
+    }
+    case 'PDF': {
+      const document_ = new jsPDF();
+      document_.save('empty.pdf');
+      break;
+    }
+    case 'TXT (1C)': {
+      const text = '';
+      const filename = 'empty.txt';
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+
+      break;
+    }
+    // No default
   }
 };
 
-export  const saveEmptyFile = (fileType) => {
-  if (fileType === 'EXCEL') {
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.json_to_sheet([]);
-    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-    XLSX.writeFile(wb, 'empty.xlsx');
-  } else if (fileType === 'PDF') {
-    const doc = new jsPDF();
-    doc.save('empty.pdf');
-  } else if (fileType === 'TXT (1C)') {
-    const text = '';
-    const filename = 'empty.txt';
-    const blob = new Blob([text], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-  }
+export const formatDate = dateObject => {
+  const day = dateObject.day < 10 ? `0${dateObject.day}` : dateObject.day;
+  const month = selectionsDate.month.indexOf(dateObject.month) + 1;
+  const monthString = month < 10 ? `0${month}` : month;
+  const year = String(dateObject.year).slice(2, 4);
+
+  return `${day}.${monthString}.${year}`;
 };
+
+export const formatTime = value => {
+  const day = value < 10 ? `0${value}` : value;
+
+  return `${day}`;
+};
+
+export const getPeriod = (id, time, endTime, startDate, endDate) => {
+  const period =
+    id === 1 || id === 3
+      ? formatTime(id === 1 ? time?.hour : endTime?.hour)
+      : formatDate(id === 2 ? startDate : endDate);
+
+  return `${period}`;
+};
+
+export const getMonth = date => {
+  const month = selectionsDate?.month ? selectionsDate.month.indexOf(date) + 1 : undefined;
+
+  return `${month}`;
+};
+
+export const toISO8601 = (data, hour) => {
+  const date = new Date(
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    `${selectionsDate?.month?.indexOf(data?.month) + 1} ${data?.day} ${data?.year} ${hour?.hour}`,
+  );
+  return date.toISOString();
+};
+
+export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
+
+export function createObjectDram(keys, ...arrays) {
+  return keys?.reduce((obj, key, i) => {
+    obj[key] = arrays[i];
+    return obj;
+  }, {});
+}
+
+export function sumThreeStrings(str1, str2, str3) {
+  let sum = 0;
+
+  if (!Number.isNaN(str1)) {
+    sum += Number(str1);
+  }
+
+  if (!Number.isNaN(str2)) {
+    sum += Number(str2);
+  }
+
+  if (!Number.isNaN(str3)) {
+    sum += Number(str3);
+  }
+
+  return sum;
+}
+
+export function getHeader(type, priceDiscountAction) {
+  return headers
+    ?.find(el => el?.type === type)
+    ?.titles?.find(item => item?.priceDiscountAction === priceDiscountAction);
+}
+
+const months = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
+
+export function formatDateForCard(month, year) {
+  console.log(month, year);
+  const formattedMonth = months?.[month];
+  console.log(formattedMonth);
+  const formattedYear = year?.toString()?.slice(-2);
+  return `${formattedMonth}/${formattedYear}`;
+}

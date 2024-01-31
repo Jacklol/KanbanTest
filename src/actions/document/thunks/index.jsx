@@ -1,5 +1,1 @@
-export { addDocument, ADD_DOCUMENT } from './add-document';
-
-
-
-
+export { ADD_DOCUMENT, addDocument } from './add-document';

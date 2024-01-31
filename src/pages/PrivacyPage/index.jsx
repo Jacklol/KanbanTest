@@ -25,12 +25,15 @@ export const PrivacyPage = () => {
           <div className='absolute ' style={{top:px(0.9),right:px(17)}} >
             <Icon type={TypesIcon.MARKER} viewBox="0 0 25 37.357" width={px(25)} height={px(37.357)} />
           </div>
-          <Icon
-            type={TypesIcon.COLORBACK}
-            viewBox="0 0 11.61 19.762"
-            width={px(11.61)}
-            height={px(19.762)}
-          />
+          <div className='cursor-pointer'>
+            <Icon
+              type={TypesIcon.COLORBACK}
+              viewBox="0 0 11.61 19.762"
+              width={px(11.61)}
+              height={px(19.762)}
+            />
+          </div>
+
         </div>
 
         <div className='bg-white' style={{

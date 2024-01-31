@@ -1,21 +1,25 @@
-import { Main, RoundedButton, AdminManager, CustomAlert } from '../../components';
-import { px } from '../../constants/Px';
-import { Icon } from '../../components/Icon';
-import user from '../../assets/images/jonnyDeph.jpg';
-import { useEffect, useState } from 'react';
-import { TypesIcon } from '../../types/TypesIcon';
-import { useNavigate } from 'react-router';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
+
+import { getProfile } from '../../actions/profile';
+import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
+import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components';
+import { Icon } from '../../components/Icon';
+import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
-import { getAdmins, deleteAdmin } from '../../actions/profile-admin';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
   const [adminId, setAdminId] = useState();
+  const [expand, setExpand] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
+  const profile = useSelector(profileSelector);
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
@@ -27,26 +31,50 @@ export const AccountControl = () => {
 
   const removeAdmin = () => {
     dispatch(deleteAdmin({ profileAdminId: adminId }));
-  }
-
+  };
+  useEffect(() => {
+    dispatch(getProfile());
+  }, []);
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
 
   return (
-    <Main title='Управление кабинетом' light lineHeight={32}>
+    <Main title="Управление кабинетом" light lineHeight={32}>
+      <div style={{ paddingRight: px(41) }}>
+        {expand ? (
+          <p
+            className="font-normal"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте
+            кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте кабинетом,
+            объектами и услугами вместе с друзьями или сотрудниками{' '}
+            <u onClick={() => setExpand(!expand)} aria-hidden>
+              скрыть
+            </u>
+          </p>
+        ) : (
+          <p
+            className="line-clamp-3 font-normal"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
+            Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...{' '}
+            <u onClick={() => setExpand(!expand)} aria-hidden>
+              далее
+            </u>
+          </p>
+        )}
+      </div>
+
       <p
-        className='font-normal'
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          paddingRight: px(41),
-        }}
-      >
-        Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...<u>далее</u>
-      </p>
-      <p
-        className='text-[#0a84fe] font-normal'
+        className="font-normal text-[#0a84fe]"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
@@ -57,16 +85,16 @@ export const AccountControl = () => {
         Пригласить для общего управления
       </p>
       <div
-        className='flex flex-row'
+        className="flex flex-row"
         style={{
           paddingBottom: px(10),
           gap: px(10),
         }}
       >
         <img
-          className='rounded-[50%]'
-          src={user}
-          alt='user'
+          className="rounded-[50%]"
+          src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+          alt="user"
           style={{
             height: px(60),
             width: px(60),
@@ -74,25 +102,25 @@ export const AccountControl = () => {
         />
         <div>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
             }}
           >
-            Григорий Отрепьев
+            {profile?.name}
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
             }}
           >
-            ID: 75847575
+            ID: {profile?.id}
           </p>
           <p
-            className='font-normal'
+            className="font-normal"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
@@ -103,7 +131,7 @@ export const AccountControl = () => {
         </div>
       </div>
       <div
-        className='flex flex-row '
+        className="flex flex-row "
         style={{
           gap: px(10),
           marginBottom: px(28),
@@ -123,7 +151,7 @@ export const AccountControl = () => {
             type={TypesIcon.PEOPLES}
             width={px(39.58)}
             height={px(25.131)}
-            viewBox={'0 0 39.58 25.131'}
+            viewBox="0 0 39.58 25.131"
           />
         </RoundedButton>
         <RoundedButton
@@ -134,9 +162,9 @@ export const AccountControl = () => {
           }}
           onClick={addAdmin}
         >
-          <div className=' w-full relative   '>
+          <div className="relative w-full">
             <div
-              className=' absolute flex justify-center items-center'
+              className="absolute flex items-center justify-center"
               style={{
                 top: 0,
                 bottom: 0,
@@ -147,11 +175,11 @@ export const AccountControl = () => {
                 type={TypesIcon.PLUS}
                 width={px(19.785)}
                 height={px(19.785)}
-                viewBox={'0 0 19.785 19.785'}
+                viewBox="0 0 19.785 19.785"
               />
             </div>
             <div
-              className=' absolute flex justify-center items-center '
+              className="absolute flex items-center justify-center"
               style={{
                 top: 0,
                 bottom: 0,
@@ -162,7 +190,7 @@ export const AccountControl = () => {
                 type={TypesIcon.PERSON}
                 width={px(20.226)}
                 height={px(23.012)}
-                viewBox={'0 0 20.226 23.012'}
+                viewBox="0 0 20.226 23.012"
               />
             </div>
           </div>
@@ -170,29 +198,33 @@ export const AccountControl = () => {
       </div>
       {showAdmins && (
         <>
-          <div className='flex items-center gap-[22px] mb-[21px]'>
+          <div className="mb-[21px] flex items-center gap-[22px]">
             <div>
               <Icon
                 type={TypesIcon.ADMINLIST}
                 width={px(26.1)}
                 height={px(34.8)}
-                viewBox='0 0 26.1 34.8'
+                viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className='text-[20px] leading-[26px] font-normal'>Администраторы</p>
+            <p className="text-[20px] font-normal leading-[26px]">Администраторы</p>
           </div>
-          {admins?.map((item, index, array) => (
-            <AdminManager
-              deleteAdmin={setDeleteReq}
-              getId = {setAdminId}
-              admin={item}
-              key={item.name}
-              className={index === array.length - 1 ? 'mb-[22px]' : 'mb-[33.5px] pb-[45.5px]'}
-              style={{
-                borderBottom: index === array.length - 1 ? 'none' : '1px solid rgba(0, 0, 0, 0.3)',
-              }}
-            />
-          ))}
+          {admins
+            ?.slice()
+            ?.sort((a, b) => a.id - b.id)
+            ?.map((item, index, array) => (
+              <AdminManager
+                deleteAdmin={setDeleteReq}
+                getId={setAdminId}
+                admin={item}
+                key={item.name}
+                className={index === array.length - 1 ? 'mb-[22px]' : 'mb-[33.5px] pb-[45.5px]'}
+                style={{
+                  borderBottom:
+                    index === array.length - 1 ? 'none' : '1px solid rgba(0, 0, 0, 0.3)',
+                }}
+              />
+            ))}
         </>
       )}
       {deleteReq && (
@@ -202,22 +234,11 @@ export const AccountControl = () => {
             setDeleteReq(false);
           }}
           onClickButtonClose={() => setDeleteReq(false)}
-          title={'Вы уверены, что хотите удалить администратора'}
-          buttonLeftText={'Отмена'}
-          buttonRightText={'Удалить'}
-        >
-        </CustomAlert>
-      )}
-      {/* {submit && (
-        <CustomAlert
-          onClickButtonSubmit={() => setSubmit(false)}
-
-          title={'Временно'}
-          single
-          buttonRightText={'Ок'}
+          title="Вы уверены, что хотите удалить администратора"
+          buttonLeftText="Отмена"
+          buttonRightText="Удалить"
         />
-      )} */}
-
+      )}
     </Main>
   );
 };
