@@ -20,7 +20,6 @@ export const Main = ({
   feedback,
   paddingBottom,
   withUserId,
-  withBanner,
   titleWidth,
   marginTop,
   // eslint-disable-next-line sonarjs/cognitive-complexity
@@ -54,8 +53,7 @@ export const Main = ({
                 </p>
               </div>
             )}
-            {withBanner && <Banner />}
-
+          
             <div
               className=" absolute top-0"
               style={{
@@ -93,7 +91,7 @@ export const Main = ({
           <div
             style={{
               marginTop: `${marginTop || 0}`,
-              padding: `${withBanner ? px(10) : px(19)} ${px(15)} ${px(18)} ${px(15)}`,
+              padding: ` ${px(19)} ${px(15)} ${px(18)} ${px(15)}`,
             }}
           >
             {title &&

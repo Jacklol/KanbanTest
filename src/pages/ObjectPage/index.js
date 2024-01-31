@@ -58,6 +58,8 @@ export const ObjectPage = () => {
     setIsLocked(!isLocked);
   };
 
+
+
   const handleFavourites = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === event?.id))
@@ -121,7 +123,6 @@ export const ObjectPage = () => {
     { id: 5, number: '81D' },
   ];
   const locationDropdownList = eventType === 'FISHING' && event?.Location;
-
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
   return (
     <>
