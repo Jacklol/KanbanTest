@@ -9,6 +9,7 @@ import {
   alphabet,
   assistantData,
   sectorData,
+  assistantDataWithZero
 } from '../../../../../../../../../constants/Component/date-picker';
 import { useDidMountEffect } from '../../../../../../../../hooks';
 import { Button, DynamicImageSlider, Picker } from '../../../../../../../../shared';
@@ -124,7 +125,7 @@ export const RestFields = () => {
           }}
           onChange={v =>
             setSectorFields({
-              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.join(''),
+              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.filter(item => item !== '-')?.join(''),
             })
           }
           value={{
@@ -169,7 +170,7 @@ export const RestFields = () => {
                 picker: {
                   title: 'Вместимость',
                   data: {
-                    capacityNumber: assistantData?.assistant.map(mappedItem =>
+                    capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
                       mappedItem.toString(),
                     ),
                   },
@@ -247,7 +248,7 @@ export const RestFields = () => {
                 picker: {
                   title: 'Вместимость',
                   data: {
-                    capacityNumber: assistantData?.assistant.map(mappedItem =>
+                    capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
                       mappedItem.toString(),
                     ),
                   },
@@ -280,7 +281,7 @@ export const RestFields = () => {
                 picker: {
                   title: 'Спальное место',
                   data: {
-                    sleepPlaces: assistantData?.assistant.map(mappedItem => mappedItem.toString()),
+                    sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
                   },
                   value: {
                     sleepPlaces,
