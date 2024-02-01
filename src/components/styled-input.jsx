@@ -140,7 +140,7 @@ export const StyledInput = ({
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
         >
-          <option value="Выбор из списка" selected>
+          <option value='' selected>
             Выбор из списка
           </option>
           {options?.map(e => (

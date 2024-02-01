@@ -204,6 +204,13 @@ export const ObjectDescriptionComponent = ({
   };
 
   const handleInputChange = (key, value) => {
+    if(key==='country'){
+      setInputsData(previousInputs => ({
+        ...previousInputs,
+        region: '',
+        area:''
+      }));
+    }
     if (key === 'geo') {
       setInputsData(previousInputs => ({
         ...previousInputs,
