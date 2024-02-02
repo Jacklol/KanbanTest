@@ -14,7 +14,6 @@ export const RegistrationObjectPage = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
-  const [submitControll,setSubmitControll] = useState (false)
 
   const onSubmit = async event_ => {
     event_.preventDefault();
