@@ -265,7 +265,7 @@ export const NotificationsPage = () => {
                                         height: px(40),
                                         borderRadius: px(40),
                                       }}
-                                      src={item?.notificationAvatar}
+                                      src={`${process.env.REACT_APP_STATIC_URL}${item?.notificationAvatar}`}
                                     />
                                   ) : (
                                     <img

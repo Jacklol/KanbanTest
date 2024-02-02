@@ -117,16 +117,20 @@ export const OffersPage = () => {
           </p>
         </div>
         <div
+          className="isolate overflow-hidden"
           style={{
             position: 'absolute',
             top: px(249),
             left: px(120),
             zIndex: 6,
+            borderRadius: px(9999),
           }}
         >
           <img
             src={
-              object?.EventAttachment?.find?.(e => e?.type === 'LOGO') || '/offer-menu-image.png'
+              `${process.env.REACT_APP_STATIC_URL}${
+                object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
+              }` || '/offer-menu-image.png'
             }
             alt="map"
             style={{
