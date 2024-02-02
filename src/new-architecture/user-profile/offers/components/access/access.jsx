@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
 import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -131,7 +132,15 @@ export const Access = () => {
             РЫБАЛКА
           </p>
           <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-            <Checkbox checked={type === 'FISHING'} onChange={() => setType('FISHING')} />
+            <Checkbox
+              checked={type === 'FISHING'}
+              onChange={() => {
+                setType('FISHING');
+                setUserProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                });
+              }}
+            />
           </div>
         </div>
 
@@ -215,7 +224,15 @@ export const Access = () => {
             ОТДЫХ
           </p>
           <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-            <Checkbox checked={type === 'RELAX'} onChange={() => setType('RELAX')} />
+            <Checkbox
+              checked={type === 'REST'}
+              onChange={() => {
+                setType('REST');
+                setUserProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'REST')?.id,
+                });
+              }}
+            />
           </div>
         </div>
 
@@ -299,7 +316,15 @@ export const Access = () => {
             УСЛУГИ
           </p>
           <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
-            <Checkbox checked={type === 'SERVICE'} onChange={() => setType('SERVICE')} />
+            <Checkbox
+              checked={type === 'SERVICE'}
+              onChange={() => {
+                setType('SERVICE');
+                setUserProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
+                });
+              }}
+            />
           </div>
         </div>
       </div>
@@ -341,11 +366,13 @@ export const Access = () => {
 
       <div className="container" style={{ marginBottom: px(20) }}>
         <Dropdown
+          key={selectedLocationId}
           items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
           // eslint-disable-next-line unicorn/consistent-destructuring
           value={selectedLocation?.id}
           onChange={id => {
             setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
+            setType(locations?.find(i => i?.id === id)?.type);
           }}
         />
       </div>
@@ -424,6 +451,7 @@ export const Access = () => {
           groups: locations
             ?.filter(item => item.id === selectedLocationId)[0]
             ?.allowanceSectionGroups.map(item => item.groupNumber)
+            // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}

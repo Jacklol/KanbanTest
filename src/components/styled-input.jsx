@@ -34,6 +34,7 @@ export const StyledInput = ({
   onKeyDown,
   maxLength,
   titleColor,
+  center,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -152,7 +153,8 @@ export const StyledInput = ({
       ) : numberType ? (
         <input
           maxLength={maxLength}
-          value={value?.replace(/[^0-9]/g, '')}
+          //value={value?.replace(/[^0-9]/g, '')}
+          value={value}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
@@ -166,8 +168,9 @@ export const StyledInput = ({
           }
           style={{
             lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
+            fontSize: `${center? px(26) : px(20)}`,
             height: `${px(26)}`,
+            textAlign: `${center && 'center'}`,
           }}
           className={`outline-none ${
             cursorPointer && 'cursor-pointer'

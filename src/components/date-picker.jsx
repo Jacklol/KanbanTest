@@ -89,7 +89,7 @@ export const DatePicker = ({
           value={pickerValue}
           onChange={setPickerValue}
         >
-          {Object.keys(modifierData).map((name, index) => (
+          {Object?.keys(modifierData)?.map((name, index) => (
             <Picker.Column
               style={{
                 display: 'flex',
@@ -100,7 +100,7 @@ export const DatePicker = ({
               key={name}
               name={name}
             >
-              {modifierData?.[name].map(option => (
+              {modifierData?.[name]?.map(option => (
                 <Picker.Item
                   key={option}
                   value={option}

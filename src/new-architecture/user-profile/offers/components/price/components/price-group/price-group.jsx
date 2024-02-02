@@ -6,7 +6,7 @@ import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 import { PriceSettings } from '../price-settings';
 
-export const PriceGroup = ({ data, sectors, type }) => {
+export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   const {
     data: { priceGroup, selectedSector },
     setData: setUserProfile,
@@ -28,8 +28,6 @@ export const PriceGroup = ({ data, sectors, type }) => {
   useEffect(() => {
     if (priceGroup[0]?.sectionGroupId !== data.id) setHide(false);
   }, [priceGroup]);
-
-  console.log(priceGroup);
 
   return (
     <section className="container">
@@ -54,15 +52,21 @@ export const PriceGroup = ({ data, sectors, type }) => {
 
       <div>
         <div className="flex items-center justify-between">
-          <p style={{ fontSize: px(32), lineHeight: px(32) }}>Тарифы</p>
+          <p style={{ fontSize: px(32), lineHeight: px(32) }}>
+            {priceDiscountAction === 'price'
+              ? 'Тарифы'
+              : priceDiscountAction === 'discount'
+                ? 'Скидка'
+                : 'Акция'}
+          </p>
           <div>
             <button
               type="button"
               className="font-normal"
               onClick={async () => {
-                await updateUserProfile();
                 setHide(!hide);
                 setPriceGroup(data.prices);
+                updateUserProfile();
               }}
               style={{
                 fontSize: px(15),
@@ -84,38 +88,6 @@ export const PriceGroup = ({ data, sectors, type }) => {
 
         {priceGroup[0]?.sectionGroupId === data.id && hide && <PriceSettings type={type} />}
       </div>
-      {/* <div>
-        <div className="flex items-center justify-between">
-          <p style={{ fontSize: px(32), lineHeight: px(32) }}>Допуск</p>
-          <div>
-            <button
-              type="button"
-              className="font-normal"
-              onClick={async () => {
-                await updateUserProfile();
-                setHide(!hide);
-                setPriceGroup(data);
-              }}
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                color: '#0A84FE',
-                cursor: 'pointer',
-              }}
-            >
-              {priceGroup.id === data.id && hide ? 'скрыть' : 'показать'}
-            </button>
-          </div>
-        </div>
-        <p
-          style={{ width: px(260), fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
-          className="font-normal"
-        >
-          Выберите периоды. Установите права и условия:
-        </p>
-
-        {priceGroup.id === data.id && hide && <AccessSettings type={type} />}
-      </div> */}
     </section>
   );
 };
