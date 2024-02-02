@@ -28,7 +28,8 @@ export const ObjectFeedbackPage = () => {
   }, [pathname]);
 
   const arr = [1, 2, 3, 4, 5];
-console.log(data)
+  
+
   return (
     <ObjectFeedbackHeader
       title="Отзывы"
@@ -64,7 +65,7 @@ console.log(data)
           </div>
         ))}
       </div>
-      <div style={{ marginTop: px(20) }}>
+      { (data && (data[0]?.negativeText || data[0]?.positiveText)) && <div style={{ marginTop: px(20) }}>
         {seeAllFeedback
           ? data?.map(item => {
               if (item) return <FeedbackComponent data={item} countFeedback={data.length} />;
@@ -86,7 +87,8 @@ console.log(data)
             Посмотреть все
           </Button>
         )}
-      </div>
+      </div>}
+      
     </ObjectFeedbackHeader>
   );
 };
