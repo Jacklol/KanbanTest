@@ -6,7 +6,7 @@ import { getEvent, locationEvent } from '../actions/event';
 import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
 import { cardsSelector } from '../selectors/event';
-import Card from './card';
+import { Card } from './card';
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [

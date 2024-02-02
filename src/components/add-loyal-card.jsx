@@ -15,10 +15,9 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
     }}
   >
     <div
-      className=" flex-column flex border-[1px] border-solid border-[#707070]  "
+      className="flex-column flex"
       style={{
         padding: `${px(0)} ${px(20)} ${px(10)} ${px(20)}`,
-        borderRadius: px(10),
       }}
     >
       <div

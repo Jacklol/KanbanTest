@@ -2,7 +2,7 @@ import React from 'react';
 
 import { px } from '../constants/Px';
 
-export const CardInformation = ({ data, onChange }) => (
+export const CardInformation = ({ data, onChange, cardHolder }) => (
   <div className="w-full">
     {data?.map(el => (
       <div
@@ -10,7 +10,7 @@ export const CardInformation = ({ data, onChange }) => (
           paddingTop: px(25),
           paddingBottom: px(25),
         }}
-        key={el?.drumId}
+        key={cardHolder ? el?.id : el?.drumId}
         className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "
       >
         <p
@@ -22,21 +22,36 @@ export const CardInformation = ({ data, onChange }) => (
         >
           {el?.title}
         </p>
-        <div
-          onClick={() => onChange && onChange(el?.drumId)}
-          onKeyDown={() => onChange && onChange(el?.drumId)}
-        >
-          <p
-            className="font-normal"
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              color: el?.color,
-            }}
+        {cardHolder ? (
+          <div>
+            <p
+              className="font-normal"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                color: el?.color,
+              }}
+            >
+              {el?.value}
+            </p>
+          </div>
+        ) : (
+          <div
+            onClick={() => onChange && onChange(el?.drumId)}
+            onKeyDown={() => onChange && onChange(el?.drumId)}
           >
-            {el?.value}
-          </p>
-        </div>
+            <p
+              className="font-normal"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                color: el?.color,
+              }}
+            >
+              {el?.value}
+            </p>
+          </div>
+        )}
       </div>
     ))}
   </div>

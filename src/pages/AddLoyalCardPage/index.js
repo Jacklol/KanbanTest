@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -35,6 +35,8 @@ export const AddLoyalCardPage = () => {
   const [drumId, setDrumId] = useState(1);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
+  console.log('selectedOption>', selectedOption);
+  useEffect(() => {}, [selectedOption]);
   const [values, setValues] = useState({
     allowance: '',
     generalInformation: '',
@@ -147,13 +149,12 @@ export const AddLoyalCardPage = () => {
                 values.priceSecondNumber,
                 values.priceThirdNumber,
               ).toString()
-            : 0,
+            : '0',
         cardDiscount: removePercent(values?.cardDiscount),
         cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
         cardType: cardTypes?.[values?.kind],
         displayLogo: false,
         eventId: activeId?.toString(),
-  
       }),
     );
 
