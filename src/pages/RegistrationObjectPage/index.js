@@ -14,15 +14,22 @@ export const RegistrationObjectPage = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
+  const [submitControll,setSubmitControll] = useState (false)
 
   const onSubmit = async event_ => {
     event_.preventDefault();
     try {
-      await dispatch(addEvent({ name }));
+     await dispatch(addEvent({ name }));
     } catch {
       console.log('RegistrationObjectPage');
     }
+    finally{
+      setName('')
+    }
+  
   };
+
+
 
   const handleChangePhone = event => {
     const input = event.target.value.replaceAll(/\D/g, '');
