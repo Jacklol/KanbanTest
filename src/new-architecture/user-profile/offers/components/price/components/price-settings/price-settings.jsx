@@ -5,12 +5,13 @@ import React, { useState } from 'react';
 import { useUserProfile } from '../../../../../hooks';
 import { PriceRate } from '../price-rate';
 
-export const PriceSettings = ({ type }) => {
+export const PriceSettings = ({ data, type, priceDiscountAction }) => {
   const [priceRate, setPriceRate] = useState();
 
   const {
     data: { priceGroup, currentPriceGroup, currentPromotionGroup, currentDiscountGroup },
     setData: setUserProfile,
+    updateFunction: updateUserProfile,
   } = useUserProfile();
 
   const setCurrentPriceGroup = fields =>
@@ -29,61 +30,65 @@ export const PriceSettings = ({ type }) => {
       },
     });
 
+  const setCurrentDiscountGroup = fields =>
+    setUserProfile({
+      currentDiscountGroup: {
+        ...currentDiscountGroup,
+        ...fields,
+      },
+    });
+
+  const handleChange = async time => {
+    await updateUserProfile();
+    setPriceRate(time);
+    setCurrentPriceGroup({ ...data.prices.find(item => item.type === time) });
+    setCurrentPromotionGroup({ ...data.promotions.find(item => item.type === time) });
+    setCurrentDiscountGroup({ ...data.discounts.find(item => item.type === time) });
+  };
+
   return (
     <div>
       {priceGroup && (
         <PriceRate
           locationType={type}
+          priceDiscountAction={priceDiscountAction}
           priceInfo={priceGroup.find(item => item.type === 'DAY')}
           type="День"
           checked={priceRate === 'DAY'}
-          onChange={() => {
-            setPriceRate('DAY');
-            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'DAY') });
-            setCurrentPromotionGroup({ ...priceGroup.find(item => item.type === 'DAY') });
-          }}
+          onChange={() => handleChange('DAY')}
         />
       )}
 
       {priceGroup && (
         <PriceRate
+          priceDiscountAction={priceDiscountAction}
           locationType={type}
           priceInfo={priceGroup.find(item => item.type === 'TWHOUR')}
           type="Сутки"
           checked={priceRate === 'TWHOUR'}
-          onChange={() => {
-            setPriceRate('TWHOUR');
-            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'TWHOUR') });
-            setCurrentPromotionGroup({ ...priceGroup.find(item => item.type === 'TWHOUR') });
-          }}
+          onChange={() => handleChange('TWHOUR')}
         />
       )}
 
       {priceGroup && (
         <PriceRate
+          priceDiscountAction={priceDiscountAction}
           locationType={type}
           priceInfo={priceGroup.find(item => item.type === 'NIGHT')}
           type="Ночь"
           checked={priceRate === 'NIGHT'}
-          onChange={() => {
-            setPriceRate('NIGHT');
-            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'NIGHT') });
-            setCurrentPromotionGroup({ ...priceGroup.find(item => item.type === 'NIGHT') });
-          }}
+          onChange={() => handleChange('NIGHT')}
         />
       )}
 
       {priceGroup && (
         <PriceRate
+          priceDiscountAction={priceDiscountAction}
           locationType={type}
           priceInfo={priceGroup.find(item => item.type === 'HOUR')}
           type="Час"
           checked={priceRate === 'HOUR'}
-          onChange={() => {
-            setPriceRate('HOUR');
-            setCurrentPriceGroup({ ...priceGroup.find(item => item.type === 'HOUR') });
-            setCurrentPromotionGroup({ ...priceGroup.find(item => item.type === 'HOUR') });
-          }}
+          onChange={() => handleChange('HOUR')}
         />
       )}
     </div>

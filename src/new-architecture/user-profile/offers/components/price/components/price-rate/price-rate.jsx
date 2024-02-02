@@ -3,6 +3,7 @@ import React, { useLayoutEffect, useState } from 'react';
 
 import { Checkbox, TarifCard } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
+import { DiscountInfo } from '../discount-info';
 import { PriceInfo } from '../price-info';
 import { PromotionInfo } from '../promotion-info';
 
@@ -11,6 +12,8 @@ export const PriceRate = ({
   checked: defaultChecked = false,
   onChange,
   locationType,
+  priceDiscountAction,
+  type,
 }) => {
   const [checked, setChecked] = useState();
 
@@ -40,11 +43,18 @@ export const PriceRate = ({
           }}
         >
           <TarifCard
-            price={priceInfo.cost || '0'}
+            price={
+              Math.min(
+                +priceInfo.caughtValue,
+                +priceInfo.helpValue,
+                +priceInfo.withNormValue,
+                +priceInfo.withoutNormValue,
+              ) || '0'
+            }
             isSunActive
             time={priceInfo.periodStart || '00:00'}
             endTime={priceInfo.periodEnd || '00:00'}
-            typeTime={priceInfo.type}
+            typeTime={type}
           />
         </div>
         <Checkbox
@@ -57,8 +67,11 @@ export const PriceRate = ({
         />
       </div>
 
-      {/* {checked && <PriceInfo locationType={locationType} />} */}
-      {checked && <PromotionInfo locationType={locationType} />}
+      {checked && priceDiscountAction === 'price' && <PriceInfo locationType={locationType} />}
+      {checked && priceDiscountAction === 'action' && <PromotionInfo locationType={locationType} />}
+      {checked && priceDiscountAction === 'discount' && (
+        <DiscountInfo locationType={locationType} />
+      )}
     </div>
   );
 };

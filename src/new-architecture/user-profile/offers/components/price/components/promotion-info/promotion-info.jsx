@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-expressions */
 /* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-useless-spread */
 /* eslint-disable sonarjs/no-duplicate-string */
@@ -6,7 +7,7 @@ import { useDispatch } from 'react-redux';
 
 import { updatePromotion } from '../../../../../../../actions/section-promotion';
 import { interestData } from '../../../../../../../constants/Component/date-picker';
-import { Picker, PickerInput } from '../../../../../../shared';
+import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 import { PromotionPeriod } from '../promotion-period';
@@ -17,18 +18,11 @@ export const PromotionInfo = ({ locationType }) => {
   const [showCost, setShowcost] = useState(false);
   const [showCaughtValue, setShowCaughtValue] = useState(false);
   const [showWithoutNorm, setShowWithoutNorm] = useState(false);
-  const [showObjectCheckoutPenalty, setShowObjectCheckoutPenalty] = useState(false);
-  const [showObjectWeekendExtraCharge, setShowObjectWeekendExtraCharge] = useState(false);
-  const [showWeekendExtraCharge, setShowWeekendExtraCharge] = useState(false);
-  const [showCheckoutPenalty, setShowCheckoutPenalty] = useState(false);
-  const [showDemage, setShowDemage] = useState(false);
-  const [showDeposit, setShowDeposit] = useState(false);
   const dispatch = useDispatch();
 
   const {
     data: { currentPromotionGroup },
     setData: setUserProfile,
-    updateFunction: updateUserProfile,
   } = useUserProfile();
 
   const setCurrentPromotionGroup = fields =>
@@ -58,16 +52,12 @@ export const PromotionInfo = ({ locationType }) => {
     sectionGroupId,
   } = currentPromotionGroup || {};
 
-  useEffect(() => {
-    if (!cost) setCurrentPromotionGroup({ cost: '0%' });
-  }, []);
-
   const tariffForFirstGuest = [
     {
       id: 1,
       title: 'Поймал - отпусти',
       isCheckbox: true,
-      checkedValue: false,
+      checkedValue: 'isCaught',
       checkValue: 'caughtValue',
       value: 'caughtValue',
       show: showCaughtValue,
@@ -88,8 +78,8 @@ export const PromotionInfo = ({ locationType }) => {
       title: 'С нормой вылова',
       isCheckbox: true,
       checkedValue: 'isWithNorm',
-      checkValue: 'withNormVakue',
-      value: 'withNormVakue',
+      checkValue: 'withNormValue',
+      value: 'withNormValue',
       show: showWithNorm,
       setShow: setShowWithNorm,
     },
@@ -105,23 +95,11 @@ export const PromotionInfo = ({ locationType }) => {
     },
   ];
 
-  const objectOnTheCoast = [
-    {
-      id: 1,
-      title: 'Стоимость аренды',
-      checkValue: 'rentCost',
-      value: 'cost',
-      show: showCost,
-      setShow: setShowcost,
-    },
-  ];
-
   useEffect(() => {
     if (currentPromotionGroup)
       dispatch(
         updatePromotion({
           data: {
-            // caughtReleaseChecked,
             id,
             type,
             periodStart,
@@ -144,9 +122,19 @@ export const PromotionInfo = ({ locationType }) => {
       );
   }, [currentPromotionGroup]);
 
+  useEffect(() => {
+    if (!cost) setCurrentPromotionGroup({ cost: '0%' });
+    if (!caughtValue) setCurrentPromotionGroup({ caughtValue: '0%' });
+    if (!withNormValue) setCurrentPromotionGroup({ withNormValue: '0%' });
+    if (!withoutNormValue) setCurrentPromotionGroup({ withoutNormValue: '0%' });
+    if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
+  }, []);
+
   return (
     <>
-      <PromotionPeriod start={periodStart} end={periodEnd} />
+      <div style={{ marginBottom: px(40) }}>
+        <PromotionPeriod start={periodStart} end={periodEnd} />
+      </div>
       <div>
         {locationType === 'FISHING' && (
           <>
@@ -158,7 +146,7 @@ export const PromotionInfo = ({ locationType }) => {
               }}
               className="font-normal"
             >
-              Скидка на Тарифы
+              Акция на Тарифы
             </p>
             <div
               style={{
@@ -188,19 +176,15 @@ export const PromotionInfo = ({ locationType }) => {
                       {item?.isCheckbox && (
                         <div
                           aria-hidden
-                          value={currentPromotionGroup[item.checkedValue]}
                           onClick={() => {
-                            setCurrentPromotionGroup({
-                              ...currentPromotionGroup,
-                              ...{ [item.checkedValue]: !item.checkedValue },
-                            });
+                            item.id === 1 && setCurrentPromotionGroup({ isCaught: !isCaught });
+                            item.id === 2 &&
+                              setCurrentPromotionGroup({ isWithoutNorm: !isWithoutNorm });
+                            item.id === 3 && setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
+                            item.id === 4 && setCurrentPromotionGroup({ isHelp: !isHelp });
                           }}
-                          /* value={currentPriceGroup?.rate[0][item.checkValue]} */
-                          /* onClick={() => handleInputChange(item)}
-                    onKeyDown={() => handleInputChange(item?.key, !checkboxes?.[item?.key])} */
                           className={` cursor-pointer ${
-                            currentPromotionGroup?.rate?.filter(i => i.title === item.title)[0]
-                              ?.checked
+                            currentPromotionGroup?.[item.checkedValue]
                               ? 'bg-[#0a84fe]'
                               : 'border-[1px] border-solid border-[#000] bg-white'
                           }`}
@@ -224,35 +208,64 @@ export const PromotionInfo = ({ locationType }) => {
                       </div>
                     </div>
                   </div>
-                  {item.title === 'Наценка на выходные' ? (
+                  {item.id === 1 && (
                     <Picker
                       singleItem
-                      title="Наценка на выходные"
-                      show={item.show}
-                      onClose={() => item.setShow(false)}
+                      title="Скидка"
+                      show={showCaughtValue}
+                      onClose={() => setShowCaughtValue(false)}
                       data={{
-                        weekendExtraCharge: interestData.interest,
+                        caughtValue: interestData.interest,
                       }}
-                      onChange={({ weekendExtraCharge }) =>
-                        setCurrentPromotionGroup({ weekendExtraCharge })
-                      }
-                      value={currentPromotionGroup[item.value] || '0 %'}
+                      onChange={({ caughtValue }) => setCurrentPromotionGroup({ caughtValue })}
+                      value={caughtValue || '0 %'}
                       button
                       isLine
                     />
-                  ) : (
-                    <PickerInput
+                  )}
+                  {item.id === 2 && (
+                    <Picker
                       singleItem
-                      title="Стоимость. Цена"
-                      show={item.show}
-                      onClose={() => item.setShow(false)}
-                      onChange={vl =>
-                        setCurrentPromotionGroup({
-                          ...currentPromotionGroup,
-                          ...{ [item.value]: +vl },
-                        })
+                      title="Скидка"
+                      show={showWithoutNorm}
+                      onClose={() => setShowWithoutNorm(false)}
+                      data={{
+                        withoutNormValue: interestData.interest,
+                      }}
+                      onChange={({ withoutNormValue }) =>
+                        setCurrentPromotionGroup({ withoutNormValue })
                       }
-                      value={currentPromotionGroup[item.value]}
+                      value={withoutNormValue || '0 %'}
+                      button
+                      isLine
+                    />
+                  )}
+                  {item.id === 3 && (
+                    <Picker
+                      singleItem
+                      title="Скидка"
+                      show={showWithNorm}
+                      onClose={() => setShowWithNorm(false)}
+                      data={{
+                        withNormValue: interestData.interest,
+                      }}
+                      onChange={({ withNormValue }) => setCurrentPromotionGroup({ withNormValue })}
+                      value={withNormValue || '0 %'}
+                      button
+                      isLine
+                    />
+                  )}
+                  {item.id === 4 && (
+                    <Picker
+                      singleItem
+                      title="Скидка"
+                      show={showHelp}
+                      onClose={() => setShowHelp(false)}
+                      data={{
+                        helpValue: interestData.interest,
+                      }}
+                      onChange={({ helpValue }) => setCurrentPromotionGroup({ helpValue })}
+                      value={helpValue || '0 %'}
                       button
                       isLine
                     />
@@ -260,42 +273,6 @@ export const PromotionInfo = ({ locationType }) => {
                 </div>
               ))}
               <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} />
-              <div
-                style={{
-                  paddingTop: px(3),
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                  className="font-normal opacity-50"
-                >
-                  Предельное время позднего выезда
-                </p>
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                  }}
-                  className="font-normal opacity-50"
-                >
-                  Период
-                </p>
-              </div>
-              <div>
-                <div
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    paddingBottom: px(3),
-                  }}
-                  className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
-                >
-                  2 часа
-                </div>
-              </div>
             </div>
           </>
         )}
@@ -344,75 +321,19 @@ export const PromotionInfo = ({ locationType }) => {
             </div>
             <Picker
               singleItem
-              title="Стоимость. Цена"
+              title="Скидка"
               show={showCost}
               onClose={() => setShowcost(false)}
               data={{
                 cost: interestData.interest,
               }}
-              onChange={cost => setCurrentPromotionGroup({ ...currentPromotionGroup, ...{ cost } })}
-              value={cost}
+              onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
+              value={cost || '0 %'}
               button
               isLine
             />
           </div>
         </div>
-
-        <div
-          style={{
-            paddingTop: px(18),
-            paddingBottom: px(13),
-          }}
-        >
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Предельное время позднего выезда
-          </p>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-normal opacity-50"
-          >
-            Период
-          </p>
-        </div>
-        <div>
-          <div
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              paddingBottom: px(5),
-            }}
-            className="inline-block border-b-[1px] border-solid border-black border-opacity-30 font-normal"
-            /* onClick={() => {
-                  openPicker(12);
-                }}
-                onKeyDown={() => {
-                  openPicker(12);
-                }} */
-          >
-            {/* {pickerDate?.ashoreСheckoutTimeLimit} */} 2 часа
-          </div>
-        </div>
-        {/* <DatePicker
-        isLine
-        modalId={1}
-        singleItem
-        title={"drumData?.[pickerId]?.title"}
-        show={dram}
-        setShow={setDram}
-        data={['1', '2']}
-        setPickerValue={setVal}
-        pickerValue={val}
-        buttonTitle="Применить"
-      /> */}
       </div>
     </>
   );

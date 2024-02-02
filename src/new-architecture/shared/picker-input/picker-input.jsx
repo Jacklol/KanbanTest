@@ -47,8 +47,6 @@ export const PickerInput = ({
     }
   };
 
-  console.log(value);
-
   useEffect(() => {
     if (onChange) onChange(value);
   }, [value]);

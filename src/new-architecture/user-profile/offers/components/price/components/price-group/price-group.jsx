@@ -86,7 +86,9 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
           Выберите периоды. Установите цены и условия:
         </p>
 
-        {priceGroup[0]?.sectionGroupId === data.id && hide && <PriceSettings type={type} />}
+        {priceGroup[0]?.sectionGroupId === data.id && hide && (
+          <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
+        )}
       </div>
     </section>
   );

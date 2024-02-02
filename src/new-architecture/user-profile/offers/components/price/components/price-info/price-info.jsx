@@ -279,6 +279,7 @@ export const PriceInfo = ({ locationType }) => {
         className="flex flex-col"
         style={{
           gap: px(10),
+          marginBottom: px(40),
         }}
       >
         <div>
@@ -646,7 +647,37 @@ export const PriceInfo = ({ locationType }) => {
                     </div>
                   </div>
                 </div>
-                <PickerInput
+                {item.title === 'Наценка на выходные' ? (
+                  <Picker
+                    singleItem
+                    title="Наценка на выходные"
+                    show={item.show}
+                    onClose={() => item.setShow(false)}
+                    data={{
+                      objectWeekendExtraCharge: interestData.interest,
+                    }}
+                    onChange={({ objectWeekendExtraCharge }) =>
+                      setCurrentPriceGroup({ objectWeekendExtraCharge })
+                    }
+                    value={currentPriceGroup[item.value] || '0 %'}
+                    button
+                    isLine
+                  />
+                ) : (
+                  <PickerInput
+                    singleItem
+                    title="Стоимость. Цена"
+                    show={item.show}
+                    onClose={() => item.setShow(false)}
+                    onClick={vl =>
+                      setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
+                    }
+                    value={currentPriceGroup[item.value]}
+                    button
+                    isLine
+                  />
+                )}
+                {/* <PickerInput
                   singleItem
                   title="Стоимость. Цена"
                   show={item.show}
@@ -657,7 +688,7 @@ export const PriceInfo = ({ locationType }) => {
                   value={currentPriceGroup[item.value]}
                   button
                   isLine
-                />
+                /> */}
               </div>
             ))}
         </div>
