@@ -177,7 +177,7 @@ export const ObjectPage = () => {
               lineHeight: px(26),
               gap: px(11),
             }}
-            onClick={() => navigate('/object-feedback',{state:event.id})}
+            onClick={() => navigate('/object-feedback',{state:event?.id})}
             aria-hidden
           >
             <div className="flex flex-row" style={{ gap: px(4.7) }}>
