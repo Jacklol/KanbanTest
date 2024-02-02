@@ -58,6 +58,7 @@ export const SectorModal = ({
           paddingTop: px(10),
           overflowY: 'auto',
           minHeight: px(568),
+          margin: '0 auto',
           /* height: '100vh', */
           /* maxHeight: '-webkit-fill-available', */
         }}

@@ -1,5 +1,5 @@
 /* eslint-disable no-shadow */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
 import { useUserProfile } from '../../../../../hooks';
@@ -39,11 +39,11 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
     });
 
   const handleChange = async time => {
-    await updateUserProfile();
     setPriceRate(time);
     setCurrentPriceGroup({ ...data.prices.find(item => item.type === time) });
     setCurrentPromotionGroup({ ...data.promotions.find(item => item.type === time) });
     setCurrentDiscountGroup({ ...data.discounts.find(item => item.type === time) });
+    await updateUserProfile();
   };
 
   return (

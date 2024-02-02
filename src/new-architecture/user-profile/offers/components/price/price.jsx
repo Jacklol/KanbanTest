@@ -371,61 +371,6 @@ export const Price = () => {
           price
         />
       )}
-
-      {/* {selectedSector && (
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
-            }}
-            className="flex"
-          >
-            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-              <Icon
-                type={TypesIcon.MOVETOANOTHERGROUP}
-                viewBox="0 0 26.215 30.616"
-                width={px(26.215)}
-                height={px(30.616)}
-              />
-            </RoundedButton>
-
-            <RoundedButton bgShadow onClick={() => {}}>
-              <Icon
-                type={TypesIcon.SMALLBASKET}
-                viewBox="0 0 20.5 25.231"
-                width={px(20.5)}
-                height={px(25.231)}
-              />
-            </RoundedButton>
-          </div>
-        </div>
-      )} */}
-
-      {/* <Picker
-        singleItem
-        title="Группа"
-        show={showGroupPicker}
-        onClick={() => {
-          console.log('groups', groups); // TODO
-          const formData = new FormData();
-          formData.append('groupId', '1');
-          handleMoveSector(selectedSector, formData);
-        }}
-        onClose={() => setShowGroupPicker(false)}
-        data={{
-          groups: locations
-            ?.filter(item => item.id === selectedLocationId)[0]
-            ?.allowanceSectionGroups.map(item => item.groupNumber)
-            .slice()
-            .sort(),
-        }}
-        onChange={({ groups }) => setGroups(groups)}
-        value={{
-          groups,
-        }}
-        button
-        isLine
-      /> */}
     </div>
   );
 };
