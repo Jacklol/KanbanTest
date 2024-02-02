@@ -16,10 +16,13 @@
   }
 }
 
-@layer components{
-   .bgImg {
-     background-image: url('./assets/images/slider/1.png');
+@layer components {
+  .bgImg {
+    background-image: url('./assets/images/slider/1.png');
   }
-
 }
 
+#modal {
+  z-index: 1000;
+  position: relative;
+}
