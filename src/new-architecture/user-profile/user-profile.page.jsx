@@ -101,9 +101,14 @@ export const UserProfilePage = () => {
             />
           )}
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile?.surname || ''}` : profile?.name}
+<div className='w-full ' style={{
+  padding: `${0} ${px(15)}`,
+}}>
+<h1 className='overflow-x-hidden ' style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
+            {number <= 15 ? `${profile?.name} ${profile?.surname || ''}` : profile?.name?.slice(0,15)?.length===15?profile?.name?.slice(0,14)+'...':profile?.name?.slice(0,15)}
           </h1>
+</div>
+          
 
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
