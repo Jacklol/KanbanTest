@@ -150,7 +150,7 @@ type={TypesIcon.DROPDOWN}
             height: `${px(26)}`,
             opacity: (value === 'Выбор из списка' || value === '') && 0.5,
             background:'transparent',
-            zIndex:10
+            zIndex:3
           }}
           className={`min-w-full  appearance-none font-normal  outline-none focus:outline-none `}
           onFocus={onFocus}
