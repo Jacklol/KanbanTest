@@ -19,7 +19,7 @@ export const VerifyFaceIdPage = () => {
   const navigate = useNavigate();
   const isBiometric = useSelector(isBiometricSelector);
   const [toggle, setToggle] = useState(!!isBiometric);
-  console.log(toggle, 'toggle');
+
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {

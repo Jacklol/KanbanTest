@@ -13,7 +13,6 @@ export const FieldGroupView = ({
   radio,
   options: { subtitle = '', fontLabel = 20, noHide = false } = {},
 }) => {
-  console.log(items);
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (noHide && !show) {

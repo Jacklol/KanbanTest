@@ -18,7 +18,7 @@ export const Price = () => {
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
 
   const {
-    data: { locations, selectedLocationId, selectedSector },
+    data: { locations, selectedLocationId },
     setData: setUserProfile,
   } = useUserProfile();
 

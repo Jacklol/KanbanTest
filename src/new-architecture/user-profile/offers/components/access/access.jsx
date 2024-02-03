@@ -38,8 +38,6 @@ export const Access = () => {
     dispatch(sectionUpdate(sectionId, data));
   };
 
-  console.log('locations', selectedSector);
-
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p

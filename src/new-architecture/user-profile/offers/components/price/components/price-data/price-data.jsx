@@ -45,8 +45,6 @@ export const PriceData = ({ locationType }) => {
     if (isWithoutNorm === null) setCurrentPriceGroup({ isWithoutNorm: false });
   }, []);
 
-  console.log('currentPriceGroup', currentPriceGroup);
-
   const tariffForFirstGuest = [
     {
       id: 1,
