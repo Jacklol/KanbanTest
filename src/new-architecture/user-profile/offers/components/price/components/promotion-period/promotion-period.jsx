@@ -97,17 +97,14 @@ export const PromotionPeriod = ({ start, end }) => {
     year: start?.slice(0, 4) || `${currentYear}`,
     month:
       (start && getMonth(start?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
-    day: start?.slice(8, 10) || `${currentDay}`,
+    day: start?.slice(8, 10) || `${currentDay}` || '1',
   });
 
   const [endTime, setEndTime] = useState({ hour: end?.slice(11, 16) || `${hour}:00` });
   const [endDate, setEndDate] = useState({
     year: end?.slice(0, 4) || `${currentYear}`,
-    month:
-      (end && getMonth(end?.slice(5, 7))) ||
-      selectionsDate?.month[currentMonth] ||
-      'Январь',
-    day: end?.slice(8, 10) || `${currentDay}`,
+    month: (end && getMonth(end?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
+    day: end?.slice(8, 10) || `${currentDay}` || '1',
   });
 
   const openPicker = value => {

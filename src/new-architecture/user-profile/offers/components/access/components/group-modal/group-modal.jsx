@@ -50,7 +50,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
 
   return (
     <Modal {...props}>
-      <div className="absolute left-0 top-0 z-50 w-full bg-white">
+      <div className="fixed left-0 top-0 z-50 w-full bg-white">
         <SectorModal
           subTitle="Выбор"
           alternativeTitle="Рыбалка"

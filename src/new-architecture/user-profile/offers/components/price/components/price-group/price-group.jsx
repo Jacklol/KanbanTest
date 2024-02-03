@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
-import { Sector } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
+import { mapSectorToFields } from '../../../../helpers/sector.helpers';
+import { Sector } from '../../../fishing-menu/components';
 import { PriceSettings } from '../price-settings';
 
 export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
@@ -30,7 +31,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   }, [priceGroup]);
 
   return (
-    <section className="container">
+    <section className="container" style={{ marginBottom: px(20) }}>
       <div>
         <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(10) }}>
           {data?.groupNumber}
@@ -39,6 +40,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
         {sectors?.map(item => (
           <Sector
+            sector={mapSectorToFields(item)}
             onClick={() => setSelectedSector(item.id)}
             key={item?.id}
             sectorNumber={item?.number}

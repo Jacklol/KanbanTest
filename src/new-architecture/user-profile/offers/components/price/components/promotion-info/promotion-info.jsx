@@ -281,16 +281,16 @@ export const PromotionInfo = ({ locationType }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingTop: px(40),
+            marginTop: px(40),
             paddingBottom: px(17),
           }}
           className="font-normal"
         >
           {locationType === 'FISHING'
-            ? 'Скидка на Объект на берегу'
+            ? 'Акция на Объект на берегу'
             : locationType === 'REST'
-              ? 'Скидка на Объект'
-              : 'Скидка на Услуги'}
+              ? 'Акция на Объект'
+              : 'Акция на Услуги'}
         </p>
         <div
           style={{

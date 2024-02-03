@@ -21,7 +21,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { currentDiscountGroup },
+    data: { priceGroup, currentDiscountGroup },
     setData: setUserProfile,
   } = useUserProfile();
 
@@ -31,6 +31,13 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
         ...currentDiscountGroup,
         ...fields,
       },
+    });
+
+  const setPriceGroup = () =>
+    setUserProfile({
+      priceGroup: priceGroup.map(item =>
+        item.id === currentDiscountGroup.id ? currentDiscountGroup : item,
+      ),
     });
 
   const {
@@ -78,8 +85,8 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
       title: 'С нормой вылова',
       isCheckbox: true,
       checkedValue: 'isWithNorm',
-      checkValue: 'withNormVakue',
-      value: 'withNormVakue',
+      checkValue: 'withNormValue',
+      value: 'withNormValue',
       show: showWithNorm,
       setShow: setShowWithNorm,
     },
@@ -130,9 +137,21 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
     if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
   }, []);
 
+  useEffect(() => {
+    setPriceGroup();
+  }, [currentDiscountGroup]);
+
   return (
     <>
-      <div style={{ marginBottom: px(40) }}>
+      <div style={{ marginBottom: px(20) }}>
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+            Период
+          </p>
+          <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+            Указать время работы
+          </p>
+        </div>
         <PromotionPeriod start={periodStart} end={periodEnd} />
       </div>
       <div>
@@ -272,6 +291,14 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
                   )}
                 </div>
               ))}
+              <div style={{ paddingTop: px(26) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+                  Период
+                </p>
+                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                  Указать время работы
+                </p>
+              </div>
               <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} />
             </div>
           </>
@@ -281,7 +308,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingTop: px(40),
+            marginTop: px(40),
             paddingBottom: px(17),
           }}
           className="font-normal"

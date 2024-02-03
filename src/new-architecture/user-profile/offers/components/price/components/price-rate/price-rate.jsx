@@ -1,5 +1,5 @@
 /* eslint-disable no-shadow */
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 import { Checkbox, TarifCard } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
@@ -16,6 +16,7 @@ export const PriceRate = ({
   type,
 }) => {
   const [checked, setChecked] = useState();
+  const refDiv = useRef();
 
   useLayoutEffect(() => {
     setChecked(defaultChecked);
@@ -24,7 +25,22 @@ export const PriceRate = ({
   const handleChange = c => {
     setChecked(c);
     if (onChange) onChange(c);
+    refDiv.current.scrollIntoView();
   };
+
+  const [priceValue, setPriceValue] = useState(0);
+
+  useLayoutEffect(() => {
+    const priceArray = [];
+    if (priceInfo.caughtValue !== '0' && priceInfo.caughtValue)
+      priceArray.push(+priceInfo.caughtValue);
+    if (priceInfo.helpValue !== '0' && priceInfo.helpValue) priceArray.push(+priceInfo.helpValue);
+    if (priceInfo.withNormValue !== '0' && priceInfo.withNormValue)
+      priceArray.push(+priceInfo.withNormValue);
+    if (priceInfo.withoutNormValue !== '0' && priceInfo.withoutNormValue)
+      priceArray.push(+priceInfo.withoutNormValue);
+    if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+  }, [priceInfo]);
 
   return (
     <div>
@@ -37,20 +53,14 @@ export const PriceRate = ({
       >
         <div />
         <div
+          ref={refDiv}
           style={{
             paddingLeft: px(100),
             paddingRight: px(69),
           }}
         >
           <TarifCard
-            price={
-              Math.min(
-                +priceInfo.caughtValue,
-                +priceInfo.helpValue,
-                +priceInfo.withNormValue,
-                +priceInfo.withoutNormValue,
-              ) || '0'
-            }
+            price={priceValue || '0'}
             isSunActive
             time={priceInfo.periodStart || '00:00'}
             endTime={priceInfo.periodEnd || '00:00'}

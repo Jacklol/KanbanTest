@@ -617,7 +617,7 @@ export const PriceInfo = ({ locationType }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            paddingTop: px(40),
+            marginTop: px(40),
             paddingBottom: px(17),
           }}
           className="font-normal"
