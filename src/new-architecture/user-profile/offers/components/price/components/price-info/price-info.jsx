@@ -32,10 +32,17 @@ export const PriceInfo = ({ locationType }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { currentPriceGroup },
+    data: { priceGroup, currentPriceGroup },
     setData: setUserProfile,
     updateFunction: updateUserProfile,
   } = useUserProfile();
+
+  const setPriceGroup = () =>
+    setUserProfile({
+      priceGroup: priceGroup.map(item =>
+        item.id === currentPriceGroup.id ? currentPriceGroup : item,
+      ),
+    });
 
   const setCurrentPriceGroup = fields =>
     setUserProfile({
@@ -110,6 +117,10 @@ export const PriceInfo = ({ locationType }) => {
           id: currentPriceGroup.id,
         }),
       );
+  }, [currentPriceGroup]);
+
+  useEffect(() => {
+    setPriceGroup();
   }, [currentPriceGroup]);
 
   const tariffForFirstGuest = [
