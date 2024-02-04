@@ -67,7 +67,7 @@ export const PickerInput = ({
             setValue(
               e.target.value[0] === '0'
                 ? e.target.value.slice(1)
-                : +e.target.value.at(-1)
+                : +e.target.value.at(-1) || +e.target.value.at(-1) === 0
                   ? e.target.value
                   : e.target.value.slice(0, -1),
             )
