@@ -514,10 +514,22 @@ export const PriceInfo = ({ locationType }) => {
                         onKeyDown={() => {
                           item.setShow(true);
                         }}
-                        style={{ fontSize: px(20), lineHeight: px(26) }}
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          color:
+                            currentPriceGroup?.[item.checkedValue] ||
+                            (currentPriceGroup[item.value] &&
+                              currentPriceGroup[item.value] !== '0' &&
+                              currentPriceGroup[item.value] !== '0%')
+                              ? '#0a84fe'
+                              : 'black',
+                        }}
                         className="font-normal"
                       >
-                        {currentPriceGroup[item.value] || '0'}
+                        {item.value === 'weekendExtraCharge'
+                          ? currentPriceGroup[item.value] || '0%'
+                          : currentPriceGroup[item.value] || '0'}
                       </div>
                     </div>
                   </div>
@@ -651,10 +663,21 @@ export const PriceInfo = ({ locationType }) => {
                       onKeyDown={() => {
                         item.setShow(true);
                       }}
-                      style={{ fontSize: px(20), lineHeight: px(26) }}
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        color:
+                          currentPriceGroup[item.value] &&
+                          currentPriceGroup[item.value] !== '0' &&
+                          currentPriceGroup[item.value] !== '0%'
+                            ? '#0a84fe'
+                            : 'black',
+                      }}
                       className="font-normal"
                     >
-                      {currentPriceGroup[item.value] || '0'}
+                      {item.value === 'objectWeekendExtraCharge'
+                        ? currentPriceGroup[item.value] || '0%'
+                        : currentPriceGroup[item.value] || '0'}
                     </div>
                   </div>
                 </div>

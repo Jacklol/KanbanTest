@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 import { PromotionPeriod } from '../promotion-period';
 
-export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
+export const DiscountInfo = ({ locationType }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -21,7 +21,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { priceGroup, currentDiscountGroup },
+    data: { discountGroup, currentDiscountGroup },
     setData: setUserProfile,
   } = useUserProfile();
 
@@ -33,9 +33,9 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
       },
     });
 
-  const setPriceGroup = () =>
+  const setDiscountGroup = () =>
     setUserProfile({
-      priceGroup: priceGroup.map(item =>
+      discountGroup: discountGroup.map(item =>
         item.id === currentDiscountGroup.id ? currentDiscountGroup : item,
       ),
     });
@@ -58,6 +58,14 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
     objectperiodEnd,
     sectionGroupId,
   } = currentDiscountGroup || {};
+
+  useEffect(() => {
+    if (!cost) setCurrentPromotionGroup({ cost: '0%' });
+    if (!caughtValue) setCurrentPromotionGroup({ caughtValue: '0%' });
+    if (!withNormValue) setCurrentPromotionGroup({ withNormValue: '0%' });
+    if (!withoutNormValue) setCurrentPromotionGroup({ withoutNormValue: '0%' });
+    if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
+  }, []);
 
   const tariffForFirstGuest = [
     {
@@ -109,6 +117,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
           data: {
             id,
             type,
+            cost,
             periodStart,
             periodEnd,
             isCaught,
@@ -119,7 +128,6 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
             withNormValue,
             isHelp,
             helpValue,
-            cost,
             objectPeriodStart,
             objectperiodEnd,
             sectionGroupId,
@@ -130,15 +138,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
   }, [currentDiscountGroup]);
 
   useEffect(() => {
-    if (!cost) setCurrentPromotionGroup({ cost: '0%' });
-    if (!caughtValue) setCurrentPromotionGroup({ caughtValue: '0%' });
-    if (!withNormValue) setCurrentPromotionGroup({ withNormValue: '0%' });
-    if (!withoutNormValue) setCurrentPromotionGroup({ withoutNormValue: '0%' });
-    if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
-  }, []);
-
-  useEffect(() => {
-    setPriceGroup();
+    setDiscountGroup();
   }, [currentDiscountGroup]);
 
   return (
@@ -152,7 +152,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
             Указать время работы
           </p>
         </div>
-        <PromotionPeriod start={periodStart} end={periodEnd} />
+        <PromotionPeriod start={periodStart} end={periodEnd} discount />
       </div>
       <div>
         {locationType === 'FISHING' && (
@@ -220,10 +220,20 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
                         onKeyDown={() => {
                           item.setShow(true);
                         }}
-                        style={{ fontSize: px(20), lineHeight: px(26) }}
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          color:
+                            currentDiscountGroup?.[item.checkedValue] ||
+                            (currentDiscountGroup[item.value] &&
+                              currentDiscountGroup[item.value] !== '0' &&
+                              currentDiscountGroup[item.value] !== '0%')
+                              ? '#0a84fe'
+                              : 'black',
+                        }}
                         className="font-normal"
                       >
-                        {currentDiscountGroup[item.value] || '0'}
+                        {currentDiscountGroup[item.value] || '0%'}
                       </div>
                     </div>
                   </div>
@@ -299,7 +309,7 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
                   Указать время работы
                 </p>
               </div>
-              <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} />
+              <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} discount object />
             </div>
           </>
         )}
@@ -339,10 +349,14 @@ export const DiscountInfo = ({ locationType, priceDiscountAction }) => {
                   onKeyDown={() => {
                     setShowcost(true);
                   }}
-                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    color: cost && cost !== '0' && cost !== '0%' ? '#0a84fe' : 'black',
+                  }}
                   className="font-normal"
                 >
-                  {currentDiscountGroup.cost || '0'}
+                  {cost || '0%'}
                 </div>
               </div>
             </div>

@@ -13,7 +13,7 @@ import {
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 
-export const PromotionPeriod = ({ start, end }) => {
+export const PromotionPeriod = ({ start, end, discount, object }) => {
   /* const [openToggle, setOpenToggle] = useState(false); */
   const [id, setId] = useState();
   const [show, setShow] = useState(false);
@@ -77,7 +77,7 @@ export const PromotionPeriod = ({ start, end }) => {
                           : '12';
 
   const {
-    data: { currentPromotionGroup },
+    data: { currentPromotionGroup, currentDiscountGroup },
     setData: setUserProfile,
   } = useUserProfile();
 
@@ -85,6 +85,15 @@ export const PromotionPeriod = ({ start, end }) => {
     setUserProfile({
       currentPromotionGroup: {
         ...currentPromotionGroup,
+        ...payload,
+      },
+    });
+  };
+
+  const setCurrentDiscountGroup = payload => {
+    setUserProfile({
+      currentDiscountGroup: {
+        ...currentDiscountGroup,
         ...payload,
       },
     });
@@ -114,14 +123,41 @@ export const PromotionPeriod = ({ start, end }) => {
 
   useEffect(
     () =>
-      setCurrentPromotionGroup({
-        periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(startDate.day)}T${
-          time.hour
-        }:00.085Z`,
-        periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
-          endTime.hour
-        }:00.085Z`,
-      }),
+      discount
+        ? object
+          ? setCurrentDiscountGroup({
+              objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+                startDate.day,
+              )}T${time.hour}:00.085Z`,
+              objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
+                endDate.day,
+              )}T${endTime.hour}:00.085Z`,
+            })
+          : setCurrentDiscountGroup({
+              periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+                startDate.day,
+              )}T${time.hour}:00.085Z`,
+              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+                endTime.hour
+              }:00.085Z`,
+            })
+        : object
+          ? setCurrentPromotionGroup({
+              objectPeriodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+                startDate.day,
+              )}T${time.hour}:00.085Z`,
+              objectperiodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(
+                endDate.day,
+              )}T${endTime.hour}:00.085Z`,
+            })
+          : setCurrentPromotionGroup({
+              periodStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
+                startDate.day,
+              )}T${time.hour}:00.085Z`,
+              periodEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
+                endTime.hour
+              }:00.085Z`,
+            }),
     [time, startDate, endTime, endDate],
   );
 
@@ -217,12 +253,14 @@ export const PromotionPeriod = ({ start, end }) => {
                       : el?.id === 3
                         ? `${endTime?.hour}`
                         : el?.id === 2
-                          ? `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
+                          ? `${
+                              +startDate?.day.length < 2 ? `0${startDate?.day}` : startDate?.day
+                            }.${
                               selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
                                 ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                 : selectionsDate?.month?.indexOf(startDate?.month) + 1
                             }.${String(startDate?.year).slice(2, 4)}`
-                          : `${+endDate?.day < 10 ? `0${endDate?.day}` : endDate?.day}.${
+                          : `${+endDate?.day.length < 2 ? `0${endDate?.day}` : endDate?.day}.${
                               selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
                                 ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                 : selectionsDate?.month?.indexOf(endDate?.month) + 1

@@ -21,7 +21,7 @@ export const PromotionInfo = ({ locationType }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { currentPromotionGroup },
+    data: { promotionGroup, currentPromotionGroup },
     setData: setUserProfile,
   } = useUserProfile();
 
@@ -31,6 +31,13 @@ export const PromotionInfo = ({ locationType }) => {
         ...currentPromotionGroup,
         ...fields,
       },
+    });
+
+  const setPromotionGroup = () =>
+    setUserProfile({
+      promotionGroup: promotionGroup.map(item =>
+        item.id === currentPromotionGroup.id ? currentPromotionGroup : item,
+      ),
     });
 
   const {
@@ -130,6 +137,10 @@ export const PromotionInfo = ({ locationType }) => {
     if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
   }, []);
 
+  useEffect(() => {
+    setPromotionGroup();
+  }, [currentPromotionGroup]);
+
   return (
     <>
       <div style={{ marginBottom: px(40) }}>
@@ -201,7 +212,17 @@ export const PromotionInfo = ({ locationType }) => {
                         onKeyDown={() => {
                           item.setShow(true);
                         }}
-                        style={{ fontSize: px(20), lineHeight: px(26) }}
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          color:
+                            currentPromotionGroup?.[item.checkedValue] ||
+                            (currentPromotionGroup[item.value] &&
+                              currentPromotionGroup[item.value] !== '0' &&
+                              currentPromotionGroup[item.value] !== '0%')
+                              ? '#0a84fe'
+                              : 'black',
+                        }}
                         className="font-normal"
                       >
                         {currentPromotionGroup[item.value] || '0'}
@@ -272,7 +293,7 @@ export const PromotionInfo = ({ locationType }) => {
                   )}
                 </div>
               ))}
-              <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} />
+              <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} object />
             </div>
           </>
         )}
@@ -312,10 +333,14 @@ export const PromotionInfo = ({ locationType }) => {
                   onKeyDown={() => {
                     setShowcost(true);
                   }}
-                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    color: cost && cost !== '0' && cost !== '0%' ? '#0a84fe' : 'black',
+                  }}
                   className="font-normal"
                 >
-                  {currentPromotionGroup.cost || '0'}
+                  {currentPromotionGroup.cost || '0%'}
                 </div>
               </div>
             </div>
