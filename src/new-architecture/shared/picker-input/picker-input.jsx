@@ -63,7 +63,14 @@ export const PickerInput = ({
           center
           placeholder={value || 0}
           onChange={e =>
-            setValue(e.target.value[0] === '0' ? e.target.value.slice(1) : e.target.value)
+            e.target.value.length < 7 &&
+            setValue(
+              e.target.value[0] === '0'
+                ? e.target.value.slice(1)
+                : +e.target.value.at(-1)
+                  ? e.target.value
+                  : e.target.value.slice(0, -1),
+            )
           }
           value={value}
           textOpacity={50}

@@ -267,8 +267,8 @@ export const PriceInfo = ({ locationType }) => {
     {
       id: 4,
       title: 'Штраф за порчу',
-      checkValue: 'demagePenalty',
-      value: 'demagePenalty',
+      checkValue: 'damagePenalty',
+      value: 'damagePenalty',
       type: 'SERVICE',
       show: showDemage,
       setShow: setShowDemage,
