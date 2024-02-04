@@ -7,7 +7,7 @@ import { useDispatch } from 'react-redux';
 
 import { updateDiscount } from '../../../../../../../actions/section-discount/thunks/update-group';
 import { interestData } from '../../../../../../../constants/Component/date-picker';
-import { Picker, PickerInput } from '../../../../../../shared';
+import { Picker } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
 import { PromotionPeriod } from '../promotion-period';
@@ -59,13 +59,13 @@ export const DiscountInfo = ({ locationType }) => {
     sectionGroupId,
   } = currentDiscountGroup || {};
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (!cost) setCurrentPromotionGroup({ cost: '0%' });
     if (!caughtValue) setCurrentPromotionGroup({ caughtValue: '0%' });
     if (!withNormValue) setCurrentPromotionGroup({ withNormValue: '0%' });
     if (!withoutNormValue) setCurrentPromotionGroup({ withoutNormValue: '0%' });
     if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
-  }, []);
+  }, []); */
 
   const tariffForFirstGuest = [
     {

@@ -61,8 +61,10 @@ export const PickerInput = ({
         <StyledInput
           numberType
           center
-          placeholder={0}
-          onChange={e => setValue(e.target.value)}
+          placeholder={value || 0}
+          onChange={e =>
+            setValue(e.target.value[0] === '0' ? e.target.value.slice(1) : e.target.value)
+          }
           value={value}
           textOpacity={50}
           placeholderOpacity={50}

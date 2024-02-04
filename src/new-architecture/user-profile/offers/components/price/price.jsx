@@ -29,8 +29,6 @@ export const Price = () => {
 
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
 
-  console.log(selectedLocation.sectionGroups);
-
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p

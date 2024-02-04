@@ -46,7 +46,7 @@ export const StyledInput = ({
         !isValidEmail
           ? 'border-[2px] border-solid border-[red]'
           : `border-solid  border-black border-opacity-30 ${
-              isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
+              isFocus ? 'border-[1px]' : center || (value && !isBorder) ? 'border-0' : 'border-[1px]'
             }`
       }
        `}

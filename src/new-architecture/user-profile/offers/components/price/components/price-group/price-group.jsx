@@ -19,6 +19,16 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       priceGroup: fields,
     });
 
+  const setPromotionGroup = fields =>
+    setUserProfile({
+      promotionGroup: fields,
+    });
+
+  const setDiscountGroup = fields =>
+    setUserProfile({
+      discountGroup: fields,
+    });
+
   const setSelectedSector = item =>
     item === selectedSector
       ? setUserProfile({ selectedSector: undefined })
@@ -68,6 +78,8 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
               onClick={async () => {
                 setHide(!hide);
                 setPriceGroup(data.prices);
+                setPromotionGroup(data.promotions);
+                setDiscountGroup(data.discounts);
                 updateUserProfile();
               }}
               style={{

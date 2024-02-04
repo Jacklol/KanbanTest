@@ -31,15 +31,19 @@ export const PriceRate = ({
   const [priceValue, setPriceValue] = useState(0);
 
   useLayoutEffect(() => {
-    const priceArray = [];
-    if (priceInfo.caughtValue !== '0' && priceInfo.caughtValue)
-      priceArray.push(+priceInfo.caughtValue);
-    if (priceInfo.helpValue !== '0' && priceInfo.helpValue) priceArray.push(+priceInfo.helpValue);
-    if (priceInfo.withNormValue !== '0' && priceInfo.withNormValue)
-      priceArray.push(+priceInfo.withNormValue);
-    if (priceInfo.withoutNormValue !== '0' && priceInfo.withoutNormValue)
-      priceArray.push(+priceInfo.withoutNormValue);
-    if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+    if (locationType === 'FISHING') {
+      const priceArray = [];
+      if (priceInfo.caughtValue !== '0' && priceInfo.caughtValue)
+        priceArray.push(+priceInfo.caughtValue);
+      if (priceInfo.helpValue !== '0' && priceInfo.helpValue) priceArray.push(+priceInfo.helpValue);
+      if (priceInfo.withNormValue !== '0' && priceInfo.withNormValue)
+        priceArray.push(+priceInfo.withNormValue);
+      if (priceInfo.withoutNormValue !== '0' && priceInfo.withoutNormValue)
+        priceArray.push(+priceInfo.withoutNormValue);
+      if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+    } else {
+      setPriceValue(priceInfo.cost);
+    }
   }, [priceInfo]);
 
   return (
