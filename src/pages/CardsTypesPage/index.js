@@ -19,6 +19,7 @@ import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
 import { titles } from '../../constants/Component/cards-types';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -154,11 +155,13 @@ export const CardsTypesPage = () => {
                       <div className="flex w-full justify-center ">
                         <LoyalCard
                           color="#fff"
-                          bgImg={landRover}
-                          cardNumber={item?.cardDate}
-                          ownerName="Имя владельца"
-                          cardType={item?.name}
-                          percent={item?.percent}
+                          data={{
+                            bgImg: landRover,
+                            cardNumber: item?.cardDate,
+                            ownerName: 'Имя владельца',
+                            cardType: item?.name,
+                            percent: item?.percent,
+                          }}
                         />
                       </div>
                     </SwiperSlide>
@@ -243,47 +246,48 @@ export const CardsTypesPage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => navigate(`/add-loyal-card`)}
-                  type={TypesIcon.PLUSBIG}
-                  viewBox="0 0 24.846 24.847"
-                  width={px(24.846)}
-                  height={px(24.847)}
-                />
-              </RoundedButton>
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={onOpen}
-                  type={TypesIcon.SEARCH}
-                  viewBox="0 0 22.357 22.357"
-                  width={px(22.357)}
-                  height={px(22.357)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() =>
-                    navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
-                  }
-                  PresentCardPage
-                  type={TypesIcon.SURPRISE}
-                  viewBox="0 0 23.072 22.972"
-                  width={px(23.072)}
-                  height={px(22.972)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => navigate(`/club-cards`)}
-                  type={TypesIcon.LIST}
-                  viewBox="0 0 23.113 16.403"
-                  width={px(23.113)}
-                  height={px(16.403)}
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => navigate(`/add-loyal-card`)}
+                icon={{
+                  type: TypesIcon.PLUSBIG,
+                  viewBox: '0 0 24.846 24.847',
+                  width: px(24.846),
+                  height: px(24.847),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={onOpen}
+                icon={{
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22.357 22.357',
+                  width: px(22.357),
+                  height: px(22.357),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={() =>
+                  navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
+                }
+                icon={{
+                  type: TypesIcon.SURPRISE,
+                  viewBox: '0 0 23.072 22.972',
+                  width: px(23.072),
+                  height: px(22.972),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={() => navigate(`/club-cards`)}
+                icon={{
+                  type: TypesIcon.LIST,
+                  viewBox: '0 0 23.113 16.403',
+                  width: px(23.113),
+                  height: px(16.403),
+                }}
+                className="text-[#0A84FE]"
+              />
             </div>
           </div>
         </div>

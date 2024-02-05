@@ -152,11 +152,13 @@ export const DeleteSingleCard = () => {
                       >
                         <LoyalCard
                           color="#fff"
-                          bgImg={landRover}
-                          cardNumber={item?.cardDate}
-                          ownerName="Имя владельца"
-                          cardType={item?.name}
-                          percent={item?.percent}
+                          data={{
+                            bgImg: landRover,
+                            cardNumber: item?.cardDate,
+                            ownerName: 'Имя владельца',
+                            cardType: item?.name,
+                            percent: item?.percent,
+                          }}
                         />
                       </div>
                     </SwiperSlide>

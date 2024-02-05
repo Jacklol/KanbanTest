@@ -11,7 +11,7 @@ const onSuccess = () => async dispatch => {
     addModal({
       id: 40,
       data: {
-        title: 'Список Клубных Карт успешно отправлена на Ваш электронный адрес',
+        title: 'Список Клубных Карт успешно отправлен на Ваш электронный адрес',
         buttonLeftText: 'Ok',
         single: true,
       },

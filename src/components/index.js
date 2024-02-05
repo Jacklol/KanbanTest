@@ -15,6 +15,7 @@ export { Banner } from './banner';
 export { Button } from './button';
 export { Card } from './card';
 export { CardInformation } from './card-information';
+export { CardTypeViewModal } from './card-type-view-modal';
 export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';
 export { ContactsObjectDescriptionPage } from './contacts-object-description-page';

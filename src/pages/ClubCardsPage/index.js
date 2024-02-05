@@ -23,6 +23,7 @@ import { sortOptions } from '../../new-architecture/user-profile/offers/constant
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
+import { CircleButton } from '../../new-architecture/shared';
 
 export const ClubCardsPage = () => {
   const dispatch = useDispatch();
@@ -139,11 +140,13 @@ export const ClubCardsPage = () => {
                   <div className="flex w-full justify-center ">
                     <LoyalCard
                       color="#fff"
-                      bgImg={landRover}
-                      cardNumber={item?.cardDate}
-                      ownerName="Имя владельца"
-                      cardType={item?.name}
-                      percent={item?.percent}
+                      data={{
+                        bgImg: landRover,
+                        cardNumber: item?.cardDate,
+                        ownerName: 'Имя владельца',
+                        cardType: item?.name,
+                        percent: item?.percent,
+                      }}
                     />
                   </div>
                 </SwiperSlide>
@@ -210,45 +213,46 @@ export const ClubCardsPage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => setShowSortModal(true)}
-                  type={TypesIcon.SORT}
-                  viewBox="0 0 25 23.607"
-                  width={px(25)}
-                  height={px(23.607)}
-                />
-              </RoundedButton>
-              <RoundedButton bgShadow bgColor="#39CA1C">
-                <Icon
-                  onClick={onOpenAlert}
-                  type={TypesIcon.CARDBACK}
-                  viewBox="0 0 30.477 26.632"
-                  width={px(30.477)}
-                  height={px(26.632)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.ERASER}
-                  viewBox="0 0 29.516 23.866"
-                  width={px(29.516)}
-                  height={px(23.866)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={onOpen}
-                  type={TypesIcon.SEARCH}
-                  viewBox="0 0 22.357 22.357"
-                  width={px(22.357)}
-                  height={px(22.357)}
-                  fill="#0a84fe"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => setShowSortModal(true)}
+                icon={{
+                  type: TypesIcon.SORT,
+                  viewBox: '0 0 25 23.607',
+                  width: px(25),
+                  height: px(23.607),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={onOpenAlert}
+                icon={{
+                  type: TypesIcon.CARDBACK,
+                  viewBox: '0 0 30.477 26.632',
+                  width: px(30.477),
+                  height: px(26.632),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={() => {}}
+                icon={{
+                  type: TypesIcon.ERASER,
+                  viewBox: '0 0 29.516 23.866',
+                  width: px(29.516),
+                  height: px(23.866),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={onOpen}
+                icon={{
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22.357 22.357',
+                  width: px(22.357),
+                  height: px(22.357),
+                }}
+                className="text-[#0A84FE]"
+              />
             </div>
           </div>
         </div>

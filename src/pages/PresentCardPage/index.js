@@ -165,6 +165,7 @@ export const PresentCardPage = () => {
         cardId={card?.id}
         cardDiscount={`${card?.cardDiscount}%`}
         name={card?.name}
+        bgImage={card?.image}
         validity={addYearsToDate(card?.activeDate)}
       />
       <div
