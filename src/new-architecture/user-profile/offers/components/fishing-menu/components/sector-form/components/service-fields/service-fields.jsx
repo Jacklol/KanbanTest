@@ -88,7 +88,7 @@ export const ServiceFields = () => {
           }}
           onChange={v =>
             setSectorFields({
-              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.join(''),
+              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.filter(item => item !== '-')?.join(''),
             })
           }
           value={{

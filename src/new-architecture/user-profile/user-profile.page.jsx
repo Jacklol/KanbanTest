@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile } from '../../actions/profile';
+import { getProfile, profileAvatar } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
@@ -13,6 +13,10 @@ import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../consta
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
+import { ImageLoaderModal } from '../shared';
+import { urlToBlob } from '../utils/blob';
+import { addAttachment } from '../../actions/attachment';
+import { getEvent } from '../../api/event';
 
 const handleScrollToTop = () => {
   window.scrollTo({
@@ -31,6 +35,7 @@ export const UserProfilePage = () => {
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
   const navigeRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
@@ -77,7 +82,7 @@ export const UserProfilePage = () => {
       <main>
         <div
           aria-hidden
-          onClick={handleShow}
+          onClick={() => setShowAvatarLoaderModal(true)}
           className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
@@ -100,13 +105,49 @@ export const UserProfilePage = () => {
               type="USERPHOTO"
             />
           )}
+          <ImageLoaderModal
+            show={showAvatarLoaderModal}
+            noDelete
+            onClose={() => setShowAvatarLoaderModal(false)}
+            onChange={async ({ avatar }) => {
+              try {
+                if (avatar?.src) {
+                  const formData = new FormData();
+
+                  formData.append('files', await urlToBlob(avatar?.src));
+                  formData.append('files', await urlToBlob(avatar?.src));
+                  dispatch(profileAvatar(formData));
+                  dispatch(getProfile());
+                }
+              } catch (error) {
+                console.log(error);
+              }
+            }}
+            items={[
+              {
+                label: 'Аватар',
+                key: 'avatar',
+                image: profile?.profileImage?.url
+                  ? {
+                      src: `${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`,
+                    }
+                  : undefined,
+                crop: {
+                  width: 204,
+                  height: 204,
+                  style: {
+                    borderRadius: px(204),
+                  },
+                },
+              },
+            ]}
+          />
 
 <div className='w-full ' style={{
   padding: `${0} ${px(15)}`,
 }}>
 <h1 className='overflow-x-hidden ' style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile?.surname || ''}` : profile?.name?.slice(0,15)?.length===15?profile?.name?.slice(0,14)+'...':profile?.name?.slice(0,15)}
-          </h1>
+            {number <= 15 ? `${profile?.name} ${profile?.surname || ''}` : profile?.name?.slice(0,15)?.length===15?profile?.name?.slice(0,14)+'...':profile?.name?.slice(0,15)}</h1>
 </div>
           
 

@@ -30,8 +30,6 @@ export const AccessSettingsTime = ({
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
 
-  console.log(selectionsDate?.month[currentMonth]);
-
   const getMonth = month =>
     month === '01'
       ? 'Январь'

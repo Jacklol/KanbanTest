@@ -128,9 +128,11 @@ export const OffersPage = () => {
         >
           <img
             src={
-              `${process.env.REACT_APP_STATIC_URL}${
-                object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
-              }` || '/offer-menu-image.png'
+              object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
+                ? `${process.env.REACT_APP_STATIC_URL}${
+                    object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
+                  }`
+                : '/offer-menu-image.png'
             }
             alt="map"
             style={{
