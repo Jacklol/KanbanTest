@@ -299,6 +299,20 @@ export const DiscountInfo = ({ locationType }) => {
                       isLine
                     />
                   )}
+
+                  <Picker
+                    singleItem
+                    title="Скидка"
+                    show={showCost}
+                    onClose={() => setShowcost(false)}
+                    data={{
+                      cost: interestData.interest,
+                    }}
+                    onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
+                    value={cost || '0 %'}
+                    button
+                    isLine
+                  />
                 </div>
               ))}
               <div style={{ paddingTop: px(26) }}>
@@ -360,7 +374,7 @@ export const DiscountInfo = ({ locationType }) => {
                 </div>
               </div>
             </div>
-            <Picker
+            {/* <Picker
               singleItem
               title="Скидка"
               show={showCost}
@@ -372,7 +386,7 @@ export const DiscountInfo = ({ locationType }) => {
               value={cost || '0 %'}
               button
               isLine
-            />
+            /> */}
           </div>
         </div>
       </div>

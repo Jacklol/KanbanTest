@@ -109,7 +109,7 @@ export const INITIAL_STATE = {
     weekendExtraCharge: undefined,
     checkoutPenalty: undefined,
     checkoutTimeLimit: undefined,
-    cost: '0 %',
+    cost: undefined,
     objectCheckoutPenalty: undefined,
     objectWeekendExtraCharge: undefined,
     objectCheckoutTimeLimit: undefined,
