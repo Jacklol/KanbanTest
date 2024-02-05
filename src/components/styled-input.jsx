@@ -3,7 +3,9 @@ import { px } from '../constants/Px';
 import InputMask from 'react-input-mask';
 import { regexEmail, timeDate } from '../constants/Component';
 import InputWithDataPicker from './input-with-dataPicker';
-import { type } from '@testing-library/user-event/dist/type';
+import {Icon} from './Icon'
+import { TypesIcon } from '@/types/TypesIcon';
+import { Dropdown } from './dropdown';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -39,9 +41,11 @@ export const StyledInput = ({
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
+
+  
   return (
     <div
-      className={` flex-column flex min-w-full ${
+      className={`${options && `relative` }  flex-column flex min-w-full ${
         !isValidEmail
           ? 'border-[2px] border-solid border-[red]'
           : `border-solid  border-black border-opacity-30 ${
@@ -125,6 +129,18 @@ export const StyledInput = ({
           onBlur={onBlur}
         />
       ) : options ? (
+        <div className='flex flex-row-reverse bottom-0 relative' style={{
+        }}>
+       <div className='absolute'  style={{
+       top: px(-4),
+    }}>
+<Icon
+type={TypesIcon.DROPDOWN} 
+  width={px(12)}
+  height={px(7)}
+  viewBox={'0 0 12 7'}
+/>
+    </div>
         <select
           value={value}
           onChange={e => onChange(e, title)}
@@ -132,10 +148,11 @@ export const StyledInput = ({
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
-            marginLeft: px(-4),
             opacity: (value === 'Выбор из списка' || value === '') && 0.5,
+            background:'transparent',
+            zIndex:3
           }}
-          className={`min-w-full font-normal outline-none  focus:outline-none `}
+          className={`min-w-full  appearance-none font-normal  outline-none focus:outline-none `}
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={navigate || disabled ? true : false}
@@ -149,6 +166,8 @@ export const StyledInput = ({
             </option>
           ))}
         </select>
+        </div>
+        
       ) : numberType ? (
         <input
           maxLength={maxLength}
