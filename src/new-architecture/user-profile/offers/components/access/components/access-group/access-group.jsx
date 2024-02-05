@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
-import { Sector } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
 import { useUserProfile } from '../../../../../hooks';
+import { mapSectorToFields } from '../../../../helpers/sector.helpers';
+import { Sector } from '../../../fishing-menu/components';
 import { AccessSettings } from '../access-settings';
 
 export const AccessGroup = ({ data, sectors, type }) => {
@@ -45,6 +46,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
             onClick={() => {
               setSelectedSector(item.id);
             }}
+            sector={mapSectorToFields(item)}
             key={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}
