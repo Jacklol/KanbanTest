@@ -6,5 +6,6 @@ export { Icon } from './icon';
 export { ImageLoaderModal } from './image-loader-modal';
 export { Modal } from './modal';
 export { Picker } from './picker';
+export { PickerInput } from './picker-input';
 export { Popup } from './popup';
 export { RoundedButton } from './rounded-button';

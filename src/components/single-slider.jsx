@@ -57,12 +57,7 @@ export const SingleSlider = ({
       className="home_page-hero"
       ref={sliderReference}
       onRealIndexChange={element => {
-        /* element.initialSlide={ind}
-        console.log('init', element.initialSlide); */
-        /* element.activeIndex = ind;
-        console.log(element.activeIndex); */
         if (setIndex) setIndex(element.activeIndex);
-        /* setInd(element.activeIndex); */
       }}
     >
       {images?.map((img, index) => (

@@ -94,13 +94,13 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
               />
             </RoundedButton>
             {hideIfInAGroup ? (
-              <RoundedButton bgShadow>
+              <RoundedButton
+                bgShadow
+                onClick={() => {
+                  setHideIfInAGroup(false);
+                }}
+              >
                 <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(false);
-                    /* setShowSort(true); */
-                  }}
                   type={TypesIcon.REMOVEALPHABET}
                   viewBox="0 0 26 41"
                   width={px(26)}
@@ -108,13 +108,13 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 />
               </RoundedButton>
             ) : (
-              <RoundedButton bgShadow>
+              <RoundedButton
+                bgShadow
+                onClick={() => {
+                  setHideIfInAGroup(false);
+                }}
+              >
                 <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(true);
-                    /* setShowSort(true); */
-                  }}
                   type={TypesIcon.ALPHABET}
                   viewBox="0 0 8.939 40.957"
                   width={px(8.939)}

@@ -31,7 +31,7 @@ export const HolidayPage = () => {
       </div>
     );
   };
-  console.log(selectionsDate.month.indexOf(state.endDate.month));
+
   const renderEndTimeContent = () => {
     if (!state?.endTime?.hour) return '';
 

@@ -185,8 +185,6 @@ export const SettingProfileComponent = ({ profile }) => {
     navigate('/user-profile');
   };
 
-  console.log(passportImage);
-
   return (
     <>
       <div

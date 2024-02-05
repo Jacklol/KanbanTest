@@ -36,6 +36,7 @@ export const StyledInput = ({
   onKeyDown,
   maxLength,
   titleColor,
+  center,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -49,7 +50,7 @@ export const StyledInput = ({
         !isValidEmail
           ? 'border-[2px] border-solid border-[red]'
           : `border-solid  border-black border-opacity-30 ${
-              isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
+              isFocus ? 'border-[1px]' : center || (value && !isBorder) ? 'border-0' : 'border-[1px]'
             }`
       }
        `}
@@ -171,7 +172,8 @@ type={TypesIcon.DROPDOWN}
       ) : numberType ? (
         <input
           maxLength={maxLength}
-          value={value?.replace(/[^0-9]/g, '')}
+          value={value?.replace(/[^0-9]/g, '') || 0}
+          /* value={value} */
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
@@ -185,8 +187,9 @@ type={TypesIcon.DROPDOWN}
           }
           style={{
             lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
+            fontSize: `${center? px(26) : px(20)}`,
             height: `${px(26)}`,
+            textAlign: `${center && 'center'}`,
           }}
           className={`outline-none ${
             cursorPointer && 'cursor-pointer'

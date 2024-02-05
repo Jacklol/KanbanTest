@@ -37,8 +37,6 @@ export const SchemaPage = () => {
     title: imgArray[index]?.title,
   });
 
-  console.log(schema);
-
   const handleNavigateObject = () => {
     navigate(`/object-description`);
   };

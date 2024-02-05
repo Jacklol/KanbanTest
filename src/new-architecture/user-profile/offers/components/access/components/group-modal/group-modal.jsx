@@ -50,7 +50,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
 
   return (
     <Modal {...props}>
-      <div className="absolute left-0 top-0 z-50 w-full bg-white">
+      <div className="fixed left-0 top-0 z-50 w-full bg-white">
         <SectorModal
           subTitle="Выбор"
           alternativeTitle="Рыбалка"
@@ -58,11 +58,17 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
           data={
-            hideIfInAGroup
-              ? locations
-                  ?.filter(item => item.id === selectedLocationId)[0]
-                  ?.sections.filter(section => !section?.sectionAllowanceGroupId)
-              : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+            price
+              ? hideIfInAGroup
+                ? locations
+                    ?.filter(item => item.id === selectedLocationId)[0]
+                    ?.sections.filter(section => !section?.sectionGroupId)
+                : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+              : hideIfInAGroup
+                ? locations
+                    ?.filter(item => item.id === selectedLocationId)[0]
+                    ?.sections.filter(section => !section?.sectionAllowanceGroupId)
+                : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
           }
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
