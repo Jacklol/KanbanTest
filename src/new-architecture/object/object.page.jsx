@@ -28,13 +28,14 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
-import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-review';
+import { feedbackRatingSelector, feedbackSelector,feedbackSelectorNoAuth,feedbackRatingSelectorNoAuth } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
+import {getObjectFeedbackNoAuth} from '../../actions/event-review';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -53,12 +54,17 @@ export const ObjectPage = () => {
   const event = useSelector(eventSelector);
   const images = useSelector(imagesObjectSelector);
   const feedback = useSelector(feedbackSelector);
-  const rating = useSelector(feedbackRatingSelector);
+  const feedbackNoAuth = useSelector(feedbackSelectorNoAuth)
+
+  const rating = auth?useSelector(feedbackRatingSelector) : useSelector(feedbackRatingSelectorNoAuth);
+  
   const gallery = useSelector(galleryObjectSelector);
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
+
+  
 
   const handleFavourites = () => {
     if (auth) {
@@ -86,12 +92,19 @@ export const ObjectPage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
-    dispatch(getObjectFeedback({ id }));
+    if(auth){
+      dispatch(getObjectFeedback({ id }));
+    }else{
+      dispatch(getObjectFeedbackNoAuth({ id }))}
+    
   }, []);
+
+
 
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
+
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
@@ -195,7 +208,7 @@ export const ObjectPage = () => {
                 />
               ))}
             </div>
-            <p>{feedback?.length}</p>
+            <p>{auth?feedback?.length : feedbackNoAuth?.length}</p>
             <p>Отзывов</p>
           </div>
           <div

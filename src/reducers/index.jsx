@@ -7,7 +7,7 @@ import { auth } from './auth';
 import { card } from './card';
 import { contacts } from './contacts';
 import { event, eventObject } from './event';
-import { eventReview } from './event-review';
+import { eventReview,eventReviewNoAuth } from './event-review';
 import { favourites } from './favourites';
 import { image } from './image';
 import { loaders } from './loaders/index';
@@ -47,6 +47,7 @@ export const createRootReducer = () => {
     notification,
     favourites,
     eventReview,
+    eventReviewNoAuth,
     eventObject,
     contacts,
     news,

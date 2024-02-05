@@ -2,25 +2,31 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation} from 'react-router';
 
-import { getObjectFeedback } from '../../actions/event-review';
-import { Button, FeedbackComponent, Main } from '../../components';
+import { getObjectFeedback,getObjectFeedbackNoAuth } from '../../actions/event-review';
+import { Button, FeedbackComponent } from '../../components';
 import FeedbackStar from '../../components/feedback-star';
 import { feedbackComponentCriterion } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { feedbackSelector } from '../../selectors/event-review';
+import { feedbackSelector,feedbackSelectorNoAuth } from '../../selectors/event-review';
+import { authSelector } from '../../selectors/auth';
 import ObjectFeedbackHeader from '../../new-architecture/object/components/object-feedback-header/object-feedback-header';
 
 export const ObjectFeedbackPage = () => {
 
   const { state } = useLocation();
- 
+  const auth = useSelector(authSelector);
   const { pathname } = useLocation();
   const dispatch = useDispatch();
 
   const [seeAllFeedback, setSeeAllFeedback] = useState(false);
-  const data = useSelector(feedbackSelector);
+  const data = auth?useSelector(feedbackSelector): useSelector(feedbackSelectorNoAuth) ;
+ 
   useEffect(() => {
-    dispatch(getObjectFeedback({ id: state }));
+    if(auth)
+   { dispatch(getObjectFeedback({ id: state }));}
+   else{
+    dispatch(getObjectFeedbackNoAuth({ id:state })
+    )}
   }, []);
 
   useEffect(() => {
@@ -29,7 +35,6 @@ export const ObjectFeedbackPage = () => {
 
   const arr = [1, 2, 3, 4, 5];
   
-
   return (
     <ObjectFeedbackHeader
       title="Отзывы"
