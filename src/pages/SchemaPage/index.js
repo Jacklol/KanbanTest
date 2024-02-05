@@ -37,8 +37,6 @@ export const SchemaPage = () => {
     title: imgArray[index]?.title,
   });
 
-  console.log(schema);
-
   const handleNavigateObject = () => {
     navigate(`/object-description`);
   };
@@ -237,7 +235,7 @@ export const SchemaPage = () => {
               onClick={handleClear}
               onKeyDown={handleClear}
             >
-              Удалить карту, …
+              Удалить карту
             </div>
           </div>
         </div>

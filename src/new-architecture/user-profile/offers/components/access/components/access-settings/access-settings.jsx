@@ -76,6 +76,8 @@ export const AccessSettings = ({ type }) => {
     openEnd,
     isOpen,
     isBlocked,
+    isPause,
+    pause,
     blockStart,
     blockEnd,
     isPrefDeparture,
@@ -99,6 +101,8 @@ export const AccessSettings = ({ type }) => {
             openStart,
             openEnd,
             isBlocked,
+            isPause,
+            pause,
             blockStart,
             blockEnd,
             isPrefDeparture,
@@ -488,7 +492,7 @@ export const AccessSettings = ({ type }) => {
 
       <AccessSettingsPeriod />
 
-      {type === 'RELAX' && <AccessSettingsPeriod pause />}
+      {type === 'RELAX' && <AccessSettingsPeriod pauseType />}
     </div>
   );
 };

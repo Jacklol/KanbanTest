@@ -81,10 +81,12 @@ export const SettingProfileComponent = ({ profile }) => {
     recommendedId2: profile?.recommends?.[0]?.id || '',
   });
   const [inputSport, setInputSport] = useState({
-    club: profile?.sportAchivments?.club,
-    team: profile?.sportAchivments?.team,
+    club: profile?.sportAchivments?.club === 'null' ? undefined : profile?.sportAchivments?.club,
+    team: profile?.sportAchivments?.team === 'null' ? undefined : profile?.sportAchivments?.team,
     /* image: profile?.sportAchivments?.image, */
   });
+
+  console.log('input sport', inputSport);
 
   const [sportImage, setSportImage] = useState(profile?.sportAchivments?.image);
 
@@ -184,8 +186,6 @@ export const SettingProfileComponent = ({ profile }) => {
     onSubmitProfile();
     navigate('/user-profile');
   };
-
-  console.log(passportImage);
 
   return (
     <>

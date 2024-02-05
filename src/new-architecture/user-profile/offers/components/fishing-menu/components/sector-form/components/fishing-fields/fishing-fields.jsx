@@ -3,7 +3,7 @@
 import React, { useEffect, useLayoutEffect } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
-import { assistantData } from '../../../../../../../../../constants/Component/date-picker';
+import { assistantData,assistantDataWithZero } from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
 import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
@@ -80,7 +80,7 @@ export const FishingFields = () => {
               picker: {
                 title: 'FREE ZONE',
                 data: {
-                  freeZoneNumber: assistantData?.assistant.map(mappedItem => mappedItem.toString()),
+                  freeZoneNumber: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
                 },
                 value: {
                   freeZoneNumber,
@@ -164,7 +164,7 @@ export const FishingFields = () => {
               picker: {
                 title: 'Вместимость',
                 data: {
-                  capacityNumber: assistantData?.assistant.map(mappedItem => mappedItem.toString()),
+                  capacityNumber: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
                 },
                 value: {
                   capacityNumber,
@@ -195,7 +195,7 @@ export const FishingFields = () => {
               picker: {
                 title: 'Спальное место',
                 data: {
-                  sleepPlaces: assistantData?.assistant.map(mappedItem => mappedItem.toString()),
+                  sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
                 },
                 value: {
                   sleepPlaces,

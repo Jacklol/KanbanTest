@@ -28,6 +28,7 @@ export const CheckboxFieldGroup = ({
     if (onChange) onChange(multiple ? v : v[0]);
   };
 
+  console.log(value,allownce,'eefef')
   return radio ? (
     <div
       style={{
@@ -76,7 +77,7 @@ export const CheckboxFieldGroup = ({
         >
           {title}
         </h4>
-        {value && !allownce && (
+        {(value?.length>0&&value[0]!=='') && !allownce && (
           <div
             aria-hidden
             className="search-menu-filter-block-reset"

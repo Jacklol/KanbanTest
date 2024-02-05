@@ -9,7 +9,6 @@ export const TarifCard = ({
   time,
   endTime,
   typeTime,
-  isSunActive,
   bgClassName,
   activeCard,
   priceColor,
@@ -21,9 +20,7 @@ export const TarifCard = ({
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
     }}
-    className={`${bgClassName || 'bg-[#212B35]'} ${
-      activeCard ? 'opacity-100' : 'opacity-30'
-    } flex flex-col items-center`}
+    className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center`}
   >
     <div
       style={{
@@ -33,13 +30,13 @@ export const TarifCard = ({
       className="flex items-center justify-center"
     >
       <Icon
-        type={isSunActive ? TypesIcon.ACTIVESUN : TypesIcon.SUN}
+        type={typeTime === 'Ночь' ? TypesIcon.SUN : TypesIcon.ACTIVESUN}
         width={px(30.624)}
         height={px(29.889)}
         viewBox="0 0 30.624 29.889"
       />
       <Icon
-        type={isSunActive ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
+        type={typeTime === 'День' ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
         width={px(23.127)}
         height={px(24.893)}
         viewBox="0 0 23.127 24.893"
@@ -68,7 +65,7 @@ export const TarifCard = ({
       }}
       className="font-normal text-[#FFFFFF]"
     >
-      {typeTime}
+      {typeTime.toUpperCase()}
     </p>
     <p
       style={{
