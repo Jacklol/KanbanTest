@@ -404,20 +404,22 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
-              {
+              news?.length > 0 && {
                 title: 'Новости',
                 body: (
                   <div style={{ marginBottom: px(20) }}>
-                    <p
-                      className="container"
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Новости
-                    </p>
+                    {news?.length > 0 && (
+                      <p
+                        className="container"
+                        style={{
+                          marginBottom: px(9),
+                          fontSize: px(32),
+                          lineHeight: px(43),
+                        }}
+                      >
+                        Новости
+                      </p>
+                    )}
                     <SliderNews
                       images={news?.map(image => ({
                         type: 'image',
@@ -442,38 +444,29 @@ export const ObjectPage = () => {
                         lineHeight: px(26),
                       }}
                     >
-                      Посещение Гольф-Клуба:
+                      Условия и правила:
                     </p>
                     <div style={{ paddingRight: px(2) }}>
                       <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
-                        Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
-                      </p>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - Члены Клуба и Гости обязаны соблюдать чистоту во всех помещениях. Гости
-                        несут материальную ответственность.
-                      </p>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - В связи с тем, что гольф-курорт находится в лесной зоне, и на его
-                        территории встречаются различные животные, такие как косули, лоси, зайцы,
-                        лисы, а порой и змеи, игроки и Гости Клуба должны соблюдать осторожность.
+                        {event?.EventContact.termsAndRules || ''}
                       </p>
                     </div>
                   </div>
                 ),
               },
-              {
-                title: 'Карты, Схемы',
-                body: (
-                  <div className="container" style={{ marginBottom: px(40) }}>
-                    {schemas && schemas[0].id && (
-                      <SliderMaps
-                        images={schemas?.map(item => ({ title: item.title, src: item.src }))}
-                      />
-                    )}
-                  </div>
-                ),
-              },
+              schemas &&
+                schemas[0].id && {
+                  title: 'Карты, Схемы',
+                  body: (
+                    <div className="container" style={{ marginBottom: px(40) }}>
+                      {schemas && schemas[0].id && (
+                        <SliderMaps
+                          images={schemas?.map(item => ({ title: item.title, src: item.src }))}
+                        />
+                      )}
+                    </div>
+                  ),
+                },
               {
                 title: 'Статистика',
                 body: (

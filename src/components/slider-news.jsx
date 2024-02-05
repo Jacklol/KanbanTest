@@ -113,7 +113,6 @@ export const SliderNews = ({ images, news }) => {
       {images?.map(img => (
         <SwiperSlide key={img.title}>
           <Slide slide={img} news={news} />
-          {/* <img src={img.src} className="sliderNews__image" alt={`slider-${i}`} /> */}
         </SwiperSlide>
       ))}
     </Swiper>
