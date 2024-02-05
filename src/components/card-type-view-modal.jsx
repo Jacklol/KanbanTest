@@ -173,7 +173,7 @@ export const CardTypeViewModal = ({
                         lineHeight: px(20),
                       }}
                     >
-                      {data?.card?.[item]}
+                      {data[activeIndex]?.card?.[item]}
                     </div>
                   </FooterDropdown>
                 ))}
