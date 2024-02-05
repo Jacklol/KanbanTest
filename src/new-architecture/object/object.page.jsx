@@ -1,15 +1,7 @@
+/* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
-import im1 from '@assets/images/im1.png';
-import im2 from '@assets/images/im2.png';
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -30,7 +22,11 @@ import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
-import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
+import {
+  galleryObjectSelector,
+  imagesObjectSelector,
+  schemaObjectSelector,
+} from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
@@ -55,6 +51,7 @@ export const ObjectPage = () => {
   const feedback = useSelector(feedbackSelector);
   const rating = useSelector(feedbackRatingSelector);
   const gallery = useSelector(galleryObjectSelector);
+  const schemas = useSelector(schemaObjectSelector);
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -102,6 +99,8 @@ export const ObjectPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
+  console.log(schemas);
+
   return (
     <main>
       <div className="global-container">
@@ -120,7 +119,7 @@ export const ObjectPage = () => {
         )}
 
         <main>
-          <div className="relative" style={{ marginBottom: px(65) }}>
+          <div className="relative" style={{ marginBottom: px(75) }}>
             <div>
               {images && images[2]?.src ? (
                 <img src={images[2]?.src} alt="heroImage" className="w-full" />
@@ -129,7 +128,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute z-10 overflow-hidden  border-[1px] border-[#707070] bg-white"
+              className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
               style={{
                 left: `calc(50% - ${px(65)})`,
                 bottom: `${px(-65)}`,
@@ -462,17 +461,13 @@ export const ObjectPage = () => {
                 title: 'Карты, Схемы',
                 body: (
                   <div className="container" style={{ marginBottom: px(40) }}>
-                    <SliderMaps
-                      images={[
-                        { type: 'image', src: im1 },
-                        { type: 'image', src: im2 },
-                        { type: 'image', src: im1 },
-                        { type: 'image', src: im2 },
-                        { type: 'image', src: im1 },
-                      ]}
-                      setShowSearch={setShowSearch}
-                      sliderInRegistrationCard
-                    />
+                    {schemas[0].id && (
+                      <SliderMaps
+                        images={schemas?.map(item => ({ title: item.title, src: item.src }))}
+                        setShowSearch={setShowSearch}
+                        sliderInRegistrationCard
+                      />
+                    )}
                   </div>
                 ),
               },
