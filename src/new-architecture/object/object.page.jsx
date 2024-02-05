@@ -25,6 +25,7 @@ import { favouritesSelector } from '../../selectors/favourites';
 import {
   galleryObjectSelector,
   imagesObjectSelector,
+  newsObjectSelector,
   schemaObjectSelector,
 } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -52,6 +53,7 @@ export const ObjectPage = () => {
   const rating = useSelector(feedbackRatingSelector);
   const gallery = useSelector(galleryObjectSelector);
   const schemas = useSelector(schemaObjectSelector);
+  const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -99,7 +101,7 @@ export const ObjectPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
-  console.log(schemas);
+  console.log(news);
 
   return (
     <main>
@@ -402,29 +404,32 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
-              gallery &&
-                gallery.some(image => image.src) && {
-                  title: 'Новости',
-                  body: (
-                    <div style={{ marginBottom: px(20) }}>
-                      <p
-                        className="container"
-                        style={{
-                          marginBottom: px(9),
-                          fontSize: px(32),
-                          lineHeight: px(43),
-                        }}
-                      >
-                        Новости
-                      </p>
-                      <SliderNews
-                        images={gallery?.map(image => ({ type: 'image', src: image.src }))}
-                        setShowSearch={setShowSearch}
-                        sliderInRegistrationCard
-                      />
-                    </div>
-                  ),
-                },
+              {
+                title: 'Новости',
+                body: (
+                  <div style={{ marginBottom: px(20) }}>
+                    <p
+                      className="container"
+                      style={{
+                        marginBottom: px(9),
+                        fontSize: px(32),
+                        lineHeight: px(43),
+                      }}
+                    >
+                      Новости
+                    </p>
+                    <SliderNews
+                      images={news?.map(image => ({
+                        type: 'image',
+                        title: image.title,
+                        subtitle: image.subtitle,
+                        body: image.body,
+                        src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                      }))}
+                    />
+                  </div>
+                ),
+              },
               {
                 title: 'Условия и правила',
                 body: (
@@ -461,11 +466,9 @@ export const ObjectPage = () => {
                 title: 'Карты, Схемы',
                 body: (
                   <div className="container" style={{ marginBottom: px(40) }}>
-                    {schemas[0].id && (
+                    {schemas && schemas[0].id && (
                       <SliderMaps
                         images={schemas?.map(item => ({ title: item.title, src: item.src }))}
-                        setShowSearch={setShowSearch}
-                        sliderInRegistrationCard
                       />
                     )}
                   </div>

@@ -1,14 +1,64 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { Swiper, SwiperSlide } from 'swiper/react';
+/* eslint-disable import/no-unresolved */
 import 'swiper/scss';
-import { HeroSearch } from './hero-search';
-import StyledVideo from './styled-video';
 
+import React, { useEffect, useRef, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
-export const SliderNews = ({ images, setShowSearch, sliderInRegistrationCard }) => {
-  const navigate = useNavigate();
-  const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
+import { px } from '../new-architecture/utils';
+
+const Slide = ({ slide }) => (
+  <div style={{ position: 'relative', zIndex: 5 }}>
+    <img src={slide.src} className="sliderNews__image" alt={`slider-${slide.title}`} />
+    <div
+      style={{
+        position: 'absolute',
+        top: px(38),
+        width: '100%',
+        height: px(166),
+        paddingLeft: px(10),
+        paddingRight: px(10),
+        backgroundColor: '#FFFFFF',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+      }}
+    >
+      <p
+        style={{
+          marginBottom: px(5),
+          fontSize: px(20),
+          lineHeight: px(26),
+          color: '#000000',
+          fontWeight: 400,
+          textAlign: 'center',
+        }}
+      >
+        {slide.title}
+      </p>
+      <p
+        style={{
+          marginBottom: px(5),
+          fontSize: px(20),
+          lineHeight: px(26),
+          color: '#000000',
+          textAlign: 'center',
+        }}
+      >
+        {slide.subtitle}
+      </p>
+      <p
+        style={{
+          fontSize: px(15),
+          lineHeight: px(20),
+          color: '#000000',
+        }}
+      >
+        {slide.body}
+      </p>
+    </div>
+  </div>
+);
+
+export const SliderNews = ({ images, news }) => {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
@@ -38,7 +88,7 @@ export const SliderNews = ({ images, setShowSearch, sliderInRegistrationCard }) 
     };
     checkScreenConditions();
 
-    const handleOutsideClick = (e) => {
+    const handleOutsideClick = e => {
       if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
         setIsVideoPlaying(false);
       }
@@ -51,36 +101,19 @@ export const SliderNews = ({ images, setShowSearch, sliderInRegistrationCard }) 
     };
   }, [screenWidth, screenHeight, isVideoPlaying]);
 
-  const openPopup = (index) => {
-    setSelectedSlideIndex(index);
-    navigate('/slider', { state: images });
-  };
-
   return (
     <Swiper
       slidesPerView={1.103}
       spaceBetween={10}
-      centeredSlides={true}
-      className={`home_page-hero ${
-        (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
-      }`}
+      centeredSlides
+      className={`home_page-hero ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`}
       ref={sliderRef}
-      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
+      onRealIndexChange={element => setActiveIndex(element.activeIndex)}
     >
-      {images.map((img, i) => (
-        <SwiperSlide key={i}>
-          {img.type === 'image' ? (
-            <img
-              src={img.src}
-              className='sliderNews__image'
-              alt={`slider-${i}`}
-              onClick={sliderInRegistrationCard?null:() => openPopup(i)}
-            />
-          ) : img.type === 'youtube' ? (
-            <div className='swiper-youtube'>
-              <StyledVideo src={img.src} />
-            </div>
-          ) : null}
+      {images?.map(img => (
+        <SwiperSlide key={img.title}>
+          <Slide slide={img} news={news} />
+          {/* <img src={img.src} className="sliderNews__image" alt={`slider-${i}`} /> */}
         </SwiperSlide>
       ))}
     </Swiper>
