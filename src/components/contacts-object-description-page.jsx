@@ -3,6 +3,7 @@ import { px } from '../constants/Px';
 import { objectDescriptionPageInputs } from '../constants/Component';
 import StyledInput from './styled-input';
 import ObjectDescriptionTitles from './object-description-titles';
+import {AreaAndDistrictOptions} from '../constants/Component'
 
 export const ContactsObjectDescriptionPage = ({
   inputsData,
@@ -13,6 +14,17 @@ export const ContactsObjectDescriptionPage = ({
   endTimePhone1,
   endTimePhone2,
 }) => {
+
+  
+
+const optionAreaDistrictFilter = (id,country) =>{
+  
+ if(country==='') {return []}
+  return id===2 &&country==='Россия'?AreaAndDistrictOptions.russiaDistricts:
+  (id===3 && country==='Россия'?AreaAndDistrictOptions.regionsAndAreas[inputsData['region']] || []:
+  id===3 && country==='Беларусь'?AreaAndDistrictOptions.belarusAreas: AreaAndDistrictOptions.kazachstanAreas)
+}
+
   return (
     <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
       <ObjectDescriptionTitles
@@ -33,13 +45,13 @@ export const ContactsObjectDescriptionPage = ({
             withDatePicker={elem.id === 7 || elem.id === 6 || false}
             isBorder
             id={elem.id}
-            country={inputsData.country || 'Россия'}
+            country={inputsData?.country || 'Россия'}
             phoneInput={elem.phoneInput || false}
             value={inputsData[elem?.objKey]}
             onChange={(e) => {
               handleInputChange(elem.objKey, e.target.value);
             }}
-            options={elem.options}
+            options={elem?.id===1 && elem?.options ||( (elem?.id===2 ||  elem?.id===3) && optionAreaDistrictFilter(elem.id,inputsData?.country))}
             bluePlaceholder={elem.bluePlaceholder || false}
             bigTitle={elem.bigTitle || false}
             title={elem.title}
@@ -56,6 +68,10 @@ export const ContactsObjectDescriptionPage = ({
             timePhone={elem.id === 6 ? timePhone1 : elem.id === 7 && timePhone2}
             endTimePhone={elem.id === 6 ? endTimePhone1 : elem.id === 7 && endTimePhone2}
             letEmailValidation={elem.id === 8}
+            disabled={inputsData.country==='Беларусь' || inputsData.country==='Казахстан'? elem.id===2:
+            !inputsData.country? elem.id===3 || elem.id===2:!inputsData.region && elem.id===3
+
+              }
           />
         ))}
       </form>

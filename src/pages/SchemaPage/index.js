@@ -237,7 +237,7 @@ export const SchemaPage = () => {
               onClick={handleClear}
               onKeyDown={handleClear}
             >
-              Удалить карту, …
+              Удалить карту
             </div>
           </div>
         </div>
