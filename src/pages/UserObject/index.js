@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -14,6 +15,10 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 import { eventObjectSelector, logoObjectSelector } from '../../selectors/get-event';
+import { ImageLoaderModal } from '../../new-architecture/shared';
+import { addAttachment, updateAttachment } from '../../actions/attachment';
+import { urlToBlob } from '../../new-architecture/utils/blob';
+import { deleteAttachment } from '../../api/attachment';
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
@@ -26,6 +31,7 @@ export const UserObjectPage = () => {
   const event = useSelector(eventSelector);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
@@ -82,8 +88,8 @@ export const UserObjectPage = () => {
       </div>
       <main>
         <div
-          onClick={handleShow}
-          onKeyDown={handleShow}
+          onClick={() => setShowAvatarLoaderModal(true)}
+          onKeyDown={() => setShowAvatarLoaderModal(true)}
           className="  flex cursor-pointer flex-col items-center "
           style={{ paddingTop: `${px(29)}` }}
         >
@@ -106,6 +112,48 @@ export const UserObjectPage = () => {
               type="USERPHOTO"
             />
           )}
+
+          <ImageLoaderModal
+            show={showAvatarLoaderModal}
+            onClose={() => setShowAvatarLoaderModal(false)}
+            onChange={async ({ avatar }) => {
+              const id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+
+              if (id) await deleteAttachment({ id });
+
+              if (avatar?.src) {
+                const formData = new FormData();
+                formData.append('file', await urlToBlob(avatar?.src));
+                formData.append('eventId', data?.id);
+                formData.append('type', 'LOGO');
+                await dispatch(addAttachment(formData));
+              }
+
+              if (id || avatar?.src) {
+                await dispatch(getEvent({ id: data?.id }));
+              }
+
+              handleClose();
+            }}
+            items={[
+              {
+                label: 'Логотип',
+                key: 'avatar',
+                image: logo
+                  ? {
+                      src: `${process.env.REACT_APP_STATIC_URL}${logo}`,
+                    }
+                  : undefined,
+                crop: {
+                  width: 130,
+                  height: 130,
+                  style: {
+                    borderRadius: px(15),
+                  },
+                },
+              },
+            ]}
+          />
 
           <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }} className="line-clamp-1">
             {event?.name}
