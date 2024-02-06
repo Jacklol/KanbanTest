@@ -54,7 +54,7 @@ export const AddCodePage = () => {
   }, [pathname]);
 
   return (
-    <Main>
+    <Main navigatePatch={'/user-profile'}>
       <p
         style={{
           fontSize: px(20),
