@@ -6,10 +6,17 @@ import { Icon } from '../../components/Icon';
 import { selectionsDate } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import {formatDate} from '../../constants/Function'
+import {formatDate} from '../../constants/Function';
+import { useSelector } from 'react-redux';
+import { authActiveIdSelector } from '../../selectors/auth';
 
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
+
+  const activeId = useSelector(authActiveIdSelector);
+
+  const linkToMenu =
+    activeId === 100_000_000 || activeId === undefined ? '/user-profile' : '/user-object';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -39,7 +46,7 @@ export const HolidayPage = () => {
 
     const formattedData = `${formatDate({day:state.endDate.day,month:state.endDate.month,year:state.endDate.year})}`
     
-console.log(formattedData)
+
 
     return (
       <div className="card__popup">
@@ -54,7 +61,7 @@ console.log(formattedData)
   return (
     <div className="global-container">
       <main>
-        <HomeAddPopup path="/user-profile">
+        <HomeAddPopup path={linkToMenu}>
           {renderTextContent()}
           {renderEndTimeContent()}
         </HomeAddPopup>

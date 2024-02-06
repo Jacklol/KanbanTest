@@ -55,7 +55,10 @@ export const TransferPage = () => {
     setIsOpen(false);
   }
 
+  
+
   function mainSelect() {
+    if(!profileEvent[0]?.name) return;
     if (isOpen) {
       setSelectedOption(profileEvent[0]?.name);
     }
@@ -154,7 +157,7 @@ export const TransferPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen && profileEvent ? profileEvent[0].name : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption ? selectedOption : 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -182,7 +185,7 @@ export const TransferPage = () => {
                     }}
                     className="font-normal"
                   >
-                    {item.name}
+                    {item?.name}
                   </p>
                 </div>
               </div>
