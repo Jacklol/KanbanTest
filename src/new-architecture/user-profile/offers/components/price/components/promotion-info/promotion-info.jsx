@@ -129,13 +129,13 @@ export const PromotionInfo = ({ locationType }) => {
       );
   }, [currentPromotionGroup]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (!cost) setCurrentPromotionGroup({ cost: '0%' });
     if (!caughtValue) setCurrentPromotionGroup({ caughtValue: '0%' });
     if (!withNormValue) setCurrentPromotionGroup({ withNormValue: '0%' });
     if (!withoutNormValue) setCurrentPromotionGroup({ withoutNormValue: '0%' });
     if (!helpValue) setCurrentPromotionGroup({ helpValue: '0%' });
-  }, []);
+  }, []); */
 
   useEffect(() => {
     setPromotionGroup();
@@ -196,11 +196,22 @@ export const PromotionInfo = ({ locationType }) => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            item.id === 1 && setCurrentPromotionGroup({ isCaught: !isCaught });
+                            item.id === 1 &&
+                              caughtValue !== '0%' &&
+                              caughtValue &&
+                              setCurrentPromotionGroup({ isCaught: !isCaught });
                             item.id === 2 &&
+                              withoutNormValue !== '0%' &&
+                              withoutNormValue &&
                               setCurrentPromotionGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 3 && setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
-                            item.id === 4 && setCurrentPromotionGroup({ isHelp: !isHelp });
+                            item.id === 3 &&
+                              withNormValue !== '0%' &&
+                              withNormValue &&
+                              setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
+                            item.id === 4 &&
+                              helpValue !== '0%' &&
+                              helpValue &&
+                              setCurrentPromotionGroup({ isHelp: !isHelp });
                           }}
                           className={` cursor-pointer ${
                             currentPromotionGroup?.[item.checkedValue]

@@ -196,11 +196,22 @@ export const DiscountInfo = ({ locationType }) => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            item.id === 1 && setCurrentPromotionGroup({ isCaught: !isCaught });
+                            item.id === 1 &&
+                              caughtValue !== '0%' &&
+                              caughtValue &&
+                              setCurrentPromotionGroup({ isCaught: !isCaught });
                             item.id === 2 &&
+                              withoutNormValue !== '0%' &&
+                              withoutNormValue &&
                               setCurrentPromotionGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 3 && setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
-                            item.id === 4 && setCurrentPromotionGroup({ isHelp: !isHelp });
+                            item.id === 3 &&
+                              withNormValue !== '0%' &&
+                              withNormValue &&
+                              setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
+                            item.id === 4 &&
+                              helpValue !== '0%' &&
+                              helpValue &&
+                              setCurrentPromotionGroup({ isHelp: !isHelp });
                           }}
                           className={` cursor-pointer ${
                             currentDiscountGroup?.[item.checkedValue]
