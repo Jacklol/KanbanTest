@@ -207,7 +207,9 @@ export const AccountControl = () => {
                 viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className="text-[20px] font-normal leading-[26px]">Администраторы</p>
+            <p className="font-normal" 
+            styles={{fontSize:px(20),lineHeight:px(26)}}
+            >Администраторы</p>
           </div>
           {admins
             ?.slice()
