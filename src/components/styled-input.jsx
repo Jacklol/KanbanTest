@@ -55,11 +55,15 @@ export const StyledInput = ({
       }
        `}
       style={{
-        height: `${px(60)}`,
+        borderRight: center && 'none',
+        borderLeft: center && 'none',
+        height: center ? px(43) : px(60),
         padding: isSettingsProfilePage
           ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
           : `${px(4)} ${px(18)} ${px(4)} ${px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
+        paddingBottom: center && 0,
+        paddingTop: center && 0,
       }}
       onClick={navigate}
     >
@@ -186,9 +190,9 @@ type={TypesIcon.DROPDOWN}
                 }
           }
           style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${center? px(26) : px(20)}`,
-            height: `${px(26)}`,
+            lineHeight: `${center ? px(43) : px(26)}`,
+            fontSize: `${center ? px(32) : px(20)}`,
+            height: `${center ? px(43) : px(26)}`,
             textAlign: `${center && 'center'}`,
           }}
           className={`outline-none ${

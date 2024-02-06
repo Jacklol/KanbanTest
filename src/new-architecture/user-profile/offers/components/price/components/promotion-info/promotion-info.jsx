@@ -143,7 +143,15 @@ export const PromotionInfo = ({ locationType }) => {
 
   return (
     <>
-      <div style={{ marginBottom: px(40) }}>
+      <div style={{ marginBottom: px(20) }}>
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+            Период
+          </p>
+          <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+            Указать время работы
+          </p>
+        </div>
         <PromotionPeriod start={periodStart} end={periodEnd} />
       </div>
       <div>
@@ -225,7 +233,7 @@ export const PromotionInfo = ({ locationType }) => {
                         }}
                         className="font-normal"
                       >
-                        {currentPromotionGroup[item.value] || '0'}
+                        {currentPromotionGroup[item.value] || '0 %'}
                       </div>
                     </div>
                   </div>
@@ -293,6 +301,27 @@ export const PromotionInfo = ({ locationType }) => {
                   )}
                 </div>
               ))}
+              <Picker
+                singleItem
+                title="Скидка"
+                show={showCost}
+                onClose={() => setShowcost(false)}
+                data={{
+                  cost: interestData.interest,
+                }}
+                onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
+                value={cost || '0 %'}
+                button
+                isLine
+              />
+              <div style={{ paddingTop: px(26) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
+                  Период
+                </p>
+                <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+                  Указать время работы
+                </p>
+              </div>
               <PromotionPeriod start={objectPeriodStart} end={objectperiodEnd} object />
             </div>
           </>
@@ -344,7 +373,7 @@ export const PromotionInfo = ({ locationType }) => {
                 </div>
               </div>
             </div>
-            <Picker
+            {/* <Picker
               singleItem
               title="Скидка"
               show={showCost}
@@ -356,7 +385,7 @@ export const PromotionInfo = ({ locationType }) => {
               value={cost || '0 %'}
               button
               isLine
-            />
+            /> */}
           </div>
         </div>
       </div>
