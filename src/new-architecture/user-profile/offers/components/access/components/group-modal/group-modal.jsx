@@ -81,6 +81,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
                 );
             await updateUserProfile();
+            onClose();
           }}
         />
 
