@@ -34,6 +34,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
+const golfButtonNavigate = 
+  activeId === 100_000_000 || activeId === undefined ? '/' : `/object/${activeId}`
+
   const handleOpen = () => {
     setShowSearch(true);
   };
@@ -115,7 +118,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link" to="/">
+              <Link className="navbar-item__link" to={golfButtonNavigate}>
                 <Icon
                   type={TypesIcon.GOLF}
                   width={px(25.213)}
