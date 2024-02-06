@@ -53,6 +53,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
             sector={mapSectorToFields(item)}
             onClick={() => setSelectedSector(item.id)}
             key={item?.id}
+            id={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}
             type={item}
