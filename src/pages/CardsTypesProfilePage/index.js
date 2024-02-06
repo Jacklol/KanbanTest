@@ -107,19 +107,23 @@ export const CardsTypesProfilePage = () => {
       },
     ],
     [sortedCards],
+    console.log(sortedCards),
   );
   const slider = useMemo(
     () =>
       sortedCards?.map(card => ({
-        bgImg: card?.image,
+        bgImg: card?.card?.image?.url,
         cardNumber: card?.id,
         ownerName: card?.profile?.name,
-        cardType: card?.cardType,
-        percent: card?.cardDiscount,
+        cardType: card?.card?.cardType,
+        cardDiscount: card?.card?.cardDiscount,
+        displayLogo: card?.card?.displayLogo,
+        logoSrc: card?.card?.event?.image,
       })),
     [sortedCards],
   );
-
+  console.log(sortedCards);
+  console.log('slider', slider);
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => navigate(-1)} />
@@ -172,7 +176,11 @@ export const CardsTypesProfilePage = () => {
                             cardNumber: item?.cardNumber,
                             ownerName: item?.ownerName,
                             cardType: item?.cardType,
-                            percent: item?.percent,
+                            percent: item?.cardDiscount,
+                            logo: {
+                              logoSrc: item?.logoSrc,
+                              showLogo: item?.displayLogo,
+                            },
                           }}
                         />
                       </div>
@@ -422,47 +430,55 @@ export const CardsTypesProfilePage = () => {
               }}
               className="flex"
             >
-              <CircleButton
-                onClick={() => setShowSortModal(true)}
-                icon={{
-                  type: TypesIcon.SORT,
-                  viewBox: '0 0 25 24',
-                  width: px(25),
-                  height: px(23.61),
-                }}
-                className="text-[#0A84FE]"
-              />
-              <CircleButton
-                icon={{
-                  type: TypesIcon.SEARCH,
-                  viewBox: '0 0 22 22',
-                  width: px(22.36),
-                  height: px(22.36),
-                }}
-                className="text-[#0A84FE]"
-              />
-              <CircleButton
-                onClick={() => {
-                  setShowCardTypeView(true);
-                }}
-                icon={{
-                  type: TypesIcon.EYEOPEN,
-                  viewBox: '0 0 26 18',
-                  width: px(26.47),
-                  height: px(16.87),
-                }}
-                className="text-[#0A84FE]"
-              />
-              <CircleButton
-                onClick={() => setSendModalOpen(true)}
-                icon={{
-                  type: TypesIcon.CARDBACK,
-                  viewBox: '0 0 30 27',
-                  width: px(30.48),
-                  height: px(26.63),
-                }}
-                className="text-[#0A84FE]"
-              />
+              {cards.length > 0 && (
+                <CircleButton
+                  onClick={() => setShowSortModal(true)}
+                  icon={{
+                    type: TypesIcon.SORT,
+                    viewBox: '0 0 25 24',
+                    width: px(25),
+                    height: px(23.61),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards.length > 0 && (
+                <CircleButton
+                  icon={{
+                    type: TypesIcon.SEARCH,
+                    viewBox: '0 0 22 22',
+                    width: px(22.36),
+                    height: px(22.36),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards.length > 0 && (
+                <CircleButton
+                  onClick={() => {
+                    setShowCardTypeView(true);
+                  }}
+                  icon={{
+                    type: TypesIcon.EYEOPEN,
+                    viewBox: '0 0 26 18',
+                    width: px(26.47),
+                    height: px(16.87),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards.length > 0 && (
+                <CircleButton
+                  onClick={() => setSendModalOpen(true)}
+                  icon={{
+                    type: TypesIcon.CARDBACK,
+                    viewBox: '0 0 30 27',
+                    width: px(30.48),
+                    height: px(26.63),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
             </div>
           </div>
         </div>

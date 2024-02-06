@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
 
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import qrCode from '../assets/images/qr-code.png';
 import { titles } from '../constants/Component/cards-types';
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
-import TypesIcon from '../types/TypesIcon';
+import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CardInformation } from './card-information';
 import { FooterDropdown } from './footer-dropdown';
@@ -30,7 +30,7 @@ export const CardTypeViewModal = ({
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
   console.log(data);
-  const originalDate = new Date(data[activeIndex].card?.openUntill);
+  const originalDate = new Date(data[activeIndex]?.card?.openUntill);
   const month = `0${originalDate.getMonth() + 1}`.slice(-2);
   const year = originalDate.getFullYear().toString().slice(-2);
   const formattedDate = `${month}/${year}`;
@@ -79,13 +79,26 @@ export const CardTypeViewModal = ({
                   style={{ height: px(204), width: px(290), borderRadius: px(10) }}
                   className="relative overflow-hidden"
                 >
+                  <div className="absolute z-[2] flex h-full w-full items-center justify-center overflow-hidden">
+                    <div
+                      style={{
+                        width: px(65),
+                        height: px(65),
+                        boxShadow: '0 4px 6px 0 #00000029',
+                        borderRadius: px(10),
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <img src={avatarPlaceholder} alt="avatarImage" />
+                    </div>
+                  </div>
                   <div className="absolute z-[2] h-full w-full">
                     <div className="relative h-full w-full">
                       <p
                         className="absolute font-[400] text-[#FA0202]"
                         style={{ fontSize: px(32), lineHeight: px(43), top: px(0), right: px(12) }}
                       >
-                        {data[activeIndex].card?.cardDiscount}%
+                        {data[activeIndex]?.card?.cardDiscount}%
                       </p>
                       <div
                         className="absolute z-[2]"
@@ -95,7 +108,7 @@ export const CardTypeViewModal = ({
                           className="font-[400] uppercase text-white"
                           style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                         >
-                          {data[activeIndex].card?.profile?.name || ''}
+                          {data[activeIndex]?.card?.profile?.name || ''}
                         </h3>
                         <div className="flex w-full items-center justify-between">
                           <p
@@ -108,7 +121,7 @@ export const CardTypeViewModal = ({
                             className="font-[400] text-white"
                             style={{ fontSize: px(20), lineHeight: px(26) }}
                           >
-                            {data[activeIndex].card?.cardType || ''}
+                            {data[activeIndex]?.card?.cardType || ''}
                           </p>
                         </div>
                       </div>
@@ -116,7 +129,7 @@ export const CardTypeViewModal = ({
                   </div>
                   <img
                     className="absolute z-[1] h-full w-full object-cover"
-                    src={data[activeIndex].card?.image || bannerPlaceholder}
+                    src={data[activeIndex]?.card?.image || bannerPlaceholder}
                     alt="card-type-view"
                   />
                 </div>

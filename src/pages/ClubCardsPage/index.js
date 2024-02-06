@@ -18,12 +18,13 @@ import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { addLeadingZeros, stadartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { SortModal } from '../../new-architecture/user-profile/offers/components/fishing-menu/components';
 import { sortOptions } from '../../new-architecture/user-profile/offers/constants/sort-options';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
-import { CircleButton } from '../../new-architecture/shared';
+import { getEvent } from '../../api/event';
 
 export const ClubCardsPage = () => {
   const dispatch = useDispatch();
@@ -94,7 +95,19 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
-
+  const [event, setEvent] = useState([]);
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
+  console.log(slider);
   return (
     <div className="global-container ">
       <HeaderColorBack onClick={handleNavigateBack} />
@@ -141,11 +154,17 @@ export const ClubCardsPage = () => {
                     <LoyalCard
                       color="#fff"
                       data={{
-                        bgImg: landRover,
+                        bgImg: item?.imageUrl,
                         cardNumber: item?.cardDate,
                         ownerName: 'Имя владельца',
                         cardType: item?.name,
                         percent: item?.percent,
+                        logo: {
+                          logoSrc: event?.EventAttachment?.filter(
+                            attachment => attachment.type === 'LOGO',
+                          )[0]?.imageUrl,
+                          showLogo: item?.showLogo,
+                        },
                       }}
                     />
                   </div>

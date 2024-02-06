@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
 import { cardHolderInvite } from '../../actions/card-holder/thunks';
+import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
   Button,
@@ -27,6 +28,7 @@ import {
   toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';
 
 export const PresentCardPage = () => {
@@ -133,7 +135,20 @@ export const PresentCardPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  const activeId = useSelector(authActiveIdSelector);
+  const [event, setEvent] = useState([]);
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
+  console.log('card', card);
   return (
     <Main title="Вручить карту" light center>
       <p
@@ -167,6 +182,11 @@ export const PresentCardPage = () => {
         name={card?.name}
         bgImage={card?.image}
         validity={addYearsToDate(card?.activeDate)}
+        logo={{
+          imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+            ?.imageUrl,
+          showLogo: card?.displayLogo,
+        }}
       />
       <div
         style={{

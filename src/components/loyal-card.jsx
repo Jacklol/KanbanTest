@@ -1,57 +1,65 @@
 import React from 'react';
 
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { px } from '../constants/Px';
 
 export const LoyalCard = ({
   bgColor,
   color,
-  data: { bgImg, cardNumber, ownerName, cardType, percent },
-}) => {
-  console.log(bgImg, cardNumber, ownerName, cardType, percent);
-  return (
-    <div
-      className="flex-column flex justify-between border-[1px] border-solid border-black bg-cover bg-no-repeat"
+  data: {
+    bgImg,
+    cardNumber,
+    ownerName,
+    cardType,
+    percent,
+    logo: { logoSrc, showLogo },
+  },
+}) => (
+  <div
+    className="flex-column relative flex justify-between border-[1px] border-solid border-black bg-cover bg-no-repeat"
+    style={{
+      width: px(135),
+      height: px(100),
+      borderRadius: px(10),
+      padding: `${0} ${px(10)} ${px(5)} ${px(10)}`,
+      color,
+      background: bgColor,
+      backgroundImage: bgImg
+        ? `url(${process.env.REACT_APP_STATIC_URL}${bgImg})`
+        : `url(${bannerPlaceholder})`,
+    }}
+  >
+    {showLogo && (
+      <div className="absolute left-0 top-0 z-[2] flex h-full w-full items-center justify-center overflow-hidden">
+        <div
+          style={{
+            width: px(40),
+            height: px(40),
+            boxShadow: '0 4px 6px 0 #00000029',
+            borderRadius: px(10),
+            overflow: 'hidden',
+          }}
+        >
+          <img
+            className="h-full w-full object-cover"
+            src={logoSrc ? `${process.env.REACT_APP_STATIC_URL}${logoSrc}` : avatarPlaceholder}
+            alt="avatarImage"
+          />
+        </div>
+      </div>
+    )}
+    <p
+      className="self-end font-normal text-[#fa0202]"
       style={{
-        width: px(135),
-        height: px(100),
-        borderRadius: px(10),
-        padding: `${0} ${px(10)} ${px(5)} ${px(10)}`,
-        color,
-        background: bgColor,
-        backgroundImage: bgImg ? `url(${bgImg})` : `url(${bannerPlaceholder})`,
+        fontSize: px(15),
+        lineHeight: px(20),
       }}
     >
-      <p
-        className="self-end font-normal text-[#fa0202]"
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-        }}
-      >
-        {percent}%
-      </p>
-      <div className="flex flex-row justify-between">
-        <div>
-          <p
-            className="font-light"
-            style={{
-              fontSize: px(8),
-              lineHeight: px(10),
-            }}
-          >
-            {ownerName}
-          </p>
-          <p
-            className="font-light"
-            style={{
-              fontSize: px(8),
-              lineHeight: px(10),
-            }}
-          >
-            {cardNumber}
-          </p>
-        </div>
+      {percent}%
+    </p>
+    <div className="flex flex-row justify-between">
+      <div>
         <p
           className="font-light"
           style={{
@@ -59,11 +67,29 @@ export const LoyalCard = ({
             lineHeight: px(10),
           }}
         >
-          {cardType}
+          {ownerName}
+        </p>
+        <p
+          className="font-light"
+          style={{
+            fontSize: px(8),
+            lineHeight: px(10),
+          }}
+        >
+          {cardNumber}
         </p>
       </div>
+      <p
+        className="font-light"
+        style={{
+          fontSize: px(8),
+          lineHeight: px(10),
+        }}
+      >
+        {cardType}
+      </p>
     </div>
-  );
-};
+  </div>
+);
 
 export default LoyalCard;

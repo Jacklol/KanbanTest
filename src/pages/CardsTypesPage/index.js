@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
+import { getEvent } from '../../api/event';
 import landRover from '../../assets/images/land-rover-card.png';
 import {
   Button,
@@ -31,11 +32,12 @@ export const CardsTypesPage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(cardsSelector);
   const slider = useSelector(cardsSliderSelector);
-
+  console.log(slider);
   const [show, setShow] = useState(false);
   const [cardId, setCardId] = useState();
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  console.log(cards);
   const [searchValue, setSearchValue] = useState({
     cardId: '',
     profileId: '',
@@ -107,7 +109,18 @@ export const CardsTypesPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  const [event, setEvent] = useState([]);
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => handleNavigate(-1)} />
@@ -125,7 +138,6 @@ export const CardsTypesPage = () => {
             Виды карт
             <br /> и привилегии
           </p>
-
           <p
             className="text-center font-normal"
             style={{
@@ -156,11 +168,17 @@ export const CardsTypesPage = () => {
                         <LoyalCard
                           color="#fff"
                           data={{
-                            bgImg: landRover,
                             cardNumber: item?.cardDate,
                             ownerName: 'Имя владельца',
                             cardType: item?.name,
                             percent: item?.percent,
+                            bgImg: item?.imageUrl,
+                            logo: {
+                              logoSrc: event?.EventAttachment?.filter(
+                                attachment => attachment.type === 'LOGO',
+                              )[0]?.imageUrl,
+                              showLogo: item?.showLogo,
+                            },
                           }}
                         />
                       </div>

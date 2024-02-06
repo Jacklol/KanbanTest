@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
+import { getEvent } from '../../api/event';
 import {
   Button,
   CardInformation,
@@ -23,6 +24,7 @@ import {
   sumThreeStrings,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 
 export const AddLoyalCardPage = () => {
@@ -30,12 +32,10 @@ export const AddLoyalCardPage = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
-
   const [show, setShow] = useState(false);
   const [drumId, setDrumId] = useState(1);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
-  console.log('selectedOption>', selectedOption);
   useEffect(() => {}, [selectedOption]);
   const [values, setValues] = useState({
     allowance: '',
@@ -52,8 +52,6 @@ export const AddLoyalCardPage = () => {
     activeDate: 'Точная дата',
     type: 'С оплатой',
   });
-  console.log(values);
-
   const handleInputChange = (key, value) => {
     setValues(previousInputs => ({
       ...previousInputs,
@@ -130,49 +128,61 @@ export const AddLoyalCardPage = () => {
       value: values?.activeDate,
     },
   ];
-
+  const [event, setEvent] = useState([]);
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
+  const [cardImage, setCardImage] = useState();
   const onClickButtonSubmit = async () => {
-    const { payload } = await dispatch(
-      createCard({
-        allowance: values?.allowance,
-        generalInformation: values?.generalInformation,
-        applicationScope: values?.applicationScope,
-        agreement: values?.agreement,
-        useTerms: values?.useTerms,
-        name: values?.name,
-        activeDate: values?.activeDate,
-        ///  три значения
-        receiptConditions:
-          values?.type === 'С оплатой'
-            ? sumThreeStrings(
-                values.priceFirstNumber,
-                values.priceSecondNumber,
-                values.priceThirdNumber,
-              ).toString()
-            : '0',
-        cardDiscount: removePercent(values?.cardDiscount),
-        cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
-        cardType: cardTypes?.[values?.kind],
-        displayLogo: false,
-        eventId: activeId?.toString(),
-      }),
-    );
+    try {
+      const cardImageBlob = cardImage ? await urlToBlob(cardImage) : undefined;
 
-    if (payload?.status === 201) {
-      navigate('/card-types');
+      const formData = new FormData();
+      formData.append('allowance', values?.allowance);
+      formData.append('generalInformation', values?.generalInformation);
+      formData.append('applicationScope', values?.applicationScope);
+      formData.append('agreement', values?.agreement);
+      formData.append('useTerms', values?.useTerms);
+      formData.append('name', values?.name);
+      formData.append('activeDate', values?.activeDate);
+      formData.append(
+        'receiptConditions',
+        values?.type === 'С оплатой'
+          ? sumThreeStrings(
+              values.priceFirstNumber,
+              values.priceSecondNumber,
+              values.priceThirdNumber,
+            ).toString()
+          : '0',
+      );
+      formData.append('cardDiscount', removePercent(values?.cardDiscount));
+      formData.append('cardPaymentType', values?.type === 'С оплатой' ? 'PAID' : 'FREE');
+      formData.append('cardType', cardTypes?.[values?.kind]);
+      formData.append('displayLogo', selectedOption === 'logo');
+      formData.append('eventId', activeId?.toString());
+      if (cardImage) {
+        formData.append('file', await urlToBlob(cardImage), 'image.jpg');
+      }
+      const { payload } = await dispatch(createCard(formData));
+      if (payload?.status === 201) {
+        navigate('/card-types');
+      }
+    } catch (error) {
+      console.error('Error during submission:', error);
     }
   };
 
+  console.log(selectedOption);
   const onchangeValue = element => {
     switch (drumId) {
-      // case 1: {
-      //   setValues({
-      //     ...element,
-      //     name: element?.name,
-      //   });
-
-      //   break;
-      // }
       case 1: {
         setValues({
           ...element,
@@ -212,8 +222,6 @@ export const AddLoyalCardPage = () => {
         setValues({
           ...element,
           period: element?.period,
-          // month: element?.month,
-          // year: element?.year,
         });
 
         break;
@@ -223,8 +231,7 @@ export const AddLoyalCardPage = () => {
       }
     }
   };
-  console.log('2', addYearsToDate('1 год'));
-
+  console.log('EVENT>', event);
   return (
     <div className="global-container ">
       <DatePicker
@@ -274,9 +281,15 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <AddLoyalCard
+            cardImage={cardImage}
             cardDiscount={values?.cardDiscount}
             name={values?.name}
             validity={addYearsToDate(values?.activeDate)}
+            logo={{
+              imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+                ?.imageUrl,
+              showLogo: selectedOption === 'logo',
+            }}
           />
           <div
             style={{
@@ -326,6 +339,8 @@ export const AddLoyalCardPage = () => {
             <SelectPhotoForCard
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
+              image={cardImage}
+              onChange={setCardImage}
             />
           </div>
           {Object.keys(values)

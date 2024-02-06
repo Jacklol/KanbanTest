@@ -19,6 +19,8 @@ export const card = createReducer({}, builder => {
         percent: item?.cardDiscount,
         cardDate: addYearsToDate(item?.activeDate),
         name: item?.name,
+        imageUrl: item?.image?.url,
+        showLogo: item?.displayLogo,
       })),
   }));
 });
