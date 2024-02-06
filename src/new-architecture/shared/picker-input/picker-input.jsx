@@ -55,7 +55,7 @@ export const PickerInput = ({
     <Modal onClose={onClose} {...rest}>
       <div
         style={{
-          padding: `${px(65)} ${px(15)} ${px(49)} ${px(15)}`,
+          padding: `${px(121)} ${px(15)} ${px(49)} ${px(15)}`,
         }}
       >
         <StyledInput
@@ -81,7 +81,7 @@ export const PickerInput = ({
         {button && (
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={type === 'datePeriod' || isDocumentType ? 10 : 63}
+            marginTop={type === 'datePeriod' || isDocumentType ? 10 : 149}
             height={60}
             borderRadius={0}
             onClick={handleClick}

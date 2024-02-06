@@ -196,11 +196,22 @@ export const DiscountInfo = ({ locationType }) => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            item.id === 1 && setCurrentPromotionGroup({ isCaught: !isCaught });
+                            item.id === 1 &&
+                              caughtValue !== '0%' &&
+                              caughtValue &&
+                              setCurrentPromotionGroup({ isCaught: !isCaught });
                             item.id === 2 &&
+                              withoutNormValue !== '0%' &&
+                              withoutNormValue &&
                               setCurrentPromotionGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 3 && setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
-                            item.id === 4 && setCurrentPromotionGroup({ isHelp: !isHelp });
+                            item.id === 3 &&
+                              withNormValue !== '0%' &&
+                              withNormValue &&
+                              setCurrentPromotionGroup({ isWithNorm: !isWithNorm });
+                            item.id === 4 &&
+                              helpValue !== '0%' &&
+                              helpValue &&
+                              setCurrentPromotionGroup({ isHelp: !isHelp });
                           }}
                           className={` cursor-pointer ${
                             currentDiscountGroup?.[item.checkedValue]
@@ -301,6 +312,19 @@ export const DiscountInfo = ({ locationType }) => {
                   )}
                 </div>
               ))}
+              <Picker
+                singleItem
+                title="Скидка"
+                show={showCost}
+                onClose={() => setShowcost(false)}
+                data={{
+                  cost: interestData.interest,
+                }}
+                onChange={({ cost }) => setCurrentPromotionGroup({ cost })}
+                value={cost || '0 %'}
+                button
+                isLine
+              />
               <div style={{ paddingTop: px(26) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
                   Период
@@ -345,6 +369,10 @@ export const DiscountInfo = ({ locationType }) => {
                   aria-hidden
                   onClick={() => {
                     setShowcost(true);
+                    /* setShowCaughtValue(false);
+                    setShowWithoutNorm(false);
+                    setShowWithNorm(false);
+                    setShowHelp(false); */
                   }}
                   onKeyDown={() => {
                     setShowcost(true);
@@ -360,7 +388,7 @@ export const DiscountInfo = ({ locationType }) => {
                 </div>
               </div>
             </div>
-            <Picker
+            {/* <Picker
               singleItem
               title="Скидка"
               show={showCost}
@@ -372,7 +400,7 @@ export const DiscountInfo = ({ locationType }) => {
               value={cost || '0 %'}
               button
               isLine
-            />
+            /> */}
           </div>
         </div>
       </div>

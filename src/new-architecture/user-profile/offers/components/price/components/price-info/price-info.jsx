@@ -26,7 +26,6 @@ export const PriceInfo = ({ locationType }) => {
   const [showDeposit, setShowDeposit] = useState(false);
   const [showObjectCheckoutTimeLimit, setShowObjectCheckoutTimeLimit] = useState(false);
   const [showCheckoutTimeLimit, setShowCheckoutTimeLimit] = useState(false);
-  //
   const [showStartPeriodPicker, setShowStartPeriodPicker] = useState(false);
   const [showEndPeriodPicker, setShowEndPeriodPicker] = useState(false);
   const dispatch = useDispatch();
@@ -34,7 +33,6 @@ export const PriceInfo = ({ locationType }) => {
   const {
     data: { priceGroup, currentPriceGroup },
     setData: setUserProfile,
-    updateFunction: updateUserProfile,
   } = useUserProfile();
 
   const setPriceGroup = () =>
@@ -284,6 +282,14 @@ export const PriceInfo = ({ locationType }) => {
     },
   ];
 
+  useEffect(() => {
+    if (caughtValue === '0' || caughtValue === '') setCurrentPriceGroup({ isCaught: false });
+    if (withNormValue === '0' || withNormValue === '') setCurrentPriceGroup({ isWithNorm: false });
+    if (withoutNormValue === '0' || withoutNormValue === '')
+      setCurrentPriceGroup({ isWithoutNorm: false });
+    if (helpValue === '0' || helpValue === '') setCurrentPriceGroup({ isHelp: false });
+  }, [caughtValue, withNormValue, withoutNormValue, helpValue]);
+
   return (
     <>
       <div
@@ -490,11 +496,22 @@ export const PriceInfo = ({ locationType }) => {
                         <div
                           aria-hidden
                           onClick={() => {
-                            item.id === 1 && setCurrentPriceGroup({ isCaught: !isCaught });
+                            item.id === 1 &&
+                              caughtValue !== '0' &&
+                              caughtValue &&
+                              setCurrentPriceGroup({ isCaught: !isCaught });
                             item.id === 2 &&
+                              withoutNormValue !== '0' &&
+                              withoutNormValue &&
                               setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 3 && setCurrentPriceGroup({ isWithNorm: !isWithNorm });
-                            item.id === 4 && setCurrentPriceGroup({ isHelp: !isHelp });
+                            item.id === 3 &&
+                              withNormValue !== '0' &&
+                              withNormValue &&
+                              setCurrentPriceGroup({ isWithNorm: !isWithNorm });
+                            item.id === 4 &&
+                              helpValue !== '0' &&
+                              helpValue &&
+                              setCurrentPriceGroup({ isHelp: !isHelp });
                           }}
                           className={` cursor-pointer ${
                             currentPriceGroup?.[item.checkedValue]

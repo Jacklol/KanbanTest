@@ -1,25 +1,32 @@
+/* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
 import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Dropdown, Icon, RoundedButton } from '../../../../shared';
+import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
 import { PriceGroup } from './components';
 
 export const Price = () => {
+  const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
   const [type, setType] = useState('FISHING');
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
+  const [showGroupPicker, setShowGroupPicker] = useState(false);
+  const [groups, setGroups] = useState([]);
+  const [id, setId] = useState();
 
   const {
-    data: { locations, selectedLocationId },
+    data: { locations, selectedLocationId, selectedSector },
     setData: setUserProfile,
+    updateFunction: updateUserProfile,
   } = useUserProfile();
 
   const selectedLocation = useMemo(
@@ -28,6 +35,11 @@ export const Price = () => {
   );
 
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
+
+  const handleMoveSector = async (data, sectionId) => {
+    await dispatch(changeSectionGroup(data, sectionId));
+    updateUserProfile();
+  };
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -351,7 +363,7 @@ export const Price = () => {
               sectors={selectedLocation.sections?.filter(it => it.sectionGroupId === item.id)}
             />
           ))}
-      <div className="container">
+      <div className="container" style={{ marginBottom: px(60) }}>
         <Button
           marginTop={0}
           borderRadius={0}
@@ -371,6 +383,108 @@ export const Price = () => {
           price
         />
       )}
+
+      {selectedSector && (
+        <div className="bottom_overlay-buttons">
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex"
+          >
+            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
+              <Icon
+                type={TypesIcon.MOVETOANOTHERGROUP}
+                viewBox="0 0 26.215 30.616"
+                width={px(26.215)}
+                height={px(30.616)}
+              />
+            </RoundedButton>
+            {/* TODO */}
+            <RoundedButton
+              bgShadow
+              onClick={async () => {
+                await handleMoveSector({
+                  data: {
+                    connect: {
+                      sectionIds: [],
+                    },
+                    disconnect: {
+                      sectionIds: [selectedSector],
+                    },
+                  },
+                  id: locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+                });
+                setUserProfile({ selectedSector: undefined });
+              }}
+            >
+              <Icon
+                type={TypesIcon.SMALLBASKET}
+                viewBox="0 0 20.5 25.231"
+                width={px(20.5)}
+                height={px(25.231)}
+              />
+            </RoundedButton>
+          </div>
+        </div>
+      )}
+
+      <Picker
+        singleItem
+        title="Группа"
+        show={showGroupPicker}
+        onClick={async () => {
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [],
+              },
+              disconnect: {
+                sectionIds: [selectedSector],
+              },
+            },
+            id: locations
+              ?.find(item => item.id === selectedLocationId)
+              ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+          });
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [selectedSector],
+              },
+              disconnect: {
+                sectionIds: [],
+              },
+            },
+            id,
+          });
+          setUserProfile({ selectedSector: undefined });
+        }}
+        onClose={() => setShowGroupPicker(false)}
+        data={{
+          groups: locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            ?.sectionGroups.map(item => item.groupNumber)
+            // eslint-disable-next-line unicorn/prefer-spread
+            .slice()
+            .sort(),
+        }}
+        onChange={({ groups }) => {
+          setId(
+            locations
+              ?.filter(item => item.id === selectedLocationId)[0]
+              ?.sectionGroups?.find(item => item.groupNumber === groups)?.id,
+          );
+          setGroups(groups);
+        }}
+        value={{
+          groups,
+        }}
+        button
+        isLine
+      />
     </div>
   );
 };

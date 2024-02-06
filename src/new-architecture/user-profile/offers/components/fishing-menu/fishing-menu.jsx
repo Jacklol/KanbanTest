@@ -85,6 +85,7 @@ export const FishingMenu = () => {
             >
               {sortedSectors?.map(item => (
                 <Sector
+                  id={item?.id}
                   key={item?.id}
                   sector={mapSectorToFields(item)}
                   onClick={() => {
