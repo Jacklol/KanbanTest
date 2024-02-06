@@ -192,7 +192,7 @@ export const RegistrationPage = () => {
           className="w-full border-[1px] border-solid border-[#dddddd]"
           height={60}
           borderRadius={0}
-          marginBottom={89}
+          marginBottom={75}
         >
           Зарегистрироваться
         </Button>
