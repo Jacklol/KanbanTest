@@ -361,6 +361,9 @@ export const ProfileForm = ({ profile }) => {
             <DynamicImageSlider
               items={fields?.documents?.map?.(src => ({ src }))}
               onChange={async files => {
+                // TODO: get rid of this
+                setFields({ ...fields, documents: files?.map?.(f => f.src) });
+
                 const { data: profile } = await getProfile();
 
                 if (profile?.documents?.id) {
@@ -436,6 +439,7 @@ export const ProfileForm = ({ profile }) => {
             <DynamicImageSlider
               items={fields?.departures?.map?.(src => ({ src }))}
               onChange={async files => {
+                setFields({ ...fields, departures: files?.map?.(f => f.src) });
                 const { data: profile } = await getProfile();
 
                 if (profile?.departure?.id) {

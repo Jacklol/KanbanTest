@@ -165,7 +165,7 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
         onChange={v => {
           const newItems = Object?.values?.(v)
             ?.map(item => (item === undefined && isStatic ? {} : item))
-            ?.filter(i => i)
+            ?.filter(i => i?.src)
             ?.map((item, key) => ({
               ...items?.[key],
               ...item,
