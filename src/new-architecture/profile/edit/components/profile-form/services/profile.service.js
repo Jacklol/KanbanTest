@@ -6,25 +6,35 @@ import {
   updateProfile as updateProfileAction,
 } from '../../../../../../actions/profile';
 import { addRecommendation, deleteRecommendation } from '../../../../../../actions/recommendation';
+import { deleteImage } from '../../../../../../api/image';
 import { getProfile as getProfileApi } from '../../../../../../api/profile';
-import emptyImage from '../../../../../shared/image-loader-modal/images/empty.png';
 import { urlToBlob } from '../../../../../utils/blob';
 
 export const updateProfile = async (dispatch, fields) => {
   try {
     const { data: profile } = await getProfileApi();
 
+    if (profile?.passportDetails?.image?.id) {
+      await deleteImage({ id: profile?.passportDetails?.image?.id });
+    }
+
+    if (profile?.sportAchivments?.image?.id) {
+      await deleteImage({ id: profile?.sportAchivments?.image?.id });
+    }
+
     const formData = new FormData();
     formData.append('passportNumber', fields?.passportDetails?.passportNumber);
     formData.append('issuedBy', fields?.passportDetails?.issuedBy);
     formData.append('divisionCode', fields?.passportDetails?.divisionCode);
     formData.append('issueDate', fields?.passportDetails?.issueDate);
-    formData.append('file', await urlToBlob(fields?.passportDetails?.image ?? emptyImage));
+    if (fields?.passportDetails?.image)
+      formData.append('file', await urlToBlob(fields?.passportDetails?.image));
 
     const achivmentData = new FormData();
     achivmentData.append('club', fields?.sportAchivments?.club);
     achivmentData.append('team', fields?.sportAchivments?.team);
-    achivmentData.append('file', await urlToBlob(fields?.sportAchivments?.image ?? emptyImage));
+    if (fields?.sportAchivments?.image)
+      achivmentData.append('file', await urlToBlob(fields?.sportAchivments?.image));
 
     await dispatch(
       updateProfileAction({

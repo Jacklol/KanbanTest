@@ -19,7 +19,7 @@ export const AddCodePage = () => {
 
   const navigate = useNavigate();
 
-  const handleChangeCode = (value) => {
+  const handleChangeCode = value => {
     if (code?.length < 4) {
       setCode(code + value);
     }
@@ -54,7 +54,7 @@ export const AddCodePage = () => {
   }, [pathname]);
 
   return (
-    <Main navigatePatch={'/user-profile'}>
+    <Main navigatePatch={'/profile'}>
       <p
         style={{
           fontSize: px(20),
@@ -62,12 +62,12 @@ export const AddCodePage = () => {
           paddingTop: px(10),
           paddingBottom: px(8),
         }}
-        className='text-center font-normal'
+        className="text-center font-normal"
       >
         {!!confirm ? 'Повторите код доступа' : 'Придумайте код доступа'}
       </p>
       <div
-        className='flex flex-row justify-center'
+        className="flex flex-row justify-center"
         style={{
           gap: `${px(19.2)}`,
           paddingTop: `${px(16)}`,
@@ -78,9 +78,9 @@ export const AddCodePage = () => {
           <FaceIdDot key={index} code={code} index={index} />
         ))}
       </div>
-      <div className='flex justify-center'>
+      <div className="flex justify-center">
         <div
-          className='grid justify-items-center'
+          className="grid justify-items-center"
           style={{
             gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
             gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
@@ -89,10 +89,10 @@ export const AddCodePage = () => {
             columnGap: ` ${px(64)}`,
           }}
         >
-          {changeCodePageConstant.map((item) =>
+          {changeCodePageConstant.map(item =>
             10 > item.id && item.id !== '0' ? (
               <div
-                className='font-normal flex flex-row justify-stretch cursor-pointer'
+                className="flex cursor-pointer flex-row justify-stretch font-normal"
                 style={{
                   fontSize: `${px(42)}`,
                   lineHeight: `${px(55)}`,
@@ -106,20 +106,20 @@ export const AddCodePage = () => {
                 {item.value}
               </div>
             ) : (
-              <div key={item?.id} className='flex items-center'>
+              <div key={item?.id} className="flex items-center">
                 {item?.isText ? (
                   code?.length === 4 && (
                     <div
-                      className='flex flex-column items-center justify-center'
+                      className="flex-column flex items-center justify-center"
                       style={{
                         height: `${px(55)}`,
                         width: `${px(56)}`,
                       }}
                       onClick={handleConfirm}
                     >
-                      {item.value.split(' ').map((item) => (
+                      {item.value.split(' ').map(item => (
                         <p
-                          className='text-[#0A84FE] font-normal'
+                          className="font-normal text-[#0A84FE]"
                           style={{
                             fontSize: `${px(15)}`,
                             lineHeight: `${px(20)}`,
@@ -139,10 +139,10 @@ export const AddCodePage = () => {
                   >
                     <Icon
                       type={TypesIcon.DELETECODESMALL}
-                      viewBox='0 0 34.876 23.251'
+                      viewBox="0 0 34.876 23.251"
                       width={px(34.876)}
                       height={px(23.251)}
-                      className='cursor-pointer'
+                      className="cursor-pointer"
                       onClick={() => {
                         setCode(code.slice(0, -1));
                       }}
@@ -156,7 +156,7 @@ export const AddCodePage = () => {
                       lineHeight: `${px(55)}`,
                       fontWeight: 400,
                     }}
-                    className='cursor-pointer'
+                    className="cursor-pointer"
                     onClick={() => {
                       item?.id === '0' && handleChangeCode(item?.value);
                     }}
