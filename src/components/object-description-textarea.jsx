@@ -3,14 +3,17 @@ import React from 'react';
 import { px } from '../constants/Px';
 
 export const ObjectDescriptionTextarea = ({ objectStyles, value, setValue, objectKey }) => {
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleKeyDown = event => {
     if (event.keyCode === 13) {
       event.preventDefault();
     }
   };
 
-
+  const handleChange = event => {
+    const inputValue = event.target.value;
+    const formattedValue = inputValue.charAt(0).toUpperCase() + inputValue.slice(1);
+    setValue(objectKey, formattedValue);
+  };
 
   return (
     <div>
@@ -31,7 +34,7 @@ export const ObjectDescriptionTextarea = ({ objectStyles, value, setValue, objec
         </p>
         <textarea
           value={value}
-          onChange={event => setValue(objectKey, event.target.value)}
+          onChange={handleChange}
           onKeyDown={objectStyles?.objectName && handleKeyDown}
           placeholder={objectStyles?.placeholder}
           className={`w-full outline-none focus:outline-none ${

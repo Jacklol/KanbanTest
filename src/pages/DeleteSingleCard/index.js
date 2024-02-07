@@ -117,7 +117,6 @@ export const DeleteSingleCard = () => {
             Виды карт
             <br /> и привилегии
           </p>
-
           <p
             className="text-center font-normal"
             style={{

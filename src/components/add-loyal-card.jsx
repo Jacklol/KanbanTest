@@ -9,11 +9,10 @@ import { px } from '../constants/Px';
 
 export const AddLoyalCard = ({
   cardDiscount,
+  bgImage,
   name,
   validity,
   cardId,
-  cardImage,
-  selectedOption,
   logo: { imageSrc, showLogo },
 }) => (
   <div
@@ -53,7 +52,11 @@ export const AddLoyalCard = ({
         className="absolute z-[1] h-full w-full overflow-hidden"
         style={{ borderRadius: px(10) }}
       >
-        <img src={cardImage || bannerPlaceholder} alt="cardImage" />
+        <img
+          className="h-full w-full"
+          src={bgImage ? `${process.env.REACT_APP_STATIC_URL}${bgImage}` : bannerPlaceholder}
+          alt="cardImage"
+        />
       </div>
       <div
         className="pointer-events-none absolute z-[2] flex self-end font-normal text-[#fa0202]"

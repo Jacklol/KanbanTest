@@ -110,4 +110,5 @@ export { Switch } from './switch';
 export { Tabs } from './tabs';
 export { TarifCard } from './tarif-card';
 export { TarifInfo } from './tarif-info';
+export { TruncatedText } from './trancated-text';
 export { YandexMap } from './yandex-map';

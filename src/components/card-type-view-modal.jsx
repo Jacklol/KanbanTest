@@ -38,22 +38,22 @@ export const CardTypeViewModal = ({
     () => [
       {
         id: 1,
-        title: 'Имя карты',
+        title: { label: 'Имя карты', fontSize: 15 },
         value: data?.[activeIndex]?.card?.name,
       },
       {
         id: 2,
-        title: 'Статус карты',
+        title: { label: 'Статус карты', fontSize: 15 },
         value: `${data?.[activeIndex]?.card?.cardDiscount || 0}%`,
       },
       {
         id: 3,
-        title: 'Срок действия',
+        title: { label: 'Срок действия', fontSize: 15 },
         value: `${data?.[activeIndex]?.card?.activeDate || 'Не указано'}`,
       },
       {
         id: 4,
-        title: 'Условия получения',
+        title: { label: 'Условия получения', fontSize: 15 },
         value: data?.[activeIndex]?.card?.receiptConditions,
       },
     ],
@@ -89,7 +89,10 @@ export const CardTypeViewModal = ({
                         overflow: 'hidden',
                       }}
                     >
-                      <img src={avatarPlaceholder} alt="avatarImage" />
+                      <img
+                        src={data[activeIndex]?.card?.event || avatarPlaceholder}
+                        alt="avatarImage"
+                      />
                     </div>
                   </div>
                   <div className="absolute z-[2] h-full w-full">
@@ -312,8 +315,8 @@ export const CardTypeViewModal = ({
                   borderRadius={0}
                   marginTop={20}
                   marginBottom={20}
-                  bgColor="transparent"
-                  color="#FA0303"
+                  bgColor="#FA0303"
+                  color="#ffffff"
                 >
                   Удалить карту
                 </Button>

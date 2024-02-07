@@ -22,9 +22,10 @@ export const FooterSlider = ({
     spaceBetween={gap}
     loop={loop}
     modules={[Pagination]}
-    pagination={pagination && { clickable: true }}
+    pagination={{ el: '.loyal-card-pagination', clickable: true }}
     onRealIndexChange={onRealIndexChange && (element => onRealIndexChange(element.activeIndex))}
   >
     {children}
+    <div className="loyal-card-pagination" />
   </Swiper>
 );

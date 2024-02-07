@@ -32,7 +32,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
               }}
               className="font-normal"
             >
-              Фото
+              Загрузить фото
             </p>
             <p
               style={{
@@ -41,7 +41,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
               }}
               className="font-normal"
             >
-              С моим логотипом
+              Без логотипа
             </p>
           </div>
           <Checkbox
@@ -71,7 +71,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
               }}
               className="font-normal"
             >
-              Фото
+              Загрузить фото
             </p>
             <p
               style={{
@@ -80,7 +80,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
               }}
               className="font-normal"
             >
-              Без логотипа
+              С моим логотипом
             </p>
           </div>
 

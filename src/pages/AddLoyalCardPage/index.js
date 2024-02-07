@@ -89,19 +89,19 @@ export const AddLoyalCardPage = () => {
   const drumData = [
     {
       drumId: 1,
-      title: 'Вид карты',
+      title: { label: 'Вид карты', fontSize: 15 },
       data: createObjectDram(['kind'], kinds),
       value: values?.kind,
     },
     {
       drumId: 2,
-      title: 'Тип карты',
+      title: { label: 'Тип карты', fontSize: 15 },
       data: createObjectDram(['type'], types),
       value: values?.type,
     },
     {
       drumId: 3,
-      title: 'Условия получения',
+      title: { label: 'Условия получения', fontSize: 15 },
       data: createObjectDram(
         ['priceFirstNumber', 'priceSecondNumber', 'priceThirdNumber'],
         priceData?.freeFirstNumber,
@@ -116,13 +116,13 @@ export const AddLoyalCardPage = () => {
     },
     {
       drumId: 4,
-      title: 'Статус карты',
+      title: { label: 'Статус карты', fontSize: 15 },
       data: createObjectDram(['cardDiscount'], cardDiscount),
       value: values?.cardDiscount,
     },
     {
       drumId: 5,
-      title: 'Срок действия',
+      title: { label: 'Срок действия', fontSize: 15 },
       // data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
       data: createObjectDram(['activeDate'], period),
       value: values?.activeDate,
@@ -143,8 +143,6 @@ export const AddLoyalCardPage = () => {
   const [cardImage, setCardImage] = useState();
   const onClickButtonSubmit = async () => {
     try {
-      const cardImageBlob = cardImage ? await urlToBlob(cardImage) : undefined;
-
       const formData = new FormData();
       formData.append('allowance', values?.allowance);
       formData.append('generalInformation', values?.generalInformation);
@@ -238,7 +236,7 @@ export const AddLoyalCardPage = () => {
         isLine
         modalId={1}
         singleItem
-        title={`Создать карту. ${drumData?.[drumId - 1]?.title}`}
+        title={`Создать карту. ${drumData?.[drumId - 1]?.title?.label}`}
         show={show}
         setShow={setShow}
         data={drumData?.[drumId - 1]?.data}
@@ -281,6 +279,7 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <AddLoyalCard
+            bgImage={cardImage}
             cardImage={cardImage}
             cardDiscount={values?.cardDiscount}
             name={values?.name}
@@ -396,36 +395,91 @@ export const AddLoyalCardPage = () => {
             isBorderOpacity
           >
             <div>
+              <div className="flex flex-col items-start justify-start">
+                {event?.EventContact?.mainPhone && (
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="font-normal text-[#0A84FE]"
+                  >
+                    {event?.EventContact?.mainPhone}
+                  </p>
+                )}
+                {event?.EventContact?.secondaryPhone && (
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="font-normal text-[#0A84FE]"
+                  >
+                    {event?.EventContact?.secondaryPhone}
+                  </p>
+                )}
+              </div>
               <p
                 style={{
                   fontSize: px(20),
                   lineHeight: px(26),
                 }}
-                className="font-normal text-[#0A84FE]"
+                className="font-normal"
               >
-                +7 800 5009000
+                {event?.EventContact?.mainPhone && (
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="font-normal text-[#0A84FE]"
+                  >
+                    {event?.EventContact?.mainPhone}
+                  </p>
+                )}
+                {event?.EventContact?.secondaryPhone && (
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="font-normal text-[#0A84FE]"
+                  >
+                    {event?.EventContact?.secondaryPhone}
+                  </p>
+                )}
               </p>
-              <div className="flex items-center">
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    paddingRight: px(10),
-                  }}
-                  className="font-normal"
-                >
-                  Email:
-                </p>
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                  className="font-normal text-[#0A84FE]"
-                >
-                  help@skolkovo.com
-                </p>
-              </div>
+              {event?.EventContact?.mail && (
+                <div className="flex items-center">
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      paddingRight: px(10),
+                    }}
+                    className="font-normal"
+                  >
+                    Email:
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="font-normal text-[#0A84FE]"
+                  >
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                      className="font-normal text-[#0A84FE]"
+                    >
+                      {event?.EventContact?.mail}
+                    </p>
+                  </p>
+                </div>
+              )}
             </div>
           </FooterDropdown>
           <Button

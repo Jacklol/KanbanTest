@@ -129,7 +129,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute z-10 overflow-hidden  border-[1px] border-[#707070] bg-white"
+              className="absolute z-10 overflow-hidden bg-white"
               style={{
                 left: `calc(50% - ${px(65)})`,
                 bottom: `${px(-65)}`,

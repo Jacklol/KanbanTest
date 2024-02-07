@@ -14,6 +14,7 @@ import {
   HeaderColorBack,
   RoundedButton,
   SearchCard,
+  TruncatedText,
 } from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { Icon } from '../../components/Icon';
@@ -77,29 +78,6 @@ export const CardsTypesPage = () => {
     await dispatch(getCards({ eventId: activeId }));
   };
 
-  const drumData = [
-    {
-      drumId: 1,
-      title: 'Имя карты',
-      value: cards?.[activeIndex]?.name,
-    },
-    {
-      drumId: 2,
-      title: 'Статус карты',
-      value: `${cards?.[activeIndex]?.cardDiscount} %`,
-    },
-    {
-      drumId: 3,
-      title: 'Срок действия',
-      value: cards?.[activeIndex]?.activeDate,
-    },
-    {
-      drumId: 4,
-      title: 'Условия получения',
-      value: cards?.[activeIndex]?.receiptConditions,
-    },
-  ];
-
   useEffect(() => {
     if (activeId) {
       dispatch(getCards({ eventId: activeId }));
@@ -138,15 +116,18 @@ export const CardsTypesPage = () => {
             Виды карт
             <br /> и привилегии
           </p>
-          <p
-            className="text-center font-normal"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
+          <TruncatedText
+            data={{
+              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
+              textAfter:
+                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является ... ',
+              lines: 2,
             }}
-          >
-            Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
-          </p>
+            style={{
+              paddingLeft: px(27),
+              paddingRight: px(27),
+            }}
+          />
           {cards?.length ? (
             <>
               <div
@@ -192,8 +173,31 @@ export const CardsTypesPage = () => {
                   background: 'white',
                 }}
               >
-                <CardInformation key={activeIndex} data={drumData} />
-
+                <CardInformation
+                  key={activeIndex}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Имя карты', fontSize: 15 },
+                      value: cards?.[activeIndex]?.name,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Статус карты', fontSize: 15 },
+                      value: `${cards?.[activeIndex]?.cardDiscount} %`,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Срок действия', fontSize: 15 },
+                      value: cards?.[activeIndex]?.activeDate,
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Условия получения', fontSize: 15 },
+                      value: cards?.[activeIndex]?.receiptConditions,
+                    },
+                  ]}
+                />
                 {['generalInformation', 'applicationScope', 'agreement', 'useTerms'].map(item => (
                   <FooterDropdown
                     handleComponentClick={() => handleComponentClick(item)}
@@ -219,6 +223,8 @@ export const CardsTypesPage = () => {
                     </div>
                   </FooterDropdown>
                 ))}
+              </div>
+              <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
                 <Button
                   onClick={onClickButtonDelete}
                   className="w-full"
@@ -226,11 +232,12 @@ export const CardsTypesPage = () => {
                   borderRadius={0}
                   marginTop={20}
                   marginBottom={20}
+                  bgColor="#FA0303"
+                  color="#ffffff"
                 >
                   Удалить карту
                 </Button>
               </div>
-
               <SearchCard
                 title="Клубные карты"
                 isOpen={show}

@@ -52,7 +52,7 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: `${currentYear + 5}` || '2023',
   });
-
+  console.log(values);
   const handleComponentClick = dropdownId => {
     if (openDropdownIds.includes(dropdownId)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== dropdownId));
@@ -113,25 +113,11 @@ export const PresentCardPage = () => {
     }
   };
 
-  const drumData = [
-    {
-      drumId: 1,
-      title: 'Вид карты. Название',
-      value: card?.name,
-    },
-    {
-      drumId: 2,
-      title: 'Статус карты',
-      value: cardRevertTypes?.[card?.cardType],
-    },
-  ];
-
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));
     }
   }, [state?.cardId]);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -180,7 +166,7 @@ export const PresentCardPage = () => {
         cardId={card?.id}
         cardDiscount={`${card?.cardDiscount}%`}
         name={card?.name}
-        bgImage={card?.image}
+        bgImage={card?.image?.url}
         validity={addYearsToDate(card?.activeDate)}
         logo={{
           imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
@@ -226,7 +212,21 @@ export const PresentCardPage = () => {
         </div>
       </div>
 
-      <CardInformation key={card?.id} data={drumData} />
+      <CardInformation
+        key={card?.id}
+        data={[
+          {
+            id: 1,
+            title: { label: 'Вид карты. Название', fontSize: 15 },
+            value: card?.name,
+          },
+          {
+            id: 2,
+            title: { label: 'Статус карты', fontSize: 15 },
+            value: cardRevertTypes?.[card?.cardType],
+          },
+        ]}
+      />
       {['allowance', 'comment'].map(item => (
         <FooterDropdown
           handleComponentClick={() => handleComponentClick(item)}

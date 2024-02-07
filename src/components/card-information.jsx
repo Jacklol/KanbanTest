@@ -15,12 +15,12 @@ export const CardInformation = ({ data, onChange, cardHolder }) => (
       >
         <p
           style={{
-            fontSize: px(15),
-            lineHeight: px(20),
+            fontSize: px(el?.title?.fontSize === 15 ? 15 : 20),
+            lineHeight: px(el?.title?.fontSize === 15 ? 20 : 26),
           }}
           className="font-normal"
         >
-          {el?.title}
+          {el?.title?.label}
         </p>
         {cardHolder ? (
           <div>

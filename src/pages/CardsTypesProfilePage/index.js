@@ -15,6 +15,7 @@ import {
 } from '../../components';
 import { FooterDropdown } from '../../components/footer-dropdown';
 import { LoyalCard } from '../../components/loyal-card';
+import { TruncatedText } from '../../components/trancated-text';
 import { titles } from '../../constants/Component/cards-types';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
@@ -28,9 +29,6 @@ export const CardsTypesProfilePage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [cards, setCards] = useState([]);
-  const [sendModalOpen, setSendModalOpen] = useState(false);
-  const [errorModalOpen, setErrorModalOpen] = useState(false);
-  const [successModalOpen, setSuccessModalOpen] = useState(false);
   const [showSortModal, setShowSortModal] = useState(false);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   useEffect(() => {
@@ -66,16 +64,6 @@ export const CardsTypesProfilePage = () => {
     setActiveIndex(element);
   };
 
-  const handleSendMail = async () => {
-    try {
-      const response = await cardHolderMailSend();
-      setSendModalOpen(false);
-      setSuccessModalOpen(true);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -83,47 +71,22 @@ export const CardsTypesProfilePage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-  const cardData = useMemo(
-    () => [
-      {
-        id: 1,
-        title: 'Имя карты',
-        value: sortedCards?.[activeIndex]?.card?.name,
-      },
-      {
-        id: 2,
-        title: 'Статус карты',
-        value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
-      },
-      {
-        id: 3,
-        title: 'Срок действия',
-        value: `${sortedCards?.[activeIndex]?.card?.activeDate || 'Не указано'}`,
-      },
-      {
-        id: 4,
-        title: 'Условия получения',
-        value: sortedCards?.[activeIndex]?.card?.receiptConditions,
-      },
-    ],
-    [sortedCards],
-    console.log(sortedCards),
-  );
   const slider = useMemo(
     () =>
       sortedCards?.map(card => ({
-        bgImg: card?.card?.image?.url,
-        cardNumber: card?.id,
-        ownerName: card?.profile?.name,
-        cardType: card?.card?.cardType,
-        cardDiscount: card?.card?.cardDiscount,
-        displayLogo: card?.card?.displayLogo,
-        logoSrc: card?.card?.event?.image,
+        data: {
+          bgImg: card?.card?.image?.url,
+          cardNumber: card?.id,
+          ownerName: card?.profile?.name,
+          cardType: card?.card?.cardType,
+          cardDiscount: card?.card?.cardDiscount,
+          displayLogo: card?.card?.displayLogo,
+          logoSrc: card?.card?.event?.image,
+        },
       })),
     [sortedCards],
   );
-  console.log(sortedCards);
-  console.log('slider', slider);
+  console.log('sortedCards:>', sortedCards);
   return (
     <div className="global-container">
       <HeaderColorBack onClick={() => navigate(-1)} />
@@ -141,16 +104,18 @@ export const CardsTypesProfilePage = () => {
             Виды карт
             <br /> и привилегии
           </p>
-
-          <p
-            className="text-center font-normal"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
+          <TruncatedText
+            data={{
+              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
+              textAfter:
+                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+              lines: 2,
             }}
-          >
-            Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
-          </p>
+            style={{
+              paddingLeft: px(27),
+              paddingRight: px(27),
+            }}
+          />
           {sortedCards?.length > 0 ? (
             <>
               <div
@@ -167,19 +132,19 @@ export const CardsTypesProfilePage = () => {
                   onRealIndexChange={onRealIndexChange}
                 >
                   {slider?.map(item => (
-                    <SwiperSlide key={item?.cardNumber} className="swiper-slide">
+                    <SwiperSlide key={item?.data?.cardNumber} className="swiper-slide">
                       <div className="flex w-full justify-center">
                         <LoyalCard
                           color="#fff"
                           data={{
-                            bgImg: item?.bgImg,
-                            cardNumber: item?.cardNumber,
-                            ownerName: item?.ownerName,
-                            cardType: item?.cardType,
-                            percent: item?.cardDiscount,
+                            bgImg: item?.data?.bgImg,
+                            cardNumber: item?.data?.cardNumber,
+                            ownerName: item?.data?.ownerName,
+                            cardType: item?.data?.cardType,
+                            percent: item?.data?.cardDiscount,
                             logo: {
-                              logoSrc: item?.logoSrc,
-                              showLogo: item?.displayLogo,
+                              logoSrc: item?.data?.logoSrc,
+                              showLogo: item?.data?.displayLogo,
                             },
                           }}
                         />
@@ -194,8 +159,32 @@ export const CardsTypesProfilePage = () => {
                   background: 'white',
                 }}
               >
-                <CardInformation key={activeIndex} data={cardData} cardHolder />
-
+                <CardInformation
+                  key={activeIndex}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Имя карты', fontSize: 15 },
+                      value: sortedCards?.[activeIndex]?.card?.name,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Статус карты', fontSize: 15 },
+                      value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Срок действия', fontSize: 15 },
+                      value: `${sortedCards?.[activeIndex]?.card?.activeDate || 'Не указано'}`,
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Условия получения', fontSize: 15 },
+                      value: sortedCards?.[activeIndex]?.card?.receiptConditions,
+                    },
+                  ]}
+                  cardHolder
+                />
                 {['generalInformation', 'applicationScope', 'agreement', 'useTerms'].map(item => (
                   <FooterDropdown
                     handleComponentClick={() => handleComponentClick(item)}
@@ -341,6 +330,8 @@ export const CardsTypesProfilePage = () => {
                     borderRadius={0}
                     marginTop={20}
                     marginBottom={20}
+                    bgColor="#FA0303"
+                    color="#ffffff"
                   >
                     Удалить карту
                   </Button>
@@ -372,35 +363,6 @@ export const CardsTypesProfilePage = () => {
               </p>
             </div>
           )}
-          {sendModalOpen && (
-            <CustomAlert
-              onClickButtonSubmit={() => {
-                handleSendMail();
-              }}
-              onClickButtonClose={() => setSendModalOpen(false)}
-              title="Отправить на почту список Клубных Карт?"
-              buttonLeftText="Нет"
-              buttonRightText="Да"
-            />
-          )}
-          {successModalOpen && (
-            <CustomAlert
-              onClickButtonSubmit={() => {
-                setSuccessModalOpen(false);
-              }}
-              onClickButtonClose={() => setSuccessModalOpen(false)}
-              title="Список Клубных Карт успешно отправлен на Ваш электронный адрес"
-              buttonRightText="Ок"
-            />
-          )}
-          {errorModalOpen && (
-            <CustomAlert
-              onClickButtonSubmit={() => setErrorModalOpen(false)}
-              onClickButtonClose={() => setErrorModalOpen(false)}
-              title="Email не найден"
-              buttonRightText="Закрыть"
-            />
-          )}
           <SortModal
             closeButton
             title="Клубные карты"
@@ -430,7 +392,7 @@ export const CardsTypesProfilePage = () => {
               }}
               className="flex"
             >
-              {cards.length > 0 && (
+              {sortedCards.length > 1 && (
                 <CircleButton
                   onClick={() => setShowSortModal(true)}
                   icon={{
@@ -442,7 +404,7 @@ export const CardsTypesProfilePage = () => {
                   className="text-[#0A84FE]"
                 />
               )}
-              {cards.length > 0 && (
+              {sortedCards.length > 0 && (
                 <CircleButton
                   icon={{
                     type: TypesIcon.SEARCH,
@@ -453,7 +415,7 @@ export const CardsTypesProfilePage = () => {
                   className="text-[#0A84FE]"
                 />
               )}
-              {cards.length > 0 && (
+              {sortedCards.length > 0 && (
                 <CircleButton
                   onClick={() => {
                     setShowCardTypeView(true);
@@ -463,18 +425,6 @@ export const CardsTypesProfilePage = () => {
                     viewBox: '0 0 26 18',
                     width: px(26.47),
                     height: px(16.87),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-              {cards.length > 0 && (
-                <CircleButton
-                  onClick={() => setSendModalOpen(true)}
-                  icon={{
-                    type: TypesIcon.CARDBACK,
-                    viewBox: '0 0 30 27',
-                    width: px(30.48),
-                    height: px(26.63),
                   }}
                   className="text-[#0A84FE]"
                 />

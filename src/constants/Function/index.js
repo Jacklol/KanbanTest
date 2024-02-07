@@ -208,34 +208,40 @@ export function addYearsToDate(years) {
   let newDate;
 
   switch (years) {
-    case '2 года':
+    case '2 года': {
       newDate = new Date(
         currentDate.getFullYear() + 2,
         currentDate.getMonth(),
         currentDate.getDate(),
       );
       break;
-    case '1 год':
+    }
+    case '1 год': {
       newDate = new Date(
         currentDate.getFullYear() + 1,
         currentDate.getMonth(),
         currentDate.getDate(),
       );
       break;
-    case '5 лет':
+    }
+    case '5 лет': {
       newDate = new Date(
         currentDate.getFullYear() + 5,
         currentDate.getMonth(),
         currentDate.getDate(),
       );
       break;
-    case 'Точная дата':
+    }
+    case 'Точная дата': {
       return 'Точная дата';
       break;
-    case 'Бессрочно':
+    }
+    case 'Бессрочно': {
       return '00/00';
-    default:
+    }
+    default: {
       return 'Некорректный параметр!';
+    }
   }
 
   return `${(newDate.getMonth() + 1).toString().padStart(2, '0')}/${newDate

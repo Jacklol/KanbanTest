@@ -17,7 +17,7 @@ export const LoyalCard = ({
   },
 }) => (
   <div
-    className="flex-column relative flex justify-between border-[1px] border-solid border-black bg-cover bg-no-repeat"
+    className="flex-column relative flex justify-between bg-cover bg-no-repeat"
     style={{
       width: px(135),
       height: px(100),
@@ -56,7 +56,7 @@ export const LoyalCard = ({
         lineHeight: px(20),
       }}
     >
-      {percent}%
+      {percent || 0}%
     </p>
     <div className="flex flex-row justify-between">
       <div>
