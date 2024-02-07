@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -14,6 +15,7 @@ import {
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileEventSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
@@ -33,6 +35,7 @@ export const TransferPage = () => {
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(profileEventSelector);
+  const [isValid, setIsValid] = useState(true);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -67,8 +70,10 @@ export const TransferPage = () => {
     setShow(true);
   };
 
-  const changeHandler = e => {
+  const changeHandler = async e => {
     setValue(e.target.value);
+    const rezult = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(rezult.payload.status === 200);
   };
 
   const handleSubmit = () => {
@@ -312,7 +317,7 @@ export const TransferPage = () => {
                           lineHeight: px(20),
                         }}
                       >
-                        ID: {profile?.id}
+                        ID: {addLeadingZeros(profile?.id)}
                       </p>
                       <p
                         className="font-normal"
@@ -341,9 +346,11 @@ export const TransferPage = () => {
                       textOpacity={50}
                       placeholderOpacity={50}
                       isSettingsProfilePage
+                      error={!isValid}
                     />
                   </div>
                   <Button
+                    disabled={!isValid || !value}
                     height={60}
                     borderRadius={0}
                     className="w-full"
@@ -417,7 +424,7 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title={'Смена управляющего произошла успешно'}
+          title="Смена управляющего произошла успешно"
           single
           buttonRightText="Ок"
         />

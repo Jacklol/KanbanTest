@@ -6,6 +6,7 @@ import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -117,7 +118,7 @@ export const AccountControl = () => {
               lineHeight: px(20),
             }}
           >
-            ID: {profile?.id}
+            ID: {addLeadingZeros(profile?.id)}
           </p>
           <p
             className="font-normal"
