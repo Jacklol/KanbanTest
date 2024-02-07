@@ -406,9 +406,7 @@ export const Router = () => (
       <Route
         path={routes.objectFeedback}
         element={
-          <RootRouter>
-            <ObjectFeedbackPage />
-          </RootRouter>
+            <ObjectFeedbackPage /> 
         }
       />
       <Route

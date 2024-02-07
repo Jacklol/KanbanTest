@@ -42,7 +42,7 @@ export const ObjectCreateFeedbackPage = () => {
           payment: estimate.paymentEstimate,
           positiveText: feedback.goodFeedback,
           negativeText: feedback.badFeedback,
-          eventId: 517,
+          eventId: 518,
         }),
       );
     } catch (error) {
