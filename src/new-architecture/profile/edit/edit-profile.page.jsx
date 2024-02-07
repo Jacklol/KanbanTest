@@ -24,7 +24,13 @@ export const EditProfilePage = () => {
 
   return (
     <div className="global-container ">
-      <main>{object ? <ObjectForm object={object} /> : <ProfileForm profile={profile} />}</main>
+      <main>
+        {object && Object?.values?.(object)?.length ? (
+          <ObjectForm object={object} />
+        ) : (
+          <ProfileForm profile={profile} />
+        )}
+      </main>
     </div>
   );
 };
