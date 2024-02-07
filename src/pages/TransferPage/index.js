@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileEvent } from '../../actions/event';
 import { getProfileById } from '../../actions/profile';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
@@ -159,7 +160,7 @@ export const TransferPage = () => {
               lineHeight: px(26),
             }}
           >
-            {isOpen && profileEvent ? profileEvent[0].name : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption ? selectedOption : 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -293,7 +294,11 @@ export const TransferPage = () => {
                   >
                     <img
                       className="rounded-[50%]"
-                      src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                      src={
+                        profile?.avatar?.url
+                          ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
+                          : avatarPlaceholder
+                      }
                       alt="user"
                       style={{
                         height: px(60),
@@ -389,7 +394,11 @@ export const TransferPage = () => {
             >
               <img
                 className="rounded-[50%]"
-                src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+                src={
+                  profileById?.avatar?.url
+                    ? `${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`
+                    : avatarPlaceholder
+                }
                 alt="user"
                 style={{
                   height: px(60),
@@ -413,7 +422,7 @@ export const TransferPage = () => {
                     lineHeight: px(20),
                   }}
                 >
-                  ID: {profileById?.id}
+                  ID: {addLeadingZeros(profileById?.id)}
                 </p>
               </div>
             </div>
