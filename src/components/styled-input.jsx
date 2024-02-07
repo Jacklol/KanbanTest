@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
 
 import { TypesIcon } from '@/types/TypesIcon';
@@ -180,7 +180,7 @@ export const StyledInput = ({
       ) : numberType ? (
         <input
           maxLength={maxLength}
-          value={value?.toString?.()?.replace(/\D/g, '') || 0}
+          value={value?.replace(/\D/g, '')}
           /* value={value} */
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
