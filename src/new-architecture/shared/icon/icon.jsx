@@ -27,6 +27,7 @@ import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
 import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
+import { ReactComponent as bluePMinus } from './icons/blue-minus.svg';
 import { ReactComponent as bluePrice } from './icons/blue-price.svg';
 import { ReactComponent as boat } from './icons/boat.svg';
 import { ReactComponent as boatAvatar } from './icons/boat-avatar.svg';
@@ -330,6 +331,7 @@ const sprite = {
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
+  [TypesIcon.BLUEMINUS]: bluePMinus,
 };
 
 export const Icon = props => {
