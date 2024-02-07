@@ -7,7 +7,7 @@ import {
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import { useUserProfile } from '../new-architecture/user-profile/hooks';
+import { useProfile } from '../new-architecture/profile/hooks';
 import { DatePicker } from './date-picker';
 import { Switch } from './switch';
 
@@ -84,11 +84,11 @@ export const AccessSettingsTime = ({
 
   const {
     data: { allowanceGroup },
-    setData: setUserProfile,
-  } = useUserProfile();
+    setData: setProfile,
+  } = useProfile();
 
   const setAllownaceGroup = payload => {
-    setUserProfile({
+    setProfile({
       allowanceGroup: {
         ...allowanceGroup,
         ...payload,

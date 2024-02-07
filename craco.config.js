@@ -2,6 +2,9 @@ const path = require(`path`);
 const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
 
 module.exports = {
+  eslint: {
+    enable: false,
+  },
   webpack: {
     configure: webpackConfig => {
       const scopePluginIndex = webpackConfig.resolve.plugins.findIndex(

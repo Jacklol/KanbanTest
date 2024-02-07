@@ -2,15 +2,16 @@ import cbor from 'cbor';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+
 import { loginBiometric, loginCode } from '../../actions/auth';
+import { loginChallenge } from '../../api/auth';
 import { CustomAlert, HeaderColorBack } from '../../components';
-import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
+import { Icon } from '../../components/Icon';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
-import { loginChallenge } from '../../api/auth';
 
 export const FaceIdPage = () => {
   const dispatch = useDispatch();
@@ -26,7 +27,7 @@ export const FaceIdPage = () => {
   const [confrirm, setConfirm] = useState(false);
   const [errorCount, setErrorCount] = useState(0);
 
-  const handleChangeCode = (value) => {
+  const handleChangeCode = value => {
     if (code?.length < 4) {
       setCode(code + value);
     }
@@ -46,19 +47,17 @@ export const FaceIdPage = () => {
     navigate('/login');
   };
 
-  const loginByKey = async (e) => {
+  const loginByKey = async e => {
     try {
-      let credentialRequestOptions = await loginChallenge(
+      const credentialRequestOptions = await loginChallenge(
         cbor.encode({
           biometricToken: isBiometric,
         }),
       );
 
-
-
       const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
 
-      let credential = await navigator.credentials.get({
+      const credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
 
@@ -77,8 +76,8 @@ export const FaceIdPage = () => {
           }),
         ),
       );
-      payload?.status === 201 && navigate('/user-profile');
-    } catch (error) {}
+      payload?.status === 201 && navigate('/profile');
+    } catch {}
   };
 
   useEffect(() => {
@@ -108,16 +107,16 @@ export const FaceIdPage = () => {
           if (payload?.status === 201) {
             setConfirm(true);
             setTimeout(() => {
-              navigate('/user-profile');
+              navigate('/profile');
             }, 1000);
           } else if (payload?.data?.reason === 'Too many failing attempts') {
             navigate('/blocked', { state: { time: payload?.data?.blockTime } });
           } else if (errorCount === 1) {
             setError(true);
-            setErrorCount((prew) => prew + 1);
+            setErrorCount(prew => prew + 1);
           } else {
             setError(true);
-            setErrorCount((prew) => prew + 1);
+            setErrorCount(prew => prew + 1);
             setTimeout(() => {
               setError(false);
               setCode('');
@@ -126,7 +125,7 @@ export const FaceIdPage = () => {
         }
 
         fetchData();
-      } catch (error) {}
+      } catch {}
     }
   }, [code, dispatch]);
 
@@ -135,8 +134,8 @@ export const FaceIdPage = () => {
   }, [pathname]);
 
   return (
-    <div className='home-add-popup-container'>
-      <div className='home-add-popup-container-overflow'>
+    <div className="home-add-popup-container">
+      <div className="home-add-popup-container-overflow">
         <HeaderColorBack onClick={handleClose} />
         <div
           style={{
@@ -149,13 +148,13 @@ export const FaceIdPage = () => {
               lineHeight: ` ${px(43)}`,
               paddingTop: `${px(20)}`,
             }}
-            className='font-light text-[#000000] text-center cursor-pointer'
+            className="cursor-pointer text-center font-light text-[#000000]"
           >
             {greeting}
           </p>
 
           <div
-            className='flex flex-row justify-center'
+            className="flex flex-row justify-center"
             style={{
               gap: `${px(19.2)}`,
               paddingTop: `${px(16)}`,
@@ -168,7 +167,7 @@ export const FaceIdPage = () => {
           </div>
 
           <div
-            className='grid justify-items-center'
+            className="grid justify-items-center"
             style={{
               gridTemplateColumns: `${px(24)} ${px(24)} ${px(24)}`,
               gridTemplateRows: `${px(55)} ${px(55)} ${px(55)}`,
@@ -178,10 +177,10 @@ export const FaceIdPage = () => {
               columnGap: ` ${px(64)}`,
             }}
           >
-            {faceIdPageConstant.map((item) =>
-              10 > item.id && item.id !== '0' ? (
+            {faceIdPageConstant.map(item =>
+              item.id < 10 && item.id !== '0' ? (
                 <div
-                  className='font-normal flex flex-row justify-stretch cursor-pointer'
+                  className="flex cursor-pointer flex-row justify-stretch font-normal"
                   style={{
                     fontSize: `${px(42)}`,
                     lineHeight: `${px(55)}`,
@@ -201,48 +200,46 @@ export const FaceIdPage = () => {
                       onClick={() => {
                         navigate('/login');
                       }}
-                      className='flex flex-column'
+                      className="flex-column flex"
                       style={{
                         height: `${px(70)}`,
                         width: `${px(56)}`,
                       }}
                     >
-                      {item.value.split(' ').map((item) => {
-                        return (
-                          <p
-                            className='text-[#000000] opacity-30 text-center cursor-pointer'
-                            style={{
-                              fontSize: `${px(20)}`,
-                              lineHeight: `${px(22)}`,
-                            }}
-                          >
-                            {item}
-                          </p>
-                        );
-                      })}
+                      {item.value.split(' ').map(item => (
+                        <p
+                          className="cursor-pointer text-center text-[#000000] opacity-30"
+                          style={{
+                            fontSize: `${px(20)}`,
+                            lineHeight: `${px(22)}`,
+                          }}
+                        >
+                          {item}
+                        </p>
+                      ))}
                     </div>
                   ) : item?.isIcon && code?.length === 0 ? (
                     <Icon
                       type={`${TypesIcon[item.value]}`}
-                      viewBox='0 0 40 40'
+                      viewBox="0 0 40 40"
                       width={px(43)}
                       height={px(43)}
                       style={{
                         marginTop: `${px(16)}`,
                       }}
-                      className='cursor-pointer'
-                      onClick={(e) => loginByKey(e)}
+                      className="cursor-pointer"
+                      onClick={e => loginByKey(e)}
                     />
                   ) : item?.isIcon && code?.length !== 0 ? (
                     <Icon
                       type={TypesIcon.DELETECODE}
-                      viewBox='0 0 40 40'
+                      viewBox="0 0 40 40"
                       width={px(41)}
                       height={px(41)}
                       style={{
                         marginTop: `${px(17)}`,
                       }}
-                      className='cursor-pointer'
+                      className="cursor-pointer"
                       onClick={() => {
                         setCode(code.slice(0, -1));
                         setError(false);
@@ -258,7 +255,7 @@ export const FaceIdPage = () => {
                         paddingRight: `${px(50)}`,
                         fontWeight: 400,
                       }}
-                      className='cursor-pointer'
+                      className="cursor-pointer"
                       onClick={() => {
                         item?.id === '0' && handleChangeCode(item?.value);
                       }}
@@ -275,13 +272,11 @@ export const FaceIdPage = () => {
       {code.length === 4 && errorCount === 2 && (
         <CustomAlert
           single
-          title={
-            'Забыли код доступа?Нажмите кнопку выйти, чтобы сбросить код доступа  и создать новый'
-          }
+          title="Забыли код доступа?Нажмите кнопку выйти, чтобы сбросить код доступа  и создать новый"
           onClickButtonSubmit={onClickButtonSubmit}
           onClickButtonClose={onClickButtonClose}
-          buttonLeftText={'Отмена'}
-          buttonRightText={'Выйти'}
+          buttonLeftText="Отмена"
+          buttonRightText="Выйти"
         />
       )}
     </div>

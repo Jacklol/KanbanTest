@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 import { period } from '../constants/Component/date-picker';
 import { px } from '../constants/Px';
+import { useProfile } from '../new-architecture/profile/hooks';
 import { Picker } from '../new-architecture/shared';
-import { useUserProfile } from '../new-architecture/user-profile/hooks';
 // eslint-disable-next-line import/no-cycle
 import { Switch } from '.';
 
@@ -12,11 +12,11 @@ export const AccessSettingsPeriod = ({ pause }) => {
 
   const {
     data: { allowanceGroup },
-    setData: setUserProfile,
-  } = useUserProfile();
+    setData: setProfile,
+  } = useProfile();
 
   const setAllownaceGroup = payload => {
-    setUserProfile({
+    setProfile({
       allowanceGroup: {
         ...allowanceGroup,
         ...payload,
