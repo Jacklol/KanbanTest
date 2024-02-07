@@ -1,3 +1,4 @@
+import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_PROFILE_FIELDS } from '../constants/profile.constants';
 
 export const mapProfileToFields = profile => ({
@@ -31,7 +32,9 @@ export const mapProfileToFields = profile => ({
     profile?.departure?.images?.map(({ url }) =>
       url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
     ) ?? INITIAL_PROFILE_FIELDS?.departures,
-  recommends: profile?.recommends ?? INITIAL_PROFILE_FIELDS?.recommends,
+  recommends:
+    profile?.recommends?.map(rec => addLeadingZeros(rec?.recommendedId)) ??
+    INITIAL_PROFILE_FIELDS?.recommends,
   sportAchivments: {
     team: profile?.sportAchivments?.team ?? INITIAL_PROFILE_FIELDS?.sportAchivments?.team,
     club: profile?.sportAchivments?.club ?? INITIAL_PROFILE_FIELDS?.sportAchivments?.club,

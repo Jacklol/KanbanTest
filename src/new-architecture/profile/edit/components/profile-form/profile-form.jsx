@@ -8,7 +8,7 @@ import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getEvent } from '../../../../../api/event';
-import { getProfile } from '../../../../../api/profile';
+import { getProfile, getProfileById } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import {
   Checkboxes,
@@ -51,11 +51,11 @@ export const ProfileForm = ({ profile }) => {
 
     (async () => {
       if (rec1)
-        getEvent({ id: rec1 })
+        getProfileById({ id: rec1 })
           ?.then(({ data }) => setRec1Error(!data))
           ?.catch(() => setRec1Error(true));
       if (rec2)
-        getEvent({ id: rec2 })
+        getProfileById({ id: rec2 })
           ?.then(({ data }) => setRec2Error(!data))
           ?.catch(() => setRec2Error(true));
     })();

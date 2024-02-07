@@ -5,11 +5,14 @@ import {
   profileSocials,
   updateProfile as updateProfileAction,
 } from '../../../../../../actions/profile';
-import { addRecommendation } from '../../../../../../actions/recommendation';
+import { addRecommendation, deleteRecommendation } from '../../../../../../actions/recommendation';
+import { getProfile as getProfileApi } from '../../../../../../api/profile';
 import { urlToBlob } from '../../../../../utils/blob';
 
 export const updateProfile = async (dispatch, fields) => {
   try {
+    const { data: profile } = await getProfileApi();
+
     const formData = new FormData();
     formData.append('passportNumber', fields?.passportDetails?.passportNumber);
     formData.append('issuedBy', fields?.passportDetails?.issuedBy);
@@ -27,12 +30,18 @@ export const updateProfile = async (dispatch, fields) => {
         name: fields?.name,
         surname: fields?.surname,
         phone: fields?.phone,
-        email: fields?.email,
+        // email: fields?.email,
         country: fields?.country,
         town: fields?.town,
       }),
     );
     await dispatch(profilePassport(formData));
+
+    if (profile?.recommends?.length) {
+      await Promise.all(
+        profile?.recommends?.map?.(({ id }) => dispatch(deleteRecommendation({ id }))),
+      );
+    }
 
     if (fields?.recommends?.[0])
       await dispatch(
