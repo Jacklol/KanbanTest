@@ -201,7 +201,7 @@ export const StyledInput = ({
           }}
           className={`outline-none ${
             cursorPointer && 'cursor-pointer'
-          } font-normal focus:outline-none  ${
+          } font-normal !text-black focus:outline-none  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity
@@ -235,7 +235,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`outline-none ${
+          className={`!text-black outline-none ${
             cursorPointer && 'cursor-pointer'
           } font-normal focus:outline-none  ${
             bluePlaceholder
