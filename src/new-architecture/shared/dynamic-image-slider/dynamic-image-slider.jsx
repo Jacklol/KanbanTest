@@ -23,8 +23,10 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
   const [imageLoaderController, setImageLoaderController] = useState();
   const [isStatic, setIsStatic] = useState(false);
 
+  console.log('defaultItems', defaultItems);
+
   useLayoutEffect(() => {
-    const stat = !!defaultItems?.[0]?.key;
+    const stat = defaultItems?.[0]?.key !== undefined;
 
     setIsStatic(stat);
 
@@ -42,8 +44,6 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
     setShowLoaderModal(true);
     setTimeout(() => slider?.slideTo?.(items?.length), 0);
   };
-
-  console.log('ITEMS', items);
 
   return (
     <>
@@ -75,8 +75,8 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
                     alt={`slider-${item?.key}`}
                     aria-hidden
                     style={{
-                      width: crop?.width ?? px(320),
-                      height: crop?.height ?? px(290),
+                      width: crop?.width ? px(crop?.width) : px(320),
+                      height: crop?.height ? px(crop?.height) : px(290),
                       ...crop?.style,
                       overflow: 'hidden',
                       isolation: 'isolate',
@@ -97,6 +97,10 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
                     <div className="relative flex" style={{ gap: px(10) }}>
                       <CircleButton
                         onClick={() => {
+                          if (item?.onEdit) {
+                            item.onEdit();
+                            return;
+                          }
                           imageLoaderController?.setCurrentKey(item?.key);
                           setShowLoaderModal(true);
                         }}
@@ -110,7 +114,13 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
                       />
                       {!isStatic && (
                         <CircleButton
-                          onClick={handleAddImage}
+                          onClick={() => {
+                            if (item?.onAdd) {
+                              item.onAdd();
+                              return;
+                            }
+                            handleAddImage();
+                          }}
                           icon={{
                             type: TypesIcon.ADDPLUS,
                             viewBox: '0 0 26.95 26.95',
@@ -155,7 +165,7 @@ export const DynamicImageSlider = ({ items: defaultItems, onChange, label, crop:
         onChange={v => {
           const newItems = Object?.values?.(v)
             ?.map(item => (item === undefined && isStatic ? {} : item))
-            ?.filter(i => i)
+            ?.filter(i => i?.src)
             ?.map((item, key) => ({
               ...items?.[key],
               ...item,

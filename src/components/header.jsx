@@ -185,7 +185,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           <li className="navbar__item navbar-item">
             <Link
               className="navbar-item__link"
-              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
+              to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
                 <div

@@ -1,15 +1,63 @@
+/* eslint-disable import/no-unresolved */
+import 'swiper/scss';
+
+import jsPDF from 'jspdf';
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/scss';
-import { HeroSearch } from './hero-search';
-import StyledVideo from './styled-video';
 
+import { numberPx } from '../new-architecture/utils';
 
-export const SliderMaps = ({ images, setShowSearch, sliderInRegistrationCard }) => {
-  const navigate = useNavigate();
-  const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
+const Slide = ({ slide }) => {
+  const [isHover, setIsHover] = useState(false);
+
+  return (
+    <div
+      style={{ position: 'relative', overflow: 'hidden' }}
+      onMouseOver={() => setIsHover(true)}
+      onFocus={() => setIsHover(true)}
+      onMouseEnter={() => setIsHover(true)}
+      onMouseOut={() => setIsHover(false)}
+      onBlur={() => setIsHover(false)}
+      onMouseLeave={() => setIsHover(false)}
+    >
+      <img
+        aria-hidden
+        style={{ width: '100%' }}
+        src={slide.src}
+        className="sliderMaps__image_maps"
+        alt={`slider-${slide.title}`}
+      />
+      <p
+        aria-hidden
+        style={{
+          cursor: 'pointer',
+          backgroundColor: '#313131',
+          position: 'absolute',
+          bottom: isHover ? 0 : '-100%',
+          color: 'white',
+          textAlign: 'center',
+          fontSize: numberPx(15),
+          width: '100%',
+          transition: '0.3s',
+        }}
+        onClick={() => {
+          // eslint-disable-next-line new-cap
+          const doc = new jsPDF();
+          doc.addImage(slide.src, 'png', 15, 40, 90, 80);
+          doc.setFontSize(40);
+          doc.setTextColor(0, 0, 0);
+          doc.text(slide.title, 100, 30);
+          doc.save('doc.pdf');
+        }}
+      >
+        СКАЧАТЬ
+      </p>
+    </div>
+  );
+};
+
+export const SliderMaps = ({ images }) => {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
@@ -39,7 +87,7 @@ export const SliderMaps = ({ images, setShowSearch, sliderInRegistrationCard }) 
     };
     checkScreenConditions();
 
-    const handleOutsideClick = (e) => {
+    const handleOutsideClick = e => {
       if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
         setIsVideoPlaying(false);
       }
@@ -52,11 +100,6 @@ export const SliderMaps = ({ images, setShowSearch, sliderInRegistrationCard }) 
     };
   }, [screenWidth, screenHeight, isVideoPlaying]);
 
-  const openPopup = (index) => {
-    setSelectedSlideIndex(index);
-    navigate('/slider', { state: images });
-  };
-
   return (
     <Swiper
       spaceBetween={8}
@@ -67,35 +110,13 @@ export const SliderMaps = ({ images, setShowSearch, sliderInRegistrationCard }) 
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
       ref={sliderRef}
-      onRealIndexChange={(element) => setActiveIndex(element.activeIndex)}
+      onRealIndexChange={element => setActiveIndex(element.activeIndex)}
     >
-      {images.map((img, i) => (
-        <SwiperSlide key={i}>
-          {img.type === 'image' ? (
-            <img
-              style={{ width: '100%' }}
-              src={img.src}
-              className='sliderMaps__image_maps'
-              alt={`slider-${i}`}
-              onClick={sliderInRegistrationCard?null:() => openPopup(i)}
-            />
-          ) : img.type === 'youtube' ? (
-            <div className='swiper-youtube'>
-              <StyledVideo src={img.src} />
-            </div>
-          ) : null}
+      {images?.map(img => (
+        <SwiperSlide key={img.src}>
+          <Slide slide={img} />
         </SwiperSlide>
       ))}
-
-      <>
-        <div className='swiper-button-prev' />
-        <div className='swiper-button-next' />
-        {!sliderInRegistrationCard ? (
-          activeIndex === 0 ? (
-            <HeroSearch setShowSearch={setShowSearch} />
-          ) : null
-        ) : null}
-      </>
     </Swiper>
   );
 };

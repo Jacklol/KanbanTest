@@ -9,3 +9,4 @@ export { Picker } from './picker';
 export { PickerInput } from './picker-input';
 export { Popup } from './popup';
 export { RoundedButton } from './rounded-button';
+export { Textarea } from './textarea';

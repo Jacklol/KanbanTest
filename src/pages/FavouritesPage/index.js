@@ -77,8 +77,8 @@ export const FavouritesPage = () => {
         {cards?.length === 0 && (
           <div className="container" style={{ width: '100%' }}>
             <p
-              className="text-center text-[20px] font-normal leading-[27px]"
-              style={{ color: 'rgba(0, 0, 0, 0.5)' }}
+              className="text-center  font-normal "
+              style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize:px(20),lineHeight:px(26) }}
             >
               Ничего не найдено
             </p>

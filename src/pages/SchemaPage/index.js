@@ -23,6 +23,7 @@ export const SchemaPage = () => {
   const id = useSelector(authActiveIdSelector);
 
   const schema = useSelector(schemaObjectSelector); //  данные с сервера - массив схем
+  console.log('schema', schema);
   const [imgArray, setImgArray] = useState(schema); // массив данных - изначально то, что получено с сервера
   const [index, setIndex] = useState(0); // индекс (для данных)
 
@@ -34,11 +35,11 @@ export const SchemaPage = () => {
   const [croppedImage, setCroppedImage] = useState(); // загруженное(добавленное) изображение - для отправки с запросом
   const [filesSrc, setFilesSrc] = useState();
   const [inputsData, setInputsData] = useState({
-    title: imgArray[index]?.title,
+    title: imgArray?.[index]?.title,
   });
 
   const handleNavigateObject = () => {
-    navigate(`/object-description`);
+    navigate(`/profile/edit`);
   };
 
   const del = async () => {
@@ -110,7 +111,7 @@ export const SchemaPage = () => {
 
   useEffect(() => {
     setInputsData({
-      title: imgArray[index]?.title,
+      title: imgArray?.[index]?.title,
     });
   }, [index]);
 
@@ -128,7 +129,7 @@ export const SchemaPage = () => {
     if (index === schema?.length) {
       return !croppedImage || !inputsData?.title;
     }
-    return inputsData?.title === imgArray[index]?.title || !inputsData?.title;
+    return inputsData?.title === imgArray?.[index]?.title || !inputsData?.title;
   };
 
   return (
@@ -150,7 +151,7 @@ export const SchemaPage = () => {
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack
             onClick={() => {
-              navigate(`/object-description`);
+              navigate(`/profile/edit`);
             }}
           />
         </div>
