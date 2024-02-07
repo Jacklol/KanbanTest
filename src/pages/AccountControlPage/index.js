@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
@@ -94,7 +95,7 @@ export const AccountControl = () => {
       >
         <img
           className="rounded-[50%]"
-          src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+          src={profile?.avatar?.url ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}` : avatarPlaceholder}
           alt="user"
           style={{
             height: px(60),
