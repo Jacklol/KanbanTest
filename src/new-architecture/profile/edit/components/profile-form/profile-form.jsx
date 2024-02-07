@@ -161,7 +161,6 @@ export const ProfileForm = ({ profile }) => {
               isMarginBottom
               textOpacity={50}
               placeholderOpacity={50}
-              disabled
             />
           </div>
           <StyledInput
