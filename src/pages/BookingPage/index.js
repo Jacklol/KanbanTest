@@ -27,8 +27,8 @@ export const BookingPage = () => {
               onClick={() => navigate('/registration')}
             >
               <span
-                className="flex h-full items-center bg-[#0A84FE]"
-                style={{ paddingRight: px(12), paddingLeft: px(12) }}
+                className="flex items-center bg-[#0A84FE] rounded-l-[50%]"
+                style={{ paddingRight: px(12), paddingLeft: px(12),height:px(50) }}
               >
                 <Icon
                   type={TypesIcon.REGISTRATION}
