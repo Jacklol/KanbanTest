@@ -28,6 +28,7 @@ import { updateProfile } from './services/profile.service';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
   const { updateFunction: updateProfileFunction } = useProfile();
@@ -66,9 +67,13 @@ export const ProfileForm = ({ profile }) => {
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <HeaderColorBack
           onClick={async () => {
-            await updateProfile(dispatch, fields);
-            await updateProfileFunction();
-            navigate(`/profile`);
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(dispatch, fields);
+              await updateProfileFunction();
+              setIsLoading(false);
+              navigate(`/profile`);
+            }
           }}
         />
       </div>

@@ -20,6 +20,7 @@ export const ObjectForm = ({ object }) => {
   const [id, setId] = useState();
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -121,9 +122,13 @@ export const ObjectForm = ({ object }) => {
       <div className="fixed top-0 z-10 w-full bg-[white]">
         <HeaderColorBack
           onClick={async () => {
-            await updateProfile(object, fields);
-            await updateProfileFunction();
-            navigate(`/user-object`);
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(object, fields);
+              await updateProfileFunction();
+              setIsLoading(false);
+              navigate(`/user-object`);
+            }
           }}
         />
       </div>

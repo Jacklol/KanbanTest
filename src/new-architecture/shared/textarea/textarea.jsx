@@ -23,6 +23,10 @@ export const Textarea = ({ title, placeholder, style, light, value: defaultValue
             setValue(event?.target?.value);
             if (onChange) onChange(event?.target?.value);
           }}
+          onKeyDown={evt => {
+            const { key } = evt;
+            if (key === 'Enter') evt.preventDefault();
+          }}
           placeholder={placeholder}
           className={`w-full flex-grow outline-none focus:outline-none ${
             light ? 'font-light' : 'font-normal'
