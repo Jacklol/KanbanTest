@@ -42,7 +42,7 @@ export const AccountControl = () => {
   }, []);
 
   return (
-    <Main title="Управление кабинетом" light lineHeight={32}>
+    <Main title="Управление кабинетом" light lineHeight={32} navigatePatch="/profile">
       <div style={{ paddingRight: px(41) }}>
         {expand ? (
           <p
