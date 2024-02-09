@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useState } from 'react';
 
 import { px } from '../../utils';
 
-export const Textarea = ({ title, placeholder, style, light, value: defaultValue, onChange }) => {
+export const Textarea = ({ title, placeholder, style, light, value: defaultValue, onChange,textareaHight, noEnter }) => {
   const [value, setValue] = useState();
 
   useLayoutEffect(() => {
@@ -25,13 +25,13 @@ export const Textarea = ({ title, placeholder, style, light, value: defaultValue
           }}
           onKeyDown={evt => {
             const { key } = evt;
-            if (key === 'Enter') evt.preventDefault();
+            if (noEnter && key === 'Enter') evt.preventDefault();
           }}
           placeholder={placeholder}
           className={`w-full flex-grow outline-none focus:outline-none ${
             light ? 'font-light' : 'font-normal'
           }  resize-none placeholder:text-[rgb(0,0,0,0.5)]`}
-          style={{ fontSize: px(20), lineHeight: px(26) }}
+          style={{ fontSize: px(20), lineHeight: px(26) ,height:textareaHight  }}
         />
       </div>
     </div>

@@ -154,6 +154,7 @@ export const ObjectForm = ({ object }) => {
           <Textarea
             placeholder="Введите текст"
             title="Название"
+            noEnter
             style={{
               height: px(114),
               marginTop: px(20),
@@ -168,6 +169,7 @@ export const ObjectForm = ({ object }) => {
           <Textarea
             placeholder="Введите текст"
             title="Описание"
+            textareaHight={px(280)}
             style={{
               height: px(330),
               paddingTop: px(4),
@@ -474,9 +476,8 @@ export const ObjectForm = ({ object }) => {
               placeholder="Выбор из списка"
               placeholderOpacity
               disabled={
-                fields?.contacts?.country === 'Беларусь' ||
-                fields?.contacts?.country === 'Казахстан' ||
-                !fields?.contacts?.country
+                !fields?.contacts?.country  ||
+                !fields?.contacts?.region
               }
             />
             <StyledInput
