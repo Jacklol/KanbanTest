@@ -358,6 +358,7 @@ export const ObjectForm = ({ object }) => {
           <Textarea
             placeholder="Введите текст"
             title="Основные положения"
+            textareaHight={px(80)}
             style={{
               height: px(130),
               marginTop: px(20),
