@@ -1,0 +1,88 @@
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+
+import { authActiveIdSelector, authSelector } from '../../selectors/auth';
+import { ProfileProvider } from './context';
+import { EditProfilePage } from './edit';
+import { useProfile } from './hooks';
+import { OffersEditPage, OffersPage } from './offers';
+import { ProfilePage } from './profile.page';
+import { getProfile } from './services/profile.service';
+
+const ROUTES = [
+  {
+    path: '/profile',
+    element: ProfilePage,
+    private_: true,
+  },
+  {
+    path: '/offers',
+    element: OffersPage,
+    private_: true,
+  },
+  {
+    path: '/offers/edit',
+    element: OffersEditPage,
+    private_: true,
+  },
+  {
+    path: '/profile/edit',
+    element: EditProfilePage,
+    private_: true,
+  },
+];
+
+const Stack = () => {
+  const auth = useSelector(authSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const location = useLocation();
+  const onStack = !!matchRoutes(ROUTES, location);
+
+  const {
+    data: profileData,
+    setData: setProfile,
+    setUpdateFunction: setUpdateProfileFunction,
+  } = useProfile();
+
+  const getData = () => getProfile({ objectId: activeId }).then(setProfile);
+
+  useEffect(() => {
+    if (onStack) {
+      setUpdateProfileFunction(() => getData);
+      getData();
+    }
+  }, [onStack]);
+
+  console.log('USER PROFILE STACK STATE:', profileData);
+
+  return (
+    <Routes>
+      {ROUTES?.map(({ private_, element: Element, ...route }) => (
+        <Route
+          key={route.path}
+          element={
+            private_ ? (
+              auth ? (
+                <Element />
+              ) : (
+                <Navigate to="/login" state={{ from: location }} replace />
+              )
+            ) : (
+              <Element />
+            )
+          }
+          {...route}
+        />
+      ))}
+    </Routes>
+  );
+};
+
+export const ProfileStack = () => (
+  <ProfileProvider>
+    <Stack />
+  </ProfileProvider>
+);
+
+export default ProfileStack;

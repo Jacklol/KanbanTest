@@ -55,7 +55,10 @@ export const AppealsPage = () => {
             {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Создать обращение'}
           </p>
           {!isOpen && (
-            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+            <div style={{
+              paddingTop:px(10)
+            }}>            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+</div>
           )}
         </div>
       </div>

@@ -1,8 +1,10 @@
+/* eslint-disable no-shadow */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileEvent } from '../../actions/event';
 import { getProfileById } from '../../actions/profile';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
@@ -14,6 +16,7 @@ import {
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileEventSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
@@ -33,6 +36,7 @@ export const TransferPage = () => {
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(profileEventSelector);
+  const [isValid, setIsValid] = useState(true);
 
   const date = new Date();
   const hour = date?.getHours();
@@ -70,8 +74,10 @@ export const TransferPage = () => {
     setShow(true);
   };
 
-  const changeHandler = e => {
+  const changeHandler = async e => {
     setValue(e.target.value);
+    const rezult = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(rezult.payload.status === 200);
   };
 
   const handleSubmit = () => {
@@ -194,17 +200,26 @@ export const TransferPage = () => {
 
       {selectedOption && !isOpen && (
         <div
-          className="mt-[17px]"
+          
           style={{
             width: px(290),
+            marginTop:px(17)
           }}
         >
-          <div className="mb-[10px] flex items-center">
-            <div className="mr-[51px]">
-              <p className="text-[20px] font-normal leading-[26px] text-[black]">Перевод</p>
-              <p className="text-[15px] font-normal leading-[20px] text-[black]">Указать период</p>
+          <div className=" flex items-center">
+            <div style={{
+              marginRight:px(51)
+            }} >
+              <p className=" font-normal text-[black]" style={{
+                fontSize:px(20),lineHeight:px(26)
+              }}>Перевод</p>
+              <p style={{
+                fontSize:px(15),lineHeight:px(20)
+              }} className=" w-full font-normal text-[black]">Указать период</p>
             </div>
-            <div className="mr-[36px]">
+            <div style={{
+              marginRight:px(36)
+            }} >
               <Checkbox onChange={e => setIsChecked(e.target.checked)} checked={isChecked} />
             </div>
             <div>
@@ -214,7 +229,9 @@ export const TransferPage = () => {
 
           {isChecked && (
             <div>
-              <div className="mb-[20px]">
+              <div style={{
+              marginBottom:px(20)
+            }} >
                 <div className="flex flex-col">
                   <p
                     style={{
@@ -276,8 +293,15 @@ export const TransferPage = () => {
 
               {toggle && (
                 <div>
-                  <p className="text-[32px] leading-[43px] text-[black]">Переход</p>
-                  <p className="mb-[20px] text-[15px] font-normal leading-[20px] text-[black]">
+                  <p className="font-light text-[black]"  style={{
+              fontSize: px(32),
+              lineHeight: px(32),
+            }}>Переход</p>
+                  <p style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              marginBottom:px(20)
+            }} className="font-normal text-[black]">
                     Введите номер ID кабинета нового управляющего. После подтверждения будет
                     произведен переход Кабинета в установленное вами время. Все права и условия на
                     управление перейдут новому владельцу
@@ -291,7 +315,11 @@ export const TransferPage = () => {
                   >
                     <img
                       className="rounded-[50%]"
-                      src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                      src={
+                        profile?.avatar?.url
+                          ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
+                          : avatarPlaceholder
+                      }
                       alt="user"
                       style={{
                         height: px(60),
@@ -315,7 +343,7 @@ export const TransferPage = () => {
                           lineHeight: px(20),
                         }}
                       >
-                        ID: {profile?.id}
+                        ID: {addLeadingZeros(profile?.id)}
                       </p>
                       <p
                         className="font-normal"
@@ -328,14 +356,23 @@ export const TransferPage = () => {
                       </p>
                     </div>
                   </div>
-                  <p className="text-[20px] font-normal leading-[26px] text-[black]">
+                  <p style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                        }} className=" font-normal text-[black]">
                     Новый управляющий
                   </p>
-                  <p className="mb-[20px] text-[15px] font-normal leading-[20px] text-[black]">
+                  <p style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          marginBottom:px(20)
+                        }} className=" font-normal  text-[black]">
                     Кабинет нового управляющего должен быть заполнен, активен и подтвержден
                     модератором сайта
                   </p>
-                  <div className="mb-[10px]">
+                  <div style={{
+                    marginBottom:px(10)
+                  }}>
                     <StyledInput
                       numberType
                       onChange={e => changeHandler(e)}
@@ -344,9 +381,11 @@ export const TransferPage = () => {
                       textOpacity={50}
                       placeholderOpacity={50}
                       isSettingsProfilePage
+                      error={!isValid}
                     />
                   </div>
                   <Button
+                    disabled={!isValid || !value}
                     height={60}
                     borderRadius={0}
                     className="w-full"
@@ -374,7 +413,11 @@ export const TransferPage = () => {
               padding: `${px(21)} ${px(19)} ${px(19)} ${px(20)}`,
             }}
           >
-            <p className="mb-[10px] text-center text-[20px] font-normal leading-[26px]">
+            <p style={{
+              fontSize:px(20),
+              lineHeight:px(26),
+              marginBottom:px(10)
+            }} className=" text-center font-normal ">
               Подтверждение
             </p>
             <div
@@ -385,7 +428,11 @@ export const TransferPage = () => {
             >
               <img
                 className="rounded-[50%]"
-                src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+                src={
+                  profileById?.avatar?.url
+                    ? `${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`
+                    : avatarPlaceholder
+                }
                 alt="user"
                 style={{
                   height: px(60),
@@ -409,7 +456,7 @@ export const TransferPage = () => {
                     lineHeight: px(20),
                   }}
                 >
-                  ID: {profileById?.id}
+                  ID: {addLeadingZeros(profileById?.id)}
                 </p>
               </div>
             </div>
@@ -420,7 +467,7 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title={'Смена управляющего произошла успешно'}
+          title="Смена управляющего произошла успешно"
           single
           buttonRightText="Ок"
         />

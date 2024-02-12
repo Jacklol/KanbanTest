@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router';
 
 import { addAttachment } from '../actions/attachment';
 import { updateContacts } from '../actions/contacts';
-import { updateEvent } from '../actions/event';
+import { getEvent as getEventAction, updateEvent } from '../actions/event';
 import { deleteAttachment } from '../api/attachment';
 import { getEvent } from '../api/event';
 import {
@@ -132,8 +132,8 @@ export const ObjectDescriptionComponent = ({
     });
   };
   const updatedNameAndDescription = () => {
-    setInputsData(inputsData => {
-      dispatch(
+    setInputsData(async inputsData => {
+      await dispatch(
         updateEvent({
           dataObj: {
             name: inputsData?.objectName,
@@ -156,6 +156,8 @@ export const ObjectDescriptionComponent = ({
           id: data?.id,
         }),
       );
+
+      await dispatch(getEventAction({ id: data?.id }));
       return inputsData;
     });
   };
@@ -222,11 +224,11 @@ export const ObjectDescriptionComponent = ({
   };
 
   const handleInputChange = (key, value) => {
-    if(key==='country'){
+    if (key === 'country') {
       setInputsData(previousInputs => ({
         ...previousInputs,
         region: '',
-        area:''
+        area: '',
       }));
     }
     if (key === 'geo') {

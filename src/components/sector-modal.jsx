@@ -2,9 +2,9 @@ import React, { useMemo } from 'react';
 
 import { px } from '../constants/Px';
 import { Button, Dropdown } from '../new-architecture/shared';
-import { useUserProfile } from '../new-architecture/user-profile/hooks';
-import { Sector } from '../new-architecture/user-profile/offers/components/fishing-menu/components';
-import { mapSectorToFields } from '../new-architecture/user-profile/offers/helpers/sector.helpers';
+import { useProfile } from '../new-architecture/profile/hooks';
+import { Sector } from '../new-architecture/profile/offers/components/fishing-menu/components';
+import { mapSectorToFields } from '../new-architecture/profile/offers/helpers/sector.helpers';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';
@@ -22,13 +22,13 @@ export const SectorModal = ({
 }) => {
   const {
     data: { locations, selectedLocationId },
-    setData: setUserProfile,
-    updateFunction: updateUserProfile,
-  } = useUserProfile();
+    setData: setProfile,
+    updateFunction: updateProfile,
+  } = useProfile();
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
-    [locations, selectedLocationId, useUserProfile],
+    [locations, selectedLocationId, useProfile],
   );
 
   return (
@@ -92,7 +92,7 @@ export const SectorModal = ({
             // eslint-disable-next-line unicorn/consistent-destructuring
             value={selectedLocation?.id}
             onChange={id => {
-              setUserProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
+              setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
             }}
           />
           <div

@@ -4,9 +4,9 @@ import { useLocation } from 'react-router-dom';
 import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
 import { selectionsDate } from '../../constants/Component';
+import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import {formatDate} from '../../constants/Function';
 import { useSelector } from 'react-redux';
 import { authActiveIdSelector } from '../../selectors/auth';
 
@@ -42,11 +42,15 @@ export const HolidayPage = () => {
   const renderEndTimeContent = () => {
     if (!state?.endTime?.hour) return '';
 
-    const formattedTime = `${state.endTime.hour}`
+    const formattedTime = `${state.endTime.hour}`;
 
-    const formattedData = `${formatDate({day:state.endDate.day,month:state.endDate.month,year:state.endDate.year})}`
-    
+    const formattedData = `${formatDate({
+      day: state.endDate.day,
+      month: state.endDate.month,
+      year: state.endDate.year,
+    })}`;
 
+    console.log(formattedData);
 
     return (
       <div className="card__popup">
@@ -61,7 +65,7 @@ export const HolidayPage = () => {
   return (
     <div className="global-container">
       <main>
-        <HomeAddPopup path={linkToMenu}>
+        <HomeAddPopup path="/profile">
           {renderTextContent()}
           {renderEndTimeContent()}
         </HomeAddPopup>

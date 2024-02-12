@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
+import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -33,7 +35,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
 
   useEffect(() => {
     dispatch(getProfileById({ id: admin?.adminId })).then(res =>
-      setAvatar(res.payload.data.avatar.url),
+      setAvatar(res?.payload?.data?.avatar?.url),
     );
   }, []);
 
@@ -48,7 +50,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       >
         <img
           className="rounded-[50%]"
-          src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
           alt="user"
           style={{
             height: px(60),
@@ -72,7 +74,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {admin.adminId}
+            ID: {addLeadingZeros(admin.adminId)}
           </p>
           <p
             className="font-normal"

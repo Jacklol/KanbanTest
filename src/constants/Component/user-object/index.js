@@ -1,6 +1,6 @@
 import { px } from '../../Px';
 
-export const userObjectData = () => [
+export const userObjectData = props => [
   {
     id: 1,
     name: 'Имя. Логотип. Описание',
@@ -8,7 +8,7 @@ export const userObjectData = () => [
     width: 22.47,
     height: 25.56,
     viewBox: '0 0 22.466 25.561',
-    link: 'object-description',
+    link: 'profile/edit',
     bottom: px(25),
   },
   {
@@ -28,7 +28,9 @@ export const userObjectData = () => [
     width: 28.501,
     height: 22.6272,
     viewBox: '0 0 28.501 22.6272',
-    link: 'user-object',
+    onClick: () => {
+      if (props?.setShowGalleryLoader) props.setShowGalleryLoader(true);
+    },
     bottom: px(23.2),
   },
   {

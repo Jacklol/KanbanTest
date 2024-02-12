@@ -1,9 +1,13 @@
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { addAttachment, updateAttachment } from '../../actions/attachment';
 import { getEvent } from '../../actions/event';
+import { deleteAttachment } from '../../api/attachment';
+import { getEvent as getEventApi } from '../../api/event';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -12,13 +16,27 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { ImageLoaderModal } from '../../new-architecture/shared';
+import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
-import { eventObjectSelector, logoObjectSelector } from '../../selectors/get-event';
-import { ImageLoaderModal } from '../../new-architecture/shared';
-import { addAttachment, updateAttachment } from '../../actions/attachment';
-import { urlToBlob } from '../../new-architecture/utils/blob';
-import { deleteAttachment } from '../../api/attachment';
+import {
+  eventObjectSelector,
+  galleryObjectSelector,
+  logoObjectSelector,
+} from '../../selectors/get-event';
+
+const removeAttachments = async (eventId, type) => {
+  const {
+    data: { EventAttachment: attachments },
+  } = await getEventApi({ id: eventId });
+
+  const filtered = attachments?.filter?.(({ type: t }) => t === type);
+
+  if (filtered?.length) {
+    await Promise.all(filtered?.map(({ id }) => deleteAttachment({ id })));
+  }
+};
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
@@ -32,6 +50,22 @@ export const UserObjectPage = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
+  const [showGalleryLoader, setShowGalleryLoader] = useState(false);
+
+  const gallery = useSelector(galleryObjectSelector);
+
+  console.log(
+    'gallery',
+    [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map((image, key) => ({
+      image: { src: image?.src },
+      key,
+      label: 'Галерея',
+      crop: {
+        width: 320,
+        height: 290,
+      },
+    })),
+  );
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
@@ -155,9 +189,12 @@ export const UserObjectPage = () => {
             ]}
           />
 
-          <h1 style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }} className="line-clamp-1">
-            {event?.name}
-          </h1>
+<div className='w-full ' style={{
+  padding: `${0} ${px(15)}`,
+}}>
+<h1 className='overflow-x-hidden line-clamp-1' style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
+            {event?.name?.length <= 15 ? event?.name || '' : event?.name?.slice(0,15)?.length===15?event?.name?.slice(0,14)+'...':event?.name?.slice(0,15)}</h1>
+</div>
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>
 
@@ -169,7 +206,7 @@ export const UserObjectPage = () => {
             paddingBottom: px(10),
           }}
         >
-          {userObjectData?.()?.map(item => (
+          {userObjectData?.({ setShowGalleryLoader })?.map(item => (
             <div
               className={`flex cursor-pointer flex-row items-center  ${
                 item.id === userObjectData?.().length
@@ -182,8 +219,8 @@ export const UserObjectPage = () => {
                 height: px(70),
               }}
               key={item.id}
-              onClick={() => navigeRoute(item?.link)}
-              onKeyDown={() => navigeRoute(item?.link)}
+              onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+              onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
             >
               {item?.iconName && (
                 <div
@@ -211,6 +248,50 @@ export const UserObjectPage = () => {
             </div>
           ))}
         </div>
+
+        <ImageLoaderModal
+          show={showGalleryLoader}
+          onClose={() => setShowGalleryLoader(false)}
+          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
+            (image, key) => ({
+              image: { src: image?.src },
+              key,
+              label: 'Галерея',
+              crop: {
+                width: 320,
+                height: 290,
+              },
+            }),
+          )}
+          onChange={async filesObject => {
+            console.log('filesObject', filesObject);
+            const files = Object?.values?.(filesObject)
+              ?.filter(i => i)
+              ?.map((item, key) => ({
+                // ...items?.[key],
+                ...item,
+                src: item?.src,
+              }))
+              ?.sort?.((a, b) => Number(b.first) - Number(a.first));
+
+            console.log('files', files);
+
+            await removeAttachments(data?.id, 'GALLERY');
+
+            if (files?.length) {
+              await Promise.all(
+                files.map(async image => {
+                  const formData = new FormData();
+
+                  formData.append('file', await urlToBlob(image?.src));
+                  formData.append('eventId', data?.id);
+                  formData.append('type', 'GALLERY');
+                  dispatch(addAttachment(formData));
+                }),
+              );
+            }
+          }}
+        />
 
         <div
           style={{

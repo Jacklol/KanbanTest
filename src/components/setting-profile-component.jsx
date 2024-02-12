@@ -1,8 +1,19 @@
 import React, { useState } from 'react';
-import { px } from '../constants/Px';
-import { Icon } from './Icon';
-import { TypesIcon } from '../types/TypesIcon';
-import SettingProfileInfo from './setting-profile-info';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+
+import { addAchievement } from '../actions/achievement';
+import { addDeparture } from '../actions/departure/thunks/add-departure';
+import { addDocument } from '../actions/document/thunks';
+import { getProfile, profilePassport, profileSocials, updateProfile } from '../actions/profile';
+import { addRecommendation } from '../actions/recommendation';
+import ad2Image from '../assets/images/ad-2.png';
+import {
+  default as sliderImage1,
+  default as sliderImage2,
+  default as sliderImage3,
+} from '../assets/images/slider/1.png';
 import {
   settingsProfile,
   settingsProfilePagePlaceholderNetwork as placeholderNetwork,
@@ -16,30 +27,20 @@ import {
   settingsProfilePageTitlesSport as titlesSport,
   settingsProfilePageValuesOthers as valuesOthers,
 } from '../constants/Component';
-import SettingProfileTitles from './setting-profile-titles';
-import SettingProfileAddPhoto from './setting-profile-add-photo';
-import {
-  default as sliderImage3,
-  default as sliderImage2,
-  default as sliderImage1,
-} from '../assets/images/slider/1.png';
-import { Link } from 'react-router-dom';
-import ad2Image from '../assets/images/ad-2.png';
-import { useNavigate } from 'react-router';
-import { useDispatch } from 'react-redux';
-import { getProfile, profilePassport, profileSocials, updateProfile } from '../actions/profile';
-import { addRecommendation } from '../actions/recommendation';
-import { addAchievement } from '../actions/achievement';
-import Slider from './slider';
-import RoundedButton from './rounded-button';
-import Footer from './footer';
 import { getFormatDate } from '../constants/Function';
+import { px } from '../constants/Px';
+import { TypesIcon } from '../types/TypesIcon';
 import Checkboxes from './checkboxes';
-import StyledGalleryFilters from './styled-gallery-filters';
+import Footer from './footer';
+import { Icon } from './Icon';
 import { Modal, useModal } from './portals';
+import RoundedButton from './rounded-button';
+import SettingProfileAddPhoto from './setting-profile-add-photo';
+import SettingProfileInfo from './setting-profile-info';
+import SettingProfileTitles from './setting-profile-titles';
+import Slider from './slider';
 import StyledGalleryDocs from './styled-gallery-docs';
-import { addDeparture } from '../actions/departure/thunks/add-departure';
-import { addDocument } from '../actions/document/thunks';
+import StyledGalleryFilters from './styled-gallery-filters';
 
 export const SettingProfileComponent = ({ profile }) => {
   const navigate = useNavigate();
@@ -135,10 +136,10 @@ export const SettingProfileComponent = ({ profile }) => {
       achivmentData.append('file', sportImage);
 
       const departureData = new FormData();
-      departureImg.forEach(item => departureData.append('files', item));
+      for (const item of departureImg) departureData.append('files', item);
 
       const documentsData = new FormData();
-      documentsImg.forEach(item => documentsData.append('files', item));
+      for (const item of documentsImg) documentsData.append('files', item);
 
       await dispatch(
         updateProfile({
@@ -173,7 +174,7 @@ export const SettingProfileComponent = ({ profile }) => {
 
       await dispatch(addAchievement(achivmentData));
       await dispatch(getProfile());
-    } catch (error) {
+    } catch {
       console.log('error');
     }
   };
@@ -184,7 +185,7 @@ export const SettingProfileComponent = ({ profile }) => {
 
   const handleNavigateBack = () => {
     onSubmitProfile();
-    navigate('/user-profile');
+    navigate('/profile');
   };
 
   return (

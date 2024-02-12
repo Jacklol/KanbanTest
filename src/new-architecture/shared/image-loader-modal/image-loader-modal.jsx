@@ -244,6 +244,9 @@ export const ImageLoaderModal = ({
           </CircleButton>
           {canBeFirst && (
             <CircleButton
+            style={{
+              paddingRight: px(3),
+            }}
               onClick={() =>
                 setItems(
                   items?.map?.(item => ({

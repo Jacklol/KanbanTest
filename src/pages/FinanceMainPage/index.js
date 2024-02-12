@@ -48,15 +48,14 @@ export const FinanceMainPage = () => {
   };
 
   const handleNavigateBack = () => {
-    navigate('/user-profile');
+    navigate('/profile');
   };
 
   const handleFileUpload = event => {
     event?.preventDefault();
 
     const formData = new FormData();
-    for (let i = 0; i < selectedFiles.length; i++) {
-      const file = selectedFiles[i];
+    for (const file of selectedFiles) {
       if (file.size > 2 * 1024 * 1024) {
         setError(true);
         return;

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
+
 import { Button, Main, Switch } from '../../components';
 import { px } from '../../constants/Px';
-import { useNavigate } from 'react-router';
 
 export const FinancePage = () => {
   const navigate = useNavigate();
@@ -12,9 +13,9 @@ export const FinancePage = () => {
     navigate('/finance/main');
   };
   return (
-    <Main title={`Финансы`} light lineHeight={32} navigatePatch='/user-profile'>
+    <Main title="Финансы" light lineHeight={32} navigatePatch="/profile">
       <p
-        className='font-normal'
+        className="font-normal"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
@@ -28,10 +29,10 @@ export const FinancePage = () => {
         style={{
           paddingBottom: px(39),
         }}
-        className='flex justify-between w-full items-center'
+        className="flex w-full items-center justify-between"
       >
         <p
-          className='font-normal'
+          className="font-normal"
           style={{
             fontSize: px(20),
             lineHeight: px(26),
@@ -45,10 +46,10 @@ export const FinancePage = () => {
         style={{
           paddingBottom: px(24),
         }}
-        className='flex justify-between w-full items-center'
+        className="flex w-full items-center justify-between"
       >
         <p
-          className='font-normal'
+          className="font-normal"
           style={{
             fontSize: px(20),
             lineHeight: px(26),
@@ -62,7 +63,7 @@ export const FinancePage = () => {
         onClick={handleNavigate}
         borderRadius={0}
         height={60}
-        className='w-full focus:outline-none focus:shadow-outline'
+        className="focus:shadow-outline w-full focus:outline-none"
         style={{
           padding: `0 ${px(17)}`,
         }}

@@ -1,15 +1,7 @@
+/* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
-import im1 from '@assets/images/im1.png';
-import im2 from '@assets/images/im2.png';
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -28,13 +20,19 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
-import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-review';
+import { feedbackRatingSelector, feedbackSelector,feedbackSelectorNoAuth,feedbackRatingSelectorNoAuth } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
-import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
+import {
+  galleryObjectSelector,
+  imagesObjectSelector,
+  newsObjectSelector,
+  schemaObjectSelector,
+} from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
+import {getObjectFeedbackNoAuth} from '../../actions/event-review';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -53,12 +51,19 @@ export const ObjectPage = () => {
   const event = useSelector(eventSelector);
   const images = useSelector(imagesObjectSelector);
   const feedback = useSelector(feedbackSelector);
-  const rating = useSelector(feedbackRatingSelector);
+  const feedbackNoAuth = useSelector(feedbackSelectorNoAuth)
+
+  const rating = auth?useSelector(feedbackRatingSelector) : useSelector(feedbackRatingSelectorNoAuth);
+  
   const gallery = useSelector(galleryObjectSelector);
+  const schemas = useSelector(schemaObjectSelector);
+  const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
+
+  
 
   const handleFavourites = () => {
     if (auth) {
@@ -86,12 +91,19 @@ export const ObjectPage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
-    dispatch(getObjectFeedback({ id }));
+    if(auth){
+      dispatch(getObjectFeedback({ id }));
+    }else{
+      dispatch(getObjectFeedbackNoAuth({ id }))}
+    
   }, []);
+
+
 
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
+
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
@@ -101,6 +113,8 @@ export const ObjectPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
+
+  console.log(news);
 
   return (
     <main>
@@ -120,7 +134,7 @@ export const ObjectPage = () => {
         )}
 
         <main>
-          <div className="relative" style={{ marginBottom: px(65) }}>
+          <div className="relative" style={{ marginBottom: px(75) }}>
             <div>
               {images && images[2]?.src ? (
                 <img src={images[2]?.src} alt="heroImage" className="w-full" />
@@ -129,7 +143,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute z-10 overflow-hidden  border-[1px] border-[#707070] bg-white"
+              className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
               style={{
                 left: `calc(50% - ${px(65)})`,
                 bottom: `${px(-65)}`,
@@ -177,7 +191,7 @@ export const ObjectPage = () => {
               lineHeight: px(26),
               gap: px(11),
             }}
-            onClick={() => navigate('/object-feedback')}
+            onClick={() => navigate('/object-feedback',{state:event?.id})}
             aria-hidden
           >
             <div className="flex flex-row" style={{ gap: px(4.7) }}>
@@ -195,7 +209,7 @@ export const ObjectPage = () => {
                 />
               ))}
             </div>
-            <p>{feedback?.length}</p>
+            <p>{auth?feedback?.length : feedbackNoAuth?.length}</p>
             <p>Отзывов</p>
           </div>
           <div
@@ -403,11 +417,11 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
-              gallery &&
-                gallery.some(image => image.src) && {
-                  title: 'Новости',
-                  body: (
-                    <div style={{ marginBottom: px(20) }}>
+              news?.length > 0 && {
+                title: 'Новости',
+                body: (
+                  <div style={{ marginBottom: px(20) }}>
+                    {news?.length > 0 && (
                       <p
                         className="container"
                         style={{
@@ -418,14 +432,19 @@ export const ObjectPage = () => {
                       >
                         Новости
                       </p>
-                      <SliderNews
-                        images={gallery?.map(image => ({ type: 'image', src: image.src }))}
-                        setShowSearch={setShowSearch}
-                        sliderInRegistrationCard
-                      />
-                    </div>
-                  ),
-                },
+                    )}
+                    <SliderNews
+                      images={news?.map(image => ({
+                        type: 'image',
+                        title: image.title,
+                        subtitle: image.subtitle,
+                        body: image.body,
+                        src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                      }))}
+                    />
+                  </div>
+                ),
+              },
               {
                 title: 'Условия и правила',
                 body: (
@@ -438,44 +457,29 @@ export const ObjectPage = () => {
                         lineHeight: px(26),
                       }}
                     >
-                      Посещение Гольф-Клуба:
+                      Условия и правила:
                     </p>
                     <div style={{ paddingRight: px(2) }}>
                       <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - Часы работы Клуба устанавливаются Администрацией Стандартное время работы
-                        Клуба: с Пн по Пт: 9.00-21.00, Сб-Вс: 08.00–20.00
-                      </p>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - Члены Клуба и Гости обязаны соблюдать чистоту во всех помещениях. Гости
-                        несут материальную ответственность.
-                      </p>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        - В связи с тем, что гольф-курорт находится в лесной зоне, и на его
-                        территории встречаются различные животные, такие как косули, лоси, зайцы,
-                        лисы, а порой и змеи, игроки и Гости Клуба должны соблюдать осторожность.
+                        {event?.EventContact.termsAndRules || ''}
                       </p>
                     </div>
                   </div>
                 ),
               },
-              {
-                title: 'Карты, Схемы',
-                body: (
-                  <div className="container" style={{ marginBottom: px(40) }}>
-                    <SliderMaps
-                      images={[
-                        { type: 'image', src: im1 },
-                        { type: 'image', src: im2 },
-                        { type: 'image', src: im1 },
-                        { type: 'image', src: im2 },
-                        { type: 'image', src: im1 },
-                      ]}
-                      setShowSearch={setShowSearch}
-                      sliderInRegistrationCard
-                    />
-                  </div>
-                ),
-              },
+              schemas &&
+                schemas[0].id && {
+                  title: 'Карты, Схемы',
+                  body: (
+                    <div className="container" style={{ marginBottom: px(40) }}>
+                      {schemas && schemas[0].id && (
+                        <SliderMaps
+                          images={schemas?.map(item => ({ title: item.title, src: item.src }))}
+                        />
+                      )}
+                    </div>
+                  ),
+                },
               {
                 title: 'Статистика',
                 body: (
