@@ -9,6 +9,7 @@ import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -22,6 +23,10 @@ export const AccountControl = () => {
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
   const profile = useSelector(profileSelector);
+  const activeId = useSelector(authActiveIdSelector);
+
+  const linkToMenu =
+    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
@@ -42,7 +47,7 @@ export const AccountControl = () => {
   }, []);
 
   return (
-    <Main title="Управление кабинетом" light lineHeight={32} navigatePatch="/profile">
+    <Main title="Управление кабинетом" light lineHeight={32} navigatePatch={linkToMenu}>
       <div style={{ paddingRight: px(41) }}>
         {expand ? (
           <p
@@ -95,7 +100,11 @@ export const AccountControl = () => {
       >
         <img
           className="rounded-[50%]"
-          src={profile?.avatar?.url ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}` : avatarPlaceholder}
+          src={
+            profile?.avatar?.url
+              ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
+              : avatarPlaceholder
+          }
           alt="user"
           style={{
             height: px(60),
@@ -209,9 +218,9 @@ export const AccountControl = () => {
                 viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className="font-normal" 
-            styles={{fontSize:px(20),lineHeight:px(26)}}
-            >Администраторы</p>
+            <p className="font-normal" styles={{ fontSize: px(20), lineHeight: px(26) }}>
+              Администраторы
+            </p>
           </div>
           {admins
             ?.slice()

@@ -40,6 +40,7 @@ export const StyledInput = ({
   maxLength,
   titleColor,
   center,
+  withoutPaddingLeft,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -68,7 +69,7 @@ export const StyledInput = ({
         height: center ? px(43) : px(60),
         padding: isSettingsProfilePage
           ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
-          : `${px(4)} ${px(18)} ${px(4)} ${px(18)} `,
+          : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft? px(0):px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
         paddingBottom: center && 0,
         paddingTop: center && 0,
