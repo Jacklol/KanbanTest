@@ -418,8 +418,8 @@ export const ProfilePage = () => {
                 flex-row items-center border-opacity-30 ${
                   item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                 }`}
-                  onClick={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
-                  onKeyDown={item.id === 1 ? () => navigeRoute(`profile`) : () => {}}
+                  onClick={item.id === 1 ? () => navigeRoute(`select-profile`) : () => {}}
+                  onKeyDown={item.id === 1 ? () => navigeRoute(`select-profile`) : () => {}}
                 >
                   <h1
                     className="
