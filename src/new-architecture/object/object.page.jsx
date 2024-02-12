@@ -511,8 +511,8 @@ export const ObjectPage = () => {
                           style={{ height: px(290) }}
                           defaultState={{
                             center: [
-                              event?.EventContact?.coordinates[0]?.split(',')[0]?.trim(),
-                              event?.EventContact?.coordinates[0]?.split(',')[1]?.trim(),
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
                             ],
                             zoom: 8,
                           }}
