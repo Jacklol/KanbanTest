@@ -6,6 +6,8 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import React, { useEffect, useState } from 'react';
+import { Pagination } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import competition from '../../assets/images/competition.png';
 import {
@@ -14,6 +16,7 @@ import {
   DatePicker,
   DropdownList,
   FooterDropdown,
+  FooterSlider,
   HeaderColorBack,
   RoundedButton,
 } from '../../components';
@@ -31,6 +34,9 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const Test = () => {
   const [showInformationForm, setShowInformationForm] = useState(false);
   const [hide, setHide] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const data = [];
 
   return (
     <>
@@ -112,6 +118,78 @@ export const Test = () => {
           </div>
         </div>
       )}
+
+      <Swiper
+        slidesPerView={1.1852}
+        spaceBetween={10}
+        cards
+        onRealIndexChange={element => setActiveIndex(element.activeIndex)}
+        centeredSlides
+        modules={[Pagination]}
+        pagination={{ clickable: true }}
+        style={{ height: px(218) }}
+      >
+        {(data?.length === 0 ? [{}] : data)?.map((item, index) => (
+          // eslint-disable-next-line react/no-array-index-key
+          <SwiperSlide key={index}>
+            <div className="relative" style={{ width: px(270), height: px(218) }}>
+              <img
+                src={competition}
+                alt="card"
+                style={{ width: px(270), height: px(218), objectFit: 'cover' }}
+              />
+              <span
+                style={{
+                  position: 'absolute',
+                  top: px(105),
+                  left: px(30),
+                  color: 'white',
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                }}
+              >
+                0000
+              </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  top: px(167),
+                  left: px(12),
+                  color: 'white',
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                000
+              </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  top: px(167),
+                  left: px(53),
+                  color: 'white',
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                00
+              </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  top: px(167),
+                  left: px(90),
+                  color: 'white',
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                00
+              </span>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
 
       {!showInformationForm && (
         <div
