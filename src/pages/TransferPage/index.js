@@ -59,7 +59,10 @@ export const TransferPage = () => {
     setIsOpen(false);
   }
 
+  
+
   function mainSelect() {
+    if(!profileEvent[0]?.name) return;
     if (isOpen) {
       setSelectedOption(profileEvent[0]?.name);
     }
@@ -188,7 +191,7 @@ export const TransferPage = () => {
                     }}
                     className="font-normal"
                   >
-                    {item.name}
+                    {item?.name}
                   </p>
                 </div>
               </div>
