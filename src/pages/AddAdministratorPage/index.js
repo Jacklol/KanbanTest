@@ -61,7 +61,7 @@ export const AddAdministratorPage = () => {
           onClick={addAdministrator}
           disabled={!isValid || !nameValue || !roomValue}
         >
-          Отправить на заверение
+          Добавить
         </Button>
       </div>
     </Main>
