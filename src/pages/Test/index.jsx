@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import/no-unresolved */
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable no-shadow */
@@ -12,12 +13,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import competition from '../../assets/images/competition.png';
 import {
   Button,
+  CardInformation,
   Checkbox,
   DatePicker,
   DropdownList,
-  FooterDropdown,
   FooterSlider,
   HeaderColorBack,
+  ObjectDescriptionTextarea,
   RoundedButton,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -35,8 +37,56 @@ export const Test = () => {
   const [showInformationForm, setShowInformationForm] = useState(false);
   const [hide, setHide] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [data, setData] = useState([]);
 
-  const data = [];
+  const competitionData = {
+    place: '',
+    organizator: '',
+    CountOfMembers: '',
+    prize: '',
+    sumOfDepozit: '',
+    ListOfMembers: '',
+    registrationOrder: '',
+    payment: '',
+    reglament: '',
+    program: '',
+    tournamentType: [],
+    membersType: [],
+    rank: [],
+    discipline: [],
+    direction: [],
+    fish: [],
+  };
+
+  const [object, setObject] = useState(competitionData);
+
+  const {
+    place,
+    organizator,
+    CountOfMembers,
+    prize,
+    sumOfDepozit,
+    ListOfMembers,
+    registrationOrder,
+    payment,
+    reglament,
+    program,
+    tournamentType,
+    membersType,
+    rank,
+    discipline,
+    direction,
+    fish,
+  } = competitionData;
+
+  const setFields = field => {
+    setObject({
+      ...object,
+      ...field,
+    });
+  };
+
+  console.log(object);
 
   return (
     <>
@@ -46,10 +96,11 @@ export const Test = () => {
 
       {!showInformationForm && (
         <div
-          className="container w-full"
+          className="w-full"
           style={{
-            paddingBottom: px(80),
+            paddingBottom: px(40),
             paddingTop: px(80),
+            width: px(320),
           }}
         >
           <div style={{ marginBottom: px(17) }}>
@@ -59,7 +110,7 @@ export const Test = () => {
             </p>
           </div>
 
-          <div>
+          {/* <div>
             <div className="relative" style={{ width: px(270), height: px(218) }}>
               <img
                 src={competition}
@@ -115,11 +166,82 @@ export const Test = () => {
                 00
               </span>
             </div>
-          </div>
+          </div> */}
+          <Swiper
+            slidesPerView={1.1852}
+            spaceBetween={10}
+            cards
+            onRealIndexChange={element => setActiveIndex(element.activeIndex)}
+            centeredSlides
+            modules={[Pagination]}
+            pagination={{ clickable: true }}
+            style={{ height: px(218) }}
+          >
+            {(data?.length === 0 ? [{}] : data)?.map((item, index) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <SwiperSlide key={index}>
+                <div className="relative" style={{ width: px(270), height: px(218) }}>
+                  <img
+                    src={competition}
+                    alt="card"
+                    style={{ width: px(270), height: px(218), objectFit: 'cover' }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: px(105),
+                      left: px(30),
+                      color: 'white',
+                      fontSize: px(32),
+                      lineHeight: px(43),
+                    }}
+                  >
+                    0000
+                  </span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: px(167),
+                      left: px(12),
+                      color: 'white',
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                  >
+                    000
+                  </span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: px(167),
+                      left: px(53),
+                      color: 'white',
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                  >
+                    00
+                  </span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: px(167),
+                      left: px(90),
+                      color: 'white',
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                  >
+                    00
+                  </span>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       )}
 
-      <Swiper
+      {/* <Swiper
         slidesPerView={1.1852}
         spaceBetween={10}
         cards
@@ -189,7 +311,7 @@ export const Test = () => {
             </div>
           </SwiperSlide>
         ))}
-      </Swiper>
+      </Swiper> */}
 
       {!showInformationForm && (
         <div
@@ -248,8 +370,8 @@ export const Test = () => {
               paddingLeft: px(18),
               paddingRight: px(18),
             }}
-            /* value={fields?.name}
-            onChange={value => setFields({ ...fields, name: value })} */
+            value={place}
+            onChange={place => setFields({ place })}
           />
           <Textarea
             placeholder="Введите текст"
@@ -261,8 +383,8 @@ export const Test = () => {
               paddingLeft: px(18),
               paddingRight: px(18),
             }}
-            /* value={fields?.name}
-            onChange={value => setFields({ ...fields, name: value })} */
+            value={organizator}
+            onChange={(_, organizator) => setFields({ organizator })}
           />
           <Textarea
             placeholder="Введите текст"
@@ -565,7 +687,10 @@ export const Test = () => {
             height={60}
             borderRadius={0}
             /* disabled={loading} */
-            onClick={() => setShowInformationForm(false)}
+            onClick={() => {
+              setData([...data, object]);
+              setShowInformationForm(false);
+            }}
             /* onClick={() => {
               setLoading(true);
               sectorRequest(
@@ -582,11 +707,11 @@ export const Test = () => {
         </div>
       )}
 
-      {!showInformationForm && (
+      {!showInformationForm && data.length > 0 && (
         <div className="container w-full">
           <div style={{ marginBottom: px(14) }}>
             <p style={{ fontSize: px(32), lineHeight: px(43) }}>Информация</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               Дорогие друзья, с большой радостью приглашаем вас принять участие
             </p>
           </div>
@@ -595,8 +720,9 @@ export const Test = () => {
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Место проведения
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               Корты МПИ «Дмитровское», Московская область, Рузский район, деревня Фермерская
+              {data[activeIndex]?.place}
             </p>
           </div>
 
@@ -616,6 +742,7 @@ export const Test = () => {
                     style={{
                       fontSize: px(15),
                       lineHeight: px(20),
+                      fontWeight: 400,
                     }}
                     className="font-normal opacity-50"
                   >
@@ -635,6 +762,7 @@ export const Test = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             paddingBottom: px(20),
+                            fontWeight: 400,
                           }}
                           className="font-normal  opacity-50"
                         >
@@ -644,6 +772,7 @@ export const Test = () => {
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),
+                            fontWeight: 400,
                           }}
                           className="font-normal text-black"
                         >
@@ -671,11 +800,14 @@ export const Test = () => {
 
           <div style={{ marginBottom: px(10) }}>
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>Администрация Московской области</p>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              Администрация Московской области
+              {data[activeIndex]?.organizator}
+            </p>
           </div>
 
-          <div className="flex items-center justify-between">
-            <p style={{ fontSize: px(20), lineHeight: px(26) }}>Характеристики</p>
+          <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
+            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Характеристики</p>
             <div>
               <button
                 type="button"
@@ -693,11 +825,157 @@ export const Test = () => {
             </div>
           </div>
 
+          {hide && (
+            <>
+              <div style={{ marginBottom: px(40) }}>
+                <p
+                  style={{
+                    marginBottom: px(13),
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    fontWeight: 400,
+                    color: 'rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  Вид турнира
+                </p>
+                <div className="flex justify-between" style={{ paddingRight: px(8) }}>
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Коммерческий
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: px(40) }}>
+                <p
+                  style={{
+                    marginBottom: px(13),
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    fontWeight: 400,
+                    color: 'rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  Тип участников
+                </p>
+                <div className="flex justify-between" style={{ paddingRight: px(8) }}>
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Все желающие
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: px(40) }}>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    fontWeight: 400,
+                    color: 'rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  Зачет
+                </p>
+                <div
+                  className="flex justify-between"
+                  style={{ paddingRight: px(8), marginTop: px(13) }}
+                >
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Личный
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+                <div
+                  className="flex justify-between"
+                  style={{ paddingRight: px(8), marginTop: px(13) }}
+                >
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Командный
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+                <div
+                  className="flex justify-between"
+                  style={{ paddingRight: px(8), marginTop: px(13) }}
+                >
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Лично-командный
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: px(40) }}>
+                <p
+                  style={{
+                    marginBottom: px(13),
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    fontWeight: 400,
+                    color: 'rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  Дисциплина
+                </p>
+                <div className="flex justify-between" style={{ paddingRight: px(8) }}>
+                  <p
+                    style={{
+                      paddingTop: px(2),
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                    }}
+                  >
+                    Карпфишинг
+                  </p>
+                  <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                </div>
+              </div>
+            </>
+          )}
+
           <div style={{ marginBottom: px(10) }}>
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Количество участников
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               Максимально 30 команд по 2 или 3 участника. Максимально 30 папапппа
               укнукщцукцукгуцгкуцгкугкгукук … далее
             </p>
@@ -707,10 +985,323 @@ export const Test = () => {
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Старт регистрации
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               Максимально 30 команд по 2 или 3 учас
             </p>
           </div>
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Список участников и резерв' },
+                text: (
+                  <div>
+                    <p>1. Календарь</p>
+                    <p>
+                      Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                      любезны. Долго происходил за… далее
+                    </p>
+                  </div>
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Порядок регистрации' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey="generalInformation"
+                    value="ASDAS"
+                    /* setValue={(_, generalInformation) =>
+                      setValues({
+                        generalInformation: capitalizeFirstLetter(generalInformation),
+                      })
+                    } */
+                  />
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Оплата участия' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey="generalInformation"
+                    value="ASDAS"
+                    /* setValue={(_, generalInformation) =>
+                      setValues({
+                        generalInformation: capitalizeFirstLetter(generalInformation),
+                      })
+                    } */
+                  />
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Регламент' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey="generalInformation"
+                    value="ASDAS"
+                    /* setValue={(_, generalInformation) =>
+                      setValues({
+                        generalInformation: capitalizeFirstLetter(generalInformation),
+                      })
+                    } */
+                  />
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Программа' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                    }}
+                    objectKey="generalInformation"
+                    value="ASDAS"
+                    /* setValue={(_, generalInformation) =>
+                      setValues({
+                        generalInformation: capitalizeFirstLetter(generalInformation),
+                      })
+                    } */
+                  />
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            dropDown
+            cardHolder
+            data={[
+              {
+                id: 6,
+                title: { label: 'Условия и Правила' },
+                text: (
+                  <div className="flex flex-col" style={{ gap: px(10) }}>
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        1. Календарь
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        2. Основные положения
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        3. Регистрация. Взносы
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        4. Результаты
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        5. Рейтинг команд
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        6. Основные правила
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+
+                    <div>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          color: 'rgba(0, 0, 0, 0.5)',
+                        }}
+                      >
+                        7. Нарушения правил
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        Оплата за участие Не так вкусно этот раз При заселении были не достаточно
+                        любезны. Долго происходил за… далее
+                      </p>
+                    </div>
+                  </div>
+                ),
+              },
+            ]}
+          />
         </div>
       )}
     </>
