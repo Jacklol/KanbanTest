@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { sectionUpdate } from '../../../../../actions/section/thunks/section-update';
+import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
@@ -19,9 +19,11 @@ export const Access = () => {
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
+  const [id, setId] = useState();
   const {
     data: { locations, selectedLocationId, selectedSector },
     setData: setProfile,
+    updateFunction: updateProfile,
   } = useProfile();
 
   const selectedLocation = useMemo(
@@ -34,9 +36,12 @@ export const Access = () => {
       selectedSector: item,
     });
 
-  const handleMoveSector = (sectionId, data) => {
-    dispatch(sectionUpdate(sectionId, data));
+  const handleMoveSector = async (data, sectionId) => {
+    await dispatch(changeAllowGroup(data, sectionId));
+    updateProfile();
   };
+
+  console.log(id);
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -422,7 +427,25 @@ export const Access = () => {
               />
             </RoundedButton>
             {/* TODO */}
-            <RoundedButton bgShadow onClick={() => {}}>
+            <RoundedButton
+              bgShadow
+              onClick={async () => {
+                await handleMoveSector({
+                  data: {
+                    connect: {
+                      sectionIds: [],
+                    },
+                    disconnect: {
+                      sectionIds: [selectedSector],
+                    },
+                  },
+                  id: locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+                });
+                setProfile({ selectedSector: undefined });
+              }}
+            >
               <Icon
                 type={TypesIcon.SMALLBASKET}
                 viewBox="0 0 20.5 25.231"
@@ -438,11 +461,32 @@ export const Access = () => {
         singleItem
         title="Группа"
         show={showGroupPicker}
-        onClick={() => {
-          console.log('groups', groups); // TODO
-          const formData = new FormData();
-          formData.append('groupId', '1');
-          handleMoveSector(selectedSector, formData);
+        onClick={async () => {
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [],
+              },
+              disconnect: {
+                sectionIds: [selectedSector],
+              },
+            },
+            id: locations
+              ?.find(item => item.id === selectedLocationId)
+              ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+          });
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [selectedSector],
+              },
+              disconnect: {
+                sectionIds: [],
+              },
+            },
+            id,
+          });
+          setProfile({ selectedSector: undefined });
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
@@ -453,7 +497,14 @@ export const Access = () => {
             .slice()
             .sort(),
         }}
-        onChange={({ groups }) => setGroups(groups)}
+        onChange={({ groups }) => {
+          setId(
+            locations
+              ?.filter(item => item.id === selectedLocationId)[0]
+              ?.allowanceSectionGroups?.find(item => item.groupNumber === groups)?.id,
+          );
+          setGroups(groups);
+        }}
         value={{
           groups,
         }}
