@@ -19,7 +19,7 @@ export const SelectProfile = () => {
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
   const activeId = useSelector(authActiveIdSelector);
-  console.log('activeId', activeId);
+  console.log('profile', profile);
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);

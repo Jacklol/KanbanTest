@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { CompetitionStack } from '../new-architecture/competition';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
@@ -403,12 +404,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.objectFeedback}
-        element={
-            <ObjectFeedbackPage /> 
-        }
-      />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route
         path={routes.demand}
         element={
@@ -521,5 +517,6 @@ export const Router = () => (
     </Routes>
     <ProfileStack />
     <ObjectStack />
+    <CompetitionStack />
   </StateProvider>
 );

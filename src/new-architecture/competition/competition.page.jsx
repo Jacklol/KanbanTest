@@ -35,9 +35,10 @@ import {
   schemaObjectSelector,
 } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
+import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { Icon } from '../shared';
-import { GetDirectionsModal } from './components/get-directions-modal';
-import { ObjectOffersModal } from './components/object-offers-modal';
+/* import { GetDirectionsModal } from './components/get-directions-modal';
+import { ObjectOffersModal } from './components/object-offers-modal'; */
 
 export const CompetitionPage = () => {
   const navigate = useNavigate();
@@ -614,7 +615,7 @@ export const CompetitionPage = () => {
         title="Проложить маршрут"
         directions={directions}
       />
-      <ObjectOffersModal
+      {/* <ObjectOffersModal
         show={offersOpen}
         onClose={() => {
           setOffersOpen(false);
@@ -627,7 +628,7 @@ export const CompetitionPage = () => {
         activeTarifIndex={1}
         setShowSearch={setShowSearch}
         event={event}
-      />
+      /> */}
     </main>
   );
 };
