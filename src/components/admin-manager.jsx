@@ -59,7 +59,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         />
         <div>
           <p
-            className="... overflow-hidden text-ellipsis font-normal"
+            className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
             style={{
               fontSize: px(20),
               lineHeight: px(26),

@@ -104,7 +104,7 @@ export const AccountControl = () => {
         />
         <div>
           <p
-            className="font-normal ... overflow-hidden text-ellipsis"
+            className="font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
