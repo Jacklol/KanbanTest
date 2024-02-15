@@ -91,6 +91,7 @@ import { ReactComponent as house } from './icons/house.svg';
 import { ReactComponent as houseAvatar } from './icons/house_avatar.svg';
 import { ReactComponent as Human } from './icons/human.svg';
 import { ReactComponent as info } from './icons/info.svg';
+import { ReactComponent as infoCursive } from './icons/info-cursive.svg';
 import { ReactComponent as jcb } from './icons/jcb.svg';
 import { ReactComponent as kazakhstan } from './icons/kazakhstan-flag.svg';
 import { ReactComponent as key } from './icons/key.svg';
@@ -356,6 +357,7 @@ const sprite = {
   [TypesIcon.PLUSBIG]: plusBig,
   [TypesIcon.ERASER]: eraser,
   [TypesIcon.CARDBACK]: cardBack,
+  [TypesIcon.INFOCURSIVE]: infoCursive,
 };
 
 export const Icon = props => {
