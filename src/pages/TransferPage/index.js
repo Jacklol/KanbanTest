@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileEvent } from '../../actions/event';
-import { getProfileById } from '../../actions/profile';
+import { getProfile, getProfileById } from '../../actions/profile';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
@@ -90,8 +90,16 @@ export const TransferPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getProfileEvent({ id: profile?.id }));
-  }, []);
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
+    if (profile?.id) {
+      dispatch(getProfileEvent({ id: profile?.id }));
+    }
+  }, [profile?.id]);
 
   return (
     <Main
@@ -352,7 +360,7 @@ export const TransferPage = () => {
                     />
                     <div>
                       <p
-                        className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
+                        className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
