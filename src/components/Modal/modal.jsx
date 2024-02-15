@@ -73,23 +73,26 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
         style={{
           width: px(290),
           height: px(184),
+          paddingTop:px(17)
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {data?.title && (
           <p
-            className='text-center font-[400] self-center'
+            className='text-center font-[400] self-center break-words overflow-auto'
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
+              width: px(290),
+              height: '100%',
+              padding: `${px(0)} ${px(30)} ${px(17)} ${px(30)}`,
             }}
           >
             {data?.title}
           </p>
         )}
 
-        <div className='flex flex-row'>
+        <div className='flex flex-row '>
           {data?.buttonLeftText && (
             <Button
               bgColor={'#fff'}

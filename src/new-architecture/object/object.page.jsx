@@ -11,6 +11,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Map, YMaps } from 'react-yandex-maps';
 
 import { getEvent } from '../../actions/event';
+import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
@@ -20,7 +21,12 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
-import { feedbackRatingSelector, feedbackSelector,feedbackSelectorNoAuth,feedbackRatingSelectorNoAuth } from '../../selectors/event-review';
+import {
+  feedbackRatingSelector,
+  feedbackRatingSelectorNoAuth,
+  feedbackSelector,
+  feedbackSelectorNoAuth,
+} from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
 import {
   galleryObjectSelector,
@@ -32,7 +38,6 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
-import {getObjectFeedbackNoAuth} from '../../actions/event-review';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -51,10 +56,12 @@ export const ObjectPage = () => {
   const event = useSelector(eventSelector);
   const images = useSelector(imagesObjectSelector);
   const feedback = useSelector(feedbackSelector);
-  const feedbackNoAuth = useSelector(feedbackSelectorNoAuth)
+  const feedbackNoAuth = useSelector(feedbackSelectorNoAuth);
 
-  const rating = auth?useSelector(feedbackRatingSelector) : useSelector(feedbackRatingSelectorNoAuth);
-  
+  const rating = auth
+    ? useSelector(feedbackRatingSelector)
+    : useSelector(feedbackRatingSelectorNoAuth);
+
   const gallery = useSelector(galleryObjectSelector);
   const schemas = useSelector(schemaObjectSelector);
   const news = useSelector(newsObjectSelector);
@@ -62,8 +69,6 @@ export const ObjectPage = () => {
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
-
-  
 
   const handleFavourites = () => {
     if (auth) {
@@ -91,14 +96,12 @@ export const ObjectPage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
-    if(auth){
+    if (auth) {
       dispatch(getObjectFeedback({ id }));
-    }else{
-      dispatch(getObjectFeedbackNoAuth({ id }))}
-    
+    } else {
+      dispatch(getObjectFeedbackNoAuth({ id }));
+    }
   }, []);
-
-
 
   useEffect(() => {
     dispatch(getEvent({ id }));
@@ -159,15 +162,22 @@ export const ObjectPage = () => {
               )}
             </div>
           </div>
-          <p
+          <div
+            className="w-full "
             style={{
-              fontSize: px(20),
-              lineHeight: px(26),
+              padding: `${0} ${px(15)}`,
             }}
-            className="text-center font-normal"
           >
-            {event?.name || ''}
-          </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className="text-center font-normal ... overflow-hidden text-ellipsis"
+            >
+              {event?.name || ''}
+            </p>
+          </div>
           {event?.EventContact?.country && event?.address && (
             <p
               style={{
@@ -191,7 +201,7 @@ export const ObjectPage = () => {
               lineHeight: px(26),
               gap: px(11),
             }}
-            onClick={() => navigate('/object-feedback',{state:event?.id})}
+            onClick={() => navigate('/object-feedback', { state: event?.id })}
             aria-hidden
           >
             <div className="flex flex-row" style={{ gap: px(4.7) }}>
@@ -209,7 +219,7 @@ export const ObjectPage = () => {
                 />
               ))}
             </div>
-            <p>{auth?feedback?.length : feedbackNoAuth?.length}</p>
+            <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
             <p>Отзывов</p>
           </div>
           <div
