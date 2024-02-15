@@ -46,7 +46,7 @@ export const StyledInput = ({
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
-
+  
   return (
     <div
       className={`${options && `relative`} flex-column flex min-w-full justify-center ${

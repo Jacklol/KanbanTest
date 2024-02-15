@@ -221,7 +221,7 @@ export const FinanceMainPage = () => {
               }`}
             >
               <RoundedButton onClick={handleNavigateInfo} bgShadow>
-                <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
+                <Icon type={TypesIcon.INFOCURSIVE} viewBox="0 0 17 25" width={px(17)} height={px(25)} />
               </RoundedButton>
               {(!Object?.values(finaceInfo)?.every(value => value === '') ||
                 !!selectedFiles?.length) && (
