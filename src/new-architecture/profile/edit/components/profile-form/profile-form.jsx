@@ -80,10 +80,10 @@ export const ProfileForm = ({ profile }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(85),
+          paddingTop: px(89),
         }}
       >
-        <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18),paddingTop:px(5) }}>
+        <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
           <p
             style={{
               fontSize: px(32),
@@ -400,6 +400,20 @@ export const ProfileForm = ({ profile }) => {
           </div>
 
           <div
+            style={{
+              paddingTop: px(29),
+              paddingBottom: px(10),
+            }}
+          >
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Регистрационная карта
+            </p>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+              Гарантия для сложных бронирований
+            </p>
+          </div>
+
+          <div
             className="flex min-w-full items-center"
             style={{
               gap: px(17),
@@ -647,7 +661,7 @@ export const ProfileForm = ({ profile }) => {
           <SettingProfileTitles
             gap={px(16.4)}
             bottom={px(26)}
-            top={px(15)}
+            top={px(12)}
             iconType={TypesIcon.MAIL}
             iconViewBox="0 0 31.611 22.227"
             iconWidth={px(31.61)}
