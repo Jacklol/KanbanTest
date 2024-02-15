@@ -155,10 +155,11 @@ export const TransferPage = () => {
           }}
         >
           <p
-            className="... w-full overflow-hidden text-ellipsis font-normal"
+            className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              paddingRight: px(4),
             }}
           >
             {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption || 'Выбрать кабинет'}
@@ -187,7 +188,7 @@ export const TransferPage = () => {
                       fontSize: px(20),
                       lineHeight: px(26),
                     }}
-                    className="... w-full overflow-hidden text-ellipsis font-normal"
+                    className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   >
                     {item?.name}
                   </p>
@@ -351,7 +352,7 @@ export const TransferPage = () => {
                     />
                     <div>
                       <p
-                        className="... overflow-hidden text-ellipsis font-normal "
+                        className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),

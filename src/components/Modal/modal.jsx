@@ -84,7 +84,7 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
               fontSize: px(20),
               lineHeight: px(26),
               width: px(290),
-              height: '100%',
+                maxHeight: '100%',
               padding: `${px(0)} ${px(30)} ${px(17)} ${px(30)}`,
             }}
           >
