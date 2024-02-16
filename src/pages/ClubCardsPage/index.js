@@ -30,7 +30,7 @@ export const ClubCardsPage = () => {
   const [activeCardId, setActiveCardId] = useState();
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [event, setEvent] = useState([]);
-
+  console.log('1');
   useEffect(() => {
     const fetchEvent = async () => {
       try {
