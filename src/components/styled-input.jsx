@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { px } from '../constants/Px';
-import InputMask from 'react-input-mask';
-import { regexEmail, timeDate } from '../constants/Component';
-import InputWithDataPicker from './input-with-dataPicker';
 import { type } from '@testing-library/user-event/dist/type';
+import React, { useState } from 'react';
+import InputMask from 'react-input-mask';
+
+import { regexEmail, timeDate } from '../constants/Component';
+import { px } from '../constants/Px';
+import InputWithDataPicker from './input-with-dataPicker';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -41,12 +42,13 @@ export const StyledInput = ({
   const [isValidEmail, setIsValidEmail] = useState(true);
   return (
     <div
-      className={` flex-column flex min-w-full ${
-        !isValidEmail
-          ? 'border-[2px] border-solid border-[red]'
-          : `border-solid  border-black border-opacity-30 ${
+      aria-hidden
+      className={`${!title && 'items-start justify-center'} flex-column flex min-w-full ${
+        isValidEmail
+          ? `border-solid  border-black border-opacity-30 ${
               isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
             }`
+          : 'border-[2px] border-solid border-[red]'
       }
        `}
       style={{
@@ -58,7 +60,7 @@ export const StyledInput = ({
       }}
       onClick={navigate}
     >
-      {!isSettingsProfilePage && !withDatePicker ? (
+      {!isSettingsProfilePage && !withDatePicker && title ? (
         <p
           className={`font-normal text-[black]  ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
@@ -102,9 +104,9 @@ export const StyledInput = ({
         <InputMask
           mask={
             country
-              ? country !== 'Беларусь'
-                ? '+7 (999) 999-99-99'
-                : '+375 (99) 999-99-99'
+              ? country === 'Беларусь'
+                ? '+375 (99) 999-99-99'
+                : '+7 (999) 999-99-99'
               : value[1] === '7'
                 ? '+7 (999) 999-99-99'
                 : '+375 (99) 999-99-99'
@@ -117,7 +119,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          disabled={navigate || disabled ? true : false}
+          disabled={!!(navigate || disabled)}
           placeholder={placeholder}
           onChange={e => onChange(e, title)}
           value={value}
@@ -138,7 +140,7 @@ export const StyledInput = ({
           className={`min-w-full font-normal outline-none  focus:outline-none `}
           onFocus={onFocus}
           onBlur={onBlur}
-          disabled={navigate || disabled ? true : false}
+          disabled={!!(navigate || disabled)}
         >
           <option value="Выбор из списка" selected>
             Выбор из списка
@@ -152,7 +154,7 @@ export const StyledInput = ({
       ) : numberType ? (
         <input
           maxLength={maxLength}
-          value={value?.replace(/[^0-9]/g, '')}
+          value={value?.replace(/\D/g, '')}
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
@@ -183,7 +185,7 @@ export const StyledInput = ({
           placeholder={placeholder}
           onFocus={onFocus}
           onBlur={onBlur}
-          disabled={navigate || disabled ? true : false}
+          disabled={!!(navigate || disabled)}
         />
       ) : (
         <input
@@ -219,7 +221,7 @@ export const StyledInput = ({
           placeholder={placeholder}
           onFocus={onFocus}
           onBlur={onBlur}
-          disabled={navigate || disabled ? true : false}
+          disabled={!!(navigate || disabled)}
         />
       )}
     </div>

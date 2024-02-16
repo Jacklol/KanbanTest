@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { addLegalInformation } from '../../actions/mail/thunks';
 import { Button, CustomAlert, DatePicker, HeaderColorBack, RoundedButton } from '../../components';
-import { FileUpload } from '../../components/ file-upload';
+import { FileUpload } from '../../components/file-upload';
 import { Icon } from '../../components/Icon';
 import { SettingProfileInfo } from '../../components/setting-profile-info';
 import {
@@ -194,7 +194,13 @@ export const FinanceMainPage = () => {
               values={finaceInfo}
               onClick={openPicker}
             />
-            <FileUpload selectedFiles={selectedFiles} setSelectedFiles={setSelectedFiles} />
+            <FileUpload
+              title="Карточка клиента"
+              uploadButton="Прикрепить файл"
+              bordered
+              selectedFiles={selectedFiles}
+              setSelectedFiles={setSelectedFiles}
+            />
             <Button
               onClick={handleFileUpload}
               borderRadius={0}

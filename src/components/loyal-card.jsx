@@ -8,8 +8,8 @@ export const LoyalCard = ({
   bgColor,
   color,
   data: {
+    openUntill,
     bgImg,
-    cardNumber,
     ownerName,
     cardType,
     percent,
@@ -25,9 +25,7 @@ export const LoyalCard = ({
       padding: `${0} ${px(10)} ${px(5)} ${px(10)}`,
       color,
       background: bgColor,
-      backgroundImage: bgImg
-        ? `url(${process.env.REACT_APP_STATIC_URL}${bgImg})`
-        : `url(${bannerPlaceholder})`,
+      backgroundImage: bgImg && `url(${process.env.REACT_APP_STATIC_URL}${bgImg})`,
     }}
   >
     {showLogo && (
@@ -41,11 +39,13 @@ export const LoyalCard = ({
             overflow: 'hidden',
           }}
         >
-          <img
-            className="h-full w-full object-cover"
-            src={logoSrc ? `${process.env.REACT_APP_STATIC_URL}${logoSrc}` : avatarPlaceholder}
-            alt="avatarImage"
-          />
+          {logoSrc && (
+            <img
+              className="h-full w-full object-cover"
+              src={`${process.env.REACT_APP_STATIC_URL}${logoSrc}`}
+              alt="avatarImage"
+            />
+          )}
         </div>
       </div>
     )}
@@ -65,6 +65,7 @@ export const LoyalCard = ({
           style={{
             fontSize: px(8),
             lineHeight: px(10),
+            color: bgImg ? '#fff' : '#000',
           }}
         >
           {ownerName}
@@ -74,9 +75,10 @@ export const LoyalCard = ({
           style={{
             fontSize: px(8),
             lineHeight: px(10),
+            color: bgImg ? '#fff' : '#000',
           }}
         >
-          {cardNumber}
+          {openUntill}
         </p>
       </div>
       <p
@@ -84,6 +86,7 @@ export const LoyalCard = ({
         style={{
           fontSize: px(8),
           lineHeight: px(10),
+          color: bgImg ? '#fff' : '#000',
         }}
       >
         {cardType}

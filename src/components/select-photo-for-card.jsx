@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
-import { Icon, ImageLoaderModal } from '../new-architecture/shared';
+import { CircleButton, Icon, ImageLoaderModal } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
 import { RoundedButton } from './rounded-button';
@@ -44,15 +44,29 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
               Без логотипа
             </p>
           </div>
-          <Checkbox
-            margin
-            checked={selectedOption === 'logo'}
-            value="logo"
-            onChange={e => handleOptionChange(e)}
-            style={{
-              margin: '0px',
-            }}
-          />
+          <div className="flex flex-1 items-center  justify-between">
+            <Checkbox
+              margin
+              checked={selectedOption === 'logo'}
+              value="logo"
+              onChange={e => handleOptionChange(e)}
+              style={{
+                margin: '0px',
+              }}
+            />
+            {selectedOption === 'logo' && (
+              <CircleButton
+                onClick={() => setShowCardLoaderModal(true)}
+                icon={{
+                  type: TypesIcon.GALLERY,
+                  viewBox: '0 0 26.827 23.512',
+                  width: px(26.827),
+                  height: px(23.512),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+          </div>
         </div>
       </div>
       <div className="flex  flex-col ">
@@ -94,15 +108,18 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
                 margin: '0px',
               }}
             />
-            <RoundedButton onClick={() => setShowCardLoaderModal(true)} bgShadow>
-              <Icon
-                fill="#0A84FE"
-                type={TypesIcon.GALLERY}
-                viewBox="0 0 26.827 23.512"
-                width={px(26.827)}
-                height={px(23.512)}
+            {selectedOption === 'noLogo' && (
+              <CircleButton
+                onClick={() => setShowCardLoaderModal(true)}
+                icon={{
+                  type: TypesIcon.GALLERY,
+                  viewBox: '0 0 26.827 23.512',
+                  width: px(26.827),
+                  height: px(23.512),
+                }}
+                className="text-[#0A84FE]"
               />
-            </RoundedButton>
+            )}
             <ImageLoaderModal
               show={showCardLoaderModal}
               onClose={() => setShowCardLoaderModal(false)}

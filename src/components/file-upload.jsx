@@ -5,7 +5,13 @@ import { TypesIcon } from '../types/TypesIcon';
 import { CustomAlert } from './custom-alert';
 import { Icon } from './Icon';
 
-export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
+export const FileUpload = ({
+  title,
+  uploadButton,
+  uploadButtonStyle,
+  selectedFiles,
+  setSelectedFiles,
+}) => {
   const inputRef = useRef(null);
 
   const [showAlert, setShowAlert] = useState(false);
@@ -41,29 +47,40 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
     <div>
       <div
         style={{
-          height: px(60),
+          height: title ? px(60) : 'auto',
           paddingLeft: px(18),
+          paddingRight: px(18),
+          paddingTop: title ? px(4) : px(20),
+          paddingBottom: title ? px(4) : px(10),
+          borderBottom: title ? '' : '1px solid #707070',
         }}
-        className="flex   border-[1px] border-solid border-black border-opacity-30"
+        className={`flex ${title && 'border-[1px] border-solid border-black border-opacity-30'}`}
       >
-        <label htmlFor="upload-photo">
+        <label
+          className={`${title ? '' : 'flex items-center justify-center'} w-full`}
+          htmlFor="upload-photo"
+        >
+          {title && (
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className="font-normal opacity-50"
+            >
+              {title}
+            </p>
+          )}
           <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
-            className="font-normal opacity-50"
-          >
-            Карточка клиента
-          </p>
-          <p
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
+            style={
+              uploadButtonStyle || {
+                fontSize: px(20),
+                lineHeight: px(26),
+              }
+            }
             className="font-normal text-[#0A84FE]"
           >
-            Прикрепить файл
+            {uploadButton}
           </p>
           <input
             className="leading-0 m-0 h-0 w-0  p-0 opacity-0 "
@@ -112,9 +129,9 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
                   lineHeight: px(26),
                   width: px(131),
                 }}
-                className="font-normal text-[#0A84FE]"
+                className="... truncate font-normal text-[#0A84FE]"
               >
-                {file.name.slice(0, 13)}
+                {file.name}
               </p>
             </div>
             <div className="flex flex-1 items-center  justify-between">
@@ -146,7 +163,7 @@ export const FileUpload = ({ selectedFiles, setSelectedFiles }) => {
       {showMaxLinitAlert && (
         <CustomAlert
           onClickButtonSubmit={() => setShowMaxLinitAlert(false)}
-          title="Максимальное колличество  фaйлов  3"
+          title="Максимальное количество фaйлов 3"
           single
           buttonRightText="Ок"
         />

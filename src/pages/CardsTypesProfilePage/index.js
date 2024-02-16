@@ -1,26 +1,29 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { cardHolderMailSend, getCardHolderCards } from '../../api/card-holder';
+import { getCardHolderCards } from '../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../api/card-holder/delete-card-holder';
+import { getProfile } from '../../api/profile';
 import {
   Button,
   CardInformation,
-  CardTypeViewModal,
-  CustomAlert,
+  ClubCardViewModal,
   FooterSlider,
   HeaderColorBack,
+  SearchCardModal,
 } from '../../components';
-import { FooterDropdown } from '../../components/footer-dropdown';
 import { LoyalCard } from '../../components/loyal-card';
 import { TruncatedText } from '../../components/trancated-text';
-import { titles } from '../../constants/Component/cards-types';
+import { formattedExpirationDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
 import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
 import { CircleButton } from '../../new-architecture/shared';
+import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesProfilePage = () => {
@@ -30,7 +33,16 @@ export const CardsTypesProfilePage = () => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [cards, setCards] = useState([]);
   const [showSortModal, setShowSortModal] = useState(false);
+  const [showSearchModal, setShowSearchModal] = useState(false);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const dispatch = useDispatch();
+  const profile = useSelector(profileSelector);
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+  console.log(profile);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -57,7 +69,10 @@ export const CardsTypesProfilePage = () => {
     if (sortOption.id === 6) {
       return cards?.slice().sort(sortOption.cb);
     }
-    return cards?.filter(card => card.deletedAt === null).sort(sortOption.cb);
+    return cards
+      ?.slice()
+      .filter(card => card.deletedAt === null)
+      .sort(sortOption.cb);
   }, [cards, sortOption]);
 
   const onRealIndexChange = element => {
@@ -73,23 +88,32 @@ export const CardsTypesProfilePage = () => {
   };
   const slider = useMemo(
     () =>
-      sortedCards?.map(card => ({
-        data: {
-          bgImg: card?.card?.image?.url,
-          cardNumber: card?.id,
-          ownerName: card?.profile?.name,
-          cardType: card?.card?.cardType,
-          cardDiscount: card?.card?.cardDiscount,
-          displayLogo: card?.card?.displayLogo,
-          logoSrc: card?.card?.event?.image,
-        },
-      })),
+      sortedCards?.map(card => {
+        const formattedDate = card?.openUntill
+          ? new Date(card.openUntill).toLocaleDateString('en-US', {
+              year: '2-digit',
+              month: '2-digit',
+            })
+          : '';
+        console.log('card', card);
+        return {
+          data: {
+            bgImg: card?.card?.image?.url,
+            ownerName: card?.profile?.name,
+            cardType: card?.card?.name,
+            cardDiscount: card?.card?.cardDiscount,
+            displayLogo: card?.card?.displayLogo,
+            logoSrc: card?.card?.event?.image,
+            openUntill: formattedDate,
+          },
+        };
+      }),
     [sortedCards],
   );
   console.log('sortedCards:>', sortedCards);
   return (
     <div className="global-container">
-      <HeaderColorBack onClick={() => navigate(-1)} />
+      <HeaderColorBack onClick={() => navigate('/user-profile')} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p
@@ -125,11 +149,12 @@ export const CardsTypesProfilePage = () => {
                 }}
               >
                 <FooterSlider
-                  slidesPerView={1}
+                  slidesPerView={2}
                   gap={20}
-                  sortedCards
+                  cards
                   pagination
                   onRealIndexChange={onRealIndexChange}
+                  centeredSlides
                 >
                   {slider?.map(item => (
                     <SwiperSlide key={item?.data?.cardNumber} className="swiper-slide">
@@ -138,10 +163,10 @@ export const CardsTypesProfilePage = () => {
                           color="#fff"
                           data={{
                             bgImg: item?.data?.bgImg,
-                            cardNumber: item?.data?.cardNumber,
                             ownerName: item?.data?.ownerName,
                             cardType: item?.data?.cardType,
                             percent: item?.data?.cardDiscount,
+                            openUntill: item?.data?.openUntill,
                             logo: {
                               logoSrc: item?.data?.logoSrc,
                               showLogo: item?.data?.displayLogo,
@@ -160,168 +185,75 @@ export const CardsTypesProfilePage = () => {
                 }}
               >
                 <CardInformation
-                  key={activeIndex}
+                  key={`cardInfoBlocks-${activeIndex}`}
                   data={[
                     {
                       id: 1,
-                      title: { label: 'Имя карты', fontSize: 15 },
+                      title: { label: 'Имя карты' },
                       value: sortedCards?.[activeIndex]?.card?.name,
                     },
                     {
                       id: 2,
-                      title: { label: 'Статус карты', fontSize: 15 },
+                      title: { label: 'Статус карты' },
                       value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
                     },
                     {
                       id: 3,
-                      title: { label: 'Срок действия', fontSize: 15 },
-                      value: `${sortedCards?.[activeIndex]?.card?.activeDate || 'Не указано'}`,
+                      title: { label: 'Срок действия' },
+                      value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
                     },
                     {
                       id: 4,
-                      title: { label: 'Условия получения', fontSize: 15 },
+                      title: { label: 'Условия получения' },
                       value: sortedCards?.[activeIndex]?.card?.receiptConditions,
                     },
                   ]}
                   cardHolder
                 />
-                {['generalInformation', 'applicationScope', 'agreement', 'useTerms'].map(item => (
-                  <FooterDropdown
-                    handleComponentClick={() => handleComponentClick(item)}
-                    key={item}
-                    paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                    labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                    labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                    footerIcon
-                    label={titles?.[item]}
-                    color="#000"
-                    optionsColorBlack
-                    fill="black"
-                    isBorderOpacity
-                  >
-                    <div
-                      className="font-normal"
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      {sortedCards?.[activeIndex]?.card?.[item]}
-                    </div>
-                  </FooterDropdown>
-                ))}
-                <FooterDropdown
-                  handleComponentClick={() => handleComponentClick()}
-                  key="info"
-                  paddingTop={openDropdownIds.includes('info') ? 24 : 22}
-                  labelFontSize={openDropdownIds.includes('info') ? 20 : 15}
-                  labelLineHeight={openDropdownIds.includes('info') ? 26 : 20}
-                  footerIcon
-                  label="Обслуживание клиентов"
-                  color="#000"
-                  optionsColorBlack
-                  fill="black"
-                  isBorderOpacity
-                >
-                  <div>
-                    <div className="flex flex-col items-start justify-start">
-                      {sortedCards.map(item => (
-                        <React.Fragment key={item?.id}>
-                          {item.card?.event?.EventContact?.mainPhone && (
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                              }}
-                              className="font-normal text-[#0A84FE]"
-                            >
-                              {item?.card?.event?.EventContact?.mainPhone}
-                            </p>
-                          )}
-                          {item.card?.event?.EventContact?.secondaryPhone && (
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                              }}
-                              className="font-normal text-[#0A84FE]"
-                            >
-                              {item?.card?.event?.EventContact?.secondaryPhone}
-                            </p>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                    <p
-                      style={{
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                      className="font-normal"
-                    >
-                      {sortedCards.map(item => (
-                        <React.Fragment key={item?.id}>
-                          {item.card?.event?.EventContact?.mainPhone && (
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                              }}
-                              className="font-normal text-[#0A84FE]"
-                            >
-                              {item?.card?.event?.EventContact?.mainPhone}
-                            </p>
-                          )}
-                          {item.card?.event?.EventContact?.secondaryPhone && (
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                              }}
-                              className="font-normal text-[#0A84FE]"
-                            >
-                              {item?.card?.event?.EventContact?.secondaryPhone}
-                            </p>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </p>
-                    {sortedCards.map(
-                      item =>
-                        item.card?.event?.EventContact?.mail && (
-                          <div key={item?.id} className="flex items-center">
-                            <p
-                              style={{
-                                fontSize: px(15),
-                                lineHeight: px(20),
-                                paddingRight: px(10),
-                              }}
-                              className="font-normal"
-                            >
-                              Email:
-                            </p>
-                            <p
-                              style={{
-                                fontSize: px(20),
-                                lineHeight: px(26),
-                              }}
-                              className="font-normal text-[#0A84FE]"
-                            >
-                              <p
-                                style={{
-                                  fontSize: px(20),
-                                  lineHeight: px(26),
-                                }}
-                                className="font-normal text-[#0A84FE]"
-                              >
-                                {item?.card?.event?.EventContact?.mail}
-                              </p>
-                            </p>
-                          </div>
-                        ),
-                    )}
-                  </div>
-                </FooterDropdown>
+                <CardInformation
+                  key={`cardInfoDropDowns-${activeIndex}`}
+                  handleComponentClick={handleComponentClick}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Общая информация' },
+                      text: sortedCards?.[activeIndex]?.card?.generalInformation,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Где применяется' },
+                      text: sortedCards?.[activeIndex]?.card?.applicationScope,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Соглашение' },
+                      text: sortedCards?.[activeIndex]?.card?.agreement,
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Регламент использования' },
+                      text: sortedCards?.[activeIndex]?.card?.useTerms,
+                    },
+                    {
+                      id: 5,
+                      title: { label: 'Обслуживание клиентов' },
+                      text: [
+                        {
+                          label: 'Email:',
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
+                        },
+                        {
+                          value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
+                        },
+                        {
+                          value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
+                        },
+                      ],
+                    },
+                  ]}
+                  dropDown
+                  cardHolder
+                />
                 {sortOption?.id !== 6 && (
                   <Button
                     onClick={() => onClickButtonDelete(sortedCards[activeIndex]?.id)}
@@ -337,14 +269,15 @@ export const CardsTypesProfilePage = () => {
                   </Button>
                 )}
               </div>
-              {/* <SearchCard
+              <SearchCardModal
                 title="Клубные карты"
-                isOpen={show}
-                onClose={onClose}
+                isOpen={showSearchModal}
+                onClose={() => {
+                  setShowSearchModal(false);
+                }}
                 buttonTitle="Найти"
-                onChangeValues={onChangeValues}
-                values={searchValue}
-              /> */}
+                profileId={profile?.id}
+              />
             </>
           ) : (
             <div
@@ -375,14 +308,13 @@ export const CardsTypesProfilePage = () => {
             }}
           />
           {showCardTypeView && (
-            <CardTypeViewModal
+            <ClubCardViewModal
               showCardTypeView={showCardTypeView}
               setShowCardTypeView={setShowCardTypeView}
-              data={sortedCards}
-              activeIndex={activeIndex}
-              onClickButtonDelete={onClickButtonDelete}
+              data={sortedCards[activeIndex]}
               handleComponentClick={handleComponentClick}
               openDropdownIds={openDropdownIds}
+              setCards={setCards}
             />
           )}
           <div className="bottom_overlay-buttons">
@@ -392,7 +324,7 @@ export const CardsTypesProfilePage = () => {
               }}
               className="flex"
             >
-              {sortedCards.length > 1 && (
+              {sortedCards?.length > 1 && (
                 <CircleButton
                   onClick={() => setShowSortModal(true)}
                   icon={{
@@ -406,6 +338,9 @@ export const CardsTypesProfilePage = () => {
               )}
               {sortedCards.length > 0 && (
                 <CircleButton
+                  onClick={() => {
+                    setShowSearchModal(true);
+                  }}
                   icon={{
                     type: TypesIcon.SEARCH,
                     viewBox: '0 0 22 22',

@@ -139,7 +139,6 @@ export const ObjectPage = () => {
             setShowAdd={setShowAdd}
           />
         )}
-
         <main>
           <div className="relative mb-[65px]">
             <div>
@@ -261,7 +260,6 @@ export const ObjectPage = () => {
               </RoundedButton>
             </div>
           </div>
-
           <Tabs
             tabsArray={[
               {
@@ -594,7 +592,6 @@ export const ObjectPage = () => {
             ]}
           />
         </main>
-
         {/* <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}

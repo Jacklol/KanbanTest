@@ -77,11 +77,13 @@ export const NotificationsPage = () => {
     if (id === 1) {
       eventId === 0
         ? setData(notification)
-        : setData(events?.(ev => ev?.eventName === eventId)[0].notifications);
+        : setData(events?.filter(ev => ev?.eventName === eventId)[0].notifications);
     } else {
       setData(offers);
     }
   }, [eventId, events, id, notification, offers]);
+
+  console.log(eventId);
 
   return (
     <div className="global-container">

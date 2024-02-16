@@ -21,6 +21,7 @@ export const card = createReducer({}, builder => {
         name: item?.name,
         imageUrl: item?.image?.url,
         showLogo: item?.displayLogo,
+        openUntill: item?.openUntill,
       })),
   }));
 });

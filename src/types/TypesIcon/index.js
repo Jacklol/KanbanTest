@@ -175,6 +175,9 @@ export const TypesIcon = {
   MOVETOANOTHERGROUP: 'MOVETOANOTHERGROUP',
   BIGSORT: 'BIGSORT',
   SORT: 'SORT',
+  HAND: 'HAND',
+  DROPDOWNTRIANGLE: 'DROPDOWNTRIANGLE',
+  RUB: 'RUB',
 };
 
 export default TypesIcon;

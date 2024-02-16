@@ -234,13 +234,12 @@ export function addYearsToDate(years) {
     }
     case 'Точная дата': {
       return 'Точная дата';
-      break;
     }
     case 'Бессрочно': {
       return '00/00';
     }
     default: {
-      return 'Некорректный параметр!';
+      return 'Точная дата';
     }
   }
 
@@ -250,7 +249,7 @@ export function addYearsToDate(years) {
     .slice(-2)}`;
 }
 
-export function stadartDate(dateString) {
+export function standartDate(dateString) {
   const shortMonths = [
     'ЯНВ',
     'ФЕВ',
@@ -277,3 +276,13 @@ export function stadartDate(dateString) {
     .toString()
     .padStart(2, '0')} ${day} ${month} ${year}`;
 }
+
+export const formattedExpirationDate = openUntillDate => {
+  if (openUntillDate) {
+    return new Date(openUntillDate).toLocaleDateString('en-US', {
+      year: '2-digit',
+      month: '2-digit',
+    });
+  }
+  return '00/00';
+};

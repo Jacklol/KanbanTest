@@ -47,9 +47,7 @@ export const sortOptionsCards = [
   {
     id: 2,
     title: 'По дате окончания',
-    cb: (a, b) =>
-      (a.openUntill ? new Date(a.openUntill).getTime() : 0) -
-      (b.openUntill ? new Date(b.openUntill).getTime() : 0),
+    cb: (a, b) => new Date(a.openUntill).getTime() - new Date(b.openUntill).getTime(),
   },
   {
     id: 3,
@@ -64,22 +62,16 @@ export const sortOptionsCards = [
   {
     id: 5,
     title: 'Заблокированные',
-    cb: (a, b) =>
-      (a.blockedUntill ? new Date(a.blockedUntill).getTime() : 0) -
-      (b.blockedUntill ? new Date(b.blockedUntill).getTime() : 0),
+    cb: (a, b) => new Date(a.blockedUntill).getTime() - new Date(b.blockedUntill).getTime(),
   },
   {
     id: 6,
     title: 'Удаленные',
-    cb: (a, b) =>
-      (a.deletedAt ? new Date(a.deletedAt).getTime() : 0) -
-      (b.deletedAt ? new Date(b.deletedAt).getTime() : 0),
+    cb: (a, b) => new Date(a.deletedAt).getTime() - new Date(b.deletedAt).getTime(),
   },
   {
     id: 7,
     title: 'Утратившие действия',
-    cb: (a, b) =>
-      (a.openUntill ? new Date(a.openUntill).getTime() : 0) -
-      (b.openUntill ? new Date(b.openUntill).getTime() : 0),
+    cb: (a, b) => new Date(a.openUntill).getTime() - new Date(b.openUntill).getTime(),
   },
 ];

@@ -40,7 +40,11 @@ export const ObjectDescriptionTextarea = ({ objectStyles, value, setValue, objec
           className={`w-full outline-none focus:outline-none ${
             objectStyles?.textareaLight ? 'font-light' : 'font-normal'
           }  resize-none placeholder:text-[rgb(0,0,0,0.5)]`}
-          style={{ height: px(objectStyles?.textareaHeight), fontSize: px(20), lineHeight: px(26) }}
+          style={{
+            height: px(objectStyles?.textareaHeight),
+            fontSize: px(objectStyles?.textareaFontSize) || px(20),
+            lineHeight: px(objectStyles?.textareaLineHeight) || px(26),
+          }}
         />
       </div>
     </div>

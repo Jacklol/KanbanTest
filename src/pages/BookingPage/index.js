@@ -22,7 +22,7 @@ export const BookingPage = () => {
           </p>
           <div className="mb-[20px] flex items-center" style={{ gap: px(10), paddingLeft: px(11) }}>
             <button
-              className="flex items-center rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] "
+              className="flex items-center overflow-hidden rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE] "
               style={{ height: px(50), fontSize: px(20) }}
               onClick={() => navigate('/registration')}
             >

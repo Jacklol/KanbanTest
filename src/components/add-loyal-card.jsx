@@ -10,6 +10,7 @@ import { px } from '../constants/Px';
 export const AddLoyalCard = ({
   cardDiscount,
   bgImage,
+  cardImage,
   name,
   validity,
   cardId,
@@ -40,11 +41,13 @@ export const AddLoyalCard = ({
               overflow: 'hidden',
             }}
           >
-            <img
-              className="h-full w-full object-cover"
-              src={imageSrc ? `${process.env.REACT_APP_STATIC_URL}${imageSrc}` : avatarPlaceholder}
-              alt="avatarImage"
-            />
+            {imageSrc && (
+              <img
+                className="h-full w-full object-cover"
+                src={`${process.env.REACT_APP_STATIC_URL}${imageSrc}`}
+                alt="avatarImage"
+              />
+            )}
           </div>
         </div>
       )}
@@ -54,7 +57,13 @@ export const AddLoyalCard = ({
       >
         <img
           className="h-full w-full"
-          src={bgImage ? `${process.env.REACT_APP_STATIC_URL}${bgImage}` : bannerPlaceholder}
+          src={
+            cardImage
+              ? `${cardImage}`
+              : bgImage
+                ? `${process.env.REACT_APP_STATIC_URL}${bgImage}`
+                : bannerPlaceholder
+          }
           alt="cardImage"
         />
       </div>
@@ -133,7 +142,7 @@ export const AddLoyalCard = ({
           marginTop: px(11),
         }}
       >
-        <img src={qrCode} alt="qr-code" />
+        <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
         {cardId ? addLeadingZeros(cardId?.toString()) : '000000000000'}

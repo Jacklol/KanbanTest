@@ -6,20 +6,15 @@ import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import landRover from '../../assets/images/land-rover-card.png';
 import {
   Button,
   CardInformation,
   FooterSlider,
   HeaderColorBack,
-  RoundedButton,
-  SearchCard,
+  SearchCardModal,
   TruncatedText,
 } from '../../components';
-import { FooterDropdown } from '../../components/footer-dropdown';
-import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
-import { titles } from '../../constants/Component/cards-types';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -33,37 +28,13 @@ export const CardsTypesPage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(cardsSelector);
   const slider = useSelector(cardsSliderSelector);
-  console.log(slider);
-  const [show, setShow] = useState(false);
-  const [cardId, setCardId] = useState();
+  const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
-  console.log(cards);
   const [searchValue, setSearchValue] = useState({
     cardId: '',
     profileId: '',
   });
-  console.log('searchValue?', searchValue);
-
-  const onChangeValues = value => {
-    setSearchValue(value);
-  };
-
-  const handleNavigate = path => {
-    navigate(path, { state: { cardId } });
-  };
-
-  const onRealIndexChange = element => {
-    setActiveIndex(element);
-  };
-
-  const onClose = () => {
-    setShow(false);
-  };
-
-  const onOpen = () => {
-    setShow(true);
-  };
 
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
@@ -74,8 +45,8 @@ export const CardsTypesPage = () => {
   };
 
   const onClickButtonDelete = async () => {
-    await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
-    await dispatch(getCards({ eventId: activeId }));
+    dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+    dispatch(getCards({ eventId: activeId }));
   };
 
   useEffect(() => {
@@ -101,7 +72,7 @@ export const CardsTypesPage = () => {
   }, [activeId]);
   return (
     <div className="global-container">
-      <HeaderColorBack onClick={() => handleNavigate(-1)} />
+      <HeaderColorBack onClick={() => navigate('/user-object')} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p
@@ -137,19 +108,20 @@ export const CardsTypesPage = () => {
                 }}
               >
                 <FooterSlider
-                  slidesPerView={1}
+                  slidesPerView={2}
                   gap={20}
                   cards
                   pagination
-                  onRealIndexChange={onRealIndexChange}
+                  onRealIndexChange={elem => setActiveIndex(elem)}
+                  centeredSlides
                 >
                   {slider?.map(item => (
                     <SwiperSlide key={item?.id} className="swiper-slide">
-                      <div className="flex w-full justify-center ">
+                      <div className="flex w-full justify-center" style={{ width: px(142) }}>
                         <LoyalCard
                           color="#fff"
                           data={{
-                            cardNumber: item?.cardDate,
+                            openUntill: item?.cardDate,
                             ownerName: 'Имя владельца',
                             cardType: item?.name,
                             percent: item?.percent,
@@ -174,55 +146,58 @@ export const CardsTypesPage = () => {
                 }}
               >
                 <CardInformation
-                  key={activeIndex}
+                  key={`cardInfoBlocks-${activeIndex}`}
                   data={[
                     {
                       id: 1,
-                      title: { label: 'Имя карты', fontSize: 15 },
+                      title: { label: 'Имя карты' },
                       value: cards?.[activeIndex]?.name,
                     },
                     {
                       id: 2,
-                      title: { label: 'Статус карты', fontSize: 15 },
+                      title: { label: 'Статус карты' },
                       value: `${cards?.[activeIndex]?.cardDiscount} %`,
                     },
                     {
                       id: 3,
-                      title: { label: 'Срок действия', fontSize: 15 },
+                      title: { label: 'Срок действия' },
                       value: cards?.[activeIndex]?.activeDate,
                     },
                     {
                       id: 4,
-                      title: { label: 'Условия получения', fontSize: 15 },
+                      title: { label: 'Условия получения' },
                       value: cards?.[activeIndex]?.receiptConditions,
                     },
                   ]}
                 />
-                {['generalInformation', 'applicationScope', 'agreement', 'useTerms'].map(item => (
-                  <FooterDropdown
-                    handleComponentClick={() => handleComponentClick(item)}
-                    key={item}
-                    paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                    labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                    labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                    footerIcon
-                    label={titles?.[item]}
-                    color="#000"
-                    optionsColorBlack
-                    fill="black"
-                    isBorderOpacity
-                  >
-                    <div
-                      className="font-normal"
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      {cards?.[activeIndex]?.[item]}
-                    </div>
-                  </FooterDropdown>
-                ))}
+                <CardInformation
+                  key={`cardInfoDropDowns-${activeIndex}`}
+                  handleComponentClick={handleComponentClick}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Общая информация' },
+                      text: cards?.[activeIndex]?.generalInformation,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Где применяется' },
+                      text: cards?.[activeIndex]?.applicationScope,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Соглашение' },
+                      text: cards?.[activeIndex]?.agreement,
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Регламент использования' },
+                      text: cards?.[activeIndex]?.useTerms,
+                    },
+                  ]}
+                  dropDown
+                  cardHolder
+                />
               </div>
               <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
                 <Button
@@ -238,14 +213,6 @@ export const CardsTypesPage = () => {
                   Удалить карту
                 </Button>
               </div>
-              <SearchCard
-                title="Клубные карты"
-                isOpen={show}
-                onClose={onClose}
-                buttonTitle="Найти"
-                onChangeValues={onChangeValues}
-                values={searchValue}
-              />
             </>
           ) : (
             <div
@@ -264,6 +231,12 @@ export const CardsTypesPage = () => {
               </p>
             </div>
           )}
+          <SearchCardModal
+            title="Клубные карты"
+            isOpen={showSearchCardModal}
+            onClose={() => setShowSearchCardModal(false)}
+            buttonTitle="Найти"
+          />
           <div className="bottom_overlay-buttons">
             <div
               style={{
@@ -281,38 +254,44 @@ export const CardsTypesPage = () => {
                 }}
                 className="text-[#0A84FE]"
               />
-              <CircleButton
-                onClick={onOpen}
-                icon={{
-                  type: TypesIcon.SEARCH,
-                  viewBox: '0 0 22.357 22.357',
-                  width: px(22.357),
-                  height: px(22.357),
-                }}
-                className="text-[#0A84FE]"
-              />
-              <CircleButton
-                onClick={() =>
-                  navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
-                }
-                icon={{
-                  type: TypesIcon.SURPRISE,
-                  viewBox: '0 0 23.072 22.972',
-                  width: px(23.072),
-                  height: px(22.972),
-                }}
-                className="text-[#0A84FE]"
-              />
-              <CircleButton
-                onClick={() => navigate(`/club-cards`)}
-                icon={{
-                  type: TypesIcon.LIST,
-                  viewBox: '0 0 23.113 16.403',
-                  width: px(23.113),
-                  height: px(16.403),
-                }}
-                className="text-[#0A84FE]"
-              />
+              {cards?.length > 0 && (
+                <CircleButton
+                  onClick={() => setShowSearchCardModal(true)}
+                  icon={{
+                    type: TypesIcon.SEARCH,
+                    viewBox: '0 0 22.357 22.357',
+                    width: px(22.357),
+                    height: px(22.357),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards?.length > 0 && (
+                <CircleButton
+                  onClick={() =>
+                    navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
+                  }
+                  icon={{
+                    type: TypesIcon.SURPRISE,
+                    viewBox: '0 0 23.072 22.972',
+                    width: px(23.072),
+                    height: px(22.972),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+              {cards?.length > 0 && (
+                <CircleButton
+                  onClick={() => navigate(`/club-cards`)}
+                  icon={{
+                    type: TypesIcon.LIST,
+                    viewBox: '0 0 23.113 16.403',
+                    width: px(23.113),
+                    height: px(16.403),
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
             </div>
           </div>
         </div>
