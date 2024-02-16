@@ -1,10 +1,23 @@
 import React from 'react';
 
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
+import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { px } from '../constants/Px';
 
-export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardType, percent }) => (
+export const LoyalCard = ({
+  bgColor,
+  color,
+  data: {
+    openUntill,
+    bgImg,
+    ownerName,
+    cardType,
+    percent,
+    logo: { logoSrc, showLogo },
+  },
+}) => (
   <div
-    className="flex-column flex justify-between border-[1px] border-solid border-black bg-cover bg-no-repeat"
+    className="flex-column relative flex justify-between bg-cover bg-no-repeat"
     style={{
       width: px(135),
       height: px(100),
@@ -12,9 +25,30 @@ export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardTy
       padding: `${0} ${px(10)} ${px(5)} ${px(10)}`,
       color,
       background: bgColor,
-      backgroundImage: bgImg && `url(${bgImg})`,
+      backgroundImage: bgImg && `url(${process.env.REACT_APP_STATIC_URL}${bgImg})`,
     }}
   >
+    {showLogo && (
+      <div className="absolute left-0 top-0 z-[2] flex h-full w-full items-center justify-center overflow-hidden">
+        <div
+          style={{
+            width: px(40),
+            height: px(40),
+            boxShadow: '0 4px 6px 0 #00000029',
+            borderRadius: px(10),
+            overflow: 'hidden',
+          }}
+        >
+          {logoSrc && (
+            <img
+              className="h-full w-full object-cover"
+              src={`${process.env.REACT_APP_STATIC_URL}${logoSrc}`}
+              alt="avatarImage"
+            />
+          )}
+        </div>
+      </div>
+    )}
     <p
       className="self-end font-normal text-[#fa0202]"
       style={{
@@ -22,7 +56,7 @@ export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardTy
         lineHeight: px(20),
       }}
     >
-      {percent}%
+      {percent || 0}%
     </p>
     <div className="flex flex-row justify-between">
       <div>
@@ -31,6 +65,7 @@ export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardTy
           style={{
             fontSize: px(8),
             lineHeight: px(10),
+            color: bgImg ? '#fff' : '#000',
           }}
         >
           {ownerName}
@@ -40,9 +75,10 @@ export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardTy
           style={{
             fontSize: px(8),
             lineHeight: px(10),
+            color: bgImg ? '#fff' : '#000',
           }}
         >
-          {cardNumber}
+          {openUntill}
         </p>
       </div>
       <p
@@ -50,6 +86,7 @@ export const LoyalCard = ({ bgColor, bgImg, color, ownerName, cardNumber, cardTy
         style={{
           fontSize: px(8),
           lineHeight: px(10),
+          color: bgImg ? '#fff' : '#000',
         }}
       >
         {cardType}

@@ -33,6 +33,7 @@ import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
+import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 
@@ -41,7 +42,6 @@ export const ObjectPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
-
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -56,10 +56,10 @@ export const ObjectPage = () => {
   const rating = useSelector(feedbackRatingSelector);
   const gallery = useSelector(galleryObjectSelector);
   const [eventType, setEventType] = useState();
+  const [showClubCards, setShowClubCards] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
-
   const handleFavourites = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === event?.id))
@@ -101,6 +101,7 @@ export const ObjectPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
+  console.log(showClubCards);
 
   return (
     <main>
@@ -129,7 +130,7 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute z-10 overflow-hidden  border-[1px] border-[#707070] bg-white"
+              className="absolute z-10 overflow-hidden bg-white"
               style={{
                 left: `calc(50% - ${px(65)})`,
                 bottom: `${px(-65)}`,
@@ -477,6 +478,12 @@ export const ObjectPage = () => {
                 ),
               },
               {
+                title: 'Клубные карты',
+                onClick: () => {
+                  setShowClubCards(true);
+                },
+              },
+              {
                 title: 'Статистика',
                 body: (
                   <div className="container" style={{ marginBottom: px(20) }}>
@@ -609,6 +616,13 @@ export const ObjectPage = () => {
         title="Проложить маршрут"
         directions={directions}
       />
+      {showClubCards && (
+        <ClubCardsModal
+          show={showClubCards}
+          onClose={() => setShowClubCards(false)}
+          title="Запрос Клубной Карты"
+        />
+      )}
       <ObjectOffersModal
         show={offersOpen}
         onClose={() => {

@@ -4,11 +4,11 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
 import { cardHolderInvite } from '../../actions/card-holder/thunks';
+import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
   Button,
   DatePicker,
-  FooterDropdown,
   Main,
   ObjectDescriptionTextarea,
   Switch,
@@ -16,7 +16,6 @@ import {
 import { CardInformation } from '../../components/card-information';
 import { PeriodBlock } from '../../components/period-block';
 import { selectionsDate } from '../../constants/Component';
-import { cardRevertTypes, titles } from '../../constants/Component/cards-types';
 import { periodData } from '../../constants/Component/date-picker';
 import {
   addLeadingZeros,
@@ -27,6 +26,8 @@ import {
   toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';
 
 export const PresentCardPage = () => {
@@ -40,7 +41,6 @@ export const PresentCardPage = () => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
   const [show, setShow] = useState(false);
-  const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [toggle, setToggle] = useState(true);
   const [values, setValues] = useState({
     profileId: 'ID 0000',
@@ -50,14 +50,7 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: `${currentYear + 5}` || '2023',
   });
-
-  const handleComponentClick = dropdownId => {
-    if (openDropdownIds.includes(dropdownId)) {
-      setOpenDropdownIds(openDropdownIds.filter(item => item !== dropdownId));
-    } else {
-      setOpenDropdownIds([...openDropdownIds, dropdownId]);
-    }
-  };
+  console.log(values);
   const handleChangeCode = event => {
     const number = event?.target?.value?.replace(/[^1-9]/g, '');
 
@@ -111,29 +104,28 @@ export const PresentCardPage = () => {
     }
   };
 
-  const drumData = [
-    {
-      drumId: 1,
-      title: 'Вид карты. Название',
-      value: card?.name,
-    },
-    {
-      drumId: 2,
-      title: 'Статус карты',
-      value: cardRevertTypes?.[card?.cardType],
-    },
-  ];
-
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));
     }
   }, [state?.cardId]);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  const activeId = useSelector(authActiveIdSelector);
+  const [event, setEvent] = useState([]);
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
+  console.log('card', card);
   return (
     <Main title="Вручить карту" light center>
       <p
@@ -165,83 +157,60 @@ export const PresentCardPage = () => {
         cardId={card?.id}
         cardDiscount={`${card?.cardDiscount}%`}
         name={card?.name}
+        bgImage={card?.image?.url}
         validity={addYearsToDate(card?.activeDate)}
-      />
-      <div
-        style={{
-          paddingTop: px(25),
-          paddingBottom: px(25),
+        logo={{
+          imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+            ?.imageUrl,
+          showLogo: card?.displayLogo,
         }}
-        className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "
-      >
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-          }}
-          className="font-normal"
-        >
-          Имя Владельца
-        </p>
-        <div>
-          <input
-            type="text"
-            name="my-input"
-            className="font-normal"
-            style={{
-              height: px(36),
-              width: px(120),
-              fontSize: px(20),
-              lineHeight: px(26),
-              textAlign: 'right',
-              border: 'none',
-              appearance: 'none',
-              outline: 'none',
-            }}
-            maxLength="10"
-            value={values.profileId}
-            onChange={handleChangeCode}
-          />
-        </div>
-      </div>
-
-      <CardInformation key={card?.id} data={drumData} />
-      {['allowance', 'comment'].map(item => (
-        <FooterDropdown
-          handleComponentClick={() => handleComponentClick(item)}
-          key={item}
-          paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-          labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-          labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-          footerIcon
-          label={titles?.[item]}
-          color="#000"
-          optionsColorBlack
-          fill="black"
-          isBorderOpacity
-        >
-          <div
-            style={{
-              paddingBottom: px(5),
-              width: '100%',
-            }}
-          >
-            {item === 'comment' ? (
-              <ObjectDescriptionTextarea
-                objectStyles={{
-                  height: 140,
-                  placeholder: 'Вставьте текст или напишите…',
-                  paddingTop: 4,
-                  paddingLeft: 18,
-                  paddingRight: 18,
-                  textareaHeight: 132,
-                }}
-                objectKey={item}
-                value={values?.[item]}
-                setValue={handleInputChange}
-                handleInputChange
-              />
-            ) : (
+      />
+      <CardInformation
+        data={[
+          {
+            id: 1,
+            title: { label: 'Имя Владельца' },
+            value: (
+              <div>
+                <input
+                  type="text"
+                  name="my-input"
+                  className="font-normal"
+                  style={{
+                    height: px(36),
+                    width: px(120),
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    textAlign: 'right',
+                    border: 'none',
+                    appearance: 'none',
+                    outline: 'none',
+                  }}
+                  maxLength="10"
+                  value={values.profileId}
+                  onChange={handleChangeCode}
+                />
+              </div>
+            ),
+          },
+          {
+            id: 2,
+            title: { label: 'Вид карты. Название' },
+            value: card?.name,
+          },
+          {
+            id: 3,
+            title: { label: 'Статус карты' },
+            value: `${card?.cardDiscount}%`,
+          },
+        ]}
+      />
+      <CardInformation
+        data={[
+          {
+            id: 4,
+            title: { label: 'Допуск' },
+            text: (
               <div>
                 <p
                   style={{
@@ -262,7 +231,6 @@ export const PresentCardPage = () => {
                 >
                   Меняйте период, в зависимости от задач, условий, погоды и сезона:
                 </p>
-
                 <div
                   style={{
                     paddingTop: px(20),
@@ -290,7 +258,6 @@ export const PresentCardPage = () => {
                       Указать период
                     </p>
                   </div>
-
                   <Switch toggle={toggle} setToggle={setToggle} />
                 </div>
                 {toggle && (
@@ -307,10 +274,37 @@ export const PresentCardPage = () => {
                   />
                 )}
               </div>
-            )}
-          </div>
-        </FooterDropdown>
-      ))}
+            ),
+          },
+          {
+            id: 5,
+            title: { label: 'Комментарий' },
+            text: (
+              <ObjectDescriptionTextarea
+                objectStyles={{
+                  height: 140,
+                  placeholder: 'Вставьте текст или напишите…',
+                  paddingTop: 4,
+                  paddingLeft: 18,
+                  paddingRight: 18,
+                  textareaHeight: 132,
+                  textareaFontSize: 18,
+                  textareaLineHeight: 24,
+                }}
+                objectKey="comment"
+                value={values?.comment}
+                setValue={(_, comment) =>
+                  setValues({
+                    comment: capitalizeFirstLetter(comment),
+                  })
+                }
+              />
+            ),
+          },
+        ]}
+        dropDown
+        cardHolder
+      />
       <Button
         className="w-full border-[1px] border-solid border-[#dddddd]"
         marginTop={20}
@@ -318,7 +312,7 @@ export const PresentCardPage = () => {
         borderRadius={0}
         onClick={onCLickButtonSubmit}
       >
-        Отправить
+        Вручить карту
       </Button>
     </Main>
   );

@@ -1,28 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
+import { getEvent } from '../../api/event';
 import {
   Button,
   CardInformation,
-  DatePicker,
-  FooterDropdown,
   HeaderColorBack,
   ObjectDescriptionTextarea,
   SelectPhotoForCard,
 } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
-import { cardDiscount, kinds, period, types } from '../../constants/Component/add-loyal-card';
-import { cardTypes, titles } from '../../constants/Component/cards-types';
-import { priceData } from '../../constants/Component/date-picker';
-import {
-  addYearsToDate,
-  createObjectDram,
-  removePercent,
-  sumThreeStrings,
-} from '../../constants/Function';
+import { addYearsToDate, createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { Picker } from '../../new-architecture/shared';
+import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
+import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 
 export const AddLoyalCardPage = () => {
@@ -30,45 +25,36 @@ export const AddLoyalCardPage = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
-
-  const [show, setShow] = useState(false);
-  const [drumId, setDrumId] = useState(1);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
   const [values, setValues] = useState({
+    name: 'Classic',
+    kind: 'Скидочная',
+    type: 'С оплатой',
+    receiptConditions: '0',
+    cardDiscount: '10%',
+    activeDate: 'Точная дата',
     allowance: '',
     generalInformation: '',
     applicationScope: '',
     agreement: '',
     useTerms: '',
-    name: 'Classic',
-    kind: 'Скидочная',
-    cardDiscount: '10%',
-    priceFirstNumber: '0',
-    priceSecondNumber: '0',
-    priceThirdNumber: '0',
-    activeDate: 'Точная дата',
-    type: 'С оплатой',
   });
-  console.log(values);
+  // States for hide/show Pickers
+  const [showCardKindPicker, setShowCardKindPicker] = useState(false);
+  const [showCardTypePicker, setShowCardTypePicker] = useState(false);
+  const [showCardReceiptConditionsPicker, setShowCardReceiptConditionsPicker] = useState(false);
+  const [showCardDiscountPicker, setShowCardDiscountPicker] = useState(false);
+  const [showCardActiveDatePicker, setShowCardActiveDatePicker] = useState(false);
+  const [cardImage, setCardImage] = useState();
+  useEffect(() => {}, [selectedOption]);
 
-  const handleInputChange = (key, value) => {
-    setValues(previousInputs => ({
-      ...previousInputs,
-      [key]: value,
-    }));
+  const handleOptionChange = event => {
+    setSelectedOption(event.target.value);
   };
-
-  const handleOptionChange = event => setSelectedOption(event.target.value);
 
   const handleNavigateBack = () => {
-    navigate(-1);
-  };
-
-  const openPicker = value => {
-    console.log(value);
-    setDrumId(value);
-    setShow(true);
+    navigate('/card-types');
   };
 
   const handleComponentClick = id => {
@@ -86,159 +72,63 @@ export const AddLoyalCardPage = () => {
     });
   };
 
-  const drumData = [
-    {
-      drumId: 1,
-      title: 'Вид карты',
-      data: createObjectDram(['kind'], kinds),
-      value: values?.kind,
-    },
-    {
-      drumId: 2,
-      title: 'Тип карты',
-      data: createObjectDram(['type'], types),
-      value: values?.type,
-    },
-    {
-      drumId: 3,
-      title: 'Условия получения',
-      data: createObjectDram(
-        ['priceFirstNumber', 'priceSecondNumber', 'priceThirdNumber'],
-        priceData?.freeFirstNumber,
-        priceData?.freeSecondNumber,
-        priceData?.freeThirdNumber,
-      ),
-      value: sumThreeStrings(
-        values?.priceFirstNumber,
-        values?.priceSecondNumber,
-        values?.priceThirdNumber,
-      ),
-    },
-    {
-      drumId: 4,
-      title: 'Статус карты',
-      data: createObjectDram(['cardDiscount'], cardDiscount),
-      value: values?.cardDiscount,
-    },
-    {
-      drumId: 5,
-      title: 'Срок действия',
-      // data: createObjectDram(['month', 'year'], periodData?.month, periodData?.year),
-      data: createObjectDram(['activeDate'], period),
-      value: values?.activeDate,
-    },
-  ];
+  const [event, setEvent] = useState([]);
+
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
 
   const onClickButtonSubmit = async () => {
-    const { payload } = await dispatch(
-      createCard({
-        allowance: values?.allowance,
-        generalInformation: values?.generalInformation,
-        applicationScope: values?.applicationScope,
-        agreement: values?.agreement,
-        useTerms: values?.useTerms,
-        name: values?.name,
-        activeDate: values?.activeDate,
-        ///  три значения
-        receiptConditions:
-          values?.type === 'С оплатой'
-            ? sumThreeStrings(
-                values.priceFirstNumber,
-                values.priceSecondNumber,
-                values.priceThirdNumber,
-              ).toString()
-            : 0,
-        cardDiscount: removePercent(values?.cardDiscount),
-        cardPaymentType: values?.type === 'С оплатой' ? 'PAID' : 'FREE',
-        cardType: cardTypes?.[values?.kind],
-        displayLogo: false,
-        eventId: activeId?.toString(),
-  
-      }),
-    );
+    try {
+      const formData = new FormData();
+      formData.append('allowance', values?.allowance || '');
+      formData.append('generalInformation', values?.generalInformation || '');
+      formData.append('applicationScope', values?.applicationScope || '');
+      formData.append('agreement', values?.agreement || '');
+      formData.append('useTerms', values?.useTerms || '');
+      formData.append('name', values?.name || 'Classic');
+      formData.append('activeDate', values?.activeDate || 'Точная дата');
+      formData.append(
+        'receiptConditions',
+        values?.type === 'С оплатой' ? values?.receiptConditions : '0',
+      );
+      formData.append('cardDiscount', removePercent(values?.cardDiscount));
+      formData.append('cardPaymentType', values?.type === 'Бесплатная' ? 'FREE' : 'PAID');
+      formData.append(
+        'cardType',
+        values?.kind === 'Скидочная'
+          ? 'DISCOUNT'
+          : values?.kind === 'Клубная'
+            ? 'CLUB'
+            : 'PREFERENTIAL',
+      );
+      formData.append('displayLogo', selectedOption === 'logo');
+      formData.append('eventId', activeId?.toString());
 
-    if (payload?.status === 201) {
-      navigate('/card-types');
+      if (cardImage) {
+        formData.append('file', await urlToBlob(cardImage), 'image.jpg');
+      }
+      const { payload } = await dispatch(createCard(formData));
+      if (payload?.status === 201) {
+        navigate('/card-types');
+      }
+    } catch (error) {
+      console.error('Error during submission:', error);
     }
   };
-
-  const onchangeValue = element => {
-    switch (drumId) {
-      // case 1: {
-      //   setValues({
-      //     ...element,
-      //     name: element?.name,
-      //   });
-
-      //   break;
-      // }
-      case 1: {
-        setValues({
-          ...element,
-          kind: element?.kind,
-        });
-
-        break;
-      }
-      case 2: {
-        setValues({
-          ...element,
-          type: element?.type,
-        });
-
-        break;
-      }
-      case 3: {
-        if (values?.type === 'С оплатой') {
-          setValues({
-            ...element,
-            priceFirstNumber: element?.priceFirstNumber,
-            priceSecondNumber: element?.priceSecondNumber,
-            priceThirdNumber: element?.priceThirdNumber,
-          });
-        }
-        break;
-      }
-      case 4: {
-        setValues({
-          ...element,
-          cardDiscount: element?.cardDiscount,
-        });
-
-        break;
-      }
-      case 5: {
-        setValues({
-          ...element,
-          period: element?.period,
-          // month: element?.month,
-          // year: element?.year,
-        });
-
-        break;
-      }
-      default: {
-        break;
-      }
-    }
-  };
-  console.log('2', addYearsToDate('1 год'));
-
+  useEffect(() => {
+    console.log('values', values);
+  }, [values]);
   return (
     <div className="global-container ">
-      <DatePicker
-        isLine
-        modalId={1}
-        singleItem
-        title={`Создать карту. ${drumData?.[drumId - 1]?.title}`}
-        show={show}
-        setShow={setShow}
-        data={drumData?.[drumId - 1]?.data}
-        setPickerValue={onchangeValue}
-        pickerValue={values}
-        buttonTitle="Применить"
-      />
-
       <HeaderColorBack onClick={handleNavigateBack} />
       <main
         style={{
@@ -253,9 +143,8 @@ export const AddLoyalCardPage = () => {
           }}
           className="text-center font-light"
         >
-          {state?.id ? 'Редактировать карту' : 'Создать карту'}
+          Создать карту
         </p>
-
         <p
           className="text-center font-normal"
           style={{
@@ -273,48 +162,151 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <AddLoyalCard
+            cardImage={cardImage}
             cardDiscount={values?.cardDiscount}
             name={values?.name}
-            validity={addYearsToDate(values?.activeDate)}
-          />
-          <div
-            style={{
-              paddingTop: px(25),
-              paddingBottom: px(25),
+            validity={addYearsToDate(values?.activeDate) || 'Точная дата'}
+            logo={{
+              imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+                ?.imageUrl,
+              showLogo: selectedOption === 'logo',
             }}
-            className="flex items-center justify-between border-b-[1px] border-solid border-black border-opacity-30 "
-          >
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className="font-normal"
-            >
-              Имя карты
-            </p>
-            <div>
-              <input
-                type="text"
-                name="my-input"
-                className="font-normal"
-                style={{
-                  height: px(36),
-                  width: px(180),
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  textAlign: 'right',
-                  border: 'none',
-                  appearance: 'none',
-                  outline: 'none',
-                }}
-                maxLength="10"
-                value={values.name}
-                onChange={handleChangeCode}
-              />
-            </div>
-          </div>
-          <CardInformation data={drumData} onChange={openPicker} />
+          />
+          <CardInformation
+            data={[
+              {
+                id: 1,
+                title: { label: 'Имя карты' },
+                value: (
+                  <div>
+                    <input
+                      type="text"
+                      name="my-input"
+                      placeholder="Classic"
+                      className="font-normal"
+                      style={{
+                        height: px(36),
+                        width: px(180),
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        textAlign: 'right',
+                        border: 'none',
+                        appearance: 'none',
+                        outline: 'none',
+                      }}
+                      maxLength="10"
+                      value={values?.name}
+                      onChange={handleChangeCode}
+                    />
+                  </div>
+                ),
+              },
+            ]}
+          />
+          <CardInformation
+            data={[
+              {
+                id: 2,
+                title: { label: 'Вид карты' },
+                value: values?.kind || 'Скидочная',
+                onClick: () => {
+                  setShowCardKindPicker(true);
+                },
+              },
+              {
+                id: 3,
+                title: { label: 'Тип карты' },
+                value: values?.type || 'С оплатой',
+                onClick: () => {
+                  setShowCardTypePicker(true);
+                },
+              },
+              {
+                id: 4,
+                title: { label: 'Условия получения' },
+                value: values?.type === 'Бесплатная' ? '0' : values?.receiptConditions || '0',
+                disabled: values?.type === 'Бесплатная',
+                onClick: () => {
+                  setShowCardReceiptConditionsPicker(true);
+                },
+              },
+              {
+                id: 5,
+                title: { label: 'Статус карты' },
+                value: values?.cardDiscount || '10%',
+                onClick: () => {
+                  setShowCardDiscountPicker(true);
+                },
+              },
+              {
+                id: 6,
+                title: { label: 'Срок действия' },
+                value: values?.activeDate || 'Точная дата',
+                onClick: () => {
+                  setShowCardActiveDatePicker(true);
+                },
+              },
+            ]}
+          />
+          <Picker
+            singleItem
+            title="Создать карту. Вид карты"
+            show={showCardKindPicker}
+            onClose={() => setShowCardKindPicker(false)}
+            data={createObjectDram(['kind'], ['Скидочная', 'Клубная', 'Льготная'])}
+            onChange={({ kind }) => setValues({ ...values, kind })}
+            value={values?.kind}
+            button
+            isLine
+          />
+          <Picker
+            singleItem
+            title="Создать карту. Тип карты"
+            show={showCardTypePicker}
+            onClose={() => setShowCardTypePicker(false)}
+            data={createObjectDram(['type'], ['С оплатой', 'Бесплатная'])}
+            onChange={({ type }) => setValues({ ...values, type })}
+            value={values?.type}
+            button
+            isLine
+          />
+          <PickerInput
+            singleItem
+            title="Создать карту. Условия получения"
+            show={showCardReceiptConditionsPicker}
+            onClose={() => setShowCardReceiptConditionsPicker(false)}
+            onChange={receiptCondition =>
+              setValues({ ...values, receiptConditions: receiptCondition })
+            }
+            value={values?.receiptConditions}
+            button
+            isLine
+          />
+          <Picker
+            singleItem
+            title="Создать карту. Статус карты"
+            show={showCardDiscountPicker}
+            onClose={() => setShowCardDiscountPicker(false)}
+            data={createObjectDram(['cardDiscount'], ['0%', '5%', '10%', '20%', '30%'])}
+            onChange={({ cardDiscount }) => setValues({ ...values, cardDiscount })}
+            value={values?.cardDiscount}
+            button
+            isLine
+          />
+          <Picker
+            singleItem
+            title="Создать карту. Срок действия"
+            show={showCardActiveDatePicker}
+            onClose={() => setShowCardActiveDatePicker(false)}
+            data={createObjectDram(
+              ['activeDate'],
+              ['2 года', '1 год', 'Точная дата', 'Бессрочно', '5 лет'],
+            )}
+            onChange={({ activeDate }) => setValues({ ...values, activeDate })}
+            value={values?.activeDate}
+            button
+            isLine
+          />
           <div
             style={{
               paddingTop: px(23),
@@ -325,30 +317,44 @@ export const AddLoyalCardPage = () => {
             <SelectPhotoForCard
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
+              image={cardImage}
+              onChange={setCardImage}
             />
           </div>
-          {Object.keys(values)
-            .slice(1, 5)
-            .map(item => (
-              <FooterDropdown
-                handleComponentClick={() => handleComponentClick(item)}
-                key={item}
-                paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                footerIcon
-                label={titles?.[item]}
-                color="#000"
-                optionsColorBlack
-                fill="black"
-                isBorderOpacity
-              >
-                <div
-                  style={{
-                    paddingBottom: px(5),
-                    width: '100%',
-                  }}
-                >
+          <CardInformation
+            handleComponentClick={handleComponentClick}
+            data={[
+              {
+                id: 7,
+                title: { label: 'Общая информация' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                      textareaFontSize: 18,
+                      textareaLineHeight: 24,
+                    }}
+                    objectKey="generalInformation"
+                    value={values?.generalInformation}
+                    setValue={(_, generalInformation) =>
+                      setValues(prevValues => ({
+                        ...prevValues,
+                        generalInformation: capitalizeFirstLetter(generalInformation),
+                      }))
+                    }
+                  />
+                ),
+              },
+              {
+                id: 8,
+                title: { label: 'Где применяется' },
+                text: (
                   <ObjectDescriptionTextarea
                     objectStyles={{
                       height: 140,
@@ -357,61 +363,92 @@ export const AddLoyalCardPage = () => {
                       paddingLeft: 18,
                       paddingRight: 18,
                       textareaHeight: 132,
+                      textareaFontSize: 18,
+                      textareaLineHeight: 24,
                     }}
-                    objectKey={item}
-                    value={values?.[item]}
-                    setValue={handleInputChange}
-                    handleInputChange
+                    objectKey="applicationScope"
+                    value={values?.applicationScope}
+                    setValue={(_, applicationScope) =>
+                      setValues(prevValues => ({
+                        ...prevValues,
+                        applicationScope: capitalizeFirstLetter(applicationScope),
+                      }))
+                    }
                   />
-                </div>
-              </FooterDropdown>
-            ))}
-          <FooterDropdown
-            handleComponentClick={() => handleComponentClick()}
-            key="info"
-            paddingTop={openDropdownIds.includes('info') ? 24 : 22}
-            labelFontSize={openDropdownIds.includes('info') ? 20 : 15}
-            labelLineHeight={openDropdownIds.includes('info') ? 26 : 20}
-            footerIcon
-            label="Обслуживание клиентов"
-            color="#000"
-            optionsColorBlack
-            fill="black"
-            isBorderOpacity
-          >
-            <div>
-              <p
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                className="font-normal text-[#0A84FE]"
-              >
-                +7 800 5009000
-              </p>
-              <div className="flex items-center">
-                <p
-                  style={{
-                    fontSize: px(15),
-                    lineHeight: px(20),
-                    paddingRight: px(10),
-                  }}
-                  className="font-normal"
-                >
-                  Email:
-                </p>
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                  className="font-normal text-[#0A84FE]"
-                >
-                  help@skolkovo.com
-                </p>
-              </div>
-            </div>
-          </FooterDropdown>
+                ),
+              },
+              {
+                id: 9,
+                title: { label: 'Соглашение' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                      textareaFontSize: 18,
+                      textareaLineHeight: 24,
+                    }}
+                    objectKey="agreement"
+                    value={values?.agreement}
+                    setValue={(_, agreement) =>
+                      setValues(prevValues => ({
+                        ...prevValues,
+                        agreement: capitalizeFirstLetter(agreement),
+                      }))
+                    }
+                  />
+                ),
+              },
+              {
+                id: 10,
+                title: { label: 'Регламент использования' },
+                text: (
+                  <ObjectDescriptionTextarea
+                    objectStyles={{
+                      height: 140,
+                      placeholder: 'Вставьте текст или напишите…',
+                      paddingTop: 4,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      textareaHeight: 132,
+                      textareaFontSize: 18,
+                      textareaLineHeight: 24,
+                    }}
+                    objectKey="useTerms"
+                    value={values?.useTerms}
+                    setValue={(_, useTerms) =>
+                      setValues(prevValues => ({
+                        ...prevValues,
+                        useTerms: capitalizeFirstLetter(useTerms),
+                      }))
+                    }
+                  />
+                ),
+              },
+              {
+                id: 11,
+                title: { label: 'Обслуживание клиентов' },
+                text: [
+                  {
+                    label: 'Email:',
+                    value: event?.EventContact?.mail,
+                  },
+                  {
+                    value: event?.EventContact?.mainPhone,
+                  },
+                  {
+                    value: event?.EventContact?.secondaryPhone,
+                  },
+                ],
+              },
+            ]}
+            dropDown
+            cardHolder
+          />
           <Button
             onClick={onClickButtonSubmit}
             className="w-full"
@@ -427,3 +464,5 @@ export const AddLoyalCardPage = () => {
     </div>
   );
 };
+
+export default AddLoyalCardPage;

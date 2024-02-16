@@ -1,63 +1,82 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable no-unsafe-optional-chaining */
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { deleteCard, getCards } from '../../actions/card';
-import landRover from '../../assets/images/land-rover-card.png';
+import { getCardHolderCards } from '../../api/card-holder';
+import { restoreDeleteCardHolder } from '../../api/card-holder/delete-card-holder';
+import { getProfile } from '../../api/profile';
 import {
   Button,
   CardInformation,
+  ClubCardViewModal,
   FooterSlider,
   HeaderColorBack,
-  RoundedButton,
-  SearchCard,
+  SearchCardModal,
 } from '../../components';
-import { FooterDropdown } from '../../components/footer-dropdown';
-import { Icon } from '../../components/Icon';
 import { LoyalCard } from '../../components/loyal-card';
-import { titles } from '../../constants/Component/cards-types';
+import { TruncatedText } from '../../components/trancated-text';
+import { formattedExpirationDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
-import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
+import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
+import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
+import { CircleButton } from '../../new-architecture/shared';
+import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const CardsTypesProfilePage = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const activeId = useSelector(authActiveIdSelector);
-  const cards = useSelector(cardsSelector);
-  const slider = useSelector(cardsSliderSelector);
-
-  const [show, setShow] = useState(false);
-  const [cardId, setCardId] = useState();
+  const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
-  const [searchValue, setSearchValue] = useState({
-    cardId: '',
-    profileId: '',
-  });
-  console.log('searchValue?', searchValue);
+  const [cards, setCards] = useState([]);
+  const [showSortModal, setShowSortModal] = useState(false);
+  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const dispatch = useDispatch();
+  const profile = useSelector(profileSelector);
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+  console.log(profile);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await getCardHolderCards();
+        setCards(response.data || []);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
 
-  const onChangeValues = value => {
-    setSearchValue(value);
+    fetchData();
+  }, []);
+  const onClickButtonDelete = async cardId => {
+    try {
+      await restoreDeleteCardHolder({ cardId });
+      const response = await getCardHolderCards();
+      setCards(response.data || []);
+    } catch (error) {
+      console.error('Error deleting card:', error);
+    }
   };
 
-  const handleNavigate = path => {
-    navigate(path, { state: { cardId } });
-  };
+  const sortedCards = useMemo(() => {
+    if (sortOption.id === 6) {
+      return cards?.slice().sort(sortOption.cb);
+    }
+    return cards
+      ?.slice()
+      .filter(card => card.deletedAt === null)
+      .sort(sortOption.cb);
+  }, [cards, sortOption]);
 
   const onRealIndexChange = element => {
     setActiveIndex(element);
-  };
-
-  const onClose = () => {
-    setShow(false);
-  };
-
-  const onOpen = () => {
-    setShow(true);
   };
 
   const handleComponentClick = id => {
@@ -67,48 +86,34 @@ export const CardsTypesProfilePage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
-  const onClickButtonDelete = async () => {
-    await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
-    await dispatch(getCards({ eventId: activeId }));
-  };
-
-  const drumData = [
-    {
-      drumId: 1,
-      title: 'Имя карты',
-      value: cards?.[activeIndex]?.name,
-    },
-    {
-      drumId: 2,
-      title: 'Статус карты',
-      value: `${cards?.[activeIndex]?.cardDiscount} %`,
-    },
-    {
-      drumId: 3,
-      title: 'Срок действия',
-      value: `${
-        cards?.[activeIndex]?.endMonth >= 10
-          ? cards?.[activeIndex]?.endMonth
-          : `0${cards?.[activeIndex]?.endMonth}`
-      }/${cards?.[activeIndex]?.endDay}`,
-    },
-    {
-      drumId: 4,
-      title: 'Условия получения',
-      value: cards?.[activeIndex]?.receiptConditions,
-    },
-  ];
-
-  useEffect(() => {
-    if (activeId) {
-      dispatch(getCards({ eventId: activeId }));
-    }
-  }, [activeId]);
-
+  const slider = useMemo(
+    () =>
+      sortedCards?.map(card => {
+        const formattedDate = card?.openUntill
+          ? new Date(card.openUntill).toLocaleDateString('en-US', {
+              year: '2-digit',
+              month: '2-digit',
+            })
+          : '';
+        console.log('card', card);
+        return {
+          data: {
+            bgImg: card?.card?.image?.url,
+            ownerName: card?.profile?.name,
+            cardType: card?.card?.name,
+            cardDiscount: card?.card?.cardDiscount,
+            displayLogo: card?.card?.displayLogo,
+            logoSrc: card?.card?.event?.image,
+            openUntill: formattedDate,
+          },
+        };
+      }),
+    [sortedCards],
+  );
+  console.log('sortedCards:>', sortedCards);
   return (
     <div className="global-container">
-      <HeaderColorBack onClick={() => handleNavigate(-1)} />
+      <HeaderColorBack onClick={() => navigate('/user-profile')} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p
@@ -123,17 +128,19 @@ export const CardsTypesProfilePage = () => {
             Виды карт
             <br /> и привилегии
           </p>
-
-          <p
-            className="text-center font-normal"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
+          <TruncatedText
+            data={{
+              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
+              textAfter:
+                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+              lines: 2,
             }}
-          >
-            Виртуальные карты лояльности для постоянных гостей. Является ... <u>далее</u>
-          </p>
-          {cards?.length ? (
+            style={{
+              paddingLeft: px(27),
+              paddingRight: px(27),
+            }}
+          />
+          {sortedCards?.length > 0 ? (
             <>
               <div
                 className="w-full"
@@ -142,22 +149,29 @@ export const CardsTypesProfilePage = () => {
                 }}
               >
                 <FooterSlider
-                  slidesPerView={1}
+                  slidesPerView={2}
                   gap={20}
                   cards
                   pagination
                   onRealIndexChange={onRealIndexChange}
+                  centeredSlides
                 >
                   {slider?.map(item => (
-                    <SwiperSlide key={item?.id} className="swiper-slide">
-                      <div className="flex w-full justify-center ">
+                    <SwiperSlide key={item?.data?.cardNumber} className="swiper-slide">
+                      <div className="flex w-full justify-center">
                         <LoyalCard
                           color="#fff"
-                          bgImg={landRover}
-                          cardNumber={item?.cardDate}
-                          ownerName="Имя владельца"
-                          cardType={item?.name}
-                          percent={item?.percent}
+                          data={{
+                            bgImg: item?.data?.bgImg,
+                            ownerName: item?.data?.ownerName,
+                            cardType: item?.data?.cardType,
+                            percent: item?.data?.cardDiscount,
+                            openUntill: item?.data?.openUntill,
+                            logo: {
+                              logoSrc: item?.data?.logoSrc,
+                              showLogo: item?.data?.displayLogo,
+                            },
+                          }}
                         />
                       </div>
                     </SwiperSlide>
@@ -170,52 +184,99 @@ export const CardsTypesProfilePage = () => {
                   background: 'white',
                 }}
               >
-                <CardInformation key={activeIndex} data={drumData} />
-
-                {['generalInformation', 'applicationScope', 'agreement', 'termsOfUse'].map(item => (
-                  <FooterDropdown
-                    handleComponentClick={() => handleComponentClick(item)}
-                    key={item}
-                    paddingTop={openDropdownIds.includes(item) ? 22 : 26}
-                    labelFontSize={openDropdownIds.includes(item) ? 20 : 15}
-                    labelLineHeight={openDropdownIds.includes(item) ? 26 : 20}
-                    footerIcon
-                    label={titles?.[item]}
-                    color="#000"
-                    optionsColorBlack
-                    fill="black"
-                    isBorderOpacity
+                <CardInformation
+                  key={`cardInfoBlocks-${activeIndex}`}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Имя карты' },
+                      value: sortedCards?.[activeIndex]?.card?.name,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Статус карты' },
+                      value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Срок действия' },
+                      value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Условия получения' },
+                      value: sortedCards?.[activeIndex]?.card?.receiptConditions,
+                    },
+                  ]}
+                  cardHolder
+                />
+                <CardInformation
+                  key={`cardInfoDropDowns-${activeIndex}`}
+                  handleComponentClick={handleComponentClick}
+                  data={[
+                    {
+                      id: 1,
+                      title: { label: 'Общая информация' },
+                      text: sortedCards?.[activeIndex]?.card?.generalInformation,
+                    },
+                    {
+                      id: 2,
+                      title: { label: 'Где применяется' },
+                      text: sortedCards?.[activeIndex]?.card?.applicationScope,
+                    },
+                    {
+                      id: 3,
+                      title: { label: 'Соглашение' },
+                      text: sortedCards?.[activeIndex]?.card?.agreement,
+                    },
+                    {
+                      id: 4,
+                      title: { label: 'Регламент использования' },
+                      text: sortedCards?.[activeIndex]?.card?.useTerms,
+                    },
+                    {
+                      id: 5,
+                      title: { label: 'Обслуживание клиентов' },
+                      text: [
+                        {
+                          label: 'Email:',
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
+                        },
+                        {
+                          value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
+                        },
+                        {
+                          value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
+                        },
+                      ],
+                    },
+                  ]}
+                  dropDown
+                  cardHolder
+                />
+                {sortOption?.id !== 6 && (
+                  <Button
+                    onClick={() => onClickButtonDelete(sortedCards[activeIndex]?.id)}
+                    className="w-full"
+                    height={60}
+                    borderRadius={0}
+                    marginTop={20}
+                    marginBottom={20}
+                    bgColor="#FA0303"
+                    color="#ffffff"
                   >
-                    <div
-                      className="font-normal"
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                    >
-                      {cards?.[activeIndex]?.[item]}
-                    </div>
-                  </FooterDropdown>
-                ))}
-                <Button
-                  onClick={onClickButtonDelete}
-                  className="w-full"
-                  height={60}
-                  borderRadius={0}
-                  marginTop={20}
-                  marginBottom={20}
-                >
-                  Удалить карту
-                </Button>
+                    Удалить карту
+                  </Button>
+                )}
               </div>
-
-              <SearchCard
+              <SearchCardModal
                 title="Клубные карты"
-                isOpen={show}
-                onClose={onClose}
+                isOpen={showSearchModal}
+                onClose={() => {
+                  setShowSearchModal(false);
+                }}
                 buttonTitle="Найти"
-                onChangeValues={onChangeValues}
-                values={searchValue}
+                profileId={profile?.id}
               />
             </>
           ) : (
@@ -235,6 +296,27 @@ export const CardsTypesProfilePage = () => {
               </p>
             </div>
           )}
+          <SortModal
+            closeButton
+            title="Клубные карты"
+            show={showSortModal}
+            onClose={() => setShowSortModal(false)}
+            options={sortOptionsCards}
+            onChange={option => {
+              setSortOption(option);
+              setShowSortModal(false);
+            }}
+          />
+          {showCardTypeView && (
+            <ClubCardViewModal
+              showCardTypeView={showCardTypeView}
+              setShowCardTypeView={setShowCardTypeView}
+              data={sortedCards[activeIndex]}
+              handleComponentClick={handleComponentClick}
+              openDropdownIds={openDropdownIds}
+              setCards={setCards}
+            />
+          )}
           <div className="bottom_overlay-buttons">
             <div
               style={{
@@ -242,47 +324,46 @@ export const CardsTypesProfilePage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => navigate(`/add-loyal-card`)}
-                  type={TypesIcon.PLUSBIG}
-                  viewBox="0 0 24.846 24.847"
-                  width={px(24.846)}
-                  height={px(24.847)}
+              {sortedCards?.length > 1 && (
+                <CircleButton
+                  onClick={() => setShowSortModal(true)}
+                  icon={{
+                    type: TypesIcon.SORT,
+                    viewBox: '0 0 25 24',
+                    width: px(25),
+                    height: px(23.61),
+                  }}
+                  className="text-[#0A84FE]"
                 />
-              </RoundedButton>
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={onOpen}
-                  type={TypesIcon.SEARCH}
-                  viewBox="0 0 22.357 22.357"
-                  width={px(22.357)}
-                  height={px(22.357)}
+              )}
+              {sortedCards.length > 0 && (
+                <CircleButton
+                  onClick={() => {
+                    setShowSearchModal(true);
+                  }}
+                  icon={{
+                    type: TypesIcon.SEARCH,
+                    viewBox: '0 0 22 22',
+                    width: px(22.36),
+                    height: px(22.36),
+                  }}
+                  className="text-[#0A84FE]"
                 />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() =>
-                    navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
-                  }
-                  PresentCardPage
-                  type={TypesIcon.SURPRISE}
-                  viewBox="0 0 23.072 22.972"
-                  width={px(23.072)}
-                  height={px(22.972)}
+              )}
+              {sortedCards.length > 0 && (
+                <CircleButton
+                  onClick={() => {
+                    setShowCardTypeView(true);
+                  }}
+                  icon={{
+                    type: TypesIcon.EYEOPEN,
+                    viewBox: '0 0 26 18',
+                    width: px(26.47),
+                    height: px(16.87),
+                  }}
+                  className="text-[#0A84FE]"
                 />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => navigate(`/club-cards`)}
-                  type={TypesIcon.LIST}
-                  viewBox="0 0 23.113 16.403"
-                  width={px(23.113)}
-                  height={px(16.403)}
-                />
-              </RoundedButton>
+              )}
             </div>
           </div>
         </div>

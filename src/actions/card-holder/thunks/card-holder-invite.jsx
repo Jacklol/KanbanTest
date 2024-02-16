@@ -11,7 +11,7 @@ const onFail = () => async dispatch => {
     addModal({
       id: 15,
       data: {
-        title: 'Проверьте правильность ввведных данных',
+        title: 'Проверьте правильность введных данных',
         buttonLeftText: 'Ok',
         single: true,
       },

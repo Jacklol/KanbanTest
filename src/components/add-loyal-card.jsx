@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
+import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import qrCode from '../assets/images/qr-code.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
-import { SettingProfileBlackArrowSquare } from './setting-profile-black-arrow-square';
 
-export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
+export const AddLoyalCard = ({
+  cardDiscount,
+  bgImage,
+  cardImage,
+  name,
+  validity,
+  cardId,
+  logo: { imageSrc, showLogo },
+}) => (
   <div
     className="shadow-md"
     style={{
@@ -15,96 +25,109 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
     }}
   >
     <div
-      className=" flex-column flex border-[1px] border-solid border-[#707070]  "
+      className="flex-column relative flex"
       style={{
-        padding: `${px(0)} ${px(20)} ${px(10)} ${px(20)}`,
-        borderRadius: px(10),
+        height: px(204),
       }}
     >
+      {showLogo && (
+        <div className="absolute z-[2] flex h-full w-full items-center justify-center overflow-hidden">
+          <div
+            style={{
+              width: px(65),
+              height: px(65),
+              boxShadow: '0 4px 6px 0 #00000029',
+              borderRadius: px(10),
+              overflow: 'hidden',
+            }}
+          >
+            {imageSrc && (
+              <img
+                className="h-full w-full object-cover"
+                src={`${process.env.REACT_APP_STATIC_URL}${imageSrc}`}
+                alt="avatarImage"
+              />
+            )}
+          </div>
+        </div>
+      )}
       <div
-        className="flex self-end font-normal text-[#fa0202]"
+        className="absolute z-[1] h-full w-full overflow-hidden"
+        style={{ borderRadius: px(10) }}
+      >
+        <img
+          className="h-full w-full"
+          src={
+            cardImage
+              ? `${cardImage}`
+              : bgImage
+                ? `${process.env.REACT_APP_STATIC_URL}${bgImage}`
+                : bannerPlaceholder
+          }
+          alt="cardImage"
+        />
+      </div>
+      <div
+        className="pointer-events-none absolute z-[2] flex self-end font-normal text-[#fa0202]"
         style={{
+          right: px(10),
+          top: px(0),
           fontSize: px(32),
           lineHeight: px(43),
-          marginRight: px(-8),
-          paddingBottom: px(44),
         }}
       >
         {cardDiscount}
       </div>
-
       <div
-        className="flex flex-row items-center justify-between"
-        style={{
-          height: px(28),
-          paddingLeft: px(15),
-          paddingRight: px(15),
-        }}
+        className="pointer-events-none absolute z-[2] flex flex-row items-start justify-between"
+        style={{ bottom: px(10), left: px(20), width: px(250) }}
       >
-        <div
-          className=" flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-30 text-lg font-[100]"
-          style={{
-            height: px(31),
-            width: px(31),
-            fontSize: px(40),
-            lineHeight: px(48),
-          }}
-        >
-          +
-        </div>
-        <div>
-          <SettingProfileBlackArrowSquare noSearch />
-        </div>
-
-        <div
-          className=" flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-30 text-lg font-[100]"
-          style={{
-            height: px(31),
-            width: px(31),
-            fontSize: px(40),
-            lineHeight: px(48),
-          }}
-        >
-          -
-        </div>
-      </div>
-
-      <div
-        style={{
-          paddingTop: px(19),
-        }}
-        className="flex flex-row items-start justify-between"
-      >
-        <div
-          className="flex-column flex w-full"
-          style={{
-            gap: px(5),
-          }}
-        >
+        <div className="flex-column flex w-full">
           <p
-            className="font-light"
+            className="font-light text-white"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              // eslint-disable-next-line sonarjs/no-duplicate-string
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              // eslint-disable-next-line sonarjs/no-duplicate-string
+              wordWrap: 'break-word',
+              WebkitLineClamp: 1,
+              paddingBottom: px(5),
             }}
           >
             ИМЯ ВЛАДЕЛЬЦА
           </p>
           <div className="flex items-center justify-between">
             <p
-              className="font-light"
+              className="font-light text-white"
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                wordWrap: 'break-word',
+                WebkitLineClamp: 1,
               }}
             >
               {validity}
             </p>
             <p
-              className="flex self-end font-light"
+              className="flex self-end font-light text-white"
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                wordWrap: 'break-word',
+                WebkitLineClamp: 1,
               }}
             >
               {name}
@@ -113,14 +136,13 @@ export const AddLoyalCard = ({ cardDiscount, name, validity, cardId }) => (
         </div>
       </div>
     </div>
-
     <div className="flex-column  flex items-center ">
       <div
         style={{
           marginTop: px(11),
         }}
       >
-        <img src={qrCode} alt="qr-code" />
+        <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
         {cardId ? addLeadingZeros(cardId?.toString()) : '000000000000'}

@@ -1,13 +1,14 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
-import { Icon } from '../new-architecture/shared';
+import { CircleButton, Icon, ImageLoaderModal } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
 import { RoundedButton } from './rounded-button';
 
-export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
-  const inputRef = useRef(null);
+export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, onChange }) => {
+  const [showCardLoaderModal, setShowCardLoaderModal] = useState(false);
+
   return (
     <div>
       <div
@@ -31,7 +32,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
               }}
               className="font-normal"
             >
-              Фото
+              Загрузить фото
             </p>
             <p
               style={{
@@ -40,18 +41,32 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
               }}
               className="font-normal"
             >
-              С моим логотипом
+              Без логотипа
             </p>
           </div>
-          <Checkbox
-            margin
-            checked={selectedOption === 'logo'}
-            value="logo"
-            onChange={e => handleOptionChange(e)}
-            style={{
-              margin: '0px',
-            }}
-          />
+          <div className="flex flex-1 items-center  justify-between">
+            <Checkbox
+              margin
+              checked={selectedOption === 'logo'}
+              value="logo"
+              onChange={e => handleOptionChange(e)}
+              style={{
+                margin: '0px',
+              }}
+            />
+            {selectedOption === 'logo' && (
+              <CircleButton
+                onClick={() => setShowCardLoaderModal(true)}
+                icon={{
+                  type: TypesIcon.GALLERY,
+                  viewBox: '0 0 26.827 23.512',
+                  width: px(26.827),
+                  height: px(23.512),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+          </div>
         </div>
       </div>
       <div className="flex  flex-col ">
@@ -70,7 +85,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
               }}
               className="font-normal"
             >
-              Фото
+              Загрузить фото
             </p>
             <p
               style={{
@@ -79,7 +94,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
               }}
               className="font-normal"
             >
-              Без логотипа
+              С моим логотипом
             </p>
           </div>
 
@@ -93,33 +108,39 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange }) => {
                 margin: '0px',
               }}
             />
-            <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
-              <label
-                htmlFor="upload-photo"
-                style={{
+            {selectedOption === 'noLogo' && (
+              <CircleButton
+                onClick={() => setShowCardLoaderModal(true)}
+                icon={{
+                  type: TypesIcon.GALLERY,
+                  viewBox: '0 0 26.827 23.512',
                   width: px(26.827),
                   height: px(23.512),
                 }}
-                className="flex items-center justify-center"
-              >
-                <Icon
-                  fill="#0A84FE"
-                  type={TypesIcon.GALLERY}
-                  viewBox="0 0 26.827 23.512"
-                  width={px(26.827)}
-                  height={px(23.512)}
-                />
-                <input
-                  className="leading-0 m-0 h-0 w-0 overflow-hidden p-0 opacity-0"
-                  ref={inputRef}
-                  id="upload-photo"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  onChange={() => {}}
-                />
-              </label>
-            </RoundedButton>
+                className="text-[#0A84FE]"
+              />
+            )}
+            <ImageLoaderModal
+              show={showCardLoaderModal}
+              onClose={() => setShowCardLoaderModal(false)}
+              items={[
+                {
+                  label: 'Фото',
+                  key: 'card',
+                  image: image
+                    ? {
+                        src: image,
+                      }
+                    : undefined,
+                  crop: { width: 290, height: 201, style: { borderRadius: px(15) } },
+                },
+              ]}
+              onChange={files => {
+                if (onChange && files?.card?.src) {
+                  onChange(files?.card?.src);
+                }
+              }}
+            />
           </div>
         </div>
       </div>

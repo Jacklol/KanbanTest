@@ -1,85 +1,78 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
 import { getCards, sendCards } from '../../actions/card';
-import landRover from '../../assets/images/land-rover-card.png';
-import {
-  CustomAlert,
-  FooterSlider,
-  HeaderColorBack,
-  RoundedButton,
-  SearchCard,
-} from '../../components';
-import { Icon } from '../../components/Icon';
+import { getEvent } from '../../api/event';
+import { CustomAlert, FooterSlider, HeaderColorBack, SearchCardModal } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
-import { addLeadingZeros, stadartDate } from '../../constants/Function';
+import { addLeadingZeros, standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { SortModal } from '../../new-architecture/user-profile/offers/components/fishing-menu/components';
-import { sortOptions } from '../../new-architecture/user-profile/offers/constants/sort-options';
+import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
+import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components/sort-modal/sort-modal';
+import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
-import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
+import { cardsSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const ClubCardsPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
   const activeId = useSelector(authActiveIdSelector);
-  const slider = useSelector(cardsSliderSelector);
   const cards = useSelector(cardsSelector);
-
   const [showAlert, setShowAlert] = useState(false);
   const [showSortModal, setShowSortModal] = useState(false);
-  const [sortOption, setSortOption] = useState(sortOptions[0]);
+  const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [show, setShow] = useState(false);
-  const [searchValue, setSearchValue] = useState({
-    cardId: '',
-    profileId: '',
-  });
   const [activeCardId, setActiveCardId] = useState();
-  console.log('activeCardId', activeCardId);
+  const [showSearchCardModal, setShowSearchCardModal] = useState(false);
+  const [event, setEvent] = useState([]);
+  console.log('1');
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: activeId });
+        setEvent(eventData.data);
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [activeId]);
 
-  const onRealIndexChange = element => {
-    setActiveIndex(element);
-  };
+  const sortedCards = useMemo(() => {
+    if (sortOption.id === 6) {
+      return cards?.slice().sort(sortOption.cb);
+    }
+    return cards?.filter(card => card.deletedAt === null).sort(sortOption.cb);
+  }, [cards, sortOption]);
 
-  const onChangeCardId = value => {
-    setActiveCardId(value);
-  };
-
-  const onChangeValues = value => {
-    setSearchValue(value);
-  };
-
-  const handleNavigateBack = () => {
-    navigate(-1);
-  };
-
-  const onClose = () => {
-    setShow(false);
-  };
-
-  const onOpenAlert = () => {
-    setShowAlert(true);
-  };
-
-  const onCloseAlert = () => {
-    setShowAlert(false);
-  };
-
-  const onOpen = () => {
-    setShow(true);
-  };
-
-  // const sortedSectors = useMemo(
-  //   () => sectors?.sort(sortOption?.cb),
-  //   [sortOption, selectedLocation],
-  // );
+  const slider = useMemo(
+    () =>
+      sortedCards?.map(card => {
+        const formattedDate = card?.openUntill
+          ? new Date(card.openUntill).toLocaleDateString('en-US', {
+              year: '2-digit',
+              month: '2-digit',
+            })
+          : '';
+        return {
+          data: {
+            bgImg: card?.card?.image?.url,
+            ownerName: card?.profile?.name,
+            cardType: card?.card?.name,
+            cardDiscount: card?.card?.cardDiscount,
+            displayLogo: card?.card?.displayLogo,
+            logoSrc: card?.card?.event?.image,
+            openUntill: formattedDate,
+          },
+        };
+      }),
+    [sortedCards],
+  );
 
   const onClickButtonSubmit = useCallback(() => {
     setShowAlert(false);
@@ -96,7 +89,7 @@ export const ClubCardsPage = () => {
 
   return (
     <div className="global-container ">
-      <HeaderColorBack onClick={handleNavigateBack} />
+      <HeaderColorBack onClick={() => navigate(-1)} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p
@@ -128,22 +121,31 @@ export const ClubCardsPage = () => {
             }}
           >
             <FooterSlider
-              slidesPerView={1}
+              slidesPerView={2}
               gap={20}
               cards
               pagination
-              onRealIndexChange={onRealIndexChange}
+              onRealIndexChange={elem => setActiveIndex(elem)}
+              centeredSlides
             >
               {slider?.map(item => (
                 <SwiperSlide key={item?.id} className="swiper-slide">
                   <div className="flex w-full justify-center ">
                     <LoyalCard
                       color="#fff"
-                      bgImg={landRover}
-                      cardNumber={item?.cardDate}
-                      ownerName="Имя владельца"
-                      cardType={item?.name}
-                      percent={item?.percent}
+                      data={{
+                        bgImg: item?.imageUrl,
+                        ownerName: 'Имя владельца',
+                        cardType: item?.name,
+                        percent: item?.percent,
+                        openUntill: item?.cardDate,
+                        logo: {
+                          logoSrc: event?.EventAttachment?.filter(
+                            attachment => attachment.type === 'LOGO',
+                          )[0]?.imageUrl,
+                          showLogo: item?.showLogo,
+                        },
+                      }}
                     />
                   </div>
                 </SwiperSlide>
@@ -161,17 +163,21 @@ export const ClubCardsPage = () => {
             }}
             className="flex flex-col"
           >
-            {cards?.[activeIndex]?.ClubCardHolders.map(item => (
+            {sortedCards?.[activeIndex]?.ClubCardHolders.map(item => (
               <LoyaltyCard
-                key={item?.custmId}
-                name={item.profile?.name}
-                location={`${item?.profile?.town}, ${item?.profile?.country}`}
-                id={addLeadingZeros(item?.profileId?.toString())}
+                key={item?.id}
+                data={{
+                  location: `${item?.profile?.town}, ${item?.profile?.country}`,
+                  profileId: addLeadingZeros(item?.profileId?.toString()),
+                  profileName: item?.profile?.name,
+                  profileLogo: item?.profile?.avatar?.url,
+                  createdAt: standartDate(item.createdAt),
+                  openUntill: standartDate(item.openUntill),
+                  cardNumber: addLeadingZeros(item?.id.toString()),
+                  cardName: sortedCards?.[activeIndex]?.name,
+                }}
                 type="Classic"
-                startDate={stadartDate(item.createdAt)}
-                endDate={stadartDate(item.openUntill)}
-                cardNumber={addLeadingZeros(item?.custmId.toString())}
-                onChangeCardId={() => onChangeCardId(addLeadingZeros(item?.custmId?.toString()))}
+                onChangeCardId={() => setActiveCardId(addLeadingZeros(item?.id?.toString()))}
                 activeCardId={activeCardId}
               />
             ))}
@@ -179,7 +185,9 @@ export const ClubCardsPage = () => {
           {showAlert && (
             <CustomAlert
               onClickButtonSubmit={onClickButtonSubmit}
-              onClickButtonClose={onCloseAlert}
+              onClickButtonClose={() => {
+                setShowAlert(false);
+              }}
               title="Отправить на почту список Клубных Карт"
               buttonLeftText="Нет"
               buttonRightText="Да"
@@ -187,21 +195,21 @@ export const ClubCardsPage = () => {
           )}
 
           <SortModal
+            closeButton
+            title="Клубные карты"
             show={showSortModal}
             onClose={() => setShowSortModal(false)}
-            options={sortOptions}
+            options={sortOptionsCards}
             onChange={option => {
               setSortOption(option);
               setShowSortModal(false);
             }}
           />
-          <SearchCard
+          <SearchCardModal
             title="Клубные карты"
-            isOpen={show}
-            onClose={onClose}
+            isOpen={showSearchCardModal}
+            onClose={() => setShowSearchCardModal(false)}
             buttonTitle="Найти"
-            onChangeValues={onChangeValues}
-            values={searchValue}
           />
           <div className="bottom_overlay-buttons">
             <div
@@ -210,45 +218,36 @@ export const ClubCardsPage = () => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => setShowSortModal(true)}
-                  type={TypesIcon.SORT}
-                  viewBox="0 0 25 23.607"
-                  width={px(25)}
-                  height={px(23.607)}
-                />
-              </RoundedButton>
-              <RoundedButton bgShadow bgColor="#39CA1C">
-                <Icon
-                  onClick={onOpenAlert}
-                  type={TypesIcon.CARDBACK}
-                  viewBox="0 0 30.477 26.632"
-                  width={px(30.477)}
-                  height={px(26.632)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.ERASER}
-                  viewBox="0 0 29.516 23.866"
-                  width={px(29.516)}
-                  height={px(23.866)}
-                />
-              </RoundedButton>
-
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={onOpen}
-                  type={TypesIcon.SEARCH}
-                  viewBox="0 0 22.357 22.357"
-                  width={px(22.357)}
-                  height={px(22.357)}
-                  fill="#0a84fe"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => setShowSortModal(true)}
+                icon={{
+                  type: TypesIcon.SORT,
+                  viewBox: '0 0 25 23.607',
+                  width: px(25),
+                  height: px(23.607),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={() => setShowAlert(true)}
+                icon={{
+                  type: TypesIcon.CARDBACK,
+                  viewBox: '0 0 30.477 26.632',
+                  width: px(30.477),
+                  height: px(26.632),
+                }}
+                className="text-[#0A84FE]"
+              />
+              <CircleButton
+                onClick={() => setShowSearchCardModal(true)}
+                icon={{
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22.357 22.357',
+                  width: px(22.357),
+                  height: px(22.357),
+                }}
+                className="text-[#0A84FE]"
+              />
             </div>
           </div>
         </div>
