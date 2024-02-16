@@ -3,7 +3,7 @@ export const INITIAL_STATE = {
   selectedLocationId: undefined,
   object: undefined,
   sectorFields: {
-    number: '0',
+    number: '',
     place: undefined,
     landscape: undefined,
     conditions: undefined,

@@ -36,7 +36,7 @@ export const AddAdministratorPage = () => {
           <StyledInput
             onChange={e => changeNameHandler(e)}
             value={nameValue}
-            placeholder="Введите имя..."
+            placeholder="Введите имя/должность..."
             textOpacity={50}
             placeholderOpacity={50}
             isSettingsProfilePage
@@ -45,12 +45,12 @@ export const AddAdministratorPage = () => {
         <div style={{ marginBottom: px(10) }}>
           <StyledInput
             numberType
+            title="ID кабинета"
             onChange={e => changeRoomHandler(e)}
             value={roomValue}
             placeholder="Введите ID кабинета Адм…"
             textOpacity={50}
             placeholderOpacity={50}
-            isSettingsProfilePage
             error={!isValid}
           />
         </div>

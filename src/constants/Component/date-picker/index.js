@@ -583,6 +583,7 @@ export const priceModal = [
 
 export const period = {
   period: [
+    '30 минут',
     '1 час',
     '2 часа',
     '3 часа',
@@ -1106,9 +1107,6 @@ export const assistantDataWithZero = {
   ],
 };
 
-
-
-
 export const arrayTest = {
   month: [
     'Январь',
@@ -1316,5 +1314,5 @@ export const periodData = {
   ],
 };
 export const sectorData = {
-  sectorSide: ['-','Л', 'П'],
+  sectorSide: ['-', 'Л', 'П'],
 };

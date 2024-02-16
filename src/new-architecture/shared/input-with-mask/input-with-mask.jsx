@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 import React, { useLayoutEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
 
@@ -5,9 +6,8 @@ import { px } from '../../utils';
 
 export const InputWithMask = ({
   title,
-  value,
+  value: defaultValue,
   onChange,
-  setFormatedString,
   isSettingsProfilePage,
   bigTitle,
   isBorder,
@@ -17,17 +17,11 @@ export const InputWithMask = ({
   style,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
-  const [inputValue, setInputValue] = useState(value);
+  const [value, setValue] = useState(defaultValue);
 
   useLayoutEffect(() => {
-    setInputValue(value);
-  }, [value]);
-
-  const handleChangeInputValue = e => {
-    const newVal = setFormatedString(e.target.value);
-    setInputValue(newVal);
-    if (onChange) onChange(newVal);
-  };
+    setValue(defaultValue);
+  }, [defaultValue]);
 
   return (
     <div
@@ -43,17 +37,6 @@ export const InputWithMask = ({
         ...style,
       }}
     >
-      <span
-        style={{
-          position: 'absolute',
-          fontSize: px(20),
-          top: px(29.5),
-          fontWeight: 400,
-          lineHeight: px(26),
-        }}
-      >
-        {inputValue?.replaceAll(maskChar, ' ')}
-      </span>
       <p
         className="font-normal text-[black] opacity-50"
         style={{
@@ -65,22 +48,41 @@ export const InputWithMask = ({
       >
         {title}
       </p>
-      <InputMask
-        mask={mask}
-        maskplaceholder={mask}
-        alwaysShowMask
-        maskChar={maskChar}
+      <input
         className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
         style={{
           fontSize: px(20),
           lineHeight: px(26),
           height: px(60),
-          opacity: 0.5,
+          zIndex: 10,
+          background: 'transparent',
+          marginBottom: px(isFocus ? -24 : -26),
+        }}
+        placeholder={`${value}${
+          mask
+            ?.replaceAll?.('9', maskChar)
+            ?.replaceAll?.('a', maskChar)
+            ?.replaceAll?.('*', maskChar)
+            ?.slice?.(value?.length) ?? ''
+        }`}
+      />
+      <InputMask
+        mask={mask}
+        alwaysShowMask
+        maskChar=""
+        className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+          height: px(60),
           zIndex: 10,
           background: 'transparent',
         }}
-        onChange={e => handleChangeInputValue(e)}
-        value={inputValue}
+        onChange={e => {
+          setValue(e.target.value);
+          if (onChange) onChange(e.target.value);
+        }}
+        value={value}
         onFocus={() => setIsFocus(true)}
         onBlur={() => setIsFocus(false)}
       />

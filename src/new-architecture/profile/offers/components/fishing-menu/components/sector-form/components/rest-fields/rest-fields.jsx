@@ -1,15 +1,15 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { StyledInput } from '../../../../../../../../../components/styled-input';
 import {
   alphabet,
   assistantData,
+  assistantDataWithZero,
   sectorData,
-  assistantDataWithZero
 } from '../../../../../../../../../constants/Component/date-picker';
 import { useDidMountEffect } from '../../../../../../../../hooks';
 import { Button, DynamicImageSlider, Picker } from '../../../../../../../../shared';
@@ -19,7 +19,7 @@ import { useProfile } from '../../../../../../../hooks';
 import { numberStringToArray } from '../../../../../../helpers/sector.helpers';
 import { Division } from '../division';
 
-export const RestFields = () => {
+export const RestFields = ({ error }) => {
   const {
     data: { sectorFields },
     setData: setProfile,
@@ -29,13 +29,16 @@ export const RestFields = () => {
 
   const [showNumberPicker, setShowNumberPicker] = useState(false);
 
-  const setSectorFields = payload =>
-    setProfile({
-      sectorFields: {
-        ...sectorFields,
-        ...payload,
-      },
-    });
+  const setSectorFields = useCallback(
+    payload =>
+      setProfile({
+        sectorFields: {
+          ...sectorFields,
+          ...payload,
+        },
+      }),
+    [JSON.stringify(sectorFields)],
+  );
 
   const {
     type,
@@ -71,21 +74,25 @@ export const RestFields = () => {
     });
   }, [JSON.stringify(watersideObject)]);
 
+  console.log('SECTOR FIELDS REST', sectorFields);
+
   return (
     <Division type={type} open>
       <CheckboxFieldGroup
-        multiple
         title="Объект"
+        id="watersideObject"
+        error={error === 'watersideObject'}
         items={[
           { label: 'Отель', value: 'hotel' },
           { label: 'Коттедж', value: 'cottage' },
-          { label: 'Домик', value: 'littleHouse' },
-          { label: 'Беседка', value: 'alcovObject' },
-          { label: 'Сафари - тент,лодж,...', value: 'safariTent' },
+          { label: 'Домик', value: 'house' },
+          { label: 'Эко - Домик', value: 'ecoHouse' },
+          { label: 'Беседка', value: 'alcove' },
+          { label: 'Сафари - тент,лодж,...', value: 'tent' },
           { label: 'Баня,сауна,...', value: 'bath' },
         ]}
-        value={watersideObject}
-        onChange={watersideObject => setSectorFields({ watersideObject })}
+        value={watersideObject?.[0]}
+        onChange={watersideObject => setSectorFields({ watersideObject: [watersideObject] })}
       />
       <div className="w-full" style={{ paddingTop: px(20) }}>
         <StyledInput
@@ -99,7 +106,13 @@ export const RestFields = () => {
       <div className="flex flex-row items-center" style={{ marginTop: px(-25) }}>
         <p
           className="font-normal"
-          style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+          id="number"
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            marginRight: px(34),
+            color: error === 'number' ? 'red' : 'inherit',
+          }}
         >
           Номер
         </p>
@@ -123,11 +136,16 @@ export const RestFields = () => {
             sectorShoreNumber: assistantData?.assistant,
             sectorShoreLetter: alphabet?.letters,
           }}
-          onChange={v =>
+          onChange={v => {
+            console.log('PICKER ON CHANGE', v);
+
             setSectorFields({
-              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.filter(item => item !== '-')?.join(''),
-            })
-          }
+              ...sectorFields,
+              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
+                ?.filter(item => item !== '-')
+                ?.join(''),
+            });
+          }}
           value={{
             sectorShoreSide: numberArray?.[0],
             sectorShoreNumber: numberArray?.[1],
@@ -281,7 +299,9 @@ export const RestFields = () => {
                 picker: {
                   title: 'Спальное место',
                   data: {
-                    sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
+                    sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem =>
+                      mappedItem.toString(),
+                    ),
                   },
                   value: {
                     sleepPlaces,
@@ -321,7 +341,12 @@ export const RestFields = () => {
           Фото. Видео
         </p>
         <div>
-          <DynamicImageSlider items={photos} onChange={photos => setSectorFields({ photos })} />
+          <DynamicImageSlider
+            items={photos}
+            onChange={photos =>
+              setSectorFields({ photos: photos?.map?.(i => ({ src: i?.src, first: !!i?.first })) })
+            }
+          />
         </div>
       </div>
       <div className="w-full">
@@ -336,7 +361,14 @@ export const RestFields = () => {
           Схема. Размещение на карте
         </p>
         <div>
-          <DynamicImageSlider items={schemas} onChange={schemas => setSectorFields({ schemas })} />
+          <DynamicImageSlider
+            items={schemas}
+            onChange={schemas =>
+              setSectorFields({
+                schemas: schemas?.map?.(i => ({ src: i?.src, first: !!i?.first })),
+              })
+            }
+          />
         </div>
       </div>
       <div

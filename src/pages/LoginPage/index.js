@@ -206,7 +206,7 @@ export const LoginPage = () => {
               </div>
             </div>
           ) : (
-            <div className="flex justify-between">
+            <div className="flex justify-between" style={{ marginTop: px(89) }}>
               <div
                 className="cursor-pointer whitespace-nowrap font-normal text-[#0a84fe]"
                 style={{

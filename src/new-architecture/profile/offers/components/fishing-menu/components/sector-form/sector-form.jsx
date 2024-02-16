@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../constants/Component/date-picker';
 import { Picker, Popup } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
+import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
 import {
   mapFieldsToPayload,
@@ -18,13 +19,13 @@ import {
 import { propagateSector, sectorRequest } from '../../../../services/sector.service';
 import { Sector } from '../sector';
 import { CreateSimilar, FishingFields, Propagate, RestFields, ServiceFields } from './components';
+import { useDidMountEffect } from '../../../../../../hooks';
 
 export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const {
     data: { sectorFields, selectedLocationId, locations },
     setData: setProfile,
     updateFunction: updateProfile,
-    initialState: { sectorFields: defaultSectorFields },
   } = useProfile();
 
   const setSectorFields = fields =>
@@ -38,37 +39,87 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [showNumberPicker, setShowNumberPicker] = useState();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [creation, setCreation] = useState(!defaultSector);
-  const [similar, setSimilar] = useState();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState();
 
   const selectedLocation = useMemo(
     () => locations?.find(location => location.id === selectedLocationId),
     [JSON.stringify(locations), selectedLocationId],
   );
 
-  const { number } = sectorFields || {};
+  const { number, place, services, watersideObject } = sectorFields || {};
   const { type: locationCategory } = selectedLocation;
 
   useEffect(() => {
+    console.log('settingdefault sector', defaultSector, mapSectorToFields(defaultSector));
     setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
 
-  useEffect(() => {
-    if (similar) setSectorFields(mapSectorToFields(similar));
-  }, [similar]);
+  // useEffect(() => {
+  //   if (defaultSector?.locationId !== selectedLocationId) {
+  //     console.log('changed location', defaultSector?.locationId, selectedLocationId);
+  //     setCreation(true);
+  //     console.log('setting default sector fields');
+  //     setSectorFields(INITIAL_STATE?.sectorFields);
+  //     console.log('sector fields', sectorFields);
+  //   }
+  // }, [defaultSector?.locationId, selectedLocationId]);
 
-  useEffect(() => {
-    if (defaultSector?.locationId !== selectedLocationId) {
-      setCreation(true);
-      setSectorFields(defaultSectorFields);
-    }
-  }, [defaultSector?.locationId, selectedLocationId]);
+  useDidMountEffect(() => {
+    console.log('changed location', defaultSector?.locationId, selectedLocationId);
+    setCreation(true);
+    console.log('setting default sector fields');
+    setSectorFields(INITIAL_STATE?.sectorFields);
+    console.log('sector fields', sectorFields);
+  }, [selectedLocationId]);
 
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
 
   console.log('SECTOR FIELDS', sectorFields);
 
   console.log('DEFAULT SECTOR', defaultSector);
+
+  const validate = () => {
+    if (!number || number === '0') {
+      setError('number');
+      document.querySelector?.('#number')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
+    }
+
+    if (locationCategory === 'FISHING') {
+      if (!place?.length) {
+        setError('place');
+        document.querySelector?.('#place')?.scrollIntoView?.({
+          behavior: 'smooth',
+        });
+        return false;
+      }
+    }
+
+    if (locationCategory === 'REST') {
+      if (!watersideObject?.length) {
+        setError('watersideObject');
+        document.querySelector?.('#watersideObject')?.scrollIntoView?.({
+          behavior: 'smooth',
+        });
+        return false;
+      }
+    }
+
+    if (locationCategory === 'SERVICE') {
+      if (!services?.length) {
+        setError('services');
+        document.querySelector?.('#services')?.scrollIntoView?.({
+          behavior: 'smooth',
+        });
+        return false;
+      }
+    }
+
+    return true;
+  };
 
   return (
     <>
@@ -93,13 +144,22 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
         >
           <div className="flex flex-row items-center justify-between">
-            <p className="font-normal opacity-50" style={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p
+              id="number"
+              className="font-normal"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                color: error === 'number' ? 'red' : 'inherit',
+                opacity: error === 'number' ? 1 : 0.5,
+              }}
+            >
               Сектор
             </p>
-            {number !== defaultSectorFields?.number && (
+            {number !== INITIAL_STATE?.sectorFields?.number && (
               <p
                 aria-hidden
-                onClick={() => setSectorFields({ number: defaultSectorFields?.number })}
+                onClick={() => setSectorFields({ number: INITIAL_STATE?.sectorFields?.number })}
                 className="cursor-pointer font-normal text-[#0A84FE]"
                 style={{ fontSize: px(15), lineHeight: px(20) }}
               >
@@ -138,7 +198,9 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
               }}
               onChange={v =>
                 setSectorFields({
-                  number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.filter(item => item !== '-')?.join(''),
+                  number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
+                    ?.filter(item => item !== '-')
+                    ?.join(''),
                 })
               }
               value={{
@@ -153,14 +215,14 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
         </div>
       )}
       <div style={{ paddingBottom: px(20) }}>
-        {locationCategory === 'FISHING' && <FishingFields />}
-        {locationCategory === 'REST' && <RestFields />}
-        {locationCategory === 'SERVICE' && <ServiceFields />}
+        {locationCategory === 'FISHING' && <FishingFields error={error} />}
+        {locationCategory === 'REST' && <RestFields error={error} />}
+        {locationCategory === 'SERVICE' && <ServiceFields error={error} />}
       </div>
 
       {locationCategory === 'FISHING' && (
         <>
-          <CreateSimilar onSubmit={v => setSimilar(v)} />
+          <CreateSimilar onSubmit={similar => setSectorFields(mapSectorToFields(similar))} />
           <Propagate
             onSubmit={(from, to) =>
               mapFieldsToPayload(sectorFields).then(sector =>
@@ -183,6 +245,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           disabled={loading}
           // onClick={sectorId ? updateData : sendData}
           onClick={() => {
+            if (!validate()) return;
             setLoading(true);
             sectorRequest(
               sectorFields,

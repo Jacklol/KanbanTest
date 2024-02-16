@@ -278,6 +278,7 @@ export const ObjectForm = ({ object }) => {
                   ),
                 );
                 if (files?.length) {
+                  console.log('loading Images', files);
                   await Promise.all(
                     files.map(async image => {
                       if (image?.src) {
@@ -398,9 +399,9 @@ export const ObjectForm = ({ object }) => {
             <DynamicImageSlider
               items={fields?.schemas?.map(src => ({
                 src,
-                onEdit: () => navigate(`/object-description/undefined/shema/new`),
-                onAdd: () => navigate(`/object-description/undefined/shema/new`),
               }))}
+              onEdit={() => navigate(`/object-description/${object?.id}/shema/new`)}
+              onAdd={() => navigate(`/object-description/${object?.id}/shema/new`)}
               crop={{
                 width: 141,
                 height: 216,

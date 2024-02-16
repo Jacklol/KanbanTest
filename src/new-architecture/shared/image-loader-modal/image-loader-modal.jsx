@@ -244,9 +244,9 @@ export const ImageLoaderModal = ({
           </CircleButton>
           {canBeFirst && (
             <CircleButton
-            style={{
-              paddingRight: px(3),
-            }}
+              style={{
+                paddingRight: px(3),
+              }}
               onClick={() =>
                 setItems(
                   items?.map?.(item => ({
@@ -260,7 +260,7 @@ export const ImageLoaderModal = ({
                   })),
                 )
               }
-              disabled={!currentItem?.savedImage}
+              disabled={!currentItem?.savedImage?.src}
               active={currentItem?.savedImage?.first}
               icon={{
                 type: TypesIcon.FIRST,

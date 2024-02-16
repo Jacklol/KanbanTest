@@ -1,5 +1,5 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
@@ -25,6 +25,8 @@ export const OffersEditPage = () => {
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
+  const prevScrollTop = useRef(0);
+  const [scrollActive, setScrollActive] = useState(true);
 
   const {
     data: { locations, selectedLocationId },
@@ -45,6 +47,20 @@ export const OffersEditPage = () => {
   }, [JSON.stringify(locations), selectedLocationId]);
 
   const { type: locationCategory } = selectedLocation || {};
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const { scrollTop } = document.documentElement;
+      if (scrollTop > prevScrollTop.current + 3) {
+        setScrollActive(false);
+      } else if (scrollTop < prevScrollTop.current - 1) {
+        setScrollActive(true);
+      }
+      prevScrollTop.current = scrollTop;
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="global-container">
@@ -95,7 +111,7 @@ export const OffersEditPage = () => {
               </div>
             </div>
 
-            <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
+            <div className="container flex justify-between" style={{ marginBottom: px(100) }}>
               <div
                 style={{
                   width: px(90),
@@ -372,6 +388,52 @@ export const OffersEditPage = () => {
           </>
         )}
         <div
+          className={`bottom_overlay-buttons ${
+            scrollActive ? 'scroll-active' : 'scroll-no-active'
+          }`}
+        >
+          <CircleButton
+            icon={{
+              type: TypesIcon.ADDPLUS,
+              viewBox: '0 0 26.95 26.95',
+              width: px(26.95),
+              height: px(26.95),
+            }}
+            onClick={() => setShowAddLocationModal(true)}
+          />
+
+          <CircleButton
+            onClick={() => setShowFishingMenuModal(true)}
+            icon={{
+              type: TypesIcon.PENSIL,
+              viewBox: '0 0 18.51 23.873',
+              width: px(18.51),
+              height: px(23.873),
+              fill: '#0A84FE',
+            }}
+          />
+          <CircleButton
+            onClick={() => setShowAccessMenuModal(true)}
+            icon={{
+              type: TypesIcon.ACCESS,
+              viewBox: '0 0 24.703 26.238',
+              width: px(24.703),
+              height: px(26.238),
+              fill: '#0A84FE',
+            }}
+          />
+          <CircleButton
+            icon={{
+              type: TypesIcon.PRICE,
+              viewBox: '0 0 23.355 26.228',
+              width: px(23.355),
+              height: px(26.228),
+              className: '[&_*]:!stroke-[#0A84FE]',
+            }}
+            onClick={() => setShowPriceMenuModal(true)}
+          />
+        </div>
+        {/* <div
           className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
             bottom: px(54),
@@ -418,7 +480,7 @@ export const OffersEditPage = () => {
             }}
             onClick={() => setShowPriceMenuModal(true)}
           />
-        </div>
+        </div> */}
 
         <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
           <AddLocation

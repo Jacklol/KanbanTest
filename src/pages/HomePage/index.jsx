@@ -31,10 +31,12 @@ import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
+import { Popup } from '../../new-architecture/shared';
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
@@ -72,6 +74,7 @@ export const HomePage = () => {
 
     dispatch(addSubscription({ email: subscription }));
     setIsChecked(isSubscribed);
+    setShowSubscriptionPopup(true);
   };
 
   const handleChangeEmail = e => {
@@ -356,6 +359,16 @@ export const HomePage = () => {
                 </Button>
               </div>
             </form>
+            {showSubscriptionPopup && (
+              <Popup
+                data={{
+                  single: true,
+                  title: 'Спасибо за подписку на рассылку',
+                  buttonLeftText: 'Ок',
+                }}
+                onClose={() => setShowSubscriptionPopup(false)}
+              />
+            )}
           </div>
         </section>
         <section className="home__ad home__ad--3 ip-0 cursor-pointer">

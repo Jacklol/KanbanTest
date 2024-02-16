@@ -25,13 +25,21 @@ export const mapProfileToFields = profile => ({
         : undefined) ?? INITIAL_PROFILE_FIELDS?.passportDetails?.image,
   },
   documents:
-    profile?.documents?.images?.map(({ url }) =>
-      url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
-    ) ?? INITIAL_PROFILE_FIELDS?.documents,
+    profile?.documents?.images
+      ?.slice?.()
+      ?.sort?.((a, b) => a.priority - b.priority)
+      ?.map(({ url }, index) => ({
+        src: url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
+        first: index === 0,
+      })) ?? INITIAL_PROFILE_FIELDS?.documents,
   departures:
-    profile?.departure?.images?.map(({ url }) =>
-      url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
-    ) ?? INITIAL_PROFILE_FIELDS?.departures,
+    profile?.departure?.images
+      ?.slice?.()
+      ?.sort?.((a, b) => a.priority - b.priority)
+      ?.map(({ url }, index) => ({
+        src: url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
+        first: index === 0,
+      })) ?? INITIAL_PROFILE_FIELDS?.departures,
   recommends:
     profile?.recommends?.map(rec => addLeadingZeros(rec?.recommendedId)) ??
     INITIAL_PROFILE_FIELDS?.recommends,
