@@ -173,7 +173,7 @@ export const ObjectPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal ... overflow-hidden text-ellipsis"
+              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
             >
               {event?.name || ''}
             </p>

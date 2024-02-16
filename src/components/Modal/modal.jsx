@@ -77,8 +77,8 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className=' flex justify-center items-stretch flex-col ' style={{
-          height:px(138),
-          padding: `${px(5)} ${px(10)} `,
+          height:px(134),
+          padding: `${px(0)} ${px(10)} `,
           width: px(290),
         }}>
         {data?.title && (
@@ -87,7 +87,6 @@ export const Modal = ({ id, onClose, data, path, pathSubmit }) => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              
             }}
           >
             {data?.title}
