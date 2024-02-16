@@ -434,7 +434,7 @@ export const ProfileForm = ({ profile }) => {
                 lineHeight: px(26),
               }}
             >
-              Фотографии (не &gt; 4 шт.)
+              Фотографии
             </p>
           </div>
 
