@@ -75,6 +75,7 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { UserCompetitionPage } from './UserCompetition';
 
 export const Router = () => (
   <StateProvider>
@@ -126,6 +127,14 @@ export const Router = () => (
         element={
           <RootRouter>
             <UserObjectPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.userCompetition}
+        element={
+          <RootRouter>
+            <UserCompetitionPage />
           </RootRouter>
         }
       />

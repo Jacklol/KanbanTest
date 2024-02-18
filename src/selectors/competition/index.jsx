@@ -1,0 +1,16 @@
+import { createSelector } from '@reduxjs/toolkit';
+
+export const selectRoot = ({ competition }) => competition;
+export const competitionsSelector = createSelector(
+  selectRoot,
+  competition => competition?.competitions,
+);
+export const competitionSelector = createSelector(
+  selectRoot,
+  competition => competition?.competition,
+);
+export const competitionLogoSelector = createSelector(selectRoot, competition => competition?.logo);
+export const competitionGallerySelector = createSelector(
+  selectRoot,
+  competition => competition?.gallery,
+);

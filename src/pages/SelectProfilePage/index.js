@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
 
-import { addActiveObjectId, logout } from '../../actions/auth';
+import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
+import { getCompetitionCabinetByProfile } from '../../actions/competition';
 import { getEvents } from '../../actions/event';
 import { getProfile } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
@@ -11,6 +12,7 @@ import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 
@@ -18,8 +20,9 @@ export const SelectProfile = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
+  const competitions = useSelector(competitionsSelector);
   const activeId = useSelector(authActiveIdSelector);
-  console.log('profile', profile);
+  console.log('competitions', competitions);
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -27,6 +30,7 @@ export const SelectProfile = () => {
   const [showAdd, setShowAdd] = useState(false);
   const [active, setActive] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [cabinetType, setCabinetType] = useState();
 
   const navigate = useNavigate();
 
@@ -60,7 +64,9 @@ export const SelectProfile = () => {
         // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-      ]?.concat(events)
+      ]
+        ?.concat(events?.map(event => ({ ...event, type: 'object' })))
+        ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
     : [];
 
   const onClickButtonSubmit = async () => {
@@ -73,7 +79,8 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    navigate(active === 100_000_000 ? '/profile' : `/user-object`);
+    dispatch(addActiveType({ activeType: cabinetType }));
+    navigate(active === 100_000_000 ? '/profile' : cabinetType === 'object' ? `/user-object` : `/user-competition`);
   };
 
   useEffect(() => {
@@ -85,6 +92,7 @@ export const SelectProfile = () => {
   useEffect(() => {
     if (profile?.id) {
       dispatch(getEvents({ profileId: profile?.id }));
+      dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
 
@@ -116,8 +124,11 @@ export const SelectProfile = () => {
                 borderRadius: px(0),
                 marginBottom: px(10),
               }}
-              key={item.id}
-              onClick={() => setActive(item?.id)}
+              key={item?.id}
+              onClick={() => {
+                setActive(item?.id);
+                setCabinetType(item?.type);
+              }}
               onKeyDown={() => setActive(item?.id)}
               className={`relative w-full font-normal ${
                 item?.id === active
@@ -129,7 +140,7 @@ export const SelectProfile = () => {
                       : 'border-[2px] border-solid border-[#000000] border-opacity-30'
               }`}
             >
-              {item.iconName && (
+              {item?.iconName && (
                 <div
                   className="absolute flex items-center justify-start"
                   style={{
@@ -141,7 +152,7 @@ export const SelectProfile = () => {
                     width={px(21.1)}
                     height={px(23.8)}
                     viewBox="0 0 21.1 23.8"
-                    type={item.iconName}
+                    type={item?.iconName}
                   />
                 </div>
               )}
@@ -160,7 +171,7 @@ export const SelectProfile = () => {
                   WebkitLineClamp: 1,
                 }}
               >
-                {item.name}
+                {item?.name}
               </div>
             </div>
           ))}

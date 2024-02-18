@@ -69,5 +69,6 @@ export const routes = {
   offerMenu: '/offer-menu',
   selection: '/selection',
   userObject: '/user-object',
+  userCompetition: '/user-competition',
   deleteCard: '/delete-card',
 };

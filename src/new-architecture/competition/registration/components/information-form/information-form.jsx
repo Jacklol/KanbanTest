@@ -1,0 +1,462 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+/* eslint-disable import/no-unresolved */
+/* eslint-disable react/jsx-no-useless-fragment */
+/* eslint-disable no-shadow */
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { createCompetitionEvent, updateCompetitionEvent } from '../../../../../actions/competition';
+import { Button } from '../../../../../components';
+import { px } from '../../../../../constants/Px';
+import { authActiveIdSelector } from '../../../../../selectors/auth';
+import { Textarea } from '../../../../shared';
+import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
+import { useCompetition } from '../../../hooks';
+
+export const InformationForm = ({ information: defaultInformation, onClose }) => {
+  const dispatch = useDispatch();
+  const activeId = useSelector(authActiveIdSelector);
+
+  const { updateFunction: updateCompetition } = useCompetition();
+
+  const {
+    placeDescription,
+    sponsors,
+    perticipantsNumber,
+    prizePool,
+    contributionsAmount,
+    participantsList,
+    registrationProcedure,
+    participationPayment,
+    regulations,
+    program,
+    tournamentType,
+    participantType,
+    standings,
+    discipline,
+    direction,
+    fishType,
+    rules,
+  } = defaultInformation || {};
+
+  const [calendar, setCalendar] = useState(rules ? rules[0] : '');
+  const [common, setCommon] = useState(rules ? rules[1] : '');
+  const [registration, setRegistration] = useState(rules ? rules[2] : '');
+  const [result, setResult] = useState(rules ? rules[3] : '');
+  const [rank, setRank] = useState(rules ? rules[4] : '');
+  const [rule, setRule] = useState(rules ? rules[5] : '');
+  const [fall, setFall] = useState(rules ? rules[6] : '');
+
+  const [dataForRequest, setDataForRequest] = useState({
+    placeDescription: '',
+    sponsors: '',
+    perticipantsNumber: '',
+    prizePool: '',
+    contributionsAmount: '',
+    participantsList: '',
+    registrationProcedure: '',
+    participationPayment: '',
+    regulations: '',
+    program: '',
+    tournamentType: [],
+    participantType: [],
+    standings: [],
+    discipline: [],
+    direction: [],
+    fishType: [],
+    rules: ['', '', '', '', '', '', ''],
+  });
+
+  const setFields = field => {
+    setDataForRequest({
+      ...dataForRequest,
+      ...field,
+    });
+  };
+
+  useEffect(() => {
+    if (defaultInformation) {
+      setDataForRequest({ ...defaultInformation });
+    }
+  }, [defaultInformation]);
+
+  return (
+    <div
+      className="container w-full"
+      style={{
+        paddingBottom: px(80),
+        paddingTop: px(80),
+      }}
+    >
+      <div style={{ marginBottom: px(16) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(43) }}>Информация</p>
+        <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+          Работа с сервисом будет еще удобнее, если Вы заполните все формы
+        </p>
+      </div>
+      <Textarea
+        placeholder="Введите текст"
+        title="Место проведения"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={placeDescription}
+        onChange={placeDescription => setFields({ placeDescription })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Организаторы"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={sponsors}
+        onChange={sponsors => setFields({ sponsors })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Количество участников"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={perticipantsNumber}
+        onChange={perticipantsNumber => setFields({ perticipantsNumber })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Призовой фонд"
+        style={{
+          height: px(330),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={prizePool}
+        onChange={prizePool => setFields({ prizePool })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Сумма взносов"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={contributionsAmount}
+        onChange={contributionsAmount => setFields({ contributionsAmount })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Список участников"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={participantsList}
+        onChange={participantsList => setFields({ participantsList })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Порядок регистрации"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={registrationProcedure}
+        onChange={registrationProcedure => setFields({ registrationProcedure })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Оплата участия"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={participationPayment}
+        onChange={participationPayment => setFields({ participationPayment })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Регламент"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={regulations}
+        onChange={regulations => setFields({ regulations })}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="Программа"
+        style={{
+          height: px(130),
+          marginBottom: px(40),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={program}
+        onChange={program => setFields({ program })}
+      />
+      <div style={{ marginBottom: px(16) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(43) }}>Фильтры</p>
+        <p style={{ fontSize: px(15), lineHeight: px(20) }}>Характеристики</p>
+      </div>
+
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Вид турнира"
+          items={[
+            { label: 'Коммерческий', value: 'Коммерческий' },
+            { label: 'Рейтинговый', value: 'Рейтинговый' },
+            { label: 'Любительский', value: 'Любительский' },
+            { label: 'Профессиональный', value: 'Профессиональный' },
+          ]}
+          value={tournamentType}
+          onChange={tournamentType => setFields({ tournamentType })}
+        />
+      </div>
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Тип участников"
+          items={[
+            { label: 'Все желающие', value: 'Все желающие' },
+            { label: 'Молодежный', value: 'Молодежный' },
+            { label: 'Детский', value: 'Детский' },
+            { label: 'Женский', value: 'Женский' },
+            { label: 'Мужской', value: 'Мужской' },
+          ]}
+          value={participantType}
+          onChange={participantType => setFields({ participantType })}
+        />
+      </div>
+
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Зачет"
+          items={[
+            { label: 'Личный', value: 'Личный' },
+            { label: 'Командный', value: 'Командный' },
+            { label: 'Лично-командный', value: 'Лично-командный' },
+          ]}
+          value={standings}
+          onChange={standings => setFields({ standings })}
+        />
+      </div>
+
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Дисциплина"
+          items={[
+            { label: 'Карпфишинг', value: 'Карпфишинг' },
+            { label: 'Ловля форели', value: 'Ловля форели' },
+            { label: 'Фидер. Донка', value: 'Фидер. Донка' },
+          ]}
+          value={discipline}
+          onChange={discipline => setFields({ discipline })}
+        />
+      </div>
+
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Направление"
+          items={[
+            { label: 'Платная', value: 'Платная' },
+            { label: 'Трофейная (от 20 кг )', value: 'Трофейная (от 20 кг )' },
+            { label: 'Зимняя со льда', value: 'Зимняя со льда' },
+          ]}
+          value={direction}
+          onChange={direction => setFields({ direction })}
+        />
+      </div>
+
+      <div style={{ marginBottom: px(40) }}>
+        <CheckboxFieldGroup
+          multiple
+          title="Виды рыб"
+          items={[
+            { label: 'Карп', value: 'Карп' },
+            { label: 'Белый амур', value: 'Белый амур' },
+            { label: 'Черный амур', value: 'Черный амур' },
+          ]}
+          value={fishType}
+          onChange={fishType => setFields({ fishType })}
+        />
+      </div>
+
+      <div style={{ marginBottom: px(16) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(32) }}>Условия</p>
+        <p style={{ fontSize: px(32), lineHeight: px(32) }}>и правила</p>
+        <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+          Работа с сервисом будет еще удобнее, если Вы заполните все формы
+        </p>
+      </div>
+      <Textarea
+        placeholder="Введите текст"
+        title="1. Календарь"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={calendar}
+        onChange={calendar => setCalendar(calendar)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="2. Основные положения"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={common}
+        onChange={common => setCommon(common)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="3. Регистрация. Взносы …"
+        style={{
+          height: px(130),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={registration}
+        onChange={registration => setRegistration(registration)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="4. Результаты"
+        style={{
+          height: px(330),
+          marginBottom: px(14),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={result}
+        onChange={result => setResult(result)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="5. Рейтинг команд"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={rank}
+        onChange={rank => setRank(rank)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="6. Основные правила"
+        style={{
+          height: px(130),
+          marginBottom: px(10),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={rule}
+        onChange={rule => setRule(rule)}
+      />
+      <Textarea
+        placeholder="Введите текст"
+        title="7. Нарушения правил"
+        style={{
+          height: px(130),
+          marginBottom: px(40),
+          paddingTop: px(4),
+          paddingLeft: px(18),
+          paddingRight: px(18),
+        }}
+        value={fall}
+        onChange={fall => setFall(fall)}
+      />
+
+      <Button
+        style={{ width: '100%' }}
+        fontSize={20}
+        lineHeight={26}
+        height={60}
+        borderRadius={0}
+        /* disabled={loading} */
+        onClick={async () => {
+          // eslint-disable-next-line unicorn/prefer-ternary
+          if (defaultInformation) {
+            await dispatch(
+              updateCompetitionEvent({
+                data: {
+                  ...dataForRequest,
+                  rules: [calendar, common, registration, result, rank, rule, fall],
+                },
+                id: defaultInformation.id,
+              }),
+            );
+          } else {
+            await dispatch(
+              createCompetitionEvent({
+                // eslint-disable-next-line unicorn/no-useless-spread
+                ...{
+                  ...dataForRequest,
+                  rules: [calendar, common, registration, result, rank, rule, fall],
+                },
+                cabinetId: activeId,
+              }),
+            );
+          }
+          updateCompetition();
+          onClose();
+        }}
+      >
+        Сохранить
+      </Button>
+    </div>
+  );
+};
+
+export default InformationForm;

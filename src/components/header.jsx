@@ -7,6 +7,7 @@ import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import {
   authActiveIdSelector,
+  authActiveType,
   authSelector,
   isBiometricSelector,
   isCodeSelector,
@@ -17,6 +18,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { getCompetitionCabinet } from '../actions/competition/thunks';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -28,14 +30,19 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
   const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
-const golfButtonNavigate = 
-  activeId === 100_000_000 || activeId === undefined ? '/' : `/object/${activeId}`
+  const golfButtonNavigate =
+    activeId === 100_000_000 || activeId === undefined
+      ? '/'
+      : activeType === 'object'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -70,7 +77,9 @@ const golfButtonNavigate =
 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
-      dispatch(getEvent({ id: activeId }));
+      activeType === 'object'
+        ? dispatch(getEvent({ id: activeId }))
+        : dispatch(getCompetitionCabinet({ id: activeId }));
     }
   }, [activeId]);
 

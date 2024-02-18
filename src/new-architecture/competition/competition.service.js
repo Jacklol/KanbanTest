@@ -1,5 +1,3 @@
-/* eslint-disable security/detect-object-injection */
-/* eslint-disable no-restricted-syntax */
 import { getCompetitionCabinet, getCompetitionEvent } from '../../api/competition';
 
 export const getCompetition = async ({ competitionId = 3 }) => {
