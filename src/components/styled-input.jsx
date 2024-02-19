@@ -45,7 +45,7 @@ export const StyledInput = ({
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
-  
+
   return (
     <div
       className={`${options && `relative`} flex-column flex min-w-full justify-center ${
@@ -155,14 +155,15 @@ export const StyledInput = ({
             value={value}
             onChange={e => onChange(e, title)}
             style={{
-              lineHeight: `${px(26)}`,
-              fontSize: `${px(20)}`,
-              height: `${px(26)}`,
+              lineHeight: px(26),
+              paddingRight: px(20),
+              fontSize: px(20),
+              height: px(26),
               opacity: (value === 'Выбор из списка' || value === '') && 0.5,
               background: 'transparent',
               zIndex: 3,
             }}
-            className={`min-w-full  appearance-none font-normal  outline-none focus:outline-none `}
+            className="... min-w-full appearance-none truncate font-normal outline-none focus:outline-none"
             onFocus={onFocus}
             onBlur={onBlur}
             disabled={!!(navigate || disabled)}

@@ -36,9 +36,12 @@ export const mapSectorToFields = sector => {
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,
     freeZoneNumber: sector?.place?.number ?? def?.freeZoneNumber,
     photos:
-      sector?.images?.map?.(({ url }) => ({
-        src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
-      })) ?? def?.photos,
+      sector?.images
+        ?.sort?.((a, b) => a.priority - b.priority)
+        ?.map?.(({ url }, index) => ({
+          src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+          first: index === 0,
+        })) ?? def?.photos,
     schemas:
       sector?.schemas?.map?.(({ url }) => ({
         src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,

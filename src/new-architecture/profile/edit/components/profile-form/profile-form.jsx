@@ -19,12 +19,13 @@ import {
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { DynamicImageSlider, Icon, ImageLoaderModal } from '../../../../shared';
+import { DynamicImageSlider, Icon, ImageLoaderModal, InputWithMask } from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
+import { deleteImage } from '../../../../../api/image';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -231,19 +232,21 @@ export const ProfileForm = ({ profile }) => {
               Паспорт
             </p>
           </div>
-          <StyledInput
+          <InputWithMask
             title="Серия и номер"
-            placeholder="XX XX XXXXXX"
-            value={fields?.passportDetails?.passportNumber}
-            onChange={e =>
+            value={fields?.passportDetails?.passportNumber || ''}
+            onChange={passportNumber =>
               setFields({
                 ...fields,
-                passportDetails: { ...fields?.passportDetails, passportNumber: e.target.value },
+                passportDetails: { ...fields?.passportDetails, passportNumber },
               })
             }
-            isMarginBottom
-            textOpacity={50}
-            placeholderOpacity={50}
+            isBorder
+            mask="** 99 999999"
+            maskChar="X"
+            style={{
+              marginBottom: px(10),
+            }}
           />
           <StyledInput
             title="Кем выдан"
@@ -259,33 +262,37 @@ export const ProfileForm = ({ profile }) => {
             textOpacity={50}
             placeholderOpacity={50}
           />
-          <StyledInput
+          <InputWithMask
             title="Дата выдачи"
-            placeholder="00.00.0000"
-            value={fields?.passportDetails?.issueDate}
-            onChange={e =>
+            value={fields?.passportDetails?.issueDate || ''}
+            onChange={issueDate =>
               setFields({
                 ...fields,
-                passportDetails: { ...fields?.passportDetails, issueDate: e.target.value },
+                passportDetails: { ...fields?.passportDetails, issueDate },
               })
             }
-            isMarginBottom
-            textOpacity={50}
-            placeholderOpacity={50}
+            isBorder
+            mask="99.99.9999"
+            maskChar="0"
+            style={{
+              marginBottom: px(10),
+            }}
           />
-          <StyledInput
+          <InputWithMask
             title="Код подразделения"
-            placeholder="XXX-XXX"
-            value={fields?.passportDetails?.divisionCode}
-            onChange={e =>
+            value={fields?.passportDetails?.divisionCode || ''}
+            onChange={divisionCode =>
               setFields({
                 ...fields,
-                passportDetails: { ...fields?.passportDetails, divisionCode: e.target.value },
+                passportDetails: { ...fields?.passportDetails, divisionCode },
               })
             }
-            isMarginBottom
-            textOpacity={50}
-            placeholderOpacity={50}
+            isBorder
+            mask="999-999"
+            maskChar="X"
+            style={{
+              marginBottom: px(10),
+            }}
           />
 
           <p
@@ -364,10 +371,11 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.documents?.map?.(src => ({ src }))}
+              items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={async files => {
                 // TODO: get rid of this
-                setFields({ ...fields, documents: files?.map?.(f => f.src) });
+                console.log('files', files);
+                setFields({ ...fields, documents: files });
 
                 const { data: profile } = await getProfile();
 
@@ -386,8 +394,8 @@ export const ProfileForm = ({ profile }) => {
                   const formData = new FormData();
 
                   await Promise.all(
-                    files?.map?.(async file =>
-                      formData.append('files', await urlToBlob(file?.src)),
+                    files?.map?.(async (file, index) =>
+                      formData.append('files', await urlToBlob(file?.src, index)),
                     ),
                   );
 
@@ -442,28 +450,25 @@ export const ProfileForm = ({ profile }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.departures?.map?.(src => ({ src }))}
+              items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={async files => {
-                setFields({ ...fields, departures: files?.map?.(f => f.src) });
+                setFields({ ...fields, departures: files });
                 const { data: profile } = await getProfile();
 
                 if (profile?.departure?.id) {
-                  await dispatch(
-                    deleteDeparture({
-                      id: profile?.departure?.id,
-                      body: {
-                        imageIds: profile?.departure?.images?.map?.(i => i.id),
-                      },
-                    }),
-                  );
+                  if (profile?.departure?.images?.length) {
+                    await Promise.all?.(
+                      profile?.departure?.images?.map(image => deleteImage({ id: image?.id })),
+                    );
+                  }
                 }
 
                 if (files?.length) {
                   const formData = new FormData();
 
                   await Promise.all(
-                    files?.map?.(async file =>
-                      formData.append('files', await urlToBlob(file?.src)),
+                    files?.map?.(async (file, index) =>
+                      formData.append('files', await urlToBlob(file?.src, index)),
                     ),
                   );
 
@@ -486,7 +491,7 @@ export const ProfileForm = ({ profile }) => {
           />
 
           <StyledInput
-            title=""
+            title="ID кабинета"
             error={rec1Error}
             placeholder="Введите ID кабинета"
             value={fields?.recommends?.[0]}
@@ -499,11 +504,11 @@ export const ProfileForm = ({ profile }) => {
             isMarginBottom
             textOpacity={50}
             placeholderOpacity={50}
-            isSettingsProfilePage
+            // isSettingsProfilePage
             numberType
           />
           <StyledInput
-            title="1"
+            title="ID кабинета"
             error={rec2Error}
             placeholder="Введите ID кабинета"
             value={fields?.recommends?.[1]}
@@ -516,7 +521,7 @@ export const ProfileForm = ({ profile }) => {
             isMarginBottom
             textOpacity={50}
             placeholderOpacity={50}
-            isSettingsProfilePage
+            // isSettingsProfilePage
             numberType
           />
 
@@ -604,24 +609,25 @@ export const ProfileForm = ({ profile }) => {
             iconHeight={px(34.821)}
             title="Другое"
           />
-          <StyledInput
+          <InputWithMask
             title="Что-то другое"
-            placeholder="XX XX XXXXXX"
-            value={other1}
-            onChange={e => setOther1(e.target.value)}
-            isMarginBottom
-            textOpacity={50}
-            placeholderOpacity={50}
+            mask="99 99 999999"
+            maskChar="X"
+            value={other1 || ''}
+            onChange={value => setOther1(value)}
+            style={{
+              marginBottom: px(10),
+            }}
           />
-          <StyledInput
+          <InputWithMask
             title="Что-то другое"
-            placeholder="OOOOOOO..."
-            value={other2}
-            onChange={e => setOther2(e.target.value)}
-            isMarginBottom
-            isBigMarginBottom
-            textOpacity={50}
-            placeholderOpacity={50}
+            mask="******..."
+            maskChar="O"
+            value={other2 || ''}
+            onChange={value => setOther2(value)}
+            style={{
+              marginBottom: px(10),
+            }}
           />
           <StyledInput
             title="Дата регистрации"
