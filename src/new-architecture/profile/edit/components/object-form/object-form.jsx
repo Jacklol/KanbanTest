@@ -319,21 +319,24 @@ export const ObjectForm = ({ object }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.gallery?.map(src => ({ src }))}
+              items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
               onChange={async files => {
                 await removeAttachments(object?.id, 'GALLERY');
 
                 if (files?.length) {
                   await Promise.all(
-                    files.map(async image => {
-                      const formData = new FormData();
+                    files
+                      ?.slice?.()
+                      ?.sort?.((a, b) => Number(b.first) - Number(a.first))
+                      ?.map?.(async (image, index) => {
+                        const formData = new FormData();
 
-                      formData.append('file', await urlToBlob(image?.src));
-                      formData.append('eventId', object?.id);
-                      formData.append('type', 'GALLERY');
-                      await addAttachment(formData);
-                      updateProfileFunction();
-                    }),
+                        formData.append('file', await urlToBlob(image?.src, index));
+                        formData.append('eventId', object?.id);
+                        formData.append('type', 'GALLERY');
+                        await addAttachment(formData);
+                        updateProfileFunction();
+                      }),
                   );
                 }
               }}
@@ -477,10 +480,7 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={
-                !fields?.contacts?.country  ||
-                !fields?.contacts?.region
-              }
+              disabled={!fields?.contacts?.country || !fields?.contacts?.region}
             />
             <StyledInput
               isBorder

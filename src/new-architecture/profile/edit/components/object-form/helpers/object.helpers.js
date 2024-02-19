@@ -21,9 +21,12 @@ export const mapObjectToFields = object => ({
       attachmentToSrc(object, 'RECREATION') ?? INITIAL_OBJECT_FIELDS?.attachments?.recreation,
   },
   gallery:
-    object?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')?.map(
-      ({ imageUrl }) => `${process.env.REACT_APP_STATIC_URL}${imageUrl}`,
-    ) ?? INITIAL_OBJECT_FIELDS?.gallery,
+    object?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
+      ?.sort?.((a, b) => a.priority - b.priority)
+      ?.map(({ imageUrl }, index) => ({
+        src: `${process.env.REACT_APP_STATIC_URL}${imageUrl}`,
+        first: index === 0,
+      })) ?? INITIAL_OBJECT_FIELDS?.gallery,
   schemas:
     object?.EventAttachment?.filter?.(att => att?.type === 'SCHEMA')?.map(
       ({ imageUrl }) => `${process.env.REACT_APP_STATIC_URL}${imageUrl}`,
