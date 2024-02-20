@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
@@ -12,13 +13,13 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
+import { competitionLogoSelector } from '../selectors/competition';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
-import { getCompetitionCabinet } from '../actions/competition/thunks';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -31,7 +32,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(logoObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
@@ -77,12 +78,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
-      activeType === 'object'
-        ? dispatch(getEvent({ id: activeId }))
-        : dispatch(getCompetitionCabinet({ id: activeId }));
+      dispatch(
+        activeType === 'object'
+          ? getEvent({ id: activeId })
+          : getCompetitionCabinet({ id: activeId }),
+      );
     }
   }, [activeId]);
 
+  // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (auth) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {

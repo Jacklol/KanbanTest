@@ -1,3 +1,5 @@
+/* eslint-disable import/no-named-default */
+/* eslint-disable import/no-unresolved */
 import ad2Image from '@assets/images/ad-2.png';
 import ad3Image from '@assets/images/ad-3.png';
 import ad5Image from '@assets/images/ad-5.png';
@@ -16,7 +18,7 @@ import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
-import { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -28,10 +30,10 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
+import { Popup } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Popup } from '../../new-architecture/shared';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -54,6 +56,7 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -278,6 +281,44 @@ export const HomePage = () => {
             </Link>
           </div>
         </section>
+
+        <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+          }}
+          className="bg-green "
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Соревнования
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <EventsCards
+                setShowAllEventsCards={setShowAllCompetitionsCards}
+                showAllEventsCards={showAllCompetitionsCards}
+                competitions
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section>
+
         <section
           style={{
             paddingTop: px(10),

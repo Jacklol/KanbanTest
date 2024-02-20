@@ -18,13 +18,14 @@ export const Card = ({
   outlined,
   link,
   id,
+  competitions,
   blocked,
   setShowPopup,
   ...props
 }) => {
   const navigate = useNavigate();
   const handleClick = id => {
-    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate(`/object/${id}`);
+    blocked === 'BLOCKED' ? navigate('/open-soon') : competitions ? navigate(`/competition/${id}`) : navigate(`/object/${id}`);
   };
 
   return (

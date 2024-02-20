@@ -14,3 +14,7 @@ export const competitionGallerySelector = createSelector(
   selectRoot,
   competition => competition?.gallery,
 );
+export const listOfCompetitionsSelector = createSelector(
+  selectRoot,
+  competition => competition?.listOfCompetitions,
+);

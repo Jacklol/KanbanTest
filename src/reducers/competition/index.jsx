@@ -1,7 +1,11 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getCompetitionCabinet, getCompetitionCabinetByProfile } from '../../actions/competition';
+import {
+  getCompetitionCabinet,
+  getCompetitionCabinetByProfile,
+  getCompetitions,
+} from '../../actions/competition';
 /* import { objectImageTypeSlider } from '../../constants/Component'; */
 
 export const competition = createReducer({}, builder => {
@@ -23,6 +27,10 @@ export const competition = createReducer({}, builder => {
               type: item?.type,
             }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
+  }));
+  builder.addCase(getCompetitions.fulfilled, (state, { payload }) => ({
+    ...state,
+    listOfCompetitions: payload?.data,
   }));
 });
 

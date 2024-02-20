@@ -11,7 +11,7 @@ import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
@@ -22,6 +22,7 @@ export const SelectProfile = () => {
   const events = useSelector(eventsSelector);
   const competitions = useSelector(competitionsSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
   console.log('competitions', competitions);
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
@@ -95,6 +96,8 @@ export const SelectProfile = () => {
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
+
+  console.log(activeType);
 
   return (
     <div className="global-container ">
@@ -207,18 +210,20 @@ export const SelectProfile = () => {
               Выйти
             </Button>
           </div>
-          <Link to="/registration-object">
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                marginTop: px(20),
-              }}
-              className="font-normal  text-[#0A84FE]"
-            >
-              Регистрация нового Объекта или Услуги
-            </p>
-          </Link>
+          {!activeType && (
+            <Link to="/profile#registration">
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  marginTop: px(20),
+                }}
+                className="font-normal  text-[#0A84FE]"
+              >
+                Регистрация нового Объекта или Услуги
+              </p>
+            </Link>
+          )}
 
           {showAlert && (
             <CustomAlert

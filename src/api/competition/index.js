@@ -1,7 +1,13 @@
 export { addCompetitionAttachment } from './add-competition-attachment';
+export { createCompetitionCabinet } from './create-competition-cabinet';
 export { createCompetitionEvent } from './create-competition-event';
+export { createCompetitionNews } from './create-competition-news';
 export { deleteCompetitionAttachment } from './delete-competition-attachment';
 export { getCompetitionCabinet } from './get-competition-cabinet';
 export { getCompetitionCabinetByProfile } from './get-competition-cabinet-by-profile';
 export { getCompetitionEvent } from './get-competition-event';
+export { getCompetitions } from './get-competitions';
+export { updateCompetitionCabinet } from './update-competition-cabinet';
 export { updateCompetitionEvent } from './update-competition-event';
+export { updateCompetitionNews } from './update-competition-news';
+export { updateCompetitionsContacts } from './update-competitions-contacts';

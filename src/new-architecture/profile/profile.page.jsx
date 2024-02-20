@@ -204,7 +204,7 @@ const handleScrollToTop = () => {
 export const ProfilePage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const prevScrollTop = useRef(0);
 
   const profile = useSelector(profileSelector);
@@ -231,7 +231,8 @@ export const ProfilePage = () => {
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (hash.includes('#')) window.location.href = '#registration';
+    else window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
@@ -380,6 +381,7 @@ export const ProfilePage = () => {
         </div>
         <Banner />
         <div
+          id="registration"
           className=" flex flex-col items-start"
           style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
         >
@@ -418,8 +420,20 @@ export const ProfilePage = () => {
                 flex-row items-center border-opacity-30 ${
                   item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
                 }`}
-                  onClick={item.id === 1 ? () => navigeRoute(`select-profile`) : () => {}}
-                  onKeyDown={item.id === 1 ? () => navigeRoute(`select-profile`) : () => {}}
+                  onClick={
+                    item.id === 1
+                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                      : item.id === 2
+                        ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                        : () => navigate(`/registration-object`, { state: { type: 'competition' } })
+                  }
+                  onKeyDown={
+                    item.id === 1
+                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                      : item.id === 2
+                        ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                        : () => navigate(`/registration-object`, { state: { type: 'competition' } })
+                  }
                 >
                   <h1
                     className="
