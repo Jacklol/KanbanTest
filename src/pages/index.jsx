@@ -403,12 +403,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.objectFeedback}
-        element={
-            <ObjectFeedbackPage /> 
-        }
-      />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route
         path={routes.demand}
         element={
