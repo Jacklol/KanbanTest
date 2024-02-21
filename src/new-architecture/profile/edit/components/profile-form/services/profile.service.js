@@ -44,9 +44,10 @@ export const updateProfile = async (dispatch, fields) => {
         // email: fields?.email,
         country: fields?.country,
         town: fields?.town,
+        id: profile?.id,
       }),
     );
-    await dispatch(profilePassport(formData));
+    await dispatch(profilePassport({data: formData, id: profile?.id}));
 
     if (profile?.recommends?.length) {
       await Promise.all(
@@ -76,10 +77,11 @@ export const updateProfile = async (dispatch, fields) => {
         telegramLinkVisible: fields?.socials?.telegramLinkVisible,
         viberLink: fields?.socials?.viberLink,
         viberLinkVisible: fields?.socials?.viberLinkVisible,
+        id: profile?.id,
       }),
     );
 
-    await dispatch(addAchievement(achivmentData));
+    await dispatch(addAchievement({ data: achivmentData, id: profile?.id }));
     await dispatch(getProfile());
   } catch {
     console.log('error');

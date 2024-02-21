@@ -63,7 +63,7 @@ export const Avatar = ({ profile }) => {
             const formDateFile = new FormData();
             formDateFile.append('files', file);
             formDateFile.append('files', file);
-            dispatch(profileAvatar(formDateFile));
+            dispatch(profileAvatar({data: formDateFile, id: profile?.id}));
           };
 
           reader.readAsDataURL(file);

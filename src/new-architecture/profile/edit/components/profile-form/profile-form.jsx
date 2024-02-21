@@ -472,7 +472,7 @@ export const ProfileForm = ({ profile }) => {
                     ),
                   );
 
-                  await dispatch(addDeparture(formData));
+                  await dispatch(addDeparture({ data: formData, id: profile?.id }));
                 }
 
                 updateProfileFunction();
