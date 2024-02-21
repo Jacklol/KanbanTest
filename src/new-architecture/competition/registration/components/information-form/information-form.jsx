@@ -13,7 +13,7 @@ import { createCompetitionEvent, updateCompetitionEvent } from '../../../../../a
 import { Button } from '../../../../../components';
 import { px } from '../../../../../constants/Px';
 import { authActiveIdSelector } from '../../../../../selectors/auth';
-import { Textarea } from '../../../../shared';
+import { PeriodSetter, Textarea } from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { useCompetition } from '../../../hooks';
 
@@ -34,8 +34,11 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     participationPayment,
     regulations,
     program,
+    periodStart,
+    periodEnd,
     tournamentType,
     participantType,
+    registrationStart,
     standings,
     discipline,
     direction,
@@ -50,6 +53,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [rank, setRank] = useState(rules ? rules[4] : '');
   const [rule, setRule] = useState(rules ? rules[5] : '');
   const [fall, setFall] = useState(rules ? rules[6] : '');
+  const [start, setStart] = useState(periodStart || null);
+  const [end, setEnd] = useState(periodEnd || null);
+  const [startReg, setStartReg] = useState(periodStart || null);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -62,6 +68,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     participationPayment: '',
     regulations: '',
     program: '',
+    periodStart: null,
+    periodEnd: null,
+    registrationStart: null,
     tournamentType: [],
     participantType: [],
     standings: [],
@@ -77,6 +86,18 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       ...field,
     });
   };
+
+  useEffect(() => {
+    setFields({ periodEnd: end });
+  }, [end]);
+
+  useEffect(() => {
+    setFields({ periodStart: start });
+  }, [start]);
+
+  useEffect(() => {
+    setFields({ registrationStart: startReg });
+  }, [startReg]);
 
   useEffect(() => {
     if (defaultInformation) {
@@ -111,6 +132,21 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         value={placeDescription}
         onChange={placeDescription => setFields({ placeDescription })}
       />
+      <div>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            opacity: 0.5,
+            fontWeight: 400,
+            paddingLeft: px(18),
+          }}
+        >
+          Период проведения
+        </p>
+        <PeriodSetter start={start} end={end} onChangeStart={setStart} onChangeEnd={setEnd} />
+      </div>
+
       <Textarea
         placeholder="Введите текст"
         title="Организаторы"
@@ -137,6 +173,20 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         value={perticipantsNumber}
         onChange={perticipantsNumber => setFields({ perticipantsNumber })}
       />
+      <div>
+        <p
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            opacity: 0.5,
+            fontWeight: 400,
+            paddingLeft: px(18),
+          }}
+        >
+          Старт регистрации
+        </p>
+        <PeriodSetter start={startReg} onChangeStart={setStartReg} />
+      </div>
       <Textarea
         placeholder="Введите текст"
         title="Призовой фонд"

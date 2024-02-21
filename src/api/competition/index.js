@@ -1,8 +1,10 @@
 export { addCompetitionAttachment } from './add-competition-attachment';
+export { addCompetitionRegistration } from './add-competition-registration';
 export { createCompetitionCabinet } from './create-competition-cabinet';
 export { createCompetitionEvent } from './create-competition-event';
 export { createCompetitionNews } from './create-competition-news';
 export { deleteCompetitionAttachment } from './delete-competition-attachment';
+export { deleteCompetitionEvent } from './delete-competition-event';
 export { getCompetitionCabinet } from './get-competition-cabinet';
 export { getCompetitionCabinetByProfile } from './get-competition-cabinet-by-profile';
 export { getCompetitionEvent } from './get-competition-event';

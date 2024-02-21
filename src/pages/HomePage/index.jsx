@@ -286,6 +286,7 @@ export const HomePage = () => {
           style={{
             paddingTop: px(10),
             paddingBottom: px(20),
+            marginBottom: px(10),
           }}
           className="bg-green "
         >

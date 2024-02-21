@@ -7,6 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import React, { useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -14,16 +15,14 @@ import competition from '../../../assets/images/competition.png';
 import { CardInformation, HeaderColorBack } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton } from '../../shared';
+import { Button } from '../../shared';
 import { useCompetition } from '../hooks';
-import { InformationForm } from './components/information-form/information-form';
 
 export const CompetitionRegistrationPage = () => {
-  const [showInformationForm, setShowInformationForm] = useState(false); // form for edit
   const [hide, setHide] = useState(false); // expand data
   const [activeIndex, setActiveIndex] = useState(0); // choosen reg
-  const [information, setInformation] = useState();
+  const navigate = useNavigate();
+  const { id } = useParams();
 
   const {
     data: { competitions },
@@ -34,97 +33,94 @@ export const CompetitionRegistrationPage = () => {
       <div className="fixed left-0 top-0 z-10 w-full bg-[white]">
         <HeaderColorBack onClick={async () => console.log('Back')} />
       </div>
-
-      {!showInformationForm && (
-        <div
-          className="w-full"
-          style={{
-            paddingBottom: px(40),
-            paddingTop: px(80),
-            width: px(320),
-          }}
-        >
-          <div style={{ marginBottom: px(17) }}>
-            <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>Регистрация</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
-              Добавьте соревнование
-            </p>
-          </div>
-          <Swiper
-            slidesPerView={1.1852}
-            spaceBetween={10}
-            cards
-            onRealIndexChange={element => setActiveIndex(element.activeIndex)}
-            centeredSlides
-            modules={[Pagination]}
-            pagination={{ clickable: true }}
-            style={{ height: px(218) }}
-          >
-            {(competitions?.length === 0 ? [{}] : competitions)?.map((item, index) => (
-              // eslint-disable-next-line react/no-array-index-key
-              <SwiperSlide key={index}>
-                <div className="relative" style={{ width: px(270), height: px(218) }}>
-                  <img
-                    src={competition}
-                    alt="card"
-                    style={{ width: px(270), height: px(218), objectFit: 'cover' }}
-                  />
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: px(105),
-                      left: px(30),
-                      color: 'white',
-                      fontSize: px(32),
-                      lineHeight: px(43),
-                    }}
-                  >
-                    0000
-                  </span>
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: px(167),
-                      left: px(12),
-                      color: 'white',
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                  >
-                    000
-                  </span>
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: px(167),
-                      left: px(53),
-                      color: 'white',
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                  >
-                    00
-                  </span>
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: px(167),
-                      left: px(90),
-                      color: 'white',
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                  >
-                    00
-                  </span>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+      <div
+        className="w-full"
+        style={{
+          paddingBottom: px(40),
+          paddingTop: px(80),
+          width: px(320),
+        }}
+      >
+        <div style={{ marginBottom: px(17) }}>
+          <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>Регистрация</p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
+            Добавьте соревнование
+          </p>
         </div>
-      )}
+        <Swiper
+          slidesPerView={1.1852}
+          spaceBetween={10}
+          cards
+          onRealIndexChange={element => setActiveIndex(element.activeIndex)}
+          centeredSlides
+          modules={[Pagination]}
+          pagination={{ clickable: true }}
+          style={{ height: px(218) }}
+        >
+          {(competitions?.length === 0 ? [{}] : competitions)?.map((item, index) => (
+            // eslint-disable-next-line react/no-array-index-key
+            <SwiperSlide key={index}>
+              <div className="relative" style={{ width: px(270), height: px(218) }}>
+                <img
+                  src={competition}
+                  alt="card"
+                  style={{ width: px(270), height: px(218), objectFit: 'cover' }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: px(105),
+                    left: px(30),
+                    color: 'white',
+                    fontSize: px(32),
+                    lineHeight: px(43),
+                  }}
+                >
+                  0000
+                </span>
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: px(167),
+                    left: px(12),
+                    color: 'white',
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  000
+                </span>
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: px(167),
+                    left: px(53),
+                    color: 'white',
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  00
+                </span>
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: px(167),
+                    left: px(90),
+                    color: 'white',
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                  }}
+                >
+                  00
+                </span>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
 
-      {!showInformationForm && (
+      {/* {!showInformationForm && (
         <div
           className="fixed flex w-full flex-row items-center justify-center"
           style={{
@@ -163,143 +159,173 @@ export const CompetitionRegistrationPage = () => {
             />
           )}
         </div>
-      )}
+      )} */}
 
-      {showInformationForm && (
+      {/* {showInformationForm && (
         <InformationForm information={information} onClose={() => setShowInformationForm(false)} />
-      )}
+      )} */}
 
-      {!showInformationForm && competitions?.length > 0 && (
-        <div className="container w-full">
-          <div style={{ marginBottom: px(14) }}>
-            <p style={{ fontSize: px(32), lineHeight: px(43) }}>Информация</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              Дорогие друзья, с большой радостью приглашаем вас принять участие
-            </p>
-          </div>
+      <div className="container w-full">
+        <div style={{ marginBottom: px(14) }}>
+          <p style={{ fontSize: px(32), lineHeight: px(43) }}>Информация</p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            Дорогие друзья, с большой радостью приглашаем вас принять участие
+          </p>
+        </div>
 
-          <div style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-              Место проведения
-            </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              {competitions[activeIndex]?.placeDescription}
-            </p>
-          </div>
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Место проведения</p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            {competitions && competitions[activeIndex]?.placeDescription}
+          </p>
+        </div>
 
-          <div style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-              Период проведения
-            </p>
-            <div
-              style={{
-                gap: px(14),
-              }}
-              className="flex"
-            >
-              {blockTheAccountPageTimeData.map(item => (
-                <div key={item?.id} className="flex flex-col">
-                  <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      fontWeight: 400,
-                    }}
-                    className="font-normal opacity-50"
-                  >
-                    {item?.title}
-                  </p>
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Период проведения</p>
+          <div
+            style={{
+              gap: px(14),
+            }}
+            className="flex"
+          >
+            {blockTheAccountPageTimeData.map(item => (
+              <div key={item?.id} className="flex flex-col">
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                  }}
+                  className="font-normal opacity-50"
+                >
+                  {item?.title}
+                </p>
 
-                  <div
-                    style={{
-                      gap: px(10),
-                    }}
-                    className="flex flex-row"
-                  >
-                    {item?.data?.map(el => (
-                      <div key={el?.id}>
-                        <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            paddingBottom: px(20),
-                            fontWeight: 400,
-                          }}
-                          className="font-normal  opacity-50"
-                        >
-                          {el?.subTitle}
-                        </p>
-                        <p
-                          style={{
-                            fontSize: px(20),
-                            lineHeight: px(26),
-                            fontWeight: 400,
-                          }}
-                          className="font-normal text-black"
-                        >
-                          {el?.id === 1
-                            ? `09:00`
-                            : el?.id === 3
-                              ? `19:00`
-                              : el?.id === 2
-                                ? `23.02.24`
-                                : `24.02.24`}
-                        </p>
-                        <hr
-                          className="text-black opacity-30"
-                          style={{
-                            marginTop: px(5),
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </div>
+                <div
+                  style={{
+                    gap: px(10),
+                  }}
+                  className="flex flex-row"
+                >
+                  {item?.data?.map(el => (
+                    <div key={el?.id}>
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          paddingBottom: px(20),
+                          fontWeight: 400,
+                        }}
+                        className="font-normal  opacity-50"
+                      >
+                        {el?.subTitle}
+                      </p>
+                      <p
+                        style={{
+                          fontSize: px(20),
+                          lineHeight: px(26),
+                          fontWeight: 400,
+                        }}
+                        className="font-normal text-black"
+                      >
+                        {el?.id === 1
+                          ? `09:00`
+                          : el?.id === 3
+                            ? `19:00`
+                            : el?.id === 2
+                              ? `23.02.24`
+                              : `24.02.24`}
+                      </p>
+                      <hr
+                        className="text-black opacity-30"
+                        style={{
+                          marginTop: px(5),
+                        }}
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
+        </div>
 
-          <div style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              {competitions[activeIndex]?.sponsors}
-            </p>
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            {competitions && competitions[activeIndex]?.sponsors}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Характеристики</p>
+          <div>
+            <button
+              type="button"
+              className="font-normal"
+              onClick={() => setHide(!hide)}
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+                color: '#0A84FE',
+                cursor: 'pointer',
+              }}
+            >
+              {hide ? 'скрыть' : 'показать'}
+            </button>
           </div>
+        </div>
 
-          <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Характеристики</p>
-            <div>
-              <button
-                type="button"
-                className="font-normal"
-                onClick={() => setHide(!hide)}
+        {hide && (
+          <>
+            <div style={{ marginBottom: px(40) }}>
+              <p
                 style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  color: '#0A84FE',
-                  cursor: 'pointer',
+                  marginBottom: px(13),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
                 }}
               >
-                {hide ? 'скрыть' : 'показать'}
-              </button>
+                Вид турнира
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.tournamentType.map(item => (
+                  <div
+                    key={item}
+                    className="flex justify-between"
+                    style={{ paddingRight: px(8), marginTop: px(13) }}
+                  >
+                    <p
+                      style={{
+                        paddingTop: px(2),
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {item}
+                    </p>
+                    <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                  </div>
+                ))}
             </div>
-          </div>
 
-          {hide && (
-            <>
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    marginBottom: px(13),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Вид турнира
-                </p>
-                {competitions[activeIndex]?.tournamentType.map(item => (
+            <div style={{ marginBottom: px(40) }}>
+              <p
+                style={{
+                  marginBottom: px(13),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                Тип участников
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.participantType.map(item => (
                   <div
                     key={item}
                     className="flex justify-between"
@@ -318,21 +344,21 @@ export const CompetitionRegistrationPage = () => {
                     <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
                   </div>
                 ))}
-              </div>
+            </div>
 
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    marginBottom: px(13),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Тип участников
-                </p>
-                {competitions[activeIndex]?.participantType.map(item => (
+            <div style={{ marginBottom: px(40) }}>
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                Зачет
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.standings.map(item => (
                   <div
                     key={item}
                     className="flex justify-between"
@@ -351,20 +377,22 @@ export const CompetitionRegistrationPage = () => {
                     <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
                   </div>
                 ))}
-              </div>
+            </div>
 
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Зачет
-                </p>
-                {competitions[activeIndex]?.standings.map(item => (
+            <div style={{ marginBottom: px(40) }}>
+              <p
+                style={{
+                  marginBottom: px(13),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                Дисциплина
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.discipline.map(item => (
                   <div
                     key={item}
                     className="flex justify-between"
@@ -383,21 +411,22 @@ export const CompetitionRegistrationPage = () => {
                     <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
                   </div>
                 ))}
-              </div>
+            </div>
 
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    marginBottom: px(13),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Дисциплина
-                </p>
-                {competitions[activeIndex]?.discipline.map(item => (
+            <div style={{ marginBottom: px(40) }}>
+              <p
+                style={{
+                  marginBottom: px(13),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                Направление
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.direction.map(item => (
                   <div
                     key={item}
                     className="flex justify-between"
@@ -416,21 +445,22 @@ export const CompetitionRegistrationPage = () => {
                     <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
                   </div>
                 ))}
-              </div>
+            </div>
 
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    marginBottom: px(13),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Направление
-                </p>
-                {competitions[activeIndex]?.direction.map(item => (
+            <div style={{ marginBottom: px(40) }}>
+              <p
+                style={{
+                  marginBottom: px(13),
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                  fontWeight: 400,
+                  color: 'rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                Виды рыб
+              </p>
+              {competitions &&
+                competitions[activeIndex]?.fishType.map(item => (
                   <div
                     key={item}
                     className="flex justify-between"
@@ -449,304 +479,285 @@ export const CompetitionRegistrationPage = () => {
                     <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
                   </div>
                 ))}
-              </div>
+            </div>
+          </>
+        )}
 
-              <div style={{ marginBottom: px(40) }}>
-                <p
-                  style={{
-                    marginBottom: px(13),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    fontWeight: 400,
-                    color: 'rgba(0, 0, 0, 0.5)',
-                  }}
-                >
-                  Виды рыб
-                </p>
-                {competitions[activeIndex]?.fishType.map(item => (
-                  <div
-                    key={item}
-                    className="flex justify-between"
-                    style={{ paddingRight: px(8), marginTop: px(13) }}
-                  >
-                    <p
-                      style={{
-                        paddingTop: px(2),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        fontWeight: 400,
-                      }}
-                    >
-                      {item}
-                    </p>
-                    <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          <div style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-              Количество участников
-            </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              {competitions[activeIndex]?.perticipantsNumber}
-            </p>
-          </div>
-
-          <div style={{ marginBottom: px(10) }}>
-            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-              Старт регистрации
-            </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              Максимально 30 команд по 2 или 3 учас
-            </p>
-          </div>
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Список участников и резерв' },
-                text: (
-                  <div>
-                    <p>{competitions[activeIndex]?.participantsList}</p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Порядок регистрации' },
-                text: (
-                  <div>
-                    <p>{competitions[activeIndex]?.registrationProcedure}</p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Оплата участия' },
-                text: (
-                  <div>
-                    <p>{competitions[activeIndex]?.participationPayment}</p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Регламент' },
-                text: (
-                  <div>
-                    <p>{competitions[activeIndex]?.regulations}</p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Программа' },
-                text: (
-                  <div>
-                    <p>{competitions[activeIndex]?.program}</p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-          <CardInformation
-            dropDown
-            cardHolder
-            data={[
-              {
-                id: 6,
-                title: { label: 'Условия и Правила' },
-                text: (
-                  <div className="flex flex-col" style={{ gap: px(10) }}>
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        1. Календарь
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[0]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        2. Основные положения
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[1]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        3. Регистрация. Взносы
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[2]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        4. Результаты
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[3]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        5. Рейтинг команд
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[4]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        6. Основные правила
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[5]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                          color: 'rgba(0, 0, 0, 0.5)',
-                        }}
-                      >
-                        7. Нарушения правил
-                      </p>
-                      <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        {competitions[activeIndex]?.rules[6]}
-                      </p>
-                    </div>
-                  </div>
-                ),
-              },
-            ]}
-          />
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+            Количество участников
+          </p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            {competitions && competitions[activeIndex]?.perticipantsNumber}
+          </p>
         </div>
-      )}
+
+        <div style={{ marginBottom: px(10) }}>
+          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Старт регистрации</p>
+          <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            Максимально 30 команд по 2 или 3 учас
+          </p>
+        </div>
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Список участников и резерв' },
+              text: (
+                <div>
+                  <p>{competitions && competitions[activeIndex]?.participantsList}</p>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Порядок регистрации' },
+              text: (
+                <div>
+                  <p>{competitions && competitions[activeIndex]?.registrationProcedure}</p>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Оплата участия' },
+              text: (
+                <div>
+                  <p>{competitions && competitions[activeIndex]?.participationPayment}</p>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Регламент' },
+              text: (
+                <div>
+                  <p>{competitions && competitions[activeIndex]?.regulations}</p>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Программа' },
+              text: (
+                <div>
+                  <p>{competitions && competitions[activeIndex]?.program}</p>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <CardInformation
+          dropDown
+          cardHolder
+          data={[
+            {
+              id: 6,
+              title: { label: 'Условия и Правила' },
+              text: (
+                <div className="flex flex-col" style={{ gap: px(10) }}>
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      1. Календарь
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[0]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      2. Основные положения
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[1]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      3. Регистрация. Взносы
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[2]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      4. Результаты
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[3]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      5. Рейтинг команд
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[4]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      6. Основные правила
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[5]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      7. Нарушения правил
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      {competitions && competitions[activeIndex]?.rules[6]}
+                    </p>
+                  </div>
+                </div>
+              ),
+            },
+          ]}
+        />
+        <div style={{ marginTop: px(20) }}>
+          <Button
+            style={{ width: '100%', marginBottom: px(60) }}
+            fontSize={20}
+            lineHeight={26}
+            height={60}
+            borderRadius={0}
+            /* disabled={loading} */
+            onClick={() =>
+              navigate('/competition/registration/team', {
+                state: { id, competitionId: competitions[activeIndex]?.id },
+              })
+            }
+          >
+            Зарегистрироваться
+          </Button>
+        </div>
+      </div>
     </>
   );
 };

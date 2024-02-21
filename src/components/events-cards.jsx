@@ -108,6 +108,13 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards, competi
                         }`
                       : item?.image
                   }
+                  competitionImage={
+                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        }`
+                      : item?.image
+                  }
                   style={{
                     marginBottom: px(8),
                   }}

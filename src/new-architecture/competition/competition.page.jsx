@@ -10,9 +10,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Map, YMaps } from 'react-yandex-maps';
 
+import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
-import { getObjectFeedbackNoAuth } from '../../actions/event-review';
-import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
+/* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
+import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
@@ -20,13 +21,14 @@ import { RoundedButton } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
+import { competitionSelector } from '../../selectors/competition';
 import { eventSelector } from '../../selectors/event';
-import {
+/* import {
   feedbackRatingSelector,
   feedbackRatingSelectorNoAuth,
   feedbackSelector,
   feedbackSelectorNoAuth,
-} from '../../selectors/event-review';
+} from '../../selectors/event-review'; */
 import { favouritesSelector } from '../../selectors/favourites';
 import {
   galleryObjectSelector,
@@ -54,18 +56,18 @@ export const CompetitionPage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
-  const event = useSelector(eventSelector);
-  const images = useSelector(imagesObjectSelector);
-  const feedback = useSelector(feedbackSelector);
-  const feedbackNoAuth = useSelector(feedbackSelectorNoAuth);
-  const feedbackRating = useSelector(feedbackRatingSelector);
-  const feedbackRatingNoAuth = useSelector(feedbackRatingSelectorNoAuth);
+  const competition = useSelector(competitionSelector); // TODO
+  const images = useSelector(imagesObjectSelector); // TODO
+  /* const feedback = useSelector(feedbackSelector); */ // TODO
+  /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
+  /* const feedbackRating = useSelector(feedbackRatingSelector); */ // TODO
+  /* const feedbackRatingNoAuth = useSelector(feedbackRatingSelectorNoAuth); */ // TODO
 
-  const rating = auth ? feedbackRating : feedbackRatingNoAuth;
+  /* const rating = auth ? feedbackRating : feedbackRatingNoAuth; */ // TODO
 
-  const gallery = useSelector(galleryObjectSelector);
-  const schemas = useSelector(schemaObjectSelector);
-  const news = useSelector(newsObjectSelector);
+  const gallery = useSelector(galleryObjectSelector); // TODO
+  const schemas = useSelector(schemaObjectSelector); // TODO
+  const news = useSelector(newsObjectSelector); // TODO
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -73,17 +75,17 @@ export const CompetitionPage = () => {
 
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.eventId === event?.id))
-        dispatch(deleteFavourites({ id: event?.id }));
-      else dispatch(addFavourites({ ...event, eventId: event?.id }));
+      if (favouritesCards?.some(item => item?.eventId === competition?.id))
+        dispatch(deleteFavourites({ id: competition?.id }));
+      else dispatch(addFavourites({ ...competition, eventId: competition?.id }));
     } else {
       navigate('/login');
     }
-  };
+  }; // TODO
 
-  const openBooking = () => {
-    navigate('/booking');
-  };
+  const openReg = () => {
+    navigate(`/competition/registration/${id}`);
+  }; // TODO
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -95,17 +97,17 @@ export const CompetitionPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     dispatch(getFavourites());
     if (auth) {
       dispatch(getObjectFeedback({ id }));
     } else {
       dispatch(getObjectFeedbackNoAuth({ id }));
     }
-  }, []);
+  }, []); */
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    dispatch(getCompetitionCabinet({ id }));
   }, [id]);
 
   const [offersOpen, setOffersOpen] = useState(false);
@@ -138,8 +140,14 @@ export const CompetitionPage = () => {
         <main>
           <div className="relative" style={{ marginBottom: px(75) }}>
             <div>
-              {images && images[2]?.src ? (
-                <img src={images[2]?.src} alt="heroImage" className="w-full" />
+              {competition && competition?.attachments?.find(image => image.type === 'BANNER') ? (
+                <img
+                  src={`${process.env.REACT_APP_STATIC_URL}${
+                    competition?.attachments?.find(image => image.type === 'BANNER')?.url
+                  }`}
+                  alt="heroImage"
+                  className="w-full"
+                />
               ) : (
                 <img src={bannerPlaceholder} alt="banner-placeholder" />
               )}
@@ -154,8 +162,14 @@ export const CompetitionPage = () => {
                 borderRadius: px(15),
               }}
             >
-              {images && images[0]?.src ? (
-                <img src={images[0]?.src} alt="heroImage" className="w-full" />
+              {competition && competition?.attachments?.find(image => image.type === 'LOGO') ? (
+                <img
+                  src={`${process.env.REACT_APP_STATIC_URL}${
+                    competition?.attachments?.find(image => image.type === 'LOGO')?.url
+                  }`}
+                  alt="logo"
+                  className="w-full"
+                />
               ) : (
                 <img src={avatarPlaceholder} alt="avatar-placeholder" />
               )}
@@ -168,9 +182,9 @@ export const CompetitionPage = () => {
             }}
             className="text-center font-normal"
           >
-            {event?.name || ''}
+            {competition?.name || ''}
           </p>
-          {event?.EventContact?.country && event?.address && (
+          {competition?.contacts?.country && competition?.contacts?.town && (
             <p
               style={{
                 marginBottom: px(10),
@@ -180,12 +194,13 @@ export const CompetitionPage = () => {
               }}
               className="flex justify-center"
             >
-              <span>{event?.EventContact?.country || ''}</span>
+              <span>{competition?.contacts?.country || ''}</span>
               <span>/</span>
-              <span>{event?.address || ''}</span>
+              <span>{competition?.contacts?.town || ''}</span>
+              <span>{competition?.contacts?.street || ''}</span>
             </p>
           )}
-          <div
+          {/*  <div
             className="flex items-center justify-center font-normal text-[#39CA1C]"
             style={{
               marginBottom: px(20),
@@ -213,7 +228,7 @@ export const CompetitionPage = () => {
             </div>
             <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
             <p>Отзывов</p>
-          </div>
+          </div> */}
           <div
             className="flex items-center justify-center"
             style={{ gap: px(10), marginBottom: px(20) }}
@@ -222,7 +237,7 @@ export const CompetitionPage = () => {
               type="button"
               className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
               style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
-              onClick={openBooking}
+              onClick={openReg}
             >
               <span
                 className="flex h-full items-center bg-[#0A84FE]"
@@ -235,7 +250,7 @@ export const CompetitionPage = () => {
                   viewBox="0 0 24.1 26.8"
                 />
               </span>
-              <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
+              <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
             </button>
             <div>
               <RoundedButton
@@ -245,14 +260,18 @@ export const CompetitionPage = () => {
                   cursor: auth ? 'pointer' : 'default',
                 }}
                 bgColor={
-                  favouritesCards?.some(item => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                  favouritesCards?.some(item => item?.eventId === competition?.id)
+                    ? '#39CA1C'
+                    : 'white'
                 }
                 bgShadow
                 onClick={handleFavourites}
               >
                 <Icon
                   fill={
-                    favouritesCards?.some(item => item?.eventId === event?.id) ? 'white' : '#0a84fe'
+                    favouritesCards?.some(item => item?.eventId === competition?.id)
+                      ? 'white'
+                      : '#0a84fe'
                   }
                   type={TypesIcon.STAR}
                   width={px(27.5)}
@@ -269,7 +288,7 @@ export const CompetitionPage = () => {
                 title: 'Описание',
                 body: (
                   <div className="container">
-                    {event?.description && (
+                    {competition?.description && (
                       <p
                         style={{
                           marginBottom: px(9),
@@ -280,7 +299,7 @@ export const CompetitionPage = () => {
                         Описание
                       </p>
                     )}
-                    {event?.description && (
+                    {competition?.description && (
                       <p
                         style={{
                           marginBottom: px(27),
@@ -288,7 +307,7 @@ export const CompetitionPage = () => {
                           lineHeight: px(26),
                         }}
                       >
-                        {event?.description}
+                        {competition?.description}
                       </p>
                     )}
                   </div>
@@ -463,7 +482,7 @@ export const CompetitionPage = () => {
                     </p>
                     <div style={{ paddingRight: px(2) }}>
                       <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {event?.EventContact.termsAndRules || ''}
+                        {competition?.contacts?.termsAndRules || ''}
                       </p>
                     </div>
                   </div>
@@ -513,7 +532,7 @@ export const CompetitionPage = () => {
                   </div>
                 ),
               },
-              {
+              /* {
                 title: 'Контакты',
                 body: (
                   <div
@@ -525,7 +544,7 @@ export const CompetitionPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [event?.coordinates[0], event?.coordinates[1]],
+                            center: [competition?.coordinates[0], competition?.coordinates[1]],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
@@ -581,7 +600,7 @@ export const CompetitionPage = () => {
                             cursor: auth ? 'pointer' : 'default',
                           }}
                           bgColor={
-                            favouritesCards?.some(item => item?.eventId === event?.id)
+                            favouritesCards?.some(item => item?.eventId === competition?.id)
                               ? '#39CA1C'
                               : 'white'
                           }
@@ -590,7 +609,7 @@ export const CompetitionPage = () => {
                         >
                           <Icon
                             fill={
-                              favouritesCards?.some(item => item?.eventId === event?.id)
+                              favouritesCards?.some(item => item?.eventId === competition?.id)
                                 ? 'white'
                                 : '#0a84fe'
                             }
@@ -604,7 +623,7 @@ export const CompetitionPage = () => {
                     </div>
                   </div>
                 ),
-              },
+              }, */
             ]}
           />
         </main>

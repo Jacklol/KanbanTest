@@ -8,6 +8,8 @@ import { getCompetition } from './competition.service';
 import { CompetitionProvider } from './context';
 import { useCompetition } from './hooks';
 import { CompetitionRegistrationPage } from './registration';
+import { CompetitionRegistrationEditPage } from './registration/edit';
+import { TeamRegistrationPage } from './registration/team';
 
 const ROUTES = [
   {
@@ -15,8 +17,16 @@ const ROUTES = [
     element: CompetitionPage,
   },
   {
-    path: '/competition/registration',
+    path: '/competition/registration/edit',
+    element: CompetitionRegistrationEditPage,
+  },
+  {
+    path: '/competition/registration/:id',
     element: CompetitionRegistrationPage,
+  },
+  {
+    path: '/competition/registration/team',
+    element: TeamRegistrationPage,
   },
 ];
 

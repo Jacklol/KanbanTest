@@ -18,7 +18,7 @@ export const userCompetitionData = props => [
     width: 26.596,
     height: 29.892,
     viewBox: '0 0 26.596 29.892',
-    link: `competition/registration`,
+    link: `competition/registration/edit`,
     bottom: px(20.9),
   },
   {
@@ -61,6 +61,7 @@ export const userCompetitionData = props => [
     width: 29.117,
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
+    // eslint-disable-next-line sonarjs/no-duplicate-string
     link: 'user-object',
     bottom: px(25),
   },
