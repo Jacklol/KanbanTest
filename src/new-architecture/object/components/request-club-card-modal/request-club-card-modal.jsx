@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { cardHolderInvite } from '../../../../api/card-holder';
 import { CustomAlert, ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
 import { FileUpload } from '../../../../components/file-upload';
 import { addLeadingZeros } from '../../../../constants/Function';
 import { Button, Modal } from '../../../shared';
 import { capitalizeFirstLetter, px } from '../../../utils';
-import { cardHolderInvite } from '../../../../api/card-holder';
 
 export const RequestClubCardModal = ({
   show,
@@ -38,16 +38,22 @@ export const RequestClubCardModal = ({
       formData.append('cardId', values?.cardId || '');
       formData.append('message', values?.message || '');
       formData.append('openUntill', new Date().toISOString());
+      formData.append('status', 'INVITED');
+      formData.append('plasticNumber', values?.plasticCardId || '');
+      // eslint-disable-next-line no-restricted-syntax
+      for (const file of selectedFiles) {
+        formData.append('files', file);
+      }
       const { payload } = dispatch(cardHolderInvite(formData));
       console.log(payload);
-      if (payload && payload.status === 201) {
-        setShowAlert(true);
-      }
+      setShowAlert(true);
     } catch (error) {
       console.error('Error during submission:', error);
     }
   };
-
+  useEffect(() => {
+    console.log(showAlert);
+  }, [showAlert]);
   return (
     <Modal show={show} onClose={onClose} title={title}>
       <div

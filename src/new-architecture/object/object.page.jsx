@@ -3,13 +3,7 @@ import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
 import im1 from '@assets/images/im1.png';
 import im2 from '@assets/images/im2.png';
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
+import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -32,7 +26,8 @@ import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-
 import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Icon, Modal } from '../shared';
+import { CircleButton, Icon, Modal } from '../shared';
+import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
@@ -57,6 +52,10 @@ export const ObjectPage = () => {
   const gallery = useSelector(galleryObjectSelector);
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
+  const [activeTab, setActiveTab] = useState('');
+  useEffect(() => {
+    console.log('activeTab', activeTab);
+  });
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -101,8 +100,6 @@ export const ObjectPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
-  console.log(showClubCards);
-
   return (
     <main>
       <div className="global-container">
@@ -249,6 +246,7 @@ export const ObjectPage = () => {
           </div>
 
           <Tabs
+            setActiveTab={setActiveTab}
             tabsArray={[
               {
                 title: 'Описание',
@@ -479,9 +477,31 @@ export const ObjectPage = () => {
               },
               {
                 title: 'Клубные карты',
-                onClick: () => {
-                  setShowClubCards(true);
-                },
+                body: (
+                  <div className="container" style={{ marginBottom: px(20) }}>
+                    <img
+                      src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
+                      alt="club-cards-object"
+                      style={{ width: px(320), height: px(290) }}
+                    />
+                    {activeTab === 'Клубные карты' && (
+                      <ScrollButtonsContainer>
+                        <CircleButton
+                          onClick={() => {
+                            setShowClubCards(true);
+                          }}
+                          icon={{
+                            type: TypesIcon.EYEOPEN,
+                            viewBox: '0 0 26 18',
+                            width: px(26.47),
+                            height: px(16.87),
+                          }}
+                          className="text-[#0A84FE]"
+                        />
+                      </ScrollButtonsContainer>
+                    )}
+                  </div>
+                ),
               },
               {
                 title: 'Статистика',

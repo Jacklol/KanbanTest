@@ -55,17 +55,14 @@ export const AddLoyalCard = ({
         className="absolute z-[1] h-full w-full overflow-hidden"
         style={{ borderRadius: px(10) }}
       >
-        <img
-          className="h-full w-full"
-          src={
-            cardImage
-              ? `${cardImage}`
-              : bgImage
-                ? `${process.env.REACT_APP_STATIC_URL}${bgImage}`
-                : bannerPlaceholder
-          }
-          alt="cardImage"
-        />
+        {cardImage && <img className="h-full w-full" src={`${cardImage}`} alt="cardImage" />}
+        {bgImage && (
+          <img
+            className="h-full w-full"
+            src={`${process.env.REACT_APP_STATIC_URL}${bgImage}`}
+            alt="cardImage"
+          />
+        )}
       </div>
       <div
         className="pointer-events-none absolute z-[2] flex self-end font-normal text-[#fa0202]"
@@ -84,7 +81,7 @@ export const AddLoyalCard = ({
       >
         <div className="flex-column flex w-full">
           <p
-            className="font-light text-white"
+            className={`font-light ${cardImage || bgImage ? 'text-white' : 'text-black'}`}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -103,7 +100,7 @@ export const AddLoyalCard = ({
           </p>
           <div className="flex items-center justify-between">
             <p
-              className="font-light text-white"
+              className={`font-light ${cardImage || bgImage ? 'text-white' : 'text-black'}`}
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -118,7 +115,9 @@ export const AddLoyalCard = ({
               {validity}
             </p>
             <p
-              className="flex self-end font-light text-white"
+              className={`flex self-end font-light ${
+                cardImage || bgImage ? 'text-white' : 'text-black'
+              }`}
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),

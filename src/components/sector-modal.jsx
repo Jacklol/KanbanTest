@@ -38,7 +38,10 @@ export const SectorModal = ({
         <div className="home-add-popup-container" style={{ position: 'relative', height: px(60) }}>
           <div className="home-add-popup-container-overflow" style={{ height: px(60) }}>
             <div className="home-add-popup-content">
-              <p className="absolute w-full text-center leading-[27px]" style={{ top: px(21) }}>
+              <p
+                className="absolute w-full text-center"
+                style={{ top: px(21), lineHeight: px(27) }}
+              >
                 {alternativeTitle}
               </p>
               <div

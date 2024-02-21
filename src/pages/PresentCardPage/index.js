@@ -34,7 +34,9 @@ export const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { state, pathname } = useLocation();
+  console.log('state', state);
   const card = useSelector(cardSelector);
+  console.log(card);
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -43,7 +45,7 @@ export const PresentCardPage = () => {
   const [show, setShow] = useState(false);
   const [toggle, setToggle] = useState(true);
   const [values, setValues] = useState({
-    profileId: 'ID 0000',
+    profileId: `ID ${addLeadingZeros(state?.profileId) || '0000'}`,
     comment: '',
     endTime: `${hour}:00` || '1:00',
     day: `${currentDay}` || '1',
@@ -192,6 +194,7 @@ export const PresentCardPage = () => {
                 />
               </div>
             ),
+            disabled: state?.profileId,
           },
           {
             id: 2,

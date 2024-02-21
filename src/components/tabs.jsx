@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 
-export const Tabs = ({ tabsArray }) => {
+export const Tabs = ({ tabsArray, setActiveTab }) => {
   console.log(tabsArray);
   const [tab, setTab] = useState(tabsArray[0].title);
   return (
@@ -16,7 +16,14 @@ export const Tabs = ({ tabsArray }) => {
             tabsItem =>
               tabsItem && (
                 <button
-                  onClick={() => (tabsItem.onClick ? tabsItem.onClick() : setTab(tabsItem?.title))}
+                  onClick={() => {
+                    if (tabsItem.onClick) {
+                      tabsItem.onClick();
+                    } else {
+                      setTab(tabsItem?.title);
+                      setActiveTab(tabsItem?.title);
+                    }
+                  }}
                   key={tabsItem?.title}
                   type="button"
                   className={`${

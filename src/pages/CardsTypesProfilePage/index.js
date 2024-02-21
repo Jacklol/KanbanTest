@@ -23,6 +23,7 @@ import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
 import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
 import { CircleButton } from '../../new-architecture/shared';
+import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -317,55 +318,48 @@ export const CardsTypesProfilePage = () => {
               setCards={setCards}
             />
           )}
-          <div className="bottom_overlay-buttons">
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex"
-            >
-              {sortedCards?.length > 1 && (
-                <CircleButton
-                  onClick={() => setShowSortModal(true)}
-                  icon={{
-                    type: TypesIcon.SORT,
-                    viewBox: '0 0 25 24',
-                    width: px(25),
-                    height: px(23.61),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-              {sortedCards.length > 0 && (
-                <CircleButton
-                  onClick={() => {
-                    setShowSearchModal(true);
-                  }}
-                  icon={{
-                    type: TypesIcon.SEARCH,
-                    viewBox: '0 0 22 22',
-                    width: px(22.36),
-                    height: px(22.36),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-              {sortedCards.length > 0 && (
-                <CircleButton
-                  onClick={() => {
-                    setShowCardTypeView(true);
-                  }}
-                  icon={{
-                    type: TypesIcon.EYEOPEN,
-                    viewBox: '0 0 26 18',
-                    width: px(26.47),
-                    height: px(16.87),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-            </div>
-          </div>
+          <ScrollButtonsContainer>
+            {sortedCards?.length > 1 && (
+              <CircleButton
+                onClick={() => setShowSortModal(true)}
+                icon={{
+                  type: TypesIcon.SORT,
+                  viewBox: '0 0 25 24',
+                  width: px(25),
+                  height: px(23.61),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+            {sortedCards.length > 0 && (
+              <CircleButton
+                onClick={() => {
+                  setShowSearchModal(true);
+                }}
+                icon={{
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22 22',
+                  width: px(22.36),
+                  height: px(22.36),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+            {sortedCards.length > 0 && (
+              <CircleButton
+                onClick={() => {
+                  setShowCardTypeView(true);
+                }}
+                icon={{
+                  type: TypesIcon.EYEOPEN,
+                  viewBox: '0 0 26 18',
+                  width: px(26.47),
+                  height: px(16.87),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+          </ScrollButtonsContainer>
         </div>
       </main>
     </div>

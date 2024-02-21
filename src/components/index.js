@@ -5,8 +5,6 @@ export { AccessSettingsDiscounts } from './access-settings-discounts';
 export { AccessSettingsPeriod } from './access-settings-period';
 export { AccessSettingsTime } from './access-settings-time';
 export { AddLoyalCard } from './add-loyal-card';
-export { AddLoyalCardPageClientsService } from './add-loyal-card-page-clients-service';
-export { AddLoyalCardPageTextarea } from './add-loyal-card-page-textarea';
 export { AdminManager } from './admin-manager';
 export { Avatar } from './avatar';
 export { Banner } from './banner';

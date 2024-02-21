@@ -149,14 +149,31 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       </div>
       {control && admin.status === 'PENDING' && (
         <div>
-          <p className="pl-[48px] text-[20px] font-normal leading-[26px]">Доступ к управлению</p>
-          <p className="mb-[24px] pl-[49px] text-[15px] font-normal leading-[20px]">
+          <p
+            className="font-normal"
+            style={{ paddingLeft: px(48), fontSize: px(20), lineHeight: px(26) }}
+          >
+            Доступ к управлению
+          </p>
+          <p
+            className="font-normal"
+            style={{
+              marginBottom: px(24),
+              paddingLeft: px(49),
+              fontSize: px(15),
+              lineHeight: px(20),
+            }}
+          >
             Делегирование полномочий
           </p>
-          <div className="flex items-center gap-[17px]">
+          <div className="flex items-center" style={{ gap: px(17) }}>
             <div>
-              <p className="text-[20px] font-normal leading-[26px]">Все кабинеты</p>
-              <p className="text-[15px] font-normal leading-[20px]">Вносить изменения, управлять</p>
+              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+                Все кабинеты
+              </p>
+              <p className="font-normal" style={{ lineHeight: px(20), fontSize: px(15) }}>
+                Вносить изменения, управлять
+              </p>
             </div>
             <div>
               <Switch toggle={toggle} setToggle={setToggle} />

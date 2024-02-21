@@ -17,6 +17,7 @@ import {
 import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
+import ScrollButtonsContainer from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -31,11 +32,6 @@ export const CardsTypesPage = () => {
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
-  const [searchValue, setSearchValue] = useState({
-    cardId: '',
-    profileId: '',
-  });
-
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -237,63 +233,56 @@ export const CardsTypesPage = () => {
             onClose={() => setShowSearchCardModal(false)}
             buttonTitle="Найти"
           />
-          <div className="bottom_overlay-buttons">
-            <div
-              style={{
-                gap: px(10),
+          <ScrollButtonsContainer>
+            <CircleButton
+              onClick={() => navigate(`/add-loyal-card`)}
+              icon={{
+                type: TypesIcon.PLUSBIG,
+                viewBox: '0 0 24.846 24.847',
+                width: px(24.846),
+                height: px(24.847),
               }}
-              className="flex"
-            >
+              className="text-[#0A84FE]"
+            />
+            {cards?.length > 0 && (
               <CircleButton
-                onClick={() => navigate(`/add-loyal-card`)}
+                onClick={() => setShowSearchCardModal(true)}
                 icon={{
-                  type: TypesIcon.PLUSBIG,
-                  viewBox: '0 0 24.846 24.847',
-                  width: px(24.846),
-                  height: px(24.847),
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22.357 22.357',
+                  width: px(22.357),
+                  height: px(22.357),
                 }}
                 className="text-[#0A84FE]"
               />
-              {cards?.length > 0 && (
-                <CircleButton
-                  onClick={() => setShowSearchCardModal(true)}
-                  icon={{
-                    type: TypesIcon.SEARCH,
-                    viewBox: '0 0 22.357 22.357',
-                    width: px(22.357),
-                    height: px(22.357),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-              {cards?.length > 0 && (
-                <CircleButton
-                  onClick={() =>
-                    navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
-                  }
-                  icon={{
-                    type: TypesIcon.SURPRISE,
-                    viewBox: '0 0 23.072 22.972',
-                    width: px(23.072),
-                    height: px(22.972),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-              {cards?.length > 0 && (
-                <CircleButton
-                  onClick={() => navigate(`/club-cards`)}
-                  icon={{
-                    type: TypesIcon.LIST,
-                    viewBox: '0 0 23.113 16.403',
-                    width: px(23.113),
-                    height: px(16.403),
-                  }}
-                  className="text-[#0A84FE]"
-                />
-              )}
-            </div>
-          </div>
+            )}
+            {cards?.length > 0 && (
+              <CircleButton
+                onClick={() =>
+                  navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
+                }
+                icon={{
+                  type: TypesIcon.SURPRISE,
+                  viewBox: '0 0 23.072 22.972',
+                  width: px(23.072),
+                  height: px(22.972),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+            {cards?.length > 0 && (
+              <CircleButton
+                onClick={() => navigate(`/club-cards`)}
+                icon={{
+                  type: TypesIcon.LIST,
+                  viewBox: '0 0 23.113 16.403',
+                  width: px(23.113),
+                  height: px(16.403),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+          </ScrollButtonsContainer>
         </div>
       </main>
     </div>

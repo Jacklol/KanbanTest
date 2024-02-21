@@ -59,7 +59,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
     () =>
       clubCards?.map(card => ({
         data: {
-          bgImg: card?.card?.image?.url,
+          bgImg: card?.image?.url,
           cardNumber: card?.id,
           ownerName: 'ИМЯ ВЛАДЕЛЬЦА',
           cardType: card?.name,
@@ -86,7 +86,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
 
   return (
     <>
-      <div className="draggable-modal-container">
+      <div className="draggable-modal-container z-[101]">
         <div className="global-container">
           <HeaderColorBack onClick={onClose} />
           <main>
@@ -152,6 +152,92 @@ export const ClubCardsModal = ({ show, onClose }) => {
                       </SwiperSlide>
                     ))}
                   </FooterSlider>
+                  <div>
+                    <CardInformation
+                      key={`cardInfoBlocks-${activeIndex}`}
+                      data={[
+                        {
+                          id: 1,
+                          title: { label: 'Имя карты' },
+                          value: clubCards?.[activeIndex]?.name,
+                        },
+                        {
+                          id: 2,
+                          title: { label: 'Статус карты' },
+                          value: `${clubCards?.[activeIndex]?.cardDiscount || 0}%`,
+                        },
+                        {
+                          id: 3,
+                          title: { label: 'Срок действия' },
+                          value: (() => {
+                            const openUntillDate = clubCards?.[activeIndex]?.openUntill;
+                            if (openUntillDate) {
+                              return new Date(openUntillDate).toLocaleDateString('en-US', {
+                                year: '2-digit',
+                                month: '2-digit',
+                              });
+                            }
+                            return '00/00';
+                          })(),
+                        },
+                        {
+                          id: 4,
+                          title: { label: 'Условия получения' },
+                          value: clubCards?.[activeIndex]?.receiptConditions,
+                          disabled: clubCards?.[activeIndex]?.cardPaymentType === 'FREE',
+                        },
+                      ]}
+                      cardHolder
+                    />
+                    <CardInformation
+                      key={`cardInfoDropdowns-${activeIndex}`}
+                      handleComponentClick={handleComponentClick}
+                      data={[
+                        {
+                          id: 1,
+                          title: { label: 'Общая информация' },
+                          text: clubCards?.[activeIndex]?.generalInformation,
+                          disabled: clubCards?.[activeIndex]?.generalInformation === '',
+                        },
+                        {
+                          id: 2,
+                          title: { label: 'Где применяется' },
+                          text: clubCards?.[activeIndex]?.applicationScope,
+                          disabled: clubCards?.[activeIndex]?.applicationScope === '',
+                        },
+                        {
+                          id: 3,
+                          title: { label: 'Соглашение' },
+                          text: clubCards?.[activeIndex]?.agreement,
+                          disabled: clubCards?.[activeIndex]?.agreement === '',
+                        },
+                        {
+                          id: 4,
+                          title: { label: 'Регламент использования' },
+                          text: clubCards?.[activeIndex]?.useTerms,
+                          disabled: clubCards?.[activeIndex]?.useTerms === '',
+                        },
+                        {
+                          id: 5,
+                          title: { label: 'Обслуживание клиентов' },
+                          text: [
+                            {
+                              label: 'Email:',
+                              value: object?.EventContact?.email,
+                            },
+                            {
+                              value: object?.EventContact?.mainPhone,
+                            },
+                            {
+                              value: object?.EventContact?.secondaryPhone,
+                            },
+                          ],
+                        },
+                      ]}
+                      dropDown
+                      cardHolder
+                    />
+                  </div>
                 </div>
               ) : (
                 <div
@@ -170,92 +256,6 @@ export const ClubCardsModal = ({ show, onClose }) => {
                   </p>
                 </div>
               )}
-              <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
-                <CardInformation
-                  key={activeIndex}
-                  data={[
-                    {
-                      id: 1,
-                      title: { label: 'Имя карты' },
-                      value: clubCards?.[activeIndex]?.name,
-                    },
-                    {
-                      id: 2,
-                      title: { label: 'Статус карты' },
-                      value: `${clubCards?.[activeIndex]?.cardDiscount || 0}%`,
-                    },
-                    {
-                      id: 3,
-                      title: { label: 'Срок действия' },
-                      value: (() => {
-                        const openUntillDate = clubCards?.[activeIndex]?.openUntill;
-                        if (openUntillDate) {
-                          return new Date(openUntillDate).toLocaleDateString('en-US', {
-                            year: '2-digit',
-                            month: '2-digit',
-                          });
-                        }
-                        return '00/00';
-                      })(),
-                    },
-                    {
-                      id: 4,
-                      title: { label: 'Условия получения' },
-                      value: clubCards?.[activeIndex]?.receiptConditions,
-                      disabled: clubCards?.[activeIndex]?.cardPaymentType === 'FREE',
-                    },
-                  ]}
-                  cardHolder
-                />
-                <CardInformation
-                  key={activeIndex}
-                  handleComponentClick={handleComponentClick}
-                  data={[
-                    {
-                      id: 1,
-                      title: { label: 'Общая информация' },
-                      text: clubCards?.[activeIndex]?.generalInformation,
-                      disabled: clubCards?.[activeIndex]?.generalInformation === '',
-                    },
-                    {
-                      id: 2,
-                      title: { label: 'Где применяется' },
-                      text: clubCards?.[activeIndex]?.applicationScope,
-                      disabled: clubCards?.[activeIndex]?.applicationScope === '',
-                    },
-                    {
-                      id: 3,
-                      title: { label: 'Соглашение' },
-                      text: clubCards?.[activeIndex]?.agreement,
-                      disabled: clubCards?.[activeIndex]?.agreement === '',
-                    },
-                    {
-                      id: 4,
-                      title: { label: 'Регламент использования' },
-                      text: clubCards?.[activeIndex]?.useTerms,
-                      disabled: clubCards?.[activeIndex]?.useTerms === '',
-                    },
-                    {
-                      id: 5,
-                      title: { label: 'Обслуживание клиентов' },
-                      text: [
-                        {
-                          label: 'Email:',
-                          value: object?.EventContact?.email,
-                        },
-                        {
-                          value: object?.EventContact?.mainPhone,
-                        },
-                        {
-                          value: object?.EventContact?.secondaryPhone,
-                        },
-                      ],
-                    },
-                  ]}
-                  dropDown
-                  cardHolder
-                />
-              </div>
               <div className="bottom_overlay-buttons">
                 <div
                   style={{
@@ -263,25 +263,22 @@ export const ClubCardsModal = ({ show, onClose }) => {
                   }}
                   className="flex"
                 >
-                  {/* {clubCards?.[activeIndex]?.cardPaymentType === 'FREE' && ( */}
-                  <CircleButton
-                    onClick={() => {
-                      setOpenRequestClubCardModal(true);
-                    }}
-                    icon={{
-                      type: TypesIcon.HAND,
-                      viewBox: '0 0 19 26',
-                      width: px(19.34),
-                      height: px(25.49),
-                    }}
-                    className="text-[#0A84FE]"
-                  />
-                  {/* )} */}
-                  {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
+                  {clubCards?.[activeIndex]?.cardPaymentType === 'FREE' && (
                     <CircleButton
                       onClick={() => {
                         setOpenRequestClubCardModal(true);
                       }}
+                      icon={{
+                        type: TypesIcon.HAND,
+                        viewBox: '0 0 19 26',
+                        width: px(19.34),
+                        height: px(25.49),
+                      }}
+                      className="text-[#0A84FE]"
+                    />
+                  )}
+                  {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
+                    <CircleButton
                       icon={{
                         type: TypesIcon.RUB,
                         viewBox: '0 0 24 24',

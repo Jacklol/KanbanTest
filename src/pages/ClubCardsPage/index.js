@@ -73,6 +73,8 @@ export const ClubCardsPage = () => {
       }),
     [sortedCards],
   );
+  console.log(sortedCards);
+  console.log(slider);
 
   const onClickButtonSubmit = useCallback(() => {
     setShowAlert(false);
@@ -182,7 +184,7 @@ export const ClubCardsPage = () => {
               />
             ))}
           </div>
-          {showAlert && (
+          {/* {showAlert && (
             <CustomAlert
               onClickButtonSubmit={onClickButtonSubmit}
               onClickButtonClose={() => {
@@ -192,7 +194,7 @@ export const ClubCardsPage = () => {
               buttonLeftText="Нет"
               buttonRightText="Да"
             />
-          )}
+          )} */}
 
           <SortModal
             closeButton
@@ -228,7 +230,7 @@ export const ClubCardsPage = () => {
                 }}
                 className="text-[#0A84FE]"
               />
-              <CircleButton
+              {/* <CircleButton
                 onClick={() => setShowAlert(true)}
                 icon={{
                   type: TypesIcon.CARDBACK,
@@ -237,7 +239,7 @@ export const ClubCardsPage = () => {
                   height: px(26.632),
                 }}
                 className="text-[#0A84FE]"
-              />
+              /> */}
               <CircleButton
                 onClick={() => setShowSearchCardModal(true)}
                 icon={{

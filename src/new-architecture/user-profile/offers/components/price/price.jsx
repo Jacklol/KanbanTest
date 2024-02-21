@@ -1108,7 +1108,7 @@ export const Price = () => {
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p
-        className="mb-[20px] text-center"
+        className="text-center"
         style={{
           paddingTop: px(5),
           marginBottom: px(22),
@@ -1432,13 +1432,17 @@ export const Price = () => {
               type={type}
               key={item.id}
               data={item}
-              sectors={selectedLocation.sections?.filter(
-                it => it.sectionGroupId === item.id,
-              )}
+              sectors={selectedLocation.sections?.filter(it => it.sectionGroupId === item.id)}
             />
           ))}
       <div className="container">
-        <Button marginTop={0} borderRadius={0} height={60} className="w-full" onClick={() => setShowGroupModal(true)}>
+        <Button
+          marginTop={0}
+          borderRadius={0}
+          height={60}
+          className="w-full"
+          onClick={() => setShowGroupModal(true)}
+        >
           Создать новую группу
         </Button>
       </div>

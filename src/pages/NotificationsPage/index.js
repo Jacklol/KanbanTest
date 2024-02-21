@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -8,9 +8,11 @@ import { getNotification } from '../../actions/notification';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
+import { RegistrationCardModal } from '../../components/registration-card-modal';
 import { StateContext } from '../../components/state-provider';
 import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 import { px } from '../../constants/Px/index';
+import { Icon } from '../../new-architecture/shared';
 import {
   eventDateSelector,
   eventNameSelector,
@@ -18,45 +20,49 @@ import {
   notificationSelector,
   offersSelector,
 } from '../../selectors/notification';
+import TypesIcon from '../../types/TypesIcon';
+
+function replaceEventContent(inputText) {
+  return inputText
+    .replaceAll('\n', '<br>')
+    .replaceAll(/\bnull\b/g, 'Не указан')
+    .replaceAll(/\bDISCOUNT\b/g, 'Скидочная')
+    .replaceAll(/\bCLUB\b/g, 'Клубная')
+    .replaceAll(/\bPREFERENTIAL\b/g, 'Льготная');
+}
 
 export const NotificationsPage = () => {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { pathname } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
-  const paymentMethodsRef = useRef(null);
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
+  const offers = useSelector(offersSelector);
   const eventName = useSelector(eventNameSelector);
   const eventDate = useSelector(eventDateSelector);
-  const offers = useSelector(offersSelector);
-  const [searchReq, setSearchReq] = useState('');
+  const dispatch = useDispatch();
 
-  const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
   const [eventId, setEventId] = useState(0);
-  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
+  const [searchReq, setSearchReq] = useState('');
+  const [registrationCardModal, setRegistrationCardModal] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const handleClick = url => {
-    fetch(url, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        console.log(data);
-      })
-      .catch(error => {
-        console.error('There was a problem with the fetch operation:', error);
-      });
-  };
+
+  useEffect(() => {
+    if (id === 1) {
+      if (eventId === 0) {
+        setData(notification);
+      } else {
+        setData(events?.filter(ev => ev?.eventName === eventId)[0]?.notifications);
+      }
+    } else {
+      setData(offers);
+    }
+  }, [eventId, events, id, notification, offers]);
+
   const handleChangeId = id => {
     setId(id);
     setEventId(0);
@@ -65,30 +71,14 @@ export const NotificationsPage = () => {
   const handleChangeEventId = eventId => {
     setEventId(eventId);
   };
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   useEffect(() => {
     dispatch(getNotification());
   }, []);
 
-  useEffect(() => {
-    if (id === 1) {
-      eventId === 0
-        ? setData(notification)
-        : setData(events?.filter(ev => ev?.eventName === eventId)[0].notifications);
-    } else {
-      setData(offers);
-    }
-  }, [eventId, events, id, notification, offers]);
-
-  console.log(eventId);
-
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
-
       <HeaderWithSearch
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
@@ -113,6 +103,8 @@ export const NotificationsPage = () => {
           className="flex "
         >
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -125,6 +117,8 @@ export const NotificationsPage = () => {
             Уведомления
           </button>
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -137,14 +131,12 @@ export const NotificationsPage = () => {
             Предложения
           </button>
         </div>
-
         <div
           style={{
             paddingTop: px(20),
             paddingBottom: px(22),
             paddingLeft: px(15),
           }}
-          ref={paymentMethodsRef}
         >
           <FooterSlider slidesPerView="auto" gap={10}>
             <SwiperSlide
@@ -189,7 +181,6 @@ export const NotificationsPage = () => {
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
-
                     borderRadius: px(50),
                     height: px(38),
                     paddingLeft: px(15),
@@ -207,10 +198,11 @@ export const NotificationsPage = () => {
             position: 'relative',
           }}
         >
-          <div className="relative flex flex-col gap-[10px]">
+          <div className="relative flex flex-col" style={{ gap: px(10) }}>
             {data?.length ? (
               eventDate.map(itemDate => (
                 <div
+                  key={data?.id}
                   style={{
                     position: 'relative',
                   }}
@@ -221,87 +213,191 @@ export const NotificationsPage = () => {
                     .length > 0 ? (
                     <>
                       <DateContainer itemDate={itemDate} />
-                      <div className="relative flex flex-col gap-[10px]">
+                      <div className="relative flex flex-col " style={{ gap: px(10) }}>
                         {data
                           ?.filter(item =>
                             item?.content.toLowerCase().includes(searchReq.toLowerCase()),
                           )
                           ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
                           ?.map(item => (
-                            <div
-                              key={item?.id}
-                              style={{
-                                paddingRight: px(15),
-                                paddingLeft: px(15),
-                              }}
-                              className="flex"
-                            >
+                            <>
+                              <RegistrationCardModal
+                                show={registrationCardModal}
+                                profile={item?.profileId}
+                                onClose={() => setRegistrationCardModal(false)}
+                                title="Регистрационная Карта"
+                              />
                               <div
+                                key={item?.id}
                                 style={{
-                                  width: px(51),
-                                  paddingTop: px(5),
-                                  paddingBottom: px(14),
+                                  paddingRight: px(15),
+                                  paddingLeft: px(15),
+                                  gap: px(10),
                                 }}
-                                className="flex flex-col justify-between"
+                                className="flex"
                               >
-                                <div>
-                                  <p
-                                    style={{
-                                      fontSize: px(15),
-                                      lineHeight: px(20),
-                                      color: item?.isRead ? '#000000' : '#FF0A0A',
-                                    }}
+                                <div
+                                  style={{
+                                    width: px(51),
+                                    paddingTop: px(5),
+                                    paddingBottom: px(14),
+                                  }}
+                                  className="flex flex-col justify-between"
+                                >
+                                  <div>
+                                    <p
+                                      style={{
+                                        fontSize: px(15),
+                                        lineHeight: px(20),
+                                        color: item?.isRead ? '#000000' : '#FF0A0A',
+                                      }}
+                                    >
+                                      {getFormatDateHours(item?.createdAt)}
+                                    </p>
+                                  </div>
+                                  <div
+                                    style={{ width: px(40), height: px(40), borderRadius: px(100) }}
                                   >
-                                    {getFormatDateHours(item?.createdAt)}
-                                  </p>
+                                    {item?.notificationAvatar ? (
+                                      <img
+                                        alt="avatar"
+                                        style={{
+                                          width: px(40),
+                                          height: px(40),
+                                          borderRadius: px(40),
+                                        }}
+                                        src={`${process.env.REACT_APP_STATIC_URL}${item?.notificationAvatar}`}
+                                      />
+                                    ) : (
+                                      <img
+                                        alt="avatar"
+                                        style={{
+                                          width: px(40),
+                                          height: px(40),
+                                          borderRadius: px(40),
+                                        }}
+                                        src={avatarPlaceholder}
+                                      />
+                                    )}
+                                  </div>
                                 </div>
                                 <div
-                                  className=" rounded-[100px]"
-                                  style={{ width: px(40), height: px(40) }}
+                                  style={{
+                                    paddingLeft: px(10),
+                                    paddingRight: px(10),
+                                    width: px(240),
+                                    borderRadius: px(10),
+                                  }}
+                                  className="flex  flex-1 flex-col bg-[#F7F9FC]"
                                 >
-                                  {item?.notificationAvatar ? (
-                                    <img
-                                      alt="avatar"
-                                      style={{
-                                        width: px(40),
-                                        height: px(40),
-                                        borderRadius: px(40),
+                                  {/* <p
+                                  dangerouslySetInnerHTML={{
+                                    __html: replaceEventContent(item?.content),
+                                  }}
+                                /> */}
+                                  {/* <p
+                                  aria-hidden
+                                  className="cursor-pointer text-[#0A84FE] underline"
+                                  onClick={() => {
+                                    handleClick(item?.additionalLink);
+                                  }}
+                                >
+                                Ок
+                                </p> */}
+                                  <div
+                                    className="flex w-full flex-col items-start justify-start"
+                                    style={{ gap: px(20) }}
+                                  >
+                                    <p>ЗАПРОС КАРТЫ:</p>
+                                    <p>От кого запрос:</p>
+                                    <p>Имя: Вася</p>
+                                    <button
+                                      aria-hidden
+                                      type="button"
+                                      onClick={() => setRegistrationCardModal(true)}
+                                      className="text-[#0A84FE]"
+                                      style={{ fontSize: px(20), lineHeight: px(26) }}
+                                    >
+                                      ID: {item?.profileId}
+                                    </button>
+                                    <p
+                                      className="w-full break-words"
+                                      dangerouslySetInnerHTML={{
+                                        __html: replaceEventContent(item?.content),
                                       }}
-                                      src={`${process.env.REACT_APP_STATIC_URL}${item?.notificationAvatar}`}
                                     />
-                                  ) : (
-                                    <img
-                                      alt="avatar"
-                                      style={{
-                                        width: px(40),
-                                        height: px(40),
-                                        borderRadius: px(40),
-                                      }}
-                                      src={avatarPlaceholder}
-                                    />
-                                  )}
+                                    <div className="flex flex-col">
+                                      <p>Комментарий:&nbsp;</p>
+                                    </div>
+                                    <div className="flex w-full flex-col">
+                                      <p style={{ paddingBottom: px(10) }}>Фото</p>
+                                      <div
+                                        className="flex w-full flex-col items-start justify-start"
+                                        style={{ gap: px(10) }}
+                                      >
+                                        {item?.additionalLink ? (
+                                          item.additionalLink
+                                            .split(',')
+                                            .map(link => link.trim())
+                                            .map(link => (
+                                              <a
+                                                key={link}
+                                                href={`${process.env.REACT_APP_STATIC_URL}${link}`}
+                                                className="flex w-full items-start text-[#0A84FE]"
+                                                style={{ gap: px(10) }}
+                                              >
+                                                <div
+                                                  style={{ width: px(18.018), height: px(23.655) }}
+                                                >
+                                                  <Icon
+                                                    type={TypesIcon.DOCUMENTFINANCE}
+                                                    width={px(18.018)}
+                                                    height={px(23.655)}
+                                                    viewBox="0 0 18.018 23.655"
+                                                  />
+                                                </div>
+                                                <p
+                                                  style={{
+                                                    overflow: 'hidden',
+                                                    textOverflow: 'ellipsis',
+                                                    // eslint-disable-next-line sonarjs/no-duplicate-string
+                                                    display: '-webkit-box',
+                                                    WebkitBoxOrient: 'vertical',
+                                                    // eslint-disable-next-line sonarjs/no-duplicate-string
+                                                    wordWrap: 'break-word',
+                                                    WebkitLineClamp: 1,
+                                                  }}
+                                                >
+                                                  {link.replaceAll('/uploads/', '')}
+                                                </p>
+                                              </a>
+                                            ))
+                                        ) : (
+                                          <p className="text-[#FF0A0A]">Не прикреплено</p>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <p>Статус запроса:&nbsp;</p>
+                                      <p
+                                        aria-hidden
+                                        className="cursor-pointer text-[#0A84FE] underline"
+                                        onClick={() =>
+                                          navigate(`/present-card`, {
+                                            state: {
+                                              cardId: item?.cardId,
+                                              profileId: item?.profileId,
+                                            },
+                                          })
+                                        }
+                                      >
+                                        Принять запрос
+                                      </p>
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
-                              <div
-                                style={{
-                                  paddingLeft: px(10),
-                                }}
-                                className="flex  flex-1 flex-col rounded-[10px] bg-[#F7F9FC]"
-                              >
-                                <p>
-                                  {item?.content}&nbsp;
-                                  <span
-                                    aria-hidden
-                                    className="cursor-pointer"
-                                    onClick={() => {
-                                      handleClick(item?.additionalLink);
-                                    }}
-                                  >
-                                    Ок
-                                  </span>
-                                </p>
-                              </div>
-                            </div>
+                            </>
                           ))}
                       </div>
                     </>
