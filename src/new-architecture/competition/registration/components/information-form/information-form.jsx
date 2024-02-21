@@ -13,7 +13,8 @@ import { createCompetitionEvent, updateCompetitionEvent } from '../../../../../a
 import { Button } from '../../../../../components';
 import { px } from '../../../../../constants/Px';
 import { authActiveIdSelector } from '../../../../../selectors/auth';
-import { PeriodSetter, Textarea } from '../../../../shared';
+import { TypesIcon } from '../../../../../types/TypesIcon';
+import { CircleButton, PeriodSetter, Textarea } from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { useCompetition } from '../../../hooks';
 
@@ -34,10 +35,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     participationPayment,
     regulations,
     program,
-    periodStart,
-    periodEnd,
     tournamentType,
     participantType,
+    periodStart,
+    periodEnd,
     registrationStart,
     standings,
     discipline,
@@ -55,7 +56,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [fall, setFall] = useState(rules ? rules[6] : '');
   const [start, setStart] = useState(periodStart || null);
   const [end, setEnd] = useState(periodEnd || null);
-  const [startReg, setStartReg] = useState(periodStart || null);
+  const [startReg, setStartReg] = useState(registrationStart || null);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -81,21 +82,24 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   });
 
   const setFields = field => {
-    setDataForRequest({
-      ...dataForRequest,
+    setDataForRequest(prevDataForRequest => ({
+      ...prevDataForRequest,
       ...field,
-    });
+    }));
   };
 
   useEffect(() => {
+    console.log('end');
     setFields({ periodEnd: end });
   }, [end]);
 
   useEffect(() => {
+    console.log('start', start);
     setFields({ periodStart: start });
   }, [start]);
 
   useEffect(() => {
+    console.log('startReg', startReg);
     setFields({ registrationStart: startReg });
   }, [startReg]);
 
@@ -104,6 +108,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       setDataForRequest({ ...defaultInformation });
     }
   }, [defaultInformation]);
+
+  console.log('start', start);
+  console.log('dataForRequest', dataForRequest);
 
   return (
     <div
@@ -505,6 +512,33 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       >
         Сохранить
       </Button>
+      <div
+        id="scroll"
+        style={{
+          bottom: px(-8),
+        }}
+        className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center opacity-100 transition-all duration-200
+         `}
+      >
+        <CircleButton
+          onClick={() => {
+            setFields({ placeDescription: '' });
+            setCalendar('');
+            setCommon('');
+            setRegistration('');
+            setResult('');
+            setRank('');
+            setRule('');
+            setFall('');
+          }}
+          icon={{
+            type: TypesIcon.ROUNDEDRETURN,
+            viewBox: '0 0 28.451 26.164',
+            width: px(28.451),
+            height: px(26.164),
+          }}
+        />
+      </div>
     </div>
   );
 };
