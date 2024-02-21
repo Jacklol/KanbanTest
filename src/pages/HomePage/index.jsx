@@ -382,6 +382,7 @@ export const HomePage = () => {
                 }}
               >
                 <Button
+                  aria-hidden
                   marginTop={20}
                   bgColorHover="#0a84fe"
                   type="submit"
