@@ -127,6 +127,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         </p>
       </div>
       <Textarea
+        textareaHight={px(90)}
         placeholder="Введите текст"
         title="Место проведения"
         style={{
@@ -157,6 +158,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Организаторы"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(14),
@@ -170,6 +172,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Количество участников"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(14),
@@ -197,6 +200,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Призовой фонд"
+        textareaHight={px(290)}
         style={{
           height: px(330),
           marginBottom: px(14),
@@ -210,6 +214,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Сумма взносов"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -223,6 +228,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Список участников"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -236,6 +242,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Порядок регистрации"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -249,6 +256,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Оплата участия"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -262,6 +270,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Регламент"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -275,6 +284,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="Программа"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(40),
@@ -386,6 +396,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="1. Календарь"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(14),
@@ -399,6 +410,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="2. Основные положения"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(14),
@@ -412,6 +424,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="3. Регистрация. Взносы …"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(14),
@@ -425,6 +438,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="4. Результаты"
+        textareaHight={px(290)}
         style={{
           height: px(330),
           marginBottom: px(14),
@@ -438,6 +452,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="5. Рейтинг команд"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
@@ -451,6 +466,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <Textarea
         placeholder="Введите текст"
         title="6. Основные правила"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(10),
