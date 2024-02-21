@@ -1,16 +1,16 @@
 /* eslint-disable no-shadow */
+import { indexOf } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateGroup } from '../actions/allow-group/thunks';
 import { hoursNumber, interestData } from '../constants/Component/date-picker';
 import { px } from '../constants/Px';
+import { useProfile } from '../new-architecture/profile/hooks';
 import { Picker } from '../new-architecture/shared';
 import { CheckboxFieldGroup } from '../new-architecture/shared/checkbox-field-group';
-import { useUserProfile } from '../new-architecture/user-profile/hooks';
 // eslint-disable-next-line import/no-cycle
 import { AccessSettingsPeriod, AccessSettingsTime, Checkbox } from '.';
-import { indexOf } from 'lodash';
 
 export const AccessSettingsAll = () => {
   const dispatch = useDispatch();
@@ -51,11 +51,11 @@ export const AccessSettingsAll = () => {
 
   const {
     data: { allowanceGroup },
-    setData: setUserProfile,
-  } = useUserProfile();
+    setData: setProfile,
+  } = useProfile();
 
   const setAllownaceGroup = payload => {
-    setUserProfile({
+    setProfile({
       allowanceGroup: {
         ...allowanceGroup,
         ...payload,

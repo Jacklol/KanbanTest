@@ -9,7 +9,6 @@ export const Dropdown = ({ items, value, light, onChange }) => {
   const [selected, setSelected] = useState(items?.find(i => i?.value === value));
 
   useEffect(() => {
-    console.log('SELECTED:', selected);
     if (onChange) onChange(selected?.value);
     setIsOpen(false);
   }, [selected]);

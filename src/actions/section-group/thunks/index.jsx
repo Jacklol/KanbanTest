@@ -1,1 +1,2 @@
-export { CREATE_GROUP, createPriceGroup } from './create-group';
+export { CHANGE_GROUP, changeSectionGroup } from './change-group';
+export { CREATE_GROUP, createSectionGroup } from './create-group';

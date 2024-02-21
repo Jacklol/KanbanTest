@@ -1,11 +1,13 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
-import { addModal } from '../../modal/addModal';
+
 import * as authApi from '@/api/profile';
+import { createRequest } from '@/helpers/api/createRequest';
+
+import { addModal } from '../../modal/addModal';
 
 export const EMAIL_END = 'profile/emailEnd';
 
-const onFail = (error) => async (dispatch) => {
+const onFail = error => async dispatch => {
   await dispatch(
     addModal({
       id: 5,
@@ -18,7 +20,7 @@ const onFail = (error) => async (dispatch) => {
   );
 };
 
-const onSuccess = () => async (dispatch) => {
+const onSuccess = () => async dispatch => {
   dispatch(
     addModal({
       id: 11,
@@ -27,7 +29,7 @@ const onSuccess = () => async (dispatch) => {
         buttonLeftText: 'Ok',
         single: true,
       },
-      path: 'user-profile',
+      path: 'profile',
     }),
   );
 };
@@ -36,7 +38,7 @@ export const emailEnd = createAsyncThunk(
   EMAIL_END,
   createRequest({
     type: EMAIL_END,
-    loader: (data) => authApi.emailEnd(data),
+    loader: data => authApi.emailEnd(data),
     onSuccess,
     onFail,
   }),

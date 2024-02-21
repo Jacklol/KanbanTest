@@ -4,11 +4,20 @@ import { useLocation } from 'react-router-dom';
 import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
 import { selectionsDate } from '../../constants/Component';
+import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
+import { useSelector } from 'react-redux';
+import { authActiveIdSelector } from '../../selectors/auth';
+
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
+
+  const activeId = useSelector(authActiveIdSelector);
+
+  const linkToMenu =
+    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -30,19 +39,25 @@ export const HolidayPage = () => {
       </div>
     );
   };
-  console.log(selectionsDate.month.indexOf(state.endDate.month));
+
   const renderEndTimeContent = () => {
     if (!state?.endTime?.hour) return '';
 
-    const formattedDate = `${state.endTime.hour} ${state.endDate.day}.${
-      selectionsDate.month.indexOf(state.endDate.month) + 1
-    }.${String(state.endDate.year).slice(2, 4)}`;
+    const formattedTime = `${state.endTime.hour}`;
+
+    const formattedData = `${formatDate({
+      day: state.endDate.day,
+      month: state.endDate.month,
+      year: state.endDate.year,
+    })}`;
+
+    
 
     return (
       <div className="card__popup">
         <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
         <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
-          {formattedDate}
+          {formattedTime} {formattedData}
         </p>
       </div>
     );
@@ -51,7 +66,7 @@ export const HolidayPage = () => {
   return (
     <div className="global-container">
       <main>
-        <HomeAddPopup path="/user-profile">
+        <HomeAddPopup path={linkToMenu}>
           {renderTextContent()}
           {renderEndTimeContent()}
         </HomeAddPopup>

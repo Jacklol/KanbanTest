@@ -16,7 +16,7 @@ import DraggableModal from '@components/draggable-modal';
 import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
 import SettingsButton from '@components/settings-button';
-import { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -28,6 +28,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
+import { Popup } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -35,6 +36,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
@@ -72,6 +74,7 @@ export const HomePage = () => {
 
     dispatch(addSubscription({ email: subscription }));
     setIsChecked(isSubscribed);
+    setShowSubscriptionPopup(true);
   };
 
   const handleChangeEmail = e => {
@@ -337,6 +340,7 @@ export const HomePage = () => {
                 }}
               >
                 <Button
+                  aria-hidden
                   marginTop={20}
                   bgColorHover="#0a84fe"
                   type="submit"
@@ -356,6 +360,16 @@ export const HomePage = () => {
                 </Button>
               </div>
             </form>
+            {showSubscriptionPopup && (
+              <Popup
+                data={{
+                  single: true,
+                  title: 'Спасибо за подписку на рассылку',
+                  buttonLeftText: 'Ок',
+                }}
+                onClose={() => setShowSubscriptionPopup(false)}
+              />
+            )}
           </div>
         </section>
         <section className="home__ad home__ad--3 ip-0 cursor-pointer">

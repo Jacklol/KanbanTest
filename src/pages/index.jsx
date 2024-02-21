@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
 import { ObjectStack } from '../new-architecture/object';
-import { UserProfileStack } from '../new-architecture/user-profile';
+import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
@@ -50,13 +50,11 @@ import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
 import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
-import { ObjectPage } from './ObjectPage';
 import { OfferMenuPage } from './OfferMenuPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
 import { PrivacyPage } from './PrivacyPage';
-import { ProfilePage } from './ProfilePage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
@@ -64,6 +62,7 @@ import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { SchemaPage } from './SchemaPage';
 import { SectorPage } from './SectorPage';
 import { SelectionPage } from './SelectionPage';
+import { SelectProfile } from './SelectProfilePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -89,10 +88,10 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.profile}
+        path={routes.selectProfile}
         element={
           <RootRouter>
-            <ProfilePage />
+            <SelectProfile />
           </RootRouter>
         }
       />
@@ -121,14 +120,6 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      {/* <Route
-          path={routes.userProfile}
-          element={
-            <RootRouter>
-              <UserProfile />
-            </RootRouter>
-          }
-        /> */}
       <Route
         path={routes.userObject}
         element={
@@ -148,14 +139,7 @@ export const Router = () => (
 
       <Route path={routes.openSoon} element={<OpenSoonPage />} />
 
-      <Route
-        path={routes.sms}
-        element={
-          <RootRouter>
-            <SMSPage />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.sms} element={<SMSPage />} />
 
       <Route
         path={routes.verifyFaceId}
@@ -427,14 +411,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.objectFeedback}
-        element={
-          <RootRouter>
-            <ObjectFeedbackPage />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route
         path={routes.demand}
         element={
@@ -505,16 +482,6 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      {/* <Route
-      <Route
-        path={`${routes.offerMenu}/:id`}
-        element={
-          <RootRouter>
-            <OfferMenuPage />
-          </RootRouter>
-        }
-      /> */}
-
       <Route
         path={routes.sector}
         element={
@@ -539,7 +506,6 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      {/* <Route path={`${routes.object}/:id`} element={<ObjectPage />} /> */}
       <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
@@ -547,7 +513,7 @@ export const Router = () => (
       <Route path={routes.privacy} element={<PrivacyPage />} />
       <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
-    <UserProfileStack />
+    <ProfileStack />
     <ObjectStack />
   </StateProvider>
 );

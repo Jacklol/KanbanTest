@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router';
 
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { AdminManager, CustomAlert, Main, RoundedButton, TruncatedText } from '../../components';
 import { Icon } from '../../components/Icon';
+import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -70,7 +72,11 @@ export const AccountControl = () => {
       >
         <img
           className="rounded-[50%]"
-          src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+          src={
+            profile?.avatar?.url
+              ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
+              : avatarPlaceholder
+          }
           alt="user"
           style={{
             height: px(60),
@@ -94,7 +100,7 @@ export const AccountControl = () => {
               lineHeight: px(20),
             }}
           >
-            ID: {profile?.id}
+            ID: {addLeadingZeros(profile?.id)}
           </p>
           <p
             className="font-normal"
@@ -184,7 +190,9 @@ export const AccountControl = () => {
                 viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className="text-[20px] font-normal leading-[26px]">Администраторы</p>
+            <p className="font-normal" styles={{ fontSize: px(20), lineHeight: px(26) }}>
+              Администраторы
+            </p>
           </div>
           {admins
             ?.slice()

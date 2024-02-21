@@ -49,6 +49,8 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
     [formattedEventsCards, showAllEventsCards],
   );
 
+  console.log('cardsToDisplay', cardsToDisplay);
+
   return (
     <>
       <div className="col w-1/2">
@@ -82,9 +84,15 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={item?.region}
+                  addressTitle={item?.EventContact?.region || item?.region}
                   address={item?.address}
-                  image={item?.image}
+                  image={
+                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
                   style={{
                     marginBottom: px(8),
                   }}

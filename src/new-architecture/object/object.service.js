@@ -16,7 +16,7 @@ export const getObject = async ({ objectId }) => {
       ...location,
       sections: location?.sections?.map?.(sector => ({
         ...sector,
-        priceGroup: location?.sectionGroups?.find?.(({ id }) => id === sector?.sectionGroupId),
+        // priceGroup: location?.sectionGroups?.find?.(({ id }) => id === sector?.sectionGroupId),
         accessGroup: location?.allowanceSectionGroups?.find?.(
           ({ id }) => id === sector?.sectionAllowanceGroupId,
         ),

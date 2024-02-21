@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { selectionsDate } from '../constants/Component';
 import { px } from '../constants/Px';
-import { useUserProfile } from '../new-architecture/user-profile/hooks';
+import { useProfile } from '../new-architecture/profile/hooks';
 // eslint-disable-next-line import/no-cycle
 import { AccessSettingsAll, Sector } from '.';
 
@@ -15,13 +15,13 @@ export const AccessSettings = ({ data, sectors }) => {
 
   const {
     data: { allowanceGroup },
-    setData: setUserProfile,
-    updateFunction: updateUserProfile,
+    setData: setProfile,
+    updateFunction: updateProfile,
     initialState: { allowanceGroup: defaultAllowanceGroup },
-  } = useUserProfile();
+  } = useProfile();
 
   const setAllownaceGroup = fields =>
-    setUserProfile({
+    setProfile({
       allowanceGroup: {
         ...allowanceGroup,
         ...fields,

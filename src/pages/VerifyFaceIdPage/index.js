@@ -19,7 +19,7 @@ export const VerifyFaceIdPage = () => {
   const navigate = useNavigate();
   const isBiometric = useSelector(isBiometricSelector);
   const [toggle, setToggle] = useState(!!isBiometric);
-  console.log(toggle, 'toggle');
+
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
@@ -68,10 +68,10 @@ export const VerifyFaceIdPage = () => {
     setError(false);
   };
   const onClickToggle = event => {
-    if (!toggle) {
-      genKey(event);
-    } else {
+    if (toggle) {
       dispatch(deleteBiometric());
+    } else {
+      genKey(event);
     }
   };
 
@@ -81,7 +81,7 @@ export const VerifyFaceIdPage = () => {
 
   return (
     <Main
-      navigatePatch="/user-profile"
+      navigatePatch="/profile"
       title="Вход и Надежность"
       light
       lineHeight={32}

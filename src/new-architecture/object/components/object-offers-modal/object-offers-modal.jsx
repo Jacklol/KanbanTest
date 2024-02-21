@@ -28,6 +28,8 @@ export const ObjectOffersModal = ({
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
+
+  console.log('CURRENT SECTOR', currentSector);
   const {
     data: { locations, object, selectedLocation },
     setData: setObject,
@@ -205,21 +207,23 @@ export const ObjectOffersModal = ({
                   <h4 className="uppercase text-white">{selectedLocation?.name}</h4>
                 )}
                 <p
-                  className="font-[400] text-[#39ca1c]"
-                  style={{ fontSize: px(15), lineHeight: px(20) }}
+                  className="truncate text-center font-[400] text-[#39ca1c]"
+                  style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                 >
                   Сектор&nbsp;{currentSector?.number}
-                  {icon === 'alcove'
-                    ? ', Беседка'
-                    : icon === 'house'
-                      ? ', Домик'
-                      : icon === 'free'
-                        ? ', FREE ZONE'
-                        : icon === 'bath'
-                          ? ', Баня'
-                          : icon === 'tent'
-                            ? ', Навес, шатер, зонт,...'
-                            : ''}
+                  {currentSector?.name && currentSector?.name !== ''
+                    ? `, ${currentSector?.name}`
+                    : icon === 'alcove'
+                      ? ', Беседка'
+                      : icon === 'house'
+                        ? ', Домик'
+                        : icon === 'free'
+                          ? ', FREE ZONE'
+                          : icon === 'bath'
+                            ? ', Баня'
+                            : icon === 'tent'
+                              ? ', Навес, шатер, зонт,...'
+                              : ', Беседка'}
                 </p>
               </div>
             </div>

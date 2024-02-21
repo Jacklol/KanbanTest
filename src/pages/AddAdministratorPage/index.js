@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
 import { Button, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
@@ -10,13 +11,16 @@ export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
+  const [isValid, setIsValid] = useState(true);
 
   const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
 
-  const changeRoomHandler = e => {
+  const changeRoomHandler = async e => {
     setRoomValue(e.target.value);
+    const rezult = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(rezult.payload.status === 200);
   };
 
   const addAdministrator = async () => {
@@ -32,7 +36,7 @@ export const AddAdministratorPage = () => {
           <StyledInput
             onChange={e => changeNameHandler(e)}
             value={nameValue}
-            placeholder="Введите имя..."
+            placeholder="Введите имя/должность..."
             textOpacity={50}
             placeholderOpacity={50}
             isSettingsProfilePage
@@ -41,16 +45,23 @@ export const AddAdministratorPage = () => {
         <div style={{ marginBottom: px(10) }}>
           <StyledInput
             numberType
+            title="ID кабинета"
             onChange={e => changeRoomHandler(e)}
             value={roomValue}
             placeholder="Введите ID кабинета Адм…"
             textOpacity={50}
             placeholderOpacity={50}
-            isSettingsProfilePage
+            error={!isValid}
           />
         </div>
-        <Button height={60} borderRadius={0} className="w-full" onClick={addAdministrator}>
-          Отправить на заверение
+        <Button
+          height={60}
+          borderRadius={0}
+          className="w-full"
+          onClick={addAdministrator}
+          disabled={!isValid || !nameValue || !roomValue}
+        >
+          Добавить
         </Button>
       </div>
     </Main>

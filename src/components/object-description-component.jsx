@@ -1,40 +1,53 @@
+/* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-null */
 import { debounce } from 'lodash';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
+import { addAttachment } from '../actions/attachment';
 import { updateContacts } from '../actions/contacts';
-import { updateEvent } from '../actions/event';
+import { getEvent as getEventAction, updateEvent } from '../actions/event';
+import { deleteAttachment } from '../api/attachment';
+import { getEvent } from '../api/event';
 import {
-  galleryObjectDescription,
   objectDescriptionPageData,
   objectDescriptionPageTextareaSizes,
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import { DynamicImageSlider } from '../new-architecture/shared';
+import { urlToBlob } from '../new-architecture/utils/blob';
+import { authActiveIdSelector } from '../selectors/auth';
+import { galleryObjectSelector, imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { ContactsObjectDescriptionPage } from './contacts-object-description-page';
 import { DatePicker } from './date-picker';
-import { GalleryObjectDescription } from './gallery-object-description';
 import { HeaderColorBack } from './header-colorback';
 import { Icon } from './Icon';
 import { MapsObjectDescription } from './maps-object-description';
 import { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
 import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
-import { useNavigate } from 'react-router';
-import { authActiveIdSelector } from '../selectors/auth';
+
+const removeAttachments = async (eventId, type) => {
+  const {
+    data: { EventAttachment: attachments },
+  } = await getEvent({ id: eventId });
+
+  const filtered = attachments?.filter?.(({ type: t }) => t === type);
+
+  if (filtered?.length) {
+    await Promise.all(filtered?.map(({ id }) => deleteAttachment({ id })));
+  }
+};
 
 export const ObjectDescriptionComponent = ({
   data,
   contacts,
   isVisible,
-  index,
-  setIndex,
   styledComponent,
   setStyledComponent,
-  galleryIndex,
-  setGalleryIndex,
   setAddSlide,
   schemaIndex,
   setSchemaIndex,
@@ -44,6 +57,11 @@ export const ObjectDescriptionComponent = ({
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
   const navigate = useNavigate();
+
+  const images = useSelector(imagesObjectSelector);
+  const gallery = useSelector(galleryObjectSelector);
+
+  console.log('data', images, gallery);
 
   const eventId = useSelector(authActiveIdSelector);
 
@@ -114,8 +132,8 @@ export const ObjectDescriptionComponent = ({
     });
   };
   const updatedNameAndDescription = () => {
-    setInputsData(inputsData => {
-      dispatch(
+    setInputsData(async inputsData => {
+      await dispatch(
         updateEvent({
           dataObj: {
             name: inputsData?.objectName,
@@ -138,6 +156,8 @@ export const ObjectDescriptionComponent = ({
           id: data?.id,
         }),
       );
+
+      await dispatch(getEventAction({ id: data?.id }));
       return inputsData;
     });
   };
@@ -204,6 +224,13 @@ export const ObjectDescriptionComponent = ({
   };
 
   const handleInputChange = (key, value) => {
+    if (key === 'country') {
+      setInputsData(previousInputs => ({
+        ...previousInputs,
+        region: '',
+        area: '',
+      }));
+    }
     if (key === 'geo') {
       setInputsData(previousInputs => ({
         ...previousInputs,
@@ -307,7 +334,7 @@ export const ObjectDescriptionComponent = ({
           update={updateNameAndDescription}
         />
 
-        <GalleryObjectDescription
+        {/* <GalleryObjectDescription
           data={galleryObjectDescription}
           title=" Логотип. Открытка, … "
           subTitle="Редактируйте по вашему усмотрению"
@@ -318,6 +345,153 @@ export const ObjectDescriptionComponent = ({
           styledComponent={styledComponent}
           setStyledComponent={setStyledComponent}
           setAddSlide={setAddSlide}
+        /> */}
+
+        <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+          <div
+            className="flex flex-row items-center"
+            style={{ gap: px(16.86), marginTop: px(33), marginBottom: px(26.26) }}
+          >
+            <Icon
+              type={TypesIcon.GALLERY}
+              viewBox="0 0 26.827 24"
+              width={px(31.14)}
+              height={px(27.74)}
+            />
+
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Логотип. Открытка, …
+            </p>
+          </div>
+        </div>
+        <DynamicImageSlider
+          items={[
+            {
+              label: 'Логотип',
+              key: 'logo',
+              src: images?.find(i => i?.type === 'LOGO')?.src,
+              crop: {
+                width: 130,
+                height: 130,
+                style: {
+                  borderRadius: px(15),
+                },
+              },
+            },
+            {
+              label: 'Открытка',
+              key: 'postcard',
+              src: images?.find(i => i?.type === 'POSTCARD')?.src,
+              crop: {
+                width: 141,
+                height: 110,
+              },
+            },
+            {
+              label: 'Обложка',
+              key: 'banner',
+              src: images?.find(i => i?.type === 'BANNER')?.src,
+              crop: {
+                width: 320,
+                height: 183,
+              },
+            },
+            {
+              label: 'Предложения. Игра',
+              key: 'game',
+              src: images?.find(i => i?.type === 'GAME')?.src,
+              crop: {
+                width: 141,
+                height: 110,
+                style: {
+                  borderRadius: `${px(15)} ${px(15)} 0 0`,
+                },
+              },
+            },
+            {
+              label: 'Предложения. Отдых',
+              key: 'recreation',
+              src: images?.find(i => i?.type === 'RECREATION')?.src,
+              crop: {
+                width: 141,
+                height: 110,
+                style: {
+                  borderRadius: `${px(15)} ${px(15)} 0 0`,
+                },
+              },
+            },
+            {
+              label: 'Предложения. Услуги',
+              key: 'service',
+              src: images?.find(i => i?.type === 'SERVICE')?.src,
+              crop: {
+                width: 141,
+                height: 110,
+                style: {
+                  borderRadius: `${px(15)} ${px(15)} 0 0`,
+                },
+              },
+            },
+          ]}
+          onChange={async files => {
+            await Promise.all(
+              ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
+                removeAttachments(data?.id, type),
+              ),
+            );
+
+            if (files?.length) {
+              await Promise.all(
+                files.map(async image => {
+                  if (image?.src) {
+                    const formData = new FormData();
+
+                    formData.append('file', await urlToBlob(image?.src));
+                    formData.append('eventId', data?.id);
+                    formData.append('type', image?.key?.toUpperCase());
+                    dispatch(addAttachment(formData));
+                  }
+                }),
+              );
+            }
+          }}
+        />
+
+        <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
+          <div
+            className="flex flex-row items-center"
+            style={{ gap: px(16.86), marginTop: px(26), marginBottom: px(23.26) }}
+          >
+            <Icon
+              type={TypesIcon.GALLERY}
+              viewBox="0 0 26.827 24"
+              width={px(31.14)}
+              height={px(27.74)}
+            />
+
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Галерея
+            </p>
+          </div>
+        </div>
+        <DynamicImageSlider
+          items={gallery?.filter?.(({ src }) => src !== '')?.map(image => ({ src: image?.src }))}
+          onChange={async files => {
+            await removeAttachments(data?.id, 'GALLERY');
+
+            if (files?.length) {
+              await Promise.all(
+                files.map(async image => {
+                  const formData = new FormData();
+
+                  formData.append('file', await urlToBlob(image?.src));
+                  formData.append('eventId', data?.id);
+                  formData.append('type', 'GALLERY');
+                  dispatch(addAttachment(formData));
+                }),
+              );
+            }
+          }}
         />
 
         <RulesObjectDescriptionPage

@@ -77,6 +77,7 @@ export const PickerInput = ({
           placeholderOpacity={50}
           isSettingsProfilePage
         />
+
         {button && (
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"

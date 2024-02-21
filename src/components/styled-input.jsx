@@ -1,14 +1,18 @@
-import { type } from '@testing-library/user-event/dist/type';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import InputMask from 'react-input-mask';
+
+import { TypesIcon } from '@/types/TypesIcon';
 
 import { regexEmail, timeDate } from '../constants/Component';
 import { px } from '../constants/Px';
-import InputWithDataPicker from './input-with-dataPicker';
+import { Dropdown } from './dropdown';
+import { Icon } from './Icon';
+import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({
   isBigMarginBottom,
   title,
+  error,
   numberType,
   value,
   onChange,
@@ -35,28 +39,39 @@ export const StyledInput = ({
   onKeyDown,
   maxLength,
   titleColor,
+  center,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
   const onBlur = () => setIsFocus(false);
   const [isValidEmail, setIsValidEmail] = useState(true);
+
   return (
     <div
-      aria-hidden
-      className={`${!title && 'items-start justify-center'} flex-column flex min-w-full ${
+      className={`${options && `relative`} flex-column flex min-w-full justify-center ${
+        error ? 'border-[2px] border-solid !border-[red]' : ''
+      } ${
         isValidEmail
           ? `border-solid  border-black border-opacity-30 ${
-              isFocus ? 'border-[1px]' : value && !isBorder ? 'border-0' : 'border-[1px]'
+              isFocus
+                ? 'border-[1px]'
+                : center || (value && !isBorder)
+                  ? 'border-0'
+                  : 'border-[1px]'
             }`
           : 'border-[2px] border-solid border-[red]'
       }
        `}
       style={{
-        height: `${px(60)}`,
+        borderRight: center && 'none',
+        borderLeft: center && 'none',
+        height: center ? px(43) : px(60),
         padding: isSettingsProfilePage
           ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
           : `${px(4)} ${px(18)} ${px(4)} ${px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
+        paddingBottom: center && 0,
+        paddingTop: center && 0,
       }}
       onClick={navigate}
     >
@@ -127,34 +142,47 @@ export const StyledInput = ({
           onBlur={onBlur}
         />
       ) : options ? (
-        <select
-          value={value}
-          onChange={e => onChange(e, title)}
-          style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
-            height: `${px(26)}`,
-            marginLeft: px(-4),
-            opacity: (value === 'Выбор из списка' || value === '') && 0.5,
-          }}
-          className={`min-w-full font-normal outline-none  focus:outline-none `}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          disabled={!!(navigate || disabled)}
-        >
-          <option value="Выбор из списка" selected>
-            Выбор из списка
-          </option>
-          {options?.map(e => (
-            <option className="text-[black] " value={e} key={e}>
-              {e}
+        <div className="relative bottom-0 flex flex-row-reverse" style={{}}>
+          <div
+            className="absolute"
+            style={{
+              top: px(-4),
+            }}
+          >
+            <Icon type={TypesIcon.DROPDOWN} width={px(12)} height={px(7)} viewBox="0 0 12 7" />
+          </div>
+          <select
+            value={value}
+            onChange={e => onChange(e, title)}
+            style={{
+              lineHeight: px(26),
+              paddingRight: px(20),
+              fontSize: px(20),
+              height: px(26),
+              opacity: (value === 'Выбор из списка' || value === '') && 0.5,
+              background: 'transparent',
+              zIndex: 3,
+            }}
+            className="... min-w-full appearance-none truncate font-normal outline-none focus:outline-none"
+            onFocus={onFocus}
+            onBlur={onBlur}
+            disabled={!!(navigate || disabled)}
+          >
+            <option value="" selected>
+              Выбор из списка
             </option>
-          ))}
-        </select>
+            {options?.map(e => (
+              <option className="text-[black] " value={e} key={e}>
+                {e}
+              </option>
+            ))}
+          </select>
+        </div>
       ) : numberType ? (
         <input
           maxLength={maxLength}
           value={value?.replace(/\D/g, '')}
+          /* value={value} */
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={
             letEmailValidation
@@ -167,13 +195,14 @@ export const StyledInput = ({
                 }
           }
           style={{
-            lineHeight: `${px(26)}`,
-            fontSize: `${px(20)}`,
-            height: `${px(26)}`,
+            lineHeight: `${center ? px(43) : px(26)}`,
+            fontSize: `${center ? px(32) : px(20)}`,
+            height: `${center ? px(43) : px(26)}`,
+            textAlign: `${center && 'center'}`,
           }}
           className={`outline-none ${
             cursorPointer && 'cursor-pointer'
-          } font-normal focus:outline-none  ${
+          } font-normal !text-black focus:outline-none  ${
             bluePlaceholder
               ? ''
               : placeholderOpacity
@@ -207,7 +236,7 @@ export const StyledInput = ({
             fontSize: `${px(20)}`,
             height: `${px(26)}`,
           }}
-          className={`outline-none ${
+          className={`!text-black outline-none ${
             cursorPointer && 'cursor-pointer'
           } font-normal focus:outline-none  ${
             bluePlaceholder

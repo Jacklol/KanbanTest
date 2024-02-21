@@ -8,7 +8,7 @@ export const menuProfileItems = [
     width: px(28.214),
     height: px(28.214),
     viewBox: '0 0 28.214 28.214',
-    link: '/user-profile',
+    link: '/profile',
   },
   {
     icon: TypesIcon.STAR,

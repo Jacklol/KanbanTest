@@ -8,6 +8,7 @@ import {
 } from '../constants/Component';
 import { getFormatDate } from '../constants/Function';
 
+
 export const FeedbackComponent = ({ data }) => {
   const arr = [1, 2, 3, 4, 5];
   const time = getFormatDate(data.createdAt, false, true).split(' ')[2];
@@ -16,6 +17,8 @@ export const FeedbackComponent = ({ data }) => {
 
   const date =
     getGate[0][0] === '0' ? getGate[0][1] + `\n` + getGate[1] : getGate[0] + `\n` + getGate[1];
+
+    
 
   return (
     <>
@@ -29,7 +32,7 @@ export const FeedbackComponent = ({ data }) => {
           <div style={{ paddingTop: px(7) }}>
             <img
               className='rounded-[50%]'
-              src={user}
+              src={`${process.env.REACT_APP_STATIC_URL}${data?.profile?.avatar?.url}`}
               alt='user'
               style={{
                 height: px(60),
@@ -47,7 +50,7 @@ export const FeedbackComponent = ({ data }) => {
                 marginBottom: px(1),
               }}
             >
-              {data.profile.name}
+              {data?.profile?.name}
             </p>
             <div
               className='flex flex-row items-center'

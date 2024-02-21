@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
+import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
+import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -33,7 +35,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
 
   useEffect(() => {
     dispatch(getProfileById({ id: admin?.adminId })).then(res =>
-      setAvatar(res.payload.data.avatar.url),
+      setAvatar(res?.payload?.data?.avatar?.url),
     );
   }, []);
 
@@ -48,7 +50,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       >
         <img
           className="rounded-[50%]"
-          src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
           alt="user"
           style={{
             height: px(60),
@@ -72,7 +74,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {admin.adminId}
+            ID: {addLeadingZeros(admin.adminId)}
           </p>
           <p
             className="font-normal"
@@ -150,33 +152,54 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       {control && admin.status === 'PENDING' && (
         <div>
           <p
-            className="font-normal"
-            style={{ paddingLeft: px(48), fontSize: px(20), lineHeight: px(26) }}
+            style={{
+              paddingLeft: px(48),
+              lineHeight: px(26),
+              fontSize: px(20),
+              fontWeight: 'normal',
+            }}
           >
             Доступ к управлению
           </p>
           <p
-            className="font-normal"
             style={{
               marginBottom: px(24),
               paddingLeft: px(49),
-              fontSize: px(15),
               lineHeight: px(20),
+              fontSize: px(15),
+              fontWeight: 'normal',
             }}
           >
             Делегирование полномочий
           </p>
-          <div className="flex items-center" style={{ gap: px(17) }}>
+          <div
+            className="flex items-center"
+            style={{
+              gap: px(17),
+            }}
+          >
             <div>
-              <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              <p
+                style={{
+                  lineHeight: px(26),
+                  fontSize: px(20),
+                  fontWeight: 'normal',
+                }}
+              >
                 Все кабинеты
               </p>
-              <p className="font-normal" style={{ lineHeight: px(20), fontSize: px(15) }}>
+              <p
+                style={{
+                  lineHeight: px(20),
+                  fontSize: px(15),
+                  fontWeight: 'normal',
+                }}
+              >
                 Вносить изменения, управлять
               </p>
             </div>
             <div>
-              <Switch toggle={toggle} setToggle={setToggle} />
+              <Switch toggle setToggle={setToggle} />
             </div>
           </div>
         </div>

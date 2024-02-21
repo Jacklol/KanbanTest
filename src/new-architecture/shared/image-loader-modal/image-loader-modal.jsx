@@ -24,22 +24,17 @@ const defaultItemsMapper = item => ({
   image: undefined,
 });
 
-const itemsSorter = (a, b) => {
-  if (a.key < b.key) return -1;
-  if (a.key > b.key) return 1;
-  return 0;
-};
-
 export const ImageLoaderModal = ({
   show,
   onClose,
   items: defaultItems,
   onChange,
   canBeFirst,
+  noDelete,
   onController,
 }) => {
-  const [items, setItems] = useState(defaultItems?.sort?.(itemsSorter)?.map?.(defaultItemsMapper));
-  const [currentKey, setCurrentKey] = useState(defaultItems?.sort?.(itemsSorter)?.[0]?.key);
+  const [items, setItems] = useState(defaultItems?.map?.(defaultItemsMapper));
+  const [currentKey, setCurrentKey] = useState(defaultItems?.[0]?.key);
 
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
@@ -49,20 +44,21 @@ export const ImageLoaderModal = ({
   const setCurrentItem = useCallback(
     payload => {
       setItems(
-        [
-          ...items?.filter?.(i => i?.key !== currentKey),
-          payload?.image
-            ? {
-                ...currentItem,
-                ...payload,
-                cropPos: { x: 0, y: 0 },
-                zoom: 1,
-              }
-            : {
-                ...currentItem,
-                ...payload,
-              },
-        ]?.sort?.(itemsSorter),
+        items?.map(item =>
+          item?.key === currentKey
+            ? payload?.image
+              ? {
+                  ...currentItem,
+                  ...payload,
+                  cropPos: { x: 0, y: 0 },
+                  zoom: 1,
+                }
+              : {
+                  ...currentItem,
+                  ...payload,
+                }
+            : item,
+        ),
       );
     },
     [JSON.stringify(currentItem)],
@@ -70,18 +66,15 @@ export const ImageLoaderModal = ({
 
   useEffect(() => {
     setItems(
-      defaultItems
-        ?.sort?.(itemsSorter)
-        ?.map?.(defaultItemsMapper)
-        ?.map(item => ({
-          ...item,
-          savedImage:
-            defaultItems?.find(i => i?.key === item?.key)?.image ||
-            items?.find(i => i?.key === item?.key)?.savedImage,
-          image: items?.find?.(i => i?.key === item?.key)?.image,
-        })),
+      defaultItems?.map?.(defaultItemsMapper)?.map(item => ({
+        ...item,
+        savedImage:
+          defaultItems?.find(i => i?.key === item?.key)?.image ||
+          items?.find(i => i?.key === item?.key)?.savedImage,
+        image: items?.find?.(i => i?.key === item?.key)?.image,
+      })),
     );
-    // setCurrentKey(defaultItems?.sort?.(itemsSorter)?.[0]?.key);
+    // setCurrentKey(defaultItems?.[0]?.key);
   }, [JSON.stringify(defaultItems)]);
 
   useEffect(() => {
@@ -145,7 +138,7 @@ export const ImageLoaderModal = ({
             }}
             className="relative flex items-center justify-center overflow-y-scroll bg-[#0A84FE4D]"
           >
-            {currentItem?.savedImage ? (
+            {currentItem?.savedImage?.src ? (
               <img
                 src={currentItem?.savedImage?.src}
                 style={{
@@ -251,6 +244,9 @@ export const ImageLoaderModal = ({
           </CircleButton>
           {canBeFirst && (
             <CircleButton
+              style={{
+                paddingRight: px(3),
+              }}
               onClick={() =>
                 setItems(
                   items?.map?.(item => ({
@@ -264,7 +260,7 @@ export const ImageLoaderModal = ({
                   })),
                 )
               }
-              disabled={!currentItem?.savedImage}
+              disabled={!currentItem?.savedImage?.src}
               active={currentItem?.savedImage?.first}
               icon={{
                 type: TypesIcon.FIRST,
@@ -277,7 +273,7 @@ export const ImageLoaderModal = ({
           )}
           <CircleButton
             onClick={() => setCurrentItem({ image: undefined, savedImage: undefined })}
-            disabled={!currentItem?.image && !currentItem?.savedImage}
+            disabled={noDelete || (!currentItem?.image && !currentItem?.savedImage?.src)}
             icon={{
               type: TypesIcon.SMALLBASKET,
               viewBox: '0 0 20.5 25.231',
