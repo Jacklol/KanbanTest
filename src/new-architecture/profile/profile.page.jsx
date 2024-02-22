@@ -293,7 +293,7 @@ export const ProfilePage = () => {
 
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
-                  dispatch(profileAvatar(formData));
+                  dispatch(profileAvatar({data: formData, id: profile?.id}));
                   dispatch(getProfile());
                 }
               } catch (error) {

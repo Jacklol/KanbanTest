@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
 import { Button, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
   const [isValid, setIsValid] = useState(true);
-
+  const profile = useSelector(profileSelector)
+console.log(profile);
   const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
@@ -24,7 +26,7 @@ export const AddAdministratorPage = () => {
   };
 
   const addAdministrator = async () => {
-    dispatch(addAdmin({ name: nameValue, adminId: +roomValue }));
+    dispatch(addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }));
     setNameValue('');
     setRoomValue('');
   };
