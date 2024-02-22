@@ -6,8 +6,10 @@ import { addModal } from '../../modal/addModal';
 
 export const CARD_HOLDER_INVITE = 'card-holder/cardHolderInvite';
 
-const onFail = () => async dispatch => {
-  await dispatch(
+const onFail = (error, thunkAPI) => {
+  const { dispatch } = thunkAPI;
+
+  dispatch(
     addModal({
       id: 15,
       data: {
@@ -17,6 +19,8 @@ const onFail = () => async dispatch => {
       },
     }),
   );
+
+  console.error('Error during thunk execution:', error);
 };
 
 export const cardHolderInvite = createAsyncThunk(

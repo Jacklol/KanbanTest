@@ -105,7 +105,7 @@ export const PresentCardPage = () => {
       navigate(`/card-types`);
     }
   };
-
+  console.log(state);
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));

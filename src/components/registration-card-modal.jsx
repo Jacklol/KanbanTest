@@ -4,7 +4,7 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '@assets/images/slider/1.png';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { px } from '../constants/Px/index';
 import Banner from './banner';
@@ -12,14 +12,9 @@ import { Modal } from './portals';
 import Slider from './slider';
 
 export const RegistrationCardModal = ({ show, onClose, title, profile }) => {
-  const data = [
-    { id: 1, title: 'Рекомендации', info: ['ID: 12643784', 'ID: 12643784'] },
-    { id: 2, title: 'Спортивная команда', info: 'Газмяс или ID: 12643784' },
-    { id: 3, title: 'Спортивный клуб', info: 'Вперпед или ID: 12643784' },
-    { id: 4, title: 'Книжка спортсмена', info: 'Вперпед или ID: 12643784' },
-    { id: 5, title: 'Клубная карта', info: ['0000000000000000', 'Classic'] },
-  ];
-
+  useEffect(() => {
+    console.log('PROFILE REG', profile);
+  }, [profile]);
   return (
     <Modal show={show} onClose={onClose} title={title}>
       <div className="container">
@@ -169,3 +164,5 @@ export const RegistrationCardModal = ({ show, onClose, title, profile }) => {
     </Modal>
   );
 };
+
+export default RegistrationCardModal;

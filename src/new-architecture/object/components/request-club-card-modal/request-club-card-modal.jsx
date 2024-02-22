@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { cardHolderInvite } from '../../../../api/card-holder';
+import { cardHolderInvite } from '../../../../actions/card-holder/thunks';
 import { CustomAlert, ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
 import { FileUpload } from '../../../../components/file-upload';
 import { addLeadingZeros } from '../../../../constants/Function';
@@ -11,18 +11,25 @@ import { capitalizeFirstLetter, px } from '../../../utils';
 export const RequestClubCardModal = ({
   show,
   onClose,
+  setShowAlert,
   title,
   data: { cardId: initialCardId, profileId: initialProfileId },
 }) => {
-  const [selectedFiles, setSelectedFiles] = useState([]);
-  const [showAlert, setShowAlert] = useState(false);
   const dispatch = useDispatch();
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const [values, setValues] = useState({
     message: '',
     plasticCardId: '',
     cardId: initialCardId || '',
     profileId: initialProfileId || '',
   });
+  useEffect(() => {
+    const isDisabled =
+      !values.message || !values.plasticCardId || !values.cardId || !values.profileId;
+    setDisabledButtonSubmit(isDisabled);
+  }, [values]);
+
   useEffect(() => {
     setValues(prevValues => ({
       ...prevValues,
@@ -33,6 +40,7 @@ export const RequestClubCardModal = ({
   }, [selectedFiles, initialCardId, initialProfileId]);
   const onClickButtonSubmit = async () => {
     try {
+      setDisabledButtonSubmit(true);
       const formData = new FormData();
       formData.append('profileId', values?.profileId || '');
       formData.append('cardId', values?.cardId || '');
@@ -44,16 +52,17 @@ export const RequestClubCardModal = ({
       for (const file of selectedFiles) {
         formData.append('files', file);
       }
-      const { payload } = dispatch(cardHolderInvite(formData));
-      console.log(payload);
-      setShowAlert(true);
+      const { payload } = await dispatch(cardHolderInvite(formData));
+      if (payload?.status === 201) {
+        onClose();
+        setShowAlert(true);
+        setDisabledButtonSubmit(false);
+      }
     } catch (error) {
+      setDisabledButtonSubmit(false);
       console.error('Error during submission:', error);
     }
   };
-  useEffect(() => {
-    console.log(showAlert);
-  }, [showAlert]);
   return (
     <Modal show={show} onClose={onClose} title={title}>
       <div
@@ -144,7 +153,7 @@ export const RequestClubCardModal = ({
           marginTop={20}
           height={60}
           borderRadius={0}
-          disabled={!values.message || !values.plasticCardId || !values.cardId || !values.profileId}
+          disabled={disabledButtonSubmit}
           onClick={onClickButtonSubmit}
         >
           Отправить
@@ -163,13 +172,6 @@ export const RequestClubCardModal = ({
           setSelectedFiles={setSelectedFiles}
         />
       </div>
-      {showAlert && (
-        <CustomAlert
-          onClickButtonSubmit={() => setShowAlert(false)}
-          title="Запрос отправлен. После обработки данных, ответ поступит в раздел «Уведомления»"
-          buttonRightText="Ок"
-        />
-      )}
     </Modal>
   );
 };

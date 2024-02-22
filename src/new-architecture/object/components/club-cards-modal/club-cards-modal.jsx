@@ -5,6 +5,7 @@ import { SwiperSlide } from 'swiper/react';
 import { getProfile } from '../../../../api/profile';
 import {
   CardInformation,
+  CustomAlert,
   FooterSlider,
   HeaderColorBack,
   LoyalCard,
@@ -20,6 +21,7 @@ import { RequestClubCardModal } from '../request-club-card-modal/request-club-ca
 export const ClubCardsModal = ({ show, onClose }) => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [openRequestClubCardModal, setOpenRequestClubCardModal] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
@@ -302,6 +304,14 @@ export const ClubCardsModal = ({ show, onClose }) => {
           }}
           title="Запрос Клубной Карты"
           data={{ cardId: clubCards?.[activeIndex]?.id, profileId: profile?.id }}
+          setShowAlert={setShowAlert}
+        />
+      )}
+      {showAlert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setShowAlert(false)}
+          title="Запрос отправлен. После обработки данных, ответ поступит в раздел «Уведомления»"
+          buttonRightText="Ок"
         />
       )}
     </>
