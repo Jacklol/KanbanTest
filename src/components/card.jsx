@@ -73,7 +73,7 @@ export const Card = ({
             )}
           </div>
           <div className="relative mx-auto">
-            {blocked === 'ACTIVE' ? (
+            {blocked === 'ACTIVE' && competitions ? (
               <></>
             ) : (
               <Icon
@@ -84,9 +84,9 @@ export const Card = ({
                 type={TypesIcon.BIGLOCK}
               />
             )}
-            {image ? (
+            {image || competitionImage ? (
               <img
-                src={`${image}`}
+                src={`${competitions ? competitionImage : image}`}
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />

@@ -16,6 +16,7 @@ import { authActiveIdSelector } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { CircleButton, PeriodSetter, Textarea } from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
+import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
 
 export const InformationForm = ({ information: defaultInformation, onClose }) => {
@@ -54,9 +55,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [rank, setRank] = useState(rules ? rules[4] : '');
   const [rule, setRule] = useState(rules ? rules[5] : '');
   const [fall, setFall] = useState(rules ? rules[6] : '');
-  const [start, setStart] = useState(periodStart || null);
-  const [end, setEnd] = useState(periodEnd || null);
-  const [startReg, setStartReg] = useState(registrationStart || null);
+  const [start, setStart] = useState(periodStart);
+  const [end, setEnd] = useState(periodEnd);
+  const [startReg, setStartReg] = useState(registrationStart);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -69,9 +70,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     participationPayment: '',
     regulations: '',
     program: '',
-    periodStart: null,
-    periodEnd: null,
-    registrationStart: null,
+    periodStart: '',
+    periodEnd: '',
+    registrationStart: '',
     tournamentType: [],
     participantType: [],
     standings: [],
@@ -137,8 +138,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={placeDescription}
-        onChange={placeDescription => setFields({ placeDescription })}
+        value={dataForRequest.placeDescription}
+        onChange={placeDescription =>
+          setFields({ placeDescription: capitalizeFirstLetter(placeDescription) })
+        }
       />
       <div>
         <p
@@ -166,8 +169,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={sponsors}
-        onChange={sponsors => setFields({ sponsors })}
+        value={dataForRequest.sponsors}
+        onChange={sponsors => setFields({ sponsors: capitalizeFirstLetter(sponsors) })}
       />
       <Textarea
         placeholder="Введите текст"
@@ -180,8 +183,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={perticipantsNumber}
-        onChange={perticipantsNumber => setFields({ perticipantsNumber })}
+        value={dataForRequest.perticipantsNumber}
+        onChange={perticipantsNumber =>
+          setFields({ perticipantsNumber: capitalizeFirstLetter(perticipantsNumber) })
+        }
       />
       <div>
         <p
@@ -208,8 +213,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={prizePool}
-        onChange={prizePool => setFields({ prizePool })}
+        value={dataForRequest.prizePool}
+        onChange={prizePool => setFields({ prizePool: capitalizeFirstLetter(prizePool) })}
       />
       <Textarea
         placeholder="Введите текст"
@@ -222,8 +227,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={contributionsAmount}
-        onChange={contributionsAmount => setFields({ contributionsAmount })}
+        value={dataForRequest.contributionsAmount}
+        onChange={contributionsAmount =>
+          setFields({ contributionsAmount: capitalizeFirstLetter(contributionsAmount) })
+        }
       />
       <Textarea
         placeholder="Введите текст"
@@ -236,8 +243,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={participantsList}
-        onChange={participantsList => setFields({ participantsList })}
+        value={dataForRequest.participantsList}
+        onChange={participantsList =>
+          setFields({ participantsList: capitalizeFirstLetter(participantsList) })
+        }
       />
       <Textarea
         placeholder="Введите текст"
@@ -250,8 +259,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={registrationProcedure}
-        onChange={registrationProcedure => setFields({ registrationProcedure })}
+        value={dataForRequest.registrationProcedure}
+        onChange={registrationProcedure =>
+          setFields({ registrationProcedure: capitalizeFirstLetter(registrationProcedure) })
+        }
       />
       <Textarea
         placeholder="Введите текст"
@@ -264,8 +275,10 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={participationPayment}
-        onChange={participationPayment => setFields({ participationPayment })}
+        value={dataForRequest.participationPayment}
+        onChange={participationPayment =>
+          setFields({ participationPayment: capitalizeFirstLetter(participationPayment) })
+        }
       />
       <Textarea
         placeholder="Введите текст"
@@ -278,8 +291,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={regulations}
-        onChange={regulations => setFields({ regulations })}
+        value={dataForRequest.regulations}
+        onChange={regulations => setFields({ regulations: capitalizeFirstLetter(regulations) })}
       />
       <Textarea
         placeholder="Введите текст"
@@ -292,7 +305,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
-        value={program}
+        value={dataForRequest.program}
         onChange={program => setFields({ program })}
       />
       <div style={{ marginBottom: px(16) }}>
@@ -539,6 +552,15 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         <CircleButton
           onClick={() => {
             setFields({ placeDescription: '' });
+            setFields({ perticipantsNumber: '' });
+            setFields({ prizePool: '' });
+            setFields({ participationPayment: '' });
+            setFields({ regulations: '' });
+            setFields({ program: '' });
+            setFields({ registrationProcedure: '' });
+            setFields({ participantsList: '' });
+            setFields({ sponsors: '' });
+            setFields({ contributionsAmount: '' });
             setCalendar('');
             setCommon('');
             setRegistration('');

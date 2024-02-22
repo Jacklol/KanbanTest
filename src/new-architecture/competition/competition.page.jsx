@@ -84,7 +84,7 @@ export const CompetitionPage = () => {
   }; // TODO
 
   const openReg = () => {
-    navigate(`/competition/registration/${id}`);
+    if (competition?.competitionEvents?.length > 0) navigate(`/competition/registration/${id}`);
   }; // TODO
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -236,7 +236,12 @@ export const CompetitionPage = () => {
             <button
               type="button"
               className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-              style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
+              style={{
+                height: px(50),
+                fontSize: px(20),
+                borderRadius: px(100),
+                opacity: competition?.competitionEvents?.length > 0 ? 1 : 0.5,
+              }}
               onClick={openReg}
             >
               <span

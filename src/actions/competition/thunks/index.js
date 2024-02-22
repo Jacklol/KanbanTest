@@ -15,6 +15,7 @@ export {
   GET_COMPETITION_CABINET_BY_PROFILE,
   getCompetitionCabinetByProfile,
 } from './get-competition-cabinet-by-profile';
+export { GET_COMPETITION_EVENT, getCompetitionEvent } from './get-competition-event';
 export { GET_COMPETITIONS, getCompetitions } from './get-competitions';
 export { UPDATE_COMPETITION_EVENT, updateCompetitionEvent } from './update-competition-event';
 export { UPDATE_COMPETITION_NEWS, updateCompetitionNews } from './update-competition-news';

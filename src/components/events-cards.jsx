@@ -170,7 +170,20 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards, competi
                   blocked={item.status}
                   addressTitle={item?.region}
                   address={item?.address}
-                  image={item?.image}
+                  image={
+                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
+                  competitionImage={
+                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        }`
+                      : item?.image
+                  }
                   style={{
                     marginBottom: px(8),
                   }}

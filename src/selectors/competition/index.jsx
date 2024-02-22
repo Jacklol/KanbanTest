@@ -18,3 +18,8 @@ export const listOfCompetitionsSelector = createSelector(
   selectRoot,
   competition => competition?.listOfCompetitions,
 );
+
+export const competitionEventsSelector = createSelector(
+  selectRoot,
+  competition => competition?.competitionEvents,
+);

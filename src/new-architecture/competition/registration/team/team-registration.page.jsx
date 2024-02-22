@@ -8,6 +8,7 @@ import { StyledInput } from '../../../../components/styled-input';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { getProfileById } from '../../../../actions/profile';
 
 export const TeamRegistrationPage = () => {
   const { pathname, state } = useLocation();
@@ -20,6 +21,13 @@ export const TeamRegistrationPage = () => {
   const [captainId, setCaptainId] = useState('');
   const [agreement, setAgreement] = useState(false);
   const dispatch = useDispatch();
+  const [isValid, setIsValid] = useState(true);
+
+  const changeIdHandler = async e => {
+    setCaptainId(e.target.value);
+    const rezult = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(rezult.payload.status === 200);
+  };
 
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
@@ -86,10 +94,11 @@ export const TeamRegistrationPage = () => {
               onChange={e => setEmail(e.target.value)}
             />
             <StyledInput
+              error={!isValid}
               isBorder
               placeholder="ID кабинета капитана"
               value={captainId}
-              onChange={e => setCaptainId(e.target.value)}
+              onChange={changeIdHandler}
             />
             <StyledInput
               isBorder
