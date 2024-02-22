@@ -14,6 +14,7 @@ export { Avatar } from './avatar';
 export { Banner } from './banner';
 export { Button } from './button';
 export { Card } from './card';
+export { CardCompetition } from './card-competition';
 export { CardInformation } from './card-information';
 export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';

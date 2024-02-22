@@ -34,6 +34,7 @@ import { Popup } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
+import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -300,7 +301,7 @@ export const HomePage = () => {
               Соревнования
             </h2>
             <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
-              <EventsCards
+              <CompetitionCards
                 setShowAllEventsCards={setShowAllCompetitionsCards}
                 showAllEventsCards={showAllCompetitionsCards}
                 competitions
