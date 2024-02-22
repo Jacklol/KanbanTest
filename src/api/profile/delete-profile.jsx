@@ -1,12 +1,11 @@
 import { request } from '@/helpers/api/request';
+// TODO CHECK
+export const deleteProfile = async (id) => {
 
-export const deleteProfile = async () => {
-
-  const response =   await request({
-    url: `profile`,
+  const response = await request({
+    url: `profile/${id}`,
     method: 'DELETE',
   });
 
   return response;
 };
-
