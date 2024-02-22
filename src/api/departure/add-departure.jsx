@@ -1,8 +1,8 @@
 import { request } from '@/helpers/api/request';
 
-export const addDeparture = async (data) => {
+export const addDeparture = async ({data, id}) => {
   const response = await request({
-    url: `departure`,
+    url: `departure/${id}`,
     headers: {
       'Content-Type': 'multipart/form-data;',
     },
