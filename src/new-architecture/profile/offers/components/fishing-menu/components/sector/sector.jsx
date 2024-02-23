@@ -1,12 +1,35 @@
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Icon } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
+import {
+  AlcoveIcon,
+  AwningIcon,
+  BathIcon,
+  CageIcon,
+  CanopyIcon,
+  CottageIcon,
+  DinghyIcon,
+  FishingRodIcon,
+  FishMatIcon,
+  FloatIcon,
+  FreeZoneIcon,
+  GrillIcon,
+  HotelIcon,
+  HouseIcon,
+  IceIcon,
+  InstructorIcon,
+  LandingNetIcon,
+  LureIcon,
+  ShoreIcon,
+  SpinningIcon,
+} from './icons';
+import { BoatIcon } from './icons/boat';
 
 const orderObject = unordered =>
   Object.keys(unordered)
@@ -21,7 +44,6 @@ export const Sector = ({ sector, active, onClick, id }) => {
   const [promotion, setPromotion] = useState(0);
   const {
     data: { locations, selectedLocationId },
-    setData: setProfile,
   } = useProfile();
 
   useEffect(() => {
@@ -62,6 +84,18 @@ export const Sector = ({ sector, active, onClick, id }) => {
     setPromotion(promo);
   }, [locations, selectedLocationId, promotion]);
 
+  const isDefault = useMemo(
+    () =>
+      JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
+        '"',
+        '',
+      ) ===
+      JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
+        v === undefined ? [] : v,
+      ).replaceAll('"', ''),
+    [JSON.stringify(sector)],
+  );
+
   return (
     <div
       style={{
@@ -70,18 +104,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
         borderRadius: px(15),
         border: active ? `${px(1)} solid #0A84FE` : `${px(1)} solid black`,
       }}
-      className={`relative ${
-        active ||
-        JSON.stringify(orderObject(sector), (k, v) => (v === undefined ? [] : v)).replaceAll(
-          '"',
-          '',
-        ) ===
-          JSON.stringify(orderObject(INITIAL_STATE?.sectorFields), (k, v) =>
-            v === undefined ? [] : v,
-          ).replaceAll('"', '')
-          ? 'bg-[#FFFFFF]'
-          : 'bg-[#212B35]'
-      }`}
+      className={`relative ${active || isDefault ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
       onClick={onClick}
       onKeyDown={onClick}
     >
@@ -158,14 +181,14 @@ export const Sector = ({ sector, active, onClick, id }) => {
           }}
           className="flex items-center justify-center"
         >
-          <Icon
-            type={TypesIcon.FREEZONEAVATAR}
-            viewBox="0 0 38 47"
-            width={px(36)}
-            height={px(45)}
+          <FreeZoneIcon
+            style={{
+              width: px(36),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
           />
         </div>
-      ) : sector?.services?.includes?.('boatService') ? (
+      ) : sector?.direction?.includes?.('winter') ? (
         <div
           style={{
             paddingTop: px(8),
@@ -173,7 +196,162 @@ export const Sector = ({ sector, active, onClick, id }) => {
           }}
           className="flex items-center justify-center"
         >
-          <Icon type={TypesIcon.BOATAVATAR} viewBox="0 0 53 43" width={px(52)} height={px(42)} />
+          <IceIcon
+            style={{
+              width: px(30),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('boat') || sector?.services?.includes?.('myBoat') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <DinghyIcon
+            style={{
+              width: px(52),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('dinghy') || sector?.services?.includes?.('myDinghy') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <BoatIcon
+            style={{
+              width: px(56),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('fishMat') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <FishMatIcon
+            style={{
+              width: px(40),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('fishingRod') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <FishingRodIcon
+            style={{
+              width: px(32),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('spinning') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <SpinningIcon
+            style={{
+              width: px(29),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('landingNet') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <LandingNetIcon
+            style={{
+              width: px(36),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('cage') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <CageIcon
+            style={{
+              width: px(56),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('float') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <FloatIcon
+            style={{
+              width: px(38),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('instructor') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <InstructorIcon
+            style={{
+              width: px(53),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
+        </div>
+      ) : sector?.services?.includes?.('grill') ? (
+        <div
+          style={{
+            paddingTop: px(8),
+            paddingBottom: px(4),
+          }}
+          className="flex items-center justify-center"
+        >
+          <GrillIcon
+            style={{
+              width: px(30),
+              color: active ? '#000000' : '#FFFFFF',
+            }}
+          />
         </div>
       ) : (
         <>
@@ -186,64 +364,73 @@ export const Sector = ({ sector, active, onClick, id }) => {
             className="flex justify-between "
           >
             <div className="flex items-end">
-              {sector?.watersideObject?.includes?.('house') ||
-              sector?.watersideObject?.includes?.('ecoHouse') ||
-              sector?.watersideObject?.includes?.('trailer') ||
-              sector?.watersideObject?.includes?.('cottage') ||
-              sector?.watersideObject?.includes?.('hotel') ||
-              sector?.watersideObject?.includes?.('safariTent') ||
-              sector?.watersideObject?.includes?.('littleHouse') ||
-              sector?.watersideObject?.includes?.('safari') ? (
-                <Icon
-                  type={TypesIcon.HOUSEAVATAR}
-                  viewBox="0 0 27 30"
-                  width={px(27)}
-                  height={px(30)}
-                  fill={`${active ? '#000000' : '#FFFFFF'}`}
-                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
-                />
-              ) : sector?.watersideObject?.includes?.('alcove') ||
-                sector?.watersideObject?.includes?.('alcovObject') ? (
-                <Icon
-                  type={TypesIcon.ALCOVEAVATAR}
-                  viewBox="0 0 35 27"
-                  width={px(35)}
-                  height={px(27)}
-                  fill={`${active ? '#000000' : '#FFFFFF'}`}
-                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
-                />
-              ) : sector?.watersideObject?.includes?.('tent') ? (
-                <Icon
-                  type={TypesIcon.CANOPYAVATAR}
-                  viewBox="0 0 35 27"
-                  width={px(35)}
-                  height={px(27)}
-                  fill={`${active ? '#000000' : '#FFFFFF'}`}
-                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+              {sector?.watersideObject?.includes?.('cottage') ? (
+                <CottageIcon
+                  style={{
+                    width: px(47),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
                 />
               ) : sector?.watersideObject?.includes?.('bath') ? (
-                <Icon
-                  type={TypesIcon.BATHHOUSEAVATAR}
-                  viewBox="0 0 36 33"
-                  width={px(36)}
-                  height={px(33)}
-                  fill={`${active ? '#000000' : '#FFFFFF'}`}
-                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+                <BathIcon
+                  style={{
+                    width: px(36),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
                 />
-              ) : sector?.place?.includes?.('bridge') ||
-                sector?.place?.includes?.('wild') ||
-                sector?.place?.includes?.('english') ||
-                sector?.place?.includes?.('pontoon') ? (
-                <Icon
-                  type={TypesIcon.SHORELANDSCAPEAVATAR}
-                  viewBox="0 0 36 33"
-                  width={px(36)}
-                  height={px(33)}
-                  fill={`${active ? '#000000' : '#FFFFFF'}`}
-                  stroke={`${active ? '#000000' : '#FFFFFF'}`}
+              ) : sector?.watersideObject?.includes?.('safari') ? (
+                <AwningIcon
+                  style={{
+                    width: px(31),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
                 />
-              ) : (
+              ) : sector?.watersideObject?.includes?.('house') ||
+                sector?.watersideObject?.includes?.('ecoHouse') ||
+                sector?.watersideObject?.includes?.('trailer') ? (
+                <HouseIcon
+                  style={{
+                    width: px(26.6),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
+              ) : sector?.watersideObject?.includes?.('alcove') ? (
+                <AlcoveIcon
+                  style={{
+                    width: px(34),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
+              ) : sector?.watersideObject?.includes?.('tent') ? (
+                <CanopyIcon
+                  style={{
+                    width: px(34),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
+              ) : sector?.watersideObject?.includes?.('hotel') ? (
+                <HotelIcon
+                  style={{
+                    width: px(31),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
+              ) : sector?.services?.find?.(i => i?.startsWith?.('lure')) ? (
+                <LureIcon
+                  style={{
+                    width: px(27),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
+              ) : isDefault ? (
                 <div />
+              ) : (
+                <ShoreIcon
+                  style={{
+                    width: px(30),
+                    color: active ? '#000000' : '#FFFFFF',
+                  }}
+                />
               )}
             </div>
 

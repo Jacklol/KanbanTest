@@ -12,11 +12,13 @@ export const sectorRequest = async (fields, location, sectorId) => {
 
   const { schemas, photos } = fields;
 
+  console.log('schemas and photos', schemas, photos);
+
   await Promise.all(
-    photos?.map(async ({ src }) => formData.append('images', await urlToBlob(src))),
+    photos?.map(async ({ src }, index) => formData.append('images', await urlToBlob(src, index))),
   );
   await Promise.all(
-    schemas?.map(async ({ src }) => formData.append('schemas', await urlToBlob(src))),
+    schemas?.map(async ({ src }, index) => formData.append('schemas', await urlToBlob(src, index))),
   );
 
   return sectorId ? sectionUpdate(sectorId, formData) : sectionPost(formData);

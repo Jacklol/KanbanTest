@@ -16,6 +16,8 @@ export const CheckboxFieldGroup = ({
   value: defaultValue,
   title,
   allownce,
+  error,
+  ...props
 }) => {
   const [value, setValue] = useState();
 
@@ -28,13 +30,13 @@ export const CheckboxFieldGroup = ({
     if (onChange) onChange(multiple ? v : v[0]);
   };
 
-  console.log(value,allownce,'eefef')
   return radio ? (
     <div
       style={{
         marginBottom: px(40),
       }}
       className="search-menu-filter-block-game"
+      {...props}
     >
       {items?.map?.(option => {
         const checked = value?.includes(option.value);
@@ -56,7 +58,7 @@ export const CheckboxFieldGroup = ({
                 />
               </div>
               <div>
-                <h3>{title}</h3>
+                <h3 style={error ? { color: 'red' } : undefined}>{title}</h3>
                 <p>{option.label}</p>
               </div>
             </div>
@@ -66,18 +68,18 @@ export const CheckboxFieldGroup = ({
       })}
     </div>
   ) : (
-    <div className="search-menu-filter-block">
+    <div className="search-menu-filter-block" {...props}>
       <div className="search-menu-filter-block-top">
         <h4
-          style={{ color: allownce && 'black' }}
           // style={{
           //   color: save && filter.id !== 3 && scrollIndex.includes(filter.value) && 'red',
           // }}
           // ref={filter.value === Math.min(...scrollIndex) ? scrollRef : null}
+          style={error ? { color: 'red' } : { color: allownce && 'black' }}
         >
           {title}
         </h4>
-        {(value?.length>0&&value[0]!=='') && !allownce && (
+        {value?.length > 0 && value[0] !== '' && !allownce && (
           <div
             aria-hidden
             className="search-menu-filter-block-reset"

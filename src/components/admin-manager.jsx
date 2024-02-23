@@ -152,17 +152,55 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       </div>
       {control && admin.status === 'PENDING' && (
         <div>
-          <p className="pl-[48px] text-[20px] font-normal leading-[26px]">Доступ к управлению</p>
-          <p className="mb-[24px] pl-[49px] text-[15px] font-normal leading-[20px]">
+          <p
+            style={{
+              paddingLeft: px(48),
+              lineHeight: px(26),
+              fontSize: px(20),
+              fontWeight: 'normal',
+            }}
+          >
+            Доступ к управлению
+          </p>
+          <p
+            style={{
+              marginBottom: px(24),
+              paddingLeft: px(49),
+              lineHeight: px(20),
+              fontSize: px(15),
+              fontWeight: 'normal',
+            }}
+          >
             Делегирование полномочий
           </p>
-          <div className="flex items-center gap-[17px]">
+          <div
+            className="flex items-center"
+            style={{
+              gap: px(17),
+            }}
+          >
             <div>
-              <p className="text-[20px] font-normal leading-[26px]">Все кабинеты</p>
-              <p className="text-[15px] font-normal leading-[20px]">Вносить изменения, управлять</p>
+              <p
+                style={{
+                  lineHeight: px(26),
+                  fontSize: px(20),
+                  fontWeight: 'normal',
+                }}
+              >
+                Все кабинеты
+              </p>
+              <p
+                style={{
+                  lineHeight: px(20),
+                  fontSize: px(15),
+                  fontWeight: 'normal',
+                }}
+              >
+                Вносить изменения, управлять
+              </p>
             </div>
             <div>
-              <Switch toggle={toggle} setToggle={setToggle} />
+              <Switch toggle={true} setToggle={setToggle} />
             </div>
           </div>
         </div>

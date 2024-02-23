@@ -1,18 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 
 import { Icon } from '../../../../../../../../shared';
 import { px } from '../../../../../../../../utils';
 
-export const Division = ({ open: defaultOpen = false, onClose, children, type, icon, title }) => {
-  const [open, setOpen] = useState(defaultOpen);
+export const Division = ({
+  open: defaultOpen = false,
+  onToggle,
+  children,
+  type,
+  icon,
+  title,
+  ...props
+}) => {
+  const [open, setOpen] = useState();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setOpen(defaultOpen);
   }, [defaultOpen]);
 
   useEffect(() => {
-    if (!open && onClose) onClose();
-  }, open);
+    if (onToggle) onToggle(open);
+  }, [open]);
 
   return (
     <div
@@ -22,6 +30,7 @@ export const Division = ({ open: defaultOpen = false, onClose, children, type, i
       style={{
         paddingTop: type === 'FISHING' ? px(18) : type === 'REST' ? px(18) : px(20),
       }}
+      {...props}
     >
       {title && icon && (
         <div

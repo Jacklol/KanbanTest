@@ -99,11 +99,11 @@ export const Footer = () => {
         </div>
         <div className="footer__bottom-links">
           <Link to="/privacy">Privacy</Link>
-          <Link href="/">Cookies</Link>
-          <Link href="/">Terms and conditions</Link>
-          <Link href="/">RSS News</Link>
-          <Link href="/">of Use</Link>
-          <Link href="/">Rss Products</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/terms-of-use">Terms and conditions</Link>
+          <Link href="/rss-news">RSS News</Link>
+          <Link href="/of-use">of Use</Link>
+          <Link href="/rss-products">Rss Products</Link>
         </div>
       </div>
     </footer>

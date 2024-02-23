@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
 import { Button, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
+import { profileSelector } from '../../selectors/profile';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
   const [isValid, setIsValid] = useState(true);
-
+  const profile = useSelector(profileSelector)
+console.log(profile);
   const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
@@ -24,7 +26,7 @@ export const AddAdministratorPage = () => {
   };
 
   const addAdministrator = async () => {
-    dispatch(addAdmin({ name: nameValue, adminId: +roomValue }));
+    dispatch(addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }));
     setNameValue('');
     setRoomValue('');
   };
@@ -36,7 +38,7 @@ export const AddAdministratorPage = () => {
           <StyledInput
             onChange={e => changeNameHandler(e)}
             value={nameValue}
-            placeholder="Введите имя..."
+            placeholder="Введите имя/должность..."
             textOpacity={50}
             placeholderOpacity={50}
             isSettingsProfilePage
@@ -45,12 +47,12 @@ export const AddAdministratorPage = () => {
         <div style={{ marginBottom: px(10) }}>
           <StyledInput
             numberType
+            title="ID кабинета"
             onChange={e => changeRoomHandler(e)}
             value={roomValue}
             placeholder="Введите ID кабинета Адм…"
             textOpacity={50}
             placeholderOpacity={50}
-            isSettingsProfilePage
             error={!isValid}
           />
         </div>
@@ -61,7 +63,7 @@ export const AddAdministratorPage = () => {
           onClick={addAdministrator}
           disabled={!isValid || !nameValue || !roomValue}
         >
-          Отправить на заверение
+          Добавить
         </Button>
       </div>
     </Main>

@@ -1,7 +1,7 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
 import { StyledInput } from '../../../../../../../../../components/styled-input';
@@ -17,7 +17,7 @@ import { useProfile } from '../../../../../../../hooks';
 import { numberStringToArray } from '../../../../../../helpers/sector.helpers';
 import { Division } from '../division';
 
-export const ServiceFields = () => {
+export const ServiceFields = ({ error }) => {
   const {
     data: { sectorFields },
     setData: setProfile,
@@ -37,18 +37,40 @@ export const ServiceFields = () => {
 
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
 
+  useEffect(() => {
+    if (services?.find?.(i => i?.startsWith('lure')))
+      setSectorFields({ number: services?.find?.(i => i?.startsWith('lure'))?.[4] || '0' });
+  }, [JSON.stringify(sectorFields)]);
+
   return (
     <Division type={type} open>
       <CheckboxFieldGroup
-        multiple
+        id="services"
         title="Услуги"
+        error={error === 'services'}
         items={[
-          { label: 'Лодка', value: 'boatService' },
-          { label: 'Снасти', value: 'snastiService' },
-          { label: 'Прикормка', value: 'foodService' },
+          { label: 'Прокат лодки', value: 'boat' },
+          { label: 'Со своей лодкой', value: 'myBoat' },
+          { label: 'Аренда кораблика', value: 'dinghy' },
+          { label: 'Со своим корабликом', value: 'myDinghy' },
+          { label: 'Аренда мата для рыбы', value: 'fishMat' },
+          { label: 'Аренда удилища', value: 'fishingRod' },
+          { label: 'Аренда спиннинга', value: 'spinning' },
+          { label: 'Аренда подсака', value: 'landingNet' },
+          { label: 'Садок', value: 'cage' },
+          { label: 'Аренда маркер. поплавка', value: 'float' },
+          { label: 'Инструктор', value: 'instructor' },
+          { label: 'Аренда мангала', value: 'grill' },
+          { label: 'Прикормка № 1', value: 'lure1' },
+          { label: 'Прикормка № 2', value: 'lure2' },
+          { label: 'Прикормка № 3', value: 'lure3' },
+          { label: 'Прикормка № 4', value: 'lure4' },
+          { label: 'Прикормка № 5', value: 'lure5' },
+          { label: 'Прикормка № 6', value: 'lure6' },
+          { label: 'Прикормка № 7', value: 'lure7' },
         ]}
-        value={services}
-        onChange={services => setSectorFields({ services })}
+        value={services?.[0]}
+        onChange={services => setSectorFields({ services: [services] })}
       />
       <div className="w-full" style={{ paddingTop: px(20) }}>
         <StyledInput
@@ -62,7 +84,13 @@ export const ServiceFields = () => {
       <div className="flex flex-row items-center" style={{ marginTop: px(-25) }}>
         <p
           className="font-normal"
-          style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+          id="number"
+          style={{
+            fontSize: px(20),
+            lineHeight: px(26),
+            marginRight: px(34),
+            color: error === 'number' ? 'red' : 'inherit',
+          }}
         >
           Номер
         </p>
@@ -88,7 +116,9 @@ export const ServiceFields = () => {
           }}
           onChange={v =>
             setSectorFields({
-              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]?.filter(item => item !== '-')?.join(''),
+              number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
+                ?.filter(item => item !== '-')
+                ?.join(''),
             })
           }
           value={{
@@ -113,7 +143,12 @@ export const ServiceFields = () => {
           Фото. Видео
         </p>
         <div>
-          <DynamicImageSlider items={photos} onChange={photos => setSectorFields({ photos })} />
+          <DynamicImageSlider
+            items={photos}
+            onChange={photos =>
+              setSectorFields({ photos: photos?.map?.(i => ({ src: i?.src, first: !!i?.first })) })
+            }
+          />
         </div>
       </div>
 

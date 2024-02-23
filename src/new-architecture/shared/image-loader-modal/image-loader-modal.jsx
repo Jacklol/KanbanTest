@@ -184,6 +184,60 @@ export const ImageLoaderModal = ({
                   height={px(70)}
                   className="pointer-events-none relative"
                 />
+                <div
+                  style={{
+                    position: 'absolute',
+                    right: px(19),
+                    bottom: px(65),
+                    width: px(40),
+                    height: px(40),
+                    zIndex: 5,
+                    border: '1px solid #0A84FE',
+                    borderRadius: '50%',
+                  }}
+                  className="flex items-center justify-center"
+                  aria-hidden
+                  onClick={() => {
+                    setCurrentItem({ zoom: 1.2 * currentItem.zoom });
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.PLUSFORBUTTON}
+                    viewBox="0 0 16.971 16.971"
+                    width={px(16.971)}
+                    height={px(16.971)}
+                    fill="#0A84FE"
+                    className="pointer-events-none relative"
+                  />
+                </div>
+                <div
+                  style={{
+                    position: 'absolute',
+                    right: px(19),
+                    bottom: px(15),
+                    width: px(40),
+                    height: px(40),
+                    zIndex: 5,
+                    border: '1px solid #0A84FE',
+                    borderRadius: '50%',
+                  }}
+                  className="flex items-center justify-center"
+                  aria-hidden
+                  onClick={() => {
+                    setCurrentItem({ zoom: currentItem.zoom / 1.2 });
+                  }}
+                >
+                  <Icon
+                    type={TypesIcon.BLUEMINUS}
+                    viewBox="0 0 16.5 1"
+                    width={px(16.5)}
+                    height={px(1)}
+                    fill="#0A84FE"
+                    stroke="#0A84FE"
+                    currentColor="#0A84FE"
+                    className="pointer-events-none relative"
+                  />
+                </div>
               </>
             )}
           </div>
@@ -244,9 +298,9 @@ export const ImageLoaderModal = ({
           </CircleButton>
           {canBeFirst && (
             <CircleButton
-            style={{
-              paddingRight: px(3),
-            }}
+              style={{
+                paddingRight: px(3),
+              }}
               onClick={() =>
                 setItems(
                   items?.map?.(item => ({
@@ -260,7 +314,7 @@ export const ImageLoaderModal = ({
                   })),
                 )
               }
-              disabled={!currentItem?.savedImage}
+              disabled={!currentItem?.savedImage?.src}
               active={currentItem?.savedImage?.first}
               icon={{
                 type: TypesIcon.FIRST,

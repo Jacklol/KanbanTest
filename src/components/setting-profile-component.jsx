@@ -45,7 +45,6 @@ import StyledGalleryFilters from './styled-gallery-filters';
 export const SettingProfileComponent = ({ profile }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const [documentsIndex, setDocumentsIndex] = useState(0);
   const [departureIndex, setDepartureIndex] = useState(0);
   const [addSlide, setAddSlide] = useState(false);
@@ -149,10 +148,11 @@ export const SettingProfileComponent = ({ profile }) => {
           email: inputsPersonalInfo?.email,
           country: inputsPersonalInfo?.country,
           town: inputsPersonalInfo?.town,
+          id: profile?.id,
         }),
       );
-      await dispatch(profilePassport(formData));
-      await dispatch(addDeparture(departureData));
+      await dispatch(profilePassport({data: formData, id: 238}));
+      await dispatch(addDeparture({ data: departureData, id: profile?.id }));
       await dispatch(addDocument(documentsData));
       await dispatch(
         addRecommendation({
@@ -169,10 +169,11 @@ export const SettingProfileComponent = ({ profile }) => {
           telegramLinkVisible: checkboxes?.telegramLinkVisible,
           viberLink: inputNetwork?.viberLink,
           viberLinkVisible: checkboxes?.viberLinkVisible,
+          id: profile?.id,
         }),
       );
 
-      await dispatch(addAchievement(achivmentData));
+      await dispatch(addAchievement({ data: achivmentData, id: profile?.id }));
       await dispatch(getProfile());
     } catch {
       console.log('error');

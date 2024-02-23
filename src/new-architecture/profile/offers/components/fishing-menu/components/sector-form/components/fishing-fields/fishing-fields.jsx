@@ -1,23 +1,30 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-identical-functions */
-import React, { useEffect, useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 
 import { ObjectDescriptionTextarea } from '../../../../../../../../../components';
-import { assistantData,assistantDataWithZero } from '../../../../../../../../../constants/Component/date-picker';
+import {
+  assistantData,
+  assistantDataWithZero,
+} from '../../../../../../../../../constants/Component/date-picker';
 import { TypesIcon } from '../../../../../../../../../types/TypesIcon';
+import { useDidMountEffect } from '../../../../../../../../hooks';
 import { Button, DynamicImageSlider } from '../../../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
-import { useDidMountEffect } from '../../../../../../../../hooks';
 
-export const FishingFields = () => {
+export const FishingFields = ({ error }) => {
   const {
     data: { sectorFields },
     setData: setProfile,
     initialState: { sectorFields: defaultSectorFields },
   } = useProfile();
+
+  const [division1, setDivision1] = useState(false);
+  const [division2, setDivision2] = useState(false);
+  const [division3, setDivision3] = useState(false);
 
   const setSectorFields = payload =>
     setProfile({
@@ -61,6 +68,8 @@ export const FishingFields = () => {
     <>
       <Division
         title="Берег.Ландшафт"
+        open={division1}
+        onToggle={open => setDivision1(open)}
         type={type}
         icon={{
           iconType: TypesIcon.WATERSIDE,
@@ -73,6 +82,8 @@ export const FishingFields = () => {
           multiple
           redIfZero
           title="Берег"
+          id="place"
+          error={error === 'place'}
           items={[
             {
               label: 'FREE ZONE',
@@ -80,7 +91,9 @@ export const FishingFields = () => {
               picker: {
                 title: 'FREE ZONE',
                 data: {
-                  freeZoneNumber: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
+                  freeZoneNumber: assistantDataWithZero?.assistant.map(mappedItem =>
+                    mappedItem.toString(),
+                  ),
                 },
                 value: {
                   freeZoneNumber,
@@ -130,6 +143,8 @@ export const FishingFields = () => {
       </Division>
       <Division
         title="Объект"
+        open={division2}
+        onToggle={open => setDivision2(open)}
         type={type}
         icon={{
           iconType: TypesIcon.HOUSE,
@@ -142,12 +157,14 @@ export const FishingFields = () => {
           multiple
           title="Объект на берегу"
           items={[
-            { id: 1, label: 'Навес, шатер, зонт,...', value: 'tent' },
-            { id: 2, label: 'Беседка', value: 'alcove' },
-            { id: 3, label: 'Домик', value: 'house' },
-            { id: 4, label: 'Эко-Домик', value: 'ecoHouse' },
-            { id: 5, label: 'Вагончик', value: 'trailer' },
-            { id: 6, label: 'Сафари - тент,лодж,...', value: 'safari' },
+            { label: 'Навес, шатер, зонт,...', value: 'tent' },
+            { label: 'Беседка', value: 'alcove' },
+            { label: 'Домик', value: 'house' },
+            { label: 'Эко-Домик', value: 'ecoHouse' },
+            { label: 'Вагончик', value: 'trailer' },
+            { label: 'Сафари - тент,лодж,...', value: 'safari' },
+            { label: 'Коттедж', value: 'cottage' },
+            { label: 'Баня, сауна, …', value: 'bath' },
           ]}
           value={watersideObject}
           onChange={watersideObject => setSectorFields({ watersideObject })}
@@ -164,7 +181,9 @@ export const FishingFields = () => {
               picker: {
                 title: 'Вместимость',
                 data: {
-                  capacityNumber: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
+                  capacityNumber: assistantDataWithZero?.assistant.map(mappedItem =>
+                    mappedItem.toString(),
+                  ),
                 },
                 value: {
                   capacityNumber,
@@ -195,7 +214,9 @@ export const FishingFields = () => {
               picker: {
                 title: 'Спальное место',
                 data: {
-                  sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem => mappedItem.toString()),
+                  sleepPlaces: assistantDataWithZero?.assistant.map(mappedItem =>
+                    mappedItem.toString(),
+                  ),
                 },
                 value: {
                   sleepPlaces,
@@ -234,7 +255,14 @@ export const FishingFields = () => {
             Фото. Видео
           </p>
           <div>
-            <DynamicImageSlider items={photos} onChange={photos => setSectorFields({ photos })} />
+            <DynamicImageSlider
+              items={photos}
+              onChange={photos =>
+                setSectorFields({
+                  photos: photos?.map?.(i => ({ src: i?.src, first: !!i?.first })),
+                })
+              }
+            />
           </div>
         </div>
         <div className="w-full">
@@ -251,7 +279,11 @@ export const FishingFields = () => {
           <div>
             <DynamicImageSlider
               items={schemas}
-              onChange={schemas => setSectorFields({ schemas })}
+              onChange={schemas =>
+                setSectorFields({
+                  schemas: schemas?.map?.(i => ({ src: i?.src, first: !!i?.first })),
+                })
+              }
             />
           </div>
         </div>
@@ -316,6 +348,8 @@ export const FishingFields = () => {
       </Division>
       <Division
         title="Рыбалка"
+        open={division3}
+        onToggle={open => setDivision3(open)}
         type={type}
         icon={{
           iconType: TypesIcon.FISH,

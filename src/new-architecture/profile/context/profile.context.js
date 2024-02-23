@@ -11,11 +11,19 @@ export const ProfileProvider = ({ children }) => {
   const value = useMemo(
     () => ({
       data,
-      setData: payload =>
-        setData(prevState => ({
-          ...prevState,
-          ...payload,
-        })),
+      setData: payload => {
+        console.log('initiated profile state change', payload);
+        console.trace();
+
+        return setData(prevState =>
+          typeof payload === 'function'
+            ? payload?.(prevState)
+            : {
+                ...prevState,
+                ...payload,
+              },
+        );
+      },
       updateFunction,
       setUpdateFunction,
       initialState: INITIAL_STATE,

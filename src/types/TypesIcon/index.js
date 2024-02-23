@@ -174,6 +174,7 @@ export const TypesIcon = {
   CARDBACK: 'CARDBACK',
   MOVETOANOTHERGROUP: 'MOVETOANOTHERGROUP',
   INFOCURSIVE: 'INFOCURSIVE',
+  BLUEMINUS: 'BLUEMINUS',
 };
 
 export default TypesIcon;

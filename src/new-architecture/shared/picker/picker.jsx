@@ -7,6 +7,7 @@ import { saveEmptyFile } from '../../../constants/Function';
 import { numberPx, px } from '../../utils';
 import { Button } from '../button';
 import { Modal } from '../modal';
+import { useDidMountEffect } from '../../hooks';
 
 export const Picker = ({
   value: defaultValue,
@@ -47,7 +48,7 @@ export const Picker = ({
     }
   };
 
-  useEffect(() => {
+  useDidMountEffect(() => {
     if (onChange) onChange(value);
   }, [value]);
 
