@@ -81,10 +81,10 @@ export const ProfileForm = ({ profile }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(80),
+          paddingTop: px(89),
         }}
       >
-        <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(16) }}>
+        <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
           <p
             style={{
               fontSize: px(32),
@@ -193,7 +193,7 @@ export const ProfileForm = ({ profile }) => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
-              paddingTop: px(16),
+              paddingTop: px(18),
             }}
           >
             Документы. Паспорт
@@ -212,8 +212,8 @@ export const ProfileForm = ({ profile }) => {
             className="flex min-w-full items-center"
             style={{
               gap: px(21.9),
-              paddingBottom: px(11),
-              marginBottom: px(16),
+              paddingBottom: px(5),
+              marginBottom: px(18),
             }}
           >
             <Icon
@@ -334,8 +334,8 @@ export const ProfileForm = ({ profile }) => {
             className="flex min-w-full items-center"
             style={{
               gap: px(27),
-              paddingBottom: px(29.7),
-              marginTop: px(27),
+              paddingBottom: px(27),
+              marginTop: px(24),
             }}
           >
             <Icon
@@ -408,6 +408,20 @@ export const ProfileForm = ({ profile }) => {
           </div>
 
           <div
+            style={{
+              paddingTop: px(29),
+              paddingBottom: px(10),
+            }}
+          >
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Регистрационная карта
+            </p>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+              Гарантия для сложных бронирований
+            </p>
+          </div>
+
+          <div
             className="flex min-w-full items-center"
             style={{
               gap: px(17),
@@ -428,7 +442,7 @@ export const ProfileForm = ({ profile }) => {
                 lineHeight: px(26),
               }}
             >
-              Фотографии (не &gt; 4 шт.)
+              Фотографии
             </p>
           </div>
 
@@ -637,6 +651,7 @@ export const ProfileForm = ({ profile }) => {
             textOpacity={50}
             placeholderOpacity={50}
             disabled
+            withoutPaddingLeft
           />
           <StyledInput
             title="Номер личного кабинета"
@@ -646,12 +661,13 @@ export const ProfileForm = ({ profile }) => {
             textOpacity={50}
             placeholderOpacity={50}
             disabled
+            withoutPaddingLeft
           />
 
           <SettingProfileTitles
             gap={px(16.4)}
-            bottom={px(12.8)}
-            top={px(15)}
+            bottom={px(26)}
+            top={px(12)}
             iconType={TypesIcon.MAIL}
             iconViewBox="0 0 31.611 22.227"
             iconWidth={px(31.61)}
@@ -709,9 +725,10 @@ export const ProfileForm = ({ profile }) => {
               />
             </div>
             <div
-              className="flex-column flex  justify-center"
+              className="flex-column flex  justify-center "
               style={{
                 gap: px(53),
+                height:px(200)
               }}
             >
               <Checkboxes
