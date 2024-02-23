@@ -523,7 +523,10 @@ export const ObjectPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [event?.coordinates[0], event?.coordinates[1]],
+                            center: [
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
+                            ],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}
