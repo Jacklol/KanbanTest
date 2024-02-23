@@ -84,7 +84,11 @@ export const CompetitionPage = () => {
   }; // TODO
 
   const openReg = () => {
-    if (competition?.competitionEvents?.length > 0) navigate(`/competition/registration/${id}`);
+    if (
+      competition?.competitionEvents?.length > 0 &&
+      competition?.competitionEvents?.some(item => item.isRegistrationOpen)
+    )
+      navigate(`/competition/registration/${id}`);
   }; // TODO
   useEffect(() => {
     if (window.location.hash === '#ad') {
@@ -240,7 +244,11 @@ export const CompetitionPage = () => {
                 height: px(50),
                 fontSize: px(20),
                 borderRadius: px(100),
-                opacity: competition?.competitionEvents?.length > 0 ? 1 : 0.5,
+                opacity:
+                  competition?.competitionEvents?.length > 0 &&
+                  competition?.competitionEvents?.some(item => item.isRegistrationOpen)
+                    ? 1
+                    : 0.5,
               }}
               onClick={openReg}
             >

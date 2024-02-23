@@ -35,21 +35,28 @@ export const CompetitionRegistrationEditPage = () => {
     updateFunction: updateCompetition,
   } = useCompetition();
 
-  const days = competitions &&  Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000,
-  );
+  const days =
+    competitions &&
+    Math.floor((new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000);
 
-  const hours = competitions && Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) / 3_600_000,
-  );
+  const hours =
+    competitions &&
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) /
+        3_600_000,
+    );
 
-  const minutes = competitions && Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) -
-      Date.now() -
-      86_400_000 * days -
-      3_600_000 * hours) /
-      60_000,
-  );
+  const minutes =
+    competitions &&
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) -
+        Date.now() -
+        86_400_000 * days -
+        3_600_000 * hours) /
+        60_000,
+    );
+
+  /* console.log(competitions[activeIndex]?.placeDescription); */
 
   return (
     <>
@@ -76,6 +83,7 @@ export const CompetitionRegistrationEditPage = () => {
               </p>
             </div>
             <Swiper
+              className="home_page-heroadd"
               slidesPerView={1.1852}
               spaceBetween={10}
               cards
@@ -104,7 +112,7 @@ export const CompetitionRegistrationEditPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      0000
+                      {competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)}
                     </span>
                     <span
                       style={{
@@ -216,9 +224,18 @@ export const CompetitionRegistrationEditPage = () => {
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Место проведения
               </p>
-              <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                {competitions[activeIndex]?.placeDescription}
-              </p>
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
+                }}
+              />
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -307,9 +324,21 @@ export const CompetitionRegistrationEditPage = () => {
 
             <div style={{ marginBottom: px(10) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-              <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                {competitions[activeIndex]?.sponsors}
-              </p>
+              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }} className="break-words">
+                <pre className="break-words" style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.sponsors}</pre>
+              </p> */}
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.sponsors.replace('\n', '<br />'),
+                }}
+              />
             </div>
 
             <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -538,9 +567,23 @@ export const CompetitionRegistrationEditPage = () => {
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Количество участников
               </p>
-              <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                {competitions[activeIndex]?.perticipantsNumber}
-              </p>
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
+                }}
+              />
+              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+                <pre style={{ fontFamily: 'inherit' }}>
+                  {competitions[activeIndex]?.perticipantsNumber}
+                </pre>
+              </p> */}
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -562,6 +605,50 @@ export const CompetitionRegistrationEditPage = () => {
                 </span>
               </p>
             </div>
+
+            <div style={{ marginBottom: px(10) }}>
+              <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Призовой фонд</p>
+              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+                <pre style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.prizePool}</pre>
+              </p> */}
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
+                }}
+              />
+            </div>
+
+            <div
+              style={{ paddingBottom: px(26) }}
+              className="border-b-[1px] border-solid border-black border-opacity-30"
+            >
+              <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
+              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+                <pre style={{ fontFamily: 'inherit' }}>
+                  {competitions[activeIndex]?.contributionsAmount}
+                </pre>
+              </p> */}
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.contributionsAmount.replace('\n', '&#10;'),
+                }}
+              />
+            </div>
+
             <CardInformation
               dropDown
               cardHolder
@@ -571,7 +658,32 @@ export const CompetitionRegistrationEditPage = () => {
                   title: { label: 'Список участников и резерв' },
                   text: (
                     <div>
-                      <p>{competitions[activeIndex]?.participantsList}</p>
+                      <p
+                        className="break-words"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: competitions[activeIndex]?.participantsList.replace(
+                            '\n',
+                            '&#10;',
+                          ),
+                        }}
+                      />
+                      {/* <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        <pre style={{ fontFamily: 'inherit' }}>
+                          {competitions[activeIndex]?.participantsList}
+                        </pre>
+                      </p> */}
                     </div>
                   ),
                 },
@@ -586,7 +698,32 @@ export const CompetitionRegistrationEditPage = () => {
                   title: { label: 'Порядок регистрации' },
                   text: (
                     <div>
-                      <p>{competitions[activeIndex]?.registrationProcedure}</p>
+                      <p
+                        className="break-words"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: competitions[activeIndex]?.registrationProcedure.replace(
+                            '\n',
+                            '&#10;',
+                          ),
+                        }}
+                      />
+                      {/* <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        <pre style={{ fontFamily: 'inherit' }}>
+                          {competitions[activeIndex]?.registrationProcedure}
+                        </pre>
+                      </p> */}
                     </div>
                   ),
                 },
@@ -601,11 +738,32 @@ export const CompetitionRegistrationEditPage = () => {
                   title: { label: 'Оплата участия' },
                   text: (
                     <div>
-                      <p>
-                        <pre style={{ fontWeight: 300 }}>
+                      <p
+                        className="break-words"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: competitions[activeIndex]?.participationPayment.replace(
+                            '\n',
+                            '&#10;',
+                          ),
+                        }}
+                      />
+                      {/* <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        <pre style={{ fontFamily: 'inherit' }}>
                           {competitions[activeIndex]?.participationPayment}
                         </pre>
-                      </p>
+                      </p> */}
                     </div>
                   ),
                 },
@@ -620,7 +778,29 @@ export const CompetitionRegistrationEditPage = () => {
                   title: { label: 'Регламент' },
                   text: (
                     <div>
-                      <p>{competitions[activeIndex]?.regulations}</p>
+                      <p
+                        className="break-words"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: competitions[activeIndex]?.regulations.replace('\n', '&#10;'),
+                        }}
+                      />
+                      {/* <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        <pre style={{ fontFamily: 'inherit' }}>
+                          {competitions[activeIndex]?.regulations}
+                        </pre>
+                      </p> */}
                     </div>
                   ),
                 },
@@ -635,7 +815,29 @@ export const CompetitionRegistrationEditPage = () => {
                   title: { label: 'Программа' },
                   text: (
                     <div>
-                      <p>{competitions[activeIndex]?.program}</p>
+                      <p
+                        className="break-words"
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: competitions[activeIndex]?.program.replace('\n', '&#10;'),
+                        }}
+                      />
+                      {/* <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          fontWeight: 400,
+                        }}
+                      >
+                        <pre style={{ fontFamily: 'inherit' }}>
+                          {competitions[activeIndex]?.program}
+                        </pre>
+                      </p> */}
                     </div>
                   ),
                 },
@@ -666,6 +868,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[0]}
@@ -688,6 +891,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[1]}
@@ -710,6 +914,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[2]}
@@ -732,6 +937,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[3]}
@@ -754,6 +960,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[4]}
@@ -776,6 +983,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[5]}
@@ -798,6 +1006,7 @@ export const CompetitionRegistrationEditPage = () => {
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
                         >
                           {competitions[activeIndex]?.rules[6]}
@@ -808,7 +1017,7 @@ export const CompetitionRegistrationEditPage = () => {
                 },
               ]}
             />
-            <div style={{ marginBottom: px(20) }}>
+            <div style={{ marginBottom: px(20), paddingTop: px(20) }}>
               <Button
                 style={{ width: '100%' }}
                 fontSize={20}

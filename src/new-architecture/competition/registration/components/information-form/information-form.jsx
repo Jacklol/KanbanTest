@@ -58,6 +58,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [start, setStart] = useState(periodStart);
   const [end, setEnd] = useState(periodEnd);
   const [startReg, setStartReg] = useState(registrationStart);
+  const [enabled, setEnabled] = useState(false);
 
   const [dataForRequest, setDataForRequest] = useState({
     placeDescription: '',
@@ -110,6 +111,25 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     }
   }, [defaultInformation]);
 
+  useEffect(() => {
+    if (
+      dataForRequest.placeDescription === '' &&
+      dataForRequest.sponsors === '' &&
+      dataForRequest.perticipantsNumber === '' &&
+      dataForRequest.prizePool === '' &&
+      dataForRequest.contributionsAmount === '' &&
+      dataForRequest.participantsList === '' &&
+      dataForRequest.registrationProcedure === '' &&
+      dataForRequest.participationPayment === '' &&
+      dataForRequest.regulations === '' &&
+      dataForRequest.program === '' &&
+      JSON.stringify([calendar, common, registration, result, rank, rule, fall]) ===
+        JSON.stringify(['', '', '', '', '', '', ''])
+    )
+      setEnabled(false);
+    else setEnabled(true);
+  }, [dataForRequest, calendar, common, registration, result, rank, rule, fall]);
+
   console.log('start', start);
   console.log('dataForRequest', dataForRequest);
 
@@ -122,7 +142,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       }}
     >
       <div style={{ marginBottom: px(16) }}>
-        <p style={{ fontSize: px(32), lineHeight: px(43) }}>Информация</p>
+        <p style={{ fontSize: px(32), lineHeight: px(43), marginBottom: px(5) }}>Информация</p>
         <p style={{ fontSize: px(15), lineHeight: px(20) }}>
           Работа с сервисом будет еще удобнее, если Вы заполните все формы
         </p>
@@ -164,7 +184,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         textareaHight={px(90)}
         style={{
           height: px(130),
-          marginBottom: px(14),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
@@ -208,7 +228,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         textareaHight={px(290)}
         style={{
           height: px(330),
-          marginBottom: px(14),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
@@ -306,7 +326,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingRight: px(18),
         }}
         value={dataForRequest.program}
-        onChange={program => setFields({ program })}
+        onChange={program => setFields({ program: capitalizeFirstLetter(program) })}
       />
       <div style={{ marginBottom: px(16) }}>
         <p style={{ fontSize: px(32), lineHeight: px(43) }}>Фильтры</p>
@@ -399,9 +419,9 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         />
       </div>
 
-      <div style={{ marginBottom: px(16) }}>
+      <div style={{ marginBottom: px(20) }}>
         <p style={{ fontSize: px(32), lineHeight: px(32) }}>Условия</p>
-        <p style={{ fontSize: px(32), lineHeight: px(32) }}>и правила</p>
+        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(6) }}>и правила</p>
         <p style={{ fontSize: px(15), lineHeight: px(20) }}>
           Работа с сервисом будет еще удобнее, если Вы заполните все формы
         </p>
@@ -412,13 +432,13 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         textareaHight={px(90)}
         style={{
           height: px(130),
-          marginBottom: px(14),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
         value={calendar}
-        onChange={calendar => setCalendar(calendar)}
+        onChange={calendar => setCalendar(capitalizeFirstLetter(calendar))}
       />
       <Textarea
         placeholder="Введите текст"
@@ -426,13 +446,13 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         textareaHight={px(90)}
         style={{
           height: px(130),
-          marginBottom: px(14),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
         value={common}
-        onChange={common => setCommon(common)}
+        onChange={common => setCommon(capitalizeFirstLetter(common))}
       />
       <Textarea
         placeholder="Введите текст"
@@ -440,27 +460,27 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         textareaHight={px(90)}
         style={{
           height: px(130),
-          marginBottom: px(14),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
         value={registration}
-        onChange={registration => setRegistration(registration)}
+        onChange={registration => setRegistration(capitalizeFirstLetter(registration))}
       />
       <Textarea
         placeholder="Введите текст"
         title="4. Результаты"
-        textareaHight={px(290)}
+        textareaHight={px(90)}
         style={{
-          height: px(330),
-          marginBottom: px(14),
+          height: px(130),
+          marginBottom: px(10),
           paddingTop: px(4),
           paddingLeft: px(18),
           paddingRight: px(18),
         }}
         value={result}
-        onChange={result => setResult(result)}
+        onChange={result => setResult(capitalizeFirstLetter(result))}
       />
       <Textarea
         placeholder="Введите текст"
@@ -474,7 +494,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingRight: px(18),
         }}
         value={rank}
-        onChange={rank => setRank(rank)}
+        onChange={rank => setRank(capitalizeFirstLetter(rank))}
       />
       <Textarea
         placeholder="Введите текст"
@@ -488,11 +508,12 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingRight: px(18),
         }}
         value={rule}
-        onChange={rule => setRule(rule)}
+        onChange={rule => setRule(capitalizeFirstLetter(rule))}
       />
       <Textarea
         placeholder="Введите текст"
         title="7. Нарушения правил"
+        textareaHight={px(90)}
         style={{
           height: px(130),
           marginBottom: px(40),
@@ -501,7 +522,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           paddingRight: px(18),
         }}
         value={fall}
-        onChange={fall => setFall(fall)}
+        onChange={fall => setFall(capitalizeFirstLetter(fall))}
       />
 
       <Button
@@ -546,8 +567,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         style={{
           bottom: px(-8),
         }}
-        className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center opacity-100 transition-all duration-200
-         `}
+        className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center  transition-all duration-200
+         ${enabled ? 'opacity-100' : 'opacity-0'}`}
       >
         <CircleButton
           onClick={() => {

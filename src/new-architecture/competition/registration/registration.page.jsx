@@ -6,20 +6,20 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { getCompetitionEvent } from '../../../actions/competition';
 import competition from '../../../assets/images/competition.png';
 import { CardInformation, HeaderColorBack } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
+import { competitionEventsSelector } from '../../../selectors/competition';
 import { Button } from '../../shared';
 import { useCompetition } from '../hooks';
-import { getCompetitionEvent } from '../../../actions/competition';
-import { competitionEventsSelector } from '../../../selectors/competition';
 
 export const CompetitionRegistrationPage = () => {
   const [hide, setHide] = useState(false); // expand data
@@ -29,29 +29,31 @@ export const CompetitionRegistrationPage = () => {
 
   const dispatch = useDispatch();
   const competitions = useSelector(competitionEventsSelector);
-  /* const {
-    data: { competitions },
-  } = useCompetition(); */
 
-  const days = competitions && Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000,
-  );
+  const days =
+    competitions &&
+    Math.floor((new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000);
 
-  const hours = competitions && Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) / 3_600_000,
-  );
+  const hours =
+    competitions &&
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) /
+        3_600_000,
+    );
 
-  const minutes = competitions && Math.floor(
-    (new Date(competitions[activeIndex]?.periodStart) -
-      Date.now() -
-      86_400_000 * days -
-      3_600_000 * hours) /
-      60_000,
-  );
+  const minutes =
+    competitions &&
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) -
+        Date.now() -
+        86_400_000 * days -
+        3_600_000 * hours) /
+        60_000,
+    );
 
   useEffect(() => {
-    dispatch(getCompetitionEvent({id}))
-  }, [])
+    dispatch(getCompetitionEvent({ id }));
+  }, []);
 
   return (
     <>
@@ -102,7 +104,7 @@ export const CompetitionRegistrationPage = () => {
                       lineHeight: px(43),
                     }}
                   >
-                    0000
+                    {competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)}
                   </span>
                   <span
                     style={{
@@ -116,9 +118,12 @@ export const CompetitionRegistrationPage = () => {
                       textAlign: 'center',
                     }}
                   >
-                    {competitions && Math.floor(
-                      (new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000,
-                    ) || '000'}
+                    {(competitions &&
+                      Math.floor(
+                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                          86_400_000,
+                      )) ||
+                      '000'}
                   </span>
                   <span
                     style={{
@@ -132,16 +137,18 @@ export const CompetitionRegistrationPage = () => {
                       textAlign: 'center',
                     }}
                   >
-                    {competitions && Math.floor(
-                      (new Date(competitions[activeIndex]?.periodStart) -
-                        Date.now() -
-                        86_400_000 *
-                          Math.floor(
-                            (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
-                              86_400_000,
-                          )) /
-                        3_600_000,
-                    ) || '00'}
+                    {(competitions &&
+                      Math.floor(
+                        (new Date(competitions[activeIndex]?.periodStart) -
+                          Date.now() -
+                          86_400_000 *
+                            Math.floor(
+                              (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                                86_400_000,
+                            )) /
+                          3_600_000,
+                      )) ||
+                      '00'}
                   </span>
                   <span
                     style={{
@@ -175,9 +182,25 @@ export const CompetitionRegistrationPage = () => {
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Место проведения
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              {competitions && competitions[activeIndex]?.placeDescription}
-            </p>
+            {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              <pre style={{ fontFamily: 'inherit' }}>
+                {competitions && competitions[activeIndex]?.placeDescription}
+              </pre>
+            </p> */}
+            {competitions && (
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
+                }}
+              />
+            )}
           </div>
 
           <div style={{ marginBottom: px(10) }}>
@@ -190,85 +213,102 @@ export const CompetitionRegistrationPage = () => {
               }}
               className="flex"
             >
-              {competitions && blockTheAccountPageTimeData.map(item => (
-                <div key={item?.id} className="flex flex-col">
-                  <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      fontWeight: 400,
-                    }}
-                    className="font-normal opacity-50"
-                  >
-                    {item?.title}
-                  </p>
+              {competitions &&
+                blockTheAccountPageTimeData.map(item => (
+                  <div key={item?.id} className="flex flex-col">
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                      className="font-normal opacity-50"
+                    >
+                      {item?.title}
+                    </p>
 
-                  <div
-                    style={{
-                      gap: px(10),
-                    }}
-                    className="flex flex-row"
-                  >
-                    {item?.data?.map(el => (
-                      <div key={el?.id}>
-                        <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            paddingBottom: px(20),
-                            fontWeight: 400,
-                          }}
-                          className="font-normal  opacity-50"
-                        >
-                          {el?.subTitle}
-                        </p>
-                        <p
-                          style={{
-                            fontSize: px(20),
-                            lineHeight: px(26),
-                            fontWeight: 400,
-                          }}
-                          className="font-normal text-black"
-                        >
-                          {el?.id === 1
-                            ? competitions[activeIndex]?.periodStart?.slice(11, 16)
-                            : el?.id === 3
-                              ? competitions[activeIndex]?.periodEnd?.slice(11, 16)
-                              : el?.id === 2
-                                ? `${competitions[activeIndex]?.periodStart?.slice(
-                                    8,
-                                    10,
-                                  )}.${competitions[activeIndex]?.periodStart?.slice(
-                                    5,
-                                    7,
-                                  )}.${competitions[activeIndex]?.periodStart?.slice(2, 4)}`
-                                : `${competitions[activeIndex]?.periodEnd?.slice(
-                                    8,
-                                    10,
-                                  )}.${competitions[activeIndex]?.periodEnd?.slice(
-                                    5,
-                                    7,
-                                  )}.${competitions[activeIndex]?.periodEnd?.slice(2, 4)}`}
-                        </p>
-                        <hr
-                          className="text-black opacity-30"
-                          style={{
-                            marginTop: px(5),
-                          }}
-                        />
-                      </div>
-                    ))}
+                    <div
+                      style={{
+                        gap: px(10),
+                      }}
+                      className="flex flex-row"
+                    >
+                      {item?.data?.map(el => (
+                        <div key={el?.id}>
+                          <p
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(20),
+                              paddingBottom: px(20),
+                              fontWeight: 400,
+                            }}
+                            className="font-normal  opacity-50"
+                          >
+                            {el?.subTitle}
+                          </p>
+                          <p
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                              fontWeight: 400,
+                            }}
+                            className="font-normal text-black"
+                          >
+                            {el?.id === 1
+                              ? competitions[activeIndex]?.periodStart?.slice(11, 16)
+                              : el?.id === 3
+                                ? competitions[activeIndex]?.periodEnd?.slice(11, 16)
+                                : el?.id === 2
+                                  ? `${competitions[activeIndex]?.periodStart?.slice(
+                                      8,
+                                      10,
+                                    )}.${competitions[activeIndex]?.periodStart?.slice(
+                                      5,
+                                      7,
+                                    )}.${competitions[activeIndex]?.periodStart?.slice(2, 4)}`
+                                  : `${competitions[activeIndex]?.periodEnd?.slice(
+                                      8,
+                                      10,
+                                    )}.${competitions[activeIndex]?.periodEnd?.slice(
+                                      5,
+                                      7,
+                                    )}.${competitions[activeIndex]?.periodEnd?.slice(2, 4)}`}
+                          </p>
+                          <hr
+                            className="text-black opacity-30"
+                            style={{
+                              marginTop: px(5),
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
 
           <div style={{ marginBottom: px(10) }}>
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              {competitions && competitions[activeIndex]?.sponsors}
-            </p>
+            {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              <pre style={{ fontFamily: 'inherit' }}>
+                {competitions && competitions[activeIndex]?.sponsors}
+              </pre>
+            </p> */}
+            {competitions && (
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.sponsors.replace('\n', '&#10;'),
+                }}
+              />
+            )}
           </div>
 
           <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -501,19 +541,93 @@ export const CompetitionRegistrationPage = () => {
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Количество участников
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+            {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               {competitions && competitions[activeIndex]?.perticipantsNumber}
-            </p>
+            </p> */}
+            {competitions && (
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
+                }}
+              />
+            )}
           </div>
 
           <div style={{ marginBottom: px(10) }}>
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
               Старт регистрации
             </p>
-            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-              Максимально 30 команд по 2 или 3 учас
+            <p
+              style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, gap: px(9) }}
+              className="flex"
+            >
+              <span>
+                {competitions && competitions[activeIndex]?.registrationStart?.slice(11, 16)}
+              </span>
+              <span>
+                {`${competitions && competitions[activeIndex]?.registrationStart?.slice(8, 10)}.${
+                  competitions && competitions[activeIndex]?.periodStart?.slice(5, 7)
+                }.${competitions && competitions[activeIndex]?.periodStart?.slice(2, 4)}`}
+              </span>
             </p>
           </div>
+
+          <div style={{ marginBottom: px(10) }}>
+            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Призовой фонд</p>
+            {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              <pre style={{ fontFamily: 'inherit' }}>
+                {competitions && competitions[activeIndex]?.prizePool}
+              </pre>
+            </p> */}
+            {competitions && (
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
+                }}
+              />
+            )}
+          </div>
+
+          <div
+            style={{ paddingBottom: px(26) }}
+            className="border-b-[1px] border-solid border-black border-opacity-30"
+          >
+            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
+            {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              <pre style={{ fontFamily: 'inherit' }}>
+                {competitions && competitions[activeIndex]?.contributionsAmount}
+              </pre>
+            </p> */}
+            {competitions && (
+              <p
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: competitions[activeIndex]?.contributionsAmount.replace('\n', '&#10;'),
+                }}
+              />
+            )}
+          </div>
+
           <CardInformation
             dropDown
             cardHolder
@@ -523,7 +637,17 @@ export const CompetitionRegistrationPage = () => {
                 title: { label: 'Список участников и резерв' },
                 text: (
                   <div>
-                    <p>{competitions && competitions[activeIndex]?.participantsList}</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      <pre style={{ fontFamily: 'inherit' }}>
+                        {competitions && competitions[activeIndex]?.participantsList}
+                      </pre>
+                    </p>
                   </div>
                 ),
               },
@@ -538,7 +662,17 @@ export const CompetitionRegistrationPage = () => {
                 title: { label: 'Порядок регистрации' },
                 text: (
                   <div>
-                    <p>{competitions && competitions[activeIndex]?.registrationProcedure}</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      <pre style={{ fontFamily: 'inherit' }}>
+                        {competitions && competitions[activeIndex]?.registrationProcedure}
+                      </pre>
+                    </p>
                   </div>
                 ),
               },
@@ -553,7 +687,17 @@ export const CompetitionRegistrationPage = () => {
                 title: { label: 'Оплата участия' },
                 text: (
                   <div>
-                    <p>{competitions && competitions[activeIndex]?.participationPayment}</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      <pre style={{ fontFamily: 'inherit' }}>
+                        {competitions && competitions[activeIndex]?.participationPayment}
+                      </pre>
+                    </p>
                   </div>
                 ),
               },
@@ -568,7 +712,17 @@ export const CompetitionRegistrationPage = () => {
                 title: { label: 'Регламент' },
                 text: (
                   <div>
-                    <p>{competitions && competitions[activeIndex]?.regulations}</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      <pre style={{ fontFamily: 'inherit' }}>
+                        {competitions && competitions[activeIndex]?.regulations}
+                      </pre>
+                    </p>
                   </div>
                 ),
               },
@@ -583,7 +737,17 @@ export const CompetitionRegistrationPage = () => {
                 title: { label: 'Программа' },
                 text: (
                   <div>
-                    <p>{competitions && competitions[activeIndex]?.program}</p>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        fontWeight: 400,
+                      }}
+                    >
+                      <pre style={{ fontFamily: 'inherit' }}>
+                        {competitions && competitions[activeIndex]?.program}
+                      </pre>
+                    </p>
                   </div>
                 ),
               },
@@ -614,6 +778,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[0]}
@@ -636,6 +801,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[1]}
@@ -658,6 +824,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[2]}
@@ -680,6 +847,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[3]}
@@ -702,6 +870,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[4]}
@@ -724,6 +893,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[5]}
@@ -746,6 +916,7 @@ export const CompetitionRegistrationPage = () => {
                           fontSize: px(15),
                           lineHeight: px(20),
                           fontWeight: 400,
+                          whiteSpace: 'pre-wrap',
                         }}
                       >
                         {competitions && competitions[activeIndex]?.rules[6]}
@@ -763,7 +934,7 @@ export const CompetitionRegistrationPage = () => {
               lineHeight={26}
               height={60}
               borderRadius={0}
-              /* disabled={loading} */
+              disabled={competitions && !competitions[activeIndex]?.isRegistrationOpen}
               onClick={() =>
                 navigate('/competition/registration/team', {
                   state: { id, competitionId: competitions[activeIndex]?.id },

@@ -67,7 +67,7 @@ export const userCompetitionData = props => [
   },
   {
     id: 7,
-    name: 'Клубные карты',
+    name: 'Протоколы',
     iconName: 'CLUBCARTS',
     width: 27.41,
     height: 19.172,
@@ -75,7 +75,7 @@ export const userCompetitionData = props => [
     link: 'card-types',
     bottom: px(22.9),
   },
-  {
+  /* {
     id: 8,
     name: 'Сертификаты',
     iconName: 'SERTIFICATE',
@@ -104,7 +104,7 @@ export const userCompetitionData = props => [
     viewBox: '0 0 18.013 23',
     link: 'user-object',
     bottom: px(25),
-  },
+  }, */
   {
     id: 11,
     name: 'Контакты',

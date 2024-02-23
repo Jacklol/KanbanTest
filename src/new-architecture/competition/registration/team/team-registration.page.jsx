@@ -3,12 +3,13 @@ import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
 import { addCompetitionRegistration } from '../../../../actions/competition';
+import { getProfileById } from '../../../../actions/profile';
 import { Checkbox, Main } from '../../../../components';
 import { StyledInput } from '../../../../components/styled-input';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon } from '../../../shared';
 import { px } from '../../../utils';
-import { getProfileById } from '../../../../actions/profile';
+import { regexEmail } from '../../../../constants/Component';
 
 export const TeamRegistrationPage = () => {
   const { pathname, state } = useLocation();
@@ -92,6 +93,7 @@ export const TeamRegistrationPage = () => {
               placeholder="E-mail"
               value={email}
               onChange={e => setEmail(e.target.value)}
+              letEmailValidation
             />
             <StyledInput
               error={!isValid}
@@ -132,6 +134,7 @@ export const TeamRegistrationPage = () => {
               country === '' ||
               town === '' ||
               email === '' ||
+              !regexEmail.test(email) ||
               captainId === '' ||
               phone === ''
             }
