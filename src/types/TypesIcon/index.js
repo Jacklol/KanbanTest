@@ -173,6 +173,7 @@ export const TypesIcon = {
   ERASER: 'ERASER',
   CARDBACK: 'CARDBACK',
   MOVETOANOTHERGROUP: 'MOVETOANOTHERGROUP',
+  BLUEMINUS: 'BLUEMINUS',
 };
 
 export default TypesIcon;
