@@ -11,6 +11,8 @@ export const CustomAlert = ({
   buttonLeftText,
   buttonRightText,
   single,
+  height,
+  paddingLeftRight,
 }) => (
   <div
     className={`fixed bottom-0 left-0 right-0 top-0 z-[100] flex items-center justify-center `}
@@ -24,7 +26,7 @@ export const CustomAlert = ({
       className="grid grid-rows-[3fr_1fr] bg-[white] "
       style={{
         width: px(290),
-        height: px(184),
+        height: height || px(184),
       }}
       onClick={e => e.stopPropagation()}
       onKeyDown={e => e.stopPropagation()}
@@ -35,7 +37,9 @@ export const CustomAlert = ({
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            padding: `${px(17)} ${px(30)} ${px(17)} ${px(30)}`,
+            padding: `${px(17)} ${paddingLeftRight || px(30)} ${px(17)} ${
+              paddingLeftRight || px(30)
+            }`,
           }}
         >
           {title}
