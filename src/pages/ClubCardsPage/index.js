@@ -12,8 +12,9 @@ import { LoyaltyCard } from '../../components/loyalty-card';
 import { addLeadingZeros, standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
-import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components/sort-modal/sort-modal';
 import { CircleButton } from '../../new-architecture/shared';
+import { SortModal } from '../../new-architecture/shared/modal/components';
+import { format2DigitDate } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector } from '../../selectors/card';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -52,29 +53,20 @@ export const ClubCardsPage = () => {
 
   const slider = useMemo(
     () =>
-      sortedCards?.map(card => {
-        const formattedDate = card?.openUntill
-          ? new Date(card.openUntill).toLocaleDateString('en-US', {
-              year: '2-digit',
-              month: '2-digit',
-            })
-          : '';
-        return {
-          data: {
-            bgImg: card?.card?.image?.url,
-            ownerName: card?.profile?.name,
-            cardType: card?.card?.name,
-            cardDiscount: card?.card?.cardDiscount,
-            displayLogo: card?.card?.displayLogo,
-            logoSrc: card?.card?.event?.image,
-            openUntill: formattedDate,
-          },
-        };
-      }),
+      sortedCards?.map(card => ({
+        data: {
+          bgImg: card?.image?.url,
+          cardType: card?.name,
+          cardDiscount: card?.cardDiscount,
+          displayLogo: card?.displayLogo,
+          logoSrc: card?.event?.image,
+          openUntill: format2DigitDate(card?.openUntill),
+        },
+      })),
     [sortedCards],
   );
-  console.log(sortedCards);
-  console.log(slider);
+  console.log('CARDS', cards);
+  console.log('Slier', slider);
 
   const onClickButtonSubmit = useCallback(() => {
     setShowAlert(false);
@@ -136,11 +128,11 @@ export const ClubCardsPage = () => {
                     <LoyalCard
                       color="#fff"
                       data={{
-                        bgImg: item?.imageUrl,
+                        bgImg: item?.data?.bgImg,
                         ownerName: 'Имя владельца',
-                        cardType: item?.name,
-                        percent: item?.percent,
-                        openUntill: item?.cardDate,
+                        cardType: item?.data?.cardType,
+                        percent: item?.data?.cardDiscount,
+                        openUntill: item?.data?.openUntill,
                         logo: {
                           logoSrc: event?.EventAttachment?.filter(
                             attachment => attachment.type === 'LOGO',

@@ -4,7 +4,6 @@ import { SwiperSlide } from 'swiper/react';
 
 import { getProfile } from '../../../../api/profile';
 import {
-  CardInformation,
   CustomAlert,
   FooterSlider,
   HeaderColorBack,
@@ -13,7 +12,7 @@ import {
 } from '../../../../components';
 import { profileSelector } from '../../../../selectors/profile';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { CircleButton } from '../../../shared';
+import { CardInformation, CircleButton } from '../../../shared';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
@@ -46,10 +45,11 @@ export const ClubCardsModal = ({ show, onClose }) => {
     }
   };
   useEffect(() => {
-    // eslint-disable-next-line no-unused-expressions
-    show
-      ? document.documentElement.classList.add('lock')
-      : document.documentElement.classList.remove('lock');
+    if (show) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
 
     return () => document.documentElement.classList.remove('lock');
   }, [show]);

@@ -10,7 +10,6 @@ import { restoreDeleteCardHolder } from '../../api/card-holder/delete-card-holde
 import { getProfile } from '../../api/profile';
 import {
   Button,
-  CardInformation,
   ClubCardViewModal,
   FooterSlider,
   HeaderColorBack,
@@ -22,7 +21,7 @@ import { formattedExpirationDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
 import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
-import { CircleButton } from '../../new-architecture/shared';
+import { CardInformation, CircleButton } from '../../new-architecture/shared';
 import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -31,7 +30,6 @@ export const CardsTypesProfilePage = () => {
   const navigate = useNavigate();
   const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [cards, setCards] = useState([]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
@@ -78,14 +76,6 @@ export const CardsTypesProfilePage = () => {
 
   const onRealIndexChange = element => {
     setActiveIndex(element);
-  };
-
-  const handleComponentClick = id => {
-    if (openDropdownIds.includes(id)) {
-      setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
-    } else {
-      setOpenDropdownIds([...openDropdownIds, id]);
-    }
   };
   const slider = useMemo(
     () =>
@@ -313,8 +303,6 @@ export const CardsTypesProfilePage = () => {
               showCardTypeView={showCardTypeView}
               setShowCardTypeView={setShowCardTypeView}
               data={sortedCards[activeIndex]}
-              handleComponentClick={handleComponentClick}
-              openDropdownIds={openDropdownIds}
               setCards={setCards}
             />
           )}

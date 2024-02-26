@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-import { Checkbox } from '../../../../../../components/checkbox';
-import { TypesIcon } from '../../../../../../types/TypesIcon';
-import { Icon, Modal } from '../../../../../shared';
-import { px } from '../../../../../utils';
+import { Checkbox } from '../../../../../components/checkbox';
+import { Icon } from '../../../../../components/Icon';
+import { TypesIcon } from '../../../../../types/TypesIcon';
+import { px } from '../../../../utils';
+import { Modal } from '../../modal';
 
 export const SortModal = ({ options, closeButton, title, onChange, show, onClose, ...props }) => {
   const [selectedOption, setSelectedOption] = useState(options[0]);

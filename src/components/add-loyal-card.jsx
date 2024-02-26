@@ -8,13 +8,16 @@ import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 
 export const AddLoyalCard = ({
-  cardDiscount,
-  bgImage,
-  cardImage,
-  name,
-  validity,
-  cardId,
-  logo: { imageSrc, showLogo },
+  cardData: {
+    cardId,
+    cardName,
+    cardDiscount,
+    cardLogo: { imageSrc, showLogo },
+    cardImage,
+    cardBackground,
+    cardActiveDate,
+    cardProfileName,
+  },
 }) => (
   <div
     className="shadow-md"
@@ -56,11 +59,11 @@ export const AddLoyalCard = ({
         style={{ borderRadius: px(10) }}
       >
         {cardImage && <img className="h-full w-full" src={`${cardImage}`} alt="cardImage" />}
-        {bgImage && (
+        {cardBackground && (
           <img
             className="h-full w-full"
-            src={`${process.env.REACT_APP_STATIC_URL}${bgImage}`}
-            alt="cardImage"
+            src={`${process.env.REACT_APP_STATIC_URL}${cardBackground}`}
+            alt="cardBackground"
           />
         )}
       </div>
@@ -81,7 +84,9 @@ export const AddLoyalCard = ({
       >
         <div className="flex-column flex w-full">
           <p
-            className={`font-light ${cardImage || bgImage ? 'text-white' : 'text-black'}`}
+            className={`font-light ${
+              cardImage || cardBackground ? 'text-white' : 'text-black'
+            } uppercase`}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -96,11 +101,11 @@ export const AddLoyalCard = ({
               paddingBottom: px(5),
             }}
           >
-            ИМЯ ВЛАДЕЛЬЦА
+            {cardProfileName}
           </p>
           <div className="flex items-center justify-between">
             <p
-              className={`font-light ${cardImage || bgImage ? 'text-white' : 'text-black'}`}
+              className={`font-light ${cardImage || cardBackground ? 'text-white' : 'text-black'}`}
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
@@ -112,11 +117,11 @@ export const AddLoyalCard = ({
                 WebkitLineClamp: 1,
               }}
             >
-              {validity}
+              {cardActiveDate}
             </p>
             <p
               className={`flex self-end font-light ${
-                cardImage || bgImage ? 'text-white' : 'text-black'
+                cardImage || cardBackground ? 'text-white' : 'text-black'
               }`}
               style={{
                 fontSize: px(20),
@@ -129,7 +134,7 @@ export const AddLoyalCard = ({
                 WebkitLineClamp: 1,
               }}
             >
-              {name}
+              {cardName}
             </p>
           </div>
         </div>

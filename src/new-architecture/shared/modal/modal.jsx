@@ -2,7 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 
-import { DraggableModal } from './components';
+import { DraggableModal } from './components/draggable-modal';
 
 export const Modal = ({
   show,

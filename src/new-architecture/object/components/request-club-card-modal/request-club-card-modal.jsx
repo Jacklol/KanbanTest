@@ -122,7 +122,10 @@ export const RequestClubCardModal = ({
             className="... h-full w-full truncate border-[1px] border-solid border-[#0000004D] font-[400] text-[#000000] placeholder-[#000000] outline-none focus:border-[#0A84FE]"
             placeholder="№ Пластик-карты"
             value={values.plasticCardId}
-            onChange={e => setValues({ ...values, plasticCardId: e.target.value })}
+            onChange={e => {
+              const inputValue = e.target.value.replaceAll(/\D/g, '').slice(0, 16);
+              setValues({ ...values, plasticCardId: inputValue });
+            }}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -131,7 +134,8 @@ export const RequestClubCardModal = ({
               paddingLeft: px(10),
               paddingRight: px(10),
             }}
-            type="number"
+            type="text"
+            maxLength={16}
           />
 
           <input

@@ -4,87 +4,140 @@ import {
   default as sliderImage3,
   default as sliderImage4,
 } from '@assets/images/slider/1.png';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { getRegistrationCard } from '../actions/profile';
+import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px/index';
-import Banner from './banner';
+import { ClubCardViewModal } from '../new-architecture/shared/modal';
+import { TypesIcon } from '../types/TypesIcon';
+import { Banner } from './banner';
+import { Icon } from './Icon';
 import { Modal } from './portals';
-import Slider from './slider';
+import { Slider } from './slider';
 
-export const RegistrationCardModal = ({ show, onClose, title, profile }) => {
+export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
+  const dispatch = useDispatch();
+  const [registrationCardData, setRegistrationCardData] = useState();
+  const [activeClubCard, setActiveClubCard] = useState();
   useEffect(() => {
-    console.log('PROFILE REG', profile);
-  }, [profile]);
+    const fetchData = async () => {
+      try {
+        const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+        setRegistrationCardData(result?.payload?.data);
+      } catch (error) {
+        console.error('Error fetching registration card data:', error);
+      }
+    };
+    fetchData();
+  }, [profileId, eventId]);
+  useEffect(() => {
+    if (isOpen) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+
+    return () => document.documentElement.classList.remove('lock');
+  }, [isOpen]);
+  // mapped received information
+  const registrationCardInformation = useMemo(
+    () => ({
+      id: `ID: ${addLeadingZeros(registrationCardData?.id) || '0000'}`,
+      name: `${registrationCardData?.name || ''} ${registrationCardData?.surname || ''}`,
+      recommends:
+        registrationCardData?.recommends?.map(r => `ID: ${addLeadingZeros(r.recommendedId)}`) || [],
+      sportAchievementsTeam: registrationCardData?.sportAchivments?.team || '',
+      sportAchievementsClub: registrationCardData?.sportAchivments?.club || '',
+      sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',
+      clubCards: registrationCardData?.ClubCardHolder || [],
+    }),
+    [registrationCardData],
+  );
+  console.log('registrationCardData', registrationCardData);
+  const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
-    <Modal show={show} onClose={onClose} title={title}>
+    <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
+      <div className="cursor-pointer">
+        <Slider
+          images={[
+            { type: 'image', src: sliderImage1 },
+            { type: 'image', src: sliderImage2 },
+            { type: 'image', src: sliderImage3 },
+            { type: 'image', src: sliderImage4 },
+          ]}
+          isOpen={isOpen}
+        />
+      </div>
       <div className="container">
-        {/* <div
-          className="search"
+        <div
+          className="flex-column flex outline-white"
           style={{
-            paddingLeft: px(0),
-            paddingRight: px(0),
-            marginRight: px(-3),
+            paddingBottom: px(20),
           }}
         >
           <div
-            className="flex-column flex outline-white"
-            style={{
-              paddingBottom: px(20),
-            }}
+            className="flex flex-col items-center justify-center"
+            style={{ paddingBottom: px(25) }}
           >
             <p
               className="font-light"
               style={{
-                paddingTop: px(22),
-                paddingBottom: px(12),
+                fontSize: px(32),
+                lineHeight: px(43),
+              }}
+            >
+              {registrationCardInformation?.name}
+            </p>
+            <p
+              className="font-normal"
+              style={{
                 fontSize: px(20),
                 lineHeight: px(26),
-                marginLeft: px(50),
               }}
             >
-              Регистрационная карта
+              {registrationCardInformation?.id}
             </p>
-            <div>
-              <Slider
-                images={[
-                  { type: 'image', src: sliderImage1 },
-                  { type: 'image', src: sliderImage2 },
-                  { type: 'image', src: sliderImage3 },
-                  { type: 'image', src: sliderImage4 },
-                ]}
-                sliderInRegistrationCard
-              />
-            </div>
-            <div
-              className="flex-column flex  "
+          </div>
+          <div className="flex flex-col items-start justify-start">
+            <h3
+              className="font-light"
               style={{
-                paddingLeft: px(15),
-                paddingRight: px(15),
+                fontSize: px(32),
+                lineHeight: px(43),
               }}
             >
-              <p
-                className="font-light"
-                style={{
-                  fontSize: px(32),
-                  lineHeight: px(43),
-                  paddingLeft: px(51),
-                }}
-              >
-                Лариса Игра
-              </p>
-              <p
-                className="font-normal"
-                style={{
-                  paddingBottom: px(20),
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                  paddingLeft: px(92),
-                }}
-              >
-                ID: 12643784
-              </p>
-
-              <p
+              Оценка
+            </h3>
+            <p style={{ fontSize: px(15), lineHeight: px(20) }}>От владельцев объектов</p>
+            <div
+              className="flex items-center justify-center font-normal text-[#39CA1C]"
+              style={{
+                marginTop: px(25),
+                marginBottom: px(25),
+                fontSize: px(20),
+                lineHeight: px(26),
+                gap: px(10),
+              }}
+              aria-hidden
+            >
+              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                {[1, 2, 3, 4, 5].map(e => (
+                  <Icon
+                    key={e}
+                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                    width={px(15)}
+                    height={px(16)}
+                    viewBox="0 0 15 16"
+                  />
+                ))}
+              </div>
+              <p>10</p>
+              <p>Отзывов</p>
+            </div>
+            <div className="flex w-full flex-col items-start justify-start">
+              <h3
                 className="font-light"
                 style={{
                   paddingBottom: px(25),
@@ -93,74 +146,118 @@ export const RegistrationCardModal = ({ show, onClose, title, profile }) => {
                 }}
               >
                 Гарантии
-              </p>
-
-              {data.map(item => (
-                <div
-                  className=" flex-column flex"
-                  style={{
-                    paddingBottom: item.id == [data.length] ? px(20) : px(24),
-                  }}
-                >
-                  <p
-                    className="font-normal"
-                    style={{
-                      fontSize: px(20),
-                      lineHeight: px(26),
-                    }}
-                  >
-                    {item.title}
-                  </p>
-
-                  {item.id == 1 ? (
-                    item.info.map(element => (
-                      <p
-                        className="font-normal text-[#0a84fe]"
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                        }}
-                      >
-                        {element}
-                      </p>
-                    ))
-                  ) : item.id == 5 ? (
-                    <div
-                      className="flex flex-row"
-                      style={{
-                        gap: px(40),
-                      }}
-                    >
-                      {item.info.map(element => (
-                        <p
-                          className="font-normal text-[#0a84fe]"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                          }}
-                        >
-                          {element}
+              </h3>
+              <div className="flex w-full flex-col " style={{ gap: px(24) }}>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Рекомендации</h4>
+                  <div className="flex flex-col items-start justify-start">
+                    {registrationCardInformation?.recommends ? (
+                      registrationCardInformation?.recommends?.map(recommendedId => (
+                        <p key={recommendedId} style={{ fontSize: px(15), lineHeight: px(20) }}>
+                          {recommendedId}
                         </p>
-                      ))}
-                    </div>
-                  ) : (
-                    <p
-                      className="font-normal text-[#0a84fe]"
-                      style={{
-                        fontSize: px(15),
-                        lineHeight: px(20),
+                      ))
+                    ) : (
+                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                        Рекомендации не найдены
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {registrationCardInformation?.sportAchievementsTeam && (
+                  <div className="flex flex-col">
+                    <h4 className="font-[400]">Спортивная команда</h4>
+                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                      {registrationCardInformation?.sportAchievementsTeam}
+                    </p>
+                  </div>
+                )}
+                {registrationCardInformation?.sportAchievementsClub && (
+                  <div className="flex flex-col">
+                    <h4 className="font-[400]">Спортивный клуб</h4>
+                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                      {registrationCardInformation?.sportAchievementsClub}
+                    </p>
+                  </div>
+                )}
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Книжка спортсмена</h4>
+                  <a
+                    href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                    className="... truncate text-[#0A84FE]"
+                    target="_blank"
+                    style={{ fontSize: px(15), lineHeight: px(20) }}
+                    rel="noreferrer"
+                  >
+                    {registrationCardInformation?.sportAchievementsAthletesBook.replaceAll(
+                      '/uploads/',
+                      '',
+                    )}
+                  </a>
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Клубные карты</h4>
+                  {registrationCardInformation?.clubCards?.map(item => (
+                    <div
+                      aria-hidden
+                      key={item?.id}
+                      className="flex items-center justify-start"
+                      style={{ gap: px(40) }}
+                      onClick={() => {
+                        setShowCardTypeView(true);
+                        setActiveClubCard(item);
                       }}
                     >
-                      {item.info}
-                    </p>
-                  )}
+                      <p className="text-[#0A84FE]">{item?.id}</p>
+                      <p className="text-[#0A84FE]">{item?.card?.name}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-            <Banner />
+            {/* <div
+              className="flex items-center justify-center font-normal text-[#39CA1C]"
+              style={{
+                marginBottom: px(20),
+                fontSize: px(20),
+                lineHeight: px(26),
+                gap: px(11),
+              }}
+              // onClick={() => navigate('/object-feedback', { state: event?.id })}
+              aria-hidden
+            >
+              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                {[1, 2, 3, 4, 5].map(e => (
+                  <Icon
+                    key={e}
+                    type={
+                      rating >= e - 0.5
+                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                    }
+                    width={px(15)}
+                    height={px(16)}
+                    viewBox="0 0 15 16"
+                  />
+                ))}
+              </div>
+              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
+              <p>Отзывов</p>
+            </div> */}
           </div>
-        </div> */}
+        </div>
       </div>
+      <div style={{ paddingBottom: px(20) }}>
+        <Banner />
+      </div>
+      {showCardTypeView && (
+        <ClubCardViewModal
+          showCardTypeView={showCardTypeView}
+          setShowCardTypeView={setShowCardTypeView}
+          data={activeClubCard}
+          removeDeleteButton
+        />
+      )}
     </Modal>
   );
 };

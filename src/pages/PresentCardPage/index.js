@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
-import { cardHolderInvite } from '../../actions/card-holder/thunks';
+import { cardHolderAccept, cardHolderInvite } from '../../actions/card-holder/thunks';
 import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
@@ -13,7 +13,6 @@ import {
   ObjectDescriptionTextarea,
   Switch,
 } from '../../components';
-import { CardInformation } from '../../components/card-information';
 import { PeriodBlock } from '../../components/period-block';
 import { selectionsDate } from '../../constants/Component';
 import { periodData } from '../../constants/Component/date-picker';
@@ -34,9 +33,7 @@ export const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { state, pathname } = useLocation();
-  console.log('state', state);
   const card = useSelector(cardSelector);
-  console.log(card);
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -52,27 +49,17 @@ export const PresentCardPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: `${currentYear + 5}` || '2023',
   });
-  console.log(values);
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const handleChangeCode = event => {
     const number = event?.target?.value?.replace(/[^1-9]/g, '');
-
     setValues({
       ...values,
       profileId: `ID ${addLeadingZeros(number)}`,
     });
   };
-
-  const handleInputChange = (key, value) => {
-    setValues(previousInputs => ({
-      ...previousInputs,
-      [key]: value,
-    }));
-  };
-
   const openPicker = () => {
     setShow(true);
   };
-
   const onchangeValue = value => {
     setValues({
       ...values,
@@ -81,36 +68,67 @@ export const PresentCardPage = () => {
       year: value?.year,
     });
   };
+  console.log('STATE state?.cardId:', state?.cardId);
 
   const onCLickButtonSubmit = async () => {
-    const formDateFile = new FormData();
-    console.log('values', values);
-    formDateFile.append('profileId', values?.profileId?.replace(/[^1-9]/g, ''));
-    formDateFile.append('cardId', state?.cardId?.toString());
-    formDateFile.append('message', values?.comment);
-    formDateFile.append('status', 'INVITED');
-    formDateFile.append(
-      'openUntill',
-      toISO8601(
-        { month: values?.month, day: values?.day, year: values?.year },
-        {
-          hour: values?.endTime,
-        },
-      ),
-    );
-    formDateFile.append('files', []);
-
-    const { payload } = await dispatch(cardHolderInvite(formDateFile));
-    if (payload?.status === 201) {
-      navigate(`/card-types`);
+    if (state?.presentCardFrom === 'notifications') {
+      const jsonData = {
+        status: 'ACTIVE',
+        message: values?.comment,
+        cardId: Number(state?.cardId),
+        openUntill: toISO8601(
+          { month: values?.month, day: values?.day, year: values?.year },
+          {
+            hour: values?.endTime,
+          },
+        ),
+      };
+      const { payload } = await dispatch(
+        cardHolderAccept({ profileId: state?.profileId, data: jsonData }),
+        setDisabledButtonSubmit(true),
+      );
+      if (payload?.status === 201 || payload?.status === 409) {
+        setDisabledButtonSubmit(false);
+        navigate(`/notifications`);
+      }
+    } else {
+      const formDateFile = new FormData();
+      console.log('values', values);
+      formDateFile.append('profileId', values?.profileId?.replace(/[^1-9]/g, ''));
+      formDateFile.append('cardId', state?.cardId?.toString());
+      formDateFile.append('message', values?.comment);
+      formDateFile.append('status', 'INVITED');
+      formDateFile.append(
+        'openUntill',
+        toISO8601(
+          { month: values?.month, day: values?.day, year: values?.year },
+          {
+            hour: values?.endTime,
+          },
+        ),
+      );
+      formDateFile.append('files', []);
+      const { payload } = await dispatch(cardHolderInvite(formDateFile));
+      console.log(payload);
+      setDisabledButtonSubmit(true);
+      if (payload?.status === 201 || payload?.status === 409) {
+        setDisabledButtonSubmit(false);
+        navigate(`/card-types`);
+      }
     }
   };
-  console.log(state);
+
+  // formDateFile.append(
+  //   'status',
+  //   state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
+  // );
+
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));
     }
   }, [state?.cardId]);
+  console.log('state?.cardId', state?.cardId);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -127,7 +145,6 @@ export const PresentCardPage = () => {
     };
     fetchEvent();
   }, [activeId]);
-  console.log('card', card);
   return (
     <Main title="Вручить карту" light center>
       <p
@@ -156,15 +173,18 @@ export const PresentCardPage = () => {
         buttonTitle="Применить"
       />
       <AddLoyalCard
-        cardId={card?.id}
-        cardDiscount={`${card?.cardDiscount}%`}
-        name={card?.name}
-        bgImage={card?.image?.url}
-        validity={addYearsToDate(card?.activeDate)}
-        logo={{
-          imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
-            ?.imageUrl,
-          showLogo: card?.displayLogo,
+        cardData={{
+          cardId: card?.id,
+          cardName: card?.name,
+          cardDiscount: `${card?.cardDiscount}%`,
+          cardLogo: {
+            imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
+              ?.imageUrl,
+            showLogo: card?.displayLogo,
+          },
+          cardBackground: card?.image?.url,
+          cardActiveDate: addYearsToDate(card?.activeDate),
+          cardProfileName: state?.profileName || 'Имя владельца',
         }}
       />
       <CardInformation
@@ -314,6 +334,7 @@ export const PresentCardPage = () => {
         height={60}
         borderRadius={0}
         onClick={onCLickButtonSubmit}
+        disabled={disabledButtonSubmit}
       >
         Вручить карту
       </Button>

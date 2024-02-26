@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 
 import { cardHolderFind, getCardHolder } from '../api/card-holder';
 import { px } from '../constants/Px';
+import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
-import { ClubCardViewModal } from './club-card-view-modal';
 import { CustomAlert } from './custom-alert';
 import { Icon } from './Icon';
 import { Modal } from './portals';

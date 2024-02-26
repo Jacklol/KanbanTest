@@ -6,7 +6,6 @@ import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
 import {
   Button,
-  CardInformation,
   HeaderColorBack,
   ObjectDescriptionTextarea,
   SelectPhotoForCard,
@@ -14,7 +13,7 @@ import {
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { addYearsToDate, createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { Picker } from '../../new-architecture/shared';
+import { CardInformation, Picker } from '../../new-architecture/shared';
 import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -162,14 +161,18 @@ export const AddLoyalCardPage = () => {
           }}
         >
           <AddLoyalCard
-            cardImage={cardImage}
-            cardDiscount={values?.cardDiscount}
-            name={values?.name}
-            validity={addYearsToDate(values?.activeDate) || 'Точная дата'}
-            logo={{
-              imageSrc: event?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
-                ?.imageUrl,
-              showLogo: selectedOption === 'logo',
+            cardData={{
+              cardName: values?.name,
+              cardDiscount: values?.cardDiscount,
+              cardLogo: {
+                imageSrc: event?.EventAttachment?.filter(
+                  attachment => attachment.type === 'LOGO',
+                )[0]?.imageUrl,
+                showLogo: selectedOption === 'logo',
+              },
+              cardImage,
+              cardActiveDate: addYearsToDate(values?.activeDate),
+              cardProfileName: 'Имя владельца',
             }}
           />
           <CardInformation

@@ -3,25 +3,31 @@ import { useNavigate } from 'react-router';
 
 import { getCardHolderCards } from '../api/card-holder';
 import { restoreDeleteCardHolder } from '../api/card-holder/delete-card-holder';
-import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import qrCode from '../assets/images/qr-code.png';
 import { addLeadingZeros, formattedExpirationDate } from '../constants/Function';
 import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
+import { CardInformation, CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
-import { CardInformation } from './card-information';
 import { HeaderColorBack } from './header-colorback';
 
 export const ClubCardViewModal = ({
   data,
   showCardTypeView,
   setShowCardTypeView,
-  handleComponentClick,
   setCards,
+  removeDeleteButton,
 }) => {
   const navigate = useNavigate();
+  const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const handleComponentClick = id => {
+    if (openDropdownIds.includes(id)) {
+      setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
+    } else {
+      setOpenDropdownIds([...openDropdownIds, id]);
+    }
+  };
+
   const onClickButtonDelete = async cardId => {
     try {
       await restoreDeleteCardHolder({ cardId });
@@ -35,14 +41,15 @@ export const ClubCardViewModal = ({
   };
   const [showInfo, setShowInfo] = useState(false);
   useEffect(() => {
-    showCardTypeView
-      ? document.documentElement.classList.add('lock')
-      : document.documentElement.classList.remove('lock');
-
+    if (showCardTypeView) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
   return (
-    <div className="fixed top-0 z-[21] h-full w-full max-w-[768px] bg-white">
+    <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">
@@ -120,15 +127,13 @@ export const ClubCardViewModal = ({
                       </div>
                     </div>
                   </div>
-                  <img
-                    className="absolute z-[1] h-full w-full object-cover"
-                    src={
-                      data?.card?.image?.url
-                        ? `${process.env.REACT_APP_STATIC_URL}${data?.card?.image?.url}`
-                        : bannerPlaceholder
-                    }
-                    alt="card-type-view"
-                  />
+                  {data?.card?.image?.url && (
+                    <img
+                      className="absolute z-[1] h-full w-full object-cover"
+                      src={`${process.env.REACT_APP_STATIC_URL}${data?.card?.image?.url}`}
+                      alt="card-type-view"
+                    />
+                  )}
                 </div>
                 <div
                   className="relative flex flex-col items-center justify-center"
@@ -238,21 +243,23 @@ export const ClubCardViewModal = ({
                   dropDown
                   cardHolder
                 />
-                <Button
-                  onClick={() => {
-                    onClickButtonDelete(data?.id);
-                    navigate(-1);
-                  }}
-                  className="w-full"
-                  height={60}
-                  borderRadius={0}
-                  marginTop={20}
-                  marginBottom={20}
-                  bgColor="#FA0303"
-                  color="#ffffff"
-                >
-                  Удалить карту
-                </Button>
+                {!removeDeleteButton && (
+                  <Button
+                    onClick={() => {
+                      onClickButtonDelete(data?.id);
+                      navigate(-1);
+                    }}
+                    className="w-full"
+                    height={60}
+                    borderRadius={0}
+                    marginTop={20}
+                    marginBottom={20}
+                    bgColor="#FA0303"
+                    color="#ffffff"
+                  >
+                    Удалить карту
+                  </Button>
+                )}
               </div>
             )}
           </div>

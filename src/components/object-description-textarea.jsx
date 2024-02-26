@@ -42,8 +42,10 @@ export const ObjectDescriptionTextarea = ({ objectStyles, value, setValue, objec
           }  resize-none placeholder:text-[rgb(0,0,0,0.5)]`}
           style={{
             height: px(objectStyles?.textareaHeight),
-            fontSize: px(objectStyles?.textareaFontSize) || px(20),
-            lineHeight: px(objectStyles?.textareaLineHeight) || px(26),
+            fontSize: objectStyles?.textareaFontSize ? px(objectStyles?.textareaFontSize) : px(20),
+            lineHeight: objectStyles?.textareaLineHeight
+              ? px(objectStyles?.textareaLineHeight)
+              : px(26),
           }}
         />
       </div>

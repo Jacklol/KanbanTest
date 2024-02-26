@@ -103,7 +103,7 @@ const OPTIONS = [
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
-    link: 'profile',
+    link: 'profile/club-cards',
     bottom: px(25),
   },
   {
@@ -292,7 +292,7 @@ export const ProfilePage = () => {
 
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
-                  dispatch(profileAvatar({data: formData, id: profile?.id}));
+                  dispatch(profileAvatar({ data: formData, id: profile?.id }));
                   dispatch(getProfile());
                 }
               } catch (error) {
@@ -319,13 +319,23 @@ export const ProfilePage = () => {
             ]}
           />
 
-<div className='w-full ' style={{
-  padding: `${0} ${px(15)}`,
-}}>
-<h1 className='overflow-x-hidden ' style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}>
-            {number <= 15 ? `${profile?.name} ${profile?.surname || ''}` : profile?.name?.slice(0,15)?.length===15?profile?.name?.slice(0,14)+'...':profile?.name?.slice(0,15)}</h1>
-</div>
-          
+          <div
+            className="w-full "
+            style={{
+              padding: `${0} ${px(15)}`,
+            }}
+          >
+            <h1
+              className="overflow-x-hidden "
+              style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}
+            >
+              {number <= 15
+                ? `${profile?.name} ${profile?.surname || ''}`
+                : profile?.name?.slice(0, 15)?.length === 15
+                  ? profile?.name?.slice(0, 14) + '...'
+                  : profile?.name?.slice(0, 15)}
+            </h1>
+          </div>
 
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
         </div>

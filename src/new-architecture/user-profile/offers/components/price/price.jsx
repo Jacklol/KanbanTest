@@ -1,16 +1,16 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { sectionUpdate } from '../../../../../actions/section/thunks/section-update';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
-import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
-import { TypesIcon } from '../../../../../types/TypesIcon';
-import { px } from '../../../../utils';
-import { useDispatch } from 'react-redux';
-import { sectionUpdate } from '../../../../../actions/section/thunks/section-update';
 import { SectorModal } from '../../../../../components';
-import { sectorModal } from '../../../../../constants/Component/sector-modal';
 import { selectionsDate } from '../../../../../constants/Component';
+import { sectorModal } from '../../../../../constants/Component/sector-modal';
+import { TypesIcon } from '../../../../../types/TypesIcon';
+import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
+import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
 import { PriceGroup } from './components';
@@ -1284,7 +1284,6 @@ export const Price = () => {
             <Checkbox checked={type === 'RELAX'} onChange={() => setType('RELAX')} />
           </div>
         </div>
-
         <div
           style={{
             width: px(90),
