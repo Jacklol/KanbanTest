@@ -183,7 +183,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FreeZoneIcon
             style={{
-              width: px(36),
+              height: px(47),
+              width: px(39),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -198,7 +199,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <IceIcon
             style={{
-              width: px(30),
+              width: px(35),
+              height: px(32),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -213,7 +215,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <DinghyIcon
             style={{
-              width: px(52),
+              width: px(50),
+              height: px(62),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -228,7 +231,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <BoatIcon
             style={{
-              width: px(56),
+              width: px(57),
+              height: px(25),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -243,7 +247,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FishMatIcon
             style={{
-              width: px(40),
+              width: px(41),
+              height: px(27),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -258,7 +263,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FishingRodIcon
             style={{
-              width: px(32),
+              width: px(33),
+              height: px(41),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -273,7 +279,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <SpinningIcon
             style={{
-              width: px(29),
+              width: px(30),
+              height: px(31),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -288,7 +295,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <LandingNetIcon
             style={{
-              width: px(36),
+              width: px(47),
+              height: px(47),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -303,7 +311,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <CageIcon
             style={{
-              width: px(56),
+              width: px(57),
+              height: px(36),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -318,7 +327,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <FloatIcon
             style={{
-              width: px(38),
+              width: px(39),
+              height: px(37),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -333,7 +343,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <InstructorIcon
             style={{
-              width: px(53),
+              width: px(54),
+              height: px(37),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -348,7 +359,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <GrillIcon
             style={{
-              width: px(30),
+              width: px(31),
+              height: px(32),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -367,13 +379,15 @@ export const Sector = ({ sector, active, onClick, id }) => {
               {sector?.watersideObject?.includes?.('cottage') ? (
                 <CottageIcon
                   style={{
-                    width: px(47),
+                    width: px(40),
+                    height: px(27),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('bath') ? (
                 <BathIcon
                   style={{
+                    height: px(33),
                     width: px(36),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
@@ -381,7 +395,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
               ) : sector?.watersideObject?.includes?.('safari') ? (
                 <AwningIcon
                   style={{
-                    width: px(31),
+                    width: px(33),
+                    height: px(28),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
@@ -390,28 +405,32 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 sector?.watersideObject?.includes?.('trailer') ? (
                 <HouseIcon
                   style={{
-                    width: px(26.6),
+                    height: px(31),
+                    width: px(27),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('alcove') ? (
                 <AlcoveIcon
                   style={{
-                    width: px(34),
+                    height: px(27),
+                    width: px(35),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('tent') ? (
                 <CanopyIcon
                   style={{
-                    width: px(34),
+                    height: px(27),
+                    width: px(35),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
               ) : sector?.watersideObject?.includes?.('hotel') ? (
                 <HotelIcon
                   style={{
-                    width: px(31),
+                    height: px(32),
+                    width: px(32),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
@@ -419,6 +438,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 <LureIcon
                   style={{
                     width: px(27),
+                    height: px(24),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
@@ -427,7 +447,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
               ) : (
                 <ShoreIcon
                   style={{
-                    width: px(30),
+                    width: px(31),
+                    height: px(29),
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
@@ -436,9 +457,13 @@ export const Sector = ({ sector, active, onClick, id }) => {
 
             <p
               style={{
-                fontSize: px(sector?.number?.length === 3 ? 20 : 32),
-                lineHeight: px(sector?.number?.length === 3 ? 26 : 43),
-                paddingTop: px(sector?.number?.length === 3 && 10),
+                fontSize: px(
+                  sector?.number?.length === 3 ? 20 : sector?.number?.length > 3 ? 15 : 32,
+                ),
+                lineHeight: px(
+                  sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43,
+                ),
+                paddingTop: px(sector?.number?.length === 3 ? 10 : 0),
               }}
               className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
             >

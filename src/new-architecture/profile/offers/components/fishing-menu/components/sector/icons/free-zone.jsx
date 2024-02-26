@@ -2,8 +2,6 @@ import React from 'react';
 
 export const FreeZoneIcon = props => (
   <svg
-    width="39"
-    height="47"
     viewBox="0 0 39 47"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
