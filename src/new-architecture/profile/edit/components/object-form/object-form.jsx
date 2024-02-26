@@ -7,6 +7,7 @@ import { addAttachment } from '../../../../../api/attachment';
 import { DatePicker, HeaderColorBack } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -135,7 +136,7 @@ export const ObjectForm = ({ object }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(90),
+          paddingTop: px(85),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
@@ -157,7 +158,7 @@ export const ObjectForm = ({ object }) => {
             noEnter
             style={{
               height: px(114),
-              marginTop: px(24),
+              marginTop: px(26),
               marginBottom: px(10),
               paddingTop: px(6),
               paddingLeft: px(18),
@@ -180,7 +181,7 @@ export const ObjectForm = ({ object }) => {
             value={fields?.description}
             onChange={value => setFields({ ...fields, description: value })}
           />
-          <div className="flex flex-col" style={{ marginTop: px(30), marginBottom: px(26.26) }}>
+          <div className="flex flex-col" style={{ marginTop: px(25), marginBottom: px(26.26) }}>
             <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Логотип. Открытка, …
             </p>
@@ -352,7 +353,7 @@ export const ObjectForm = ({ object }) => {
 
           <p
             className="whitespace-pre-wrap font-light"
-            style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(50) }}
+            style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(45) }}
           >
             Условия
             <br />и правила
@@ -400,7 +401,7 @@ export const ObjectForm = ({ object }) => {
 
           <div
             style={{
-              marginTop: px(24),
+              marginTop: px(20),
               marginBottom: px(43),
               marginLeft: px(-15),
               marginRight: px(-15),
@@ -704,10 +705,9 @@ export const ObjectForm = ({ object }) => {
               bluePlaceholder
             />
             <StyledInput
-              isBorder
               id={16}
               country={fields?.contacts?.country || 'Россия'}
-              value={object?.createdById}
+              value={`ID: ${addLeadingZeros(object?.createdById)}`}
               onChange={() => {}}
               title="ID кабинета Управляющего"
               textOpacity={50}
