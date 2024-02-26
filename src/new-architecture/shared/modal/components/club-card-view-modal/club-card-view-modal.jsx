@@ -8,7 +8,7 @@ import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
-import { BackButton, CircleButton } from '../../..';
+import { BackButton, CardInformation, CircleButton } from '../../..';
 import { Button } from '../../../button';
 
 export const ClubCardViewModal = ({

@@ -171,15 +171,22 @@ export const ObjectPage = () => {
               )}
             </div>
           </div>
-          <p
+          <div
+            className="w-full "
             style={{
-              fontSize: px(20),
-              lineHeight: px(26),
+              padding: `${0} ${px(15)}`,
             }}
-            className="text-center font-normal"
           >
-            {event?.name || ''}
-          </p>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+            >
+              {event?.name || ''}
+            </p>
+          </div>
           {event?.EventContact?.country && event?.address && (
             <p
               style={{
@@ -564,7 +571,10 @@ export const ObjectPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [event?.coordinates[0], event?.coordinates[1]],
+                            center: [
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
+                            ],
                             zoom: 8,
                           }}
                           behaviors={{ disable: ['drag'] }}

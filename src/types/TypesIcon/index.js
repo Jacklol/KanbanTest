@@ -178,6 +178,8 @@ export const TypesIcon = {
   HAND: 'HAND',
   DROPDOWNTRIANGLE: 'DROPDOWNTRIANGLE',
   RUB: 'RUB',
+  INFOCURSIVE: 'INFOCURSIVE',
+  BLUEMINUS: 'BLUEMINUS',
 };
 
 export default TypesIcon;

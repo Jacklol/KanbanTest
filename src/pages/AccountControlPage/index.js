@@ -9,6 +9,7 @@ import { AdminManager, CustomAlert, Main, RoundedButton, TruncatedText } from '.
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -22,6 +23,10 @@ export const AccountControl = () => {
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
   const profile = useSelector(profileSelector);
+  const activeId = useSelector(authActiveIdSelector);
+
+  const linkToMenu =
+    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
   const handleShowAdmins = () => {
     setShowAdmins(!showAdmins);
@@ -85,10 +90,11 @@ export const AccountControl = () => {
         />
         <div>
           <p
-            className="font-normal"
+            className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              width: px(185),
             }}
           >
             {profile?.name}

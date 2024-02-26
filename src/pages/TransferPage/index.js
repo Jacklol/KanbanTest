@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProfileEvent } from '../../actions/event';
-import { getProfileById } from '../../actions/profile';
+import { getProfile, getProfileById } from '../../actions/profile';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
@@ -59,10 +59,8 @@ export const TransferPage = () => {
     setIsOpen(false);
   }
 
-  
-
   function mainSelect() {
-    if(!profileEvent[0]?.name) return;
+    if (!profileEvent || !profileEvent[0]) return;
     if (isOpen) {
       setSelectedOption(profileEvent[0]?.name);
     }
@@ -92,8 +90,16 @@ export const TransferPage = () => {
   };
 
   useEffect(() => {
-    dispatch(getProfileEvent({ id: profile?.id }));
-  }, []);
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
+    if (profile?.id) {
+      dispatch(getProfileEvent({ id: profile?.id }));
+    }
+  }, [profile?.id]);
 
   return (
     <Main
@@ -157,13 +163,14 @@ export const TransferPage = () => {
           }}
         >
           <p
-            className="font-normal"
+            className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              paddingRight: px(4),
             }}
           >
-            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -172,7 +179,7 @@ export const TransferPage = () => {
       </div>
       {isOpen &&
         profileEvent?.map(
-          (item) =>
+          item =>
             item?.id !== 1 && (
               <div>
                 <div
@@ -189,7 +196,7 @@ export const TransferPage = () => {
                       fontSize: px(20),
                       lineHeight: px(26),
                     }}
-                    className="font-normal"
+                    className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   >
                     {item?.name}
                   </p>
@@ -200,26 +207,41 @@ export const TransferPage = () => {
 
       {selectedOption && !isOpen && (
         <div
-          
           style={{
             width: px(290),
-            marginTop:px(17)
+            marginTop: px(17),
           }}
         >
           <div className=" flex items-center">
-            <div style={{
-              marginRight:px(51)
-            }} >
-              <p className=" font-normal text-[black]" style={{
-                fontSize:px(20),lineHeight:px(26)
-              }}>Перевод</p>
-              <p style={{
-                fontSize:px(15),lineHeight:px(20)
-              }} className=" w-full font-normal text-[black]">Указать период</p>
+            <div
+              style={{
+                marginRight: px(51),
+              }}
+            >
+              <p
+                className=" font-normal text-[black]"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                Перевод
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className=" w-full font-normal text-[black]"
+              >
+                Указать период
+              </p>
             </div>
-            <div style={{
-              marginRight:px(36)
-            }} >
+            <div
+              style={{
+                marginRight: px(36),
+              }}
+            >
               <Checkbox onChange={e => setIsChecked(e.target.checked)} checked={isChecked} />
             </div>
             <div>
@@ -229,9 +251,11 @@ export const TransferPage = () => {
 
           {isChecked && (
             <div>
-              <div style={{
-              marginBottom:px(20)
-            }} >
+              <div
+                style={{
+                  marginBottom: px(20),
+                }}
+              >
                 <div className="flex flex-col">
                   <p
                     style={{
@@ -293,15 +317,23 @@ export const TransferPage = () => {
 
               {toggle && (
                 <div>
-                  <p className="font-light text-[black]"  style={{
-              fontSize: px(32),
-              lineHeight: px(32),
-            }}>Переход</p>
-                  <p style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-              marginBottom:px(20)
-            }} className="font-normal text-[black]">
+                  <p
+                    className="font-light text-[black]"
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(32),
+                    }}
+                  >
+                    Переход
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      marginBottom: px(20),
+                    }}
+                    className="font-normal text-[black]"
+                  >
                     Введите номер ID кабинета нового управляющего. После подтверждения будет
                     произведен переход Кабинета в установленное вами время. Все права и условия на
                     управление перейдут новому владельцу
@@ -328,10 +360,11 @@ export const TransferPage = () => {
                     />
                     <div>
                       <p
-                        className="font-normal"
+                        className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
+                          width: px(220),
                         }}
                       >
                         {profile?.name}
@@ -356,23 +389,31 @@ export const TransferPage = () => {
                       </p>
                     </div>
                   </div>
-                  <p style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }} className=" font-normal text-[black]">
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className=" font-normal text-[black]"
+                  >
                     Новый управляющий
                   </p>
-                  <p style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          marginBottom:px(20)
-                        }} className=" font-normal  text-[black]">
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      marginBottom: px(20),
+                    }}
+                    className=" font-normal  text-[black]"
+                  >
                     Кабинет нового управляющего должен быть заполнен, активен и подтвержден
                     модератором сайта
                   </p>
-                  <div style={{
-                    marginBottom:px(10)
-                  }}>
+                  <div
+                    style={{
+                      marginBottom: px(10),
+                    }}
+                  >
                     <StyledInput
                       numberType
                       onChange={e => changeHandler(e)}
@@ -413,11 +454,14 @@ export const TransferPage = () => {
               padding: `${px(21)} ${px(19)} ${px(19)} ${px(20)}`,
             }}
           >
-            <p style={{
-              fontSize:px(20),
-              lineHeight:px(26),
-              marginBottom:px(10)
-            }} className=" text-center font-normal ">
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                marginBottom: px(10),
+              }}
+              className=" text-center font-normal "
+            >
               Подтверждение
             </p>
             <div
@@ -441,10 +485,11 @@ export const TransferPage = () => {
               />
               <div>
                 <p
-                  className="font-normal"
+                  className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
+                    width: px(180),
                   }}
                 >
                   {profileById?.name}

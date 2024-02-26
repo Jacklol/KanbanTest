@@ -40,6 +40,7 @@ export const StyledInput = ({
   maxLength,
   titleColor,
   center,
+  withoutPaddingLeft,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -68,7 +69,7 @@ export const StyledInput = ({
         height: center ? px(43) : px(60),
         padding: isSettingsProfilePage
           ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
-          : `${px(4)} ${px(18)} ${px(4)} ${px(18)} `,
+          : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft? px(0):px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
         paddingBottom: center && 0,
         paddingTop: center && 0,
@@ -79,7 +80,7 @@ export const StyledInput = ({
         <p
           className={`font-normal text-[black]  ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
-          }`}
+          }   ${options && 'absolute top-0'}`}
           style={{
             lineHeight: `${px(26)}`,
             fontSize: `${px(20)}`,
@@ -143,27 +144,23 @@ export const StyledInput = ({
         />
       ) : options ? (
         <div className="relative bottom-0 flex flex-row-reverse" style={{}}>
-          <div
-            className="absolute"
-            style={{
-              top: px(-4),
-            }}
-          >
+          <div className="absolute top-1/2">
             <Icon type={TypesIcon.DROPDOWN} width={px(12)} height={px(7)} viewBox="0 0 12 7" />
           </div>
           <select
             value={value}
             onChange={e => onChange(e, title)}
             style={{
-              lineHeight: px(26),
-              paddingRight: px(20),
-              fontSize: px(20),
-              height: px(26),
+              lineHeight: `${px(26)}`,
+              fontSize: `${px(20)}`,
+              height: `${px(50)}`,
+              paddingRight: px(28),
+              paddingTop: px(26),
               opacity: (value === 'Выбор из списка' || value === '') && 0.5,
               background: 'transparent',
               zIndex: 3,
             }}
-            className="... min-w-full appearance-none truncate font-normal outline-none focus:outline-none"
+            className={` ... min-w-full appearance-none overflow-hidden text-ellipsis font-normal  outline-none focus:outline-none `}
             onFocus={onFocus}
             onBlur={onBlur}
             disabled={!!(navigate || disabled)}
@@ -172,7 +169,7 @@ export const StyledInput = ({
               Выбор из списка
             </option>
             {options?.map(e => (
-              <option className="text-[black] " value={e} key={e}>
+              <option className=" text-[black]" value={e} key={e}>
                 {e}
               </option>
             ))}

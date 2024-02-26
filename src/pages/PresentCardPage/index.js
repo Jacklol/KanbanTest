@@ -25,6 +25,7 @@ import {
   toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { CardInformation } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';

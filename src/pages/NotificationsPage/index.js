@@ -232,7 +232,7 @@ export const NotificationsPage = () => {
                                 paddingLeft: px(15),
                                 gap: px(10),
                               }}
-                              className="flex"
+                              className="flex "
                             >
                               <div
                                 style={{
@@ -240,7 +240,7 @@ export const NotificationsPage = () => {
                                   paddingTop: px(5),
                                   paddingBottom: px(14),
                                 }}
-                                className="flex flex-col justify-between"
+                                className="flex flex-col justify-between "
                               >
                                 <div>
                                   <p
