@@ -219,7 +219,7 @@ export const NotificationsPage = () => {
                     .length > 0 ? (
                     <>
                       <DateContainer itemDate={itemDate} />
-                      <div className="relative flex flex-col gap-[10px]">
+                      <div className="relative flex flex-col gap-[10px] ">
                         {data
                           ?.filter(item =>
                             item?.content.toLowerCase().includes(searchReq.toLowerCase()),
@@ -232,7 +232,7 @@ export const NotificationsPage = () => {
                                 paddingRight: px(15),
                                 paddingLeft: px(15),
                               }}
-                              className="flex"
+                              className="flex "
                             >
                               <div
                                 style={{
@@ -240,9 +240,9 @@ export const NotificationsPage = () => {
                                   paddingTop: px(5),
                                   paddingBottom: px(14),
                                 }}
-                                className="flex flex-col justify-between"
+                                className="flex flex-col justify-between "
                               >
-                                <div>
+                                <div >
                                   <p
                                     style={{
                                       fontSize: px(15),
@@ -283,10 +283,12 @@ export const NotificationsPage = () => {
                               <div
                                 style={{
                                   paddingLeft: px(10),
+                                  width:px(200),
+
                                 }}
-                                className="flex  flex-1 flex-col rounded-[10px] bg-[#F7F9FC]"
+                                className="flex  flex-1 flex-col rounded-[10px] h-auto bg-[#F7F9FC]"
                               >
-                                <p>
+                                <p className='break-words' >
                                   {item?.content}&nbsp;
                                   <span
                                     aria-hidden
