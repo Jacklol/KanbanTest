@@ -6,7 +6,7 @@ import { getEvent, locationEvent } from '../actions/event';
 import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
 import { cardsSelector } from '../selectors/event';
-import Card from './card';
+import { Card } from './card';
 
 export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
@@ -18,7 +18,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
-
+  console.log(cards);
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
@@ -29,6 +29,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const formattedEventsCards = useMemo(
     () =>
       cards
+        ?.filter(card => !card.deletedAt)
         ?.map((eventCard, index) => {
           if (index === 2) return [eventCard, advertCards[0]];
           if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
