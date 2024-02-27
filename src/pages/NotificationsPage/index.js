@@ -289,10 +289,10 @@ export const NotificationsPage = () => {
                                 className="flex  flex-1 flex-col rounded-[10px] h-auto bg-[#F7F9FC]"
                               >
                                 <p className='break-words' >
-                                  {item?.content}&nbsp;
+                                  {item?.body?.message} {item?.body?.name}. Для подтверждения нажмите:&nbsp;
                                   <span
                                     aria-hidden
-                                    className="cursor-pointer"
+                                    className="cursor-pointer text-[#0A84FE] underline"
                                     onClick={() => {
                                       handleClick(item?.additionalLink);
                                     }}
