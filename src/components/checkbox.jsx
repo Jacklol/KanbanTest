@@ -1,69 +1,69 @@
 import React, { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+
+import { px } from '../new-architecture/utils';
 
 export const Checkbox = ({
   className,
   label,
   link,
-  subLabel,
   checked,
   onChange,
   isChecked,
   onClick,
   selectCard,
-  checkboxRegistrationPage,
   value,
   margin,
+  labelDisabled,
   ...props
 }) => {
   const { pathname } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return (
-    <label className={`checkbox-label ${className || ''}`}>
-      <input
-        {...props}
-        type="checkbox"
-        className="checkbox-input"
-        value={value}
-        checked={checked}
-        onChange={onChange}
-      />
-      <span
-        className={`${
-          selectCard ? 'checkbox-select-card' : `checkbox-custom  ${!margin && 'checkbox-margin'}`
-        }`}
-      ></span>
-      {(label || checkboxRegistrationPage) && (
+    <div className="flex items-center justify-start">
+      <label className={`checkbox-label relative ${className || ''}`}>
+        <input
+          {...props}
+          type="checkbox"
+          className="checkbox-input"
+          value={value}
+          checked={checked}
+          onChange={onChange}
+        />
+        <span
+          className={`${
+            selectCard ? 'checkbox-select-card' : `checkbox-custom  ${!margin && 'checkbox-margin'}`
+          }`}
+        />
+        {labelDisabled && label && (
+          <div>
+            {label && (
+              <span
+                aria-hidden
+                className={`checkbox-label-${isChecked ? 'checked' : 'text'}`}
+                dangerouslySetInnerHTML={{ __html: label }}
+              />
+            )}
+          </div>
+        )}
+      </label>
+      {label && !labelDisabled && (
         <div>
-          {(label || checkboxRegistrationPage) && (
+          {label && (
             <span
-              className={`checkbox-label-${
-                checkboxRegistrationPage ? 'checked' : isChecked ? 'checked' : 'text'
-              }`}
-              dangerouslySetInnerHTML={{ __html: label }}
-            />
-          )}
-          {link && (
-            <Link
-              to={checkboxRegistrationPage ? '/rules-conditions' : '/privacy'}
-              className={`checkbox-label-${
-                checkboxRegistrationPage ? 'checked' : isChecked ? 'underline' : 'link'
-              }`}
-            >
-              {link}
-            </Link>
-          )}
-          {subLabel && (
-            <span
+              aria-hidden
+              onClick={onClick}
               className={`checkbox-label-${isChecked ? 'checked' : 'text'}`}
-              dangerouslySetInnerHTML={{ __html: subLabel }}
+              dangerouslySetInnerHTML={{ __html: label }}
             />
           )}
         </div>
       )}
-    </label>
+    </div>
   );
 };
 

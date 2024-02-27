@@ -43,11 +43,11 @@ export const NotificationTypeInviteRequest = ({
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>
       <p>ЗАПРОС КАРТЫ:</p>
       <div className="flex w-full flex-col items-start justify-start">
-        <p className="break-words">{notificationMessage?.eventName}</p>
-        <p className="break-words">{notificationMessage?.cardName}</p>
-        <p className="break-words">{notificationMessage?.cardType}</p>
-        <p className="break-words">{notificationMessage?.cardStatus}</p>
-        <p className="break-words">{notificationMessage?.cardActiveDate}</p>
+        <p className="w-full break-words">{notificationMessage?.eventName}</p>
+        <p className="w-full break-words">{notificationMessage?.cardName}</p>
+        <p className="w-full break-words">{notificationMessage?.cardType}</p>
+        <p className="w-full break-words">{notificationMessage?.cardStatus}</p>
+        <p className="w-full break-words">{notificationMessage?.cardActiveDate}</p>
       </div>
       <div className="flex w-full flex-col items-start justify-start">
         <h4 className="font-[400]">От кого запрос:</h4>
@@ -66,11 +66,11 @@ export const NotificationTypeInviteRequest = ({
       </div>
       <div className="flex w-full flex-col items-start justify-start">
         <h4 className="font-[400]">Основание:</h4>
-        <p className="break-words">{notificationMessage.holderPlastic}</p>
+        <p className="w-full break-words">{notificationMessage.holderPlastic}</p>
       </div>
       {item?.additionalLink && (
         <div className="flex w-full flex-col">
-          <p className="break-words" style={{ paddingBottom: px(10) }}>
+          <p className="w-full break-words" style={{ paddingBottom: px(10) }}>
             Фото
           </p>
           <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(10) }}>

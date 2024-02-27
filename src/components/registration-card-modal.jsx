@@ -25,7 +25,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     const fetchData = async () => {
       try {
         const result = await dispatch(getRegistrationCard({ profileId, eventId }));
-        setRegistrationCardData(result?.payload?.data);
+        if (result?.payload?.data) {
+          setRegistrationCardData(result?.payload?.data);
+        }
       } catch (error) {
         console.error('Error fetching registration card data:', error);
       }
@@ -52,22 +54,24 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
       sportAchievementsClub: registrationCardData?.sportAchivments?.club || '',
       sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',
       clubCards: registrationCardData?.ClubCardHolder || [],
+      images: registrationCardData?.departure?.images || [],
     }),
     [registrationCardData],
   );
+  console.log(registrationCardInformation?.images);
   console.log('registrationCardData', registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+  console.log();
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
-      <div className="cursor-pointer">
+      <div className="cursor-pointer" style={{ height: px(290) }}>
         <Slider
-          images={[
-            { type: 'image', src: sliderImage1 },
-            { type: 'image', src: sliderImage2 },
-            { type: 'image', src: sliderImage3 },
-            { type: 'image', src: sliderImage4 },
-          ]}
-          isOpen={isOpen}
+          images={
+            registrationCardInformation?.images?.map(item => ({
+              type: 'image',
+              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+            })) || []
+          }
         />
       </div>
       <div className="container">
@@ -150,68 +154,69 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
               <div className="flex w-full flex-col " style={{ gap: px(24) }}>
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Рекомендации</h4>
-                  <div className="flex flex-col items-start justify-start">
-                    {registrationCardInformation?.recommends ? (
-                      registrationCardInformation?.recommends?.map(recommendedId => (
+                  {registrationCardInformation?.recommends.length > 0 ? (
+                    <div className="flex flex-col items-start justify-start">
+                      {registrationCardInformation?.recommends?.map(recommendedId => (
                         <p key={recommendedId} style={{ fontSize: px(15), lineHeight: px(20) }}>
                           {recommendedId}
                         </p>
-                      ))
-                    ) : (
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        Рекомендации не найдены
-                      </p>
-                    )}
-                  </div>
+                      ))}
+                    </div>
+                  ) : (
+                    ''
+                  )}
                 </div>
-                {registrationCardInformation?.sportAchievementsTeam && (
-                  <div className="flex flex-col">
-                    <h4 className="font-[400]">Спортивная команда</h4>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Спортивная команда</h4>
+                  {registrationCardInformation?.sportAchievementsTeam && (
                     <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                       {registrationCardInformation?.sportAchievementsTeam}
                     </p>
-                  </div>
-                )}
-                {registrationCardInformation?.sportAchievementsClub && (
-                  <div className="flex flex-col">
-                    <h4 className="font-[400]">Спортивный клуб</h4>
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Спортивный клуб</h4>
+                  {registrationCardInformation?.sportAchievementsClub && (
                     <p style={{ fontSize: px(15), lineHeight: px(20) }}>
                       {registrationCardInformation?.sportAchievementsClub}
                     </p>
-                  </div>
-                )}
+                  )}
+                </div>
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Книжка спортсмена</h4>
-                  <a
-                    href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
-                    className="... truncate text-[#0A84FE]"
-                    target="_blank"
-                    style={{ fontSize: px(15), lineHeight: px(20) }}
-                    rel="noreferrer"
-                  >
-                    {registrationCardInformation?.sportAchievementsAthletesBook.replaceAll(
-                      '/uploads/',
-                      '',
-                    )}
-                  </a>
+                  {registrationCardInformation?.sportAchievementsAthletesBook ? (
+                    <a
+                      href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                      className="... truncate text-[#0A84FE]"
+                      target="_blank"
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      rel="noreferrer"
+                    >
+                      Просмотреть изображение
+                    </a>
+                  ) : (
+                    ''
+                  )}
                 </div>
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Клубные карты</h4>
-                  {registrationCardInformation?.clubCards?.map(item => (
-                    <div
-                      aria-hidden
-                      key={item?.id}
-                      className="flex items-center justify-start"
-                      style={{ gap: px(40) }}
-                      onClick={() => {
-                        setShowCardTypeView(true);
-                        setActiveClubCard(item);
-                      }}
-                    >
-                      <p className="text-[#0A84FE]">{item?.id}</p>
-                      <p className="text-[#0A84FE]">{item?.card?.name}</p>
-                    </div>
-                  ))}
+                  {registrationCardInformation?.clubCards?.length > 0
+                    ? registrationCardInformation?.clubCards?.map(item => (
+                        <div
+                          aria-hidden
+                          key={item?.id}
+                          className="flex items-center justify-start"
+                          style={{ gap: px(40) }}
+                          onClick={() => {
+                            setShowCardTypeView(true);
+                            setActiveClubCard(item);
+                          }}
+                        >
+                          <p className="text-[#0A84FE]">{item?.id}</p>
+                          <p className="text-[#0A84FE]">{item?.card?.name}</p>
+                        </div>
+                      ))
+                    : ''}
                 </div>
               </div>
             </div>

@@ -3,8 +3,8 @@ import { SwiperSlide } from 'swiper/react';
 
 import { addLeadingZeros, formattedExpirationDate, standartDate } from '../constants/Function';
 import { px } from '../constants/Px';
+import { BackButton } from '../new-architecture/shared';
 import { FooterSlider } from './footer-slider';
-import { HeaderColorBack } from './header-colorback';
 import { LoyalCard } from './loyal-card';
 import { LoyaltyCard } from './loyalty-card';
 
@@ -37,11 +37,11 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
     [data],
   );
   return (
-    <div className="fixed top-0 z-[21] h-full w-full max-w-[768px] bg-white">
+    <div className="fixed top-0 z-[1001] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">
-            <HeaderColorBack onClick={() => setShowProfileClubCardsView(false)} />
+            <BackButton onClick={() => setShowProfileClubCardsView(false)} />
             <div
               className="container"
               style={{ paddingTop: px(10), paddingLeft: px(0), paddingRight: px(0) }}

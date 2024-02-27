@@ -70,115 +70,117 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
     console.log(receivedProfileId);
   }, [receivedProfileId]);
   return (
-    <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
-      <div
-        style={{
-          padding: `${px(0)} ${px(15)} ${px(49)} ${px(15)}`,
-        }}
-      >
+    <>
+      <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
         <div
           style={{
-            paddingTop: px(19),
-            paddingBottom: px(18),
+            padding: `${px(0)} ${px(15)} ${px(49)} ${px(15)}`,
           }}
-          className="flex items-center justify-center"
         >
-          <Icon
-            type={TypesIcon.BLACKSEARCH}
-            viewBox="0 0 22.357 22.357"
-            width={px(22.357)}
-            height={px(22.357)}
-            fill="#0a84fe"
-          />
+          <div
+            style={{
+              paddingTop: px(19),
+              paddingBottom: px(18),
+            }}
+            className="flex items-center justify-center"
+          >
+            <Icon
+              type={TypesIcon.BLACKSEARCH}
+              viewBox="0 0 22.357 22.357"
+              width={px(22.357)}
+              height={px(22.357)}
+              fill="#0a84fe"
+            />
+            <p
+              style={{
+                fontSize: px(32),
+                lineHeight: px(43),
+                paddingLeft: px(10),
+              }}
+              className="font-light"
+            >
+              Поиск
+            </p>
+          </div>
+          <div
+            style={{
+              gap: px(10),
+            }}
+            className="flex flex-col"
+          >
+            <StyledInput
+              placeholder={profileId ? 'Номер карты' : 'Номер телефона'}
+              onChange={e => {
+                if (profileId) {
+                  setSearchNumberCardValue(e.target.value);
+                } else {
+                  setSearchPhoneNumberValue(e.target.value);
+                  setSearchProfileIdValue('');
+                }
+              }}
+              value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
+            />
+
+            <StyledInput
+              disabled={profileId}
+              textOpacity={profileId ? '#000000' : '#ffffff'}
+              placeholder={profileId || 'ID кабинета'}
+              onChange={e => {
+                if (!profileId) {
+                  setSearchPhoneNumberValue('');
+                  setSearchProfileIdValue(e.target.value);
+                }
+              }}
+              value={profileId || searchProfileIdValue}
+            />
+          </div>
           <p
             style={{
-              fontSize: px(32),
-              lineHeight: px(43),
-              paddingLeft: px(10),
+              fontSize: px(15),
+              lineHeight: px(20),
+              paddingTop: px(10),
             }}
-            className="font-light"
+            className="font-normal "
           >
-            Поиск
+            Поиск Клубной карты по номеру карты {!profileId && 'или ID кабинета владельца'}
           </p>
-        </div>
-        <div
-          style={{
-            gap: px(10),
-          }}
-          className="flex flex-col"
-        >
-          <StyledInput
-            placeholder={profileId ? 'Номер карты' : 'Номер телефона'}
-            onChange={e => {
-              if (profileId) {
-                setSearchNumberCardValue(e.target.value);
-              } else {
-                setSearchPhoneNumberValue(e.target.value);
-                setSearchProfileIdValue('');
-              }
-            }}
-            value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
-          />
 
-          <StyledInput
-            disabled={profileId}
-            textOpacity={profileId ? '#000000' : '#ffffff'}
-            placeholder={profileId || 'ID кабинета'}
-            onChange={e => {
-              if (!profileId) {
-                setSearchPhoneNumberValue('');
-                setSearchProfileIdValue(e.target.value);
-              }
-            }}
-            value={profileId || searchProfileIdValue}
-          />
+          {buttonTitle && (
+            <Button
+              className="w-full border-[1px] border-solid border-[#dddddd]"
+              marginTop={43}
+              height={60}
+              borderRadius={0}
+              onClick={profileId ? onClickButtonGetCardHolder : onClickButtonGetProfileCardHolders}
+            >
+              Найти
+            </Button>
+          )}
         </div>
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-            paddingTop: px(10),
-          }}
-          className="font-normal "
-        >
-          Поиск Клубной карты по номеру карты {!profileId && 'или ID кабинета владельца'}
-        </p>
-
-        {buttonTitle && (
-          <Button
-            className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={43}
-            height={60}
-            borderRadius={0}
-            onClick={profileId ? onClickButtonGetCardHolder : onClickButtonGetProfileCardHolders}
-          >
-            Найти
-          </Button>
+        {showAlert && (
+          <CustomAlert
+            onClickButtonSubmit={() => {
+              setShowAlert(false);
+            }}
+            title={`${
+              searchNumberCardValue === ''
+                ? 'Введите номер карты'
+                : searchPhoneNumberValue === '' && searchProfileIdValue === ''
+                  ? 'Введите Номер телефона или ID Кабинета'
+                  : 'Поиск не дал результатов'
+            }`}
+            single
+            buttonRightText="Ок"
+          />
         )}
-      </div>
-      {showAlert && (
-        <CustomAlert
-          onClickButtonSubmit={() => {
-            setShowAlert(false);
-          }}
-          title={`${
-            searchNumberCardValue === ''
-              ? 'Введите номер карты'
-              : searchPhoneNumberValue === '' && searchProfileIdValue === ''
-                ? 'Введите Номер телефона или ID Кабинета'
-                : 'Поиск не дал результатов'
-          }`}
-          single
-          buttonRightText="Ок"
-        />
-      )}
-      {showCardTypeView && (
-        <ClubCardViewModal
-          showCardTypeView={showCardTypeView}
-          setShowCardTypeView={setShowCardTypeView}
-          data={receivedСardHolder}
-        />
-      )}
+        {showCardTypeView && (
+          <ClubCardViewModal
+            showCardTypeView={showCardTypeView}
+            setShowCardTypeView={setShowCardTypeView}
+            data={receivedСardHolder}
+          />
+        )}
+      </Modal>
       {showProfileClubCardsView && (
         <ProfileClubCardsViewModal
           showProfileClubCardsView={showProfileClubCardsView}
@@ -186,7 +188,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
           data={receivedProfileId}
         />
       )}
-    </Modal>
+    </>
   );
 };
 

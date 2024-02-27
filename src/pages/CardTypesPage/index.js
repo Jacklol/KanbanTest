@@ -31,6 +31,7 @@ export const CardsTypesPage = () => {
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -40,8 +41,15 @@ export const CardsTypesPage = () => {
   };
 
   const onClickButtonDelete = async () => {
-    dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
-    dispatch(getCards({ eventId: activeId }));
+    setDisabledButtonDelete(true);
+    try {
+      await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+      await dispatch(getCards({ eventId: activeId }));
+    } catch (error) {
+      console.error('Error deleting card:', error);
+    } finally {
+      setDisabledButtonDelete(false);
+    }
   };
 
   useEffect(() => {
@@ -58,7 +66,9 @@ export const CardsTypesPage = () => {
     const fetchEvent = async () => {
       try {
         const eventData = await getEvent({ id: activeId });
-        setEvent(eventData.data);
+        if (eventData?.data) {
+          setEvent(eventData.data);
+        }
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -204,6 +214,7 @@ export const CardsTypesPage = () => {
                   marginBottom={20}
                   bgColor="#FA0303"
                   color="#ffffff"
+                  disabled={disabledButtonDelete}
                 >
                   Удалить карту
                 </Button>

@@ -35,7 +35,7 @@ export const NotificationTypeInvite = ({ item }) => {
   };
   return (
     <div className="flex w-full flex-col items-start justify-start">
-      <p className="break-words">
+      <p className="w-full break-words">
         {notificationMessage?.message}&nbsp;{notificationMessage?.profileName}
       </p>
       <div style={{ fontSize: px(20), lineHeight: px(26) }}>

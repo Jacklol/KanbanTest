@@ -58,7 +58,6 @@ import { PrivacyPage } from './PrivacyPage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { SchemaPage } from './SchemaPage';
 import { SectorPage } from './SectorPage';
 import { SelectionPage } from './SelectionPage';
@@ -511,7 +510,6 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
     <ProfileStack />
     <ObjectStack />

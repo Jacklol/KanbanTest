@@ -34,6 +34,7 @@ export const CardsTypesProfilePage = () => {
   const [showSortModal, setShowSortModal] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   useEffect(() => {
@@ -46,7 +47,9 @@ export const CardsTypesProfilePage = () => {
     const fetchData = async () => {
       try {
         const response = await getCardHolderCards();
-        setCards(response.data || []);
+        if (response?.data) {
+          setCards(response.data || []);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -56,11 +59,17 @@ export const CardsTypesProfilePage = () => {
   }, []);
   const onClickButtonDelete = async cardId => {
     try {
+      setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
       const response = await getCardHolderCards();
-      setCards(response.data || []);
+      if (response?.data.length > 0) {
+        setCards(response.data || []);
+        setDisabledButtonDelete(false);
+      }
     } catch (error) {
       console.error('Error deleting card:', error);
+    } finally {
+      setDisabledButtonDelete(false);
     }
   };
 
@@ -255,6 +264,7 @@ export const CardsTypesProfilePage = () => {
                     marginBottom={20}
                     bgColor="#FA0303"
                     color="#ffffff"
+                    disabled={disabledButtonDelete}
                   >
                     Удалить карту
                   </Button>

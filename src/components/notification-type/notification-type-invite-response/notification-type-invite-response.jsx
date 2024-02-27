@@ -26,6 +26,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
       cardActiveDate: item?.body?.cardActiveDate
         ? `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
         : '',
+      message: item?.body?.message || '',
     }),
     [item],
   );
@@ -33,12 +34,18 @@ export const NotificationTypeInviteResponse = ({ item }) => {
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>
       <p>ЗАПРОС КАРТЫ:</p>
       <div className="flex w-full flex-col items-start justify-start">
-        <p className="break-words">{notificationMessage?.eventName}</p>
-        <p className="break-words">{notificationMessage?.cardName}</p>
-        <p className="break-words">{notificationMessage?.cardType}</p>
-        <p className="break-words">{notificationMessage?.cardStatus}</p>
-        <p className="break-words">{notificationMessage?.cardActiveDate}</p>
+        <p className="w-full break-words">{notificationMessage?.eventName}</p>
+        <p className="w-full break-words">{notificationMessage?.cardName}</p>
+        <p className="w-full break-words">{notificationMessage?.cardType}</p>
+        <p className="w-full break-words">{notificationMessage?.cardStatus}</p>
+        <p className="w-full break-words">{notificationMessage?.cardActiveDate}</p>
       </div>
+      {notificationMessage?.message && (
+        <div className="flex w-full flex-col items-start justify-start">
+          <h4 className="font-[400]">Комментарий:</h4>
+          <p>{notificationMessage?.message}</p>
+        </div>
+      )}
       <div className="flex w-full flex-col items-start justify-start">
         <h4 className="font-[400]">Статус запроса:</h4>
         <p>Принят</p>

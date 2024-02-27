@@ -20,6 +20,7 @@ export const ClubCardViewModal = ({
 }) => {
   const navigate = useNavigate();
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -27,16 +28,19 @@ export const ClubCardViewModal = ({
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
   const onClickButtonDelete = async cardId => {
     try {
+      setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
       const response = await getCardHolderCards();
-      if (setCards) {
+      if (response?.data.length > 0) {
         setCards(response.data || []);
+        setDisabledButtonDelete(false);
       }
     } catch (error) {
       console.error('Error deleting card:', error);
+    } finally {
+      setDisabledButtonDelete(false);
     }
   };
   const [showInfo, setShowInfo] = useState(false);
@@ -256,6 +260,7 @@ export const ClubCardViewModal = ({
                     marginBottom={20}
                     bgColor="#FA0303"
                     color="#ffffff"
+                    disabled={disabledButtonDelete}
                   >
                     Удалить карту
                   </Button>

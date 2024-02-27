@@ -174,7 +174,7 @@ export const regexPhone =
 export const mobilePageLinks = [
   {
     id: 1,
-    name: 'Политика      конфиденциальности',
+    name: 'Политика конфиденциальности',
     iconName: 'SECURITY',
     width: 24.78,
     height: 29.05,
@@ -282,7 +282,6 @@ export const selectionsDate = {
     '31',
   ],
   year: [
-    '2023',
     '2024',
     '2025',
     '2026',

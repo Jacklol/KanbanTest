@@ -31,12 +31,13 @@ export const ClubCardsPage = () => {
   const [activeCardId, setActiveCardId] = useState();
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [event, setEvent] = useState([]);
-  console.log('1');
   useEffect(() => {
     const fetchEvent = async () => {
       try {
         const eventData = await getEvent({ id: activeId });
-        setEvent(eventData.data);
+        if (eventData?.data) {
+          setEvent(eventData.data);
+        }
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -65,8 +66,6 @@ export const ClubCardsPage = () => {
       })),
     [sortedCards],
   );
-  console.log('CARDS', cards);
-  console.log('Slier', slider);
 
   const onClickButtonSubmit = useCallback(() => {
     setShowAlert(false);
@@ -80,7 +79,7 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
-
+  console.log(slider);
   return (
     <div className="global-container ">
       <HeaderColorBack onClick={() => navigate(-1)} />
@@ -161,7 +160,10 @@ export const ClubCardsPage = () => {
               <LoyaltyCard
                 key={item?.id}
                 data={{
-                  location: `${item?.profile?.town}, ${item?.profile?.country}`,
+                  location:
+                    item?.profile?.town || ('' && item?.profile?.country) || ''
+                      ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
+                      : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
                   profileId: addLeadingZeros(item?.profileId?.toString()),
                   profileName: item?.profile?.name,
                   profileLogo: item?.profile?.avatar?.url,

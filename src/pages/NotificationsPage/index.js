@@ -27,6 +27,7 @@ import {
   offersSelector,
 } from '../../selectors/notification';
 import { TypesIcon } from '../../types/TypesIcon';
+import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 
 export const NotificationsPage = () => {
   const navigate = useNavigate();
@@ -301,6 +302,8 @@ export const NotificationsPage = () => {
                                   <NotificationTypeInvite item={item} />
                                 ) : item?.notificationType === 'INVITE_RESPONSE' ? (
                                   <NotificationTypeInviteResponse item={item} />
+                                ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
+                                  <NotificationTypeInviteResponseDirect item={item} />
                                 ) : (
                                   ''
                                 )}
