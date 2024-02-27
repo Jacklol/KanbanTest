@@ -463,7 +463,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 lineHeight: px(
                   sector?.number?.length === 3 ? 26 : sector?.number?.length > 3 ? 20 : 43,
                 ),
-                paddingTop: px(sector?.number?.length === 3 ? 10 : 0),
+                paddingTop: px(sector?.number?.length >= 3 ? 10 : 0),
               }}
               className={`${active ? 'text-[#000000]' : 'text-[#FFFFFF]'} font-normal opacity-50`}
             >
