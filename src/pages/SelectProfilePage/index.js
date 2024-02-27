@@ -23,7 +23,6 @@ export const SelectProfile = () => {
   const competitions = useSelector(competitionsSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  console.log('competitions', competitions);
   const [showFilter, setShowFilter] = useState(false);
   const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -96,8 +95,6 @@ export const SelectProfile = () => {
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
-
-  console.log(activeType);
 
   return (
     <div className="global-container ">

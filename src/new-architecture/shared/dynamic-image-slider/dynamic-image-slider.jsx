@@ -26,6 +26,7 @@ export const DynamicImageSlider = ({
   onSwipe,
   withText,
   clearText,
+  schemas,
 }) => {
   const [slider, setSlider] = useState();
   const [showLoaderModal, setShowLoaderModal] = useState(false);
@@ -80,7 +81,7 @@ export const DynamicImageSlider = ({
       >
         {items?.length ? (
           items?.map(item => {
-            const crop = item?.crop ?? defaultCrop;
+            const crop = item?.crop ?? (schemas ? { width: 141, height: 215 } : defaultCrop);
 
             return (
               // eslint-disable-next-line react/no-array-index-key
@@ -175,7 +176,7 @@ export const DynamicImageSlider = ({
                               }
 
                               if (onAdd) {
-                                item.onAdd();
+                                onAdd();
                                 return;
                               }
 
@@ -286,11 +287,13 @@ export const DynamicImageSlider = ({
             src: item?.src,
             first: item?.first,
           },
-          crop: item?.crop ??
-            defaultCrop ?? {
-              width: 320,
-              height: 290,
-            },
+          crop:
+            item?.crop ?? schemas
+              ? { width: 141, height: 215 }
+              : defaultCrop ?? {
+                  width: 320,
+                  height: 290,
+                },
         }))}
       />
     </>
