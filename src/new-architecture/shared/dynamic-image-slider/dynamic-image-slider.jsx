@@ -23,6 +23,9 @@ export const DynamicImageSlider = ({
   crop: defaultCrop,
   onAdd,
   onEdit,
+  onSwipe,
+  withText,
+  clearText,
 }) => {
   const [slider, setSlider] = useState();
   const [showLoaderModal, setShowLoaderModal] = useState(false);
@@ -63,6 +66,9 @@ export const DynamicImageSlider = ({
     <>
       <Swiper
         onSwiper={setSlider}
+        onRealIndexChange={element => {
+          if (onSwipe) onSwipe(element.activeIndex);
+        }}
         spaceBetween={0}
         modules={[Navigation, Pagination]}
         pagination={{ clickable: true }}
@@ -108,44 +114,38 @@ export const DynamicImageSlider = ({
                         }}
                       />
                     )}
-                    <div className="relative flex" style={{ gap: px(10) }}>
-                      {item?.src && (
-                        <CircleButton
-                          onClick={() => {
-                            if (item?.onEdit) {
-                              item.onEdit();
-                              return;
-                            }
-                            if (onEdit) {
-                              onEdit();
-                              return;
-                            }
-                            imageLoaderController?.setCurrentKey(item?.key);
-                            setShowLoaderModal(true);
-                          }}
-                          icon={{
-                            type: TypesIcon.PENSIL,
-                            viewBox: '0 0 18.51 23.873',
-                            width: px(18.51),
-                            height: px(23.873),
-                            fill: '#0A84FE',
-                          }}
-                        />
-                      )}
-                      {(!isStatic || !item?.src) && (
-                        <CircleButton
-                          onClick={() => {
-                            if (item?.onAdd) {
-                              item.onAdd();
-                              return;
-                            }
-
-                            if (onAdd) {
-                              item.onAdd();
-                              return;
-                            }
-
-                            if (isStatic) {
+                    {withText ? (
+                      <div className="relative flex" style={{ gap: px(10) }}>
+                        {item?.src && (
+                          <>
+                            <CircleButton
+                              onClick={clearText}
+                              icon={{
+                                type: TypesIcon.ROUNDEDRETURN,
+                                viewBox: '0 0 28.451 26.164',
+                                width: px(28.451),
+                                height: px(26.164),
+                                fill: '#0A84FE',
+                              }}
+                            />
+                            <CircleButton
+                              onClick={handleAddImage}
+                              icon={{
+                                type: TypesIcon.PENSIL,
+                                viewBox: '0 0 18.51 23.873',
+                                width: px(18.51),
+                                height: px(23.873),
+                                fill: '#0A84FE',
+                              }}
+                            />
+                          </>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="relative flex" style={{ gap: px(10) }}>
+                        {item?.src && (
+                          <CircleButton
+                            onClick={() => {
                               if (item?.onEdit) {
                                 item.onEdit();
                                 return;
@@ -156,20 +156,55 @@ export const DynamicImageSlider = ({
                               }
                               imageLoaderController?.setCurrentKey(item?.key);
                               setShowLoaderModal(true);
-                              return;
-                            }
-                            handleAddImage();
-                          }}
-                          icon={{
-                            type: TypesIcon.ADDPLUS,
-                            viewBox: '0 0 26.95 26.95',
-                            width: px(26.95),
-                            height: px(26.95),
-                            fill: '#0A84FE',
-                          }}
-                        />
-                      )}
-                    </div>
+                            }}
+                            icon={{
+                              type: TypesIcon.PENSIL,
+                              viewBox: '0 0 18.51 23.873',
+                              width: px(18.51),
+                              height: px(23.873),
+                              fill: '#0A84FE',
+                            }}
+                          />
+                        )}
+                        {(!isStatic || !item?.src) && (
+                          <CircleButton
+                            onClick={() => {
+                              if (item?.onAdd) {
+                                item.onAdd();
+                                return;
+                              }
+
+                              if (onAdd) {
+                                item.onAdd();
+                                return;
+                              }
+
+                              if (isStatic) {
+                                if (item?.onEdit) {
+                                  item.onEdit();
+                                  return;
+                                }
+                                if (onEdit) {
+                                  onEdit();
+                                  return;
+                                }
+                                imageLoaderController?.setCurrentKey(item?.key);
+                                setShowLoaderModal(true);
+                                return;
+                              }
+                              handleAddImage();
+                            }}
+                            icon={{
+                              type: TypesIcon.ADDPLUS,
+                              viewBox: '0 0 26.95 26.95',
+                              width: px(26.95),
+                              height: px(26.95),
+                              fill: '#0A84FE',
+                            }}
+                          />
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </SwiperSlide>
@@ -181,17 +216,42 @@ export const DynamicImageSlider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290) }}
             >
-              <div className="absolute flex">
-                <CircleButton
-                  onClick={handleAddImage}
-                  icon={{
-                    type: TypesIcon.ADDPLUS,
-                    viewBox: '0 0 26.95 26.95',
-                    width: px(26.95),
-                    height: px(26.95),
-                    fill: '#0A84FE',
-                  }}
-                />
+              <div className="absolute flex" style={{ gap: px(10) }}>
+                {withText ? (
+                  <>
+                    <CircleButton
+                      onClick={clearText}
+                      icon={{
+                        type: TypesIcon.ROUNDEDRETURN,
+                        viewBox: '0 0 28.451 26.164',
+                        width: px(28.451),
+                        height: px(26.164),
+                        fill: '#0A84FE',
+                      }}
+                    />
+                    <CircleButton
+                      onClick={handleAddImage}
+                      icon={{
+                        type: TypesIcon.PENSIL,
+                        viewBox: '0 0 18.51 23.873',
+                        width: px(18.51),
+                        height: px(23.873),
+                        fill: '#0A84FE',
+                      }}
+                    />
+                  </>
+                ) : (
+                  <CircleButton
+                    onClick={handleAddImage}
+                    icon={{
+                      type: TypesIcon.ADDPLUS,
+                      viewBox: '0 0 26.95 26.95',
+                      width: px(26.95),
+                      height: px(26.95),
+                      fill: '#0A84FE',
+                    }}
+                  />
+                )}
               </div>
             </div>
           </SwiperSlide>

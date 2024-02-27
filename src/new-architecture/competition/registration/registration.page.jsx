@@ -122,6 +122,10 @@ export const CompetitionRegistrationPage = () => {
                       Math.floor(
                         (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
                           86_400_000,
+                      ) > 0 &&
+                      Math.floor(
+                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                          86_400_000,
                       )) ||
                       '000'}
                   </span>
@@ -138,6 +142,7 @@ export const CompetitionRegistrationPage = () => {
                     }}
                   >
                     {(competitions &&
+                      new Date(competitions[activeIndex]?.periodStart) > Date.now() &&
                       Math.floor(
                         (new Date(competitions[activeIndex]?.periodStart) -
                           Date.now() -
@@ -162,7 +167,8 @@ export const CompetitionRegistrationPage = () => {
                       textAlign: 'center',
                     }}
                   >
-                    {minutes || '00'}
+                    {(new Date(competitions[activeIndex]?.periodStart) > Date.now() && minutes) ||
+                      '00'}
                   </span>
                 </div>
               </SwiperSlide>
