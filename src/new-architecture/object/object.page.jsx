@@ -173,7 +173,7 @@ export const ObjectPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {event?.name || ''}
             </p>
@@ -290,14 +290,17 @@ export const ObjectPage = () => {
                     )}
                     {event?.description && (
                       <p
+                        className="break-words"
                         style={{
                           marginBottom: px(27),
                           fontSize: px(20),
                           lineHeight: px(26),
+                          whiteSpace: 'pre-wrap',
                         }}
-                      >
-                        {event?.description}
-                      </p>
+                        dangerouslySetInnerHTML={{
+                          __html: event?.description?.replace('\n', '&#10;'),
+                        }}
+                      />
                     )}
                   </div>
                 ),
@@ -470,9 +473,13 @@ export const ObjectPage = () => {
                       Условия и правила:
                     </p>
                     <div style={{ paddingRight: px(2) }}>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {event?.EventContact.termsAndRules || ''}
-                      </p>
+                      <p
+                        className="break-words"
+                        style={{ fontSize: px(15), lineHeight: px(20), whiteSpace: 'pre-wrap' }}
+                        dangerouslySetInnerHTML={{
+                          __html: event?.EventContact.termsAndRules?.replace('\n', '&#10;') || '',
+                        }}
+                      />
                     </div>
                   </div>
                 ),
