@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-null */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -65,7 +66,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
 
   return (
     <div className="map-container">
-      <div className="return-button-fixed" onClick={handleClose}>
+      <div aria-hidden className="return-button-fixed" onClick={handleClose}>
         <ReturnButton />
       </div>
       <div
@@ -82,7 +83,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           <Map
             {...props}
             defaultState={{
-              center: [cards && cards[0]?.coordinates[0], cards && cards[0]?.coordinates[1]],
+              center: [
+                cards && cards[0]?.EventContact?.coordinates[0],
+                cards && cards[0]?.EventContact?.coordinates[1],
+              ],
               zoom: 5,
             }}
             modules={['geoObject.addon.hint']}
@@ -91,9 +95,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               setSelectedCard(null);
             }}
           >
-            {cards?.map(({ name, coordinates, id }) => (
+            {cards?.map(({ name, EventContact, id }) => (
               <Placemark
-                geometry={[coordinates[0], coordinates[1]]}
+                key={name + id}
+                geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
                 options={{
                   iconColor: 'red',
                 }}
