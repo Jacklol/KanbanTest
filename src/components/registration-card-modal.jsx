@@ -8,6 +8,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../actions/profile';
+import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px/index';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
@@ -65,14 +66,18 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       <div className="cursor-pointer" style={{ height: px(290) }}>
-        <Slider
-          images={
-            registrationCardInformation?.images?.map(item => ({
-              type: 'image',
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
-            })) || []
-          }
-        />
+        {registrationCardInformation?.images.length === [] ? (
+          <img src={bannerPlaceholder} alt="slider-image" />
+        ) : (
+          <Slider
+            images={
+              registrationCardInformation?.images?.map(item => ({
+                type: 'image',
+                src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+              })) || []
+            }
+          />
+        )}
       </div>
       <div className="container">
         <div

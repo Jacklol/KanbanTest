@@ -43,7 +43,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
       {notificationMessage?.message && (
         <div className="flex w-full flex-col items-start justify-start">
           <h4 className="font-[400]">Комментарий:</h4>
-          <p>{notificationMessage?.message}</p>
+          <p className="w-full break-words">{notificationMessage?.message}</p>
         </div>
       )}
       <div className="flex w-full flex-col items-start justify-start">

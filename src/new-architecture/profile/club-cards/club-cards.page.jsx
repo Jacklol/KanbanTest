@@ -234,15 +234,23 @@ export const ClubCardsPage = () => {
                       text: [
                         {
                           label: 'Email:',
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
                         },
                         {
-                          value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mainPhone,
                         },
                         {
-                          value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
+                          value:
+                            sortedCards?.[activeIndex]?.card?.event?.EventContact?.secondaryPhone,
                         },
                       ],
+                      disabled:
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.email === '' &&
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.mainPhone === '' &&
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.secondaryPhone === '',
                     },
                   ]}
                   dropDown
