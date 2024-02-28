@@ -35,6 +35,7 @@ export const DatePicker = ({
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
 
+
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);

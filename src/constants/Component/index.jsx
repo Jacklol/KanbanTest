@@ -738,23 +738,27 @@ export const getData = data => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-
+  const days = getDaysInMonth(data?.year, selectionsDate?.month?.indexOf(data?.month) + 1);
+ 
   if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
-      day: selectionsDate?.day?.filter(item => +item >= currentDay),
+      day: selectionsDate?.day?.slice(0, days)?.filter(item => +item >= currentDay),
       year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
   }
   if (data?.year === `${currentYear}`) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
-      day: selectionsDate?.day,
+      day: selectionsDate?.day?.slice(0, days),
       year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
   }
-
-  return selectionsDate;
+  return {
+    month: selectionsDate?.month,
+    day: selectionsDate?.day?.slice(0, days),
+    year: selectionsDate?.year?.filter(item => +item >= currentYear),
+  };
 };
 
 export const footerCardsSliderIcons = [

@@ -42,6 +42,12 @@ export const ServiceFields = ({ error }) => {
       setSectorFields({ number: services?.find?.(i => i?.startsWith('lure'))?.[4] || '0' });
   }, [JSON.stringify(sectorFields)]);
 
+  const changeHandler = e => {
+    e === undefined
+      ? setSectorFields({ services: e })
+      : setSectorFields({ services: [e] });
+  };
+
   return (
     <Division type={type} open>
       <CheckboxFieldGroup
@@ -70,7 +76,7 @@ export const ServiceFields = ({ error }) => {
           { label: 'Прикормка № 7', value: 'lure7' },
         ]}
         value={services?.[0]}
-        onChange={services => setSectorFields({ services: [services] })}
+        onChange={services => changeHandler(services)}
       />
       <div className="w-full" style={{ paddingTop: px(20) }}>
         <StyledInput
@@ -172,6 +178,7 @@ export const ServiceFields = ({ error }) => {
             paddingLeft: 18,
             paddingRight: 18,
             bottom: 20,
+            textareaHeight: 180,
           }}
           value={objectDescription}
           setValue={(_, objectDescription) =>
