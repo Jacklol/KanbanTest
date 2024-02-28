@@ -61,6 +61,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
             item.type === 'ad' ? (
               <div aria-hidden key={item?.id || key} onClick={e => setSelectedCard(item)}>
                 <Card
+                  item={item}
                   blocked={item.status}
                   image={item?.image}
                   addressTitle={item?.district}
@@ -83,6 +84,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 }}
               >
                 <Card
+                  item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
@@ -124,6 +126,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 }}
               >
                 <Card
+                  item={item}
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.EventContact?.region}
@@ -146,6 +149,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 key={item?.id || key}
               >
                 <Card
+                  item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
@@ -153,7 +157,13 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                     item?.EventContact?.region || item?.EventContact?.district || item?.region
                   }
                   address={item?.EventContacts?.town || item?.address}
-                  image={item?.image}
+                  image={
+                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
                   style={{
                     marginBottom: px(8),
                   }}

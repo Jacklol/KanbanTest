@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react';
+/* eslint-disable no-shadow */
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { blockEvent } from '../../actions/event';
 import { CustomAlert, DatePicker, Main } from '../../components';
-import Checkbox from '../../components/checkbox';
-import StyledInput from '../../components/styled-input';
-import Switch from '../../components/switch';
+import { Checkbox } from '../../components/checkbox';
+import { StyledInput } from '../../components/styled-input';
+import { Switch } from '../../components/switch';
 import {
   blockTheAccountPageTimeData,
   getDaysInMonth,
@@ -11,8 +15,7 @@ import {
   timeDate,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { useDispatch } from 'react-redux';
-import { blockEvent } from '../../actions/event';
+import { authActiveIdSelector } from '../../selectors/auth';
 
 export const BlockTheAccountPage = () => {
   const dispatch = useDispatch();
@@ -23,12 +26,12 @@ export const BlockTheAccountPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-
+  const activeId = useSelector(authActiveIdSelector);
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [toggle, setToggle] = useState(false);
-  const [id, setId] = useState(null);
+  const [id, setId] = useState();
   const [time, setTime] = useState({
     hour: `${hour}:00` || '1',
   });
@@ -60,16 +63,18 @@ export const BlockTheAccountPage = () => {
     setToggle(false);
   };
 
+  console.log(activeId);
+
   const onClickButtonSubmit = () => {
     dispatch(
       blockEvent({
-        eventId: 1,
-        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month)}-${
-          startDate?.day
-        }T${time?.hour}:00`,
-        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month)}-${
-          endDate?.day
-        }T${endTime?.hour}:00`,
+        eventId: activeId,
+        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month) > 9 ? selectionsDate?.month?.indexOf(startDate?.month) + 1 : '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)}-${
+          startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day.length}`
+        }T${time?.hour}:00.000Z`,
+        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month) > 9 ? selectionsDate?.month?.indexOf(endDate?.month) + 1 : '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)}-${
+          endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day.length}`
+        }T${endTime?.hour}:00.000Z`,
         blockMessage: value,
       }),
     );
@@ -147,10 +152,10 @@ export const BlockTheAccountPage = () => {
           maxLength={60}
           textOpacity={50}
           placeholderOpacity={50}
-          title={'Ваша надпись на входе'}
+          title="Ваша надпись на входе"
           value={value}
           onChange={e => changeHandler(e)}
-          placeholder={'Введите текст (не > 60 зн.)'}
+          placeholder="Введите текст (не > 60 зн.)"
         />
       </div>
 
@@ -227,6 +232,7 @@ export const BlockTheAccountPage = () => {
                       {el?.subTitle}
                     </p>
                     <p
+                      aria-hidden
                       style={{
                         fontSize: px(20),
                         lineHeight: px(26),
@@ -269,9 +275,9 @@ export const BlockTheAccountPage = () => {
         <CustomAlert
           onClickButtonSubmit={onClickButtonSubmit}
           onClickButtonClose={onClickButtonClose}
-          title={'Временно заблокировать кабинет??'}
-          buttonLeftText={'Отмена'}
-          buttonRightText={'Да'}
+          title="Временно заблокировать кабинет??"
+          buttonLeftText="Отмена"
+          buttonRightText="Да"
         />
       )}
     </Main>
