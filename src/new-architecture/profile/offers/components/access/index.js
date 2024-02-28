@@ -1,1 +1,1 @@
-export { Access } from './access';
+export { AccessModal } from './access-modal';

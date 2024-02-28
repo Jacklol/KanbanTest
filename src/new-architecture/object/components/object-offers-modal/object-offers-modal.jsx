@@ -16,14 +16,7 @@ import {
   SortModal,
 } from './components';
 
-export const ObjectOffersModal = ({
-  activeTarifIndex,
-  setShowSearch,
-  show,
-  onClose,
-  title,
-  eventType,
-}) => {
+export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
   const [eyeOpen, setEyeOpen] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
@@ -45,24 +38,57 @@ export const ObjectOffersModal = ({
     () => sectors?.sort(sortOption?.cb),
     [sortOption, selectedLocation],
   );
-  const icon = useMemo(() => {
-    if (currentSector?.objects?.includes('house')) {
-      return 'house';
+  const currentIcon = useMemo(() => {
+    switch (true) {
+      case currentSector?.objects?.includes('house'): {
+        return { value: 'house', label: 'Домик' };
+      }
+      case currentSector?.place?.freeZone === 'true': {
+        return { value: 'free', label: 'FREE ZONE' };
+      }
+      case currentSector?.objects?.includes('tent'): {
+        return { value: 'tent', label: 'Навес, шатер, зонт,...' };
+      }
+      case currentSector?.objects?.includes('alcove'): {
+        return { value: 'alcove', label: 'Беседка' };
+      }
+      case currentSector?.objects?.includes('bath'): {
+        return { value: 'bath', label: 'Баня' };
+      }
+      default: {
+        return { value: 'shore', label: 'Беседка' };
+      }
     }
-    if (currentSector?.place?.freeZone === 'true') {
-      return 'free';
-    }
-    if (currentSector?.objects?.includes('tent')) {
-      return 'tent';
-    }
-    if (currentSector?.objects?.includes('alcove')) {
-      return 'alcove';
-    }
-    if (currentSector?.objects?.includes('bath')) {
-      return 'bath';
-    }
-    return 'shore';
   }, [currentSector]);
+
+  const objectData = useMemo(
+    () => ({
+      name: object?.name,
+      address: `${object?.EventContact?.country || ''}${
+        object?.EventContact?.country && object?.EventContact?.district ? ', ' : ''
+      }${object?.EventContact?.district || ''}${
+        object?.EventContact?.district && object?.EventContact?.town ? ', ' : ''
+      }${object?.EventContact?.town || ''}${
+        object?.EventContact?.town && object?.EventContact?.region ? ', ' : ''
+      }${object?.EventContact?.region || ''}${
+        object?.EventContact?.region && object?.EventContact?.street ? ', ' : ''
+      }${object?.EventContact?.street || ''}`,
+    }),
+    [object],
+  );
+  const tarifCards = useMemo(
+    () =>
+      (currentSector?.priceGroup?.prices || [])
+        .filter(price => price?.type !== 'HOUR')
+        .map(price => ({
+          id: price?.id,
+          priceType: price?.type === 'TWHOUR' ? 'СУТКИ' : price?.type === 'DAY' ? 'ДЕНЬ' : 'НОЧЬ',
+          periodStart: price?.periodStart,
+          periodEnd: price?.periodEnd,
+          cost: price?.cost,
+        })),
+    [currentSector?.priceGroup?.prices],
+  );
 
   return (
     <>
@@ -156,6 +182,7 @@ export const ObjectOffersModal = ({
                 <>
                   <div style={{ paddingBottom: px(10), paddingRight: px(15), paddingLeft: px(15) }}>
                     <Dropdown
+                      key={selectedLocation?.id}
                       items={locationsSelector?.map(({ name: label, id: value }) => ({
                         label,
                         value,
@@ -172,9 +199,9 @@ export const ObjectOffersModal = ({
                     setCurrentSector={setCurrentSector}
                   />
                   <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
-                    <ObjectOffersIcons icon={icon} />
+                    <ObjectOffersIcons icon={currentIcon?.value} />
                   </div>
-                  <ObjectOffersTarifCards activeTarifIndex={activeTarifIndex} />
+                  <ObjectOffersTarifCards tarifCards={tarifCards} />
                 </>
               )}
             </div>
@@ -190,40 +217,31 @@ export const ObjectOffersModal = ({
                 className="flex w-full flex-col items-center justify-center"
                 style={{ gap: px(5) }}
               >
-                {object?.name && <h4 className="font-[600] text-white">{object?.name}</h4>}
-                {object?.country ||
-                  (object?.adress && (
-                    <p
-                      className="text-center font-[300] text-white"
-                      style={{ marginBottom: px(5), fontSize: px(10), lineHeight: px(13) }}
-                    >
-                      {object?.country || ''}
-                      {object?.country && object?.adress && '/'}
-                      {object?.address || ''}
-                    </p>
-                  ))}
-
-                {selectedLocation?.name && (
-                  <h4 className="uppercase text-white">{selectedLocation?.name}</h4>
-                )}
+                <h4
+                  className="... w-full truncate text-center font-[600] text-white"
+                  style={{ height: px() }}
+                >
+                  {objectData?.name}
+                </h4>
+                <p
+                  className="w-full break-words text-center font-[300] text-white"
+                  style={{
+                    marginBottom: px(5),
+                    fontSize: px(10),
+                    lineHeight: px(13),
+                  }}
+                >
+                  {objectData?.address}
+                </p>
+                <h4 className="... w-full items-center justify-center truncate text-center uppercase text-white">
+                  {selectedLocation?.name || ''}
+                </h4>
                 <p
                   className="truncate text-center font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                 >
                   Сектор&nbsp;{currentSector?.number}
-                  {currentSector?.name && currentSector?.name !== ''
-                    ? `, ${currentSector?.name}`
-                    : icon === 'alcove'
-                      ? ', Беседка'
-                      : icon === 'house'
-                        ? ', Домик'
-                        : icon === 'free'
-                          ? ', FREE ZONE'
-                          : icon === 'bath'
-                            ? ', Баня'
-                            : icon === 'tent'
-                              ? ', Навес, шатер, зонт,...'
-                              : ', Беседка'}
+                  {currentIcon?.label && `, ${currentIcon?.label}`}
                 </p>
               </div>
             </div>
@@ -273,7 +291,6 @@ export const ObjectOffersModal = ({
                 />
               </div>
             )}
-
             <div style={{ paddingTop: px(20) }}>
               <p
                 className="container text-white"
@@ -294,7 +311,7 @@ export const ObjectOffersModal = ({
                   <FieldGroupView
                     title="Место"
                     items={[
-                      { label: 'FREE ZONE', value: 'free', withNumber: true },
+                      { label: 'FREE ZONE', value: 'free', number: currentSector?.place?.number },
                       { label: 'Мостик', value: 'bridge' },
                       { label: 'Понтон', value: 'pontoon' },
                       { label: 'Английский', value: 'english' },
@@ -320,7 +337,7 @@ export const ObjectOffersModal = ({
                   <FieldGroupView
                     title={`${
                       eventType === 'FISHING'
-                        ? 'Условия на берегу'
+                        ? 'Объект на берегу'
                         : eventType === 'REST'
                           ? 'Объект'
                           : ''
@@ -360,9 +377,13 @@ export const ObjectOffersModal = ({
                               {
                                 label: 'Вместимость',
                                 value: 'capacity',
-                                pickerValue: '1',
+                                number: currentSector?.objectType.number,
                               },
-                            ].filter(item => currentSector.objectType[item.value] === 'true')
+                            ].filter(
+                              item =>
+                                currentSector?.objectType[item.value] === 'true' ||
+                                (item.value === 'capacity' && currentSector?.objectType.number),
+                            )
                           : eventType === 'REST'
                             ? [
                                 { label: 'Открытый', value: 'opened' },
@@ -376,14 +397,18 @@ export const ObjectOffersModal = ({
                                 {
                                   label: 'Вместимость',
                                   value: 'capacity',
-                                  pickerValue: '1',
+                                  number: currentSector?.objectType.number,
                                 },
-                              ].filter(item => currentSector.objectType[item.value] === 'true')
+                              ].filter(
+                                item =>
+                                  currentSector?.objectType[item.value] === 'true' ||
+                                  (item.value === 'capacity' && currentSector?.objectType.number),
+                              )
                             : []
                       }
                     />
                   )}
-                {eventType === 'FISHING' && currentSector?.conditions?.length > 0 ? (
+                {eventType === 'FISHING' && currentSector?.conveniences?.length > 0 ? (
                   <FieldGroupView
                     title="Удобства в объекте"
                     items={[
@@ -396,7 +421,9 @@ export const ObjectOffersModal = ({
                       {
                         label: 'Спальное место',
                         value: 'bed',
-                        pickerValue: '1',
+                        number: currentSector?.conveniences.find(
+                          convenience => convenience.name === 'bed',
+                        )?.number,
                       },
                       { label: 'Мебель (минимум)', value: 'furniture' },
                       { label: 'Постельное белье', value: 'bedSheets' },
@@ -410,7 +437,11 @@ export const ObjectOffersModal = ({
                       { label: 'Видеонаблюдение', value: 'videoInObject' },
                       { label: 'Охрана', value: 'guard' },
                       { label: 'Уборка мусора', value: 'cleaning' },
-                    ].filter(item => currentSector?.conditions?.includes(item?.value))}
+                    ].filter(item =>
+                      currentSector.conveniences.some(
+                        convenience => convenience.name === item.value,
+                      ),
+                    )}
                   />
                 ) : eventType === 'REST' && currentSector?.facilities?.length > 0 ? (
                   <FieldGroupView
@@ -452,6 +483,19 @@ export const ObjectOffersModal = ({
                       { label: 'Спортивная', value: 'sport' },
                       { label: 'Любительская', value: 'love' },
                     ].filter(item => currentSector?.fishingType === item?.value)}
+                  />
+                )}
+                {eventType === 'FISHING' && currentSector?.conditions?.length > 0 && (
+                  <FieldGroupView
+                    title="Условия на месте"
+                    items={[
+                      { id: 1, label: 'Стоянка у места ловли', value: 'parking' },
+                      { id: 2, label: 'Электричество', value: 'electricity' },
+                      { id: 3, label: 'Wi-Fi', value: 'wifi' },
+                      { id: 4, label: 'Видеонаблюдение', value: 'video' },
+                      { id: 5, label: 'Туалет', value: 'toilet' },
+                      { id: 6, label: 'Уборка мусора', value: 'cleaning' },
+                    ].filter(item => currentSector?.conditions?.includes(item?.value))}
                   />
                 )}
                 {eventType === 'FISHING' && currentSector?.discipline?.length > 0 && (
@@ -640,47 +684,47 @@ export const ObjectOffersModal = ({
                     ].filter(item => currentSector?.accessGroup?.payment.includes(item?.value))}
                   />
                 )}
-                {currentSector?.accessGroup?.prepaiment && (
+                {currentSector?.accessGroup?.prepayment && (
                   <FieldGroupView
                     options={{ fontLabel: 15 }}
                     title="Предоплата"
                     items={[
                       {
                         label: 'Размер аванса',
-                        value: currentSector?.accessGroup?.prepaiment,
+                        value: `${currentSector?.accessGroup?.prepayment} %`,
                         checkBox: false,
                       },
                     ]}
                   />
                 )}
-
                 <FieldGroupView
                   title="Возврат денег"
                   options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
-                  items={
-                    [
-                      { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
-                      // eslint-disable-next-line sonarjs/no-duplicate-string
-                      {
-                        label: `${75}% возврат в период (часов)`,
-                        value: '49-120',
-                        checkBox: false,
-                      },
-                      {
-                        label: `50 % возврат за (часов)`,
-                        value: '24-48',
-                        checkBox: false,
-                      },
-                      { label: '0 % возврат за менее (часов)', value: '0-24', checkBox: false },
-                      { label: '100 % при отказе в заезде', checkBox: 'green' },
-                    ]
-                    // .filter(item => currentSector?.fishType?.includes(item?.value),)
-                  }
+                  items={[
+                    { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
+                    // eslint-disable-next-line sonarjs/no-duplicate-string
+                    currentSector?.accessGroup?.refund75 && {
+                      label: `${currentSector?.accessGroup?.refund75} возврат в период (часов)`,
+                      value: '72-120',
+                      checkBox: false,
+                    },
+                    currentSector?.accessGroup?.refund50 && {
+                      label: `50 % возврат за (часов)`,
+                      value: `${currentSector?.accessGroup?.refund50}-71` || '25-71',
+                      checkBox: false,
+                    },
+                    currentSector?.accessGroup?.refund0 && {
+                      label: '0 % возврат за менее (часов)',
+                      value: `${currentSector?.accessGroup?.refund0}-24` || '0-24',
+                      checkBox: false,
+                    },
+                    { label: '100 % при отказе в заезде', checkBox: 'green' },
+                  ]}
                 />
                 {currentSector?.accessGroup?.discounts.length > 0 && (
                   <FieldGroupView
                     title="Скидки при бронировании"
-                    options={{ fontLabel: 15, noHide: true }}
+                    options={{ fontLabel: 20, noHide: true }}
                     items={[
                       { label: 'Клубные Карты', value: 'card' },
                       { label: 'Подарочные сертификаты', value: 'cert' },

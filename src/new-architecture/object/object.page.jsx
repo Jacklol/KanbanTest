@@ -173,7 +173,7 @@ export const ObjectPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {event?.name || ''}
             </p>
@@ -633,12 +633,7 @@ export const ObjectPage = () => {
         }}
         title={`${eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'}`}
         eventType={eventType}
-        icons={icons}
-        activeLocation={activeLocation}
-        setActiveLocation={setActiveLocation}
-        activeTarifIndex={1}
         setShowSearch={setShowSearch}
-        event={event}
       />
     </main>
   );

@@ -1,19 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { getLocations } from '../actions/location/thunks';
 import offersBackground from '../assets/images/offers-bg.png';
-import {
-  filterObjectBathData,
-  filterObjectData,
-  filterObjectLandscapeData,
-  filterObjectRestData,
-  filterPlaceData,
-  fishingFilterData,
-} from '../constants/Component/index';
+import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
 import { galleryObjectSelector } from '../selectors/get-event';
-import { locationsSelector } from '../selectors/location';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { Icon } from './Icon';
@@ -30,7 +21,6 @@ export const ObjectOffersModal = ({
   activeTarifIndex,
   icons,
   setShowSearch,
-  event,
   locations,
 }) => {
   const gallery = useSelector(galleryObjectSelector);
