@@ -95,19 +95,21 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               setSelectedCard(null);
             }}
           >
-            {cards?.map(({ name, EventContact, id }) => (
-              <Placemark
-                key={name + id}
-                geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
-                options={{
-                  iconColor: 'red',
-                }}
-                properties={{
-                  hintContent: name,
-                }}
-                onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
-              />
-            ))}
+            {cards
+              ?.filter(card => !card.deletedAt)
+              ?.map(({ name, EventContact, id }) => (
+                <Placemark
+                  key={name + id}
+                  geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
+                  options={{
+                    iconColor: 'red',
+                  }}
+                  properties={{
+                    hintContent: name,
+                  }}
+                  onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
+                />
+              ))}
           </Map>
         </YMaps>
         {selectedCard && (
@@ -138,8 +140,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 id={selectedCard?.id}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
-                addressTitle={selectedCard?.region}
-                address={selectedCard?.address}
+                addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
+                address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
                 image={selectedCard?.image}
                 className="w-full"
                 outlined
