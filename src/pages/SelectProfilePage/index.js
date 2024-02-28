@@ -168,8 +168,8 @@ export const SelectProfile = () => {
                 <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="21.078"
-                    height="23.801"
+                    width={px(21.078)}
+                    height={px(23.801)}
                     viewBox="0 0 21.078 23.801"
                   >
                     <g

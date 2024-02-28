@@ -16,12 +16,12 @@ export const GetDirectionsModal = ({ show, onClose, title, directions, contacts 
           lineHeight: px(26),
         }}
       >
-        {`${contacts.country ? `${contacts.country}, ` : ''}${
-          contacts.region ? `${contacts.region}, ` : ''
+        {`${contacts?.country ? `${contacts?.country}, ` : ''}${
+          contacts?.region ? `${contacts?.region}, ` : ''
         }
-        ${contacts.district ? `${contacts.district}, ` : ''}
-        ${contacts.town ? `${contacts.town}, ` : ''}
-        ${contacts.street || ''}
+        ${contacts?.district ? `${contacts?.district}, ` : ''}
+        ${contacts?.town ? `${contacts?.town}, ` : ''}
+        ${contacts?.street || ''}
         `}
       </p>
       <div className="flex justify-center" style={{ marginBottom: px(5), gap: px(13) }}>
