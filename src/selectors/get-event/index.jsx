@@ -11,7 +11,7 @@ export const galleryObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.gallery,
 );
-export const schemaObjectSelector = createSelector(selectRoot, eventObject => eventObject?.schema);
+export const schemaObjectSelector = createSelector(selectRoot, eventObject => eventObject?.schema?.slice()?.sort((a, b) => a.priority - b.priority));
 export const emptyIndexObjectSelector = createSelector(
   selectRoot,
   eventObject => eventObject?.emptyIndex,

@@ -8,9 +8,9 @@ import { getEvent } from '../../actions/event';
 import { Button, HeaderColorBack } from '../../components';
 import { px } from '../../constants/Px';
 import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { schemaObjectSelector } from '../../selectors/get-event';
-import { urlToBlob } from '../../new-architecture/utils/blob';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
@@ -19,53 +19,56 @@ export const SchemaPage = () => {
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
 
-  const schema = useSelector(schemaObjectSelector); //  данные с сервера - массив схем
+  const schema = useSelector(schemaObjectSelector);
+
   console.log('schema', schema);
-  // const [imgArray, setImgArray] = useState(schema); // массив данных - изначально то, что получено с сервера
 
   const [images, setImages] = useState(
     schema
-      ?.slice()
-      .sort((a, b) => a.id - b.id)
-      .map((item, key) => ({
+      /* ?.slice()
+      .sort((a, b) => a.id - b.id) */
+      ?.map((item, key) => ({
         src: item?.src,
         key,
       })),
   );
 
   useEffect(() => {
-    // setImgArray(schema);
     setImages(
       schema
-        ?.slice()
-        .sort((a, b) => a.id - b.id)
-        .map((item, key) => ({
+        /* ?.slice()
+        .sort((a, b) => a.id - b.id) */
+        ?.map((item, key) => ({
           src: item?.src,
           key,
         })),
     );
   }, [schema]);
 
-  console.log('images', images);
-
   const [inputsData, setInputsData] = useState({
-    title: schema[index]?.title || '',
+    title: schema && (schema[index]?.title || ''),
   });
 
   useEffect(
     () =>
       setInputsData({
-        title: schema[index]?.title || '',
+        title: schema && (schema[index]?.title || ''),
       }),
     [index, schema],
   );
+
+  useEffect(() => {
+    setInputsData({
+      title: schema.find(item => item?.src === images[index]?.src)?.title || '',
+    });
+  }, [JSON.stringify(images), index]);
 
   const handleNavigateObject = () => {
     navigate(`/profile/edit`);
   };
 
   const del = async () => {
-    await dispatch(deleteAttachment({ id: schema[index]?.id }));
+    await dispatch(deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }));
     await dispatch(getEvent({ id }));
     handleNavigateObject();
   };
@@ -76,16 +79,40 @@ export const SchemaPage = () => {
 
   const handleSave = async () => {
     if (schema && schema[index]?.id && images[index].src) {
-      const formDateFile = new FormData();
+      for (let i = 0; i < images.length; i++) {
+        const formDateFile = new FormData();
+        formDateFile.append('file', await urlToBlob(images[i].src));
+        formDateFile.append(
+          'title',
+          i === index
+            ? inputsData?.title
+            : schema?.find(item => item?.src === images[i]?.src)?.title || inputsData?.title,
+        );
+        formDateFile.append('priority', i);
+        formDateFile.append('eventId', id);
+        formDateFile.append('type', 'SCHEMA');
+        if (schema?.find(item => item?.src === images[i]?.src)?.id)
+          await dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[i]?.src)?.id }));
+        else {
+          const { payload } = await dispatch(addAttachment(formDateFile));
+          /* if (payload?.status === 201) {
+            handleNavigateObject();
+          } */
+        }
+      }
+      handleNavigateObject();
+      /* const formDateFile = new FormData();
       formDateFile.append('file', await urlToBlob(images[index].src));
       formDateFile.append('title', inputsData?.title);
-      dispatch(updateAttachment({ data: formDateFile, id: schema[index]?.id }));
+      formDateFile.append('priority', index);
+      dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[index]?.src)?.id })); */
     } else {
       const formDateFile = new FormData();
-      formDateFile.append('file', await urlToBlob(images[index].src));
+      formDateFile.append('file', await urlToBlob(images[index].src, index));
       formDateFile.append('title', inputsData?.title);
       formDateFile.append('eventId', id);
       formDateFile.append('type', 'SCHEMA');
+      formDateFile.append('priority', index);
       const { payload } = await dispatch(addAttachment(formDateFile));
       if (payload?.status === 201) {
         handleNavigateObject();
@@ -141,30 +168,15 @@ export const SchemaPage = () => {
             </p>
           </div>
 
-          {/* <SingleSlider
-            tempImg={tempImg}
-            images={imgArray}
-            handleShow={handleShow}
-            index={index}
-            setIndex={setIndex}
-            setInputsData={setInputsData}
-          /> */}
-
           <DynamicImageSlider
             schemas
             withText
             clearText={() => setInputsData({ title: '' })}
             items={schema
-              ?.slice()
-              .sort((a, b) => a.id - b.id)
+              /* ?.slice()
+              .sort((a, b) => a.id - b.id) */
               ?.map(item => ({
-                /* label: 'Карты. Схемы',
-                key: 'schema', */
                 src: `${item.src}`,
-                /* crop: {
-                  width: 141,
-                  height: 215,
-                }, */
               }))}
             onSwipe={setIndex}
             onChange={setImages}
@@ -205,7 +217,7 @@ export const SchemaPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            disabled={!images[index]?.src || !inputsData?.title}
+            disabled={images && (!images[index]?.src || !inputsData?.title)}
             onClick={() => {
               handleSave();
             }}
@@ -232,23 +244,6 @@ export const SchemaPage = () => {
             </div>
           </div>
         </div>
-        {/* <div
-          id="scroll"
-          style={{
-            bottom: px(-8),
-          }}
-          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-        >
-          <RoundedButton onClick={handleClear} bgShadow>
-            <Icon
-              type={TypesIcon.ROUNDEDRETURN}
-              viewBox="0 0 28.451 26.164"
-              width={px(28.451)}
-              height={px(26.164)}
-            />
-          </RoundedButton>
-        </div> */}
       </main>
     </div>
   );
