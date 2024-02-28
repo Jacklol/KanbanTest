@@ -3,7 +3,7 @@ import React from 'react';
 import { Modal } from '../../../shared';
 import { px } from '../../../utils';
 
-export const GetDirectionsModal = ({ show, onClose, title, directions }) => (
+export const GetDirectionsModal = ({ show, onClose, title, directions, contacts }) => (
   <Modal show={show} onClose={onClose} title={title}>
     <div className="container">
       <p
@@ -16,7 +16,13 @@ export const GetDirectionsModal = ({ show, onClose, title, directions }) => (
           lineHeight: px(26),
         }}
       >
-        Московская обл., п. Нахабино, Какая-нибудь улица, 32 ….
+        {`${contacts.country ? `${contacts.country}, ` : ''}${
+          contacts.region ? `${contacts.region}, ` : ''
+        }
+        ${contacts.district ? `${contacts.district}, ` : ''}
+        ${contacts.town ? `${contacts.town}, ` : ''}
+        ${contacts.street || ''}
+        `}
       </p>
       <div className="flex justify-center" style={{ marginBottom: px(5), gap: px(13) }}>
         {directions.map(item => (

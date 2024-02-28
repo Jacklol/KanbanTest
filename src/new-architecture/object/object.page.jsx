@@ -533,9 +533,13 @@ export const ObjectPage = () => {
                         <Map
                           style={{ height: px(290) }}
                           defaultState={{
-                            center: [
+                            /* center: [
                               event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
                               event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
+                            ], */
+                            center: [
+                              event?.EventContact?.coordinates?.[0],
+                              event?.EventContact?.coordinates?.[1],
                             ],
                             zoom: 8,
                           }}
@@ -622,6 +626,7 @@ export const ObjectPage = () => {
       </div>
       <GetDirectionsModal
         show={showAdPopup}
+        contacts={event?.EventContact}
         onClose={() => setShowAdPopup(false)}
         title="Проложить маршрут"
         directions={directions}

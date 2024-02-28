@@ -59,12 +59,12 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) =>
             item.type === 'ad' ? (
-              <div key={item?.id || key} onClick={e => setSelectedCard(item)}>
+              <div aria-hidden key={item?.id || key} onClick={e => setSelectedCard(item)}>
                 <Card
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={item?.region}
-                  address={item?.address}
+                  addressTitle={item?.district}
+                  address={item?.EventContact?.town}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -76,6 +76,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
+                aria-hidden
                 key={item?.id || key}
                 onClick={e => {
                   setSelectedCard(item);
@@ -85,8 +86,10 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={item?.EventContact?.region || item?.region}
-                  address={item?.address}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -114,6 +117,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           .map((item, key) =>
             item.type === 'ad' ? (
               <div
+                aria-hidden
                 key={item?.id || key}
                 onClick={e => {
                   setSelectedCard(item);
@@ -122,8 +126,8 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 <Card
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={item?.region}
-                  address={item?.address}
+                  addressTitle={item?.EventContact?.region}
+                  address={item?.EventContacts?.town}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -135,6 +139,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
+                aria-hidden
                 onClick={e => {
                   setSelectedCard(item);
                 }}
@@ -144,8 +149,10 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={item?.region}
-                  address={item?.address}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContacts?.town || item?.address}
                   image={item?.image}
                   style={{
                     marginBottom: px(8),
