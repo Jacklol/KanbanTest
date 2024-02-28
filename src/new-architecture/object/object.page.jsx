@@ -38,6 +38,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { Icon, Modal } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
+import { useObject } from './hooks';
 
 export const ObjectPage = () => {
   const navigate = useNavigate();
@@ -53,10 +54,16 @@ export const ObjectPage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
-  const event = useSelector(eventSelector);
-  const images = useSelector(imagesObjectSelector);
+  /* const event = useSelector(eventSelector); */
+  /* const images = useSelector(imagesObjectSelector); */
   const feedback = useSelector(feedbackSelector);
   const feedbackNoAuth = useSelector(feedbackSelectorNoAuth);
+
+  const {
+    data: { object },
+  } = useObject();
+
+  console.log(object);
 
   const rating = auth
     ? useSelector(feedbackRatingSelector)
@@ -72,9 +79,9 @@ export const ObjectPage = () => {
 
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.eventId === event?.id))
-        dispatch(deleteFavourites({ id: event?.id }));
-      else dispatch(addFavourites({ ...event, eventId: event?.id }));
+      if (favouritesCards?.some(item => item?.eventId === object?.id))
+        dispatch(deleteFavourites({ id: object?.id }));
+      else dispatch(addFavourites({ ...object, eventId: object?.id }));
     } else {
       navigate('/login');
     }
@@ -103,9 +110,9 @@ export const ObjectPage = () => {
     }
   }, []);
 
-  useEffect(() => {
+  /* useEffect(() => {
     dispatch(getEvent({ id }));
-  }, [id]);
+  }, [id]); */
 
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
@@ -139,8 +146,15 @@ export const ObjectPage = () => {
         <main>
           <div className="relative" style={{ marginBottom: px(75) }}>
             <div>
-              {images && images[2]?.src ? (
-                <img src={images[2]?.src} alt="heroImage" className="w-full" />
+              {object?.EventAttachment &&
+              object?.EventAttachment?.find(item => item.type === 'POSTCARD')?.imageUrl ? (
+                <img
+                  src={`${process.env.REACT_APP_STATIC_URL}${
+                    object?.EventAttachment?.find(item => item.type === 'POSTCARD')?.imageUrl
+                  }`}
+                  alt="heroImage"
+                  className="w-full"
+                />
               ) : (
                 <img src={bannerPlaceholder} alt="banner-placeholder" />
               )}
@@ -155,8 +169,15 @@ export const ObjectPage = () => {
                 borderRadius: px(15),
               }}
             >
-              {images && images[0]?.src ? (
-                <img src={images[0]?.src} alt="heroImage" className="w-full" />
+              {object?.EventAttachment &&
+              object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl ? (
+                <img
+                  src={`${process.env.REACT_APP_STATIC_URL}${
+                    object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl
+                  }`}
+                  alt="heroImage"
+                  className="w-full"
+                />
               ) : (
                 <img src={avatarPlaceholder} alt="avatar-placeholder" />
               )}
@@ -173,12 +194,12 @@ export const ObjectPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
-              {event?.name || ''}
+              {object?.name || ''}
             </p>
           </div>
-          {event?.EventContact?.country && event?.address && (
+          {object?.EventContact?.country && object?.address && (
             <p
               style={{
                 marginBottom: px(10),
@@ -188,9 +209,9 @@ export const ObjectPage = () => {
               }}
               className="flex justify-center"
             >
-              <span>{event?.EventContact?.country || ''}</span>
+              <span>{object?.EventContact?.country || ''}</span>
               <span>/</span>
-              <span>{event?.address || ''}</span>
+              <span>{object?.address || ''}</span>
             </p>
           )}
           <div
@@ -201,7 +222,7 @@ export const ObjectPage = () => {
               lineHeight: px(26),
               gap: px(11),
             }}
-            onClick={() => navigate('/object-feedback', { state: event?.id })}
+            onClick={() => navigate('/object-feedback', { state: object?.id })}
             aria-hidden
           >
             <div className="flex flex-row" style={{ gap: px(4.7) }}>
@@ -253,14 +274,14 @@ export const ObjectPage = () => {
                   cursor: auth ? 'pointer' : 'default',
                 }}
                 bgColor={
-                  favouritesCards?.some(item => item?.eventId === event?.id) ? '#39CA1C' : 'white'
+                  favouritesCards?.some(item => item?.eventId === object?.id) ? '#39CA1C' : 'white'
                 }
                 bgShadow
                 onClick={handleFavourites}
               >
                 <Icon
                   fill={
-                    favouritesCards?.some(item => item?.eventId === event?.id) ? 'white' : '#0a84fe'
+                    favouritesCards?.some(item => item?.eventId === object?.id) ? 'white' : '#0a84fe'
                   }
                   type={TypesIcon.STAR}
                   width={px(27.5)}
@@ -277,7 +298,7 @@ export const ObjectPage = () => {
                 title: 'Описание',
                 body: (
                   <div className="container">
-                    {event?.description && (
+                    {object?.description && (
                       <p
                         style={{
                           marginBottom: px(9),
@@ -288,7 +309,7 @@ export const ObjectPage = () => {
                         Описание
                       </p>
                     )}
-                    {event?.description && (
+                    {object?.description && (
                       <p
                         style={{
                           marginBottom: px(27),
@@ -296,7 +317,7 @@ export const ObjectPage = () => {
                           lineHeight: px(26),
                         }}
                       >
-                        {event?.description}
+                        {object?.description}
                       </p>
                     )}
                   </div>
@@ -326,9 +347,13 @@ export const ObjectPage = () => {
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && images[3]?.src ? (
+                          {object?.EventAttachment &&
+                          object?.EventAttachment?.find(item => item.type === 'GAME')?.imageUrl ? (
                             <img
-                              src={images[3]?.src}
+                              src={`${process.env.REACT_APP_STATIC_URL}${
+                                object?.EventAttachment?.find(item => item.type === 'GAME')
+                                  ?.imageUrl
+                              }`}
                               alt="Рыбалка"
                               className="w-full"
                               style={{ height: px(110) }}
@@ -354,9 +379,14 @@ export const ObjectPage = () => {
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && images[4]?.src ? (
+                          {object?.EventAttachment &&
+                          object?.EventAttachment?.find(item => item.type === 'RECREATION')
+                            ?.imageUrl ? (
                             <img
-                              src={images[4]?.src}
+                              src={`${process.env.REACT_APP_STATIC_URL}${
+                                object?.EventAttachment?.find(item => item.type === 'RECREATION')
+                                  ?.imageUrl
+                              }`}
                               alt="Игра"
                               className="w-full"
                               style={{ height: px(110) }}
@@ -382,9 +412,13 @@ export const ObjectPage = () => {
                         style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                       >
                         <div>
-                          {images && images[5]?.src ? (
+                          {object?.EventAttachment &&
+                          object?.EventAttachment?.find(item => item.type === 'SERVICE') ? (
                             <img
-                              src={images[5]?.src}
+                              src={`${process.env.REACT_APP_STATIC_URL}${
+                                object?.EventAttachment?.find(item => item.type === 'SERVICE')
+                                  ?.imageUrl
+                              }`}
                               alt="Игра"
                               className="w-full"
                               style={{ height: px(110) }}
@@ -404,8 +438,8 @@ export const ObjectPage = () => {
                   </div>
                 ),
               },
-              gallery &&
-                gallery.some(image => image.src) && {
+              object?.EventAttachment &&
+                object?.EventAttachment.some(image => image.type === 'GALLERY') && {
                   title: 'Галерея',
                   body: (
                     <div style={{ marginBottom: px(20) }}>
@@ -420,18 +454,23 @@ export const ObjectPage = () => {
                         Галерея
                       </p>
                       <Slider
-                        images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                        images={object?.EventAttachment?.filter(
+                          item => item.type === 'GALLERY',
+                        )?.map(image => ({
+                          type: 'image',
+                          src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
+                        }))}
                         setShowSearch={setShowSearch}
                         sliderInRegistrationCard
                       />
                     </div>
                   ),
                 },
-              news?.length > 0 && {
+              object?.EventNews?.length > 0 && {
                 title: 'Новости',
                 body: (
                   <div style={{ marginBottom: px(20) }}>
-                    {news?.length > 0 && (
+                    {object?.EventNews?.length > 0 && (
                       <p
                         className="container"
                         style={{
@@ -444,7 +483,7 @@ export const ObjectPage = () => {
                       </p>
                     )}
                     <SliderNews
-                      images={news?.map(image => ({
+                      images={object?.EventNews?.map(image => ({
                         type: 'image',
                         title: image.title,
                         subtitle: image.subtitle,
@@ -470,23 +509,42 @@ export const ObjectPage = () => {
                       Условия и правила:
                     </p>
                     <div style={{ paddingRight: px(2) }}>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {event?.EventContact.termsAndRules || ''}
-                      </p>
+                      {/* <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                        {object?.EventContact.termsAndRules || ''}
+                      </p> */}
+                      <p
+                        className="break-words"
+                        style={{
+                          paddingRight: px(2),
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          /* fontWeight: 400, */
+                          whiteSpace: 'pre-wrap',
+                        }}
+                        dangerouslySetInnerHTML={{
+                          __html: object?.EventContact.termsAndRules.replace('\n', '&#10;') || '',
+                        }}
+                      />
                     </div>
                   </div>
                 ),
               },
-              schemas &&
-                schemas[0].id && {
+              object?.EventAttachment &&
+                object?.EventAttachment.some(image => image.type === 'SCHEMA') && {
                   title: 'Карты, Схемы',
                   body: (
                     <div className="container" style={{ marginBottom: px(40) }}>
-                      {schemas && schemas[0].id && (
-                        <SliderMaps
-                          images={schemas?.map(item => ({ title: item.title, src: item.src }))}
-                        />
-                      )}
+                      {object?.EventAttachment &&
+                        object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
+                          <SliderMaps
+                            images={object?.EventAttachment?.filter(
+                              item => item.type === 'SCHEMA',
+                            )?.map(item => ({
+                              title: item.title,
+                              src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+                            }))}
+                          />
+                        )}
                     </div>
                   ),
                 },
@@ -524,10 +582,37 @@ export const ObjectPage = () => {
               {
                 title: 'Контакты',
                 body: (
-                  <div
-                    style={{ marginBottom: px(20), height: px(290) }}
-                    className="relative w-full"
-                  >
+                  <div style={{ marginBottom: px(20) }} className="relative w-full">
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        paddingLeft: px(15),
+                        paddingRight: px(15),
+                        fontWeight: 400,
+                        marginBottom: px(19),
+                      }}
+                      className="line-clamp-3"
+                    >
+                      {`${
+                        object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
+                      }${object?.EventContact?.region ? `${object?.EventContact?.region}, ` : ''}
+                      ${object?.EventContact?.district ? `${object?.EventContact?.district}, ` : ''}
+                      ${object?.EventContact?.town ? `${object?.EventContact?.town}, ` : ''}
+                      ${object?.EventContact?.street || ''}
+                      `}
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        paddingLeft: px(19),
+                        fontWeight: 400,
+                        marginBottom: px(10),
+                      }}
+                    >
+                      Карта местности
+                    </p>
                     <YMaps className="w-full" style={{ height: px(290) }}>
                       <div style={{ height: px(290) }}>
                         <Map
@@ -538,8 +623,8 @@ export const ObjectPage = () => {
                               event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
                             ], */
                             center: [
-                              event?.EventContact?.coordinates?.[0],
-                              event?.EventContact?.coordinates?.[1],
+                              object?.EventContact?.coordinates?.[0],
+                              object?.EventContact?.coordinates?.[1],
                             ],
                             zoom: 8,
                           }}
@@ -547,9 +632,14 @@ export const ObjectPage = () => {
                         />
                       </div>
                     </YMaps>
+                    <div style={{ paddingBottom: px(80), paddingTop: px(19), paddingLeft: px(15) }}>
+                      <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                        ID кабинета: {id}
+                      </p>
+                    </div>
                     <div
                       className="absolute flex"
-                      style={{ left: px(75), gap: px(10), top: px(116) }}
+                      style={{ left: px(75), gap: px(10), bottom: px(241) }}
                     >
                       <div>
                         <RoundedButton
@@ -596,7 +686,7 @@ export const ObjectPage = () => {
                             cursor: auth ? 'pointer' : 'default',
                           }}
                           bgColor={
-                            favouritesCards?.some(item => item?.eventId === event?.id)
+                            favouritesCards?.some(item => item?.eventId === object?.id)
                               ? '#39CA1C'
                               : 'white'
                           }
@@ -605,7 +695,7 @@ export const ObjectPage = () => {
                         >
                           <Icon
                             fill={
-                              favouritesCards?.some(item => item?.eventId === event?.id)
+                              favouritesCards?.some(item => item?.eventId === object?.id)
                                 ? 'white'
                                 : '#0a84fe'
                             }
@@ -626,7 +716,7 @@ export const ObjectPage = () => {
       </div>
       <GetDirectionsModal
         show={showAdPopup}
-        contacts={event?.EventContact}
+        contacts={object?.EventContact}
         onClose={() => setShowAdPopup(false)}
         title="Проложить маршрут"
         directions={directions}
@@ -643,7 +733,7 @@ export const ObjectPage = () => {
         setActiveLocation={setActiveLocation}
         activeTarifIndex={1}
         setShowSearch={setShowSearch}
-        event={event}
+        event={object}
       />
     </main>
   );
