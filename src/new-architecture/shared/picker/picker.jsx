@@ -7,7 +7,7 @@ import { saveEmptyFile } from '../../../constants/Function';
 import { numberPx, px } from '../../utils';
 import { Button } from '../button';
 import { Modal } from '../modal';
-import { useDidMountEffect } from '../../hooks';
+import { useLayoutEffect } from 'react';
 
 export const Picker = ({
   value: defaultValue,
@@ -27,9 +27,13 @@ export const Picker = ({
   const modifierData = type === 'date' ? getData(defaultValue) : data;
   const [fileType, setFileType] = useState('');
 
-  const [value, setValue] = useState(defaultValue);
+  const [value, setValue] = useState('');
 
   // TODO: value doesnt go into columns
+
+  useLayoutEffect(() => {
+    setValue(defaultValue);
+  }, [defaultValue]);
 
   const handleClick = () => {
     if (type === 'datePeriod') {
@@ -48,10 +52,6 @@ export const Picker = ({
     }
   };
 
-  useDidMountEffect(() => {
-    if (onChange) onChange(value);
-  }, [value]);
-
   return (
     <Modal onClose={onClose} {...rest}>
       <div
@@ -67,7 +67,10 @@ export const Picker = ({
           itemHeight={numberPx(43)}
           height={numberPx(216)}
           value={value}
-          onChange={setValue}
+          onChange={v => {
+            setValue(v);
+            if (onChange) onChange(v);
+          }}
         >
           {Object?.keys(modifierData)?.map((name, index) => (
             <PickerComponent.Column
