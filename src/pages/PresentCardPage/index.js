@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
@@ -35,20 +35,33 @@ import { cardSelector } from '../../selectors/card';
 export const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { state, pathname } = useLocation();
+  const { state } = useLocation();
   const card = useSelector(cardSelector);
   const date = new Date();
   const currentMonth = date.getMonth();
   const [showPeriodEndPicker, setShowPeriodEndPicker] = useState(false);
   const [toggle, setToggle] = useState(true);
+  const currentYear = useMemo(
+    () =>
+      card?.activeDate === '1 год'
+        ? date.getFullYear() + 1
+        : card?.activeDate === '2 года'
+          ? date.getFullYear() + 2
+          : date.getFullYear() + 5,
+    [card],
+  );
   const [values, setValues] = useState({
     profileId: `ID ${state?.profileId || ''}`,
     comment: '',
     endTime: `${date?.getHours()}:00` || '1:00',
     day: `${date.getDate()}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${date.getFullYear() + 5 || date.getFullYear()}`,
+    year: '',
   });
+  useEffect(() => {
+    setValues(prevValues => ({ ...prevValues, year: currentYear }));
+  }, [card, currentYear]);
+
   const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const [invalidId, setInvalidId] = useState(false);
   const [showAlertInvalidId, setShowAlertInvalidId] = useState(false);

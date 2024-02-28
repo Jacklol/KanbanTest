@@ -76,6 +76,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
               })) || []
             }
+            isOpen={isOpen}
           />
         )}
       </div>
