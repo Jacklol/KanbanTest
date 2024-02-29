@@ -181,8 +181,8 @@ export const AccessSettingsTime = ({
         buttonTitle="Применить"
       />
 
-      <div style={{ marginBottom: px(19) }}>
-        <p style={{ fontSize: px(32), lineHeight: px(32) }}>{title}</p>
+      <div style={{ marginBottom: px(25) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(32), whiteSpace: 'break-spaces' }}>{title}</p>
         <p
           style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
           className="font-normal"
@@ -240,7 +240,7 @@ export const AccessSettingsTime = ({
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
-                          paddingBottom: px(20),
+                          paddingBottom: px(15),
                         }}
                         className="font-normal  opacity-50"
                       >

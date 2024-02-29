@@ -4,7 +4,7 @@ import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { Icon } from '../icon';
 
-export const Dropdown = ({ items, value, light, onChange }) => {
+export const Dropdown = ({ items, value, light, onChange, style }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState(items?.find(i => i?.value === value));
 
@@ -16,7 +16,7 @@ export const Dropdown = ({ items, value, light, onChange }) => {
   return (
     <div
       style={{
-        paddingTop: px(19),
+        paddingTop: style?.paddingTop || px(19),
       }}
     >
       <div

@@ -27,7 +27,7 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
   const { prefDeparture, isPrefDeparture, isPause, pause } = allowanceGroup || {};
 
   return (
-    <div style={{ marginBottom: px(19) }}>
+    <div style={{ marginBottom: px(29) }}>
       <p style={{ fontSize: px(32), lineHeight: px(32) }}>
         {pauseType ? 'Пауза между бронированием' : 'Льготный период на выезд'}
       </p>

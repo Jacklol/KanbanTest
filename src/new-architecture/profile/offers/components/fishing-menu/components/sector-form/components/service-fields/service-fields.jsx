@@ -72,7 +72,7 @@ export const ServiceFields = ({ error }) => {
         value={services?.[0]}
         onChange={services => setSectorFields({ services: [services] })}
       />
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full" style={{ paddingTop: px(4) }}>
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -88,7 +88,7 @@ export const ServiceFields = ({ error }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginRight: px(34),
+            marginRight: px(80),
             color: error === 'number' ? 'red' : 'inherit',
           }}
         >
@@ -142,7 +142,7 @@ export const ServiceFields = ({ error }) => {
         >
           Фото. Видео
         </p>
-        <div>
+        <div style={{ marginRight: px(-15), marginLeft: px(-15) }}>
           <DynamicImageSlider
             items={photos}
             onChange={photos =>
@@ -152,7 +152,7 @@ export const ServiceFields = ({ error }) => {
         </div>
       </div>
 
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full">
         <p
           className="font-normal opacity-50"
           style={{
@@ -178,7 +178,7 @@ export const ServiceFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between">
+        <div className="flex flex-row items-center justify-between" >
           <Button
             fontSize={20}
             lineHeight={26}
