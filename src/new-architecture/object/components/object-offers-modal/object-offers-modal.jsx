@@ -40,11 +40,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
   const currentIcon = useMemo(() => {
     switch (true) {
+      case currentSector?.place?.free === 'true': {
+        return { value: 'free', label: 'FREE ZONE' };
+      }
       case currentSector?.objects?.includes('house'): {
         return { value: 'house', label: 'Домик' };
-      }
-      case currentSector?.place?.freeZone === 'true': {
-        return { value: 'free', label: 'FREE ZONE' };
       }
       case currentSector?.objects?.includes('tent'): {
         return { value: 'tent', label: 'Навес, шатер, зонт,...' };
@@ -56,7 +56,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         return { value: 'bath', label: 'Баня' };
       }
       default: {
-        return { value: 'shore', label: 'Беседка' };
+        return { value: 'shore', label: 'Сектор' };
       }
     }
   }, [currentSector]);
