@@ -1,5 +1,7 @@
+/* eslint-disable prefer-template */
+/* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -16,6 +18,7 @@ import {
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { eventObjectSelector } from '../../selectors/get-event';
 
 export const BlockTheAccountPage = () => {
   const dispatch = useDispatch();
@@ -26,28 +29,31 @@ export const BlockTheAccountPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
+  const dateNow = Date.now();
   const activeId = useSelector(authActiveIdSelector);
+  const event = useSelector(eventObjectSelector);
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  const [toggle, setToggle] = useState(false);
+  const [isChecked, setIsChecked] = useState(event?.status === 'BLOCKED');
+  const [toggle, setToggle] = useState(event?.status === 'BLOCKED');
+  const [showAlert, setShowAlert] = useState(true);
   const [id, setId] = useState();
   const [time, setTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: event?.blockStartAt?.slice(11, 16) || `${hour}:00` || '1',
   });
   const [startDate, setStartDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: event?.blockStartAt?.slice(8, 10) || `${currentDay}` || '1',
+    month: event?.blockStartAt?.slice(5, 7) || selectionsDate?.month[currentMonth] || 'Январь',
+    year: event?.blockStartAt?.slice(0, 4) || `${currentYear}` || '2023',
   });
 
   const [endTime, setEndTime] = useState({
-    hour: `${hour}:00` || '1',
+    hour: event?.blockEndsAt?.slice(11, 16) || `${hour}:00` || '1',
   });
   const [endDate, setEndDate] = useState({
-    day: `${currentDay}` || '1',
-    month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear}` || '2023',
+    day: event?.blockEndsAt?.slice(8, 10) || `${currentDay}` || '1',
+    month: event?.blockEndsAt?.slice(5, 7) || selectionsDate?.month[currentMonth] || 'Январь',
+    year: event?.blockEndsAt?.slice(0, 4) || `${currentYear}` || '2023',
   });
 
   const changeHandler = e => {
@@ -60,33 +66,61 @@ export const BlockTheAccountPage = () => {
   };
 
   const onClickButtonClose = () => {
-    setToggle(false);
+    setToggle(!toggle);
   };
 
-  console.log(activeId);
+  console.log('event?.blockEndsAt?.slice(5, 7)', event?.blockEndsAt?.slice(5, 7));
+  console.log('showAlert', showAlert);
+
+  useLayoutEffect(() => {
+    setShowAlert(!showAlert);
+  }, [toggle]);
 
   const onClickButtonSubmit = () => {
-    dispatch(
-      blockEvent({
-        eventId: activeId,
-        blockStartsAt: `${startDate?.year}-${selectionsDate?.month?.indexOf(startDate?.month) > 9 ? selectionsDate?.month?.indexOf(startDate?.month) + 1 : '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)}-${
-          startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day.length}`
-        }T${time?.hour}:00.000Z`,
-        blockEndsAt: `${endDate?.year}-${selectionsDate?.month?.indexOf(endDate?.month) > 9 ? selectionsDate?.month?.indexOf(endDate?.month) + 1 : '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)}-${
-          endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day.length}`
-        }T${endTime?.hour}:00.000Z`,
-        blockMessage: value,
-      }),
-    );
-    navigate('/holiday', {
-      state: {
-        time,
-        startDate,
-        endTime,
-        endDate,
-        text: value,
-      },
-    });
+    if (event?.status === 'BLOCKED') {
+      dispatch(
+        blockEvent({
+          eventId: activeId,
+          blockStartsAt: event?.blockStartAt,
+          blockEndsAt: date.toISOString(),
+          blockMessage: '',
+        }),
+      );
+      navigate('/user-object');
+    } else {
+      dispatch(
+        blockEvent({
+          eventId: activeId,
+          blockStartsAt: `${startDate?.year}-${
+            selectionsDate?.month?.indexOf(startDate?.month) > 9
+              ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+              : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+          }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day.length}`}T${
+            time?.hour
+          }:00.000Z`,
+          blockEndsAt: `${endDate?.year}-${
+            selectionsDate?.month?.indexOf(endDate?.month) > 9
+              ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+              : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+          }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day.length}`}T${
+            endTime?.hour
+          }:00.000Z`,
+          blockMessage: value,
+        }),
+      );
+      navigate('/holiday', {
+        state: {
+          endDate: `${endDate?.year}-${
+            selectionsDate?.month?.indexOf(endDate?.month) > 9
+              ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+              : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+          }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day.length}`}T${
+            endTime?.hour
+          }:00.000Z`,
+          blockMessage: value,
+        },
+      });
+    }
   };
 
   useEffect(() => {
@@ -100,7 +134,7 @@ export const BlockTheAccountPage = () => {
         title="Календарь"
         setShow={setShow}
         show={show}
-        isDate={id === 2 || (id === 4 && true)}
+        isDate={id === 2 || id === 4}
         data={
           id === 2 || id === 4
             ? {
@@ -247,16 +281,16 @@ export const BlockTheAccountPage = () => {
                         : el?.id === 3
                           ? `${endTime?.hour}`
                           : el?.id === 2
-                            ? `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
-                                selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                            ? `${+startDate?.day < 10 && startDate?.day.length < 2 ? '0' + startDate?.day : startDate?.day}.${
+                                selectionsDate?.month?.indexOf(+startDate?.month) + 1 < 10
+                                  ? startDate?.month.length === 2 ? startDate?.month : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(startDate?.month) + 1
-                              }.${String(startDate?.year).slice(2, 4)}`
-                            : `${+endDate?.day < 10 ? '0' + endDate?.day : endDate?.day}.${
+                              }.${String(startDate?.year)?.slice(2, 4)}`
+                            : `${+endDate?.day < 10 && endDate?.day.length < 2 ? '0' + endDate?.day : endDate?.day}.${
                                 selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                  ? '0' + (selectionsDate?.month?.indexOf(endDate?.month) + 1)
+                                  ? endDate?.month.length === 2 ? endDate?.month : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(endDate?.month) + 1
-                              }.${String(endDate?.year).slice(2, 4)}`}
+                              }.${String(endDate?.year)?.slice(2, 4)}`}
                     </p>
                     <hr
                       className="text-black opacity-30"
@@ -271,11 +305,15 @@ export const BlockTheAccountPage = () => {
           ))}
         </div>
       )}
-      {toggle && (
+      {showAlert && (
         <CustomAlert
           onClickButtonSubmit={onClickButtonSubmit}
           onClickButtonClose={onClickButtonClose}
-          title="Временно заблокировать кабинет??"
+          title={
+            event?.status === 'BLOCKED'
+              ? 'Разблокировать кабинет??'
+              : 'Временно заблокировать кабинет??'
+          }
           buttonLeftText="Отмена"
           buttonRightText="Да"
         />

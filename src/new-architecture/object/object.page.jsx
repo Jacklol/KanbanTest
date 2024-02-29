@@ -26,11 +26,7 @@ import {
   feedbackSelectorNoAuth,
 } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
-import {
-  galleryObjectSelector,
-  newsObjectSelector,
-  schemaObjectSelector,
-} from '../../selectors/get-event';
+import { newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Icon } from '../shared';
 import { GetDirectionsModal } from './components/get-directions-modal';
@@ -62,8 +58,6 @@ export const ObjectPage = () => {
     ? useSelector(feedbackRatingSelector)
     : useSelector(feedbackRatingSelectorNoAuth);
 
-  const gallery = useSelector(galleryObjectSelector);
-  const schemas = useSelector(schemaObjectSelector);
   const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
@@ -103,10 +97,6 @@ export const ObjectPage = () => {
     }
   }, []);
 
-  /* useEffect(() => {
-    dispatch(getEvent({ id }));
-  }, [id]); */
-
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
@@ -119,7 +109,7 @@ export const ObjectPage = () => {
 
   console.log(news);
 
-  if (object?.status === 'BLOCKED')
+  if (object && object?.status === 'BLOCKED')
     navigate('/holiday', {
       state: { blockMessage: object?.blockMessage || '', endDate: object?.blockEndsAt },
     });
@@ -146,10 +136,10 @@ export const ObjectPage = () => {
             <div className="relative" style={{ marginBottom: px(75) }}>
               <div>
                 {object?.EventAttachment &&
-                object?.EventAttachment?.find(item => item.type === 'POSTCARD')?.imageUrl ? (
+                object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
                     src={`${process.env.REACT_APP_STATIC_URL}${
-                      object?.EventAttachment?.find(item => item.type === 'POSTCARD')?.imageUrl
+                      object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl
                     }`}
                     alt="heroImage"
                     className="w-full"
@@ -198,7 +188,7 @@ export const ObjectPage = () => {
                 {object?.name || ''}
               </p>
             </div>
-            {object?.EventContact?.country && object?.address && (
+            {(object?.EventContact?.country || object?.EventContact?.district) && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -209,8 +199,8 @@ export const ObjectPage = () => {
                 className="flex justify-center"
               >
                 <span>{object?.EventContact?.country || ''}</span>
-                <span>/</span>
-                <span>{object?.address || ''}</span>
+                {object?.EventContact?.district && <span>/</span>}
+                <span>{object?.EventContact?.district || ''}</span>
               </p>
             )}
             <div
