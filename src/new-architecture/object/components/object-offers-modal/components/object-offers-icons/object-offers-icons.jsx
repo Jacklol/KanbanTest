@@ -9,7 +9,10 @@ export const ObjectOffersIcons = ({ icon }) => {
     console.log(icon);
   }, []);
   return (
-    <div style={{ gap: px(8) }} className="flex items-center justify-center">
+    <div
+      style={{ gap: px(8), paddingTop: px(10), paddingBottom: px(20) }}
+      className="flex items-center justify-center"
+    >
       <div style={{ gap: px(8) }} className="flex items-center justify-center">
         <div
           className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${

@@ -198,9 +198,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     sectors={sortedSectors}
                     setCurrentSector={setCurrentSector}
                   />
-                  <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
-                    <ObjectOffersIcons icon={currentIcon?.value} />
-                  </div>
+                  <ObjectOffersIcons icon={currentIcon?.value} />
                   <ObjectOffersTarifCards tarifCards={tarifCards} />
                 </>
               )}
@@ -697,30 +695,34 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ]}
                   />
                 )}
-                <FieldGroupView
-                  title="Возврат денег"
-                  options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
-                  items={[
-                    { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
-                    // eslint-disable-next-line sonarjs/no-duplicate-string
-                    currentSector?.accessGroup?.refund75 && {
-                      label: `${currentSector?.accessGroup?.refund75} возврат в период (часов)`,
-                      value: '72-120',
-                      checkBox: false,
-                    },
-                    currentSector?.accessGroup?.refund50 && {
-                      label: `50 % возврат за (часов)`,
-                      value: `${currentSector?.accessGroup?.refund50}-71` || '25-71',
-                      checkBox: false,
-                    },
-                    currentSector?.accessGroup?.refund0 && {
-                      label: '0 % возврат за менее (часов)',
-                      value: `${currentSector?.accessGroup?.refund0}-24` || '0-24',
-                      checkBox: false,
-                    },
-                    { label: '100 % при отказе в заезде', checkBox: 'green' },
-                  ]}
-                />
+                {currentSector?.accessGroup?.refund75 &&
+                  currentSector?.accessGroup?.refund50 &&
+                  currentSector?.accessGroup?.refund0 && (
+                    <FieldGroupView
+                      title="Возврат денег"
+                      options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
+                      items={[
+                        { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
+                        // eslint-disable-next-line sonarjs/no-duplicate-string
+                        currentSector?.accessGroup?.refund75 && {
+                          label: `${currentSector?.accessGroup?.refund75} возврат в период (часов)`,
+                          value: '72-120',
+                          checkBox: false,
+                        },
+                        currentSector?.accessGroup?.refund50 && {
+                          label: `50 % возврат за (часов)`,
+                          value: `${currentSector?.accessGroup?.refund50}-71` || '25-71',
+                          checkBox: false,
+                        },
+                        currentSector?.accessGroup?.refund0 && {
+                          label: '0 % возврат за менее (часов)',
+                          value: `${currentSector?.accessGroup?.refund0}-24` || '0-24',
+                          checkBox: false,
+                        },
+                        { label: '100 % при отказе в заезде', checkBox: 'green' },
+                      ]}
+                    />
+                  )}
                 {currentSector?.accessGroup?.discounts.length > 0 && (
                   <FieldGroupView
                     title="Скидки при бронировании"

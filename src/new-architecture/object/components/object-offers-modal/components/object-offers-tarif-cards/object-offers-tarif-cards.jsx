@@ -4,7 +4,7 @@ import { TarifCard } from '../../../../../../components/tarif-card';
 import { px } from '../../../../../utils';
 
 export const ObjectOffersTarifCards = ({ tarifCards }) => (
-  <div className="flex items-center justify-center" style={{ gap: px(10) }}>
+  <div className="flex items-center justify-center" style={{ gap: px(10), height: px(150) }}>
     {tarifCards?.map(tarif => (
       <TarifCard
         key={tarif?.id}
