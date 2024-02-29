@@ -519,7 +519,8 @@ export const ObjectPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: object?.EventContact.termsAndRules.replace('\n', '&#10;') || '',
+                            __html:
+                              object?.EventContact?.termsAndRules?.replace('\n', '&#10;') || '',
                           }}
                         />
                       </div>

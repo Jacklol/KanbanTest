@@ -21,7 +21,7 @@ export const FavouritesCards = () => {
 
   return (
     <>
-      {cards?.length === 1 ? (
+      {cards?.filter(card => !card?.event.deletedAt)?.length === 1 ? (
         <div className='col w-1/2'>
           <div
             onClick={(e) => {
@@ -46,6 +46,7 @@ export const FavouritesCards = () => {
         <>
           <div className='col w-1/2'>
             {cards
+              ?.filter(card => !card?.event?.deletedAt)
               ?.filter((_, index) => index % 2 === 0)
               .map((item, key) => (
                 <div
@@ -76,6 +77,7 @@ export const FavouritesCards = () => {
             className='col w-1/2'
           >
             {cards
+              ?.filter(card => !card?.event?.deletedAt)
               ?.filter((_, index) => index % 2 !== 0)
               .map((item, key) => (
                 <div
