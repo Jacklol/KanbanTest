@@ -7,7 +7,7 @@ import { regexEmail, timeDate } from '../constants/Component';
 import { px } from '../constants/Px';
 import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
-import InputWithDataPicker from './input-with-dataPicker';
+import { InputWithDataPicker } from './input-with-dataPicker';
 
 export const StyledInput = ({
   isBigMarginBottom,
@@ -41,6 +41,7 @@ export const StyledInput = ({
   titleColor,
   center,
   withoutPaddingLeft,
+  readOnly,
 }) => {
   const [isFocus, setIsFocus] = useState(false);
   const onFocus = () => setIsFocus(true);
@@ -69,14 +70,14 @@ export const StyledInput = ({
         height: center ? px(43) : px(60),
         padding: isSettingsProfilePage
           ? `${px(17)} ${px(18)} ${px(17)} ${px(18)} `
-          : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft? px(0):px(18)} `,
+          : `${px(4)} ${px(18)} ${px(4)} ${withoutPaddingLeft ? px(0) : px(18)} `,
         marginBottom: isBigMarginBottom ? px(23) : isMarginBottom ? px(10) : null,
         paddingBottom: center && 0,
         paddingTop: center && 0,
       }}
       onClick={navigate}
     >
-      {!isSettingsProfilePage && !withDatePicker ? (
+      {!isSettingsProfilePage && !withDatePicker && title ? (
         <p
           className={`font-normal text-[black]  ${
             textOpacity ? `opacity-${textOpacity}` : 'opacity-30'
@@ -198,7 +199,7 @@ export const StyledInput = ({
             textAlign: `${center && 'center'}`,
           }}
           className={`outline-none ${
-            cursorPointer && 'cursor-pointer'
+            cursorPointer || readOnly ? 'cursor-pointer' : ''
           } font-normal !text-black focus:outline-none  ${
             bluePlaceholder
               ? ''
@@ -212,6 +213,7 @@ export const StyledInput = ({
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={!!(navigate || disabled)}
+          readOnly={readOnly}
         />
       ) : (
         <input
@@ -234,7 +236,7 @@ export const StyledInput = ({
             height: `${px(26)}`,
           }}
           className={`!text-black outline-none ${
-            cursorPointer && 'cursor-pointer'
+            cursorPointer || readOnly ? 'cursor-pointer' : ''
           } font-normal focus:outline-none  ${
             bluePlaceholder
               ? ''
@@ -248,6 +250,7 @@ export const StyledInput = ({
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={!!(navigate || disabled)}
+          readOnly={readOnly}
         />
       )}
     </div>
