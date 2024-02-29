@@ -241,9 +241,12 @@ export const ProfilePage = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    if (show || showSearch) document.documentElement.classList.add('lock');
-    else document.documentElement.classList.remove('lock');
-  }, [show, showSearch]);
+    if (showSearch) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+  }, [showSearch]);
 
   const zeroId = addLeadingZeros(profile?.id);
   const number = (profile?.name?.length ?? 0) + (profile?.surname?.length ?? 0);

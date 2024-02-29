@@ -101,14 +101,6 @@ export const UserObjectPage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (show || showSearch) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-  }, [show, showSearch]);
-
-  useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
 

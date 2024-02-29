@@ -47,9 +47,9 @@ export const ClubCardsPage = () => {
 
   const sortedCards = useMemo(() => {
     if (sortOption.id === 6) {
-      return cards?.slice().sort(sortOption.cb);
+      return cards ? cards.filter(card => card.deletedAt !== null).sort(sortOption.cb) : [];
     }
-    return cards?.filter(card => card.deletedAt === null).sort(sortOption.cb);
+    return cards ? cards.filter(card => card.deletedAt === null).sort(sortOption.cb) : [];
   }, [cards, sortOption]);
 
   const slider = useMemo(
@@ -79,7 +79,9 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
-  console.log(slider);
+  console.log('CARDS-', cards);
+  console.log('sortedCards--', sortedCards);
+  console.log('CURRENT SORT OPTION---', sortOption);
   return (
     <div className="global-container ">
       <HeaderColorBack onClick={() => navigate(-1)} />
@@ -106,45 +108,62 @@ export const ClubCardsPage = () => {
           >
             Виртуальные карты лояльности для постоянных гостей.
           </p>
-
-          <div
-            className="w-full"
-            style={{
-              padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
-            }}
-          >
-            <FooterSlider
-              slidesPerView={2}
-              gap={20}
-              cards
-              pagination
-              onRealIndexChange={elem => setActiveIndex(elem)}
-              centeredSlides
+          {slider?.length > 0 ? (
+            <div
+              className="w-full"
+              style={{
+                padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+              }}
             >
-              {slider?.map(item => (
-                <SwiperSlide key={item?.id} className="swiper-slide">
-                  <div className="flex w-full justify-center ">
-                    <LoyalCard
-                      color="#fff"
-                      data={{
-                        bgImg: item?.data?.bgImg,
-                        ownerName: 'Имя владельца',
-                        cardType: item?.data?.cardType,
-                        percent: item?.data?.cardDiscount,
-                        openUntill: item?.data?.openUntill,
-                        logo: {
-                          logoSrc: event?.EventAttachment?.filter(
-                            attachment => attachment.type === 'LOGO',
-                          )[0]?.imageUrl,
-                          showLogo: item?.showLogo,
-                        },
-                      }}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </FooterSlider>
-          </div>
+              <FooterSlider
+                slidesPerView={2}
+                gap={20}
+                cards
+                pagination
+                onRealIndexChange={elem => setActiveIndex(elem)}
+                centeredSlides
+              >
+                {slider?.map(item => (
+                  <SwiperSlide key={item?.id} className="swiper-slide">
+                    <div className="flex w-full justify-center ">
+                      <LoyalCard
+                        color="#fff"
+                        data={{
+                          bgImg: item?.data?.bgImg,
+                          ownerName: 'Имя владельца',
+                          cardType: item?.data?.cardType,
+                          percent: item?.data?.cardDiscount,
+                          openUntill: item?.data?.openUntill,
+                          logo: {
+                            logoSrc: event?.EventAttachment?.filter(
+                              attachment => attachment.type === 'LOGO',
+                            )[0]?.imageUrl,
+                            showLogo: item?.showLogo,
+                          },
+                        }}
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </FooterSlider>
+            </div>
+          ) : (
+            <div
+              style={{
+                paddingTop: px(20),
+              }}
+            >
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="text-center font-normal opacity-50"
+              >
+                Карты не найдены
+              </p>
+            </div>
+          )}
 
           <div
             style={{

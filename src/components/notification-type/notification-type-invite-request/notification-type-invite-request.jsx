@@ -11,7 +11,6 @@ export const NotificationTypeInviteRequest = ({
   states: { setRegistrationCardProfileId, setRegistrationEventId, setRegistrationCardModalOpen },
 }) => {
   const navigate = useNavigate();
-
   const notificationMessage = useMemo(
     () => ({
       cardActiveDate: item?.body?.cardActiveDate
@@ -39,6 +38,7 @@ export const NotificationTypeInviteRequest = ({
     }),
     [item],
   );
+
   return (
     <div className="flex w-full flex-col items-start justify-start" style={{ gap: px(20) }}>
       <p>ЗАПРОС КАРТЫ:</p>
@@ -56,7 +56,7 @@ export const NotificationTypeInviteRequest = ({
           className="break-words text-[#0A84FE]"
           aria-hidden
           onClick={() => {
-            setRegistrationCardProfileId(item?.profileId);
+            setRegistrationCardProfileId(item?.body?.holderProfileId);
             setRegistrationEventId(item?.eventId);
             setRegistrationCardModalOpen(true);
           }}
@@ -128,7 +128,7 @@ export const NotificationTypeInviteRequest = ({
             navigate(`/present-card`, {
               state: {
                 cardId: item?.body?.cardId,
-                profileId: item?.profileId,
+                profileId: item?.body?.holderProfileId,
                 profileName: `${item?.body?.holderName || ''} ${item?.body?.holderSurname || ''}`,
                 presentCardFrom: 'notifications',
               },

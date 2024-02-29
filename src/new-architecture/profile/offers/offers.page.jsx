@@ -7,6 +7,7 @@ import { addLeadingZeros } from '../../../constants/Function';
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
 import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
@@ -132,7 +133,7 @@ export const OffersPage = () => {
                 ? `${process.env.REACT_APP_STATIC_URL}${
                     object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
                   }`
-                : '/offer-menu-image.png'
+                : `${avatarPlaceholder}`
             }
             alt="map"
             style={{

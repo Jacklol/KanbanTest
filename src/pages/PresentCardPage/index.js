@@ -97,7 +97,11 @@ export const PresentCardPage = () => {
 
       if (payload?.statusCode === 200 || payload?.statusCode === 409) {
         setDisabledButtonSubmit(false);
-        navigate(state?.presentCardFrom === 'notifications' ? '/notifications' : '/card-types');
+        if (state?.presentCardFrom === 'notifications') {
+          navigate('/notifications');
+        } else {
+          navigate('/card-types');
+        }
       } else if (payload?.statusCode === 404 || payload?.statusCode === 400) {
         setInvalidId(true);
         setShowAlertInvalidId(true);

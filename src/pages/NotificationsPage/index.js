@@ -75,6 +75,7 @@ export const NotificationsPage = () => {
   useEffect(() => {
     dispatch(getNotification());
   }, []);
+  console.log(notification);
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}

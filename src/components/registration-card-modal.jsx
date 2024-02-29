@@ -92,7 +92,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
             style={{ paddingBottom: px(25) }}
           >
             <p
-              className="font-light"
+              className="... w-full truncate font-light"
               style={{
                 fontSize: px(32),
                 lineHeight: px(43),
@@ -175,7 +175,10 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Спортивная команда</h4>
                   {registrationCardInformation?.sportAchievementsTeam && (
-                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      className="w-full break-words"
+                    >
                       {registrationCardInformation?.sportAchievementsTeam}
                     </p>
                   )}
@@ -183,7 +186,10 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Спортивный клуб</h4>
                   {registrationCardInformation?.sportAchievementsClub && (
-                    <p style={{ fontSize: px(15), lineHeight: px(20) }}>
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      className="w-full break-words"
+                    >
                       {registrationCardInformation?.sportAchievementsClub}
                     </p>
                   )}

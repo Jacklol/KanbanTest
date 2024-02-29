@@ -21,6 +21,7 @@ export const Modal = ({
     } else {
       document.documentElement.classList.remove('lock');
     }
+    return () => document.documentElement.classList.remove('lock');
   }, [show]);
   return modalRoot
     ? noDraggable

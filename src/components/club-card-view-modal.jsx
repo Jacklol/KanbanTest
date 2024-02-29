@@ -18,7 +18,6 @@ export const ClubCardViewModal = ({
   setCards,
   removeDeleteButton,
 }) => {
-  const navigate = useNavigate();
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const handleComponentClick = id => {
@@ -251,7 +250,6 @@ export const ClubCardViewModal = ({
                   <Button
                     onClick={() => {
                       onClickButtonDelete(data?.id);
-                      navigate(-1);
                     }}
                     className="w-full"
                     height={60}

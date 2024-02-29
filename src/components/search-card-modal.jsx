@@ -165,7 +165,9 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             title={`${
               searchNumberCardValue === ''
                 ? 'Введите номер карты'
-                : searchPhoneNumberValue === '' && searchProfileIdValue === ''
+                : searchPhoneNumberValue === '' &&
+                    searchProfileIdValue === '' &&
+                    setSearchPhoneNumberValue === ''
                   ? 'Введите Номер телефона или ID Кабинета'
                   : 'Поиск не дал результатов'
             }`}

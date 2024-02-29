@@ -18,6 +18,8 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
     } else {
       document.documentElement.classList.remove('lock');
     }
+
+    return () => document.documentElement.classList.remove('lock');
   }, [show]);
   return (
     // eslint-disable-next-line react/jsx-no-useless-fragment
