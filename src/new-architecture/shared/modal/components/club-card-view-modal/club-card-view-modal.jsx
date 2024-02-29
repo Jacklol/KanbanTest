@@ -4,13 +4,13 @@ import { useNavigate } from 'react-router';
 
 import { getCardHolderCards } from '../../../../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
+import { getEvent } from '../../../../../api/event';
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
 import { BackButton, CardInformation, CircleButton } from '../../..';
 import { Button } from '../../../button';
-import { getEvent } from '../../../../../api/event';
 
 export const ClubCardViewModal = ({
   data,

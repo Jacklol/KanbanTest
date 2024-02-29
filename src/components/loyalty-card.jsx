@@ -40,8 +40,8 @@ export const LoyaltyCard = ({
       className="flex w-full"
     >
       <div className="relative" style={{ width: px(41), height: px(32), overflow: 'hidden' }}>
-        <div className="absolute z-[2]" style={{ top: px(0), left: px(0) }}>
-          <Icon type={TypesIcon.CARD} viewBox="0 0 41 33.02" width={px(41)} height={px(32)} />
+        <div className="absolute z-[2] overflow-hidden" style={{ top: px(0), left: px(0) }}>
+          <Icon type={TypesIcon.CARD} viewBox="0 0 41 33.02" width={px(41)} height={px(33)} />
         </div>
         {profileLogo && (
           <img

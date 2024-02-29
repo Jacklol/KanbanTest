@@ -95,14 +95,26 @@ export const PresentCardPage = () => {
 
       const { payload } = await dispatch(cardHolderAccept({ profileId, data: jsonData }));
 
-      if (payload?.statusCode === 200 || payload?.statusCode === 409) {
+      console.log('test data', payload, payload?.statusCode);
+
+      if (
+        payload?.statusCode === 200 ||
+        payload?.status === 200 ||
+        payload?.statusCode === 409 ||
+        payload?.status === 409
+      ) {
         setDisabledButtonSubmit(false);
         if (state?.presentCardFrom === 'notifications') {
           navigate('/notifications');
         } else {
           navigate('/card-types');
         }
-      } else if (payload?.statusCode === 404 || payload?.statusCode === 400) {
+      } else if (
+        payload?.statusCode === 404 ||
+        payload?.status === 404 ||
+        payload?.statusCode === 400 ||
+        payload?.status === 400
+      ) {
         setInvalidId(true);
         setShowAlertInvalidId(true);
       }
