@@ -12,8 +12,8 @@ import {
 } from '../../../../components';
 import { profileSelector } from '../../../../selectors/profile';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { CardInformation, CircleButton } from '../../../shared';
-import { px } from '../../../utils';
+import { CardInformation, CircleButton, ScrollButtonsContainer } from '../../../shared';
+import { format2DigitDate, px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
 
@@ -33,7 +33,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
     data: { object },
   } = useObject();
   const clubCards = useMemo(
-    () => object.ClubCards.filter(clubCard => !clubCard.deletedAt),
+    () => object?.ClubCards?.filter(clubCard => !clubCard?.deletedAt),
     [object],
   );
 
@@ -69,23 +69,13 @@ export const ClubCardsModal = ({ show, onClose }) => {
           displayLogo: card?.displayLogo,
           logoSrc: object?.EventAttachment?.filter(attachment => attachment.type === 'LOGO')[0]
             ?.imageUrl,
-          openUntill: (() => {
-            const openUntillDate = card.openUntill;
-            if (openUntillDate) {
-              return new Date(openUntillDate).toLocaleDateString('en-US', {
-                year: '2-digit',
-                month: '2-digit',
-              });
-            }
-            return '00/00';
-          })(),
+          openUntill: format2DigitDate(card?.openUntill),
+          cardPaymentType: card?.cardPaymentType,
         },
       })),
     [clubCards],
   );
-
-  console.log('clubCards', clubCards);
-
+  console.log(clubCards);
   return (
     <>
       <div className="draggable-modal-container z-[101]">
@@ -258,40 +248,35 @@ export const ClubCardsModal = ({ show, onClose }) => {
                   </p>
                 </div>
               )}
-              <div className="bottom_overlay-buttons">
-                <div
-                  style={{
-                    gap: px(10),
-                  }}
-                  className="flex"
-                >
-                  {clubCards?.[activeIndex]?.cardPaymentType === 'FREE' && (
-                    <CircleButton
-                      onClick={() => {
-                        setOpenRequestClubCardModal(true);
-                      }}
-                      icon={{
-                        type: TypesIcon.HAND,
-                        viewBox: '0 0 19 26',
-                        width: px(19.34),
-                        height: px(25.49),
-                      }}
-                      className="text-[#0A84FE]"
-                    />
-                  )}
-                  {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
-                    <CircleButton
-                      icon={{
-                        type: TypesIcon.RUB,
-                        viewBox: '0 0 24 24',
-                        width: px(24),
-                        height: px(24),
-                      }}
-                      className="flex items-center justify-center text-[#0A84FE]"
-                    />
-                  )}
-                </div>
-              </div>
+              {clubCards?.[activeIndex]?.cardPaymentType === 'FREE' && (
+                <ScrollButtonsContainer>
+                  <CircleButton
+                    onClick={() => {
+                      setOpenRequestClubCardModal(true);
+                    }}
+                    icon={{
+                      type: TypesIcon.HAND,
+                      viewBox: '0 0 19 26',
+                      width: px(19.34),
+                      height: px(25.49),
+                    }}
+                    className="text-[#0A84FE]"
+                  />
+                </ScrollButtonsContainer>
+              )}
+              {clubCards?.[activeIndex]?.cardPaymentType === 'PAID' && (
+                <ScrollButtonsContainer>
+                  <CircleButton
+                    icon={{
+                      type: TypesIcon.RUB,
+                      viewBox: '0 0 24 24',
+                      width: px(24),
+                      height: px(24),
+                    }}
+                    className="flex items-center justify-center text-[#0A84FE]"
+                  />
+                </ScrollButtonsContainer>
+              )}
             </div>
           </main>
         </div>

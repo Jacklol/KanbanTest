@@ -120,6 +120,7 @@ export const toISO8601 = (data, hour) => {
     // eslint-disable-next-line no-unsafe-optional-chaining
     `${selectionsDate?.month?.indexOf(data?.month) + 1} ${data?.day} ${data?.year} ${hour?.hour}`,
   );
+  console.log(date);
   return date.toISOString();
 };
 
@@ -185,8 +186,8 @@ export function formatDateForCardGet(month, year) {
   const formattedYear = year?.toString()?.slice(-2);
   return `${formattedMonth}/${formattedYear}`;
 }
-export const formatMonth = sring => {
-  const formattedMonth = months?.[sring];
+export const formatMonth = string => {
+  const formattedMonth = months?.[string];
 
   return `${formattedMonth}`;
 };
@@ -233,7 +234,8 @@ export function addYearsToDate(years) {
       break;
     }
     case 'Точная дата': {
-      return 'Точная дата';
+      newDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+      break;
     }
     case 'Бессрочно': {
       return '00/00';

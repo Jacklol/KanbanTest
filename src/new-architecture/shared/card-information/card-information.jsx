@@ -107,7 +107,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                     <div className="flex flex-col items-start justify-start">
                       {el.text.map(item => (
                         <React.Fragment key={item.label + item.value}>
-                          {item.label && item.value && (
+                          {item.label && item.value ? (
                             <p
                               style={{
                                 fontSize: px(15),
@@ -117,8 +117,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                             >
                               {item.label} {item.value}
                             </p>
-                          )}
-                          {item.value && (
+                          ) : (
                             <p
                               style={{
                                 fontSize: px(20),

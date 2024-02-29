@@ -29,6 +29,7 @@ export const ClubCardsPage = () => {
   const [showSortModal, setShowSortModal] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   useEffect(() => {
@@ -41,7 +42,9 @@ export const ClubCardsPage = () => {
     const fetchData = async () => {
       try {
         const response = await getCardHolderCards();
-        setCards(response.data || []);
+        if (response?.data) {
+          setCards(response.data || []);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -51,11 +54,17 @@ export const ClubCardsPage = () => {
   }, []);
   const onClickButtonDelete = async cardId => {
     try {
+      setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
       const response = await getCardHolderCards();
-      setCards(response.data || []);
+      if (response?.data.length > 0) {
+        setCards(response.data || []);
+        setDisabledButtonDelete(false);
+      }
     } catch (error) {
       console.error('Error deleting card:', error);
+    } finally {
+      setDisabledButtonDelete(false);
     }
   };
 
@@ -225,15 +234,23 @@ export const ClubCardsPage = () => {
                       text: [
                         {
                           label: 'Email:',
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
                         },
                         {
-                          value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mainPhone,
                         },
                         {
-                          value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
+                          value:
+                            sortedCards?.[activeIndex]?.card?.event?.EventContact?.secondaryPhone,
                         },
                       ],
+                      disabled:
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.email === '' &&
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.mainPhone === '' &&
+                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
+                          ?.secondaryPhone === '',
                     },
                   ]}
                   dropDown
@@ -249,6 +266,7 @@ export const ClubCardsPage = () => {
                     marginBottom={20}
                     bgColor="#FA0303"
                     color="#ffffff"
+                    disabled={disabledButtonDelete}
                   >
                     Удалить карту
                   </Button>

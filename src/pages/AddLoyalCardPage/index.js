@@ -46,12 +46,14 @@ export const AddLoyalCardPage = () => {
   const [showCardDiscountPicker, setShowCardDiscountPicker] = useState(false);
   const [showCardActiveDatePicker, setShowCardActiveDatePicker] = useState(false);
   const [cardImage, setCardImage] = useState();
+  const [disabledButtonCreate, setDisabledButtonCreate] = useState(false);
+  const [event, setEvent] = useState([]);
+
   useEffect(() => {}, [selectedOption]);
 
   const handleOptionChange = event => {
     setSelectedOption(event.target.value);
   };
-
   const handleNavigateBack = () => {
     navigate('/card-types');
   };
@@ -71,13 +73,15 @@ export const AddLoyalCardPage = () => {
     });
   };
 
-  const [event, setEvent] = useState([]);
-
+  console.log(event);
   useEffect(() => {
     const fetchEvent = async () => {
       try {
         const eventData = await getEvent({ id: activeId });
-        setEvent(eventData.data);
+        if (eventData?.data) {
+          setEvent(eventData.data);
+        }
+        console.log('eventData', eventData);
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -87,6 +91,7 @@ export const AddLoyalCardPage = () => {
 
   const onClickButtonSubmit = async () => {
     try {
+      setDisabledButtonCreate(true);
       const formData = new FormData();
       formData.append('allowance', values?.allowance || '');
       formData.append('generalInformation', values?.generalInformation || '');
@@ -121,6 +126,8 @@ export const AddLoyalCardPage = () => {
       }
     } catch (error) {
       console.error('Error during submission:', error);
+    } finally {
+      setDisabledButtonCreate(false);
     }
   };
   useEffect(() => {
@@ -438,7 +445,7 @@ export const AddLoyalCardPage = () => {
                 text: [
                   {
                     label: 'Email:',
-                    value: event?.EventContact?.mail,
+                    value: event?.EventContact?.email,
                   },
                   {
                     value: event?.EventContact?.mainPhone,
@@ -459,6 +466,7 @@ export const AddLoyalCardPage = () => {
             borderRadius={0}
             marginTop={20}
             marginBottom={20}
+            disabled={disabledButtonCreate}
           >
             Создать
           </Button>

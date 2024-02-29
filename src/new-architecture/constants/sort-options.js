@@ -33,6 +33,7 @@ export const sortOptions = [
     cb: (a, b) => b.id - a.id,
   },
 ];
+
 export const sortOptionsCards = [
   {
     id: 0,

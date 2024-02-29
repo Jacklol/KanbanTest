@@ -4,7 +4,7 @@ import { formatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 
 export const PeriodBlock = ({
-  openPicker,
+  show,
   gap = 14,
   paddingBottom = 20,
   pickerDate,
@@ -101,16 +101,8 @@ export const PeriodBlock = ({
                       className={`font-normal ${
                         element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
                       } `}
-                      onClick={() => {
-                        if (activeDate === 'Точная дата' && element?.id === 1) {
-                          openPicker();
-                        }
-                      }}
-                      onKeyDown={() => {
-                        if (activeDate === 'Точная дата' && element?.id === 1) {
-                          openPicker();
-                        }
-                      }}
+                      onClick={show}
+                      onKeyDown={show}
                     >
                       {element?.time}
                     </div>

@@ -59,13 +59,14 @@ export const LoyalCard = ({
       {percent || 0}%
     </p>
     <div className="flex flex-row justify-between">
-      <div>
+      <div className="w-full">
         <p
-          className="font-light"
+          className="... truncate font-light"
           style={{
             fontSize: px(8),
             lineHeight: px(10),
             color: bgImg ? '#fff' : '#000',
+            width: px(85),
           }}
         >
           {ownerName}

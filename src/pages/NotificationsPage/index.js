@@ -27,11 +27,10 @@ import {
   offersSelector,
 } from '../../selectors/notification';
 import { TypesIcon } from '../../types/TypesIcon';
+import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 
 export const NotificationsPage = () => {
-  const navigate = useNavigate();
   const { state } = useLocation();
-  console.log('STATE:?', state);
   const { showSearch, setShowSearch } = useContext(StateContext);
   // states for RegistrationCardModal
   const [registrationCardProfileId, setRegistrationCardProfileId] = useState();
@@ -76,11 +75,6 @@ export const NotificationsPage = () => {
   useEffect(() => {
     dispatch(getNotification());
   }, []);
-  useEffect(() => {
-    console.log(registrationCardProfileId, registrationCardModalOpen);
-    console.log(eventId);
-  }, [registrationCardProfileId]);
-  console.log('NOTIFICATIONS>>', notification);
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -301,6 +295,8 @@ export const NotificationsPage = () => {
                                   <NotificationTypeInvite item={item} />
                                 ) : item?.notificationType === 'INVITE_RESPONSE' ? (
                                   <NotificationTypeInviteResponse item={item} />
+                                ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
+                                  <NotificationTypeInviteResponseDirect item={item} />
                                 ) : (
                                   ''
                                 )}

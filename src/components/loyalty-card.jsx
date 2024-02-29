@@ -23,7 +23,7 @@ export const LoyaltyCard = ({
   <div
     style={{
       height: px(210),
-      padding: `${px(6)} ${px(0)} ${px(8)}   ${px(10)}`,
+      padding: `${px(6)} ${px(10)} ${px(8)}   ${px(10)}`,
     }}
     className={`border-[1px] border-solid  ${
       activeCardId === cardNumber ? 'border-[#0A84FE]' : 'border-[#DDDDDD]'
@@ -35,47 +35,52 @@ export const LoyaltyCard = ({
       style={{
         gap: px(10),
         paddingLeft: px(8),
+        paddingRight: px(8),
       }}
-      className="flex"
+      className="flex w-full"
     >
       <div className="relative" style={{ width: px(41), height: px(32), overflow: 'hidden' }}>
         <div className="absolute z-[2]" style={{ top: px(0), left: px(0) }}>
-          <Icon type={TypesIcon.CARD} viewBox="0 0 41 32.02" width={px(41)} height={px(32)} />
+          <Icon type={TypesIcon.CARD} viewBox="0 0 41 33.02" width={px(41)} height={px(32)} />
         </div>
-        <img
-          src={`${process.env.REACT_APP_STATIC_URL}${profileLogo}`}
-          className="absolute z-[1]"
-          style={{
-            width: px(30),
-            height: px(30),
-            borderRadius: '100%',
-            top: px(1.5),
-            left: px(1),
-          }}
-          alt="imglogo"
-        />
+        {profileLogo && (
+          <img
+            src={`${process.env.REACT_APP_STATIC_URL}${profileLogo}`}
+            className="absolute z-[1]"
+            style={{
+              width: px(30),
+              height: px(30),
+              borderRadius: '100%',
+              top: px(1.5),
+              left: px(1),
+            }}
+            alt="imglogo"
+          />
+        )}
       </div>
       <div>
         <p
           style={{
             fontSize: px(15),
             lineHeight: px(20),
+            width: px(203),
+            height: px(20),
           }}
-          className="font-light"
+          className="... w-full truncate font-light"
         >
           {profileName}
         </p>
-        {location && (
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className="font-light opacity-50 "
-          >
-            {location}
-          </p>
-        )}
+        <p
+          style={{
+            fontSize: px(15),
+            lineHeight: px(20),
+            width: px(203),
+            height: px(20),
+          }}
+          className="... w-full truncate font-light opacity-50"
+        >
+          {location}
+        </p>
         <p
           style={{
             fontSize: px(15),

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import Picker from 'react-mobile-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -8,6 +9,7 @@ import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
   Button,
+  CustomAlert,
   DatePicker,
   Main,
   ObjectDescriptionTextarea,
@@ -33,113 +35,93 @@ import { cardSelector } from '../../selectors/card';
 export const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { state, pathname } = useLocation();
+  const { state } = useLocation();
   const card = useSelector(cardSelector);
   const date = new Date();
-  const hour = date?.getHours();
-  const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
-  const [show, setShow] = useState(false);
+  const [showPeriodEndPicker, setShowPeriodEndPicker] = useState(false);
   const [toggle, setToggle] = useState(true);
+  const currentYear = useMemo(
+    () =>
+      card?.activeDate === '1 год'
+        ? date.getFullYear() + 1
+        : card?.activeDate === '2 года'
+          ? date.getFullYear() + 2
+          : date.getFullYear() + 5,
+    [card],
+  );
   const [values, setValues] = useState({
-    profileId: `ID ${addLeadingZeros(state?.profileId) || '0000'}`,
+    profileId: `ID ${state?.profileId || ''}`,
     comment: '',
-    endTime: `${hour}:00` || '1:00',
-    day: `${currentDay}` || '1',
+    endTime: `${date?.getHours()}:00` || '1:00',
+    day: `${date.getDate()}` || '1',
     month: selectionsDate?.month[currentMonth] || 'Январь',
-    year: `${currentYear + 5}` || '2023',
+    year: '',
   });
+  useEffect(() => {
+    setValues(prevValues => ({ ...prevValues, year: currentYear }));
+  }, [card, currentYear]);
+
   const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
-  const handleChangeCode = event => {
-    const number = event?.target?.value?.replace(/[^1-9]/g, '');
-    setValues({
-      ...values,
-      profileId: `ID ${addLeadingZeros(number)}`,
-    });
-  };
-  const openPicker = () => {
-    setShow(true);
-  };
-  const onchangeValue = value => {
+  const [invalidId, setInvalidId] = useState(false);
+  const [showAlertInvalidId, setShowAlertInvalidId] = useState(false);
+  const onChangeValue = value => {
     setValues({
       ...values,
       day: value?.day,
       month: value?.month,
       year: value?.year,
+      endTime: value?.endTime,
     });
   };
-  console.log('STATE state?.cardId:', state?.cardId);
-
   const onCLickButtonSubmit = async () => {
-    if (state?.presentCardFrom === 'notifications') {
+    try {
+      setDisabledButtonSubmit(true);
+
       const jsonData = {
-        status: 'ACTIVE',
+        status: state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
         message: values?.comment,
         cardId: Number(state?.cardId),
         openUntill: toISO8601(
           { month: values?.month, day: values?.day, year: values?.year },
-          {
-            hour: values?.endTime,
-          },
+          { hour: values?.endTime },
         ),
       };
-      const { payload } = await dispatch(
-        cardHolderAccept({ profileId: state?.profileId, data: jsonData }),
-        setDisabledButtonSubmit(true),
-      );
-      if (payload?.status === 201 || payload?.status === 409) {
+      console.log(jsonData?.openUntill);
+      const profileId =
+        state?.presentCardFrom === 'notifications'
+          ? state?.profileId
+          : Number.parseInt(values?.profileId.replaceAll(/\D/g, ''), 10);
+
+      const { payload } = await dispatch(cardHolderAccept({ profileId, data: jsonData }));
+
+      if (payload?.statusCode === 200 || payload?.statusCode === 409) {
         setDisabledButtonSubmit(false);
-        navigate(`/notifications`);
+        navigate(state?.presentCardFrom === 'notifications' ? '/notifications' : '/card-types');
+      } else if (payload?.statusCode === 404 || payload?.statusCode === 400) {
+        setInvalidId(true);
+        setShowAlertInvalidId(true);
       }
-    } else {
-      const formDateFile = new FormData();
-      console.log('values', values);
-      formDateFile.append('profileId', values?.profileId?.replace(/[^1-9]/g, ''));
-      formDateFile.append('cardId', state?.cardId?.toString());
-      formDateFile.append('message', values?.comment);
-      formDateFile.append('status', 'INVITED');
-      formDateFile.append(
-        'openUntill',
-        toISO8601(
-          { month: values?.month, day: values?.day, year: values?.year },
-          {
-            hour: values?.endTime,
-          },
-        ),
-      );
-      formDateFile.append('files', []);
-      const { payload } = await dispatch(cardHolderInvite(formDateFile));
-      console.log(payload);
-      setDisabledButtonSubmit(true);
-      if (payload?.status === 201 || payload?.status === 409) {
-        setDisabledButtonSubmit(false);
-        navigate(`/card-types`);
-      }
+    } catch (error) {
+      console.error('An error occurred:', error);
+    } finally {
+      setDisabledButtonSubmit(false);
     }
   };
-
-  // formDateFile.append(
-  //   'status',
-  //   state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
-  // );
-
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));
     }
   }, [state?.cardId]);
-  console.log('state?.cardId', state?.cardId);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
   const activeId = useSelector(authActiveIdSelector);
   const [event, setEvent] = useState([]);
   useEffect(() => {
     const fetchEvent = async () => {
       try {
         const eventData = await getEvent({ id: activeId });
-        setEvent(eventData.data);
+        if (eventData?.data) {
+          setEvent(eventData.data);
+        }
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -160,16 +142,16 @@ export const PresentCardPage = () => {
       <DatePicker
         isLine
         singleItem
-        title="Дата"
-        show={show}
-        setShow={setShow}
+        title="Конец периода"
+        show={showPeriodEndPicker}
+        setShow={setShowPeriodEndPicker}
         data={createObjectDram(
           ['month', 'day', 'year'],
           periodData?.month,
           periodData?.day,
           periodData?.year,
         )}
-        setPickerValue={onchangeValue}
+        setPickerValue={onChangeValue}
         pickerValue={values}
         buttonTitle="Применить"
       />
@@ -198,7 +180,7 @@ export const PresentCardPage = () => {
                 <input
                   type="text"
                   name="my-input"
-                  className="font-normal"
+                  className={`font-normal ${invalidId ? 'text-[#fa0202]' : ''}`}
                   style={{
                     height: px(36),
                     width: px(120),
@@ -211,7 +193,14 @@ export const PresentCardPage = () => {
                   }}
                   maxLength="10"
                   value={values.profileId}
-                  onChange={handleChangeCode}
+                  onChange={e => {
+                    setValues(prevValues => ({
+                      ...prevValues,
+                      profileId: `ID ${e.target.value.replaceAll(/\D/g, '')}`,
+                    }));
+                    setInvalidId(false);
+                    setDisabledButtonSubmit(false);
+                  }}
                 />
               </div>
             ),
@@ -287,13 +276,17 @@ export const PresentCardPage = () => {
                 {toggle && (
                   <PeriodBlock
                     date={{
-                      day: `${currentDay}`,
-                      time: `${hour}:00`,
+                      day: `${date.getDate()}`,
+                      time: `${date?.getHours()}:00`,
                       month: formatMonth(selectionsDate?.month[currentMonth]),
-                      year: formatYear(currentYear.toString()),
+                      year: formatYear(date.getFullYear().toString()),
                     }}
                     activeDate={card?.activeDate}
-                    openPicker={openPicker}
+                    show={() => {
+                      if (card?.activeDate === 'Точная дата') {
+                        setShowPeriodEndPicker(true);
+                      }
+                    }}
                     pickerDate={values}
                   />
                 )}
@@ -317,11 +310,12 @@ export const PresentCardPage = () => {
                 }}
                 objectKey="comment"
                 value={values?.comment}
-                setValue={(_, comment) =>
-                  setValues({
+                setValue={(_, comment) => {
+                  setValues(prevValues => ({
+                    ...prevValues,
                     comment: capitalizeFirstLetter(comment),
-                  })
-                }
+                  }));
+                }}
               />
             ),
           },
@@ -339,6 +333,16 @@ export const PresentCardPage = () => {
       >
         Вручить карту
       </Button>
+      {showAlertInvalidId && (
+        <CustomAlert
+          onClickButtonSubmit={() => {
+            setShowAlertInvalidId(false);
+          }}
+          title="Введен некорректный ID Кабинета"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </Main>
   );
 };

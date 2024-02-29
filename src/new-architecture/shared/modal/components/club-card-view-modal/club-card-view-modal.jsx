@@ -10,6 +10,7 @@ import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
 import { BackButton, CardInformation, CircleButton } from '../../..';
 import { Button } from '../../../button';
+import { getEvent } from '../../../../../api/event';
 
 export const ClubCardViewModal = ({
   data,
@@ -20,6 +21,8 @@ export const ClubCardViewModal = ({
 }) => {
   const navigate = useNavigate();
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
+  const [event, setEvent] = useState();
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -27,16 +30,20 @@ export const ClubCardViewModal = ({
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
+  console.log(data);
   const onClickButtonDelete = async cardId => {
     try {
+      setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
       const response = await getCardHolderCards();
-      if (setCards) {
+      if (response?.data.length > 0) {
         setCards(response.data || []);
+        setDisabledButtonDelete(false);
       }
     } catch (error) {
       console.error('Error deleting card:', error);
+    } finally {
+      setDisabledButtonDelete(false);
     }
   };
   const [showInfo, setShowInfo] = useState(false);
@@ -49,6 +56,42 @@ export const ClubCardViewModal = ({
 
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
+  const clubCardData = useMemo(
+    () => ({
+      logoUrl:
+        data?.card?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
+          ?.imageUrl || '',
+      cardDiscount: `${data?.card?.cardDiscount}%` || '',
+      profileName: data?.profile?.name || '',
+      openUntill: data?.openUntill || '',
+      cardName: data?.card?.name || '',
+      imageUrl: data?.card?.image?.url || '',
+      receiptConditions: data?.card?.receiptConditions || '',
+      cardPaymentType: data?.card?.cardPaymentType,
+      generalInformation: data?.card?.generalInformation,
+      agreement: data?.card?.agreement,
+      applicationScope: data?.card?.applicationScope,
+      useTerms: data?.card?.useTerms,
+      eventId: data?.card?.eventId,
+    }),
+    [data],
+  );
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const eventData = await getEvent({ id: clubCardData?.eventId });
+        if (eventData?.data) {
+          setEvent(eventData.data);
+        }
+      } catch (error) {
+        console.error('Error fetching event:', error);
+      }
+    };
+    fetchEvent();
+  }, [clubCardData?.eventId]);
+  useEffect(() => {
+    console.log('eventeventevent', event);
+  }, [event]);
   return (
     <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
@@ -78,16 +121,10 @@ export const ClubCardViewModal = ({
                         overflow: 'hidden',
                       }}
                     >
-                      {data?.card?.event?.EventAttachment?.find(
-                        attachment => attachment.type === 'LOGO',
-                      )?.imageUrl && (
+                      {clubCardData?.logoUrl && (
                         <img
                           className="h-full w-full object-cover"
-                          src={`${process.env.REACT_APP_STATIC_URL}${
-                            data?.card?.event?.EventAttachment?.find(
-                              attachment => attachment.type === 'LOGO',
-                            )?.imageUrl
-                          }`}
+                          src={`${process.env.REACT_APP_STATIC_URL}${clubCardData?.logoUrl}`}
                           alt="avatarImage"
                         />
                       )}
@@ -99,7 +136,7 @@ export const ClubCardViewModal = ({
                         className="absolute font-[400] text-[#FA0202]"
                         style={{ fontSize: px(32), lineHeight: px(43), top: px(0), right: px(12) }}
                       >
-                        {data?.card?.cardDiscount}%
+                        {clubCardData?.cardDiscount}
                       </p>
                       <div
                         className="absolute z-[2]"
@@ -109,29 +146,29 @@ export const ClubCardViewModal = ({
                           className="font-[400] uppercase text-white"
                           style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                         >
-                          {data?.profile?.name || ''}
+                          {clubCardData?.profileName}
                         </h3>
                         <div className="flex w-full items-center justify-between">
                           <p
                             className="font-[400] text-white"
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
-                            {format2DigitDate(data?.openUntill) || ''}
+                            {format2DigitDate(clubCardData?.openUntill) || ''}
                           </p>
                           <p
                             className="font-[400] text-white"
                             style={{ fontSize: px(20), lineHeight: px(26) }}
                           >
-                            {data?.card?.name}
+                            {clubCardData?.cardName}
                           </p>
                         </div>
                       </div>
                     </div>
                   </div>
-                  {data?.card?.image?.url && (
+                  {clubCardData?.imageUrl && (
                     <img
                       className="absolute z-[1] h-full w-full object-cover"
-                      src={`${process.env.REACT_APP_STATIC_URL}${data?.card?.image?.url}`}
+                      src={`${process.env.REACT_APP_STATIC_URL}${clubCardData?.imageUrl}`}
                       alt="card-type-view"
                     />
                   )}
@@ -172,23 +209,23 @@ export const ClubCardViewModal = ({
                     {
                       id: 1,
                       title: { label: 'Имя карты' },
-                      value: data?.card?.name,
+                      value: clubCardData?.cardName,
                     },
                     {
                       id: 2,
                       title: { label: 'Статус карты' },
-                      value: `${data?.card?.cardDiscount || 0}%`,
+                      value: clubCardData?.cardDiscount,
                     },
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
-                      value: format2DigitDate(data?.openUntill),
+                      value: format2DigitDate(clubCardData?.openUntill),
                     },
                     {
                       id: 4,
                       title: { label: 'Условия получения' },
-                      value: data?.card?.receiptConditions,
-                      disabled: data?.card?.cardPaymentType === 'FREE',
+                      value: clubCardData?.receiptConditions,
+                      disabled: clubCardData?.cardPaymentType === 'FREE',
                     },
                   ]}
                   cardHolder
@@ -199,44 +236,44 @@ export const ClubCardViewModal = ({
                     {
                       id: 1,
                       title: { label: 'Общая информация' },
-                      text: data?.card?.generalInformation,
-                      disabled: data?.card?.generalInformation === '',
+                      text: clubCardData?.generalInformation,
+                      disabled: clubCardData?.generalInformation === '',
                     },
                     {
                       id: 2,
                       title: { label: 'Где применяется' },
-                      text: data?.card?.applicationScope,
-                      disabled: data?.card?.applicationScope === '',
+                      text: clubCardData?.applicationScope,
+                      disabled: clubCardData?.applicationScope === '',
                     },
                     {
                       id: 3,
                       title: { label: 'Соглашение' },
-                      text: data?.card?.agreement,
-                      disabled: data?.card?.agreement === '',
+                      text: clubCardData?.agreement,
+                      disabled: clubCardData?.agreement === '',
                     },
                     {
                       id: 4,
                       title: { label: 'Регламент использования' },
-                      text: data?.card?.useTerms,
-                      disabled: data?.card?.useTerms === '',
+                      text: clubCardData?.useTerms,
+                      disabled: clubCardData?.useTerms === '',
                     },
                     {
                       id: 5,
                       title: { label: 'Обслуживание клиентов' },
                       disabled:
-                        data?.card?.event?.EventContact?.email === '' &&
-                        data?.card?.event?.EventContact?.mainPhone === '' &&
-                        data?.card?.event?.EventContact?.secondaryPhone === '',
+                        event?.EventContact?.email === '' &&
+                        event?.EventContact?.mainPhone === '' &&
+                        event?.EventContact?.secondaryPhone === '',
                       text: [
                         {
                           label: 'Email:',
-                          value: data?.card?.event?.EventContact?.email,
+                          value: event?.EventContact?.email,
                         },
                         {
-                          value: data?.card?.event?.EventContact?.mainPhone,
+                          value: event?.EventContact?.mainPhone,
                         },
                         {
-                          value: data?.card?.event?.EventContact?.secondaryPhone,
+                          value: event?.EventContact?.secondaryPhone,
                         },
                       ],
                     },
@@ -257,6 +294,7 @@ export const ClubCardViewModal = ({
                     marginBottom={20}
                     bgColor="#FA0303"
                     color="#ffffff"
+                    disabled={disabledButtonDelete}
                   >
                     Удалить карту
                   </Button>
