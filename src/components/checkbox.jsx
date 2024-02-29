@@ -57,7 +57,9 @@ export const Checkbox = ({
             <span
               aria-hidden
               onClick={onClick}
-              className={`checkbox-label-${isChecked ? 'checked' : 'text'}`}
+              className={`checkbox-label-${
+                isChecked ? 'checked' : 'text'
+              } font-[400] !text-[#0873de]`}
               dangerouslySetInnerHTML={{ __html: label }}
             />
           )}
