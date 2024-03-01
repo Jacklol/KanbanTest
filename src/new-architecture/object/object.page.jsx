@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
@@ -31,7 +32,7 @@ import {
 import { favouritesSelector } from '../../selectors/favourites';
 import { newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import { CircleButton, Icon, Modal } from '../shared';
+import { CircleButton, Icon } from '../shared';
 import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
 import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
@@ -115,8 +116,6 @@ export const ObjectPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
-
-  console.log(news);
 
   if (object && object?.status === 'BLOCKED')
     navigate('/holiday', {
@@ -295,6 +294,7 @@ export const ObjectPage = () => {
             </div>
 
             <Tabs
+              setActiveTab={setActiveTab}
               tabsArray={[
                 {
                   title: 'Описание',
@@ -313,14 +313,17 @@ export const ObjectPage = () => {
                       )}
                       {object?.description && (
                         <p
+                          className="break-words"
                           style={{
                             marginBottom: px(27),
                             fontSize: px(20),
                             lineHeight: px(26),
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {object?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: object?.description?.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),
@@ -515,16 +518,12 @@ export const ObjectPage = () => {
                         Условия и правила:
                       </p>
                       <div style={{ paddingRight: px(2) }}>
-                        {/* <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                          {object?.EventContact.termsAndRules || ''}
-                        </p> */}
                         <p
                           className="break-words"
                           style={{
                             paddingRight: px(2),
                             fontSize: px(15),
                             lineHeight: px(20),
-                            /* fontWeight: 400, */
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
@@ -555,6 +554,34 @@ export const ObjectPage = () => {
                       </div>
                     ),
                   },
+                {
+                  title: 'Клубные карты',
+                  body: (
+                    <div className="container" style={{ marginBottom: px(20) }}>
+                      <img
+                        src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
+                        alt="club-cards-object"
+                        style={{ width: px(320), height: px(290) }}
+                      />
+                      {activeTab === 'Клубные карты' && (
+                        <ScrollButtonsContainer>
+                          <CircleButton
+                            onClick={() => {
+                              setShowClubCards(true);
+                            }}
+                            icon={{
+                              type: TypesIcon.EYEOPEN,
+                              viewBox: '0 0 26 18',
+                              width: px(26.47),
+                              height: px(16.87),
+                            }}
+                            className="text-[#0A84FE]"
+                          />
+                        </ScrollButtonsContainer>
+                      )}
+                    </div>
+                  ),
+                },
                 {
                   title: 'Статистика',
                   body: (
@@ -734,6 +761,13 @@ export const ObjectPage = () => {
           title="Проложить маршрут"
           directions={directions}
         />
+        {showClubCards && (
+          <ClubCardsModal
+            show={showClubCards}
+            onClose={() => setShowClubCards(false)}
+            title="Запрос Клубной Карты"
+          />
+        )}
         <ObjectOffersModal
           show={offersOpen}
           onClose={() => {

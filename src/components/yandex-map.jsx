@@ -142,7 +142,13 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 blocked={selectedCard.status}
                 addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
                 address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
-                image={selectedCard?.image}
+                image={
+                  selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                    ? `${process.env?.REACT_APP_STATIC_URL}${
+                        selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      }`
+                    : selectedCard?.image
+                }
                 className="w-full"
                 outlined
                 setShowPopup={SetShowPopup}
