@@ -326,16 +326,19 @@ export const ClubCardsPage = () => {
             />
           )}
           <ScrollButtonsContainer>
-            <CircleButton
-              onClick={() => setShowSortModal(true)}
-              icon={{
-                type: TypesIcon.SORT,
-                viewBox: '0 0 25 24',
-                width: px(25),
-                height: px(23.61),
-              }}
-              className="text-[#0A84FE]"
-            />
+            {sortedCards.length > 1 && (
+              <CircleButton
+                onClick={() => setShowSortModal(true)}
+                icon={{
+                  type: TypesIcon.SORT,
+                  viewBox: '0 0 25 24',
+                  width: px(25),
+                  height: px(23.61),
+                }}
+                className="text-[#0A84FE]"
+              />
+            )}
+
             {sortedCards.length > 0 && (
               <CircleButton
                 onClick={() => {
