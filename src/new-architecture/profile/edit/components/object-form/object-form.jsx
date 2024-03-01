@@ -407,8 +407,8 @@ export const ObjectForm = ({ object }) => {
               items={schemas?.map(schema => ({
                 src: schema.src,
               }))}
-              onEdit={() => navigate(`/object-description/${object?.id}/shema/new`)}
-              onAdd={() => navigate(`/object-description/${object?.id}/shema/new`)}
+              onEdit={() => navigate(`/schemas`)}
+              onAdd={() => navigate(`/schemas`)}
               crop={{
                 width: 141,
                 height: 216,

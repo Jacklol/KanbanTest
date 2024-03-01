@@ -12,6 +12,7 @@ import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Compon
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
@@ -152,20 +153,23 @@ export const ObjectNewsPage = () => {
       title:
         news?.find(
           item =>
-          `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
+            `${process.env.REACT_APP_STATIC_URL}${
+              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
+            }` === images[index]?.src,
         )?.title || '',
       subtitle:
         news?.find(
           item =>
-          `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
+            `${process.env.REACT_APP_STATIC_URL}${
+              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
+            }` === images[index]?.src,
         )?.subtitle || '',
       body:
         news?.find(
           item =>
-            `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
+            `${process.env.REACT_APP_STATIC_URL}${
+              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
+            }` === images[index]?.src,
         )?.body || '',
     });
   }, [JSON.stringify(images), index]);
@@ -403,6 +407,7 @@ export const ObjectNewsPage = () => {
             }}
           >
             <Textarea
+              maxLength={36}
               placeholder="Введите текст не более 36 знаков"
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
@@ -414,11 +419,14 @@ export const ObjectNewsPage = () => {
                 paddingRight: px(18),
               }}
               value={inputsData.title}
-              onChange={title => setInputsData({ ...inputsData, title })}
+              onChange={title =>
+                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
+              }
             />
             <Textarea
+              maxLength={40}
               placeholder="Введите текст не более 40 знаков"
-              title="1. Подзаголовок"
+              title="2. Подзаголовок"
               textareaHight={px(90)}
               style={{
                 height: px(130),
@@ -428,11 +436,14 @@ export const ObjectNewsPage = () => {
                 paddingRight: px(18),
               }}
               value={inputsData.subtitle}
-              onChange={subtitle => setInputsData({ ...inputsData, subtitle })}
+              onChange={subtitle =>
+                setInputsData({ ...inputsData, subtitle: capitalizeFirstLetter(subtitle) })
+              }
             />
             <Textarea
+              maxLength={600}
               placeholder="Введите текст не более 600 знаков"
-              title="1. Текст новости"
+              title="3. Текст новости"
               textareaHight={px(90)}
               style={{
                 height: px(130),
@@ -441,7 +452,7 @@ export const ObjectNewsPage = () => {
                 paddingRight: px(18),
               }}
               value={inputsData.body}
-              onChange={body => setInputsData({ ...inputsData, body })}
+              onChange={body => setInputsData({ ...inputsData, body: capitalizeFirstLetter(body) })}
             />
           </div>
         </div>

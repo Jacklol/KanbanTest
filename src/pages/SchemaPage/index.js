@@ -9,6 +9,7 @@ import { getEvent } from '../../actions/event';
 import { Button, HeaderColorBack } from '../../components';
 import { px } from '../../constants/Px';
 import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { schemaObjectSelector } from '../../selectors/get-event';
@@ -67,7 +68,9 @@ export const SchemaPage = () => {
   };
 
   const del = async () => {
-    await dispatch(deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }));
+    await dispatch(
+      deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id })
+    );
     await dispatch(getEvent({ id }));
     handleNavigateObject();
   };
@@ -197,6 +200,7 @@ export const SchemaPage = () => {
             }}
           >
             <Textarea
+              maxLength={36}
               placeholder="Введите текст не более 36 знаков"
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
@@ -208,7 +212,9 @@ export const SchemaPage = () => {
                 paddingRight: px(18),
               }}
               value={inputsData.title}
-              onChange={title => setInputsData({ ...inputsData, title })}
+              onChange={title =>
+                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
+              }
             />
           </div>
         </div>
