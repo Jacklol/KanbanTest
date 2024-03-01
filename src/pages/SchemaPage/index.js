@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -90,7 +91,12 @@ export const SchemaPage = () => {
         formDateFile.append('eventId', id);
         formDateFile.append('type', 'SCHEMA');
         if (schema?.find(item => item?.src === images[i]?.src)?.id)
-          await dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[i]?.src)?.id }));
+          await dispatch(
+            updateAttachment({
+              data: formDateFile,
+              id: schema?.find(item => item?.src === images[i]?.src)?.id,
+            }),
+          );
         else {
           const { payload } = await dispatch(addAttachment(formDateFile));
           /* if (payload?.status === 201) {

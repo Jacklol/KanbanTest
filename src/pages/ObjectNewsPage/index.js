@@ -146,6 +146,30 @@ export const ObjectNewsPage = () => {
     [index, news],
   );
 
+  useEffect(() => {
+    console.log(images[index]?.src);
+    setInputsData({
+      title:
+        news?.find(
+          item =>
+          `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.title || '',
+      subtitle:
+        news?.find(
+          item =>
+          `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.subtitle || '',
+      body:
+        news?.find(
+          item =>
+            `${process.env.REACT_APP_STATIC_URL}${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.body || '',
+    });
+  }, [JSON.stringify(images), index]);
+
   const longTerm = () => {
     setTime({ hour: `${hour}:00` });
     setEndTime({ hour: `${hour}:00` });
