@@ -26,3 +26,9 @@
   z-index: 1000;
   position: relative;
 }
+/* input disabled #000000 */
+input:disabled{
+  -webkit-text-fill-color: #000000;
+  opacity: 1;
+  color:#000000;
+}
