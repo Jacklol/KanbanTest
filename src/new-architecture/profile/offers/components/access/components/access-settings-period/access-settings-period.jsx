@@ -44,7 +44,10 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
           <p style={{ fontSize: px(20), lineHeight: px(27) }} className="font-normal">
             {pauseType ? 'Делать паузу' : 'Льготное время'}
           </p>
-          <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+          <p
+            style={{ fontSize: px(15), lineHeight: px(20), paddingBottom: px(10) }}
+            className="font-normal"
+          >
             {pauseType ? 'Пропускать в календаре' : 'Выезжайте с комфортом'}
           </p>
         </div>
@@ -88,7 +91,7 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
-                    paddingBottom: px(20),
+                    paddingBottom: px(13),
                   }}
                   className="font-normal  opacity-50"
                 >
@@ -160,7 +163,7 @@ export const AccessSettingsPeriod = ({ pauseType }) => {
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
-                    paddingBottom: px(20),
+                    paddingBottom: px(10),
                   }}
                   className="font-normal  opacity-50"
                 >
