@@ -3,14 +3,24 @@ import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addLegalInformation } from '../../actions/mail/thunks';
-import { Button, CustomAlert, HeaderColorBack } from '../../components';
-import FileUpload from '../../components/ file-upload';
+import { Button, CustomAlert, DatePicker, HeaderColorBack, RoundedButton } from '../../components';
+import { FileUpload } from '../../components/file-upload';
 import { Icon } from '../../components/Icon';
 import { SettingProfileInfo } from '../../components/setting-profile-info';
-import { financePlaceholder, financePlaceholderInfo } from '../../constants/Component';
+import {
+  financePlaceholder,
+  financePlaceholderInfo,
+  nalog,
+  organization,
+} from '../../constants/Component';
 import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { CircleButton, Picker } from '../../new-architecture/shared';
+import {
+  BackButton,
+  CircleButton,
+  Picker,
+  ScrollButtonsContainer,
+} from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const FinanceMainPage = () => {
@@ -76,7 +86,7 @@ export const FinanceMainPage = () => {
   };
   return (
     <div className="search-menu-item-filter-container">
-      <HeaderColorBack
+      <BackButton
         onClick={() => {
           navigate('/profile');
         }}
@@ -166,10 +176,7 @@ export const FinanceMainPage = () => {
             >
               Добавить
             </Button>
-            <div
-              className={`bottom_overlay-buttons 
-        `}
-            >
+            <ScrollButtonsContainer>
               <CircleButton
                 onClick={() => {
                   navigate('/demand', { state: { prevPath: pathname } });
@@ -194,7 +201,7 @@ export const FinanceMainPage = () => {
                   className="text-[#0A84FE]"
                 />
               )}
-            </div>
+            </ScrollButtonsContainer>
             {fileUploadLimit && (
               <CustomAlert
                 onClickButtonSubmit={() => {

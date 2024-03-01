@@ -1,6 +1,6 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -8,9 +8,17 @@ import { getNotification } from '../../actions/notification';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import user from '../../assets/images/jonnyDeph.jpg';
 import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
+import {
+  NotificationTypeInvite,
+  NotificationTypeInviteRequest,
+  NotificationTypeInviteResponse,
+} from '../../components/notification-type';
+import { RegistrationCardModal } from '../../components/registration-card-modal';
 import { StateContext } from '../../components/state-provider';
 import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 import { px } from '../../constants/Px/index';
+import { Icon } from '../../new-architecture/shared';
+import { formatCreditCardNumber } from '../../new-architecture/utils/format-credit-card-number';
 import {
   eventDateSelector,
   eventNameSelector,
@@ -18,45 +26,43 @@ import {
   notificationSelector,
   offersSelector,
 } from '../../selectors/notification';
+import { TypesIcon } from '../../types/TypesIcon';
+import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 
 export const NotificationsPage = () => {
-  const dispatch = useDispatch();
-  const { pathname } = useLocation();
+  const { state } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
-  const paymentMethodsRef = useRef(null);
+  // states for RegistrationCardModal
+  const [registrationCardProfileId, setRegistrationCardProfileId] = useState();
+  const [registrationEventId, setRegistrationEventId] = useState();
+
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
+  const offers = useSelector(offersSelector);
   const eventName = useSelector(eventNameSelector);
   const eventDate = useSelector(eventDateSelector);
-  const offers = useSelector(offersSelector);
-  const [searchReq, setSearchReq] = useState('');
+  const dispatch = useDispatch();
 
-  const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
   const [eventId, setEventId] = useState(0);
-  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
+  const [searchReq, setSearchReq] = useState('');
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
-  const handleClick = url => {
-    fetch(url, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        console.log(data);
-      })
-      .catch(error => {
-        console.error('There was a problem with the fetch operation:', error);
-      });
-  };
+
+  useEffect(() => {
+    if (id === 1) {
+      if (eventId === 0) {
+        setData(notification);
+      } else {
+        setData(events?.filter(ev => ev?.eventName === eventId)[0]?.notifications);
+      }
+    } else {
+      setData(offers);
+    }
+  }, [eventId, events, id, notification, offers]);
   const handleChangeId = id => {
     setId(id);
     setEventId(0);
@@ -65,28 +71,14 @@ export const NotificationsPage = () => {
   const handleChangeEventId = eventId => {
     setEventId(eventId);
   };
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   useEffect(() => {
     dispatch(getNotification());
   }, []);
-
-  useEffect(() => {
-    if (id === 1) {
-      eventId === 0
-        ? setData(notification)
-        : setData(events?.(ev => ev?.eventName === eventId)[0].notifications);
-    } else {
-      setData(offers);
-    }
-  }, [eventId, events, id, notification, offers]);
-
+  console.log(notification);
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
-
       <HeaderWithSearch
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
@@ -111,6 +103,8 @@ export const NotificationsPage = () => {
           className="flex "
         >
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -123,6 +117,8 @@ export const NotificationsPage = () => {
             Уведомления
           </button>
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -135,14 +131,12 @@ export const NotificationsPage = () => {
             Предложения
           </button>
         </div>
-
         <div
           style={{
             paddingTop: px(20),
             paddingBottom: px(22),
             paddingLeft: px(15),
           }}
-          ref={paymentMethodsRef}
         >
           <FooterSlider slidesPerView="auto" gap={10}>
             <SwiperSlide
@@ -187,7 +181,6 @@ export const NotificationsPage = () => {
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
-
                     borderRadius: px(50),
                     height: px(38),
                     paddingLeft: px(15),
@@ -205,10 +198,11 @@ export const NotificationsPage = () => {
             position: 'relative',
           }}
         >
-          <div className="relative flex flex-col gap-[10px]">
+          <div className="relative flex flex-col" style={{ gap: px(10) }}>
             {data?.length ? (
               eventDate.map(itemDate => (
                 <div
+                  key={data?.id}
                   style={{
                     position: 'relative',
                   }}
@@ -219,7 +213,7 @@ export const NotificationsPage = () => {
                     .length > 0 ? (
                     <>
                       <DateContainer itemDate={itemDate} />
-                      <div className="relative flex flex-col gap-[10px] ">
+                      <div className="relative flex flex-col " style={{ gap: px(10) }}>
                         {data
                           ?.filter(item =>
                             item?.content.toLowerCase().includes(searchReq.toLowerCase()),
@@ -231,6 +225,7 @@ export const NotificationsPage = () => {
                               style={{
                                 paddingRight: px(15),
                                 paddingLeft: px(15),
+                                gap: px(10),
                               }}
                               className="flex "
                             >
@@ -242,7 +237,7 @@ export const NotificationsPage = () => {
                                 }}
                                 className="flex flex-col justify-between "
                               >
-                                <div >
+                                <div>
                                   <p
                                     style={{
                                       fontSize: px(15),
@@ -254,8 +249,7 @@ export const NotificationsPage = () => {
                                   </p>
                                 </div>
                                 <div
-                                  className=" rounded-[100px]"
-                                  style={{ width: px(40), height: px(40) }}
+                                  style={{ width: px(40), height: px(40), borderRadius: px(100) }}
                                 >
                                   {item?.notificationAvatar ? (
                                     <img
@@ -283,23 +277,30 @@ export const NotificationsPage = () => {
                               <div
                                 style={{
                                   paddingLeft: px(10),
-                                  width:px(200),
-
+                                  paddingRight: px(10),
+                                  minWidth: px(240),
+                                  borderRadius: px(10),
                                 }}
-                                className="flex  flex-1 flex-col rounded-[10px] h-auto bg-[#F7F9FC]"
+                                className="flex  flex-1 flex-col bg-[#F7F9FC]"
                               >
-                                <p className='break-words' >
-                                  {item?.body?.message} {item?.body?.name}. Для подтверждения нажмите:&nbsp;
-                                  <span
-                                    aria-hidden
-                                    className="cursor-pointer text-[#0A84FE] underline"
-                                    onClick={() => {
-                                      handleClick(item?.additionalLink);
+                                {item?.notificationType === 'INVITE_REQUEST' ? (
+                                  <NotificationTypeInviteRequest
+                                    item={item}
+                                    states={{
+                                      setRegistrationCardModalOpen,
+                                      setRegistrationCardProfileId,
+                                      setRegistrationEventId,
                                     }}
-                                  >
-                                    Ок
-                                  </span>
-                                </p>
+                                  />
+                                ) : item?.notificationType === 'INVITE' ? (
+                                  <NotificationTypeInvite item={item} />
+                                ) : item?.notificationType === 'INVITE_RESPONSE' ? (
+                                  <NotificationTypeInviteResponse item={item} />
+                                ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
+                                  <NotificationTypeInviteResponseDirect item={item} />
+                                ) : (
+                                  ''
+                                )}
                               </div>
                             </div>
                           ))}
@@ -335,6 +336,11 @@ export const NotificationsPage = () => {
             )}
           </div>
         </div>
+        <RegistrationCardModal
+          isOpen={registrationCardModalOpen}
+          onClose={() => setRegistrationCardModalOpen(false)}
+          data={{ profileId: registrationCardProfileId, eventId: registrationEventId }}
+        />
       </main>
     </div>
   );

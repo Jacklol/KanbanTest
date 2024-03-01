@@ -61,6 +61,7 @@ import { ReactComponent as document } from './icons/document.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 import { ReactComponent as dotsMore } from './icons/dots-more.svg';
 import { ReactComponent as dropdown } from './icons/dropdown.svg';
+import { ReactComponent as dropDownTriangle } from './icons/dropDownTriangle.svg';
 import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as envelop } from './icons/envelop.svg';
 import { ReactComponent as eraser } from './icons/eraser.svg';
@@ -84,6 +85,7 @@ import { ReactComponent as gamesWhite } from './icons/games-white.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as group } from './icons/group.svg';
 import { ReactComponent as hallOfGlory } from './icons/hall-of-glory.svg';
+import { ReactComponent as hand } from './icons/hand.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
@@ -139,6 +141,7 @@ import { ReactComponent as removeAlphabet } from './icons/remove-alphabet.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
+import { ReactComponent as rub } from './icons/rub.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
 import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -177,6 +180,7 @@ import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
 
 const sprite = {
+  [TypesIcon.HAND]: hand,
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
@@ -357,6 +361,8 @@ const sprite = {
   [TypesIcon.PLUSBIG]: plusBig,
   [TypesIcon.ERASER]: eraser,
   [TypesIcon.CARDBACK]: cardBack,
+  [TypesIcon.DROPDOWNTRIANGLE]: dropDownTriangle,
+  [TypesIcon.RUB]: rub,
   [TypesIcon.INFOCURSIVE]: infoCursive,
 };
 

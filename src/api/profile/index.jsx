@@ -4,6 +4,7 @@ export { emailEnd } from './email-end';
 export { emailStart } from './email-start';
 export { getProfile } from './get-profile';
 export { getProfileById } from './get-profile-by-id';
+export { getRegistrationCard } from './get-registration-card';
 export { profileAvatar } from './profile-avatar';
 export { profilePassport } from './profile-passport';
 export { profileSocials } from './profile-socials';

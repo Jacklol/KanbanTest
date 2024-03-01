@@ -6,6 +6,7 @@ import { signUp, signUpCodeRefresh, verify } from '../../actions/auth';
 import { Button, Input, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { PhoneInput } from '../../components/phoneInput';
+import { RulesAndConditionsModal } from '../../components/rules-and-conditions-modal';
 import { regexPhone } from '../../constants/Component';
 import { px } from '../../constants/Px';
 
@@ -21,7 +22,7 @@ export const RegistrationPage = () => {
   const [isCode, setIsCode] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [time, setTime] = useState(0);
-
+  const [rulesAndConditionsOpen, setRulesAndConditionsOpen] = useState(false);
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
 
@@ -130,126 +131,138 @@ export const RegistrationPage = () => {
   }, [showAlert]);
 
   return (
-    <Main light registration title="Регистрация" navigatePatch="/">
-      <form onSubmit={onSubmit}>
-        {!isCode && (
-          <div className="reg">
-            <Input
-              placeholder="Введите имя"
-              onChange={event => setName(event.target.value)}
-              value={name}
-            />
-          </div>
-        )}
-        <PhoneInput
-          error={!isValidPhone}
-          setPhone={setPhone}
-          handleChangePhone={event => handleChangePhone(event)}
-          phone={phone}
-          disabled={isCode}
-        />
-        {isCode && (
-          <div className="number">
-            <Input
+    <>
+      <Main light registration title="Регистрация" navigatePatch="/">
+        <form onSubmit={onSubmit}>
+          {!isCode && (
+            <div className="reg">
+              <Input
+                placeholder="Введите имя"
+                onChange={event => setName(event.target.value)}
+                value={name}
+              />
+            </div>
+          )}
+          <PhoneInput
+            error={!isValidPhone}
+            setPhone={setPhone}
+            handleChangePhone={event => handleChangePhone(event)}
+            phone={phone}
+            disabled={isCode}
+          />
+          {isCode && (
+            <div className="number">
+              <Input
+                style={{
+                  borderRadius: px(0),
+                  margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
+                }}
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                placeholder="Ввести код…"
+                onChange={handleChangeCode}
+                value={code}
+                pattern="\d{4}"
+                required
+              />
+            </div>
+          )}
+          {!isCode && (
+            <div
               style={{
-                borderRadius: px(0),
-                margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
+                marginBottom: px(24),
+                marginTop: px(25),
               }}
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
-              placeholder="Ввести код…"
-              onChange={handleChangeCode}
-              value={code}
-              pattern="\d{4}"
-              required
-            />
-          </div>
-        )}
-        {!isCode && (
-          <div
-            style={{
-              marginBottom: px(24),
-              marginTop: px(25),
-            }}
+            >
+              <Checkbox
+                onChange={event => setIsChecked(event.target.checked)}
+                checked={isChecked}
+                isChecked={isChecked}
+                label="Согласие  на обработку данных"
+                onClick={() => {
+                  setRulesAndConditionsOpen(true);
+                }}
+              />
+            </div>
+          )}
+          <Button
+            type="submit"
+            disabled={
+              isCode
+                ? code?.length < 4
+                : !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
+            }
+            className="w-full border-[1px] border-solid border-[#dddddd]"
+            height={60}
+            borderRadius={0}
+            marginBottom={89}
           >
-            <Checkbox
-              checkboxRegistrationPage
-              onChange={event => setIsChecked(event.target.checked)}
-              checked={isChecked}
-              isChecked={isChecked}
-              link="Согласие  на обработку данных"
-            />
-          </div>
-        )}
-        <Button
-          type="submit"
-          disabled={
-            isCode
-              ? code?.length < 4
-              : !phone || !name || !isValidPhone || !isChecked || !!time || phone.length < 5
-          }
-          className="w-full border-[1px] border-solid border-[#dddddd]"
-          height={60}
-          borderRadius={0}
-          marginBottom={75}
-        >
-          Зарегистрироваться
-        </Button>
-        {isCode &&
-          (time > 0 ? (
-            <div className="item-center flex justify-between">
-              <p
-                style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
-                }}
-              >{` ${minutes}:${formattedSeconds}`}</p>
-              <div
-                className="font-normal text-[#ff0a0a]"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }}
-                onClick={navigateSms}
-                onKeyDown={navigateSms}
-              >
-                Не приходит SMS
+            Зарегистрироваться
+          </Button>
+          {isCode &&
+            (time > 0 ? (
+              <div className="item-center flex justify-between">
+                <p
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                >{` ${minutes}:${formattedSeconds}`}</p>
+                <div
+                  className="font-normal text-[#ff0a0a]"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  onClick={navigateSms}
+                  onKeyDown={navigateSms}
+                >
+                  Не приходит SMS
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="flex justify-between">
-              <div
-                className="cursor-pointer font-normal text-[#0a84fe]"
-                style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
-                }}
-                onClick={event => {
-                  handleReSend(event);
-                  setTime(120);
-                }}
-                onKeyDown={event => {
-                  handleReSend(event);
-                  setTime(120);
-                }}
-              >
-                Отправить повторно
+            ) : (
+              <div className="flex justify-between">
+                <div
+                  className="cursor-pointer font-normal text-[#0a84fe]"
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                  onClick={event => {
+                    handleReSend(event);
+                    setTime(120);
+                  }}
+                  onKeyDown={event => {
+                    handleReSend(event);
+                    setTime(120);
+                  }}
+                >
+                  Отправить повторно
+                </div>
+                <div
+                  className="font-normal  text-[#ff0a0a]"
+                  style={{
+                    fontSize: `${px(15)}`,
+                    lineHeight: `${px(20)}`,
+                  }}
+                  onClick={navigateSms}
+                  onKeyDown={navigateSms}
+                >
+                  Не приходит SMS
+                </div>
               </div>
-              <div
-                className="font-normal  text-[#ff0a0a]"
-                style={{
-                  fontSize: `${px(15)}`,
-                  lineHeight: `${px(20)}`,
-                }}
-                onClick={navigateSms}
-                onKeyDown={navigateSms}
-              >
-                Не приходит SMS
-              </div>
-            </div>
-          ))}
-      </form>
-    </Main>
+            ))}
+        </form>
+      </Main>
+      {rulesAndConditionsOpen && (
+        <RulesAndConditionsModal
+          isOpen={rulesAndConditionsOpen}
+          onClose={() => {
+            setRulesAndConditionsOpen(false);
+          }}
+        />
+      )}
+    </>
   );
 };

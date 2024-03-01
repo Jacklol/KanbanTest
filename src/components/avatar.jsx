@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import { profileAvatar } from '../actions/profile';
+import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { numberPx, px } from '../constants/Px';
-import { useDispatch } from 'react-redux';
-import { profileAvatar } from '../actions/profile';
 
 export const Avatar = ({ profile }) => {
   const dispatch = useDispatch();
@@ -54,7 +55,7 @@ export const Avatar = ({ profile }) => {
 
           const reader = new FileReader();
 
-          reader.onload = ev => {
+          reader.addEventListener('load', ev => {
             setFilesSrc(prevState => ({
               ...prevState,
               [file.name]: String(ev.target?.result) || '',
@@ -63,8 +64,8 @@ export const Avatar = ({ profile }) => {
             const formDateFile = new FormData();
             formDateFile.append('files', file);
             formDateFile.append('files', file);
-            dispatch(profileAvatar({data: formDateFile, id: profile?.id}));
-          };
+            dispatch(profileAvatar({ data: formDateFile, id: profile?.id }));
+          });
 
           reader.readAsDataURL(file);
         }

@@ -15,7 +15,7 @@ export const CustomAlert = ({
   paddingLeftRight,
 }) => (
   <div
-    className={`fixed bottom-0 left-0 right-0 top-0 z-[100] flex items-center justify-center `}
+    className={`fixed bottom-0 left-0 right-0 top-0 z-[102] flex items-center justify-center `}
     onClick={onClickButtonClose}
     onKeyDown={onClickButtonClose}
     style={{

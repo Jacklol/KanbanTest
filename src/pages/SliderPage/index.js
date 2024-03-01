@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -15,11 +15,19 @@ export const SliderPage = () => {
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-
+  const [isOpenState, setIsOpenState] = useState(false);
   const { state } = useLocation();
 
+  useEffect(() => {
+    if (state && state.isOpen) {
+      setIsOpenState(state.isOpen);
+    }
+  }, [state]);
+
+  console.log('Page SliderPage isOpen:', state?.isOpen);
+
   const closePopup = () => {
-    navigate(-1);
+    navigate(-1, { state: { isOpen: state?.isOpen } });
   };
 
   const sliderRef = useRef(null);
@@ -104,7 +112,7 @@ export const SliderPage = () => {
                   ref={sliderRef}
                   zoom
                 >
-                  {state.map((img, i) => (
+                  {state?.images?.map((img, i) => (
                     <SwiperSlide key={i}>
                       <div
                         className="swiper-zoom-container"
