@@ -64,8 +64,10 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   item={item}
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={item?.district}
-                  address={item?.EventContact?.town}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -129,8 +131,10 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   item={item}
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={item?.EventContact?.region}
-                  address={item?.EventContacts?.town}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -156,7 +160,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   addressTitle={
                     item?.EventContact?.region || item?.EventContact?.district || item?.region
                   }
-                  address={item?.EventContacts?.town || item?.address}
+                  address={item?.EventContact?.town || item?.address}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${

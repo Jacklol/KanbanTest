@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { px } from '../constants/Px';
-import Card from './card';
 import { useDispatch, useSelector } from 'react-redux';
+
 import { getFavourites } from '../actions/favourites';
-import { favouritesSelector } from '../selectors/favourites';
+import { px } from '../constants/Px';
 import { authSelector } from '../selectors/auth';
+import { favouritesSelector } from '../selectors/favourites';
+import { Card } from './card';
 
 export const FavouritesCards = () => {
   const dispatch = useDispatch();
@@ -19,6 +20,8 @@ export const FavouritesCards = () => {
 
   const [showPopup, SetShowPopup] = useState(false);
 
+  console.log(cards);
+
   return (
     <>
       {cards?.filter(card => !card?.event.deletedAt)?.length === 1 ? (
@@ -32,9 +35,15 @@ export const FavouritesCards = () => {
               id={cards[0]?.event?.id}
               title={cards[0]?.event.name}
               blocked={cards[0].event.status}
-              addressTitle={cards[0]?.event.region}
-              address={cards[0]?.event.address}
-              image={cards[0]?.event.image}
+              addressTitle={cards[0]?.event?.EventContact?.region || cards[0]?.event?.EventContact?.district || cards[0]?.event?.region}
+              address={cards[0]?.event?.EventContact?.town || cards[0]?.event?.address}
+              image={
+                cards[0]?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                  ? `${process.env?.REACT_APP_STATIC_URL}${
+                    cards[0]?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                    }`
+                  : cards[0]?.event?.image
+              }
               style={{
                 marginBottom: px(8),
               }}
@@ -59,9 +68,15 @@ export const FavouritesCards = () => {
                   id={item?.event?.id}
                     title={item?.event.name}
                     blocked={item.event.status}
-                    addressTitle={item?.event.region}
-                    address={item?.event.address}
-                    image={item?.event.image}
+                    addressTitle={item?.event.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
+                    address={item?.event?.EventContact?.town || item?.event?.address}
+                    image={
+                      item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.event?.image
+                    }
                     style={{
                       marginBottom: px(8),
                     }}
@@ -90,9 +105,15 @@ export const FavouritesCards = () => {
                     id={item?.event?.id}
                     title={item?.event.name}
                     blocked={item.event.status}
-                    addressTitle={item?.event.region}
-                    address={item?.event.address}
-                    image={item?.event.image}
+                    addressTitle={item?.event.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
+                    address={item?.event?.EventContact?.town || item?.event?.address}
+                    image={
+                      item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.event?.image
+                    }
                     style={{
                       marginBottom: px(8),
                     }}

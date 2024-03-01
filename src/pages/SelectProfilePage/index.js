@@ -74,7 +74,7 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    dispatch(cancelDelete({ id: active }))
+    dispatch(cancelDelete({ id: active }));
     navigate(active === 100_000_000 ? '/profile' : `/user-object`);
   };
 
@@ -236,6 +236,80 @@ export const SelectProfile = () => {
                             data-name="Контур 434"
                             d="M160.346,213.195a.346.346,0,0,0,.346-.346v-4.5a.346.346,0,0,0-.693,0v4.5A.346.346,0,0,0,160.346,213.195Z"
                             transform="translate(-157.576 -203.498)"
+                            fill="#fff"
+                          />
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              )}
+              {item.status === 'BLOCKED' && (
+                <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21.078"
+                    height="23.801"
+                    viewBox="0 0 21.078 23.801"
+                  >
+                    <g
+                      id="Сгруппировать_3964"
+                      data-name="Сгруппировать 3964"
+                      transform="translate(18871 1423)"
+                    >
+                      <g
+                        id="Сгруппировать_3961"
+                        data-name="Сгруппировать 3961"
+                        transform="translate(-19107.309 -2088.069)"
+                      >
+                        <g
+                          id="Сгруппировать_2650"
+                          data-name="Сгруппировать 2650"
+                          transform="translate(925.674 429.009) rotate(90)"
+                        >
+                          <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+                            <path
+                              id="Объединение_24"
+                              data-name="Объединение 24"
+                              d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
+                              transform="translate(0 0)"
+                              fill="red"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                      <g
+                        id="Сгруппировать_3963"
+                        data-name="Сгруппировать 3963"
+                        transform="translate(0.001)"
+                      >
+                        <g id="padlock" transform="translate(-18868 -1420)">
+                          <path
+                            id="Контур_435"
+                            data-name="Контур 435"
+                            d="M10.142,15.8H4.02A1.022,1.022,0,0,1,3,14.782V10.02A1.022,1.022,0,0,1,4.02,9h6.122a1.022,1.022,0,0,1,1.02,1.02v4.761A1.022,1.022,0,0,1,10.142,15.8ZM4.02,9.68a.341.341,0,0,0-.34.34v4.761a.341.341,0,0,0,.34.34h6.122a.341.341,0,0,0,.34-.34V10.02a.341.341,0,0,0-.34-.34Z"
+                            transform="translate(0 -4.919)"
+                            fill="#fff"
+                          />
+                          <path
+                            id="Контур_436"
+                            data-name="Контур 436"
+                            d="M11.1,4.761a.34.34,0,0,1-.34-.34v-1.7a2.041,2.041,0,1,0-4.081,0v1.7a.34.34,0,0,1-.68,0v-1.7a2.721,2.721,0,0,1,5.441,0v1.7A.34.34,0,0,1,11.1,4.761Z"
+                            transform="translate(-1.64)"
+                            fill="#fff"
+                          />
+                          <path
+                            id="Контур_437"
+                            data-name="Контур 437"
+                            d="M10.907,14.814a.907.907,0,1,1,.907-.907A.908.908,0,0,1,10.907,14.814Zm0-1.134a.227.227,0,1,0,.227.227A.227.227,0,0,0,10.907,13.68Z"
+                            transform="translate(-3.826 -7.105)"
+                            fill="#fff"
+                          />
+                          <path
+                            id="Контур_438"
+                            data-name="Контур 438"
+                            d="M11.59,17.677a.34.34,0,0,1-.34-.34V16.09a.34.34,0,0,1,.68,0v1.247A.34.34,0,0,1,11.59,17.677Z"
+                            transform="translate(-4.509 -8.608)"
                             fill="#fff"
                           />
                         </g>
