@@ -8,6 +8,7 @@ import { addAttachment } from '../../../../../api/attachment';
 import { DatePicker, HeaderColorBack } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { addLeadingZeros } from '../../../../../constants/Function';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
@@ -139,7 +140,7 @@ export const ObjectForm = ({ object }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(80),
+          paddingTop: px(85),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
@@ -161,9 +162,9 @@ export const ObjectForm = ({ object }) => {
             noEnter
             style={{
               height: px(114),
-              marginTop: px(20),
+              marginTop: px(26),
               marginBottom: px(10),
-              paddingTop: px(11),
+              paddingTop: px(6),
               paddingLeft: px(18),
               paddingRight: px(18),
             }}
@@ -184,7 +185,14 @@ export const ObjectForm = ({ object }) => {
             value={fields?.description}
             onChange={value => setFields({ ...fields, description: value })}
           />
-
+          <div className="flex flex-col" style={{ marginTop: px(25), marginBottom: px(26.26) }}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Логотип. Открытка, …
+            </p>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+              Редактируйте по своему усмотрению
+            </p>
+          </div>
           <div
             className="flex flex-row items-center"
             style={{ gap: px(16.86), marginTop: px(33), marginBottom: px(26.26) }}
@@ -349,14 +357,14 @@ export const ObjectForm = ({ object }) => {
 
           <p
             className="whitespace-pre-wrap font-light"
-            style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(40) }}
+            style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(45) }}
           >
             Условия
             <br />и правила
           </p>
           <p
             className="whitespace-pre-wrap font-normal"
-            style={{ fontSize: px(15), lineHeight: px(20) }}
+            style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(6) }}
           >
             Необходимые нормативы
             <br />
@@ -398,7 +406,7 @@ export const ObjectForm = ({ object }) => {
           <div
             style={{
               marginTop: px(20),
-              marginBottom: px(40),
+              marginBottom: px(43),
               marginLeft: px(-15),
               marginRight: px(-15),
             }}
@@ -434,7 +442,7 @@ export const ObjectForm = ({ object }) => {
             style={{
               paddingBottom: px(65),
               gap: px(10),
-              marginTop: px(20),
+              marginTop: px(18),
             }}
             className="flex flex-col"
           >
@@ -484,7 +492,10 @@ export const ObjectForm = ({ object }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contacts?.country || !fields?.contacts?.region}
+              disabled={
+                !fields?.contacts?.country ||
+                (fields?.contacts?.country === 'Россия' && !fields?.contacts?.region)
+              }
             />
             <StyledInput
               isBorder
@@ -698,21 +709,16 @@ export const ObjectForm = ({ object }) => {
               bluePlaceholder
             />
             <StyledInput
-              isBorder
               id={16}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.id}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, id: e.target.value },
-                })
-              }
+              value={`ID: ${addLeadingZeros(object?.createdById)}`}
+              onChange={() => {}}
               title="ID кабинета Управляющего"
               textOpacity={50}
               placeholder=""
               bigTitle
               placeholderOpacity
+              disabled
             />
           </form>
           <div

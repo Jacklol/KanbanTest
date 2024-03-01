@@ -2,8 +2,6 @@ import React from 'react';
 
 export const DinghyIcon = props => (
   <svg
-    width="50"
-    height="62"
     viewBox="0 0 50 62"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

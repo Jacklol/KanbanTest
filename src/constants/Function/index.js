@@ -120,10 +120,11 @@ export const toISO8601 = (data, hour) => {
     // eslint-disable-next-line no-unsafe-optional-chaining
     `${selectionsDate?.month?.indexOf(data?.month) + 1} ${data?.day} ${data?.year} ${hour?.hour}`,
   );
+  console.log(date);
   return date.toISOString();
 };
 
-export const addLeadingZeros = num => `0000${num?.toString()}`?.slice(-4);
+export const addLeadingZeros = num => (num?.length < 4 ? `0000${num?.toString()}`?.slice(-4) : num);
 
 export function createObjectDram(keys, ...arrays) {
   return keys?.reduce((obj, key, i) => {
@@ -174,7 +175,116 @@ const months = {
 export function formatDateForCard(month, year) {
   console.log(month, year);
   const formattedMonth = months?.[month];
-  console.log(formattedMonth);
+
   const formattedYear = year?.toString()?.slice(-2);
   return `${formattedMonth}/${formattedYear}`;
 }
+
+export function formatDateForCardGet(month, year) {
+  const formattedMonth = month >= 10 ? month : `0${month}`;
+
+  const formattedYear = year?.toString()?.slice(-2);
+  return `${formattedMonth}/${formattedYear}`;
+}
+export const formatMonth = string => {
+  const formattedMonth = months?.[string];
+
+  return `${formattedMonth}`;
+};
+
+export const formatYear = str => {
+  if (str?.length === 2) {
+    return `20${str}`;
+  }
+  if (str?.length === 4) {
+    return str.slice(2);
+  }
+  return str;
+};
+
+export const removePercent = string => string.replace('%', '');
+
+export function addYearsToDate(years) {
+  const currentDate = new Date();
+  let newDate;
+
+  switch (years) {
+    case '2 года': {
+      newDate = new Date(
+        currentDate.getFullYear() + 2,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    }
+    case '1 год': {
+      newDate = new Date(
+        currentDate.getFullYear() + 1,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    }
+    case '5 лет': {
+      newDate = new Date(
+        currentDate.getFullYear() + 5,
+        currentDate.getMonth(),
+        currentDate.getDate(),
+      );
+      break;
+    }
+    case 'Точная дата': {
+      newDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+      break;
+    }
+    case 'Бессрочно': {
+      return '00/00';
+    }
+    default: {
+      return 'Точная дата';
+    }
+  }
+
+  return `${(newDate.getMonth() + 1).toString().padStart(2, '0')}/${newDate
+    .getFullYear()
+    .toString()
+    .slice(-2)}`;
+}
+
+export function standartDate(dateString) {
+  const shortMonths = [
+    'ЯНВ',
+    'ФЕВ',
+    'МАР',
+    'АПР',
+    'МАЙ',
+    'ИЮН',
+    'ИЮЛ',
+    'АВГ',
+    'СЕН',
+    'ОКТ',
+    'НОЯ',
+    'ДЕК',
+  ];
+
+  const date = new Date(dateString);
+  const hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
+  const day = date.getUTCDate();
+  const month = shortMonths[date.getUTCMonth()];
+  const year = date.getUTCFullYear();
+
+  return `${hours.toString().padStart(2, '0')}:${minutes
+    .toString()
+    .padStart(2, '0')} ${day} ${month} ${year}`;
+}
+
+export const formattedExpirationDate = openUntillDate => {
+  if (openUntillDate) {
+    return new Date(openUntillDate).toLocaleDateString('en-US', {
+      year: '2-digit',
+      month: '2-digit',
+    });
+  }
+  return '00/00';
+};

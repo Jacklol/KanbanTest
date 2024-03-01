@@ -1,8 +1,8 @@
-const  StatusCode = {
+const StatusCode = {
   BAD_REQUEST: 'ERR_BAD_REQUEST',
   UNAUTHORIZED: 401,
   FORBIDDEN: 403,
   INTERNAL_SERVER_ERROR: 500,
-  BAD_GATEWAY:502,
-}
+  BAD_GATEWAY: 502,
+};
 export default StatusCode;

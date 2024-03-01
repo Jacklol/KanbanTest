@@ -1,14 +1,25 @@
 import { createReducer } from '@reduxjs/toolkit';
+
 import { getNotification } from '../../actions/notification/thunks/get-notification';
 import { getFormatDate } from '../../constants/Function';
 
+const initialState = {
+  notification: null,
+  events: null,
+  eventName: [],
+  eventDate: [],
+};
 
-export const notification = createReducer({}, (builder) => {
+export const notification = createReducer(initialState, builder => {
   builder.addCase(getNotification.fulfilled, (state, { payload }) => ({
     ...state,
     notification: payload?.data?.notifications?.all,
     events: payload?.data?.notifications?.events,
-    eventName: Array.from(new Set (payload?.data?.notifications?.events?.map(item => item?.eventName))),
-    eventDate: Array.from(new Set (payload?.data?.notifications?.all?.map(item => getFormatDate(item?.createdAt, true))))
+    eventName: [...new Set(payload?.data?.notifications?.events?.map(item => item?.eventName))],
+    eventDate: [
+      ...new Set(
+        payload?.data?.notifications?.all?.map(item => getFormatDate(item?.createdAt, true)),
+      ),
+    ],
   }));
 });

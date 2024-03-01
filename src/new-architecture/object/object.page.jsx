@@ -2,6 +2,9 @@
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
+import im1 from '@assets/images/im1.png';
+import im2 from '@assets/images/im2.png';
+import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -35,7 +38,9 @@ import {
   schemaObjectSelector,
 } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Icon, Modal } from '../shared';
+import { CircleButton, Icon, Modal } from '../shared';
+import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
+import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 
@@ -44,7 +49,6 @@ export const ObjectPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
-
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -66,6 +70,11 @@ export const ObjectPage = () => {
   const schemas = useSelector(schemaObjectSelector);
   const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
+  const [showClubCards, setShowClubCards] = useState(false);
+  const [activeTab, setActiveTab] = useState('');
+  useEffect(() => {
+    console.log('activeTab', activeTab);
+  });
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -173,7 +182,7 @@ export const ObjectPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {event?.name || ''}
             </p>
@@ -272,6 +281,7 @@ export const ObjectPage = () => {
           </div>
 
           <Tabs
+            setActiveTab={setActiveTab}
             tabsArray={[
               {
                 title: 'Описание',
@@ -290,14 +300,17 @@ export const ObjectPage = () => {
                     )}
                     {event?.description && (
                       <p
+                        className="break-words"
                         style={{
                           marginBottom: px(27),
                           fontSize: px(20),
                           lineHeight: px(26),
+                          whiteSpace: 'pre-wrap',
                         }}
-                      >
-                        {event?.description}
-                      </p>
+                        dangerouslySetInnerHTML={{
+                          __html: event?.description?.replace('\n', '&#10;'),
+                        }}
+                      />
                     )}
                   </div>
                 ),
@@ -470,9 +483,13 @@ export const ObjectPage = () => {
                       Условия и правила:
                     </p>
                     <div style={{ paddingRight: px(2) }}>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {event?.EventContact.termsAndRules || ''}
-                      </p>
+                      <p
+                        className="break-words"
+                        style={{ fontSize: px(15), lineHeight: px(20), whiteSpace: 'pre-wrap' }}
+                        dangerouslySetInnerHTML={{
+                          __html: event?.EventContact.termsAndRules?.replace('\n', '&#10;') || '',
+                        }}
+                      />
                     </div>
                   </div>
                 ),
@@ -490,6 +507,34 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
+              {
+                title: 'Клубные карты',
+                body: (
+                  <div className="container" style={{ marginBottom: px(20) }}>
+                    <img
+                      src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
+                      alt="club-cards-object"
+                      style={{ width: px(320), height: px(290) }}
+                    />
+                    {activeTab === 'Клубные карты' && (
+                      <ScrollButtonsContainer>
+                        <CircleButton
+                          onClick={() => {
+                            setShowClubCards(true);
+                          }}
+                          icon={{
+                            type: TypesIcon.EYEOPEN,
+                            viewBox: '0 0 26 18',
+                            width: px(26.47),
+                            height: px(16.87),
+                          }}
+                          className="text-[#0A84FE]"
+                        />
+                      </ScrollButtonsContainer>
+                    )}
+                  </div>
+                ),
+              },
               {
                 title: 'Статистика',
                 body: (
@@ -626,6 +671,13 @@ export const ObjectPage = () => {
         title="Проложить маршрут"
         directions={directions}
       />
+      {showClubCards && (
+        <ClubCardsModal
+          show={showClubCards}
+          onClose={() => setShowClubCards(false)}
+          title="Запрос Клубной Карты"
+        />
+      )}
       <ObjectOffersModal
         show={offersOpen}
         onClose={() => {

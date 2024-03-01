@@ -174,7 +174,7 @@ export const regexPhone =
 export const mobilePageLinks = [
   {
     id: 1,
-    name: 'Политика      конфиденциальности',
+    name: 'Политика конфиденциальности',
     iconName: 'SECURITY',
     width: 24.78,
     height: 29.05,
@@ -282,7 +282,6 @@ export const selectionsDate = {
     '31',
   ],
   year: [
-    '2023',
     '2024',
     '2025',
     '2026',
@@ -405,7 +404,7 @@ export const settingsProfilePagePlaceholderOthers = [
   'ID 87548475',
 ];
 
-export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
+export const sortPlaceholder = ['Номер карты', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = ['https://', 'https://', 'https://'];
 
@@ -523,7 +522,7 @@ export const UserProfilePageMenuOptions = [
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
-    link: 'profile',
+    link: 'cards-types-profile',
     bottom: px(25),
   },
   {

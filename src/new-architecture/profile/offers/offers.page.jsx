@@ -7,6 +7,7 @@ import { addLeadingZeros } from '../../../constants/Function';
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
 import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
@@ -38,7 +39,7 @@ export const OffersPage = () => {
       <div className="home-add-popup-container" style={{ height: px(60) }}>
         <div className="home-add-popup-container-overflow" style={{ height: px(60) }}>
           <div className="home-add-popup-content">
-            <p className="absolute w-full text-center leading-[27px]" style={{ top: px(21) }}>
+            <p className="absolute w-full text-center" style={{ top: px(21), lineHeight: px(27) }}>
               Предложения
             </p>
             <div
@@ -132,7 +133,7 @@ export const OffersPage = () => {
                 ? `${process.env.REACT_APP_STATIC_URL}${
                     object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
                   }`
-                : '/offer-menu-image.png'
+                : `${avatarPlaceholder}`
             }
             alt="map"
             style={{

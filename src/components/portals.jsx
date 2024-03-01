@@ -12,7 +12,9 @@ export const Modal = ({ noDraggable, children, isOpen, onClose, title, isLine })
     } else {
       document.documentElement.classList.remove('lock');
     }
+    return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
+
   if (isOpen) {
     if (!isMounted) {
       setIsMounted(true);

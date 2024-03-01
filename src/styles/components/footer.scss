@@ -200,34 +200,33 @@ footer {
   }
 }
 
-.pagination{
-.swiper-wrapper{
-  height: px(120);
-}
+.pagination {
+  .swiper-wrapper {
+    height: px(120);
+  }
   & .swiper-pagination-bullets {
     position: absolute;
-    bottom: px(1) !important;
-    gap: px(5) ;
+    bottom: px(10) !important;
+    gap: px(5);
     display: flex;
     flex-direction: row;
     justify-content: center;
-    z-index: 2 ;
+    z-index: 2;
     & .swiper-pagination-bullet {
       cursor: pointer;
       margin: 0 !important;
-      width: px(10);
-      height: px(10);
+      width: px(6);
+      height: px(6);
       border-radius: 100%;
-      background-color: transparent ;
-      border: black solid px(1) !important;
+      background-color: #fff;
+      border: black solid px(1);
       opacity: 1;
       transition: all 0.3s;
       &-active {
         transition: all 0.3s;
-        background-color: #39ca1c ;
+        border: #39ca1c solid px(1);
+        background-color: #39ca1c;
       }
-    }}
-
+    }
+  }
 }
-
-
