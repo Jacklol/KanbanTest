@@ -102,7 +102,7 @@ export const SelectProfile = () => {
     }
   }, [profile?.id]);
 
-  console.log(PROFILE);
+  console.log(competitions);
 
   return (
     <div className="global-container ">
