@@ -102,6 +102,8 @@ export const SelectProfile = () => {
     }
   }, [profile?.id]);
 
+  console.log(PROFILE);
+
   return (
     <div className="global-container ">
       <Header
