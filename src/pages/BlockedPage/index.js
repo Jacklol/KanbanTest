@@ -1,17 +1,18 @@
-import { TypesIcon } from '@/types/TypesIcon';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
-import { Button, HeaderColorBack } from '../../components';
+
+import { TypesIcon } from '@/types/TypesIcon';
+
+import { Button } from '../../components';
 import { Icon } from '../../components/Icon';
 import { getMinutesString } from '../../constants/Function';
+import { BackButton } from '../../new-architecture/shared';
 
 export const BlockedPage = () => {
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
-  const handleNavigate = () => {
-    navigate('/login');
-  };
+  const handleNavigate = () => {};
 
   const incomingDate = new Date(state?.time);
 
@@ -22,25 +23,24 @@ export const BlockedPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  const px = (size) =>
+  const px = size =>
     size < 0
       ? `calc(min(calc(${size} * -1 * 0.3125vw), calc(${size} * -1 * 2.4px)) * -1)`
       : `min(calc(${size} * 0.3125vw), calc(${size} * 2.4px))`;
 
   return (
     <main>
-      <div className='global-container'>
-        <div className='flex flex-column min-h-screen h-auto'>
-          <HeaderColorBack onClick={handleNavigate} />
-
+      <div className="global-container">
+        <div className="flex-column flex h-auto min-h-screen">
+          <BackButton onClick={() => navigate('/login')} />
           <div
-            className='flex justify-center'
+            className="flex justify-center"
             style={{
               padding: `${px(10)} 0 ${px(11.7)} 0`,
             }}
           >
             <Icon
-              viewBox='0 0 59.3 59.3'
+              viewBox="0 0 59.3 59.3"
               width={px(59.3)}
               height={px(59.3)}
               type={TypesIcon.REDCLOSE}
@@ -53,7 +53,7 @@ export const BlockedPage = () => {
                 lineHeight: px(32),
                 marginBottom: px(10),
               }}
-              className='text-center text-[#000000]  whitespace-pre-wrap font-light'
+              className="whitespace-pre-wrap text-center  font-light text-[#000000]"
             >
               {`Вход временно\nзаблокирован`}
             </p>
@@ -62,7 +62,7 @@ export const BlockedPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className='text-center text-[#000000] font-normal whitespace-pre-wrap'
+              className="whitespace-pre-wrap text-center font-normal text-[#000000]"
             >
               {`Вы 3 раза подряд неверно ввели код доступа. Попробуйте еще раз\nчерез ${
                 diffInMinutes > 0 ? diffInMinutes : 0
@@ -73,8 +73,8 @@ export const BlockedPage = () => {
               style={{
                 padding: `${px(17)} ${px(12)} ${px(17)} ${px(13)}`,
               }}
-              type='submit'
-              className='border-[1px] border-solid border-[#dddddd] w-full'
+              type="submit"
+              className="w-full border-[1px] border-solid border-[#dddddd]"
               disabled={false}
               onClick={handleNavigate}
               borderRadius={0}

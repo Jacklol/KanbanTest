@@ -11,12 +11,11 @@ import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
 import { authActiveIdSelector } from '../selectors/auth';
 import { emptyIndexObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { HeroSearch } from './hero-search';
-import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 import { StyledVideo } from './styled-video';
 
@@ -137,53 +136,46 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290) }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
+              <CircleButton
+                onClick={() => {
+                  handleShow();
+                  if (openModal) openModal();
+                  gallery
+                    ? setStyledComponent('Gallery')
+                    : map
+                      ? setStyledComponent('Map')
+                      : setStyledComponent('Attachment');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#ffffff',
+                  stroke: '#0a84fe',
+                }}
+              />
+              {emptyIndex !== -1 && (
+                <CircleButton
                   onClick={() => {
+                    /* setIndex(emptyIndex); */
                     handleShow();
                     if (openModal) openModal();
+                    setAddSlide(true);
                     gallery
                       ? setStyledComponent('Gallery')
                       : map
                         ? setStyledComponent('Map')
                         : setStyledComponent('Attachment');
                   }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
-              {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      /* setIndex(emptyIndex); */
-                      handleShow();
-                      if (openModal) openModal();
-                      setAddSlide(true);
-                      gallery
-                        ? setStyledComponent('Gallery')
-                        : map
-                          ? setStyledComponent('Map')
-                          : setStyledComponent('Attachment');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
               )}
             </div>
           ) : img.type === 'LOGO' ? (
@@ -191,43 +183,35 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
+              <CircleButton
+                onClick={() => {
+                  setIndex(0);
+                  handleShow();
+                  setStyledComponent('Attachment');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              {emptyIndex !== -1 && (
+                <CircleButton
                   onClick={() => {
-                    setIndex(0);
+                    setIndex(emptyIndex);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
-              {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
               )}
               <img
                 src={img.src}
@@ -245,43 +229,35 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
+              <CircleButton
+                onClick={() => {
+                  setIndex(1);
+                  handleShow();
+                  setStyledComponent('Attachment');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              {emptyIndex !== -1 && (
+                <CircleButton
                   onClick={() => {
-                    setIndex(1);
+                    setIndex(emptyIndex);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
-              {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
               )}
               <img
                 src={img.src}
@@ -299,43 +275,35 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
+              <CircleButton
+                onClick={() => {
+                  setIndex(2);
+                  handleShow();
+                  setStyledComponent('Attachment');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              {emptyIndex !== -1 && (
+                <CircleButton
                   onClick={() => {
-                    setIndex(2);
+                    setIndex(emptyIndex);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
-              {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
               )}
               <img
                 src={img.src}
@@ -352,43 +320,35 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
+              <CircleButton
+                onClick={() => {
+                  setIndex(img.type === 'GAME' ? 3 : img.type === 'SERVICE' ? 5 : 4);
+                  handleShow();
+                  setStyledComponent('Attachment');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              {emptyIndex !== -1 && (
+                <CircleButton
                   onClick={() => {
-                    setIndex(img.type === 'GAME' ? 3 : img.type === 'SERVICE' ? 5 : 4);
+                    setIndex(emptyIndex);
                     handleShow();
                     setStyledComponent('Attachment');
                   }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
-              {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                      setStyledComponent('Attachment');
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
               )}
               <img
                 src={img.src}
@@ -407,45 +367,37 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(105), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setAddSlide(false);
-                    handleShow();
-                    openModal();
-                    setStyledComponent('Gallery');
-                  }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(165), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setAddSlide(true);
-                    setIndex(gallery ? null : emptyIndex);
-                    handleShow();
-                    if (openModal) openModal();
-                    setStyledComponent('Gallery');
-                  }}
-                  type={TypesIcon.ADDPLUS}
-                  viewBox="0 0 26.95 26.95"
-                  width={px(26.95)}
-                  height={px(26.95)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => {
+                  setAddSlide(false);
+                  handleShow();
+                  openModal();
+                  setStyledComponent('Gallery');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              <CircleButton
+                onClick={() => {
+                  setAddSlide(true);
+                  setIndex(gallery ? null : emptyIndex);
+                  handleShow();
+                  if (openModal) openModal();
+                  setStyledComponent('Gallery');
+                }}
+                icon={{
+                  type: TypesIcon.ADDPLUS,
+                  viewBox: '0 0 26.95 26.95',
+                  width: px(26.95),
+                  height: px(26.95),
+                  fill: '#0a84fe',
+                }}
+              />
               <img
                 src={img.src}
                 className="slider__image"
@@ -461,45 +413,37 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(105), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setAddSlide(false);
-                    handleShow();
-                    if (openModal) openModal();
-                    setStyledComponent('Map');
-                  }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(165), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setAddSlide(true);
-                    setIndex(map ? null : emptyIndex);
-                    handleShow();
-                    openModal();
-                    setStyledComponent('Map');
-                  }}
-                  type={TypesIcon.ADDPLUS}
-                  viewBox="0 0 26.95 26.95"
-                  width={px(26.95)}
-                  height={px(26.95)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => {
+                  setAddSlide(false);
+                  handleShow();
+                  if (openModal) openModal();
+                  setStyledComponent('Map');
+                }}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
+              <CircleButton
+                onClick={() => {
+                  setAddSlide(true);
+                  setIndex(map ? null : emptyIndex);
+                  handleShow();
+                  openModal();
+                  setStyledComponent('Map');
+                }}
+                icon={{
+                  type: TypesIcon.ADDPLUS,
+                  viewBox: '0 0 26.95 26.95',
+                  width: px(26.95),
+                  height: px(26.95),
+                  fill: '#0a84fe',
+                }}
+              />
               <img
                 src={img.src}
                 className="slider__image"
@@ -515,44 +459,18 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              {/* <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(105), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    setAddSlide(false);
-                    handleShow();
-                    setStyledComponent('Schema');
-                  }}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton> */}
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: px(135), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={() => {
-                    /* setAddSlide(true);
-                    setIndex(gallery ? null : emptyIndex);
-                    handleShow();
-                    setStyledComponent('Schema'); */
-                    navigate(`/object-description/${id}/shema/new`);
-                  }}
-                  type={TypesIcon.ADDPLUS}
-                  viewBox="0 0 26.95 26.95"
-                  width={px(26.95)}
-                  height={px(26.95)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={() => {
+                  navigate(`/object-description/${id}/shema/new`);
+                }}
+                icon={{
+                  type: TypesIcon.ADDPLUS,
+                  viewBox: '0 0 26.95 26.95',
+                  width: px(26.95),
+                  height: px(26.95),
+                  fill: '#0a84fe',
+                }}
+              />
               <img
                 src={img.src}
                 className="slider__image"
@@ -568,38 +486,30 @@ export const Slider = ({
               className="relative flex w-full items-center justify-center bg-[#B6DAFD]"
               style={{ height: px(290), width: '100%' }}
             >
-              <RoundedButton
-                bgShadow
-                className="absolute"
-                style={{ top: px(120), left: emptyIndex === -1 ? px(135) : px(105), zIndex: 5 }}
-              >
-                <Icon
-                  onClick={handleShow}
-                  type={TypesIcon.PENSIL}
-                  viewBox="0 0 18.51 23.873"
-                  width={px(18.51)}
-                  height={px(23.873)}
-                  fill="#0A84FE"
-                />
-              </RoundedButton>
+              <CircleButton
+                onClick={handleShow}
+                icon={{
+                  type: TypesIcon.PENSIL,
+                  viewBox: '0 0 18.51 23.873',
+                  width: px(18.51),
+                  height: px(23.873),
+                  fill: '#0a84fe',
+                }}
+              />
               {emptyIndex !== -1 && (
-                <RoundedButton
-                  bgShadow
-                  className="absolute"
-                  style={{ top: px(120), left: px(165), zIndex: 5 }}
-                >
-                  <Icon
-                    onClick={() => {
-                      setIndex(emptyIndex);
-                      handleShow();
-                    }}
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 26.95 26.95"
-                    width={px(26.95)}
-                    height={px(26.95)}
-                    fill="#0A84FE"
-                  />
-                </RoundedButton>
+                <CircleButton
+                  onClick={() => {
+                    setIndex(emptyIndex);
+                    handleShow();
+                  }}
+                  icon={{
+                    type: TypesIcon.ADDPLUS,
+                    viewBox: '0 0 26.95 26.95',
+                    width: px(26.95),
+                    height: px(26.95),
+                    fill: '#0a84fe',
+                  }}
+                />
               )}
               <img
                 src={img.src}

@@ -8,7 +8,6 @@ import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
 import {
   Button,
-  HeaderColorBack,
   ObjectNameObjectDescriptionPage,
   PeriodDatepicker,
   StyledShema,
@@ -24,6 +23,7 @@ import {
 } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { BackButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
@@ -326,7 +326,7 @@ export const ObjectNewsPage = () => {
     }
   }, [index, imgArray]);
 
-  console.log('time: ', croppedImage);
+  console.log('time:', croppedImage);
 
   /* const hadleSave = async (imageId, croppedImg) => {
     if (croppedImg) {
@@ -347,8 +347,9 @@ export const ObjectNewsPage = () => {
   }; */
 
   const checkDisabled = () => {
-    if (index === news?.length) return !croppedImage || !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
-      else return !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
+    if (index === news?.length)
+      return !croppedImage || !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
+    return !inputsData?.title || !inputsData?.subtitle || !inputsData?.body;
   };
 
   const hadleSave = async () => {
@@ -442,12 +443,10 @@ export const ObjectNewsPage = () => {
             />
           </Modal>
         </div>
-        <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => navigate('/user-object')} />
-        </div>
+        <BackButton onClick={() => navigate('/user-object')} />
         <div
           style={{
-            marginTop: px(79),
+            marginTop: px(29),
           }}
         >
           <div

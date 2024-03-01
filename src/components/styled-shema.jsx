@@ -4,9 +4,9 @@ import { useLocation, useNavigate } from 'react-router';
 
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
 export const StyledShema = ({
@@ -158,7 +158,18 @@ export const StyledShema = ({
             }}
             className="relative  bg-[#0A84FE4D]"
           >
-            {!filesSrc ? (
+            {filesSrc ? (
+              <div
+                style={{
+                  width: news ? px(320) : px(141),
+                  height: news ? px(304) : px(216),
+                  borderRadius: px(0),
+                }}
+                className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
+              >
+                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
+              </div>
+            ) : (
               <div
                 style={{
                   width: news ? px(320) : px(141),
@@ -176,17 +187,6 @@ export const StyledShema = ({
                     borderRadius: px(0),
                   }}
                 />} */}
-              </div>
-            ) : (
-              <div
-                style={{
-                  width: news ? px(320) : px(141),
-                  height: news ? px(304) : px(216),
-                  borderRadius: px(0),
-                }}
-                className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2  transform items-center justify-center bg-[#FFFFFF] opacity-30"
-              >
-                <Icon type={TypesIcon.RESIZE} viewBox="0 0 70 70" width={px(70)} height={px(70)} />
               </div>
             )}
 
@@ -223,26 +223,38 @@ export const StyledShema = ({
           }}
           className="flex items-center justify-center"
         >
-          <RoundedButton
+          <CircleButton
             onClick={e => {
               handleSave(e);
-              /* setIndex(); */
             }}
-            bgShadow
             disabled={!filesSrc}
+            icon={{
+              type: TypesIcon.CONFIRM,
+              viewBox: '0 0 19.59 24.806',
+              width: px(19.59),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            onClick={() => handleNavigate()}
+            disabled={!filesSrc}
+            icon={{
+              type: TypesIcon.INFO,
+              viewBox: '0 0 17 50',
+              width: px(17),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            ref={inputRef}
+            icon={{
+              type: TypesIcon.GALLERY,
+              viewBox: '0 0 26.827 23.512',
+              width: px(26.827),
+              height: px(23.512),
+              fill: '#0A84FE',
+            }}
           >
-            <Icon
-              type={TypesIcon.CONFIRM}
-              viewBox="0 0 19.59 24.806"
-              width={px(19.59)}
-              height={px(50)}
-            />
-          </RoundedButton>
-
-          <RoundedButton onClick={() => handleNavigate()} bgShadow>
-            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-          </RoundedButton>
-          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
               htmlFor="upload-photo"
               style={{
@@ -251,13 +263,6 @@ export const StyledShema = ({
               }}
               className="flex items-center justify-center"
             >
-              <Icon
-                fill="#0A84FE"
-                type={TypesIcon.GALLERY}
-                viewBox="0 0 26.827 23.512"
-                width={px(26.827)}
-                height={px(23.512)}
-              />
               <input
                 className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
                 ref={inputRef}
@@ -268,15 +273,17 @@ export const StyledShema = ({
                 onChange={handleImgChange}
               />
             </label>
-          </RoundedButton>
-          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-            <Icon
-              type={TypesIcon.SMALLBASKET}
-              viewBox="0 0 20.5 25.231"
-              width={px(20.5)}
-              height={px(25.231)}
-            />
-          </RoundedButton>
+          </CircleButton>
+          <CircleButton
+            onClick={() => handleDeletePhoto()}
+            disabled={!filesSrc}
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
         </div>
       </div>
     </div>

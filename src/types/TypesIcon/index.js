@@ -180,6 +180,7 @@ export const TypesIcon = {
   RUB: 'RUB',
   INFOCURSIVE: 'INFOCURSIVE',
   BLUEMINUS: 'BLUEMINUS',
+  SETTINGSFILTER: 'SETTINGSFILTER',
 };
 
 export default TypesIcon;

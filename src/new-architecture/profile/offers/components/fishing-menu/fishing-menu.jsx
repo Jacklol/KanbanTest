@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 
 import { px } from '../../../../../constants/Px';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Dropdown, Icon, RoundedButton } from '../../../../shared';
+import { CircleButton, Dropdown } from '../../../../shared';
 import { useProfile } from '../../../hooks';
 import { sortOptions } from '../../constants/sort-options';
 import { mapSectorToFields } from '../../helpers/sector.helpers';
@@ -110,31 +110,29 @@ export const FishingMenu = () => {
             gap: px(10),
           }}
         >
-          <RoundedButton
-            bgShadow
+          <CircleButton
             onClick={() => {
               setCurrentSector();
               setShowSectorForm(true);
             }}
-          >
-            <Icon
-              type={TypesIcon.PLUS}
-              width={px(19.785)}
-              height={px(19.785)}
-              viewBox="0 0 19.785 19.785"
-              fill="#0A84FE"
-            />
-          </RoundedButton>
+            icon={{
+              type: TypesIcon.PLUS,
+              viewBox: '0 0 19.785 19.785',
+              width: px(19.785),
+              height: px(19.785),
+              fill: '#0A84FE',
+            }}
+          />
           {sortedSectors.length > 0 && (
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={() => setShowSortModal(true)}
-                type={TypesIcon.FILTER}
-                viewBox="0 0 25 24"
-                width={px(25)}
-                height={px(24)}
-              />
-            </RoundedButton>
+            <CircleButton
+              onClick={() => setShowSortModal(true)}
+              icon={{
+                type: TypesIcon.FILTER,
+                viewBox: '0 0 25 24',
+                width: px(25),
+                height: px(24),
+              }}
+            />
           )}
         </div>
       )}

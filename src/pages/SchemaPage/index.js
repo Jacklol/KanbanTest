@@ -5,15 +5,16 @@ import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { addAttachment, deleteAttachment, updateAttachment } from '../../actions/attachment';
 import { getEvent } from '../../actions/event';
-import { Button, HeaderColorBack, ObjectNameObjectDescriptionPage } from '../../components';
+import { Button, ObjectNameObjectDescriptionPage } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { SingleSlider } from '../../components/single-slider';
 import { StateContext } from '../../components/state-provider';
 import { StyledShema } from '../../components/styled-shema';
 import { objectShemaPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
+import { BackButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
@@ -148,16 +149,14 @@ export const SchemaPage = () => {
             />
           </DraggableModal>
         </div>
-        <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack
-            onClick={() => {
-              navigate(`/profile/edit`);
-            }}
-          />
-        </div>
+        <BackButton
+          onClick={() => {
+            navigate(`/profile/edit`);
+          }}
+        />
         <div
           style={{
-            marginTop: px(79),
+            marginTop: px(29),
           }}
         >
           <div
@@ -240,23 +239,6 @@ export const SchemaPage = () => {
             </div>
           </div>
         </div>
-        {/* <div
-          id="scroll"
-          style={{
-            bottom: px(-8),
-          }}
-          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-        >
-          <RoundedButton onClick={handleClear} bgShadow>
-            <Icon
-              type={TypesIcon.ROUNDEDRETURN}
-              viewBox="0 0 28.451 26.164"
-              width={px(28.451)}
-              height={px(26.164)}
-            />
-          </RoundedButton>
-        </div> */}
       </main>
     </div>
   );

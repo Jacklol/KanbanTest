@@ -7,7 +7,7 @@ import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
+import { Button, CircleButton, Dropdown, Icon, Picker } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';
@@ -418,17 +418,17 @@ export const Access = () => {
             }}
             className="flex"
           >
-            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-              <Icon
-                type={TypesIcon.MOVETOANOTHERGROUP}
-                viewBox="0 0 26.215 30.616"
-                width={px(26.215)}
-                height={px(30.616)}
-              />
-            </RoundedButton>
+            <CircleButton
+              onClick={() => setShowGroupPicker(true)}
+              icon={{
+                type: TypesIcon.MOVETOANOTHERGROUP,
+                viewBox: '0 0 26.215 30.616',
+                width: px(26.215),
+                height: px(30.616),
+              }}
+            />
             {/* TODO */}
-            <RoundedButton
-              bgShadow
+            <CircleButton
               onClick={async () => {
                 await handleMoveSector({
                   data: {
@@ -445,14 +445,13 @@ export const Access = () => {
                 });
                 setProfile({ selectedSector: undefined });
               }}
-            >
-              <Icon
-                type={TypesIcon.SMALLBASKET}
-                viewBox="0 0 20.5 25.231"
-                width={px(20.5)}
-                height={px(25.231)}
-              />
-            </RoundedButton>
+              icon={{
+                type: TypesIcon.SMALLBASKET,
+                viewBox: '0 0 20.5 25.231',
+                width: px(20.5),
+                height: px(25.231),
+              }}
+            />
           </div>
         </div>
       )}

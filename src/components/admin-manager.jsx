@@ -6,10 +6,9 @@ import { blockAdmin } from '../actions/profile-admin';
 import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
 import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
 import { Switch } from './switch';
 
 export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
@@ -59,7 +58,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         />
         <div>
           <p
-            className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
+            className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -95,60 +94,51 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           marginBottom: px(28),
         }}
       >
-        <RoundedButton
-          bgShadow
+        <CircleButton
           onClick={handleControl}
-          style={{
-            height: px(60),
-            width: px(60),
-            backgroundColor: `${control && admin.status === 'PENDING' ? '#39CA1C' : 'white'}`,
+          icon={{
+            type: TypesIcon.ADMINCONTROL,
+            viewBox: '0 0 28.47 28.47',
+            width: px(28.47),
+            height: px(28.47),
           }}
-        >
-          <Icon
-            type={TypesIcon.ADMINCONTROL}
-            width={px(28.47)}
-            height={px(28.47)}
-            viewBox="0 0 28.47 28.47"
-            fill={`${control && admin.status === 'PENDING' ? 'white' : '#0a84fe'}`}
-          />
-        </RoundedButton>
+          className={`${control && admin.status === 'PENDING' ? 'text-white' : 'text-[#0a84fe]'}`}
+        />
         {admin.status === 'PENDING' ? (
-          <RoundedButton
+          <CircleButton
             onClick={handleLock}
-            bgShadow
-            style={{
-              height: px(60),
-              width: px(60),
+            icon={{
+              type: TypesIcon.UNLOCK,
+              viewBox: '0 0 21 28',
+              width: px(21),
+              height: px(28),
             }}
-          >
-            <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
-          </RoundedButton>
+          />
         ) : (
-          <RoundedButton
+          <CircleButton
             onClick={handleUnlock}
-            bgShadow
-            style={{
-              backgroundColor: '#F81902',
-              height: px(60),
-              width: px(60),
+            icon={{
+              type: TypesIcon.LOCKER,
+              viewBox: '0 0 21 28',
+              width: px(21),
+              height: px(28),
             }}
-          >
-            <Icon type={TypesIcon.LOCKER} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
-          </RoundedButton>
+            className="bg-[#F81902]"
+          />
         )}
-        <RoundedButton
+        <CircleButton
           onClick={() => {
             deleteAdmin(true);
             getId(admin.id);
           }}
-          bgShadow
-          style={{
-            height: px(60),
-            width: px(60),
+          icon={{
+            type: TypesIcon.TRASH,
+            viewBox: '0 0 20.5 25.2',
+            width: px(20.5),
+            height: px(25.2),
           }}
-        >
-          <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox="0 0 20.5 25.2" />
-        </RoundedButton>
+          className="bg-[#F81902]"
+        />
       </div>
       {control && admin.status === 'PENDING' && (
         <div>
