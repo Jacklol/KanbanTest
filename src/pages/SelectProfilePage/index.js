@@ -80,7 +80,13 @@ export const SelectProfile = () => {
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
-    navigate(active === 100_000_000 ? '/profile' : cabinetType === 'object' ? `/user-object` : `/user-competition`);
+    navigate(
+      active === 100_000_000
+        ? '/profile'
+        : cabinetType === 'object'
+          ? `/user-object`
+          : `/user-competition`,
+    );
   };
 
   useEffect(() => {
