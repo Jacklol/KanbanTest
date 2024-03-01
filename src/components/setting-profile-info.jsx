@@ -2,7 +2,7 @@ import React from 'react';
 
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
-import StyledInput from './styled-input';
+import { StyledInput } from './styled-input';
 
 export const SettingProfileInfo = ({
   isBigMarginBottom,
@@ -35,11 +35,12 @@ export const SettingProfileInfo = ({
       style={{
         marginTop: px(16),
       }}
-      className="flex flex-col "
+      className="flex flex-col"
     >
-      <div className="min-w-full ">
+      <div className="min-w-full">
         {valuesEntries.map(([key, value], index) => (
           <div
+            aria-hidden
             className={`${index === 3 && 'cursor-pointer'}`}
             onClick={
               navigateChangeEmail && index === 3
@@ -78,6 +79,7 @@ export const SettingProfileInfo = ({
                 placeholders?.[index] === 'ID 87548475'
               }
               placeholderOpacity={50}
+              readOnly={index === 0 || index === 2}
             />
           </div>
         ))}
