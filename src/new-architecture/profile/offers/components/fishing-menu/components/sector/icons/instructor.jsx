@@ -2,8 +2,6 @@ import React from 'react';
 
 export const InstructorIcon = props => (
   <svg
-    width="54"
-    height="37"
     viewBox="0 0 54 37"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

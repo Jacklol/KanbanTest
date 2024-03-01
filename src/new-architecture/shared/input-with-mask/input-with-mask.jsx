@@ -54,7 +54,6 @@ export const InputWithMask = ({
           fontSize: px(20),
           lineHeight: px(26),
           height: px(60),
-          zIndex: 10,
           background: 'transparent',
           marginBottom: px(isFocus ? -24 : -26),
         }}
@@ -75,7 +74,6 @@ export const InputWithMask = ({
           fontSize: px(20),
           lineHeight: px(26),
           height: px(60),
-          zIndex: 10,
           background: 'transparent',
         }}
         onChange={e => {

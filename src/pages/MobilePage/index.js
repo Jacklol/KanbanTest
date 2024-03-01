@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
+import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -12,7 +13,7 @@ export const MobilePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
-
+  const [privacyPolicyOpen, setPrivacyPolicyOpen] = useState(false);
   const navigeRoute = link => {
     navigate(`/${link}`);
   };
@@ -22,52 +23,64 @@ export const MobilePage = () => {
   }, [pathname]);
 
   return (
-    <Main
-      title="Мобильная версия"
-      light
-      navigatePatch={`${activeId && activeId !== 100_000_000 ? '/user-object' : '/profile'}`}
-    >
-      <div
-        style={{
-          paddingTop: `${px(22)}`,
-        }}
+    <>
+      <Main
+        title="Мобильная версия"
+        light
+        navigatePatch={`${activeId && activeId !== 100_000_000 ? '/user-object' : '/profile'}`}
       >
-        {mobile?.map(item => (
-          <div
-            className="flex flex-row items-center   "
-            style={{
-              paddingBottom: item.paddingBottom,
-            }}
-            key={item.id}
-            onClick={() => navigeRoute(item?.link)}
-            onKeyDown={() => navigeRoute(item?.link)}
-          >
-            {item?.iconName && (
-              <div
+        <div
+          style={{
+            paddingTop: `${px(22)}`,
+          }}
+        >
+          {mobile?.map(item => (
+            <div
+              className="flex flex-row items-center   "
+              style={{
+                paddingBottom: item.paddingBottom,
+              }}
+              key={item.id}
+              onClick={() =>
+                item?.link === './privacy' ? setPrivacyPolicyOpen(true) : navigeRoute(item?.link)
+              }
+              onKeyDown={() => navigeRoute(item?.link)}
+            >
+              {item?.iconName && (
+                <div
+                  style={{
+                    width: `${px(58)}`,
+                  }}
+                >
+                  <Icon
+                    width={px(item.width)}
+                    height={px(item.height)}
+                    viewBox={item.viewBox}
+                    type={item.iconName}
+                  />
+                </div>
+              )}
+              <p
+                className="w-full font-normal"
                 style={{
-                  width: `${px(58)}`,
+                  fontSize: `${px(20)}`,
+                  lineHeight: `${px(26)}`,
                 }}
               >
-                <Icon
-                  width={px(item.width)}
-                  height={px(item.height)}
-                  viewBox={item.viewBox}
-                  type={item.iconName}
-                />
-              </div>
-            )}
-            <p
-              className="w-full font-normal"
-              style={{
-                fontSize: `${px(20)}`,
-                lineHeight: `${px(26)}`,
-              }}
-            >
-              {item.name}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Main>
+                {item.name}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Main>
+      {privacyPolicyOpen && (
+        <PrivacyPolicyModal
+          isOpen={privacyPolicyOpen}
+          onClose={() => {
+            setPrivacyPolicyOpen(false);
+          }}
+        />
+      )}
+    </>
   );
 };

@@ -10,23 +10,32 @@ export const FooterDropdown = ({
   fontLabelSize,
   labelLineHeight,
   optionsColorBlack,
+  paddingTop,
   fill,
   color,
   fontSize,
   lineHeight,
   children,
+  handleComponentClick,
+  isBorderOpacity,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleClose = () => {
+    if (handleComponentClick) {
+      handleComponentClick();
+    }
+
     setIsOpen(!isOpen);
   };
 
   return (
     <div
-      className=" border-b-solid flex w-full cursor-pointer flex-col items-start justify-start border-b-[1px] border-b-[#363d45] font-normal"
+      className={` border-b-solid flex w-full cursor-pointer flex-col items-start justify-start border-b-[1px] border-b-[#363d45] ${
+        isBorderOpacity && 'border-opacity-30'
+      } font-normal`}
       style={{
-        paddingTop: px(14),
+        paddingTop: px(paddingTop || 14),
         paddingBottom: px(isOpen ? 20 : 30),
       }}
     >

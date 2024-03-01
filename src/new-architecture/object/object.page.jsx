@@ -2,6 +2,9 @@
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
+import im1 from '@assets/images/im1.png';
+import im2 from '@assets/images/im2.png';
+import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -28,7 +31,9 @@ import {
 import { favouritesSelector } from '../../selectors/favourites';
 import { newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Icon } from '../shared';
+import { CircleButton, Icon, Modal } from '../shared';
+import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
+import { ClubCardsModal } from './components/club-cards-modal/club-cards-modal';
 import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal';
 import { useObject } from './hooks';
@@ -38,7 +43,6 @@ export const ObjectPage = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const { showSearch, setShowSearch } = useContext(StateContext);
-
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -60,6 +64,11 @@ export const ObjectPage = () => {
 
   const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
+  const [showClubCards, setShowClubCards] = useState(false);
+  const [activeTab, setActiveTab] = useState('');
+  useEffect(() => {
+    console.log('activeTab', activeTab);
+  });
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };

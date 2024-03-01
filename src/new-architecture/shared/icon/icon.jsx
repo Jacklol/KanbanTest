@@ -25,6 +25,7 @@ import { ReactComponent as bathhouseAvatar } from './icons/bathhouse_avatar.svg'
 import { ReactComponent as bigBasket } from './icons/big-basket.svg';
 import { ReactComponent as bigFish } from './icons/big-fish.svg';
 import { ReactComponent as bigLock } from './icons/big-lock.svg';
+import { ReactComponent as bigSort } from './icons/big-sort.svg';
 import { ReactComponent as blackSearch } from './icons/black-seach.svg';
 import { ReactComponent as block } from './icons/block.svg';
 import { ReactComponent as bluePMinus } from './icons/blue-minus.svg';
@@ -332,6 +333,7 @@ const sprite = {
   [TypesIcon.ICEAVATAR]: ice,
   [TypesIcon.BOATAVATAR]: boatAvatar,
   [TypesIcon.MOVETOANOTHERGROUP]: moveanothergroup,
+  [TypesIcon.BIGSORT]: bigSort,
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
 };

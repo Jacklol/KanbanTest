@@ -82,6 +82,7 @@ export const ObjectOffersModal = ({
               className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
               style={{
                 maxHeight: eyeOpen ? px(422) : px(65),
+                maxWidth: px(768),
               }}
             />
             <div
