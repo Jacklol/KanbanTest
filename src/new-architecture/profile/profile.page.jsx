@@ -246,6 +246,7 @@ export const ProfilePage = () => {
     } else {
       document.documentElement.classList.remove('lock');
     }
+    return () => document.documentElement.classList.remove('lock');
   }, [showSearch]);
 
   const zeroId = addLeadingZeros(profile?.id);
