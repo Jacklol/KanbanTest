@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
 import { CircleButton, Icon, ImageLoaderModal } from '../new-architecture/shared';

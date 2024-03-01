@@ -15,14 +15,7 @@ export const Modal = ({
   customHeaderProps,
 }) => {
   const modalRoot = document.querySelector('#modal');
-  useEffect(() => {
-    if (show) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-    return () => document.documentElement.classList.remove('lock');
-  }, [show]);
+
   return modalRoot
     ? noDraggable
       ? ReactDOM.createPortal(
