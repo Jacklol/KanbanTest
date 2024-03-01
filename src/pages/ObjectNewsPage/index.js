@@ -132,45 +132,62 @@ export const ObjectNewsPage = () => {
   });
 
   const [inputsData, setInputsData] = useState({
-    title: news[index]?.title || '',
-    subtitle: news[index]?.subtitle || '',
-    body: news[index]?.body || '',
+    title: (news && news[index]?.title) || '',
+    subtitle: (news && news[index]?.subtitle) || '',
+    body: (news && news[index]?.body) || '',
   });
 
   useEffect(
     () =>
       setInputsData({
-        title: news[index]?.title || '',
-        subtitle: news[index]?.subtitle || '',
-        body: news[index]?.body || '',
+        title: (news && news[index]?.title) || '',
+        subtitle: (news && news[index]?.subtitle) || '',
+        body: (news && news[index]?.body) || '',
       }),
     [index, news],
   );
 
   useEffect(() => {
-    console.log(images[index]?.src);
     setInputsData({
       title:
         news?.find(
           item =>
+            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.title ||
+        news?.find(
+          item =>
             `${process.env.REACT_APP_STATIC_URL}${
               item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
             }` === images[index]?.src,
-        )?.title || '',
+        )?.title ||
+        '',
       subtitle:
         news?.find(
           item =>
-            `${process.env.REACT_APP_STATIC_URL}${
-              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
-            }` === images[index]?.src,
-        )?.subtitle || '',
-      body:
+            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.subtitle ||
         news?.find(
           item =>
             `${process.env.REACT_APP_STATIC_URL}${
               item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
             }` === images[index]?.src,
-        )?.body || '',
+        )?.subtitle ||
+        '',
+      body:
+        news?.find(
+          item =>
+            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
+            images[index]?.src,
+        )?.body ||
+        news?.find(
+          item =>
+            `${process.env.REACT_APP_STATIC_URL}${
+              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
+            }` === images[index]?.src,
+        )?.body ||
+        '',
     });
   }, [JSON.stringify(images), index]);
 
