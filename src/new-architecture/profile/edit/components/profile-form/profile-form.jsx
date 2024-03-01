@@ -8,7 +8,6 @@ import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getEvent } from '../../../../../api/event';
-import { deleteImage } from '../../../../../api/image';
 import { getProfile, getProfileById } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import {
@@ -26,6 +25,7 @@ import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
+import { deleteImage } from '../../../../../api/image';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -512,10 +512,7 @@ export const ProfileForm = ({ profile }) => {
             onChange={e =>
               setFields({
                 ...fields,
-                recommends: [
-                  e.target.value?.toString?.()?.replaceAll?.(/\D/g, ''),
-                  fields?.recommends?.[1],
-                ],
+                recommends: [e.target.value, fields?.recommends?.[1]],
               })
             }
             isMarginBottom
@@ -532,10 +529,7 @@ export const ProfileForm = ({ profile }) => {
             onChange={e =>
               setFields({
                 ...fields,
-                recommends: [
-                  fields?.recommends?.[0],
-                  e.target.value?.toString?.()?.replaceAll?.(/\D/g, ''),
-                ],
+                recommends: [fields?.recommends?.[0], e.target.value],
               })
             }
             isMarginBottom
@@ -734,7 +728,7 @@ export const ProfileForm = ({ profile }) => {
               className="flex-column flex  justify-center "
               style={{
                 gap: px(53),
-                height: px(200),
+                height:px(200)
               }}
             >
               <Checkboxes
