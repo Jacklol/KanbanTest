@@ -97,20 +97,23 @@ export const AccessSettingsTime = ({
   };
 
   /* const { openStart, openEnd, isOpen } = allowanceGroup || {}; */
+  console.log(end, 'start');
 
   const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
   const [startDate, setStartDate] = useState({
     year: start?.slice(0, 4) || `${currentYear}`,
     month:
       (start && getMonth(start?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
-    day: start?.slice(8, 10) || `${currentDay}`,
+    day:
+      (start?.slice(8, 10)[0] === '0' ? start?.slice(9, 10) : start?.slice(8, 10)) ||
+      `${currentDay}`,
   });
 
   const [endTime, setEndTime] = useState({ hour: end?.slice(11, 16) || `${hour}:00` });
   const [endDate, setEndDate] = useState({
     year: end?.slice(0, 4) || `${currentYear}`,
     month: (end && getMonth(end?.slice(5, 7))) || selectionsDate?.month[currentMonth] || 'Январь',
-    day: end?.slice(8, 10) || `${currentDay}`,
+    day: (end?.slice(8, 10)[0] === '0' ? end?.slice(9, 10) : end?.slice(8, 10)) || `${currentDay}`,
   });
 
   const openPicker = value => {
@@ -181,8 +184,8 @@ export const AccessSettingsTime = ({
         buttonTitle="Применить"
       />
 
-      <div style={{ marginBottom: px(19) }}>
-        <p style={{ fontSize: px(32), lineHeight: px(32) }}>{title}</p>
+      <div style={{ marginBottom: px(25) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(32), whiteSpace: 'break-spaces' }}>{title}</p>
         <p
           style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
           className="font-normal"
@@ -240,7 +243,7 @@ export const AccessSettingsTime = ({
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
-                          paddingBottom: px(20),
+                          paddingBottom: px(15),
                         }}
                         className="font-normal  opacity-50"
                       >

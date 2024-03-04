@@ -212,7 +212,7 @@ export const AccessSettings = ({ type, free, number }) => {
         ))}
       </div>
 
-      <div style={{ marginBottom: px(37) }}>
+      <div style={{ marginBottom: px(43) }}>
         <CheckboxFieldGroup
           multiple
           allownce
@@ -260,7 +260,7 @@ export const AccessSettings = ({ type, free, number }) => {
         >
           При бронировании. Указать период
         </p>
-        <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
+        <div className="flex items-center justify-between" style={{ marginBottom: px(15) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
             100 % возврат за (часов)
           </p>
@@ -401,7 +401,7 @@ export const AccessSettings = ({ type, free, number }) => {
           />
         </div>
       ) : (
-        type === 'RELAX' && (
+        type === 'REST' && (
           <div style={{ marginBottom: px(39) }}>
             <div style={{ marginBottom: px(20) }}>
               <CheckboxFieldGroup
@@ -454,7 +454,7 @@ export const AccessSettings = ({ type, free, number }) => {
         )
       )}
 
-      <div style={{ marginBottom: px(39) }}>
+      <div style={{ marginBottom: px(53) }}>
         <CheckboxFieldGroup
           multiple
           allownce
@@ -475,7 +475,7 @@ export const AccessSettings = ({ type, free, number }) => {
       </div>
 
       <AccessSettingsTime
-        title="Открыть для бронирования"
+        title={`Открыть\nдля бронирования`}
         subTitle="Меняйте период в зависимости от задач, условий, погоды и сезона:"
         description="Открыть"
         checked={isOpen}

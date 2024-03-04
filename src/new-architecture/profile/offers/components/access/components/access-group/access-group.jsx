@@ -82,7 +82,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
           </div>
         </div>
         <p
-          style={{ width: px(260), fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
+          style={{ width: px(260), fontSize: px(15), lineHeight: px(20), marginBottom: px(19), paddingTop: px(3) }}
           className="font-normal"
         >
           Выберите периоды. Установите права и условия:
