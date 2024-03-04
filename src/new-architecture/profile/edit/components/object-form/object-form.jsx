@@ -1,6 +1,7 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { addAttachment } from '../../../../../api/attachment';
@@ -8,6 +9,7 @@ import { DatePicker, HeaderColorBack } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
+import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -25,6 +27,8 @@ export const ObjectForm = ({ object }) => {
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
+
+  const schemas = useSelector(schemaObjectSelector);
 
   useLayoutEffect(() => {
     setFields(mapObjectToFields(object));
@@ -408,11 +412,11 @@ export const ObjectForm = ({ object }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.schemas?.map(src => ({
-                src,
+              items={schemas?.map(schema => ({
+                src: schema.src,
               }))}
-              onEdit={() => navigate(`/object-description/${object?.id}/shema/new`)}
-              onAdd={() => navigate(`/object-description/${object?.id}/shema/new`)}
+              onEdit={() => navigate(`/schemas`)}
+              onAdd={() => navigate(`/schemas`)}
               crop={{
                 width: 141,
                 height: 216,

@@ -40,7 +40,7 @@ export const userObjectData = props => [
     width: 26.004,
     height: 25.951,
     viewBox: '0 0 26.004 25.951',
-    link: 'object-news',
+    link: 'news',
     bottom: px(22.3),
   },
   {
@@ -61,7 +61,7 @@ export const userObjectData = props => [
     width: 29.117,
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
-    link: 'user-object',
+    link: 'schemas',
     bottom: px(25),
   },
   {
