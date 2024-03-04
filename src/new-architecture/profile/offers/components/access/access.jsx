@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
-import { Checkbox } from '../../../../../components';
+import { Checkbox, CustomAlert } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -20,6 +20,7 @@ export const Access = () => {
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
   const [id, setId] = useState();
+  const [alert, setAlert] = useState(false);
   const {
     data: { locations, selectedLocationId, selectedSector },
     setData: setProfile,
@@ -41,7 +42,7 @@ export const Access = () => {
     updateProfile();
   };
 
-  console.log(id);
+  console.log(locations?.find(item => item.id === selectedLocationId)?.sections?.find(item => item.id === selectedSector)?.place.free);
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -418,7 +419,19 @@ export const Access = () => {
             }}
             className="flex"
           >
-            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
+            {/* locations?.find(item => item.id === selectedLocationId)?.sections?.find(item => item.id === selectedSector)?.place.free */}
+            <RoundedButton
+              bgShadow
+              onClick={() => {
+                if (
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.place.free
+                ) {
+                  setAlert(true);
+                } else setShowGroupPicker(true);
+              }}
+            >
               <Icon
                 type={TypesIcon.MOVETOANOTHERGROUP}
                 viewBox="0 0 26.215 30.616"
@@ -511,6 +524,14 @@ export const Access = () => {
         button
         isLine
       />
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };

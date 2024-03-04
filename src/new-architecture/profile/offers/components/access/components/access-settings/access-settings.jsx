@@ -499,7 +499,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
 
       {type === 'REST' && <AccessSettingsPeriod pauseType />}
 
-      {free && (
+      {free && +number !== 0 && (
         <div style={{ marginBottom: px(19) }}>
           <p style={{ fontSize: px(32), lineHeight: px(32) }}>Лимит на бронирование</p>
           <p
