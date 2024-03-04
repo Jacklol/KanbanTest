@@ -317,7 +317,9 @@ export const FishingFields = ({ error }) => {
               setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
             }
           />
-          <div className="flex flex-row items-center justify-between">
+          <div className="flex flex-row items-center justify-between"  style={{
+          paddingBottom:px(20)
+        }}>
             <Button
               fontSize={20}
               lineHeight={26}

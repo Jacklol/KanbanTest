@@ -88,7 +88,7 @@ export const OffersEditPage = () => {
               <p
                 style={{
                   fontSize: px(32),
-                  marginTop: px(20),
+                  marginTop: px(29),
                 }}
               >
                 Редактировать
@@ -97,6 +97,7 @@ export const OffersEditPage = () => {
                 style={{
                   width: px(290),
                   marginBottom: px(10),
+                  paddingTop: px(9)
                 }}
               >
                 <Dropdown

@@ -28,7 +28,7 @@ export const Division = ({
         title && icon ? 'border-b-[1px]' : ''
       } border-solid border-[rgb(0,0,0,0.3)]`}
       style={{
-        paddingTop: type === 'FISHING' ? px(18) : type === 'REST' ? px(18) : px(20),
+        paddingTop: type === 'FISHING' ? px(18) : type === 'REST' ? px(18) : px(7),
       }}
       {...props}
     >
@@ -71,7 +71,6 @@ export const Division = ({
           className="search-menu-item-filter-items"
           style={{
             paddingTop: px(20),
-            paddingBottom: px(20),
           }}
         >
           {children}

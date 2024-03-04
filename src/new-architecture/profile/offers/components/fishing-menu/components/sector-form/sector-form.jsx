@@ -7,6 +7,7 @@ import {
   assistantData,
   sectorData,
 } from '../../../../../../../constants/Component/date-picker';
+import { useDidMountEffect } from '../../../../../../hooks';
 import { Picker, Popup } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
@@ -19,7 +20,6 @@ import {
 import { propagateSector, sectorRequest } from '../../../../services/sector.service';
 import { Sector } from '../sector';
 import { CreateSimilar, FishingFields, Propagate, RestFields, ServiceFields } from './components';
-import { useDidMountEffect } from '../../../../../../hooks';
 
 export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const {
@@ -214,7 +214,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           </div>
         </div>
       )}
-      <div style={{ paddingBottom: px(20) }}>
+      <div style={{ paddingBottom: locationCategory !== 'SERVICE' && px(20) }}>
         {locationCategory === 'FISHING' && <FishingFields error={error} />}
         {locationCategory === 'REST' && <RestFields error={error} />}
         {locationCategory === 'SERVICE' && <ServiceFields error={error} />}
