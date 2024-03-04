@@ -18,7 +18,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
-
+  console.log(cards);
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
@@ -29,6 +29,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   const formattedEventsCards = useMemo(
     () =>
       cards
+        ?.filter(card => !card.deletedAt)
         ?.map((eventCard, index) => {
           if (index === 2) return [eventCard, advertCards[0]];
           if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
@@ -58,12 +59,15 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) =>
             item.type === 'ad' ? (
-              <div key={item?.id || key} onClick={e => setSelectedCard(item)}>
+              <div aria-hidden key={item?.id || key} onClick={e => setSelectedCard(item)}>
                 <Card
+                  item={item}
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={item?.region}
-                  address={item?.address}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -75,17 +79,21 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
+                aria-hidden
                 key={item?.id || key}
                 onClick={e => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
+                  item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={item?.EventContact?.region || item?.region}
-                  address={item?.address}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -113,16 +121,20 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
           .map((item, key) =>
             item.type === 'ad' ? (
               <div
+                aria-hidden
                 key={item?.id || key}
                 onClick={e => {
                   setSelectedCard(item);
                 }}
               >
                 <Card
+                  item={item}
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={item?.region}
-                  address={item?.address}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -134,18 +146,28 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
               </div>
             ) : (
               <div
+                aria-hidden
                 onClick={e => {
                   setSelectedCard(item);
                 }}
                 key={item?.id || key}
               >
                 <Card
+                  item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={item?.region}
-                  address={item?.address}
-                  image={item?.image}
+                  addressTitle={
+                    item?.EventContact?.region || item?.EventContact?.district || item?.region
+                  }
+                  address={item?.EventContact?.town || item?.address}
+                  image={
+                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
                   style={{
                     marginBottom: px(8),
                   }}

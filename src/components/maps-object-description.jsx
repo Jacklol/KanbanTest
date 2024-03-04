@@ -10,6 +10,8 @@ export const MapsObjectDescription = () => {
   const schema = useSelector(schemaObjectSelector);
   /* const [index, setIndex] = useState(0); */
 
+  console.log('schemaObjectSelector', schemaObjectSelector);
+
   return (
     <>
       <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
