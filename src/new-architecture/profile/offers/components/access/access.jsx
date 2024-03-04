@@ -42,8 +42,6 @@ export const Access = () => {
     updateProfile();
   };
 
-  console.log(locations?.find(item => item.id === selectedLocationId)?.sections?.find(item => item.id === selectedSector)?.place.free);
-
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p
@@ -474,31 +472,39 @@ export const Access = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [],
-              },
-              disconnect: {
-                sectionIds: [selectedSector],
-              },
-            },
-            id: locations
+          if (
+            locations
               ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
-          });
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [selectedSector],
+              ?.sections?.find(item => item.accessGroup.id === id)?.place.free
+          )
+            setAlert(true);
+          else {
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [],
+                },
+                disconnect: {
+                  sectionIds: [selectedSector],
+                },
               },
-              disconnect: {
-                sectionIds: [],
+              id: locations
+                ?.find(item => item.id === selectedLocationId)
+                ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+            });
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [selectedSector],
+                },
+                disconnect: {
+                  sectionIds: [],
+                },
               },
-            },
-            id,
-          });
-          setProfile({ selectedSector: undefined });
+              id,
+            });
+            setProfile({ selectedSector: undefined });
+          }
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
