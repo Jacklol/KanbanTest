@@ -34,7 +34,7 @@ export const CheckboxField = ({
     <div
       aria-hidden
       className={`search-menu-filter-block-item ${checked ? 'selected' : ''}`}
-      onClick={() => !noCheckbox && handleChange(!checked)}
+      onClick={e => !noCheckbox && !showPicker && handleChange(!checked)}
     >
       <h5
         style={{

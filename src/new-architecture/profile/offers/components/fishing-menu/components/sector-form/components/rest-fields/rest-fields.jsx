@@ -76,6 +76,12 @@ export const RestFields = ({ error }) => {
 
   console.log('SECTOR FIELDS REST', sectorFields);
 
+  const changeHandler = e => {
+    e === undefined
+      ? setSectorFields({ watersideObject: e })
+      : setSectorFields({ watersideObject: [e] });
+  };
+
   return (
     <Division type={type} open>
       <CheckboxFieldGroup
@@ -92,7 +98,7 @@ export const RestFields = ({ error }) => {
           { label: 'Баня,сауна,...', value: 'bath' },
         ]}
         value={watersideObject?.[0]}
-        onChange={watersideObject => setSectorFields({ watersideObject: [watersideObject] })}
+        onChange={watersideObject => changeHandler(watersideObject)}
       />
       <div className="w-full" style={{ paddingTop: px(20) }}>
         <StyledInput
@@ -396,13 +402,16 @@ export const RestFields = ({ error }) => {
             paddingLeft: 18,
             paddingRight: 18,
             bottom: 20,
+            textareaHeight: 180,
           }}
           value={objectDescription}
           setValue={(_, objectDescription) =>
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between">
+        <div className="flex flex-row items-center justify-between" style={{
+          paddingBottom:px(20)
+        }}>
           <Button
             fontSize={20}
             lineHeight={26}

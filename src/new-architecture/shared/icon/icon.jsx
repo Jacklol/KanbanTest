@@ -58,6 +58,7 @@ import { ReactComponent as deleteCode } from './icons/delete-code.svg';
 import { ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg';
 import { ReactComponent as deleted } from './icons/deleted.svg';
 import { ReactComponent as deletedProfile } from './icons/deleted-profile.svg';
+import { ReactComponent as diagrams } from './icons/diagrams.svg';
 import { ReactComponent as direction } from './icons/direction.svg';
 import { ReactComponent as document } from './icons/document.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
@@ -336,6 +337,7 @@ const sprite = {
   [TypesIcon.BIGSORT]: bigSort,
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
+  [TypesIcon.DIAGRAMS]: diagrams,
 };
 
 export const Icon = props => {

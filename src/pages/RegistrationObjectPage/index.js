@@ -18,17 +18,13 @@ export const RegistrationObjectPage = () => {
   const onSubmit = async event_ => {
     event_.preventDefault();
     try {
-     await dispatch(addEvent({ name }));
+      await dispatch(addEvent({ name }));
     } catch {
       console.log('RegistrationObjectPage');
+    } finally {
+      setName('');
     }
-    finally{
-      setName('')
-    }
-  
   };
-
-
 
   const handleChangePhone = event => {
     const input = event.target.value.replaceAll(/\D/g, '');
@@ -44,7 +40,7 @@ export const RegistrationObjectPage = () => {
   }, [profile?.id]);
 
   return (
-    <Main light registration title="Регистрация" navigatePatch="/">
+    <Main light registration title="Регистрация" navigatePatch="/profile#registration">
       <form onSubmit={onSubmit}>
         <div className="reg">
           <Input
