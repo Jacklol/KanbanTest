@@ -495,7 +495,7 @@ export const AccessSettings = ({ type, free, number }) => {
 
       <AccessSettingsPeriod />
 
-      {type === 'RELAX' && <AccessSettingsPeriod pauseType />}
+      {type === 'REST' && <AccessSettingsPeriod pauseType />}
 
       {free && (
         <div style={{ marginBottom: px(19) }}>
