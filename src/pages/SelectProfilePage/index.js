@@ -183,7 +183,7 @@ export const SelectProfile = () => {
               >
                 {item?.name}
               </div>
-              {item.deletedAt && (
+              {item?.deletedAt && (
                 <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -263,7 +263,7 @@ export const SelectProfile = () => {
                   </svg>
                 </div>
               )}
-              {item.status === 'BLOCKED' && (
+              {item?.status === 'BLOCKED' && (
                 <div className="absolute" style={{ top: px(-7), left: px(-2) }}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
