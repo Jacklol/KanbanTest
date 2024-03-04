@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';
 
-export const AccessSettings = ({ type, free, number }) => {
+export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   const dispatch = useDispatch();
   const week = [
     {
@@ -48,9 +48,9 @@ export const AccessSettings = ({ type, free, number }) => {
   const [showSeventyPicker, setShowSeventyPicker] = useState(false);
   const [showFiftyPicker, setShowFiftyPicker] = useState(false);
   const [showZeroPicker, setShowZeroPicker] = useState(false);
-  const [placeNumber, setPlaceNumber] = useState(+number);
+  const [placeNum, setPlaceNum] = useState(chosenNumber || +number);
 
-  console.log(placeNumber);
+  console.log(placeNum);
 
   const {
     data: { allowanceGroup },
@@ -85,6 +85,7 @@ export const AccessSettings = ({ type, free, number }) => {
     blockEnd,
     isPrefDeparture,
     prefDeparture,
+    placeNumber,
   } = allowanceGroup || {};
 
   useEffect(() => {
@@ -110,11 +111,12 @@ export const AccessSettings = ({ type, free, number }) => {
             blockEnd,
             isPrefDeparture,
             prefDeparture,
+            placeNumber,
           },
           id: allowanceGroup.id,
         }),
       );
-  }, [allowanceGroup]);
+  }, [JSON.stringify(allowanceGroup)]);
 
   useEffect(() => {
     if (weekends.length === 0)
@@ -511,7 +513,7 @@ export const AccessSettings = ({ type, free, number }) => {
             className="flex justify-between"
             style={{ marginBottom: px(19), fontSize: px(20), lineHeight: px(27), fontWeight: 400 }}
           >
-            <span>{placeNumber}</span>
+            <span>{placeNum}</span>
             <span>{+number}</span>
           </div>
           <RangeSlider
@@ -519,9 +521,12 @@ export const AccessSettings = ({ type, free, number }) => {
             min={0}
             // marks={[]}
             max={+number}
-            value={placeNumber}
+            value={placeNum}
             snapRange={0}
-            onChange={preferredDistance => setPlaceNumber(preferredDistance)}
+            onChange={preferredDistance => {
+              setAllownaceGroup({ placeNumber: preferredDistance });
+              setPlaceNum(preferredDistance);
+            }}
           />
         </div>
       )}

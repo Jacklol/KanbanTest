@@ -20,6 +20,8 @@ export const RangeSlider = ({
   const [trackWidth, setTrackWidth] = useState(null);
   const controls = useAnimation();
 
+  console.log('val', value);
+
   useEffect(() => {
     if (constraintsRef?.current) {
       setTrackWidth(parseFloat(getComputedStyle?.(constraintsRef?.current, ':before')?.width));
