@@ -13,10 +13,12 @@ export const CashPage = () => {
 
   return (
     <Main title='Кэширование данных' light fontSize={32} lineHeight={32}>
-      <div>
+      <div style={{
+        marginTop:px(12)
+      }}>
         <p
           className='font-normal'
-          style={{ fontSize: px(15), lineHeight: px(20) }}
+          style={{ fontSize: px(15), lineHeight: px(20)}}
         >
           Кэширование ускоряет работу приложения, оно позволяет быстрее отображать ранее загруженные данные, не дожидаясь их повторного получения с сервера
         </p>

@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 
 export const Card = ({
   className,
+  item,
   image,
   fullSize,
   title,
@@ -24,7 +25,7 @@ export const Card = ({
 }) => {
   const navigate = useNavigate();
   const handleClick = id => {
-    blocked === 'BLOCKED' ? navigate('/open-soon') : navigate(`/object/${id}`);
+    blocked === 'BLOCKED' ? navigate('/holiday', { state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt } }) : navigate(`/object/${id}`);
   };
 
   return (

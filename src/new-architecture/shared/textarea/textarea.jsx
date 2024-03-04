@@ -2,7 +2,17 @@ import React, { useLayoutEffect, useState } from 'react';
 
 import { px } from '../../utils';
 
-export const Textarea = ({ title, placeholder, style, light, value: defaultValue, onChange,textareaHight, noEnter }) => {
+export const Textarea = ({
+  title,
+  placeholder,
+  style,
+  light,
+  value: defaultValue,
+  onChange,
+  textareaHight,
+  noEnter,
+  maxLength,
+}) => {
   const [value, setValue] = useState();
 
   useLayoutEffect(() => {
@@ -18,6 +28,7 @@ export const Textarea = ({ title, placeholder, style, light, value: defaultValue
           </p>
         )}
         <textarea
+          maxLength={maxLength}
           value={value}
           onChange={event => {
             setValue(event?.target?.value);
@@ -31,7 +42,7 @@ export const Textarea = ({ title, placeholder, style, light, value: defaultValue
           className={`w-full flex-grow outline-none focus:outline-none ${
             light ? 'font-light' : 'font-normal'
           }  resize-none placeholder:text-[rgb(0,0,0,0.5)]`}
-          style={{ fontSize: px(20), lineHeight: px(26) ,height:textareaHight  }}
+          style={{ fontSize: px(20), lineHeight: px(26), height: textareaHight }}
         />
       </div>
     </div>

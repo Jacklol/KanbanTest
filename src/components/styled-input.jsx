@@ -179,7 +179,7 @@ export const StyledInput = ({
       ) : numberType ? (
         <input
           maxLength={maxLength}
-          value={value?.replace(/\D/g, '')}
+          value={value ? value?.toString?.()?.replaceAll?.(/\D/g, '') : value}
           /* value={value} */
           onKeyDown={onKeyDown ? e => onKeyDown(e) : () => {}}
           onChange={

@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-null */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -79,7 +80,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           <Map
             {...props}
             defaultState={{
-              center: [cards && cards[0]?.coordinates[0], cards && cards[0]?.coordinates[1]],
+              center: [
+                cards && cards[0]?.EventContact?.coordinates[0],
+                cards && cards[0]?.EventContact?.coordinates[1],
+              ],
               zoom: 5,
             }}
             modules={['geoObject.addon.hint']}
@@ -88,19 +92,21 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               setSelectedCard(null);
             }}
           >
-            {cards?.map(({ name, coordinates, id }) => (
-              <Placemark
-                key={id}
-                geometry={[coordinates[0], coordinates[1]]}
-                options={{
-                  iconColor: 'red',
-                }}
-                properties={{
-                  hintContent: name,
-                }}
-                onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
-              />
-            ))}
+            {cards
+              ?.filter(card => !card.deletedAt)
+              ?.map(({ name, EventContact, id }) => (
+                <Placemark
+                  key={name + id}
+                  geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
+                  options={{
+                    iconColor: 'red',
+                  }}
+                  properties={{
+                    hintContent: name,
+                  }}
+                  onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
+                />
+              ))}
           </Map>
         </YMaps>
         {selectedCard && (
@@ -130,9 +136,15 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 id={selectedCard?.id}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
-                addressTitle={selectedCard?.region}
-                address={selectedCard?.address}
-                image={selectedCard?.image}
+                addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
+                address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
+                image={
+                  selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                    ? `${process.env?.REACT_APP_STATIC_URL}${
+                        selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      }`
+                    : selectedCard?.image
+                }
                 className="w-full"
                 outlined
                 setShowPopup={SetShowPopup}

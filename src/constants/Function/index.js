@@ -86,7 +86,7 @@ export const saveEmptyFile = fileType => {
 };
 
 export const formatDate = dateObject => {
-  const day = dateObject.day < 10 ? `0${dateObject.day}` : dateObject.day;
+  const day = dateObject.day < 10 && dateObject.day.length < 2 ? `0${dateObject.day}` : dateObject.day;
   const month = selectionsDate.month.indexOf(dateObject.month) + 1;
   const monthString = month < 10 ? `0${month}` : month;
   const year = String(dateObject.year).slice(2, 4);

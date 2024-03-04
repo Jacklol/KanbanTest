@@ -332,7 +332,7 @@ export const Access = () => {
         </div>
       </div>
 
-      <div className="container" style={{ marginBottom: px(20) }}>
+      <div className="container" style={{ marginBottom: px(3) }}>
         <div
           style={{
             width: px(90),
@@ -345,7 +345,7 @@ export const Access = () => {
             paddingRight: px(12),
           }}
         >
-          <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4) }}>
+          <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4)}}>
             <Icon
               type={TypesIcon.ACCESS}
               viewBox="0 0 24.703 26.238"

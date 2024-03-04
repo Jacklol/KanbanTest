@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import React, { useContext, useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
@@ -34,6 +35,7 @@ export const DatePicker = ({
   const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
+
 
   useEffect(() => {
     const handleResize = () => {
@@ -143,6 +145,7 @@ export const DatePicker = ({
           >
             {['TXT (1C)', 'EXCEL', 'PDF'].map(item => (
               <div
+                aria-hidden
                 style={{
                   height: px(40),
                   fontSize: px(20),
@@ -172,6 +175,7 @@ export const DatePicker = ({
           >
             {Array?.from({ length: 2 }, (_, index) => (
               <div
+                aria-hidden
                 style={{
                   height: px(40),
                   fontSize: px(20),
