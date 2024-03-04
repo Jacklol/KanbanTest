@@ -311,6 +311,7 @@ export const FishingFields = ({ error }) => {
               paddingLeft: 18,
               paddingRight: 18,
               bottom: 20,
+              textareaHeight: 180,
             }}
             value={objectDescription}
             setValue={(_, objectDescription) =>
