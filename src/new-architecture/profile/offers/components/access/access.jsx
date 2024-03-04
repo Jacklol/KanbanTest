@@ -419,7 +419,6 @@ export const Access = () => {
             }}
             className="flex"
           >
-            {/* locations?.find(item => item.id === selectedLocationId)?.sections?.find(item => item.id === selectedSector)?.place.free */}
             <RoundedButton
               bgShadow
               onClick={() => {
