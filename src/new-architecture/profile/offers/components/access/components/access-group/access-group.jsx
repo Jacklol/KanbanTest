@@ -33,6 +33,8 @@ export const AccessGroup = ({ data, sectors, type }) => {
     if (allowanceGroup.id !== data.id) setHide(false);
   }, [allowanceGroup]);
 
+  console.log(sectors);
+
   return (
     <section className="container">
       <div>
@@ -86,7 +88,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
           Выберите периоды. Установите права и условия:
         </p>
 
-        {allowanceGroup.id === data.id && hide && <AccessSettings type={type} />}
+        {allowanceGroup.id === data.id && hide && <AccessSettings type={type} free={sectors[0]?.place?.free} number={sectors[0]?.place?.number} />}
       </div>
     </section>
   );

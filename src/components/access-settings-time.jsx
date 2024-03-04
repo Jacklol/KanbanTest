@@ -195,7 +195,7 @@ export const AccessSettingsTime = ({
               {description}
             </p>
             <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-              Указаь период
+              Указать период
             </p>
           </div>
           <div>
