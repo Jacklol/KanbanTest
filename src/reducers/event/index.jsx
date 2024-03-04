@@ -62,7 +62,7 @@ export const eventObject = createReducer({}, builder => {
             }))
         : [],
 
-    news: payload?.data?.EventNews?.slice().sort((a, b) => a.id - b.id),
+    news: payload?.data?.EventNews,
 
     emptyIndex: objectImageTypeSlider
       .map((type, index_) =>

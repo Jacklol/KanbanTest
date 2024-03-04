@@ -17,7 +17,7 @@ import { schemaObjectSelector } from '../../selectors/get-event';
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
 
@@ -69,7 +69,7 @@ export const SchemaPage = () => {
 
   const del = async () => {
     await dispatch(
-      deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id })
+      deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
     );
     await dispatch(getEvent({ id }));
     handleNavigateObject();
@@ -102,18 +102,10 @@ export const SchemaPage = () => {
           );
         else {
           const { payload } = await dispatch(addAttachment(formDateFile));
-          /* if (payload?.status === 201) {
-            handleNavigateObject();
-          } */
         }
       }
       dispatch(getEvent({ id }));
       handleNavigateObject();
-      /* const formDateFile = new FormData();
-      formDateFile.append('file', await urlToBlob(images[index].src));
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('priority', index);
-      dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[index]?.src)?.id })); */
     } else {
       const formDateFile = new FormData();
       formDateFile.append('file', await urlToBlob(images[index].src, index));
@@ -143,7 +135,7 @@ export const SchemaPage = () => {
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack
             onClick={() => {
-              navigate(`/profile/edit`);
+              navigate(state ? '/user-object' : `/profile/edit`);
             }}
           />
         </div>
