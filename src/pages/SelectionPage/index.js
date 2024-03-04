@@ -18,6 +18,7 @@ import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 const startPeriod = `Начало периода`;
 const endPeriod = `Конец периода`;
@@ -1148,46 +1149,38 @@ export const SelectionPage = () => {
             openPrice();
           }}
         />
-
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
-            }}
-            className="flex"
-          >
+        <ScrollButtonsContainer>
+          <RoundedButton bgShadow>
+            <Icon
+              onClick={handleSelectedAll}
+              type={TypesIcon.GROUP}
+              viewBox="0 0 30.783 30.783"
+              width={px(30.783)}
+              height={px(30.783)}
+            />
+          </RoundedButton>
+          {selectedItems?.length ? (
             <RoundedButton bgShadow>
               <Icon
-                onClick={handleSelectedAll}
-                type={TypesIcon.GROUP}
-                viewBox="0 0 30.783 30.783"
-                width={px(30.783)}
-                height={px(30.783)}
+                onClick={() => {}}
+                type={TypesIcon.REMOVEALPHABET}
+                viewBox="0 0 26 41"
+                width={px(26)}
+                height={px(41)}
               />
             </RoundedButton>
-            {selectedItems?.length ? (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.REMOVEALPHABET}
-                  viewBox="0 0 26 41"
-                  width={px(26)}
-                  height={px(41)}
-                />
-              </RoundedButton>
-            ) : (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.ALPHABET}
-                  viewBox="0 0 8.939 40.957"
-                  width={px(8.939)}
-                  height={px(40.957)}
-                />
-              </RoundedButton>
-            )}
-          </div>
-        </div>
+          ) : (
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {}}
+                type={TypesIcon.ALPHABET}
+                viewBox="0 0 8.939 40.957"
+                width={px(8.939)}
+                height={px(40.957)}
+              />
+            </RoundedButton>
+          )}
+        </ScrollButtonsContainer>
       </div>
     </div>
   );

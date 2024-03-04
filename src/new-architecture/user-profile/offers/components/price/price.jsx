@@ -9,7 +9,14 @@ import { SectorModal } from '../../../../../components';
 import { selectionsDate } from '../../../../../constants/Component';
 import { sectorModal } from '../../../../../constants/Component/sector-modal';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Dropdown, Icon, Picker, RoundedButton } from '../../../../shared';
+import {
+  Button,
+  Dropdown,
+  Icon,
+  Picker,
+  RoundedButton,
+  ScrollButtonsContainer,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -1456,32 +1463,25 @@ export const Price = () => {
       )}
 
       {selectedSector && (
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
-            }}
-            className="flex"
-          >
-            <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-              <Icon
-                type={TypesIcon.MOVETOANOTHERGROUP}
-                viewBox="0 0 26.215 30.616"
-                width={px(26.215)}
-                height={px(30.616)}
-              />
-            </RoundedButton>
-            {/* TODO */}
-            <RoundedButton bgShadow onClick={() => {}}>
-              <Icon
-                type={TypesIcon.SMALLBASKET}
-                viewBox="0 0 20.5 25.231"
-                width={px(20.5)}
-                height={px(25.231)}
-              />
-            </RoundedButton>
-          </div>
-        </div>
+        <ScrollButtonsContainer>
+          <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
+            <Icon
+              type={TypesIcon.MOVETOANOTHERGROUP}
+              viewBox="0 0 26.215 30.616"
+              width={px(26.215)}
+              height={px(30.616)}
+            />
+          </RoundedButton>
+          {/* TODO */}
+          <RoundedButton bgShadow onClick={() => {}}>
+            <Icon
+              type={TypesIcon.SMALLBASKET}
+              viewBox="0 0 20.5 25.231"
+              width={px(20.5)}
+              height={px(25.231)}
+            />
+          </RoundedButton>
+        </ScrollButtonsContainer>
       )}
 
       {/* <Picker

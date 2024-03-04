@@ -28,7 +28,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import { Popup } from '../../new-architecture/shared';
+import { Modal, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -105,7 +105,6 @@ export const HomePage = () => {
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
-      toggleLockClass();
       setShowAdPopup(true);
     }
   }, []);
@@ -378,26 +377,27 @@ export const HomePage = () => {
       </main>
       <Footer />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
-      <div
-        className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
-      >
+      <ScrollButtonsContainer>
         <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
         <MapButton onClick={handleNavigateMap} />
-      </div>
+      </ScrollButtonsContainer>
 
-      {showAdPopup && (
-        <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
-          <div className="home__ad-container-overflow">
-            <div className="home__ad home__ad--5">
-              <div className="container">
-                <Link to="https://yudginstudio.by" target="_blank">
-                  <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
-                </Link>
-              </div>
+      <Modal
+        show={showAdPopup}
+        onClose={() => {
+          setShowAdPopup(false);
+        }}
+      >
+        <div className="home__ad-container-overflow">
+          <div className="home__ad home__ad--5">
+            <div className="container">
+              <Link to="https://yudginstudio.by" target="_blank">
+                <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
+              </Link>
             </div>
           </div>
-        </DraggableModal>
-      )}
+        </div>
+      </Modal>
     </div>
   );
 };

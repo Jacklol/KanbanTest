@@ -1,6 +1,6 @@
 import { MapButton } from '@components/map-btn';
 import SettingsButton from '@components/settings-button';
-import { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -8,6 +8,7 @@ import FavouritesCards from '../../components/favourites-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -78,7 +79,7 @@ export const FavouritesPage = () => {
           <div className="container" style={{ width: '100%' }}>
             <p
               className="text-center  font-normal "
-              style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize:px(20),lineHeight:px(26) }}
+              style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize: px(20), lineHeight: px(26) }}
             >
               Ничего не найдено
             </p>
@@ -90,13 +91,10 @@ export const FavouritesPage = () => {
           </div>
         </div>
       </section>
-      <div
-        style={{ bottom: '54px' }}
-        className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
-      >
+      <ScrollButtonsContainer>
         <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
         <MapButton onClick={handleNavigateMap} />
-      </div>
+      </ScrollButtonsContainer>
     </>
   );
 };

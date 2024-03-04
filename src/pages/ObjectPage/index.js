@@ -58,8 +58,6 @@ export const ObjectPage = () => {
     setIsLocked(!isLocked);
   };
 
-
-
   const handleFavourites = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === event?.id))
@@ -603,28 +601,24 @@ export const ObjectPage = () => {
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
         />
-        <div
-          className={`bottom_overlay-buttons ${
-            scrollActive ? 'scroll-active' : 'scroll-no-active'
-          }`}
-        >
-          <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-          <MapButton onClick={handleNavigateMap} />
-        </div>
-
-        {showAdPopup && (
-          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
-            <div className='home__ad-container-overflow'>
-              <div className='home__ad home__ad--5'>
-                <div className='container'>
-                  <Link to='https://yudginstudio.by'>
-                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </DraggableModal>
-        )} */}
+        <ScrollButtonsContainer>
+        <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
+        <MapButton onClick={handleNavigateMap} />
+      </ScrollButtonsContainer>
+        <Modal isOpen={show} onClose={() => setShowAdPopup(false)}>
+          {styledComponent === 'Attachment' && (
+            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+          )}
+          {styledComponent === 'Gallery' && (
+            <StyledGallery
+              index={galleryIndex}
+              data={data}
+              setIndex={setGalleryIndex}
+              setAddSlide={setAddSlide}
+              addSlide={addSlide}
+            />
+          )}
+        </Modal> */}
       </div>
       <Modal
         isOpen={showAdPopup}

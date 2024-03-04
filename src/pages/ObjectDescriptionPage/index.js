@@ -13,6 +13,7 @@ import { StateContext } from '../../components/state-provider';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { contactsSelector } from '../../selectors/contacts';
 import { eventObjectSelector } from '../../selectors/get-event';
+import { Modal } from '../../new-architecture/shared';
 
 export const ObjectDescriptionPage = () => {
   const dispatch = useDispatch();
@@ -72,22 +73,20 @@ export const ObjectDescriptionPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <div>
-          <DraggableModal show={show} onClose={handleClose}>
-            {styledComponent === 'Attachment' && (
-              <StyledAttachment index={index} data={data} setIndex={setIndex} />
-            )}
-            {styledComponent === 'Gallery' && (
-              <StyledGallery
-                index={galleryIndex}
-                data={data}
-                setIndex={setGalleryIndex}
-                setAddSlide={setAddSlide}
-                addSlide={addSlide}
-              />
-            )}
-          </DraggableModal>
-        </div>
+        <Modal isOpen={show} onClose={handleClose}>
+          {styledComponent === 'Attachment' && (
+            <StyledAttachment index={index} data={data} setIndex={setIndex} />
+          )}
+          {styledComponent === 'Gallery' && (
+            <StyledGallery
+              index={galleryIndex}
+              data={data}
+              setIndex={setGalleryIndex}
+              setAddSlide={setAddSlide}
+              addSlide={addSlide}
+            />
+          )}
+        </Modal>
         {data && contacts && (
           <ObjectDescriptionComponent
             index={index}

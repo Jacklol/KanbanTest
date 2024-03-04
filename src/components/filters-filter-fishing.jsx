@@ -325,30 +325,6 @@ export const FiltersFilterFishing = ({
           closeModal={closeSchemaGalery}
         />
       </Modal>
-
-      {/* <DraggableModal show={show} onClose={handleClose}>
-        {styledComponent === 'Gallery' ? (
-          <StyledGalleryFilters
-            index={galleryIndexPhoto}
-            data={data}
-            setIndex={setGalleryIndexPhoto}
-            setAddSlide={setAddSlidePhoto}
-            addSlide={addSlidePhoto}
-            setUrl={setImgUrl}
-            setSave={setSave}
-          />
-        ) : (
-          <StyledGalleryFilters
-            index={galleryIndexMap}
-            data={data}
-            setIndex={setGalleryIndexMap}
-            setAddSlide={setAddSlideMap}
-            addSlide={addSlideMap}
-            setUrl={setSchemaUrl}
-            setSave={setSave}
-          />
-        )}
-      </DraggableModal> */}
     </div>
   );
 };

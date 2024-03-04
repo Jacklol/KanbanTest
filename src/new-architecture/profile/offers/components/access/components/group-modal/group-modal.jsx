@@ -6,7 +6,7 @@ import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
 import { SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Icon, Modal, RoundedButton } from '../../../../../../shared';
+import { Icon, Modal, RoundedButton, ScrollButtonsContainer } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
@@ -84,53 +84,45 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
             onClose();
           }}
         />
-
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
-            }}
-            className="flex"
-          >
-            <RoundedButton bgShadow onClick={handleSelectedAll}>
+        <ScrollButtonsContainer>
+          <RoundedButton bgShadow onClick={handleSelectedAll}>
+            <Icon
+              type={TypesIcon.GROUP}
+              viewBox="0 0 30.783 30.783"
+              width={px(30.783)}
+              height={px(30.783)}
+            />
+          </RoundedButton>
+          {hideIfInAGroup ? (
+            <RoundedButton bgShadow>
               <Icon
-                type={TypesIcon.GROUP}
-                viewBox="0 0 30.783 30.783"
-                width={px(30.783)}
-                height={px(30.783)}
+                onClick={() => {
+                  // setShow(false);
+                  setHideIfInAGroup(false);
+                  /* setShowSort(true); */
+                }}
+                type={TypesIcon.REMOVEALPHABET}
+                viewBox="0 0 26 41"
+                width={px(26)}
+                height={px(41)}
               />
             </RoundedButton>
-            {hideIfInAGroup ? (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(false);
-                    /* setShowSort(true); */
-                  }}
-                  type={TypesIcon.REMOVEALPHABET}
-                  viewBox="0 0 26 41"
-                  width={px(26)}
-                  height={px(41)}
-                />
-              </RoundedButton>
-            ) : (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(true);
-                    /* setShowSort(true); */
-                  }}
-                  type={TypesIcon.ALPHABET}
-                  viewBox="0 0 8.939 40.957"
-                  width={px(8.939)}
-                  height={px(40.957)}
-                />
-              </RoundedButton>
-            )}
-          </div>
-        </div>
+          ) : (
+            <RoundedButton bgShadow>
+              <Icon
+                onClick={() => {
+                  // setShow(false);
+                  setHideIfInAGroup(true);
+                  /* setShowSort(true); */
+                }}
+                type={TypesIcon.ALPHABET}
+                viewBox="0 0 8.939 40.957"
+                width={px(8.939)}
+                height={px(40.957)}
+              />
+            </RoundedButton>
+          )}
+        </ScrollButtonsContainer>
       </div>
     </Modal>
   );

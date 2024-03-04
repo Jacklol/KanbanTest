@@ -27,6 +27,7 @@ import { allowGroupSelector } from '../../selectors/allow-group';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 const toFormData = object => {
   const formData = new FormData();
@@ -304,9 +305,6 @@ export const OfferMenuPage = () => {
   const [showSort, setShowSort] = useState(false);
   const [selectedOption, setSelectedOption] = useState('default');
   const handleOptionChange = event => setSelectedOption(event.target.value);
-  const handleCloseSort = () => {
-    setShowSort(false);
-  };
   // useEffects for add images and schemas to array for request and array for temporary view
   useEffect(() => {
     if (imgUrl) setImgArr([...imgArr, imgUrl]);
@@ -930,62 +928,55 @@ export const OfferMenuPage = () => {
             }}
           />
 
-          <div className="bottom_overlay-buttons">
-            <div
-              style={{
-                gap: px(10),
-              }}
-              className="flex"
-            >
-              <RoundedButton bgShadow onClick={handleSelectedAll}>
+          <ScrollButtonsContainer>
+            <RoundedButton bgShadow onClick={handleSelectedAll}>
+              <Icon
+                type={TypesIcon.GROUP}
+                viewBox="0 0 30.783 30.783"
+                width={px(30.783)}
+                height={px(30.783)}
+              />
+            </RoundedButton>
+            {hideIfInAGroup ? (
+              <RoundedButton bgShadow>
                 <Icon
-                  type={TypesIcon.GROUP}
-                  viewBox="0 0 30.783 30.783"
-                  width={px(30.783)}
-                  height={px(30.783)}
+                  onClick={() => {
+                    // setShow(false);
+                    setHideIfInAGroup(false);
+                    setShowSort(true);
+                  }}
+                  type={TypesIcon.REMOVEALPHABET}
+                  viewBox="0 0 26 41"
+                  width={px(26)}
+                  height={px(41)}
                 />
               </RoundedButton>
-              {hideIfInAGroup ? (
-                <RoundedButton bgShadow>
-                  <Icon
-                    onClick={() => {
-                      // setShow(false);
-                      setHideIfInAGroup(false);
-                      setShowSort(true);
-                    }}
-                    type={TypesIcon.REMOVEALPHABET}
-                    viewBox="0 0 26 41"
-                    width={px(26)}
-                    height={px(41)}
-                  />
-                </RoundedButton>
-              ) : (
-                <RoundedButton bgShadow>
-                  <Icon
-                    onClick={() => {
-                      // setShow(false);
-                      setHideIfInAGroup(true);
-                      setShowSort(true);
-                    }}
-                    type={TypesIcon.ALPHABET}
-                    viewBox="0 0 8.939 40.957"
-                    width={px(8.939)}
-                    height={px(40.957)}
-                  />
-                </RoundedButton>
-              )}
-            </div>
-          </div>
+            ) : (
+              <RoundedButton bgShadow>
+                <Icon
+                  onClick={() => {
+                    // setShow(false);
+                    setHideIfInAGroup(true);
+                    setShowSort(true);
+                  }}
+                  type={TypesIcon.ALPHABET}
+                  viewBox="0 0 8.939 40.957"
+                  width={px(8.939)}
+                  height={px(40.957)}
+                />
+              </RoundedButton>
+            )}
+          </ScrollButtonsContainer>
         </div>
       </Modal>
-      <DraggableModal show={showSort} onClose={handleCloseSort}>
+      <Modal isOpen={showSort} onClose={() => setShowSort(false)}>
         <SortModal
           title="Сортировка"
           data={sortValues}
           selectedOption={selectedOption}
           handleOptionChange={handleOptionChange}
         />
-      </DraggableModal>
+      </Modal>
     </>
   );
 };

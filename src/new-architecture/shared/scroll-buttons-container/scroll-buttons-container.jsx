@@ -2,6 +2,31 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export const ScrollButtonsContainer = ({ children }) => {
   const [scrollActive, setScrollActive] = useState(true);
+  const prevScrollY = useRef(0);
+  const scrollTimeoutRef = useRef(null);
+
+  const handleScroll = () => {
+    const currentScrollY = window.scrollY;
+    setScrollActive(false);
+
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+
+    scrollTimeoutRef.current = setTimeout(() => {
+      setScrollActive(true);
+    }, 400);
+
+    prevScrollY.current = currentScrollY;
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <div
       className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}

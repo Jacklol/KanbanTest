@@ -14,6 +14,7 @@ import { objectShemaPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { Modal } from '../../new-architecture/shared';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
@@ -135,19 +136,17 @@ export const SchemaPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <div>
-          <DraggableModal show={show} onClose={handleClose}>
-            <StyledShema
-              setTempImg={setTempImg}
-              setIndex={setIndex}
-              setCroppedImage={setCroppedImage}
-              setFilesSrc={setFilesSrc}
-              filesSrc={filesSrc}
-              images={schema}
-              setInputsData={setInputsData}
-            />
-          </DraggableModal>
-        </div>
+        <Modal isOpen={show} onClose={handleClose}>
+          <StyledShema
+            setTempImg={setTempImg}
+            setIndex={setIndex}
+            setCroppedImage={setCroppedImage}
+            setFilesSrc={setFilesSrc}
+            filesSrc={filesSrc}
+            images={schema}
+            setInputsData={setInputsData}
+          />
+        </Modal>
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack
             onClick={() => {

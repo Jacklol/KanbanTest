@@ -11,6 +11,7 @@ import { sectorModal } from '../../constants/Component/sector-modal/index';
 import { px } from '../../constants/Px';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 export const SectorPage = () => {
   const dispatch = useDispatch();
@@ -23,9 +24,6 @@ export const SectorPage = () => {
 
   const handleClose = () => {
     show(false);
-  };
-  const handleCloseSort = () => {
-    setShowSort(false);
   };
   const [selectedOption, setSelectedOption] = useState('default');
 
@@ -55,46 +53,34 @@ export const SectorPage = () => {
               data={sectorModal}
               handleComponentClick={handleComponentClick}
             />
-            <div className="bottom_overlay-buttons">
-              <div
-                style={{
-                  gap: px(10),
-                }}
-                className="flex"
-              >
+            <ScrollButtonsContainer>
+              <RoundedButton bgShadow>
+                <Icon type={TypesIcon.ADDPLUS} viewBox="0 0 27 27" width={px(27)} height={px(27)} />
+              </RoundedButton>
+              {sectorModal.length > 0 && (
                 <RoundedButton bgShadow>
                   <Icon
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 27 27"
-                    width={px(27)}
-                    height={px(27)}
+                    onClick={() => {
+                      setShow(false);
+                      setShowSort(true);
+                    }}
+                    type={TypesIcon.FILTER}
+                    viewBox="0 0 25 24"
+                    width={px(25)}
+                    height={px(24)}
                   />
                 </RoundedButton>
-                {sectorModal.length > 0 && (
-                  <RoundedButton bgShadow>
-                    <Icon
-                      onClick={() => {
-                        setShow(false);
-                        setShowSort(true);
-                      }}
-                      type={TypesIcon.FILTER}
-                      viewBox="0 0 25 24"
-                      width={px(25)}
-                      height={px(24)}
-                    />
-                  </RoundedButton>
-                )}
-              </div>
-            </div>
+              )}
+            </ScrollButtonsContainer>
           </Modal>
-          <DraggableModal show={showSort} onClose={handleCloseSort}>
+          <Modal isOpen={show} onClose={() => setShowSort(false)}>
             <SortModal
               title="Сортировка"
               data={sortValues}
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
             />
-          </DraggableModal>
+          </Modal>
         </div>
       </main>
     </div>
