@@ -22,6 +22,7 @@ import { section } from './section';
 import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
+import { competition } from './competition';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -56,6 +57,7 @@ export const createRootReducer = () => {
     allowGroup,
     section,
     card,
+    competition,
   });
 
   return (state, action) =>
