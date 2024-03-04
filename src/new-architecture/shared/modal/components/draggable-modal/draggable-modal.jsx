@@ -6,6 +6,7 @@ import { ModalHeader } from './modal-header';
 
 export const DraggableModal = ({
   children,
+  show,
   onClose,
   isDragControls = true,
   title,

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-import { authActiveIdSelector, authSelector } from '../../selectors/auth';
+import { authSelector } from '../../selectors/auth';
 import { ObjectProvider } from './context';
 import { useObject } from './hooks';
 import { ObjectPage } from './object.page';

@@ -35,7 +35,7 @@ export const ImageLoaderModal = ({
 }) => {
   const [items, setItems] = useState(defaultItems?.map?.(defaultItemsMapper));
   const [currentKey, setCurrentKey] = useState(defaultItems?.[0]?.key);
-
+  console.log(show);
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
     [JSON.stringify(items), currentKey],

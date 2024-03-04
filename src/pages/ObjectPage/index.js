@@ -140,9 +140,8 @@ export const ObjectPage = () => {
             setShowAdd={setShowAdd}
           />
         )}
-
         <main>
-          <div className="relative mb-[65px]">
+          <div className="relative " style={{ marginBottom: px(65) }}>
             <div>
               {images ? (
                 <img src={images[2]?.src} alt="heroImage" className="w-full" />
@@ -155,8 +154,14 @@ export const ObjectPage = () => {
               )}
             </div>
             <div
-              className="absolute bottom-[-65px] z-10 h-[130px] w-[130px]  rounded-[15px] border-[1px] border-[#707070] bg-white"
-              style={{ left: 'calc(50% - 65px)' }}
+              className="absolute z-10  border-[1px] border-[#707070] bg-white"
+              style={{
+                left: 'calc(50% - 65px)',
+                bottom: px(-65),
+                height: px(130),
+                width: px(130),
+                borderRadius: px(15),
+              }}
             >
               {images ? <img src={images[0]?.src} alt="heroImage" className="w-full" /> : <div />}
             </div>
@@ -220,8 +225,8 @@ export const ObjectPage = () => {
           >
             <button
               type="button"
-              className="flex cursor-pointer items-center  rounded-[100px] border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-              style={{ height: px(50), fontSize: px(20) }}
+              className="flex cursor-pointer items-center border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
+              style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
               onClick={openBooking}
             >
               <span
@@ -262,7 +267,6 @@ export const ObjectPage = () => {
               </RoundedButton>
             </div>
           </div>
-
           <Tabs
             tabsArray={[
               {
@@ -595,7 +599,6 @@ export const ObjectPage = () => {
             ]}
           />
         </main>
-
         {/* <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}

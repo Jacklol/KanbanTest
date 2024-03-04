@@ -2,7 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 
-import { DraggableModal } from './components';
+import { DraggableModal } from './components/draggable-modal';
 
 export const Modal = ({
   show,
@@ -15,13 +15,7 @@ export const Modal = ({
   customHeaderProps,
 }) => {
   const modalRoot = document.querySelector('#modal');
-  useEffect(() => {
-    if (show) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
-    }
-  }, [show]);
+
   return modalRoot
     ? noDraggable
       ? ReactDOM.createPortal(

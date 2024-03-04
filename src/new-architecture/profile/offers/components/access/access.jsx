@@ -46,7 +46,7 @@ export const Access = () => {
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p
-        className="mb-[20px] text-center"
+        className="text-center"
         style={{
           paddingTop: px(5),
           marginBottom: px(22),

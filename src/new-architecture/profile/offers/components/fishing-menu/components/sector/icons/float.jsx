@@ -2,8 +2,6 @@ import React from 'react';
 
 export const FloatIcon = props => (
   <svg
-    width="39"
-    height="37"
     viewBox="0 0 39 37"
     fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"
