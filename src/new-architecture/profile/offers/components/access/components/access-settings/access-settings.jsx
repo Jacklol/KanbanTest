@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updateGroup } from '../../../../../../../actions/allow-group/thunks';
-import { AccessSettingsTime, Checkbox } from '../../../../../../../components';
+import { AccessSettingsTime, Checkbox, RangeSlider } from '../../../../../../../components';
 import { hoursNumber, interestData } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../shared/checkbox-field-group';
@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { AccessSettingsPeriod } from '../access-settings-period';
 
-export const AccessSettings = ({ type }) => {
+export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   const dispatch = useDispatch();
   const week = [
     {
@@ -48,6 +48,9 @@ export const AccessSettings = ({ type }) => {
   const [showSeventyPicker, setShowSeventyPicker] = useState(false);
   const [showFiftyPicker, setShowFiftyPicker] = useState(false);
   const [showZeroPicker, setShowZeroPicker] = useState(false);
+  const [placeNum, setPlaceNum] = useState(chosenNumber || +number);
+
+  console.log(placeNum);
 
   const {
     data: { allowanceGroup },
@@ -82,6 +85,7 @@ export const AccessSettings = ({ type }) => {
     blockEnd,
     isPrefDeparture,
     prefDeparture,
+    placeNumber,
   } = allowanceGroup || {};
 
   useEffect(() => {
@@ -107,11 +111,12 @@ export const AccessSettings = ({ type }) => {
             blockEnd,
             isPrefDeparture,
             prefDeparture,
+            placeNumber,
           },
           id: allowanceGroup.id,
         }),
       );
-  }, [allowanceGroup]);
+  }, [JSON.stringify(allowanceGroup)]);
 
   useEffect(() => {
     if (weekends.length === 0)
@@ -491,7 +496,40 @@ export const AccessSettings = ({ type }) => {
       />
 
       <AccessSettingsPeriod />
+
       {type === 'REST' && <AccessSettingsPeriod pauseType />}
+
+      {free && +number !== 0 && (
+        <div style={{ marginBottom: px(19) }}>
+          <p style={{ fontSize: px(32), lineHeight: px(32) }}>Лимит на бронирование</p>
+          <p
+            style={{ fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
+            className="font-normal"
+          >
+            Установите допуск к бронированию мест на FREE ZONE. Увеличивайте или уменьшайте их
+            относительно продаж
+          </p>
+          <div
+            className="flex justify-between"
+            style={{ marginBottom: px(19), fontSize: px(20), lineHeight: px(27), fontWeight: 400 }}
+          >
+            <span>{placeNum}</span>
+            <span>{+number}</span>
+          </div>
+          <RangeSlider
+            free
+            min={0}
+            // marks={[]}
+            max={+number}
+            value={placeNum}
+            snapRange={0}
+            onChange={preferredDistance => {
+              setAllownaceGroup({ placeNumber: preferredDistance });
+              setPlaceNum(preferredDistance);
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 };
