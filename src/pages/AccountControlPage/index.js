@@ -106,7 +106,7 @@ export const AccountControl = () => {
               lineHeight: px(20),
             }}
           >
-            ID: {addLeadingZeros(profile?.id)}
+            ID: {activeId === 100_000_000 || activeId === undefined ? profile?.id : activeId}
           </p>
           <p
             className="font-normal"
@@ -196,7 +196,7 @@ export const AccountControl = () => {
                 viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className="font-normal" styles={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Администраторы
             </p>
           </div>

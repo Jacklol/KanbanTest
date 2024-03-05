@@ -17,7 +17,7 @@ export const NotificationTypeInvite = ({ item }) => {
   );
   const handleAcceptInvite = async additionalLink => {
     try {
-      const response = await fetch(`${additionalLink}/accept?invite=129`, {
+      const response = await fetch(`${additionalLink}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

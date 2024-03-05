@@ -1,13 +1,15 @@
+/* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { createRequest } from '@/helpers/api/createRequest';
+
 import * as eventAdminApi from '@/api/event-admin';
+import { createRequest } from '@/helpers/api/createRequest';
 
-export const ADD_ADMIN = 'event-admin/addAdmin';
+export const ADD_EVENT_ADMIN = 'event-admin/addEventAdmin';
 
-export const addFavourites = createAsyncThunk(
-    ADD_ADMIN,
-    createRequest({
-        type: ADD_ADMIN,
-        loader: (data) => eventAdminApi.addAdmin(data),
-    }),
+export const addEventAdmin = createAsyncThunk(
+  ADD_EVENT_ADMIN,
+  createRequest({
+    type: ADD_EVENT_ADMIN,
+    loader: data => eventAdminApi.addEventAdmin(data),
+  }),
 );

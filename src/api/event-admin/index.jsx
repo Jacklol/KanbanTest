@@ -1,1 +1,1 @@
-export { addAdmin } from './add-admin';
+export { addEventAdmin } from './add-admin';

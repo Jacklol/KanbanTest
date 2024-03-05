@@ -53,6 +53,8 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
+  console.log(profile);
+
   const PROFILE = events
     ? [
         { id: 100_000_000, name: profile?.name, iconName: '' },
@@ -66,6 +68,7 @@ export const SelectProfile = () => {
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
+        ?.concat(profile?.administered.map(admin => ({ ...admin.profile, type: undefined })))
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
     : [];
