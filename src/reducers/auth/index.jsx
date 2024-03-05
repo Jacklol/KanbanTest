@@ -1,6 +1,11 @@
 import { createReducer } from '@reduxjs/toolkit';
 
-import { addActiveObjectId, addActiveType, clearActiveId, clearBiometric } from '../../actions/auth';
+import {
+  addActiveObjectId,
+  addActiveType,
+  clearActiveId,
+  clearBiometric,
+} from '../../actions/auth';
 import { clearAuth } from '../../actions/auth/clear-auth';
 import { clearCode } from '../../actions/auth/clear-code';
 import {

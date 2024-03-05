@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { Icon } from '../../../components/Icon';
+import { TypesIcon } from '../../../types/TypesIcon';
+import { px } from '../../utils';
 
 export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleComponentClick }) => {
   const [openIndex, setOpenIndex] = useState();
@@ -32,7 +32,9 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
         >
           <div
             aria-hidden
-            className={`flex w-full items-center justify-between ${dropDown && 'cursor-pointer'}`}
+            className={`flex w-full items-center justify-between ${dropDown && 'cursor-pointer'} ${
+              el?.disabled && 'pointer-events-none opacity-30'
+            }`}
             onClick={() => handleClose(index)}
           >
             <p
@@ -105,7 +107,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                     <div className="flex flex-col items-start justify-start">
                       {el.text.map(item => (
                         <React.Fragment key={item.label + item.value}>
-                          {item.label && item.value && (
+                          {item.label && item.value ? (
                             <p
                               style={{
                                 fontSize: px(15),
@@ -115,8 +117,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                             >
                               {item.label} {item.value}
                             </p>
-                          )}
-                          {item.value && (
+                          ) : (
                             <p
                               style={{
                                 fontSize: px(20),

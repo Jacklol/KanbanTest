@@ -1,6 +1,6 @@
 import React from 'react'; // TODO: check component and rework if needed
 
-import { Icon } from '../icon';
+import { Icon } from '@/components/Icon';
 
 export const CircleButton = ({
   className,
@@ -18,17 +18,15 @@ export const CircleButton = ({
     type="button"
     aria-hidden
     style={style}
-    className={`rounded-button-container relative ${
-      noShadow ? '' : '--shadow'
-    } group bg-white active:bg-[#39ca1c] ${disabled ? 'opacity-30' : ''} ${
-      active ? '!bg-[#39ca1c]' : ''
-    } ${className || ''}`}
+    className={`rounded-button-container relative ${noShadow ? '' : '--shadow'} group bg-white ${
+      disabled ? 'opacity-30' : 'active:bg-[#39ca1c]'
+    } ${active ? '!bg-[#39ca1c]' : ''} ${className || ''}`}
     onClick={disabled ? () => {} : onClick}
   >
     {children}
     <Icon
       {...icon}
-      className={`${icon?.className || ''} group-active:[&_*]:fill-white ${
+      className={`${icon?.className || ''} ${disabled ? '' : 'group-active:[&_*]:fill-white'} ${
         active ? '[&_*]:!fill-white' : ''
       }`}
     />

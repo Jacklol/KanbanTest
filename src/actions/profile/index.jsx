@@ -1,2 +1,2 @@
+export { CLEAR_PROFILE, clearProfile } from './clear-profile';
 export * from './thunks';
-export { clearProfile, CLEAR_PROFILE } from './clear-profile';

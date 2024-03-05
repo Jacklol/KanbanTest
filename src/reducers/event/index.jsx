@@ -1,13 +1,7 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import {
-  addActiveObjectId,
-  getEvent,
-  getEvents,
-  getProfileEvent,
-  locationEvent,
-} from '../../actions/event';
+import { getEvent, getEvents, getProfileEvent, locationEvent } from '../../actions/event';
 import { objectImageTypeSlider } from '../../constants/Component';
 
 export const event = createReducer({}, builder => {
@@ -57,12 +51,15 @@ export const eventObject = createReducer({}, builder => {
 
     schema:
       payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').length > 0
-        ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').map(item => ({
-            id: item?.id,
-            src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
-            type: item?.type,
-            title: item?.title,
-          }))
+        ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA')
+            .slice()
+            .sort((a, b) => a.priority - b.priority)
+            .map(item => ({
+              id: item?.id,
+              src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+              type: item?.type,
+              title: item?.title,
+            }))
         : [],
 
     news: payload?.data?.EventNews?.slice().sort((a, b) => a.id - b.id),

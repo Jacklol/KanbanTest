@@ -13,9 +13,11 @@ export const SearchMenu = ({ selectedPreferences, searchMenuOpen, setSearchMenuO
     setSearchMenuOpen(!searchMenuOpen);
   };
   useEffect(() => {
-    searchMenuOpen
-      ? document.documentElement.classList.add('lock')
-      : document.documentElement.classList.remove('lock');
+    if (searchMenuOpen) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
 
     return () => document.documentElement.classList.remove('lock');
   }, [searchMenuOpen]);

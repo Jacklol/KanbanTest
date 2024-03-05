@@ -1,3 +1,4 @@
+import { some } from 'lodash';
 import React from 'react';
 
 import { colors } from '../../constants/Colors';
@@ -44,6 +45,7 @@ import { ReactComponent as chair } from './icons/chair.svg';
 import { ReactComponent as changeKey } from './icons/change-key.svg';
 import { ReactComponent as chat } from './icons/chat.svg';
 import { ReactComponent as check } from './icons/check.svg';
+import { ReactComponent as circles } from './icons/circles.svg';
 import { ReactComponent as classHand } from './icons/class-hand.svg';
 import { ReactComponent as clock } from './icons/clock.svg';
 import { ReactComponent as close } from './icons/close.svg';
@@ -56,11 +58,13 @@ import { ReactComponent as cross } from './icons/cross.svg';
 import { ReactComponent as deleteCode } from './icons/delete-code.svg';
 import { ReactComponent as deleteCodeSmall } from './icons/delete-code-small.svg';
 import { ReactComponent as deleted } from './icons/deleted.svg';
+import { ReactComponent as diagrams } from './icons/diagrams.svg';
 import { ReactComponent as direction } from './icons/direction.svg';
 import { ReactComponent as document } from './icons/document.svg';
 import { ReactComponent as documentFinance } from './icons/document-finance.svg';
 import { ReactComponent as dotsMore } from './icons/dots-more.svg';
 import { ReactComponent as dropdown } from './icons/dropdown.svg';
+import { ReactComponent as dropDownTriangle } from './icons/dropDownTriangle.svg';
 import { ReactComponent as education } from './icons/education.svg';
 import { ReactComponent as envelop } from './icons/envelop.svg';
 import { ReactComponent as eraser } from './icons/eraser.svg';
@@ -75,6 +79,7 @@ import { ReactComponent as first } from './icons/first.svg';
 import { ReactComponent as fish } from './icons/fish.svg';
 import { ReactComponent as flagBelarus } from './icons/flag-belarus.svg';
 import { ReactComponent as flagRussia } from './icons/flag-russia.svg';
+import { ReactComponent as frame } from './icons/frame.svg';
 import { ReactComponent as freeZone } from './icons/free-zone.svg';
 import { ReactComponent as freeZoneAvatar } from './icons/free-zone-avatar.svg';
 import { ReactComponent as gallery } from './icons/gallery.svg';
@@ -84,6 +89,7 @@ import { ReactComponent as gamesWhite } from './icons/games-white.svg';
 import { ReactComponent as golf } from './icons/golf.svg';
 import { ReactComponent as group } from './icons/group.svg';
 import { ReactComponent as hallOfGlory } from './icons/hall-of-glory.svg';
+import { ReactComponent as hand } from './icons/hand.svg';
 import { ReactComponent as headerBell } from './icons/header-bell.svg';
 import { ReactComponent as home } from './icons/home.svg';
 import { ReactComponent as hotelKey } from './icons/hotel-key.svg';
@@ -114,10 +120,13 @@ import { ReactComponent as mirFooter } from './icons/mir-footer.svg';
 import { ReactComponent as mobile } from './icons/mobile.svg';
 import { ReactComponent as news } from './icons/news.svg';
 import { ReactComponent as night } from './icons/night.svg';
+import { ReactComponent as note } from './icons/note.svg';
+import { ReactComponent as notebook } from './icons/notebook.svg';
 import { ReactComponent as notification } from './icons/notification.svg';
 import { ReactComponent as numberOne } from './icons/number-one.svg';
 import { ReactComponent as offerMenu } from './icons/offer-menu.svg';
 import { ReactComponent as openLock } from './icons/open-lock.svg';
+import { ReactComponent as openMail } from './icons/open-mail.svg';
 import { ReactComponent as passport } from './icons/passport.svg';
 import { ReactComponent as paypal } from './icons/paypal.svg';
 import { ReactComponent as pensil } from './icons/pensil.svg';
@@ -132,6 +141,7 @@ import { ReactComponent as plusBig } from './icons/plus-big.svg';
 import { ReactComponent as plusForButton } from './icons/plus-for-button.svg';
 import { ReactComponent as price } from './icons/price.svg';
 import { ReactComponent as profile } from './icons/profile.svg';
+import { ReactComponent as records } from './icons/records.svg';
 import { ReactComponent as redClose } from './icons/red-close.svg';
 import { ReactComponent as registration } from './icons/registration.svg';
 import { ReactComponent as relax } from './icons/relax.svg';
@@ -139,6 +149,7 @@ import { ReactComponent as removeAlphabet } from './icons/remove-alphabet.svg';
 import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
+import { ReactComponent as rub } from './icons/rub.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
 import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -149,6 +160,7 @@ import { ReactComponent as settings } from './icons/settings.svg';
 import { ReactComponent as seven } from './icons/seven.svg';
 import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_avatar.svg';
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
+import { ReactComponent as something } from './icons/something.svg';
 import { ReactComponent as sort } from './icons/sort.svg';
 import { ReactComponent as speed } from './icons/speed.svg';
 import { ReactComponent as star } from './icons/star.svg';
@@ -160,6 +172,7 @@ import { ReactComponent as support } from './icons/support.svg';
 import { ReactComponent as surprise } from './icons/surprise.svg';
 import { ReactComponent as telegram } from './icons/telegram.svg';
 import { ReactComponent as telegramWithoutBg } from './icons/telegram-without-bg.svg';
+import { ReactComponent as top } from './icons/top.svg';
 import { ReactComponent as touchId } from './icons/touch-id.svg';
 import { ReactComponent as tournament } from './icons/tournament.svg';
 import { ReactComponent as transfer } from './icons/transfer.svg';
@@ -177,6 +190,7 @@ import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
 import { ReactComponent as youtube } from './icons/youtube.svg';
 
 const sprite = {
+  [TypesIcon.HAND]: hand,
   [TypesIcon.HUMAN]: Human,
   [TypesIcon.CLOSE]: close,
   [TypesIcon.BACK]: Back,
@@ -357,7 +371,18 @@ const sprite = {
   [TypesIcon.PLUSBIG]: plusBig,
   [TypesIcon.ERASER]: eraser,
   [TypesIcon.CARDBACK]: cardBack,
+  [TypesIcon.DROPDOWNTRIANGLE]: dropDownTriangle,
+  [TypesIcon.RUB]: rub,
   [TypesIcon.INFOCURSIVE]: infoCursive,
+  [TypesIcon.DIAGRAMS]: diagrams,
+  [TypesIcon.OPENMAIL]: openMail,
+  [TypesIcon.CIRCLES]: circles,
+  [TypesIcon.TOP]: top,
+  [TypesIcon.NOTE]: note,
+  [TypesIcon.SOMETHING]: something,
+  [TypesIcon.NOTEBOOK]: notebook,
+  [TypesIcon.FRAME]: frame,
+  [TypesIcon.RECORDS]: records,
 };
 
 export const Icon = props => {

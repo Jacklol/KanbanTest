@@ -263,7 +263,6 @@ export const DynamicImageSlider = ({
         show={showLoaderModal}
         onClose={() => setShowLoaderModal(false)}
         onChange={v => {
-          console.log(v);
           const newItems = Object?.values?.(v)
             ?.map(item => (item === undefined && isStatic ? {} : item))
             ?.filter(i => i?.src)
@@ -276,7 +275,6 @@ export const DynamicImageSlider = ({
             ?.sort?.((a, b) => Number(b.first) - Number(a.first));
 
           setItems(newItems);
-          console.log(newItems);
           if (onChange) onChange(newItems);
         }}
         canBeFirst={!isStatic}

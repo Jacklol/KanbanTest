@@ -1,8 +1,3 @@
-export { getNotification, GET_NOTIFICATION } from './get-notification';
-export { addNotification, ADD_NOTIFICATION } from './add-notification';
-export { addNotificationEvent, ADD_NOTIFICATION_EVENT } from './add-notification-event';
-
-
-
-
-
+export { ADD_NOTIFICATION, addNotification } from './add-notification';
+export { ADD_NOTIFICATION_EVENT, addNotificationEvent } from './add-notification-event';
+export { GET_NOTIFICATION, getNotification } from './get-notification';

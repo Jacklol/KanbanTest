@@ -11,6 +11,7 @@ export const Textarea = ({
   onChange,
   textareaHight,
   noEnter,
+  maxLength,
 }) => {
   const [value, setValue] = useState();
 
@@ -27,6 +28,7 @@ export const Textarea = ({
           </p>
         )}
         <textarea
+          maxLength={maxLength}
           value={value}
           onChange={event => {
             setValue(capitalizeFirstLetter(event?.target?.value));

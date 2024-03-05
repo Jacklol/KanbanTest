@@ -58,12 +58,22 @@ export const UserProfile = () => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
-
   useEffect(() => {
-    show || showSearch
-      ? document.documentElement.classList.add('lock')
-      : document.documentElement.classList.remove('lock');
-  }, [show, showSearch]);
+    if (show) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => document.documentElement.classList.remove('lock');
+  });
+  useEffect(() => {
+    if (showSearch) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => document.documentElement.classList.remove('lock');
+  });
 
   const zeroId = addLeadingZeros(profile?.id);
   const number = profile?.name?.length + profile?.surname?.length;

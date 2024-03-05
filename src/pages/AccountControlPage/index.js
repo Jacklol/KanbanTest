@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import { AdminManager, CustomAlert, Main, RoundedButton } from '../../components';
+import { AdminManager, CustomAlert, Main, RoundedButton, TruncatedText } from '../../components';
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
@@ -47,39 +47,16 @@ export const AccountControl = () => {
   }, []);
 
   return (
-    <Main title="Управление кабинетом" light lineHeight={32} navigatePatch={linkToMenu}>
-      <div style={{ paddingRight: px(41) }}>
-        {expand ? (
-          <p
-            className="font-normal"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-          >
-            Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте
-            кабинетом, объектами и услугами вместе с друзьями или сотрудниками Управляйте кабинетом,
-            объектами и услугами вместе с друзьями или сотрудниками{' '}
-            <u onClick={() => setExpand(!expand)} aria-hidden>
-              скрыть
-            </u>
-          </p>
-        ) : (
-          <p
-            className="line-clamp-3 font-normal"
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-          >
-            Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...{' '}
-            <u onClick={() => setExpand(!expand)} aria-hidden>
-              далее
-            </u>
-          </p>
-        )}
-      </div>
-
+    <Main title="Управление кабинетом" light lineHeight={32}>
+      <TruncatedText
+        data={{
+          textBefore:
+            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
+          textAfter:
+            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
+          lines: 2,
+        }}
+      />
       <p
         className="font-normal text-[#0a84fe]"
         style={{
@@ -113,7 +90,7 @@ export const AccountControl = () => {
         />
         <div>
           <p
-            className="font-normal ... overflow-hidden text-ellipsis whitespace-nowrap"
+            className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),

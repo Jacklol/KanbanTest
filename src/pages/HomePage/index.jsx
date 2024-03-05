@@ -143,9 +143,11 @@ export const HomePage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    showSearch
-      ? document.documentElement.classList.add('lock')
-      : document.documentElement.classList.remove('lock');
+    if (showSearch) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
   }, [showSearch]);
 
   return (
@@ -372,9 +374,8 @@ export const HomePage = () => {
                 style={{
                   marginBottom: px(20),
                 }}
-                label="Принимаю условия<br>"
-                link="политики конфиденциальности"
-                subLabel=" и даю согласие на обработку персональных данных"
+                label="Принимаю условия<br>политики конфиденциальности<br>и даю согласие на обработку персональных данных"
+                labelDisabled
               />
               <div
                 className="m-auto"

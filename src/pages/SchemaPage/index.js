@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -8,6 +9,7 @@ import { getEvent } from '../../actions/event';
 import { Button, HeaderColorBack } from '../../components';
 import { px } from '../../constants/Px';
 import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { schemaObjectSelector } from '../../selectors/get-event';
@@ -15,13 +17,11 @@ import { schemaObjectSelector } from '../../selectors/get-event';
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
 
   const schema = useSelector(schemaObjectSelector);
-
-  console.log('schema', schema);
 
   const [images, setImages] = useState(
     schema
@@ -59,7 +59,7 @@ export const SchemaPage = () => {
 
   useEffect(() => {
     setInputsData({
-      title: schema.find(item => item?.src === images[index]?.src)?.title || '',
+      title: schema?.find(item => item?.src === images[index]?.src)?.title || '',
     });
   }, [JSON.stringify(images), index]);
 
@@ -68,7 +68,9 @@ export const SchemaPage = () => {
   };
 
   const del = async () => {
-    await dispatch(deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }));
+    await dispatch(
+      deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
+    );
     await dispatch(getEvent({ id }));
     handleNavigateObject();
   };
@@ -92,20 +94,18 @@ export const SchemaPage = () => {
         formDateFile.append('eventId', id);
         formDateFile.append('type', 'SCHEMA');
         if (schema?.find(item => item?.src === images[i]?.src)?.id)
-          await dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[i]?.src)?.id }));
+          await dispatch(
+            updateAttachment({
+              data: formDateFile,
+              id: schema?.find(item => item?.src === images[i]?.src)?.id,
+            }),
+          );
         else {
           const { payload } = await dispatch(addAttachment(formDateFile));
-          /* if (payload?.status === 201) {
-            handleNavigateObject();
-          } */
         }
       }
+      dispatch(getEvent({ id }));
       handleNavigateObject();
-      /* const formDateFile = new FormData();
-      formDateFile.append('file', await urlToBlob(images[index].src));
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('priority', index);
-      dispatch(updateAttachment({ data: formDateFile, id: schema?.find(item => item?.src === images[index]?.src)?.id })); */
     } else {
       const formDateFile = new FormData();
       formDateFile.append('file', await urlToBlob(images[index].src, index));
@@ -114,6 +114,7 @@ export const SchemaPage = () => {
       formDateFile.append('type', 'SCHEMA');
       formDateFile.append('priority', index);
       const { payload } = await dispatch(addAttachment(formDateFile));
+      dispatch(getEvent({ id }));
       if (payload?.status === 201) {
         handleNavigateObject();
       }
@@ -134,7 +135,7 @@ export const SchemaPage = () => {
         <div className="fixed top-0 z-10 w-full bg-[white]">
           <HeaderColorBack
             onClick={() => {
-              navigate(`/profile/edit`);
+              navigate(state ? '/user-object' : `/profile/edit`);
             }}
           />
         </div>
@@ -191,6 +192,7 @@ export const SchemaPage = () => {
             }}
           >
             <Textarea
+              maxLength={36}
               placeholder="Введите текст не более 36 знаков"
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
@@ -202,7 +204,9 @@ export const SchemaPage = () => {
                 paddingRight: px(18),
               }}
               value={inputsData.title}
-              onChange={title => setInputsData({ ...inputsData, title })}
+              onChange={title =>
+                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
+              }
             />
           </div>
         </div>

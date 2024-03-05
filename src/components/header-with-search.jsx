@@ -66,8 +66,8 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
     const onMessage = event => {
       const data = JSON.parse(event.data);
-      setUnreadNotificationsCount(unreadNotificationsCount => {
-        const nextCount = (unreadNotificationsCount ?? 0) + data.unreadCount;
+      setUnreadNotificationsCount(unreadNotificationCount => {
+        const nextCount = (unreadNotificationCount ?? 0) + data.unreadCount;
         return nextCount || null;
       });
     };

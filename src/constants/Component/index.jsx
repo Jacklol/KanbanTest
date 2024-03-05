@@ -174,7 +174,7 @@ export const regexPhone =
 export const mobilePageLinks = [
   {
     id: 1,
-    name: 'Политика      конфиденциальности',
+    name: 'Политика конфиденциальности',
     iconName: 'SECURITY',
     width: 24.78,
     height: 29.05,
@@ -282,10 +282,10 @@ export const selectionsDate = {
     '31',
   ],
   year: [
-    '2023',
     '2024',
     '2025',
     '2026',
+    '2027',
     '2028',
     '2029',
     '2030',
@@ -405,7 +405,7 @@ export const settingsProfilePagePlaceholderOthers = [
   'ID 87548475',
 ];
 
-export const sortPlaceholder = ['Номер телефона', 'ID кабинета'];
+export const sortPlaceholder = ['Номер карты', 'ID кабинета'];
 
 export const settingsProfilePagePlaceholderNetwork = ['https://', 'https://', 'https://'];
 
@@ -523,7 +523,7 @@ export const UserProfilePageMenuOptions = [
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
-    link: 'profile',
+    link: 'cards-types-profile',
     bottom: px(25),
   },
   {
@@ -738,23 +738,27 @@ export const getData = data => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-
+  const days = getDaysInMonth(data?.year, selectionsDate?.month?.indexOf(data?.month) + 1);
+ 
   if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
-      day: selectionsDate?.day?.filter(item => +item >= currentDay),
+      day: selectionsDate?.day?.slice(0, days)?.filter(item => +item >= currentDay),
       year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
   }
   if (data?.year === `${currentYear}`) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
-      day: selectionsDate?.day,
+      day: selectionsDate?.day?.slice(0, days),
       year: selectionsDate?.year?.filter(item => +item >= currentYear),
     };
   }
-
-  return selectionsDate;
+  return {
+    month: selectionsDate?.month,
+    day: selectionsDate?.day?.slice(0, days),
+    year: selectionsDate?.year?.filter(item => +item >= currentYear),
+  };
 };
 
 export const footerCardsSliderIcons = [

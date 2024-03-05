@@ -17,13 +17,13 @@ import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { BookingPage } from './BookingPage';
-import { CardsTypesPage } from './CardsTypesPage';
+import { CardsTypesProfilePage } from './CardsTypesProfilePage';
+import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
-import { DeleteCardPage } from './DeleteCardPage';
 import { DemandPage } from './DemandPage';
 import { Distribution } from './DistributionPage';
 import { ExtractBookingPage } from './ExtractBookingPage';
@@ -59,7 +59,6 @@ import { PrivacyPage } from './PrivacyPage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
 import { SchemaPage } from './SchemaPage';
 import { SectorPage } from './SectorPage';
 import { SelectionPage } from './SelectionPage';
@@ -358,6 +357,14 @@ export const Router = () => (
         }
       />
       <Route
+        path={routes.cardsTypesProfile}
+        element={
+          <RootRouter>
+            <CardsTypesProfilePage />
+          </RootRouter>
+        }
+      />
+      <Route
         path={routes.favourites}
         element={
           <RootRouter>
@@ -502,15 +509,6 @@ export const Router = () => (
         }
       />
 
-      <Route
-        path={routes.selection}
-        element={
-          <RootRouter>
-            <DeleteCardPage />
-          </RootRouter>
-        }
-      />
-
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
@@ -522,7 +520,6 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
     <ProfileStack />
     <ObjectStack />

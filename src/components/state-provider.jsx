@@ -11,16 +11,8 @@ export const StateProvider = ({ children }) => {
     iconUrl: '/russia.png',
   });
 
-
-
-
-
-
-
-
   const [selectedOptions, setSelectedOptions] = useState([]);
   const scrollRef = useRef(null);
-
 
   const [selectedOptionsTitle, setSelectedOptionsTitle] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
@@ -45,7 +37,6 @@ export const StateProvider = ({ children }) => {
   const handleClose = () => {
     setShow(false);
   };
-
 
   return (
     <StateContext.Provider
@@ -75,8 +66,6 @@ export const StateProvider = ({ children }) => {
         show,
         handleClose,
         scrollRef,
-
-
       }}
     >
       {children}

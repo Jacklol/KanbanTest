@@ -32,7 +32,9 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
         >
           <div
             aria-hidden
-            className={`flex w-full items-center justify-between ${dropDown && 'cursor-pointer'}`}
+            className={`flex w-full items-center justify-between ${dropDown && 'cursor-pointer'} ${
+              el?.disabled && 'pointer-events-none opacity-30'
+            }`}
             onClick={() => handleClose(index)}
           >
             <p

@@ -27,7 +27,7 @@ export const SingleSlider = ({
   const [ind, setInd] = useState(index);
 
   const handleNavigateShema = () => {
-    navigate(`/object-description/${id}/shema/new`);
+    navigate(`/schemas`);
   };
 
   useEffect(() => {

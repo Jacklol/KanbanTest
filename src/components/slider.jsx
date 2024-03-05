@@ -31,7 +31,9 @@ export const Slider = ({
   gallery,
   setAddSlide,
   openModal,
+  isOpen,
 }) => {
+  console.log('isOpen:', isOpen);
   const navigate = useNavigate();
   const id = useSelector(authActiveIdSelector);
 
@@ -85,7 +87,7 @@ export const Slider = ({
 
   const openPopup = inx => {
     setSelectedSlideIndex(inx);
-    navigate('/slider', { state: images });
+    navigate('/slider', { state: { images, isOpen } });
   };
 
   return (
@@ -617,11 +619,8 @@ export const Slider = ({
       <>
         <div className="swiper-button-prev" />
         <div className="swiper-button-next" />
-        {index !== null && index !== undefined ? (
-          sliderInRegistrationCard ? null : index === 0 ? (
-            <HeroSearch setShowSearch={setShowSearch} />
-          ) : null
-        ) : sliderInRegistrationCard ? null : activeIndex === 0 ? (
+        {(index !== null && index !== undefined && !sliderInRegistrationCard && index === 0) ||
+        (!sliderInRegistrationCard && activeIndex === 0 && setShowSearch) ? (
           <HeroSearch setShowSearch={setShowSearch} />
         ) : null}
       </>

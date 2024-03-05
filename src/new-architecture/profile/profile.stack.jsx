@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
+import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';
 import { EditProfilePage } from './edit/edit-profile.page';
 import { useProfile } from './hooks';
@@ -29,6 +30,11 @@ const ROUTES = [
   {
     path: '/profile/edit',
     element: EditProfilePage,
+    private_: true,
+  },
+  {
+    path: '/profile/club-cards',
+    element: ClubCardsPage,
     private_: true,
   },
 ];

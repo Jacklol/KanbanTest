@@ -49,7 +49,7 @@ export const RegistrationObjectPage = () => {
   }, [profile?.id]);
 
   return (
-    <Main light registration title="Регистрация" navigatePatch="/">
+    <Main light registration title="Регистрация" navigatePatch="/profile#registration">
       <form onSubmit={onSubmit}>
         <div className="reg">
           <Input

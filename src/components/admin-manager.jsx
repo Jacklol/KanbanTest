@@ -200,7 +200,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               </p>
             </div>
             <div>
-              <Switch toggle={true} setToggle={setToggle} />
+              <Switch toggle setToggle={setToggle} />
             </div>
           </div>
         </div>

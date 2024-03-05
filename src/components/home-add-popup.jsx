@@ -27,35 +27,37 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
   }, [pathname]);
 
   return (
-    <div className='home-add-popup-container'>
-      <div className='home-add-popup-container-overflow'>
-        <div className='home-add-popup-content'>
-          <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
-            <Icon
-              type={TypesIcon.CLOSE}
-              width={px(17)}
-              height={px(17)}
-              viewBox={'0 0 17 17'}
-            />
+    <div className="home-add-popup-container">
+      <div className="home-add-popup-container-overflow">
+        <div className="home-add-popup-content">
+          <div className="search-menu-item-preferences-close" onClick={handleNavigate}>
+            <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox={'0 0 17 17'} />
           </div>
 
-          <div className='home-add-popup-content-photo-text'>
-            <div className='home__ad home__ad--4'>
-              <Link to='https://yudginstudio.by' target="_blank">
-                <img src={ad4Image} className='home__ad-image' alt='home-ad-4' />
+          <div className="home-add-popup-content-photo-text">
+            <div className="home__ad home__ad--4">
+              <Link to="https://yudginstudio.by" target="_blank">
+                <img src={ad4Image} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
-            <div className={`${book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc line-clamp-3'}`}>{children}</div>
+            <div
+              className={`${
+                book ? 'home-add-popup-content-book' : 'home-add-popup-content-desc line-clamp-3'
+              }`}
+            >
+              {children}
+            </div>
 
-            <div className='home-add-popup-search-btn-container'>
+            <div className="home-add-popup-search-btn-container">
               {search && (
-                <div className='home-add-popup-search-btn' onClick={handleNavigateSearch}>
+                <div className="home-add-popup-search-btn" onClick={handleNavigateSearch}>
                   <RoundedButton bgShadow>
                     <Icon
                       type={TypesIcon.SEARCH}
-                      viewBox='0 0 22.357 22.357'
+                      viewBox="0 0 22.357 22.357"
                       width={px(22.357)}
                       height={px(22.357)}
+                      fill="#0a84fe"
                     />
                   </RoundedButton>
                 </div>
