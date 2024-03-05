@@ -6,10 +6,10 @@ import { addCompetitionRegistration } from '../../../../actions/competition';
 import { getProfileById } from '../../../../actions/profile';
 import { Checkbox, Main } from '../../../../components';
 import { StyledInput } from '../../../../components/styled-input';
+import { regexEmail } from '../../../../constants/Component';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon } from '../../../shared';
 import { px } from '../../../utils';
-import { regexEmail } from '../../../../constants/Component';
 
 export const TeamRegistrationPage = () => {
   const { pathname, state } = useLocation();
@@ -141,13 +141,16 @@ export const TeamRegistrationPage = () => {
             onClick={() =>
               dispatch(
                 addCompetitionRegistration({
-                  teamName,
-                  country,
-                  town,
-                  email,
-                  captainId: +captainId,
-                  phone,
-                  competitionId: +state.competitionId,
+                  data: {
+                    teamName,
+                    country,
+                    town,
+                    email,
+                    captainId: +captainId,
+                    phone,
+                    competitionId: +state.competitionId,
+                    dataId: state.id,
+                  },
                 }),
               )
             }
