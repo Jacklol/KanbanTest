@@ -451,7 +451,7 @@ export const ObjectPage = () => {
                   object?.EventAttachment.some(image => image.type === 'GALLERY') && {
                     title: 'Галерея',
                     body: (
-                      <div style={{ marginBottom: px(20) }}>
+                      <div className="cursor-pointer" style={{ marginBottom: px(20) }}>
                         <p
                           className="container"
                           style={{
@@ -470,7 +470,8 @@ export const ObjectPage = () => {
                             src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
                           }))}
                           setShowSearch={setShowSearch}
-                          sliderInRegistrationCard
+                          // sliderInRegistrationCard
+                          sliderInObjectCard
                         />
                       </div>
                     ),
