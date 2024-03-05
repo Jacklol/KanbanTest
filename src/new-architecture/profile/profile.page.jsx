@@ -123,7 +123,7 @@ const OPTIONS = [
     width: 24.96,
     height: 25.42,
     viewBox: '0 0 24.964 25.423',
-    link: 'profile',
+    link: 'chat-with-support',
     bottom: px(23.8),
   },
   {

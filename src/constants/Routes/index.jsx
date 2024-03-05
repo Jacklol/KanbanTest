@@ -29,6 +29,7 @@ export const routes = {
   notificationSendingTime: '/notification-sending-time',
   addEmail: '/add-email',
   appeals: '/appeals',
+  chatWithSupport: '/chat-with-support',
   addCard: '/add-card',
   finance: '/finance',
   financeMain: '/finance/main',
