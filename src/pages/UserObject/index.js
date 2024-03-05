@@ -54,9 +54,15 @@ export const UserObjectPage = () => {
 
   const gallery = useSelector(galleryObjectSelector);
 
+
+  const imgs =
+    gallery?.filter?.(image => image?.src !== '')?.length === 0
+      ? [undefined]
+      : [...(gallery?.filter?.(image => image?.src !== '') || []), undefined];
+
   console.log(
-    'gallery',
-    [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map((image, key) => ({
+    'gallery2',
+    [gallery?.filter?.(image => image?.src !== '') || [], undefined]?.map((image, key) => ({
       image: { src: image?.src },
       key,
       label: 'Галерея',
@@ -255,28 +261,26 @@ export const UserObjectPage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-            (image, key) => ({
-              image: { src: image?.src },
-              key,
-              label: 'Галерея',
-              crop: {
-                width: 320,
-                height: 290,
-              },
-            }),
-          )}
+          items={imgs?.map((image, key) => ({
+            image: { src: image?.src },
+            key,
+            label: 'Галерея',
+            crop: {
+              width: 320,
+              height: 290,
+            },
+          }))}
           onChange={async filesObject => {
             console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
-              ?.filter(i => i)
+              ?.filter(i => i && i?.src !== undefined)
               ?.map((item, key) => ({
                 // ...items?.[key],
                 ...item,
                 src: item?.src,
               }))
-              ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
+            ?.sort?.((a, b) => Number(b.first) - Number(a.first));
+            console.log('filesObject', filesObject);
             console.log('files', files);
 
             await removeAttachments(data?.id, 'GALLERY');
@@ -294,6 +298,7 @@ export const UserObjectPage = () => {
               );
             }
           }}
+          canBeFirst
         />
 
         <div

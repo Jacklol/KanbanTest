@@ -468,7 +468,6 @@ export const ProfileForm = ({ profile }) => {
               onChange={async files => {
                 setFields({ ...fields, departures: files });
                 const { data: profile } = await getProfile();
-
                 if (profile?.departure?.id) {
                   if (profile?.departure?.images?.length) {
                     await Promise.all?.(

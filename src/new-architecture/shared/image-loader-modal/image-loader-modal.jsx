@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable unicorn/no-null */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -33,9 +34,9 @@ export const ImageLoaderModal = ({
   noDelete,
   onController,
 }) => {
-  const [items, setItems] = useState(defaultItems?.map?.(defaultItemsMapper));
-  const [currentKey, setCurrentKey] = useState(defaultItems?.[0]?.key);
-  console.log(show);
+  const [items, setItems] = useState();
+  const [currentKey, setCurrentKey] = useState();
+
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
     [JSON.stringify(items), currentKey],
@@ -64,7 +65,7 @@ export const ImageLoaderModal = ({
     [JSON.stringify(currentItem)],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setItems(
       defaultItems?.map?.(defaultItemsMapper)?.map(item => ({
         ...item,
@@ -74,7 +75,7 @@ export const ImageLoaderModal = ({
         image: items?.find?.(i => i?.key === item?.key)?.image,
       })),
     );
-    // setCurrentKey(defaultItems?.[0]?.key);
+    setCurrentKey(defaultItems?.[0]?.key);
   }, [JSON.stringify(defaultItems)]);
 
   useEffect(() => {
