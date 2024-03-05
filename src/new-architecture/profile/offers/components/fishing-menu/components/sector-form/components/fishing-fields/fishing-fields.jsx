@@ -15,7 +15,7 @@ import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
 
-export const FishingFields = ({ error }) => {
+export const FishingFields = ({ error, type }) => {
   const {
     data: { sectorFields },
     setData: setProfile,
@@ -35,7 +35,6 @@ export const FishingFields = ({ error }) => {
     });
 
   const {
-    type,
     place,
     sleepPlaces,
     objectDescription,
@@ -139,6 +138,7 @@ export const FishingFields = ({ error }) => {
           ]}
           value={conditions}
           onChange={conditions => setSectorFields({ conditions })}
+          paddingBottom={px(20)}
         />
       </Division>
       <Division
@@ -318,9 +318,12 @@ export const FishingFields = ({ error }) => {
               setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
             }
           />
-          <div className="flex flex-row items-center justify-between"  style={{
-          paddingBottom:px(20)
-        }}>
+          <div
+            className="flex flex-row items-center justify-between"
+            style={{
+              paddingBottom: px(20),
+            }}
+          >
             <Button
               fontSize={20}
               lineHeight={26}
@@ -486,6 +489,7 @@ export const FishingFields = ({ error }) => {
           ]}
           value={fish}
           onChange={fish => setSectorFields({ fish })}
+          paddingBottom={px(20)}
         />
       </Division>
     </>

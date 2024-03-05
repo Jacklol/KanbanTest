@@ -33,7 +33,7 @@ export const CheckboxFieldGroup = ({
   return radio ? (
     <div
       style={{
-        marginBottom: px(40),
+        marginBottom: px(35),
       }}
       className="search-menu-filter-block-game"
       {...props}
@@ -46,6 +46,7 @@ export const CheckboxFieldGroup = ({
             aria-hidden
             key={option.label}
             className={`search-menu-filter-block-game-item ${checked ? 'selected' : ''}`}
+            style={{paddingTop:px(5),paddingBottom:px(5)}}
             onClick={() => handleChange([option.value])}
           >
             <div className="search-menu-filter-block-game-content">
@@ -68,7 +69,7 @@ export const CheckboxFieldGroup = ({
       })}
     </div>
   ) : (
-    <div className="search-menu-filter-block" {...props}>
+    <div className="search-menu-filter-block" {...props} style={{paddingBottom:props?.paddingBottom}}>
       <div className="search-menu-filter-block-top">
         <h4
           // style={{
