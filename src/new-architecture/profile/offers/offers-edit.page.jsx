@@ -7,7 +7,7 @@ import { TypesIcon } from '../../../types/TypesIcon';
 import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
-import { Access, AddLocation, FishingMenu, Price } from './components';
+import { AccessModal, AddLocationModal, FishingMenu, PriceModal } from './components';
 
 export const OffersEditPage = () => {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ export const OffersEditPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -482,27 +482,22 @@ export const OffersEditPage = () => {
             onClick={() => setShowPriceMenuModal(true)}
           />
         </div> */}
-
-        <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
-          <AddLocation
-            onClose={() => {
-              setShowFishingMenuModal(true);
-              setShowAddLocationModal(false);
-            }}
-          />
-        </Modal>
-
-        <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
-          <FishingMenu />
-        </Modal>
-
-        <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-          <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
-        </Modal>
-
-        <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
-          <Price />
-        </Modal>
+        <AddLocationModal
+          show={showAddLocationModal}
+          onClose={() => {
+            setShowFishingMenuModal(true);
+            setShowAddLocationModal(false);
+          }}
+        />
+        <AccessModal
+          activeIndex={activeIndex}
+          setActiveIndex={setActiveIndex}
+          openChoice={() => {}}
+          show={showAccessMenuModal}
+          onClose={() => setShowAccessMenuModal(false)}
+        />
+        <FishingMenu show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)} />
+        <PriceModal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)} />
       </main>
     </div>
   );

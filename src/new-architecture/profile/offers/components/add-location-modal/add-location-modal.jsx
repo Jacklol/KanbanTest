@@ -9,6 +9,7 @@ import { StyledInput } from '../../../../../components/styled-input';
 import { px } from '../../../../../constants/Px';
 import { authSelector } from '../../../../../selectors/auth';
 import { useProfile } from '../../../hooks';
+import { Modal } from '../../../../shared';
 
 const LocationButton = ({ item, onClick }) => (
   <button
@@ -30,7 +31,7 @@ const LocationButton = ({ item, onClick }) => (
   </button>
 );
 
-export const AddLocation = ({ onClose }) => {
+export const AddLocationModal = ({ show, onClose }) => {
   const navigate = useNavigate();
   const auth = useSelector(authSelector);
 
@@ -70,49 +71,51 @@ export const AddLocation = ({ onClose }) => {
   };
 
   return (
-    <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
-      <p
-        className="mb-[20px] text-center"
-        style={{
-          paddingTop: px(5),
-          marginBottom: px(30),
-        }}
-      >
-        Предложения
-      </p>
-      <div className="container">
+    <Modal show={show} onClose={onClose}>
+      <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
         <p
+          className="mb-[20px] text-center"
           style={{
-            fontSize: px(32),
-            lineHeight: px(43),
+            paddingTop: px(5),
+            marginBottom: px(30),
           }}
         >
-          Создать локацию
+          Предложения
         </p>
-        <p
-          style={{
-            fontSize: px(15),
-            lineHeight: px(20),
-            marginBottom: px(48),
-          }}
-        >
-          Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
-        </p>
-        <div style={{ marginBottom: px(10) }}>
-          <StyledInput
-            value={locationTitle}
-            title="Название места"
-            placeholder="ХХХХХХХХ"
-            onChange={e => changeLocationTitle(e)}
-            onKeyDown={e => handleKeyPress(e)}
-          />
+        <div className="container">
+          <p
+            style={{
+              fontSize: px(32),
+              lineHeight: px(43),
+            }}
+          >
+            Создать локацию
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              marginBottom: px(48),
+            }}
+          >
+            Добавляйте водоемы, объекты, места отдыха и структуру для бронирования
+          </p>
+          <div style={{ marginBottom: px(10) }}>
+            <StyledInput
+              value={locationTitle}
+              title="Название места"
+              placeholder="ХХХХХХХХ"
+              onChange={e => changeLocationTitle(e)}
+              onKeyDown={e => handleKeyPress(e)}
+            />
+          </div>
+          {locations?.map(item => (
+            <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
+          ))}
         </div>
-        {locations?.map(item => (
-          <LocationButton key={item.id} item={item} onClick={() => handleButtonClick(item)} />
-        ))}
       </div>
-    </div>
+    </Modal>
   );
 };
 
-export default AddLocation;
+export default AddLocationModal;

@@ -1,4 +1,4 @@
-export { Access } from './access';
-export { AddLocation } from './add-location';
+export { AccessModal } from './access';
+export { AddLocationModal } from './add-location-modal';
 export { FishingMenu } from './fishing-menu';
-export { Price } from './price';
+export { PriceModal } from './price-modal';

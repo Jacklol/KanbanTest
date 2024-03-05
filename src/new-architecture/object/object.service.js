@@ -20,6 +20,7 @@ export const getObject = async ({ objectId }) => {
         accessGroup: location?.allowanceSectionGroups?.find?.(
           ({ id }) => id === sector?.sectionAllowanceGroupId,
         ),
+        priceGroup: location?.sectionGroups?.find?.(({ id }) => id === sector?.sectionGroupId),
       })),
     })),
   );
