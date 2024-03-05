@@ -166,8 +166,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   }}
                   className={`${
                     favouritesCards?.some(item => item?.eventId === selectedCard?.id)
-                      ? 'bg-[#39CA1C]'
-                      : 'bg-[#ffffff]'
+                      ? '!bg-[#39CA1C]'
+                      : '!bg-[#ffffff]'
                   }`}
                 />
               </div>

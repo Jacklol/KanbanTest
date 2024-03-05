@@ -8,6 +8,7 @@ import { ReactComponent as activeNight } from './icons/active-night.svg';
 import { ReactComponent as activeSun } from './icons/active-sun.svg';
 import { ReactComponent as ad } from './icons/ad.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
+import { ReactComponent as addProfile } from './icons/add-profile.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
 import { ReactComponent as alcoveAvatar } from './icons/alcove_avatar.svg';
@@ -385,6 +386,7 @@ const sprite = {
   [TypesIcon.NOTEBOOK]: notebook,
   [TypesIcon.FRAME]: frame,
   [TypesIcon.RECORDS]: records,
+  [TypesIcon.ADDPROFILE]: addProfile,
 };
 
 export const Icon = props => {

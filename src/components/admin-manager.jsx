@@ -101,8 +101,11 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             viewBox: '0 0 28.47 28.47',
             width: px(28.47),
             height: px(28.47),
+            fill: control && admin.status === 'PENDING' ? 'white' : '#0a84fe',
           }}
-          className={`${control && admin.status === 'PENDING' ? 'text-white' : 'text-[#0a84fe]'}`}
+          className={`${
+            control && admin.status === 'PENDING' ? '!bg-[#39ca1c] text-white' : 'text-[#0a84fe]'
+          }`}
         />
         {admin.status === 'PENDING' ? (
           <CircleButton
@@ -122,8 +125,9 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               viewBox: '0 0 21 28',
               width: px(21),
               height: px(28),
+              fill: `${admin.status === 'PENDING' ? '#0a84fe' : '#ffffff'}`,
             }}
-            className="bg-[#F81902]"
+            className="!bg-[#F81902]"
           />
         )}
         <CircleButton

@@ -25,10 +25,6 @@ export const AccountControl = () => {
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
 
-  const handleShowAdmins = () => {
-    setShowAdmins(!showAdmins);
-  };
-
   const removeAdmin = () => {
     dispatch(deleteAdmin({ profileAdminId: adminId }));
   };
@@ -120,30 +116,28 @@ export const AccountControl = () => {
         }}
       >
         <CircleButton
-          onClick={handleShowAdmins}
+          onClick={() => setShowAdmins(!showAdmins)}
           icon={{
             type: TypesIcon.PEOPLES,
             viewBox: '0 0 39.58 25.131',
             width: px(39.58),
             height: px(25.131),
             fill: `${showAdmins ? 'white' : 'black'}`,
+            stroke: `${showAdmins ? 'white' : 'black'}`,
           }}
-          className={`${showAdmins ? 'bg-[#39CA1C]' : 'bg-white'}`}
+          style={{ backgroundColor: `${showAdmins ? '#39CA1C' : '#ffffff'}` }}
         />
         <CircleButton
-          icon={{
-            type: TypesIcon.PLUS,
-            viewBox: '0 0 19.785 19.785',
-            width: px(19.785),
-            height: px(19.785),
+          onClick={() => {
+            navigate('/add-administrator');
           }}
-        />
-        <CircleButton
           icon={{
-            type: TypesIcon.PERSON,
-            viewBox: '0 0 20.226 23.012',
-            width: px(20.226),
-            height: px(23.012),
+            type: TypesIcon.ADDPROFILE,
+            viewBox: '0 0 40 40',
+            width: px(40),
+            height: px(40),
+            fill: `${showAdmins ? 'white' : 'black'}`,
+            stroke: `${showAdmins ? 'white' : 'black'}`,
           }}
         />
       </div>

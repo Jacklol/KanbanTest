@@ -529,6 +529,7 @@ export const ObjectPage = () => {
                           viewBox: '0 0 24.1 26.8',
                           width: px(24.1),
                           height: px(26.8),
+                          fill: '#FFFFFF',
                         }}
                         className="!bg-[#0A84FE]"
                       />

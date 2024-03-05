@@ -19,11 +19,11 @@ export const CircleButton = ({
     type="button"
     aria-hidden
     style={style}
-    className={`rounded-button-container relative ${
+    className={`${className || ''} rounded-button-container relative ${
       noShadow ? '' : '--shadow'
     } group bg-[#ffffff] active:bg-[#39ca1c] ${disabled ? 'opacity-30' : ''} ${
       active ? '!bg-[#39ca1c]' : ''
-    } ${className || ''}`}
+    }`}
     onClick={disabled ? () => {} : onClick}
   >
     {children}

@@ -191,6 +191,7 @@ export const TypesIcon = {
   NOTEBOOK: 'NOTEBOOK',
   FRAME: 'FRAME',
   RECORDS: 'RECORDS',
+  ADDPROFILE: 'ADDPROFILE',
 };
 
 export default TypesIcon;

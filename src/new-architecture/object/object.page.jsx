@@ -270,6 +270,11 @@ export const ObjectPage = () => {
                     favouritesCards?.some(item => item?.eventId === event?.id) ? 'white' : '#0a84fe'
                   }`,
                 }}
+                className={`${
+                  favouritesCards?.some(item => item?.eventId === event?.id)
+                    ? '!bg-[#39CA1C]'
+                    : '!bg-[#ffffff]'
+                }`}
               />
             </div>
           </div>
@@ -481,7 +486,7 @@ export const ObjectPage = () => {
                         className="break-words"
                         style={{ fontSize: px(15), lineHeight: px(20), whiteSpace: 'pre-wrap' }}
                         dangerouslySetInnerHTML={{
-                          __html: event?.EventContact.termsAndRules?.replace('\n', '&#10;') || '',
+                          __html: event?.EventContact?.termsAndRules?.replace('\n', '&#10;') || '',
                         }}
                       />
                     </div>
@@ -489,13 +494,13 @@ export const ObjectPage = () => {
                 ),
               },
               schemas &&
-                schemas[0].id && {
+                schemas[0]?.id && {
                   title: 'Карты, Схемы',
                   body: (
                     <div className="container" style={{ marginBottom: px(40) }}>
-                      {schemas && schemas[0].id && (
+                      {schemas && schemas[0]?.id && (
                         <SliderMaps
-                          images={schemas?.map(item => ({ title: item.title, src: item.src }))}
+                          images={schemas?.map(item => ({ title: item?.title, src: item?.src }))}
                         />
                       )}
                     </div>
@@ -588,18 +593,15 @@ export const ObjectPage = () => {
                     >
                       <div>
                         <CircleButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
                           onClick={openBooking}
                           icon={{
                             type: TypesIcon.CHAIR,
                             viewBox: '0 0 24.1 26.8',
                             width: px(24.1),
                             height: px(26.8),
-                            fill: '#0A84FE',
+                            fill: '#FFFFFF',
                           }}
+                          className="!bg-[#0A84FE]"
                         />
                       </div>
                       <div>
@@ -637,6 +639,11 @@ export const ObjectPage = () => {
                                 : '#0a84fe'
                             }`,
                           }}
+                          className={`${
+                            favouritesCards?.some(item => item?.eventId === event?.id)
+                              ? '!bg-[#39CA1C]'
+                              : '!bg-[#ffffff]'
+                          }`}
                         />
                       </div>
                     </div>

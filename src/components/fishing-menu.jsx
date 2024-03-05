@@ -169,7 +169,9 @@ export const FishingMenu = ({
                 viewBox: '0 0 25 24',
                 width: px(25),
                 height: px(24),
+                fill: '#0A84FE',
               }}
+              className="text-[#0A84FE]"
             />
           )}
         </div>
