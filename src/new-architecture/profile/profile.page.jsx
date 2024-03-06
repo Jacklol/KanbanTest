@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile, profileAvatar } from '../../actions/profile';
+import { getProfile, getProfileById, profileAvatar } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
@@ -11,7 +11,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveType } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { ImageLoaderModal } from '../shared';
 import { urlToBlob } from '../utils/blob';
@@ -211,6 +211,7 @@ export const ProfilePage = () => {
   const { pathname, hash } = useLocation();
   const prevScrollTop = useRef(0);
   const activeType = useSelector(authActiveType);
+  const activeId = useSelector(authActiveIdSelector);
 
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -242,8 +243,16 @@ export const ProfilePage = () => {
     else window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]); */
+
+  useEffect(() => {
+    if (activeType === 'administeredProfile') {
+      dispatch(getProfileById({ id: activeId }));
+    } else {
       dispatch(getProfile());
     }
   }, [profile?.id]);

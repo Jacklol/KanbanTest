@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { loginEnd, loginStart } from '../../actions/auth';
+import { addActiveType, loginEnd, loginStart } from '../../actions/auth';
 import { Button, Input, Main } from '../../components';
 import { PhoneInput } from '../../components/phoneInput';
 import { px } from '../../constants/Px';
@@ -97,6 +97,10 @@ export const LoginPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    dispatch(addActiveType({ activeType: undefined }));
+  }, []);
 
   return (
     <Main light registration title="Вход" navigatePatch="/">

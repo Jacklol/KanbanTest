@@ -119,14 +119,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.userAccount}
         element={

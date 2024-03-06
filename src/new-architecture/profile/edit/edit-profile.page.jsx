@@ -8,6 +8,7 @@ import { profileByIdSelector, profileSelector } from '../../../selectors/profile
 import { useProfile } from '../hooks';
 import { ObjectForm } from './components';
 import { ProfileForm } from './components/profile-form';
+/* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
   const activeType = useSelector(authActiveType);
@@ -16,10 +17,13 @@ export const EditProfilePage = () => {
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+  /* const event = useSelector(eventSelector); */
 
   const {
     data: { object },
   } = useProfile();
+
+  /* console.log(object || event); */
 
   useEffect(() => {
     if (profile?.id) {
@@ -32,7 +36,7 @@ export const EditProfilePage = () => {
   return (
     <div className="global-container ">
       <main>
-        {object && Object?.values?.(object)?.length && (activeType === 'object' || activeType === 'administeredObject') ? (
+        {(object) && Object?.values?.(object)?.length && (activeType === 'object' || activeType === 'administeredObject') ? (
           <ObjectForm object={object} />
         ) : (
           <ProfileForm profile={profile} />

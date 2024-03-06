@@ -6,7 +6,7 @@ import { getLocations } from '../../../api/location';
 
 export const getProfile = async ({ objectId, activeType }) => {
   try {
-    if (activeType === 'object') {
+    if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
         await Promise.allSettled([getLocations({ id: objectId }), getEvent({ id: objectId })])
       )

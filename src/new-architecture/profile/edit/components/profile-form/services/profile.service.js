@@ -40,11 +40,17 @@ export const updateProfile = async (dispatch, fields, id) => {
       updateProfileAction({
         name: fields?.name,
         surname: fields?.surname,
-        phone: fields?.phone,
+        // phone: fields?.phone,
         // email: fields?.email,
         country: fields?.country,
         town: fields?.town,
         id: id || profile?.id,
+      }),
+    );
+
+    await dispatch(
+      updateProfileAction({
+        phone: fields?.phone,
       }),
     );
     await dispatch(profilePassport({ data: formData, id: id || profile?.id }));

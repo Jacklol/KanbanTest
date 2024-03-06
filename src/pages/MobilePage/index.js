@@ -7,7 +7,7 @@ import { Icon } from '../../components/Icon';
 import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
@@ -18,6 +18,8 @@ export const MobilePage = () => {
     navigate(`/${link}`);
   };
 
+  const activeType = useSelector(authActiveType);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -27,7 +29,11 @@ export const MobilePage = () => {
       <Main
         title="Мобильная версия"
         light
-        navigatePatch={`${activeId && activeId !== 100_000_000 ? '/user-object' : '/profile'}`}
+        navigatePatch={`${
+          activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+            ? '/user-object'
+            : '/profile'
+        }`}
       >
         <div
           style={{
