@@ -23,6 +23,7 @@ export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { state } = useLocation();
+  console.log(state);
   const activeId = useSelector(authActiveIdSelector);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');

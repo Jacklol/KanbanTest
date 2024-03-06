@@ -1,8 +1,6 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { TypesIcon } from '../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../shared';
 import { px } from '../../../../../utils';
 
 export const ObjectOffersIcons = ({ icons }) => (
@@ -18,16 +16,20 @@ export const ObjectOffersIcons = ({ icons }) => (
     }}
   >
     <Swiper spaceBetween={8} slidesPerView={6}>
-      {icons?.map(icon => (
-        <SwiperSlide key={icon}>
-          <div
-            className="flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444]"
-            style={{ height: px(43), paddingLeft: px(6), paddingRight: px(6) }}
-          >
-            <div className="active">{icon?.element}</div>
-          </div>
-        </SwiperSlide>
-      ))}
+      {icons
+        ?.filter(icon => icon.visible === true)
+        .map(icon => (
+          <SwiperSlide key={icon?.id}>
+            <div
+              className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] ${
+                icon?.active ? '' : 'opacity-30'
+              }`}
+              style={{ width: px(42), height: px(43), paddingLeft: px(6), paddingRight: px(6) }}
+            >
+              <div className="active">{icon?.element}</div>
+            </div>
+          </SwiperSlide>
+        ))}
     </Swiper>
   </div>
 );

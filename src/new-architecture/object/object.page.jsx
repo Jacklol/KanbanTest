@@ -54,7 +54,8 @@ export const ObjectPage = () => {
   const dispatch = useDispatch();
   const feedback = useSelector(feedbackSelector);
   const feedbackNoAuth = useSelector(feedbackSelectorNoAuth);
-
+  const { state } = useLocation();
+  console.log('state:', state);
   const {
     data: { object },
   } = useObject();

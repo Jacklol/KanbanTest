@@ -49,7 +49,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
     return () => document.documentElement.classList.remove('lock');
   }, [show]);
-
   const [eyeOpen, setEyeOpen] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
@@ -65,7 +64,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-  console.log(eventType);
+
   const { sections: sectors } = selectedLocation || '';
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
@@ -73,262 +72,449 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
   const icons = useMemo(
     () => [
-      eventType === 'FISHING' && {
+      {
+        id: 1,
         element: (
           <ShoreIcon
             style={{
-              width: px(31),
-              height: px(29),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <CottageIcon
-            style={{
-              width: px(40),
-              height: px(27),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: currentSector?.objects?.includes('cottage'),
-      },
-      {
-        element: (
-          <BathIcon
-            style={{
-              width: px(36),
-              height: px(33),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active: currentSector?.objects?.includes('bath'),
-      },
-      {
-        element: (
-          <AwningIcon
-            style={{
-              width: px(33),
-              height: px(28),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
         active:
-          currentSector?.objects?.includes('safari') ||
-          currentSector?.objects?.includes('safariTent'),
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              !currentSector?.objects?.includes('bath') &&
+              !currentSector?.objects?.includes('safari') &&
+              !currentSector?.objects?.includes('house') &&
+              !currentSector?.objects?.includes('ecoHouse') &&
+              !currentSector?.objects?.includes('trailer') &&
+              !currentSector?.objects?.includes('alcove') &&
+              !currentSector?.objects?.includes('tent')
+            : false,
+        visible: eventType === 'FISHING',
+        label:
+          currentSector?.place?.bridge === 'true'
+            ? 'Мостик'
+            : currentSector?.place?.pontoon === 'true'
+              ? 'Пантон'
+              : currentSector?.place?.english === 'true'
+                ? 'Английский'
+                : currentSector?.place?.wild === 'true'
+                  ? 'Дикий берег'
+                  : '',
       },
       {
-        element: (
-          <HouseIcon
-            style={{
-              width: px(27),
-              height: px(31),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          currentSector?.objects?.includes('house') ||
-          currentSector?.objects?.includes('littleHouse'),
-      },
-      {
-        element: (
-          <AlcoveIcon
-            style={{
-              width: px(35),
-              height: px(27),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-        active:
-          currentSector?.objects?.includes('alcove') ||
-          currentSector?.objects?.includes('alcovObject'),
-      },
-      {
-        element: (
-          <CanopyIcon
-            style={{
-              width: px(35),
-              height: px(27),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <HotelIcon
-            style={{
-              width: px(32),
-              height: px(32),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <LureIcon
-            style={{
-              height: px(24),
-              width: px(27),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-
-      {
-        element: (
-          <BoatIcon
-            style={{
-              width: px(57),
-              height: px(25),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <CageIcon
-            style={{
-              width: px(57),
-              height: px(36),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <DinghyIcon
-            style={{
-              width: px(50),
-              height: px(62),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <FishMatIcon
-            style={{
-              width: px(41),
-              height: px(27),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <FishingRodIcon
-            style={{
-              width: px(33),
-              height: px(41),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
-        element: (
-          <FloatIcon
-            style={{
-              width: px(39),
-              height: px(37),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
+        id: 2,
         element: (
           <FreeZoneIcon
             style={{
-              width: px(39),
-              height: px(37),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active: eventType === 'FISHING' ? currentSector?.place.free === 'true' : false,
+        visible: eventType === 'FISHING',
+        label: 'FREE ZONE',
       },
       {
-        element: (
-          <GrillIcon
-            style={{
-              width: px(31),
-              height: px(32),
-              color: '#FFFFFF',
-            }}
-          />
-        ),
-      },
-      {
+        id: 3,
         element: (
           <IceIcon
             style={{
-              width: px(35),
-              height: px(32),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active: eventType === 'FISHING' ? currentSector?.place.ice === true : false,
+        visible: eventType === 'FISHING',
+        label: 'ICE',
       },
       {
+        id: 4,
         element: (
-          <InstructorIcon
+          <CanopyIcon
             style={{
-              width: px(54),
-              height: px(37),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              !currentSector?.objects?.includes('bath') &&
+              !currentSector?.objects?.includes('safari') &&
+              !currentSector?.objects?.includes('house') &&
+              !currentSector?.objects?.includes('ecoHouse') &&
+              !currentSector?.objects?.includes('trailer') &&
+              !currentSector?.objects?.includes('alcove') &&
+              currentSector?.objects?.includes('tent')
+            : false,
+        visible: eventType === 'FISHING',
+        label: 'Навес, шатер, зонт,...',
       },
       {
+        id: 5,
         element: (
-          <LandingNetIcon
+          <HouseIcon
             style={{
-              width: px(47),
-              height: px(47),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              !currentSector?.objects?.includes('bath') &&
+              !currentSector?.objects?.includes('safari') &&
+              (currentSector?.objects?.includes('house') ||
+                currentSector?.objects?.includes('ecoHouse') ||
+                currentSector?.objects?.includes('trailer'))
+            : eventType === 'REST'
+              ? currentSector?.objects?.includes('house') ||
+                currentSector?.objects?.includes('ecoHouse') ||
+                currentSector?.objects?.includes('trailer')
+              : false,
+        label: currentSector?.objects?.includes('house')
+          ? 'Домик'
+          : currentSector?.objects?.includes('ecoHouse')
+            ? 'Эко-домик'
+            : currentSector?.objects?.includes('trailer')
+              ? 'Вагончик'
+              : false,
+        visible: eventType === 'FISHING' || eventType === 'REST',
       },
       {
+        id: 6,
         element: (
-          <LureIcon
+          <AlcoveIcon
             style={{
-              width: px(27),
-              height: px(24),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              !currentSector?.objects?.includes('bath') &&
+              !currentSector?.objects?.includes('safari') &&
+              !currentSector?.objects?.includes('house') &&
+              !currentSector?.objects?.includes('ecoHouse') &&
+              !currentSector?.objects?.includes('trailer') &&
+              currentSector?.objects?.includes('alcove')
+            : eventType === 'REST'
+              ? currentSector?.objects?.includes('alcove')
+              : false,
+        visible: eventType === 'FISHING' || eventType === 'REST',
+        label: 'Беседка',
       },
       {
+        id: 7,
+        element: (
+          <BathIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              currentSector?.objects?.includes('bath')
+            : eventType === 'REST'
+              ? currentSector?.objects?.includes('bath')
+              : false,
+        visible: eventType === 'FISHING' || eventType === 'REST',
+        label: 'Баня, сауна',
+      },
+      {
+        id: 8,
+        element: (
+          <AwningIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free &&
+              !currentSector?.place?.ice &&
+              !currentSector?.objects?.includes('cottage') &&
+              !currentSector?.objects?.includes('bath') &&
+              currentSector?.objects?.includes('safari')
+            : eventType === 'REST'
+              ? currentSector?.objects?.includes('tent')
+              : false,
+        visible: eventType === 'FISHING' || eventType === 'REST',
+        label: 'Сафари - тент,лодж,...',
+      },
+      {
+        id: 9,
+        element: (
+          <CottageIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'FISHING'
+            ? !currentSector?.place?.free && currentSector?.objects?.includes('cottage')
+            : eventType === 'REST'
+              ? currentSector?.objects?.includes('cottage')
+              : false,
+        visible: eventType === 'FISHING' || eventType === 'REST',
+        label: 'Коттедж',
+      },
+      {
+        id: 10,
+        element: (
+          <HotelIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'REST' && currentSector?.objects?.includes('hotel'),
+        visible: eventType === 'REST',
+        label: 'Отель',
+      },
+      {
+        id: 11,
+        element: (
+          <DinghyIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'SERVICE'
+            ? currentSector?.services?.includes('boat') ||
+              currentSector?.services?.includes('myBoat')
+            : false,
+        visible: eventType === 'SERVICE',
+        label: currentSector?.services?.includes('myBoat') ? 'Со своей лодкой' : 'Прокат лодки',
+      },
+      {
+        id: 12,
+        element: (
+          <BoatIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'SERVICE'
+            ? currentSector?.services?.includes('dinghy') ||
+              currentSector?.services?.includes('myDinghy')
+            : false,
+        visible: eventType === 'SERVICE',
+        label: currentSector?.services?.includes('dinghy')
+          ? 'Аренда кораблика'
+          : currentSector?.services?.includes('myDinghy')
+            ? 'Со своим корабликом'
+            : '',
+      },
+      {
+        id: 13,
+        element: (
+          <FishMatIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('fishMat') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда мата для рыбы',
+      },
+      {
+        id: 14,
+        element: (
+          <FishingRodIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('fishingRod') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда удилища',
+      },
+      {
+        id: 15,
         element: (
           <SpinningIcon
             style={{
-              width: px(30),
-              height: px(31),
+              width: '100%',
+              height: '100%',
               color: '#FFFFFF',
             }}
           />
         ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('spinning') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда спининга',
+      },
+      {
+        id: 16,
+        element: (
+          <LandingNetIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('landingNet') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда подсака',
+      },
+      {
+        id: 17,
+        element: (
+          <CageIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('cage') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Садок',
+      },
+      {
+        id: 18,
+        element: (
+          <FloatIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('float') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда маркер.поплавка',
+      },
+      {
+        id: 19,
+        element: (
+          <InstructorIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('instructor') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Инструктор',
+      },
+      {
+        id: 20,
+        element: (
+          <GrillIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: eventType === 'SERVICE' ? currentSector?.services?.includes('grill') : false,
+        visible: eventType === 'SERVICE',
+        label: 'Аренда мангала',
+      },
+      {
+        id: 21,
+        element: (
+          <LureIcon
+            style={{
+              width: '100%',
+              height: '100%',
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          eventType === 'SERVICE'
+            ? currentSector?.services?.includes('lure1') ||
+              currentSector?.services?.includes('lure2') ||
+              currentSector?.services?.includes('lure3') ||
+              currentSector?.services?.includes('lure4') ||
+              currentSector?.services?.includes('lure5') ||
+              currentSector?.services?.includes('lure6') ||
+              currentSector?.services?.includes('lure7') ||
+              currentSector?.services?.includes('lure8')
+            : false,
+        visible: eventType === 'SERVICE',
+        label: currentSector?.services?.includes('lure1')
+          ? 'Прикормка 1'
+          : currentSector?.services?.includes('lure2')
+            ? 'Прикормка 2'
+            : currentSector?.services?.includes('lure3')
+              ? 'Прикормка 3'
+              : currentSector?.services?.includes('lure4')
+                ? 'Прикормка 4'
+                : currentSector?.services?.includes('lure5')
+                  ? 'Прикормка 5'
+                  : currentSector?.services?.includes('lure6')
+                    ? 'Прикормка 6'
+                    : currentSector?.services?.includes('lure7')
+                      ? 'Прикормка 7'
+                      : currentSector?.services?.includes('lure8')
+                        ? 'Прикормка 8'
+                        : '',
       },
     ],
-    [currentSector],
+    [currentSector, eventType],
   );
   const objectData = useMemo(
     () => ({
@@ -355,6 +541,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           periodStart: price?.periodStart,
           periodEnd: price?.periodEnd,
           cost: price?.cost,
+          disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
         })),
     [currentSector?.priceGroup?.prices],
   );
@@ -559,8 +746,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   className="truncate text-center font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                 >
-                  Сектор&nbsp;{currentSector?.number}
-                  {/* {currentIcon?.label && `, ${currentIcon?.label}`} */}
+                  Сектор&nbsp;{currentSector?.number},&nbsp;
+                  {icons?.filter(icon => icon?.active).map(icon => icon?.label)}
                 </p>
               </div>
             </div>
@@ -614,6 +801,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     }))}
                     setShowSearch={setShowSearch}
                     sliderInRegistrationCard
+                    prevModalOpen
                   />
                 ) : (
                   <img
@@ -640,7 +828,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   <FieldGroupView
                     title="Сектор"
                     items={[
-                      { label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true },
+                      { label: 'Номер', pickerValue: currentSector?.number, checkBox: false },
                     ]}
                   />
                 )}
