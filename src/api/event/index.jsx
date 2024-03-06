@@ -6,4 +6,5 @@ export { getEvent } from './get-event';
 export { getEvents } from './get-events';
 export { getProfileEvent } from './get-profile-event';
 export { locationEvent } from './location-event';
+export { transferEvent } from './transfer-event';
 export { updateEvent } from './update-event';
