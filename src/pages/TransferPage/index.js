@@ -80,7 +80,9 @@ export const TransferPage = () => {
   };
 
   const handleSubmit = () => {
-    dispatch(transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }));
+    dispatch(
+      transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+    );
     setConfirm(false);
     setSubmit(true);
   };
