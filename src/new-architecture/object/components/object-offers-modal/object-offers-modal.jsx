@@ -746,8 +746,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   className="truncate text-center font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                 >
-                  Сектор&nbsp;{currentSector?.number},&nbsp;
-                  {icons?.filter(icon => icon?.active).map(icon => icon?.label)}
+                  Сектор&nbsp;{currentSector?.number}&nbsp;
+                  {icons
+                    ?.filter(icon => icon?.active)
+                    .map(icon => icon?.label && `, ${icon?.label}`)}
                 </p>
               </div>
             </div>
