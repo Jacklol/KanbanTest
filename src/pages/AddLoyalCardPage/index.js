@@ -4,16 +4,11 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import {
-  Button,
-  HeaderColorBack,
-  ObjectDescriptionTextarea,
-  SelectPhotoForCard,
-} from '../../components';
+import { Button, ObjectDescriptionTextarea, SelectPhotoForCard } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { addYearsToDate, createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { CardInformation, Picker } from '../../new-architecture/shared';
+import { BackButton, CardInformation, Picker } from '../../new-architecture/shared';
 import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -54,9 +49,6 @@ export const AddLoyalCardPage = () => {
 
   const handleOptionChange = event => {
     setSelectedOption(event.target.value);
-  };
-  const handleNavigateBack = () => {
-    navigate('/card-types');
   };
 
   const handleComponentClick = id => {
@@ -136,7 +128,7 @@ export const AddLoyalCardPage = () => {
   }, [values]);
   return (
     <div className="global-container ">
-      <HeaderColorBack onClick={handleNavigateBack} />
+      <BackButton onClick={() => navigate('/card-types')} />
       <main
         style={{
           paddingBottom: px(80),

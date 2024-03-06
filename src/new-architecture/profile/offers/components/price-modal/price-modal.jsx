@@ -7,7 +7,7 @@ import { changeSectionGroup } from '../../../../../actions/section-group/thunks'
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, Dropdown, Icon, Modal, Picker, RoundedButton } from '../../../../shared';
+import { Button, CircleButton, Dropdown, Icon, Modal, Picker } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -393,17 +393,16 @@ export const PriceModal = ({ show, onClose }) => {
               }}
               className="flex"
             >
-              <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-                <Icon
-                  type={TypesIcon.MOVETOANOTHERGROUP}
-                  viewBox="0 0 26.215 30.616"
-                  width={px(26.215)}
-                  height={px(30.616)}
-                />
-              </RoundedButton>
-              {/* TODO */}
-              <RoundedButton
-                bgShadow
+              <CircleButton
+                onClick={() => setShowGroupPicker(true)}
+                icon={{
+                  type: TypesIcon.MOVETOANOTHERGROUP,
+                  viewBox: '0 0 26.215 30.616',
+                  width: px(26.215),
+                  height: px(30.616),
+                }}
+              />
+              <CircleButton
                 onClick={async () => {
                   await handleMoveSector({
                     data: {
@@ -420,18 +419,16 @@ export const PriceModal = ({ show, onClose }) => {
                   });
                   setProfile({ selectedSector: undefined });
                 }}
-              >
-                <Icon
-                  type={TypesIcon.SMALLBASKET}
-                  viewBox="0 0 20.5 25.231"
-                  width={px(20.5)}
-                  height={px(25.231)}
-                />
-              </RoundedButton>
+                icon={{
+                  type: TypesIcon.SMALLBASKET,
+                  viewBox: '0 0 20.5 25.231',
+                  width: px(20.5),
+                  height: px(25.231),
+                }}
+              />
             </div>
           </div>
         )}
-
         <Picker
           singleItem
           title="Группа"

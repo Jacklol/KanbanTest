@@ -10,10 +10,10 @@ import { getEvent } from '../actions/event';
 import { styledGallery } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
 import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
 export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) => {
@@ -46,14 +46,14 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
           if (file) {
             const reader = new FileReader();
 
-            reader.onload = event_ => {
+            reader.addEventListener('load', event_ => {
               setFilesSrc(previousState => ({
                 ...previousState,
                 [file.name]: String(event_.target?.result) || '',
                 url: String(event_.target?.result) || '',
-                file: file,
+                file,
               }));
-            };
+            });
 
             reader.readAsDataURL(file);
           }
@@ -242,26 +242,38 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
           }}
           className="flex items-center justify-center"
         >
-          <RoundedButton
+          <CircleButton
             onClick={e => {
               handleSave(e);
               setAddSlide(false);
             }}
-            bgShadow
             disabled={!filesSrc}
+            icon={{
+              type: TypesIcon.CONFIRM,
+              viewBox: '0 0 19.59 24.806',
+              width: px(19.59),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            onClick={() => handleNavigate()}
+            icon={{
+              type: TypesIcon.INFO,
+              viewBox: '0 0 17 50',
+              width: px(17),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            ref={inputRef}
+            icon={{
+              type: TypesIcon.GALLERY,
+              viewBox: '0 0 26.827 23.512',
+              width: px(26.827),
+              height: px(23.512),
+              fill: '#0A84FE',
+            }}
           >
-            <Icon
-              type={TypesIcon.CONFIRM}
-              viewBox="0 0 19.59 24.806"
-              width={px(19.59)}
-              height={px(50)}
-            />
-          </RoundedButton>
-
-          <RoundedButton onClick={() => handleNavigate()} bgShadow>
-            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-          </RoundedButton>
-          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
               style={{
                 width: px(26.827),
@@ -269,13 +281,6 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
               }}
               className="flex items-center justify-center"
             >
-              <Icon
-                fill="#0A84FE"
-                type={TypesIcon.GALLERY}
-                viewBox="0 0 26.827 23.512"
-                width={px(26.827)}
-                height={px(23.512)}
-              />
               <input
                 className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
                 ref={inputRef}
@@ -286,23 +291,29 @@ export const StyledGallery = ({ index, data, setIndex, setAddSlide, addSlide }) 
                 onChange={handleImgChange}
               />
             </label>
-          </RoundedButton>
-          <RoundedButton onClick={() => {}} bgShadow bgColor="#39CA1C" disabled>
-            <Icon
-              type={TypesIcon.FIRST}
-              viewBox="0 0 8.734 22.859"
-              width={px(8.734)}
-              height={px(22.859)}
-            />
-          </RoundedButton>
-          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow disabled={!filesSrc}>
-            <Icon
-              type={TypesIcon.SMALLBASKET}
-              viewBox="0 0 20.5 25.231"
-              width={px(20.5)}
-              height={px(25.231)}
-            />
-          </RoundedButton>
+          </CircleButton>
+          <CircleButton
+            onClick={() => handleNavigate()}
+            icon={{
+              type: TypesIcon.FIRST,
+              viewBox: '0 0 8.734 22.859',
+              width: px(8.734),
+              height: px(22.859),
+            }}
+            className="bg-[#39CA1C]"
+            disabled
+          />
+          <CircleButton
+            onClick={() => handleDeletePhoto()}
+            disabled={!filesSrc}
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+            className="bg-[#39CA1C]"
+          />
         </div>
       </div>
     </div>

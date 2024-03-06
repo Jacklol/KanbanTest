@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import { DatePicker, ModalPrice, RoundedButton, SectorModal } from '../../components';
+import { DatePicker, ModalPrice, SectorModal } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { selectionsDate } from '../../constants/Component';
@@ -16,6 +16,7 @@ import {
 import { sectorModal } from '../../constants/Component/sector-modal';
 import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -750,320 +751,484 @@ export const SelectionPage = () => {
 
   // eslint-disable-next-line sonarjs/cognitive-complexity
   const onchangeValue = value => {
-    if (pickerId === 0) {
-      setPickerDate({
-        ...pickerDate,
-        timeStart: value?.timeStart,
-      });
-    } else if (pickerId === 1) {
-      setPickerDate({
-        ...pickerDate,
-        timeEnd: value?.timeEnd,
-      });
-    } else if (pickerId === 2) {
-      setPickerDate({
-        ...pickerDate,
-        freeFirstNumber: value?.freeFirstNumber,
-        freeSecondNumber: value?.freeSecondNumber,
-        freeThirdNumber: value?.freeThirdNumber,
-      });
-    } else if (pickerId === 3) {
-      setPickerDate({
-        ...pickerDate,
-        noLimitFirstNumber: value?.noLimitFirstNumber,
-        noLimitSecondNumber: value?.noLimitSecondNumber,
-        noLimitThirdNumber: value?.noLimitThirdNumber,
-      });
-    } else if (pickerId === 4) {
-      setPickerDate({
-        ...pickerDate,
-        limitFirstNumber: value?.limitFirstNumber,
-        limitSecondNumber: value?.limitSecondNumber,
-        limitThirdNumber: value?.limitThirdNumber,
-      });
-    } else if (pickerId === 5) {
-      setPickerDate({
-        ...pickerDate,
-        assistantFirstNumber: value?.assistantFirstNumber,
-        assistantSecondNumber: value?.assistantSecondNumber,
-        assistantThirdNumber: value?.assistantThirdNumber,
-      });
-    } else if (pickerId === 6) {
-      setPickerDate({
-        ...pickerDate,
-        weekendExtraCharge: value?.weekendExtraCharge,
-      });
-    } else if (pickerId === 7) {
-      setPickerDate({
-        ...pickerDate,
-        checkoutPenaltyFirstNumber: value?.checkoutPenaltyFirstNumber,
-        checkoutPenaltySecondNumber: value?.checkoutPenaltySecondNumber,
-        checkoutPenaltyThirdNumber: value?.checkoutPenaltyThirdNumber,
-      });
-    } else if (pickerId === 8) {
-      setPickerDate({
-        ...pickerDate,
-        checkoutTimeLimit: value?.checkoutTimeLimit,
-      });
-    } else if (pickerId === 9) {
-      setPickerDate({
-        ...pickerDate,
-        ashoreCostFirstNumber: value?.ashoreCostFirstNumber,
-        ashoreCostSecondNumber: value?.ashoreCostSecondNumber,
-        ashoreCostThirdNumber: value?.ashoreCostThirdNumber,
-      });
-    } else if (pickerId === 10) {
-      setPickerDate({
-        ...pickerDate,
-        ashoreWeekendExtraCharge: value?.ashoreWeekendExtraCharge,
-      });
-    } else if (pickerId === 11) {
-      setPickerDate({
-        ...pickerDate,
-        ashoreCheckoutPenaltyFirstNumber: value?.ashoreCheckoutPenaltyFirstNumber,
-        ashoreCheckoutPenaltySecondNumber: value?.ashoreCheckoutPenaltySecondNumber,
-        ashoreCheckoutPenaltyThirdNumber: value?.ashoreCheckoutPenaltyThirdNumber,
-      });
-    } else if (pickerId === 12) {
-      setPickerDate({
-        ...pickerDate,
-        ashoreСheckoutTimeLimit: value?.ashoreСheckoutTimeLimit,
-      });
-    } else if (pickerId === 13) {
-      setPickerDate({
-        ...pickerDate,
-        rentPriceFirstNumber: value?.rentPriceFirstNumber,
-        rentPriceSecondNumber: value?.rentPriceSecondNumber,
-        rentPriceThirdNumber: value?.rentPriceThirdNumber,
-      });
-    } else if (pickerId === 14) {
-      setPickerDate({
-        ...pickerDate,
-        depositFirstNumber: value?.depositFirstNumber,
-        depositSecondNumber: value?.depositSecondNumber,
-        depositThirdNumber: value?.depositThirdNumber,
-      });
-    } else if (pickerId === 15) {
-      setPickerDate({
-        ...pickerDate,
-        damageFirstNumber: value?.damageFirstNumber,
-        damageSecondNumber: value?.damageSecondNumber,
-        damageThirdNumber: value?.damageThirdNumber,
-      });
-    } else if (pickerId === 16) {
-      setPickerDate({
-        ...pickerDate,
-        discountFree: value?.discountFree,
-      });
-    } else if (pickerId === 17) {
-      setPickerDate({
-        ...pickerDate,
-        discountNoLimit: value?.discountNoLimit,
-      });
-    } else if (pickerId === 18) {
-      setPickerDate({
-        ...pickerDate,
-        discountLimit: value?.discountLimit,
-      });
-    } else if (pickerId === 19) {
-      setPickerDate({
-        ...pickerDate,
-        discountAssistant: value?.discountAssistant,
-      });
-    } else if (pickerId === 20) {
-      setPickerDate({
-        ...pickerDate,
-        discountAshore: value?.discountAshore,
-      });
-    } else if (pickerId === 21) {
-      setPickerDate({
-        ...pickerDate,
-        fishingDiscountTimeStart: value?.fishingDiscountTimeStart,
-      });
-    } else if (pickerId === 22) {
-      setPickerDate({
-        ...pickerDate,
-        fishingDiscountTimeEnd: value?.fishingDiscountTimeEnd,
-      });
-    } else if (pickerId === 23) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionTimeStart: value?.fishingActionTimeStart,
-      });
-    } else if (pickerId === 24) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionTimeEnd: value?.fishingActionTimeEnd,
-      });
-    } else if (pickerId === 25) {
-      setPickerDate({
-        ...pickerDate,
-        restPriceTimeStart: value?.restPriceTimeStart,
-      });
-    } else if (pickerId === 26) {
-      setPickerDate({
-        ...pickerDate,
-        restPriceTimeEnd: value?.restPriceTimeEnd,
-      });
-    } else if (pickerId === 27) {
-      setPickerDate({
-        ...pickerDate,
-        restDiscountTimeStart: value?.restDiscountTimeStart,
-      });
-    } else if (pickerId === 28) {
-      setPickerDate({
-        ...pickerDate,
-        restDiscountTimeEnd: value?.restDiscountTimeEnd,
-      });
-    } else if (pickerId === 29) {
-      setPickerDate({
-        ...pickerDate,
-        restActionTimeStart: value?.restActionTimeStart,
-      });
-    } else if (pickerId === 30) {
-      setPickerDate({
-        ...pickerDate,
-        restActionTimeEnd: value?.restActionTimeEnd,
-      });
-    } else if (pickerId === 31) {
-      setPickerDate({
-        ...pickerDate,
-        servicesPriceTimeStart: value?.servicesPriceTimeStart,
-      });
-    } else if (pickerId === 32) {
-      setPickerDate({
-        ...pickerDate,
-        servicesPriceTimeEnd: value?.servicesPriceTimeEnd,
-      });
-    } else if (pickerId === 33) {
-      setPickerDate({
-        ...pickerDate,
-        servicesDiscountTimeStart: value?.servicesDiscountTimeStart,
-      });
-    } else if (pickerId === 34) {
-      setPickerDate({
-        ...pickerDate,
-        servicesDiscountTimeEnd: value?.servicesDiscountTimeEnd,
-      });
-    } else if (pickerId === 35) {
-      setPickerDate({
-        ...pickerDate,
-        servicesActionTimeStart: value?.servicesActionTimeStart,
-      });
-    } else if (pickerId === 36) {
-      setPickerDate({
-        ...pickerDate,
-        servicesActionTimeEnd: value?.servicesActionTimeEnd,
-      });
-    } else if (pickerId === 37) {
-      setPickerDate({
-        ...pickerDate,
-        fishingDiscountPeriodStartFirstNumber: value?.fishingDiscountPeriodStartFirstNumber,
-        fishingDiscountPeriodStartSecondNumber: value?.fishingDiscountPeriodStartSecondNumber,
-        fishingDiscountPeriodStartThirdNumber: value?.fishingDiscountPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 38) {
-      setPickerDate({
-        ...pickerDate,
-        fishingDiscountPeriodEndFirstNumber: value?.fishingDiscountPeriodEndFirstNumber,
-        fishingDiscountPeriodEndSecondNumber: value?.fishingDiscountPeriodEndSecondNumber,
-        fishingDiscountPeriodEndThirdNumber: value?.fishingDiscountPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 39) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionPeriodStartFirstNumber: value?.fishingActionPeriodStartFirstNumber,
-        fishingActionPeriodStartSecondNumber: value?.fishingActionPeriodStartSecondNumber,
-        fishingActionPeriodStartThirdNumber: value?.fishingActionPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 40) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionPeriodEndFirstNumber: value?.fishingActionPeriodEndFirstNumber,
-        fishingActionPeriodEndSecondNumber: value?.fishingActionPeriodEndSecondNumber,
-        fishingActionPeriodEndThirdNumber: value?.fishingActionPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 41) {
-      setPickerDate({
-        ...pickerDate,
-        restDiscountPeriodStartFirstNumber: value?.restDiscountPeriodStartFirstNumber,
-        restDiscountPeriodStartSecondNumber: value?.restDiscountPeriodStartSecondNumber,
-        restDiscountPeriodStartThirdNumber: value?.restDiscountPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 42) {
-      setPickerDate({
-        ...pickerDate,
-        restDiscountPeriodEndFirstNumber: value?.restDiscountPeriodEndFirstNumber,
-        restDiscountPeriodEndSecondNumber: value?.restDiscountPeriodEndSecondNumber,
-        restDiscountPeriodEndThirdNumber: value?.restDiscountPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 43) {
-      setPickerDate({
-        ...pickerDate,
-        restActionPeriodStartFirstNumber: value?.restActionPeriodStartFirstNumber,
-        restActionPeriodStartSecondNumber: value?.restActionPeriodStartSecondNumber,
-        restActionPeriodStartThirdNumber: value?.restActionPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 44) {
-      setPickerDate({
-        ...pickerDate,
-        restActionPeriodEndFirstNumber: value?.restActionPeriodEndFirstNumber,
-        restActionPeriodEndSecondNumber: value?.restActionPeriodEndSecondNumber,
-        restActionPeriodEndThirdNumber: value?.restActionPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 45) {
-      setPickerDate({
-        ...pickerDate,
-        servicesDiscountPeriodStartFirstNumber: value?.servicesDiscountPeriodStartFirstNumber,
-        servicesDiscountPeriodStartSecondNumber: value?.servicesDiscountPeriodStartSecondNumber,
-        servicesDiscountPeriodStartThirdNumber: value?.servicesDiscountPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 46) {
-      setPickerDate({
-        ...pickerDate,
-        servicesDiscountPeriodEndFirstNumber: value?.servicesDiscountPeriodEndFirstNumber,
-        servicesDiscountPeriodEndSecondNumber: value?.servicesDiscountPeriodEndSecondNumber,
-        servicesDiscountPeriodEndThirdNumber: value?.servicesDiscountPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 47) {
-      setPickerDate({
-        ...pickerDate,
-        servicesActionPeriodStartFirstNumber: value?.servicesActionPeriodStartFirstNumber,
-        servicesActionPeriodStartSecondNumber: value?.servicesActionPeriodStartSecondNumber,
-        servicesActionPeriodStartThirdNumber: value?.servicesActionPeriodStartThirdNumber,
-      });
-    } else if (pickerId === 48) {
-      setPickerDate({
-        ...pickerDate,
-        servicesActionPeriodEndFirstNumber: value?.servicesActionPeriodEndFirstNumber,
-        servicesActionPeriodEndSecondNumber: value?.servicesActionPeriodEndSecondNumber,
-        servicesActionPeriodEndThirdNumber: value?.servicesActionPeriodEndThirdNumber,
-      });
-    } else if (pickerId === 49) {
-      setPickerDate({
-        ...pickerDate,
-        restDiscount: value?.restDiscount,
-      });
-    } else if (pickerId === 50) {
-      setPickerDate({
-        ...pickerDate,
-        servicesDiscount: value?.servicesDiscount,
-      });
-    } else if (pickerId === 51) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionFree: value?.fishingActionFree,
-      });
-    } else if (pickerId === 52) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionNoLimit: value?.fishingActionNoLimit,
-      });
-    } else if (pickerId === 53) {
-      setPickerDate({
-        ...pickerDate,
-        fishingActionLimit: value?.fishingActionLimit,
-      });
+    switch (pickerId) {
+      case 0: {
+        setPickerDate({
+          ...pickerDate,
+          timeStart: value?.timeStart,
+        });
+
+        break;
+      }
+      case 1: {
+        setPickerDate({
+          ...pickerDate,
+          timeEnd: value?.timeEnd,
+        });
+
+        break;
+      }
+      case 2: {
+        setPickerDate({
+          ...pickerDate,
+          freeFirstNumber: value?.freeFirstNumber,
+          freeSecondNumber: value?.freeSecondNumber,
+          freeThirdNumber: value?.freeThirdNumber,
+        });
+
+        break;
+      }
+      case 3: {
+        setPickerDate({
+          ...pickerDate,
+          noLimitFirstNumber: value?.noLimitFirstNumber,
+          noLimitSecondNumber: value?.noLimitSecondNumber,
+          noLimitThirdNumber: value?.noLimitThirdNumber,
+        });
+
+        break;
+      }
+      case 4: {
+        setPickerDate({
+          ...pickerDate,
+          limitFirstNumber: value?.limitFirstNumber,
+          limitSecondNumber: value?.limitSecondNumber,
+          limitThirdNumber: value?.limitThirdNumber,
+        });
+
+        break;
+      }
+      case 5: {
+        setPickerDate({
+          ...pickerDate,
+          assistantFirstNumber: value?.assistantFirstNumber,
+          assistantSecondNumber: value?.assistantSecondNumber,
+          assistantThirdNumber: value?.assistantThirdNumber,
+        });
+
+        break;
+      }
+      case 6: {
+        setPickerDate({
+          ...pickerDate,
+          weekendExtraCharge: value?.weekendExtraCharge,
+        });
+
+        break;
+      }
+      case 7: {
+        setPickerDate({
+          ...pickerDate,
+          checkoutPenaltyFirstNumber: value?.checkoutPenaltyFirstNumber,
+          checkoutPenaltySecondNumber: value?.checkoutPenaltySecondNumber,
+          checkoutPenaltyThirdNumber: value?.checkoutPenaltyThirdNumber,
+        });
+
+        break;
+      }
+      case 8: {
+        setPickerDate({
+          ...pickerDate,
+          checkoutTimeLimit: value?.checkoutTimeLimit,
+        });
+
+        break;
+      }
+      case 9: {
+        setPickerDate({
+          ...pickerDate,
+          ashoreCostFirstNumber: value?.ashoreCostFirstNumber,
+          ashoreCostSecondNumber: value?.ashoreCostSecondNumber,
+          ashoreCostThirdNumber: value?.ashoreCostThirdNumber,
+        });
+
+        break;
+      }
+      case 10: {
+        setPickerDate({
+          ...pickerDate,
+          ashoreWeekendExtraCharge: value?.ashoreWeekendExtraCharge,
+        });
+
+        break;
+      }
+      case 11: {
+        setPickerDate({
+          ...pickerDate,
+          ashoreCheckoutPenaltyFirstNumber: value?.ashoreCheckoutPenaltyFirstNumber,
+          ashoreCheckoutPenaltySecondNumber: value?.ashoreCheckoutPenaltySecondNumber,
+          ashoreCheckoutPenaltyThirdNumber: value?.ashoreCheckoutPenaltyThirdNumber,
+        });
+
+        break;
+      }
+      case 12: {
+        setPickerDate({
+          ...pickerDate,
+          ashoreСheckoutTimeLimit: value?.ashoreСheckoutTimeLimit,
+        });
+
+        break;
+      }
+      case 13: {
+        setPickerDate({
+          ...pickerDate,
+          rentPriceFirstNumber: value?.rentPriceFirstNumber,
+          rentPriceSecondNumber: value?.rentPriceSecondNumber,
+          rentPriceThirdNumber: value?.rentPriceThirdNumber,
+        });
+
+        break;
+      }
+      case 14: {
+        setPickerDate({
+          ...pickerDate,
+          depositFirstNumber: value?.depositFirstNumber,
+          depositSecondNumber: value?.depositSecondNumber,
+          depositThirdNumber: value?.depositThirdNumber,
+        });
+
+        break;
+      }
+      case 15: {
+        setPickerDate({
+          ...pickerDate,
+          damageFirstNumber: value?.damageFirstNumber,
+          damageSecondNumber: value?.damageSecondNumber,
+          damageThirdNumber: value?.damageThirdNumber,
+        });
+
+        break;
+      }
+      case 16: {
+        setPickerDate({
+          ...pickerDate,
+          discountFree: value?.discountFree,
+        });
+
+        break;
+      }
+      case 17: {
+        setPickerDate({
+          ...pickerDate,
+          discountNoLimit: value?.discountNoLimit,
+        });
+
+        break;
+      }
+      case 18: {
+        setPickerDate({
+          ...pickerDate,
+          discountLimit: value?.discountLimit,
+        });
+
+        break;
+      }
+      case 19: {
+        setPickerDate({
+          ...pickerDate,
+          discountAssistant: value?.discountAssistant,
+        });
+
+        break;
+      }
+      case 20: {
+        setPickerDate({
+          ...pickerDate,
+          discountAshore: value?.discountAshore,
+        });
+
+        break;
+      }
+      case 21: {
+        setPickerDate({
+          ...pickerDate,
+          fishingDiscountTimeStart: value?.fishingDiscountTimeStart,
+        });
+
+        break;
+      }
+      case 22: {
+        setPickerDate({
+          ...pickerDate,
+          fishingDiscountTimeEnd: value?.fishingDiscountTimeEnd,
+        });
+
+        break;
+      }
+      case 23: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionTimeStart: value?.fishingActionTimeStart,
+        });
+
+        break;
+      }
+      case 24: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionTimeEnd: value?.fishingActionTimeEnd,
+        });
+
+        break;
+      }
+      case 25: {
+        setPickerDate({
+          ...pickerDate,
+          restPriceTimeStart: value?.restPriceTimeStart,
+        });
+
+        break;
+      }
+      case 26: {
+        setPickerDate({
+          ...pickerDate,
+          restPriceTimeEnd: value?.restPriceTimeEnd,
+        });
+
+        break;
+      }
+      case 27: {
+        setPickerDate({
+          ...pickerDate,
+          restDiscountTimeStart: value?.restDiscountTimeStart,
+        });
+
+        break;
+      }
+      case 28: {
+        setPickerDate({
+          ...pickerDate,
+          restDiscountTimeEnd: value?.restDiscountTimeEnd,
+        });
+
+        break;
+      }
+      case 29: {
+        setPickerDate({
+          ...pickerDate,
+          restActionTimeStart: value?.restActionTimeStart,
+        });
+
+        break;
+      }
+      case 30: {
+        setPickerDate({
+          ...pickerDate,
+          restActionTimeEnd: value?.restActionTimeEnd,
+        });
+
+        break;
+      }
+      case 31: {
+        setPickerDate({
+          ...pickerDate,
+          servicesPriceTimeStart: value?.servicesPriceTimeStart,
+        });
+
+        break;
+      }
+      case 32: {
+        setPickerDate({
+          ...pickerDate,
+          servicesPriceTimeEnd: value?.servicesPriceTimeEnd,
+        });
+
+        break;
+      }
+      case 33: {
+        setPickerDate({
+          ...pickerDate,
+          servicesDiscountTimeStart: value?.servicesDiscountTimeStart,
+        });
+
+        break;
+      }
+      case 34: {
+        setPickerDate({
+          ...pickerDate,
+          servicesDiscountTimeEnd: value?.servicesDiscountTimeEnd,
+        });
+
+        break;
+      }
+      case 35: {
+        setPickerDate({
+          ...pickerDate,
+          servicesActionTimeStart: value?.servicesActionTimeStart,
+        });
+
+        break;
+      }
+      case 36: {
+        setPickerDate({
+          ...pickerDate,
+          servicesActionTimeEnd: value?.servicesActionTimeEnd,
+        });
+
+        break;
+      }
+      case 37: {
+        setPickerDate({
+          ...pickerDate,
+          fishingDiscountPeriodStartFirstNumber: value?.fishingDiscountPeriodStartFirstNumber,
+          fishingDiscountPeriodStartSecondNumber: value?.fishingDiscountPeriodStartSecondNumber,
+          fishingDiscountPeriodStartThirdNumber: value?.fishingDiscountPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 38: {
+        setPickerDate({
+          ...pickerDate,
+          fishingDiscountPeriodEndFirstNumber: value?.fishingDiscountPeriodEndFirstNumber,
+          fishingDiscountPeriodEndSecondNumber: value?.fishingDiscountPeriodEndSecondNumber,
+          fishingDiscountPeriodEndThirdNumber: value?.fishingDiscountPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 39: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionPeriodStartFirstNumber: value?.fishingActionPeriodStartFirstNumber,
+          fishingActionPeriodStartSecondNumber: value?.fishingActionPeriodStartSecondNumber,
+          fishingActionPeriodStartThirdNumber: value?.fishingActionPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 40: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionPeriodEndFirstNumber: value?.fishingActionPeriodEndFirstNumber,
+          fishingActionPeriodEndSecondNumber: value?.fishingActionPeriodEndSecondNumber,
+          fishingActionPeriodEndThirdNumber: value?.fishingActionPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 41: {
+        setPickerDate({
+          ...pickerDate,
+          restDiscountPeriodStartFirstNumber: value?.restDiscountPeriodStartFirstNumber,
+          restDiscountPeriodStartSecondNumber: value?.restDiscountPeriodStartSecondNumber,
+          restDiscountPeriodStartThirdNumber: value?.restDiscountPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 42: {
+        setPickerDate({
+          ...pickerDate,
+          restDiscountPeriodEndFirstNumber: value?.restDiscountPeriodEndFirstNumber,
+          restDiscountPeriodEndSecondNumber: value?.restDiscountPeriodEndSecondNumber,
+          restDiscountPeriodEndThirdNumber: value?.restDiscountPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 43: {
+        setPickerDate({
+          ...pickerDate,
+          restActionPeriodStartFirstNumber: value?.restActionPeriodStartFirstNumber,
+          restActionPeriodStartSecondNumber: value?.restActionPeriodStartSecondNumber,
+          restActionPeriodStartThirdNumber: value?.restActionPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 44: {
+        setPickerDate({
+          ...pickerDate,
+          restActionPeriodEndFirstNumber: value?.restActionPeriodEndFirstNumber,
+          restActionPeriodEndSecondNumber: value?.restActionPeriodEndSecondNumber,
+          restActionPeriodEndThirdNumber: value?.restActionPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 45: {
+        setPickerDate({
+          ...pickerDate,
+          servicesDiscountPeriodStartFirstNumber: value?.servicesDiscountPeriodStartFirstNumber,
+          servicesDiscountPeriodStartSecondNumber: value?.servicesDiscountPeriodStartSecondNumber,
+          servicesDiscountPeriodStartThirdNumber: value?.servicesDiscountPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 46: {
+        setPickerDate({
+          ...pickerDate,
+          servicesDiscountPeriodEndFirstNumber: value?.servicesDiscountPeriodEndFirstNumber,
+          servicesDiscountPeriodEndSecondNumber: value?.servicesDiscountPeriodEndSecondNumber,
+          servicesDiscountPeriodEndThirdNumber: value?.servicesDiscountPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 47: {
+        setPickerDate({
+          ...pickerDate,
+          servicesActionPeriodStartFirstNumber: value?.servicesActionPeriodStartFirstNumber,
+          servicesActionPeriodStartSecondNumber: value?.servicesActionPeriodStartSecondNumber,
+          servicesActionPeriodStartThirdNumber: value?.servicesActionPeriodStartThirdNumber,
+        });
+
+        break;
+      }
+      case 48: {
+        setPickerDate({
+          ...pickerDate,
+          servicesActionPeriodEndFirstNumber: value?.servicesActionPeriodEndFirstNumber,
+          servicesActionPeriodEndSecondNumber: value?.servicesActionPeriodEndSecondNumber,
+          servicesActionPeriodEndThirdNumber: value?.servicesActionPeriodEndThirdNumber,
+        });
+
+        break;
+      }
+      case 49: {
+        setPickerDate({
+          ...pickerDate,
+          restDiscount: value?.restDiscount,
+        });
+
+        break;
+      }
+      case 50: {
+        setPickerDate({
+          ...pickerDate,
+          servicesDiscount: value?.servicesDiscount,
+        });
+
+        break;
+      }
+      case 51: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionFree: value?.fishingActionFree,
+        });
+
+        break;
+      }
+      case 52: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionNoLimit: value?.fishingActionNoLimit,
+        });
+
+        break;
+      }
+      case 53: {
+        setPickerDate({
+          ...pickerDate,
+          fishingActionLimit: value?.fishingActionLimit,
+        });
+
+        break;
+      }
+      // No default
     }
 
     // fishingActionFree: '1%',
@@ -1156,35 +1321,34 @@ export const SelectionPage = () => {
             }}
             className="flex"
           >
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={handleSelectedAll}
-                type={TypesIcon.GROUP}
-                viewBox="0 0 30.783 30.783"
-                width={px(30.783)}
-                height={px(30.783)}
-              />
-            </RoundedButton>
+            <CircleButton
+              onClick={handleSelectedAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
+              }}
+            />
+
             {selectedItems?.length ? (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.REMOVEALPHABET}
-                  viewBox="0 0 26 41"
-                  width={px(26)}
-                  height={px(41)}
-                />
-              </RoundedButton>
+              <CircleButton
+                icon={{
+                  type: TypesIcon.REMOVEALPHABET,
+                  viewBox: '0 0 26 41',
+                  width: px(26),
+                  height: px(41),
+                }}
+              />
             ) : (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {}}
-                  type={TypesIcon.ALPHABET}
-                  viewBox="0 0 8.939 40.957"
-                  width={px(8.939)}
-                  height={px(40.957)}
-                />
-              </RoundedButton>
+              <CircleButton
+                icon={{
+                  type: TypesIcon.ALPHABET,
+                  viewBox: '0 0 8.939 40.957',
+                  width: px(8.939),
+                  height: px(40.957),
+                }}
+              />
             )}
           </div>
         </div>

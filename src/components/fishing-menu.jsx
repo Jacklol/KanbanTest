@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 
 import { getEvent } from '../actions/event';
 import { sectorModal } from '../constants/Component/sector-modal';
 import { px } from '../constants/Px';
-import { galleryObjectSelector } from '../selectors/get-event';
+import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
-import { Filter } from './filter';
-import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
-import { Sector } from './sector';
+import Filter from './filter';
 
 export const FishingMenu = ({
   id,
@@ -35,22 +32,14 @@ export const FishingMenu = ({
   setSaveDescription,
   setActiveIndex,
   similarSector,
-  showSort,
   setShowSort,
-  handleComponentClick,
-  selectedItems,
-  setSelectedItems,
   showFilters,
   setShowFilters,
-  sectors,
-  setCurrentSector,
-  setCurrentSectorData,
   imgArr,
   tempImgArr,
   schemaArr,
   tempSchemaArr,
 }) => {
-  const eventObject = useSelector(galleryObjectSelector);
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getEvent({ id: 12 }));
@@ -154,8 +143,7 @@ export const FishingMenu = ({
             gap: px(10),
           }}
         >
-          <RoundedButton
-            bgShadow
+          <CircleButton
             onClick={() => {
               setShowFilters(true);
               setLocationsNameId({
@@ -163,27 +151,28 @@ export const FishingMenu = ({
                 title: objectDropdownList[0].title,
               });
             }}
-          >
-            <Icon
-              type={TypesIcon.PLUS}
-              width={px(19.785)}
-              height={px(19.785)}
-              viewBox="0 0 19.785 19.785"
-              fill="#0A84FE"
-            />
-          </RoundedButton>
+            icon={{
+              type: TypesIcon.PLUS,
+              viewBox: '0 0 19.785 19.785',
+              width: px(19.785),
+              height: px(19.785),
+              fill: '#0A84FE',
+            }}
+          />
           {sectorModal.length > 0 && (
-            <RoundedButton bgShadow>
-              <Icon
-                onClick={() => {
-                  setShowSort(true);
-                }}
-                type={TypesIcon.FILTER}
-                viewBox="0 0 25 24"
-                width={px(25)}
-                height={px(24)}
-              />
-            </RoundedButton>
+            <CircleButton
+              onClick={() => {
+                setShowSort(true);
+              }}
+              icon={{
+                type: TypesIcon.FILTER,
+                viewBox: '0 0 25 24',
+                width: px(25),
+                height: px(24),
+                fill: '#0A84FE',
+              }}
+              className="text-[#0A84FE]"
+            />
           )}
         </div>
       )}

@@ -11,6 +11,7 @@ export const CircleButton = ({
   icon,
   children,
   style,
+  img,
   ...props
 }) => (
   <button
@@ -18,18 +19,24 @@ export const CircleButton = ({
     type="button"
     aria-hidden
     style={style}
-    className={`rounded-button-container relative ${noShadow ? '' : '--shadow'} group bg-white ${
-      disabled ? 'opacity-30' : 'active:bg-[#39ca1c]'
-    } ${active ? '!bg-[#39ca1c]' : ''} ${className || ''}`}
+    className={`${className || ''} rounded-button-container relative ${
+      noShadow ? '' : '--shadow'
+    } group bg-[#ffffff] active:bg-[#39ca1c] ${disabled ? 'opacity-30' : ''} ${
+      active ? '!bg-[#39ca1c]' : ''
+    }`}
     onClick={disabled ? () => {} : onClick}
   >
     {children}
-    <Icon
-      {...icon}
-      className={`${icon?.className || ''} ${disabled ? '' : 'group-active:[&_*]:fill-white'} ${
-        active ? '[&_*]:!fill-white' : ''
-      }`}
-    />
+    {!img && (
+      <Icon
+        {...icon}
+        className={`${
+          icon?.className || ''
+        } group-active:[&_*]:fill-white group-active:[&_*]:stroke-white ${
+          active ? '[&_*]:!fill-white [&_*]:!stroke-white' : ''
+        }`}
+      />
+    )}
   </button>
 );
 

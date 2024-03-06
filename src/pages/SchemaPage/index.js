@@ -8,7 +8,7 @@ import { addAttachment, deleteAttachment, updateAttachment } from '../../actions
 import { getEvent } from '../../actions/event';
 import { Button, HeaderColorBack } from '../../components';
 import { px } from '../../constants/Px';
-import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -81,23 +81,23 @@ export const SchemaPage = () => {
 
   const handleSave = async () => {
     if (schema && schema[index]?.id && images[index].src) {
-      for (let i = 0; i < images.length; i++) {
+      for (const [i, image] of images.entries()) {
         const formDateFile = new FormData();
-        formDateFile.append('file', await urlToBlob(images[i].src));
+        formDateFile.append('file', await urlToBlob(image.src));
         formDateFile.append(
           'title',
           i === index
             ? inputsData?.title
-            : schema?.find(item => item?.src === images[i]?.src)?.title || inputsData?.title,
+            : schema?.find(item => item?.src === image?.src)?.title || inputsData?.title,
         );
         formDateFile.append('priority', i);
         formDateFile.append('eventId', id);
         formDateFile.append('type', 'SCHEMA');
-        if (schema?.find(item => item?.src === images[i]?.src)?.id)
+        if (schema?.find(item => item?.src === image?.src)?.id)
           await dispatch(
             updateAttachment({
               data: formDateFile,
-              id: schema?.find(item => item?.src === images[i]?.src)?.id,
+              id: schema?.find(item => item?.src === image?.src)?.id,
             }),
           );
         else {
@@ -132,16 +132,18 @@ export const SchemaPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack
-            onClick={() => {
-              navigate(state ? '/user-object' : `/profile/edit`);
-            }}
-          />
-        </div>
+        <BackButton
+          onClick={() => {
+            if (state) {
+              navigate('/user-object');
+            } else {
+              navigate(`/profile/edit`);
+            }
+          }}
+        />
         <div
           style={{
-            marginTop: px(79),
+            marginTop: px(29),
           }}
         >
           <div

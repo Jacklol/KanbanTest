@@ -70,7 +70,7 @@ export const BlockTheAccountPage = () => {
   };
 
   console.log('event?.blockEndsAt?.slice(5, 7)', event?.blockEndsAt?.slice(5, 7));
-  console.log('showAlert', showAlert);
+  console.log('showAlert', startDate?.day);
 
   useLayoutEffect(() => {
     setShowAlert(!showAlert);
@@ -95,14 +95,14 @@ export const BlockTheAccountPage = () => {
             selectionsDate?.month?.indexOf(startDate?.month) > 9
               ? selectionsDate?.month?.indexOf(startDate?.month) + 1
               : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-          }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day.length}`}T${
+          }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
             time?.hour
           }:00.000Z`,
           blockEndsAt: `${endDate?.year}-${
             selectionsDate?.month?.indexOf(endDate?.month) > 9
               ? selectionsDate?.month?.indexOf(endDate?.month) + 1
               : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-          }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day.length}`}T${
+          }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
             endTime?.hour
           }:00.000Z`,
           blockMessage: value,

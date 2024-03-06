@@ -11,6 +11,5 @@ export { Modal } from './modal';
 export { Picker } from './picker';
 export { PickerInput } from './picker-input';
 export { Popup } from './popup';
-export { RoundedButton } from './rounded-button';
 export { ScrollButtonsContainer } from './scroll-buttons-container';
 export { Textarea } from './textarea';
