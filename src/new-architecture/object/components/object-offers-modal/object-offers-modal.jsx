@@ -780,7 +780,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   />
                 )}
               </div>
-<<<<<<< HEAD
             </div>
             <div style={{ paddingTop: px(20) }}>
               <p
@@ -811,29 +810,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     alt="bannerPlaceholder"
                   />
                 )}
-=======
-            )}
-            {currentSector?.schemas?.length > 0 && (
-              <div style={{ paddingTop: px(20) }}>
-                <p
-                  className="container text-white"
-                  style={{
-                    marginBottom: px(9),
-                    fontSize: px(32),
-                    lineHeight: px(43),
-                  }}
-                >
-                  На схеме
-                </p>
-                <Slider
-                  images={currentSector?.schemas?.map(schema => ({
-                    type: 'image',
-                    src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
-                  }))}
-                  setShowSearch={setShowSearch}
-                  sliderInRegistrationCard
-                />
->>>>>>> develop
               </div>
             </div>
             <div style={{ paddingTop: px(20) }}>

@@ -4,11 +4,7 @@ import { useDispatch } from 'react-redux';
 import { getEvent } from '../actions/event';
 import { sectorModal } from '../constants/Component/sector-modal';
 import { px } from '../constants/Px';
-<<<<<<< HEAD
 import { CircleButton, ScrollButtonsContainer } from '../new-architecture/shared';
-=======
-import { CircleButton } from '../new-architecture/shared';
->>>>>>> develop
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import Filter from './filter';
@@ -140,17 +136,7 @@ export const FishingMenu = ({
         </div>
       </div>
       {!showFilters && (
-<<<<<<< HEAD
         <ScrollButtonsContainer>
-=======
-        <div
-          className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
-          style={{
-            bottom: px(54),
-            gap: px(10),
-          }}
-        >
->>>>>>> develop
           <CircleButton
             onClick={() => {
               setShowFilters(true);
