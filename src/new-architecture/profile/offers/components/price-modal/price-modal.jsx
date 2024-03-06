@@ -30,7 +30,7 @@ export const PriceModal = ({ show, onClose }) => {
   } = useProfile();
 
   const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId) || locations[0],
+    () => locations?.find(location => location?.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId],
   );
 
@@ -352,7 +352,7 @@ export const PriceModal = ({ show, onClose }) => {
         </div>
 
         {locations &&
-          selectedLocation.sectionGroups
+          selectedLocation?.sectionGroups
             ?.slice()
             .sort((a, b) => a.id - b.id)
             .map(item => (

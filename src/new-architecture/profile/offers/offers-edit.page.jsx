@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
+import { CircleButton, Dropdown, Icon, Modal, ScrollButtonsContainer } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { AccessModal, AddLocationModal, FishingMenu, PriceModal } from './components';
@@ -97,7 +97,7 @@ export const OffersEditPage = () => {
                 style={{
                   width: px(290),
                   marginBottom: px(10),
-                  paddingTop: px(9)
+                  paddingTop: px(9),
                 }}
               >
                 <Dropdown
@@ -388,11 +388,7 @@ export const OffersEditPage = () => {
             </div>
           </>
         )}
-        <div
-          className={`bottom_overlay-buttons ${
-            scrollActive ? 'scroll-active' : 'scroll-no-active'
-          }`}
-        >
+        <ScrollButtonsContainer>
           <CircleButton
             icon={{
               type: TypesIcon.ADDPLUS,
@@ -433,7 +429,7 @@ export const OffersEditPage = () => {
             }}
             onClick={() => setShowPriceMenuModal(true)}
           />
-        </div>
+        </ScrollButtonsContainer>
         {/* <div
           className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
