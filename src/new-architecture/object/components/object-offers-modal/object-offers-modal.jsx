@@ -252,7 +252,7 @@ export const ObjectOffersModal = ({
                 />
               </div>
             )}
-            {currentSector?.schemas?.lenght > 0 && (
+            {currentSector?.schemas?.length > 0 && (
               <div style={{ paddingTop: px(20) }}>
                 <p
                   className="container text-white"

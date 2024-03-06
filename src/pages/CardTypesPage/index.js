@@ -6,16 +6,10 @@ import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import {
-  Button,
-  FooterSlider,
-  HeaderColorBack,
-  SearchCardModal,
-  TruncatedText,
-} from '../../components';
+import { Button, FooterSlider, SearchCardModal, TruncatedText } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
-import { CardInformation, CircleButton } from '../../new-architecture/shared';
+import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
 import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector, cardsSliderSelector } from '../../selectors/card';
@@ -77,7 +71,7 @@ export const CardsTypesPage = () => {
   }, [activeId]);
   return (
     <div className="global-container">
-      <HeaderColorBack onClick={() => navigate('/user-object')} />
+      <BackButton onClick={() => navigate('/user-object')} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p

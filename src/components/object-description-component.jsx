@@ -16,18 +16,16 @@ import {
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import { DynamicImageSlider } from '../new-architecture/shared';
+import { BackButton, CircleButton, DynamicImageSlider } from '../new-architecture/shared';
 import { urlToBlob } from '../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../selectors/auth';
 import { galleryObjectSelector, imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { ContactsObjectDescriptionPage } from './contacts-object-description-page';
 import { DatePicker } from './date-picker';
-import { HeaderColorBack } from './header-colorback';
 import { Icon } from './Icon';
 import { MapsObjectDescription } from './maps-object-description';
 import { ObjectNameObjectDescriptionPage } from './object-name-object-description-page';
-import { RoundedButton } from './rounded-button';
 import RulesObjectDescriptionPage from './rules-object-description-page';
 
 const removeAttachments = async (eventId, type) => {
@@ -309,20 +307,18 @@ export const ObjectDescriptionComponent = ({
         buttonTitle="Применить"
         isLine
       />
-      <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
-          onClick={async () => {
-            await updatedNameAndDescription();
-            await updatedData();
-            navigate(`/user-object`);
-          }}
-        />
-      </div>
+      <BackButton
+        onClick={async () => {
+          await updatedNameAndDescription();
+          await updatedData();
+          navigate(`/user-object`);
+        }}
+      />
 
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(80),
+          paddingTop: px(20),
         }}
       >
         <ObjectNameObjectDescriptionPage
@@ -526,14 +522,17 @@ export const ObjectDescriptionComponent = ({
           className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
              ${isVisible ? 'opacity-100' : 'opacity-0'} `}
         >
-          <RoundedButton onClick={handleClear} bgShadow>
-            <Icon
-              type={TypesIcon.ROUNDEDRETURN}
-              viewBox="0 0 28.451 26.164"
-              width={px(28.451)}
-              height={px(26.164)}
-            />
-          </RoundedButton>
+          <CircleButton
+            onClick={handleClear}
+            icon={{
+              type: TypesIcon.ROUNDEDRETURN,
+              viewBox: '0 0 28.451 26.164',
+              width: px(28.451),
+              height: px(26.164),
+              className: 'text-[#0a84fe]',
+              fill: '#0a84fe',
+            }}
+          />
         </div>
       </div>
     </div>

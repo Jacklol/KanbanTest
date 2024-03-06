@@ -8,20 +8,14 @@ import { SwiperSlide } from 'swiper/react';
 import { getCardHolderCards } from '../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../api/card-holder/delete-card-holder';
 import { getProfile } from '../../api/profile';
-import {
-  Button,
-  ClubCardViewModal,
-  FooterSlider,
-  HeaderColorBack,
-  SearchCardModal,
-} from '../../components';
+import { Button, ClubCardViewModal, FooterSlider, SearchCardModal } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { TruncatedText } from '../../components/trancated-text';
 import { formattedExpirationDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
 import { SortModal } from '../../new-architecture/object/components/object-offers-modal/components';
-import { CardInformation, CircleButton } from '../../new-architecture/shared';
+import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
 import { ScrollButtonsContainer } from '../../new-architecture/shared/scroll-buttons-container/scroll-buttons-container';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -113,7 +107,7 @@ export const CardsTypesProfilePage = () => {
   console.log('sortedCards:>', sortedCards);
   return (
     <div className="global-container">
-      <HeaderColorBack onClick={() => navigate('/user-profile')} />
+      <BackButton onClick={() => navigate('/user-profile')} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p

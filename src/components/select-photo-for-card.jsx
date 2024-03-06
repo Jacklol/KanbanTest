@@ -4,7 +4,6 @@ import { px } from '../constants/Px';
 import { CircleButton, Icon, ImageLoaderModal } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Checkbox } from './checkbox';
-import { RoundedButton } from './rounded-button';
 
 export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, onChange }) => {
   const [showCardLoaderModal, setShowCardLoaderModal] = useState(false);
