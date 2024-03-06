@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
-import { Checkbox } from '../../../../../components';
+import { Checkbox, CustomAlert } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, CircleButton, Dropdown, Icon, Picker } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -20,6 +20,7 @@ export const Access = () => {
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
   const [id, setId] = useState();
+  const [alert, setAlert] = useState(false);
   const {
     data: { locations, selectedLocationId, selectedSector },
     setData: setProfile,
@@ -40,8 +41,6 @@ export const Access = () => {
     await dispatch(changeAllowGroup(data, sectionId));
     updateProfile();
   };
-
-  console.log(id);
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -345,7 +344,7 @@ export const Access = () => {
             paddingRight: px(12),
           }}
         >
-          <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4)}}>
+          <div className="flex justify-center" style={{ opacity: 0.5, marginBottom: px(4.4) }}>
             <Icon
               type={TypesIcon.ACCESS}
               viewBox="0 0 24.703 26.238"
@@ -419,7 +418,15 @@ export const Access = () => {
             className="flex"
           >
             <CircleButton
-              onClick={() => setShowGroupPicker(true)}
+              onClick={() => {
+                if (
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.place.free
+                ) {
+                  setAlert(true);
+                } else setShowGroupPicker(true);
+              }}
               icon={{
                 type: TypesIcon.MOVETOANOTHERGROUP,
                 viewBox: '0 0 26.215 30.616',
@@ -461,31 +468,39 @@ export const Access = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [],
-              },
-              disconnect: {
-                sectionIds: [selectedSector],
-              },
-            },
-            id: locations
+          if (
+            locations
               ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
-          });
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [selectedSector],
+              ?.sections?.find(item => item.accessGroup.id === id)?.place.free
+          )
+            setAlert(true);
+          else {
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [],
+                },
+                disconnect: {
+                  sectionIds: [selectedSector],
+                },
               },
-              disconnect: {
-                sectionIds: [],
+              id: locations
+                ?.find(item => item.id === selectedLocationId)
+                ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+            });
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [selectedSector],
+                },
+                disconnect: {
+                  sectionIds: [],
+                },
               },
-            },
-            id,
-          });
-          setProfile({ selectedSector: undefined });
+              id,
+            });
+            setProfile({ selectedSector: undefined });
+          }
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
@@ -510,6 +525,14 @@ export const Access = () => {
         button
         isLine
       />
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };

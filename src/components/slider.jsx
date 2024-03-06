@@ -23,6 +23,7 @@ export const Slider = ({
   images,
   setShowSearch,
   sliderInRegistrationCard,
+  sliderInObjectCard,
   index,
   map,
   setIndex,
@@ -529,8 +530,12 @@ export const Slider = ({
       <>
         <div className="swiper-button-prev" />
         <div className="swiper-button-next" />
-        {(index !== null && index !== undefined && !sliderInRegistrationCard && index === 0) ||
-        (!sliderInRegistrationCard && activeIndex === 0 && setShowSearch) ? (
+        {(index !== null &&
+          index !== undefined &&
+          !sliderInRegistrationCard &&
+          !sliderInObjectCard &&
+          index === 0) ||
+        (!sliderInRegistrationCard && !sliderInObjectCard && activeIndex === 0 && setShowSearch) ? (
           <HeroSearch setShowSearch={setShowSearch} />
         ) : null}
       </>

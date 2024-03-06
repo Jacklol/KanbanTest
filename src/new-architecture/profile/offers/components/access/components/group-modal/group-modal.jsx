@@ -1,10 +1,11 @@
+/* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
-import { SectorModal } from '../../../../../../../components';
+import { CustomAlert, SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { CircleButton, Modal } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
@@ -20,7 +21,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedAll, setSelectedAll] = useState(false);
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
-
+  const [alert, setAlert] = useState(false);
   const {
     data: { locations, selectedLocationId },
     updateFunction: updateProfile,
@@ -34,6 +35,8 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       ]);
     else setSelectedItems([...selectedItems, item]);
   };
+
+  console.log(locations);
 
   const handleSelectedAll = () => {
     if (selectedAll) {
@@ -72,15 +75,28 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
-            price
-              ? await dispatch(
-                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+            if (price) {
+              await dispatch(
+                createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+              );
+            } else {
+              if (
+                selectedItems.length > 1 &&
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place.free)?.id,
                 )
-              : await dispatch(
+              ) {
+                setAlert(true);
+              } else {
+                await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
                 );
-            await updateProfile();
-            onClose();
+                await updateProfile();
+                onClose();
+              }
+            }
           }}
         />
 
@@ -128,6 +144,14 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           </div>
         </div>
       </div>
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </Modal>
   );
 };
