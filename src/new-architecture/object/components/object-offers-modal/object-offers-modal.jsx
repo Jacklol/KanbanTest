@@ -1,10 +1,34 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
+import bannerPlaceholder from '../../../../assets/images/banner-placeholder.png';
 import offersBackground from '../../../../assets/images/offers-bg.png';
 import { Icon } from '../../../../components/Icon';
 import { Slider } from '../../../../components/slider';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { sortOptions } from '../../../constants/sort-options';
+import {
+  AlcoveIcon,
+  AwningIcon,
+  BathIcon,
+  CageIcon,
+  CanopyIcon,
+  CottageIcon,
+  DinghyIcon,
+  FishingRodIcon,
+  FishMatIcon,
+  FloatIcon,
+  FreeZoneIcon,
+  GrillIcon,
+  HotelIcon,
+  HouseIcon,
+  IceIcon,
+  InstructorIcon,
+  LandingNetIcon,
+  LureIcon,
+  ShoreIcon,
+  SpinningIcon,
+} from '../../../profile/offers/components/fishing-menu/components/sector/icons';
+import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
 import { Dropdown, Modal } from '../../../shared';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
@@ -12,11 +36,20 @@ import {
   FieldGroupView,
   ObjectOffersIcons,
   ObjectOffersSectors,
-  ObjectOffersTarifCards,
+  ObjectOffersTariffСards,
   SortModal,
 } from './components';
 
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
+  useEffect(() => {
+    if (show) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+    return () => document.documentElement.classList.remove('lock');
+  }, [show]);
+
   const [eyeOpen, setEyeOpen] = useState(true);
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
@@ -32,35 +65,271 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-
+  console.log(eventType);
   const { sections: sectors } = selectedLocation || '';
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
     [sortOption, selectedLocation],
   );
-  const currentIcon = useMemo(() => {
-    switch (true) {
-      case currentSector?.place?.free === 'true': {
-        return { value: 'free', label: 'FREE ZONE' };
-      }
-      case currentSector?.objects?.includes('house'): {
-        return { value: 'house', label: 'Домик' };
-      }
-      case currentSector?.objects?.includes('tent'): {
-        return { value: 'tent', label: 'Навес, шатер, зонт,...' };
-      }
-      case currentSector?.objects?.includes('alcove'): {
-        return { value: 'alcove', label: 'Беседка' };
-      }
-      case currentSector?.objects?.includes('bath'): {
-        return { value: 'bath', label: 'Баня' };
-      }
-      default: {
-        return { value: 'shore', label: 'Сектор' };
-      }
-    }
-  }, [currentSector]);
+  const icons = useMemo(
+    () => [
+      eventType === 'FISHING' && {
+        element: (
+          <ShoreIcon
+            style={{
+              width: px(31),
+              height: px(29),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <CottageIcon
+            style={{
+              width: px(40),
+              height: px(27),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: currentSector?.objects?.includes('cottage'),
+      },
+      {
+        element: (
+          <BathIcon
+            style={{
+              width: px(36),
+              height: px(33),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active: currentSector?.objects?.includes('bath'),
+      },
+      {
+        element: (
+          <AwningIcon
+            style={{
+              width: px(33),
+              height: px(28),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          currentSector?.objects?.includes('safari') ||
+          currentSector?.objects?.includes('safariTent'),
+      },
+      {
+        element: (
+          <HouseIcon
+            style={{
+              width: px(27),
+              height: px(31),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          currentSector?.objects?.includes('house') ||
+          currentSector?.objects?.includes('littleHouse'),
+      },
+      {
+        element: (
+          <AlcoveIcon
+            style={{
+              width: px(35),
+              height: px(27),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+        active:
+          currentSector?.objects?.includes('alcove') ||
+          currentSector?.objects?.includes('alcovObject'),
+      },
+      {
+        element: (
+          <CanopyIcon
+            style={{
+              width: px(35),
+              height: px(27),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <HotelIcon
+            style={{
+              width: px(32),
+              height: px(32),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <LureIcon
+            style={{
+              height: px(24),
+              width: px(27),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
 
+      {
+        element: (
+          <BoatIcon
+            style={{
+              width: px(57),
+              height: px(25),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <CageIcon
+            style={{
+              width: px(57),
+              height: px(36),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <DinghyIcon
+            style={{
+              width: px(50),
+              height: px(62),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <FishMatIcon
+            style={{
+              width: px(41),
+              height: px(27),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <FishingRodIcon
+            style={{
+              width: px(33),
+              height: px(41),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <FloatIcon
+            style={{
+              width: px(39),
+              height: px(37),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <FreeZoneIcon
+            style={{
+              width: px(39),
+              height: px(37),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <GrillIcon
+            style={{
+              width: px(31),
+              height: px(32),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <IceIcon
+            style={{
+              width: px(35),
+              height: px(32),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <InstructorIcon
+            style={{
+              width: px(54),
+              height: px(37),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <LandingNetIcon
+            style={{
+              width: px(47),
+              height: px(47),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <LureIcon
+            style={{
+              width: px(27),
+              height: px(24),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+      {
+        element: (
+          <SpinningIcon
+            style={{
+              width: px(30),
+              height: px(31),
+              color: '#FFFFFF',
+            }}
+          />
+        ),
+      },
+    ],
+    [currentSector],
+  );
   const objectData = useMemo(
     () => ({
       name: object?.name,
@@ -76,7 +345,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }),
     [object],
   );
-  const tarifCards = useMemo(
+  const tariffCards = useMemo(
     () =>
       (currentSector?.priceGroup?.prices || [])
         .filter(price => price?.type !== 'HOUR')
@@ -101,113 +370,155 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             backgroundColor: '#000000',
           }}
         >
-          <div className="relative">
-            <img
-              src={offersBackground}
-              alt="offers-background"
-              className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
-              style={{
-                maxHeight: eyeOpen ? px(422) : px(65),
-                maxWidth: px(768),
-              }}
-            />
-            <div
-              className="z-2 relative w-full"
-              style={{ paddingTop: px(11), paddingBottom: px(15) }}
-            >
-              <div
-                className="flex-end relative flex w-full justify-end"
+          {eyeOpen && (
+            <div className="relative">
+              <img
+                src={offersBackground}
+                alt="offers-background"
+                className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
                 style={{
-                  paddingRight: px(15),
-                  paddingLeft: px(15),
-                  paddingBottom: px(7.13),
-                  height: px(39),
+                  maxHeight: eyeOpen ? px(422) : px(65),
+                  maxWidth: px(768),
                 }}
+              />
+              <div
+                className="z-2 relative w-full"
+                style={{ paddingTop: px(10), paddingBottom: px(15) }}
               >
-                {eyeOpen && (
-                  <div
-                    aria-hidden
-                    onClick={() => setEyeOpen(false)}
-                    className="text-[#0A84FE]"
-                    style={{ paddingTop: px(15), marginRight: px(39.53) }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYEOPEN}
-                      width={px(26.47)}
-                      height={px(16.87)}
-                      viewBox="0 0 26.47 16.87"
-                    />
-                  </div>
-                )}
-                {!eyeOpen && (
-                  <div
-                    aria-hidden
-                    onClick={() => setEyeOpen(true)}
-                    className="text-[#0A84FE]"
-                    style={{ paddingTop: px(15), marginRight: px(39.53) }}
-                  >
-                    <Icon
-                      type={TypesIcon.EYECLOSE}
-                      width={px(26.47)}
-                      height={px(16.87)}
-                      viewBox="0 0 26.47 16.87"
-                    />
-                  </div>
-                )}
-                <div style={{ marginRight: px(42.5) }}>
-                  <Icon
-                    fill="#707070"
-                    type={TypesIcon.SEVEN}
-                    width={px(24.5)}
-                    height={px(29)}
-                    viewBox="0 0 24.5 29"
-                  />
-                </div>
                 <div
-                  aria-hidden
-                  className="text-[#707070]"
-                  style={{ marginTop: px(6) }}
-                  onClick={() => {
-                    setShowSortModal(true);
+                  className="flex-end relative flex w-full justify-end"
+                  style={{
+                    paddingRight: px(15),
+                    paddingLeft: px(15),
+                    paddingBottom: px(7.13),
+                    height: px(39),
                   }}
                 >
-                  <Icon
-                    type={TypesIcon.FILTER}
-                    width={px(25)}
-                    height={px(23.61)}
-                    viewBox="0 0 25 23.61"
-                  />
-                </div>
-              </div>
-              {eyeOpen && (
-                <>
-                  <div style={{ paddingBottom: px(10), paddingRight: px(15), paddingLeft: px(15) }}>
-                    <Dropdown
-                      key={selectedLocation?.id}
-                      items={locationsSelector?.map(({ name: label, id: value }) => ({
-                        label,
-                        value,
-                      }))}
-                      value={selectedLocation?.id}
-                      onChange={id =>
-                        setObject({ selectedLocation: locations?.find(i => i?.id === id) })
-                      }
-                      light
+                  {eyeOpen && (
+                    <div
+                      aria-hidden
+                      onClick={() => setEyeOpen(false)}
+                      className="text-[#0A84FE]"
+                      style={{ paddingTop: px(12.2), marginRight: px(39.53) }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYEOPEN}
+                        width={px(26.47)}
+                        height={px(16.87)}
+                        viewBox="0 0 26.47 16.87"
+                      />
+                    </div>
+                  )}
+                  {!eyeOpen && (
+                    <div
+                      aria-hidden
+                      onClick={() => setEyeOpen(true)}
+                      className="text-[#0A84FE]"
+                      style={{ paddingTop: px(15), marginRight: px(39.53) }}
+                    >
+                      <Icon
+                        type={TypesIcon.EYECLOSE}
+                        width={px(26.47)}
+                        height={px(16.87)}
+                        viewBox="0 0 26.47 16.87"
+                      />
+                    </div>
+                  )}
+                  <div style={{ marginRight: px(42.5) }}>
+                    <Icon
+                      fill="#707070"
+                      type={TypesIcon.SEVEN}
+                      width={px(24.5)}
+                      height={px(29)}
+                      viewBox="0 0 24.5 29"
                     />
                   </div>
-                  <ObjectOffersSectors
-                    sectors={sortedSectors}
-                    setCurrentSector={setCurrentSector}
+                  <div
+                    aria-hidden
+                    className="text-[#707070]"
+                    style={{ marginTop: px(6) }}
+                    onClick={() => {
+                      setShowSortModal(true);
+                    }}
+                  >
+                    <Icon
+                      type={TypesIcon.FILTER}
+                      width={px(25)}
+                      height={px(23.61)}
+                      viewBox="0 0 25 23.61"
+                    />
+                  </div>
+                </div>
+                <div style={{ paddingBottom: px(10), paddingRight: px(15), paddingLeft: px(15) }}>
+                  <Dropdown
+                    key={selectedLocation?.id}
+                    items={locationsSelector?.map(({ name: label, id: value }) => ({
+                      label,
+                      value,
+                    }))}
+                    value={selectedLocation?.id}
+                    onChange={id =>
+                      setObject({ selectedLocation: locations?.find(i => i?.id === id) })
+                    }
+                    light
                   />
-                  <ObjectOffersIcons icon={currentIcon?.value} />
-                  <ObjectOffersTarifCards tarifCards={tarifCards} />
-                </>
+                </div>
+                <ObjectOffersSectors sectors={sortedSectors} setCurrentSector={setCurrentSector} />
+                <ObjectOffersIcons icons={icons} />
+                <ObjectOffersTariffСards tariffCards={tariffCards} />
+              </div>
+            </div>
+          )}
+          <div className="relative">
+            {!eyeOpen && (
+              <img
+                src={offersBackground}
+                alt="offers-background"
+                className="z-1 absolute left-0 top-0 w-full max-w-[768px]"
+                style={{
+                  maxHeight: px(422),
+                  maxWidth: px(768),
+                }}
+              />
+            )}
+            <div
+              className="z-2 relative flex w-full items-center justify-center"
+              style={{ paddingTop: px(5), paddingBottom: px(10) }}
+            >
+              {!eyeOpen && (
+                <div
+                  aria-hidden
+                  onClick={() => setEyeOpen(true)}
+                  className="flex items-center justify-center text-[#0A84FE]"
+                  style={{ height: px(50), width: px(50) }}
+                >
+                  <Icon
+                    type={TypesIcon.EYECLOSE}
+                    width={px(26.47)}
+                    height={px(17)}
+                    viewBox="0 0 26.47 16.87"
+                  />
+                </div>
+              )}
+              {eyeOpen && (
+                <div
+                  aria-hidden
+                  onClick={() => setEyeOpen(false)}
+                  className="flex items-center justify-center text-[#0A84FE]"
+                  style={{ height: px(50), width: px(50) }}
+                >
+                  <Icon
+                    type={TypesIcon.EYEOPEN}
+                    width={px(26.47)}
+                    height={px(16.87)}
+                    viewBox="0 0 26.47 16.87"
+                  />
+                </div>
               )}
             </div>
             <div
-              className="relative flex w-full flex-col items-center justify-center"
+              className="z-2 relative flex w-full flex-col items-center justify-center"
               style={{
-                paddingTop: px(5),
                 paddingRight: px(15),
                 paddingLeft: px(15),
               }}
@@ -216,80 +527,103 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 className="flex w-full flex-col items-center justify-center"
                 style={{ gap: px(5) }}
               >
-                <h4
-                  className="... w-full truncate text-center font-[600] text-white"
-                  style={{ height: px() }}
-                >
-                  {objectData?.name}
-                </h4>
-                <p
-                  className="w-full break-words text-center font-[300] text-white"
-                  style={{
-                    marginBottom: px(5),
-                    fontSize: px(10),
-                    lineHeight: px(13),
-                  }}
-                >
-                  {objectData?.address}
-                </p>
-                <h4 className="... w-full items-center justify-center truncate text-center uppercase text-white">
-                  {selectedLocation?.name || ''}
-                </h4>
+                {objectData?.name && (
+                  <h4
+                    className="... w-full truncate text-center font-[300] text-white"
+                    style={{ minHeight: px(26), fontSize: px(20), lineHeight: px(26) }}
+                  >
+                    {objectData?.name}
+                  </h4>
+                )}
+                {objectData?.address && (
+                  <p
+                    className="w-full break-words text-center font-[300] text-white"
+                    style={{
+                      marginBottom: px(5),
+                      fontSize: px(10),
+                      lineHeight: px(13),
+                    }}
+                  >
+                    {objectData?.address}
+                  </p>
+                )}
+                {selectedLocation?.name && (
+                  <h4
+                    className="... w-full items-center justify-center truncate text-center font-[300] uppercase text-white"
+                    style={{ fontSize: px(15), lineHeight: px(20) }}
+                  >
+                    {selectedLocation?.name}
+                  </h4>
+                )}
                 <p
                   className="truncate text-center font-[400] text-[#39ca1c]"
                   style={{ fontSize: px(15), lineHeight: px(20), width: px(240) }}
                 >
                   Сектор&nbsp;{currentSector?.number}
-                  {currentIcon?.label && `, ${currentIcon?.label}`}
+                  {/* {currentIcon?.label && `, ${currentIcon?.label}`} */}
                 </p>
               </div>
             </div>
-          </div>
-          <div className="relative">
-            {currentSector?.images?.length > 0 && (
-              <div style={{ paddingTop: px(20) }}>
-                <p
-                  className="container text-white"
-                  style={{
-                    marginBottom: px(9),
-                    fontSize: px(32),
-                    lineHeight: px(43),
-                  }}
-                >
-                  Фото. Видео
-                </p>
-                <Slider
-                  images={currentSector?.images?.map(image => ({
-                    type: 'image',
-                    src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
-                  }))}
-                  setShowSearch={setShowSearch}
-                  sliderInRegistrationCard
-                />
+            <div className="z-2 relative" style={{ paddingTop: px(20) }}>
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(9),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                }}
+              >
+                Фото. Видео
+              </p>
+              <div style={{ height: px(290), width: '100%' }}>
+                {currentSector?.images?.length > 0 ? (
+                  <Slider
+                    images={currentSector?.images?.map(image => ({
+                      type: 'image',
+                      src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                    }))}
+                    setShowSearch={setShowSearch}
+                    sliderInRegistrationCard
+                  />
+                ) : (
+                  <img
+                    className="h-full w-full object-cover"
+                    src={`${bannerPlaceholder}`}
+                    alt="bannerPlaceholder"
+                  />
+                )}
               </div>
-            )}
-            {currentSector?.schemas?.lenght > 0 && (
-              <div style={{ paddingTop: px(20) }}>
-                <p
-                  className="container text-white"
-                  style={{
-                    marginBottom: px(9),
-                    fontSize: px(32),
-                    lineHeight: px(43),
-                  }}
-                >
-                  На схеме
-                </p>
-                <Slider
-                  images={currentSector?.schemas?.map(schema => ({
-                    type: 'image',
-                    src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
-                  }))}
-                  setShowSearch={setShowSearch}
-                  sliderInRegistrationCard
-                />
+            </div>
+            <div style={{ paddingTop: px(20) }}>
+              <p
+                className="container text-white"
+                style={{
+                  marginBottom: px(9),
+                  fontSize: px(32),
+                  lineHeight: px(43),
+                }}
+              >
+                На схеме
+              </p>
+              <div style={{ height: px(290), width: '100%' }}>
+                {currentSector?.schemas?.length > 0 ? (
+                  <Slider
+                    images={currentSector?.schemas?.map(schema => ({
+                      type: 'image',
+                      src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
+                    }))}
+                    setShowSearch={setShowSearch}
+                    sliderInRegistrationCard
+                  />
+                ) : (
+                  <img
+                    className="h-full w-full object-cover"
+                    src={`${bannerPlaceholder}`}
+                    alt="bannerPlaceholder"
+                  />
+                )}
               </div>
-            )}
+            </div>
             <div style={{ paddingTop: px(20) }}>
               <p
                 className="container text-white"
@@ -302,10 +636,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 Характеристики
               </p>
               <div className="container flex flex-col" style={{ gap: px(40) }}>
-                <FieldGroupView
-                  title="Сектор"
-                  items={[{ label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true }]}
-                />
+                {currentSector?.number && (
+                  <FieldGroupView
+                    title="Сектор"
+                    items={[
+                      { label: 'Номер', pickerValue: currentSector?.number, noCheckbox: true },
+                    ]}
+                  />
+                )}
                 {currentSector?.place && Object?.values(currentSector?.place).includes('true') && (
                   <FieldGroupView
                     title="Место"
@@ -696,34 +1034,32 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ]}
                   />
                 )}
-                {currentSector?.accessGroup?.refund75 &&
-                  currentSector?.accessGroup?.refund50 &&
-                  currentSector?.accessGroup?.refund0 && (
-                    <FieldGroupView
-                      title="Возврат денег"
-                      options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
-                      items={[
-                        { label: '100 % возврат за (часов)', value: '121+', checkBox: false },
-                        // eslint-disable-next-line sonarjs/no-duplicate-string
-                        currentSector?.accessGroup?.refund75 && {
-                          label: `${currentSector?.accessGroup?.refund75} возврат в период (часов)`,
-                          value: '72-120',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund50 && {
-                          label: `50 % возврат за (часов)`,
-                          value: `${currentSector?.accessGroup?.refund50}-71` || '25-71',
-                          checkBox: false,
-                        },
-                        currentSector?.accessGroup?.refund0 && {
-                          label: '0 % возврат за менее (часов)',
-                          value: `${currentSector?.accessGroup?.refund0}-24` || '0-24',
-                          checkBox: false,
-                        },
-                        { label: '100 % при отказе в заезде', checkBox: 'green' },
-                      ]}
-                    />
-                  )}
+                {currentSector?.accessGroup?.refund50 && currentSector?.accessGroup?.refund0 && (
+                  <FieldGroupView
+                    title="Возврат денег"
+                    options={{ fontLabel: 15, subtitle: 'При бронировании.', noHide: true }}
+                    items={[
+                      { label: '100 % возврат за (часов)', value: '120', checkBox: false },
+                      // eslint-disable-next-line sonarjs/no-duplicate-string
+                      {
+                        label: `75% возврат в период (часов)`,
+                        value: '72',
+                        checkBox: false,
+                      },
+                      currentSector?.accessGroup?.refund50 && {
+                        label: `50 % возврат за (часов)`,
+                        value: `${currentSector?.accessGroup?.refund50}` || '48',
+                        checkBox: false,
+                      },
+                      currentSector?.accessGroup?.refund0 && {
+                        label: '0 % возврат за менее (часов)',
+                        value: `${currentSector?.accessGroup?.refund0}` || '24',
+                        checkBox: false,
+                      },
+                      { label: '100 % при отказе в заезде', checkBox: 'green' },
+                    ]}
+                  />
+                )}
                 {currentSector?.accessGroup?.discounts.length > 0 && (
                   <FieldGroupView
                     title="Скидки при бронировании"

@@ -22,7 +22,7 @@ export const ObjectOffersSectors = ({ sectors, setCurrentSector }) => {
   };
 
   return (
-    <div className="w-full" style={{ height: px(50) }}>
+    <div className="w-full" style={{ height: px(46) }}>
       <Swiper
         onSlideChange={handleSlideChange}
         onSwiper={setSwiper}

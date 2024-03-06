@@ -1,12 +1,7 @@
 import React from 'react';
 
 export const HotelIcon = props => (
-  <svg
-    viewBox="0 0 32 32"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+  <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g opacity="0.5">
       <rect
         x="0.113281"

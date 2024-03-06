@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 import React, { useLayoutEffect, useRef, useState } from 'react';
 
-import { Checkbox, TarifCard } from '../../../../../../../components';
+import { Checkbox, TariffСard } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
 import { DiscountInfo } from '../discount-info';
 import { PriceInfo } from '../price-info';
@@ -63,7 +63,7 @@ export const PriceRate = ({
             paddingRight: px(69),
           }}
         >
-          <TarifCard
+          <TariffСard
             price={priceValue || '0'}
             isSunActive
             time={priceInfo.periodStart || '00:00'}

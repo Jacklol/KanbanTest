@@ -1,1 +1,1 @@
-export { ObjectOffersTarifCards } from './object-offers-tarif-cards';
+export { ObjectOffersTariffСards } from './object-offers-tarif-cards';

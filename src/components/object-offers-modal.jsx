@@ -11,7 +11,7 @@ import { Icon } from './Icon';
 import { ObjectOffersCharacteristics } from './object-offers-characteristics';
 import { ObjectOffersIcons } from './object-offers-icons';
 import { ObjectOffersSectors } from './object-offers-sectors';
-import { ObjectOffersTarifCards } from './object-offers-tarif-cards';
+import { ObjectOffersTariffСards } from './object-offers-tarif-cards';
 import { Slider } from './slider';
 
 export const ObjectOffersModal = ({
@@ -92,7 +92,7 @@ export const ObjectOffersModal = ({
           <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
             <ObjectOffersIcons icons={icons} />
           </div>
-          <ObjectOffersTarifCards activeTarifIndex={activeTarifIndex} />
+          <ObjectOffersTariffСards activeTarifIndex={activeTarifIndex} />
         </div>
       </div>
       <div>
