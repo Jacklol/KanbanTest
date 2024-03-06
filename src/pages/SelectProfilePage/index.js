@@ -6,7 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
 import { cancelDelete, getEvents } from '../../actions/event';
-import { getProfile } from '../../actions/profile';
+import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
@@ -53,8 +53,6 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
-  console.log(profile);
-
   const PROFILE = events
     ? [
         { id: 100_000_000, name: profile?.name, iconName: '' },
@@ -68,7 +66,12 @@ export const SelectProfile = () => {
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
-        ?.concat(profile?.administered.map(admin => ({ ...admin.profile, type: undefined })))
+        ?.concat(
+          profile?.administered?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
+        )
+        ?.concat(
+          profile?.EventAdmin?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
+        )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
     : [];
@@ -86,16 +89,18 @@ export const SelectProfile = () => {
     dispatch(cancelDelete({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
     navigate(
-      active === 100_000_000
+      active === 100_000_000 || cabinetType === 'administeredProfile'
         ? '/profile'
-        : cabinetType === 'object'
+        : cabinetType === 'object' || cabinetType === 'administeredObject'
           ? `/user-object`
           : `/user-competition`,
     );
   };
 
   useEffect(() => {
-    if (!profile?.id) {
+    if (profile?.id) {
+      dispatch(getProfileById({ id: activeId }));
+    } else {
       dispatch(getProfile());
     }
   }, [profile?.id]);
@@ -106,8 +111,6 @@ export const SelectProfile = () => {
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
-
-  console.log(competitions);
 
   return (
     <div className="global-container ">

@@ -11,7 +11,8 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { profileSelector } from '../../selectors/profile';
+import { authActiveType } from '../../selectors/auth';
+import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { ImageLoaderModal } from '../shared';
 import { urlToBlob } from '../utils/blob';
 
@@ -55,6 +56,7 @@ const OPTIONS = [
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
     bottom: px(22.3),
+    personal: true,
   },
   {
     id: 5,
@@ -165,6 +167,7 @@ const OPTIONS = [
     viewBox: '0 0 21 28',
     link: 'block-account',
     bottom: px(23),
+    personal: true,
   },
   {
     id: 16,
@@ -185,6 +188,7 @@ const OPTIONS = [
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
     bottom: px(25),
+    personal: true,
   },
 ];
 
@@ -206,8 +210,11 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
   const prevScrollTop = useRef(0);
+  const activeType = useSelector(authActiveType);
 
-  const profile = useSelector(profileSelector);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
@@ -356,7 +363,9 @@ export const ProfilePage = () => {
             paddingBottom: px(10),
           }}
         >
-          {OPTIONS?.map(item => (
+          {OPTIONS?.filter(item =>
+            activeType === 'administeredProfile' ? !item.personal : item,
+          )?.map(item => (
             <div
               aria-hidden
               className={`flex cursor-pointer flex-row items-center  ${

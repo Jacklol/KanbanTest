@@ -1,14 +1,16 @@
 /* eslint-disable no-shadow */
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
+import { getProfileById } from '../../../../../actions/profile';
 import { getEvent } from '../../../../../api/event';
-import { getProfile, getProfileById } from '../../../../../api/profile';
+import { deleteImage } from '../../../../../api/image';
+import { getProfile } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import {
   Checkboxes,
@@ -18,6 +20,7 @@ import {
 } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { DynamicImageSlider, Icon, ImageLoaderModal, InputWithMask } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -25,12 +28,12 @@ import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
-import { deleteImage } from '../../../../../api/image';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const activeType = useSelector(authActiveType);
 
   const { updateFunction: updateProfileFunction } = useProfile();
 
@@ -70,8 +73,10 @@ export const ProfileForm = ({ profile }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateProfile(dispatch, fields);
+              await updateProfile(dispatch, fields, profile?.id);
               await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
               setIsLoading(false);
               navigate(`/profile`);
             }
@@ -728,7 +733,7 @@ export const ProfileForm = ({ profile }) => {
               className="flex-column flex  justify-center "
               style={{
                 gap: px(53),
-                height:px(200)
+                height: px(200),
               }}
             >
               <Checkboxes

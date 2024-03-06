@@ -9,7 +9,8 @@ import { AdminManager, CustomAlert, Main, RoundedButton, TruncatedText } from '.
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { eventObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -21,9 +22,12 @@ export const AccountControl = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [deleteReq, setDeleteReq] = useState(false);
-  const admins = useSelector(adminsSelector);
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
+  const event = useSelector(eventObjectSelector);
+  const adm = useSelector(adminsSelector);
+  const admins = activeType === 'object' ? event?.EventAdmin : adm;
 
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
@@ -78,9 +82,15 @@ export const AccountControl = () => {
         <img
           className="rounded-[50%]"
           src={
-            profile?.avatar?.url
-              ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
-              : avatarPlaceholder
+            activeType === 'object'
+              ? event?.EventAttachment?.find(item => item.type === 'LOGO')
+                ? `${process.env.REACT_APP_STATIC_URL}${
+                    event?.EventAttachment?.find(item => item.type === 'LOGO').imageUrl
+                  }`
+                : avatarPlaceholder
+              : profile?.avatar?.url
+                ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
+                : avatarPlaceholder
           }
           alt="user"
           style={{
@@ -97,7 +107,7 @@ export const AccountControl = () => {
               width: px(185),
             }}
           >
-            {profile?.name}
+            {activeType === 'object' ? event?.name : profile?.name}
           </p>
           <p
             className="font-normal"
