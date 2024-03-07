@@ -1,33 +1,23 @@
-import { MapButton } from '@components/map-btn';
-import SettingsButton from '@components/settings-button';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import FavouritesCards from '../../components/favourites-cards';
+import mapBtnImg from '../../assets/images/map-btn-img.png';
+import { FavouritesCards } from '../../components/favourites-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-import { ScrollButtonsContainer } from '../../new-architecture/shared';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const FavouritesPage = () => {
   const navigate = useNavigate();
-  const { showSearch, setShowSearch } = useContext(StateContext);
   const [scrollActive, setScrollActive] = useState(false);
   const prevScrollTop = useRef(0);
   const cards = useSelector(favouritesSelector);
   const auth = useSelector(authSelector);
-
-  const handleNavigateMap = () => {
-    navigate('/map');
-  };
-
-  const handleNavigateBack = () => {
-    navigate(-1);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,7 +48,13 @@ export const FavouritesPage = () => {
             <p className="absolute w-full text-center leading-[27px]" style={{ top: px(21) }}>
               Избранное
             </p>
-            <div className="search-menu-item-preferences-close" onClick={handleNavigateBack}>
+            <div
+              aria-hidden
+              className="search-menu-item-preferences-close"
+              onClick={() => {
+                navigate(-1);
+              }}
+            >
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
             </div>
           </div>
@@ -73,9 +69,13 @@ export const FavouritesPage = () => {
           minWidth: px(320),
           /* width: '100vw', */
         }}
-        className={cards?.length > 0 ? 'bg-green z-[5]' : 'z-[5] bg-white'}
+        className={
+          cards?.filter(card => !card?.event.deletedAt)?.length > 0
+            ? 'bg-green z-[5]'
+            : 'z-[5] bg-white'
+        }
       >
-        {cards?.length === 0 && (
+        {cards?.filter(card => !card?.event.deletedAt)?.length === 0 && (
           <div className="container" style={{ width: '100%' }}>
             <p
               className="text-center  font-normal "
@@ -92,8 +92,26 @@ export const FavouritesPage = () => {
         </div>
       </section>
       <ScrollButtonsContainer>
-        <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-        <MapButton onClick={handleNavigateMap} />
+        <CircleButton
+          onClick={() => {
+            navigate('/filter');
+          }}
+          icon={{
+            type: TypesIcon.SETTINGSFILTER,
+            viewBox: '0 0 20 20',
+            width: px(20),
+            height: px(20),
+            fill: '#ffffff',
+            stroke: '#0a84fe',
+          }}
+        />
+        <CircleButton
+          onClick={() => {
+            navigate('/map');
+          }}
+        >
+          <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
+        </CircleButton>
       </ScrollButtonsContainer>
     </>
   );

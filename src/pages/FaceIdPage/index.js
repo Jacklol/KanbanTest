@@ -5,11 +5,12 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { loginBiometric, loginCode } from '../../actions/auth';
 import { loginChallenge } from '../../api/auth';
-import { CustomAlert, HeaderColorBack } from '../../components';
-import FaceIdDot from '../../components/face-id-dot';
+import { CustomAlert } from '../../components';
+import { FaceIdDot } from '../../components/face-id-dot';
 import { Icon } from '../../components/Icon';
 import { faceIdPageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { BackButton } from '../../new-architecture/shared';
 import { isBiometricSelector, isCodeSelector } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -43,9 +44,7 @@ export const FaceIdPage = () => {
     navigate('/login');
   };
 
-  const handleClose = () => {
-    navigate('/login');
-  };
+  const handleClose = () => {};
 
   const loginByKey = async e => {
     try {
@@ -136,7 +135,7 @@ export const FaceIdPage = () => {
   return (
     <div className="home-add-popup-container">
       <div className="home-add-popup-container-overflow">
-        <HeaderColorBack onClick={handleClose} />
+        <BackButton onClick={() => navigate(-1)} />
         <div
           style={{
             padding: `${px(0)}  ${px(15)}`,

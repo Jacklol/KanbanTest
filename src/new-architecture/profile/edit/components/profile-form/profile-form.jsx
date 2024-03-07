@@ -8,24 +8,25 @@ import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getEvent } from '../../../../../api/event';
+import { deleteImage } from '../../../../../api/image';
 import { getProfile, getProfileById } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
-import {
-  Checkboxes,
-  Footer,
-  HeaderColorBack,
-  SettingProfileTitles,
-} from '../../../../../components';
+import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { DynamicImageSlider, Icon, ImageLoaderModal, InputWithMask } from '../../../../shared';
+import {
+  BackButton,
+  DynamicImageSlider,
+  Icon,
+  ImageLoaderModal,
+  InputWithMask,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
-import { deleteImage } from '../../../../../api/image';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
@@ -65,23 +66,21 @@ export const ProfileForm = ({ profile }) => {
 
   return (
     <>
-      <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(dispatch, fields);
-              await updateProfileFunction();
-              setIsLoading(false);
-              navigate(`/profile`);
-            }
-          }}
-        />
-      </div>
+      <BackButton
+        onClick={async () => {
+          if (!isLoading) {
+            setIsLoading(true);
+            await updateProfile(dispatch, fields);
+            await updateProfileFunction();
+            setIsLoading(false);
+            navigate(`/profile`);
+          }
+        }}
+      />
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(89),
+          paddingTop: px(29),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
@@ -728,7 +727,7 @@ export const ProfileForm = ({ profile }) => {
               className="flex-column flex  justify-center "
               style={{
                 gap: px(53),
-                height:px(200)
+                height: px(200),
               }}
             >
               <Checkboxes

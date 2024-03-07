@@ -9,10 +9,10 @@ import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   Button,
+  CircleButton,
   Dropdown,
   Icon,
   Picker,
-  RoundedButton,
   ScrollButtonsContainer,
 } from '../../../../shared';
 import { px } from '../../../../utils';
@@ -393,17 +393,17 @@ export const Price = () => {
 
       {selectedSector && (
         <ScrollButtonsContainer>
-          <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-            <Icon
-              type={TypesIcon.MOVETOANOTHERGROUP}
-              viewBox="0 0 26.215 30.616"
-              width={px(26.215)}
-              height={px(30.616)}
-            />
-          </RoundedButton>
+          <CircleButton
+            onClick={() => setShowGroupPicker(true)}
+            icon={{
+              type: TypesIcon.MOVETOANOTHERGROUP,
+              viewBox: '0 0 26.215 30.616',
+              width: px(26.215),
+              height: px(30.616),
+            }}
+          />
           {/* TODO */}
-          <RoundedButton
-            bgShadow
+          <CircleButton
             onClick={async () => {
               await handleMoveSector({
                 data: {
@@ -420,17 +420,15 @@ export const Price = () => {
               });
               setProfile({ selectedSector: undefined });
             }}
-          >
-            <Icon
-              type={TypesIcon.SMALLBASKET}
-              viewBox="0 0 20.5 25.231"
-              width={px(20.5)}
-              height={px(25.231)}
-            />
-          </RoundedButton>
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
         </ScrollButtonsContainer>
       )}
-
       <Picker
         singleItem
         title="Группа"

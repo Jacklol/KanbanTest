@@ -4,21 +4,9 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export default function SearchInputResultsItem({ svg, title, location, eventType }) {
+export const SearchInputResultsItem = ({ svg, title, location, eventType }) => {
   const mapSvg = eventType => {
     switch (eventType) {
-      case 'game': {
-        return (
-          <div className="text-[#000000]">
-            <Icon
-              type={TypesIcon.GAMES}
-              width={px(24.128)}
-              height={px(26.848)}
-              viewBox="0 0 24.128 26.848"
-            />
-          </div>
-        );
-      }
       case 'guides_education': {
         return (
           <Icon
@@ -72,4 +60,6 @@ export default function SearchInputResultsItem({ svg, title, location, eventType
       </div>
     </div>
   );
-}
+};
+
+export default SearchInputResultsItem;

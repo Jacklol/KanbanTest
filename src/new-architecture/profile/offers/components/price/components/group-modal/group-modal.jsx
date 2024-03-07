@@ -6,7 +6,7 @@ import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
 import { SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Icon, Modal, RoundedButton, ScrollButtonsContainer } from '../../../../../../shared';
+import { CircleButton, Modal, ScrollButtonsContainer } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
@@ -78,42 +78,39 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           }}
         />
         <ScrollButtonsContainer>
-          <RoundedButton bgShadow onClick={handleSelectedAll}>
-            <Icon
-              type={TypesIcon.GROUP}
-              viewBox="0 0 30.783 30.783"
-              width={px(30.783)}
-              height={px(30.783)}
-            />
-          </RoundedButton>
+          <CircleButton
+            onClick={handleSelectedAll}
+            icon={{
+              type: TypesIcon.GROUP,
+              viewBox: '0 0 30.783 30.783',
+              width: px(30.783),
+              height: px(30.783),
+            }}
+          />
           {hideIfInAGroup ? (
-            <RoundedButton
-              bgShadow
+            <CircleButton
               onClick={() => {
                 setHideIfInAGroup(false);
               }}
-            >
-              <Icon
-                type={TypesIcon.REMOVEALPHABET}
-                viewBox="0 0 26 41"
-                width={px(26)}
-                height={px(41)}
-              />
-            </RoundedButton>
+              icon={{
+                type: TypesIcon.REMOVEALPHABET,
+                viewBox: '0 0 26 41',
+                width: px(26),
+                height: px(41),
+              }}
+            />
           ) : (
-            <RoundedButton
-              bgShadow
+            <CircleButton
               onClick={() => {
                 setHideIfInAGroup(false);
               }}
-            >
-              <Icon
-                type={TypesIcon.ALPHABET}
-                viewBox="0 0 8.939 40.957"
-                width={px(8.939)}
-                height={px(40.957)}
-              />
-            </RoundedButton>
+              icon={{
+                type: TypesIcon.ALPHABET,
+                viewBox: '0 0 8.939 40.957',
+                width: px(8.939),
+                height: px(40.957),
+              }}
+            />
           )}
         </ScrollButtonsContainer>
       </div>

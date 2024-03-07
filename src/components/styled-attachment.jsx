@@ -10,11 +10,11 @@ import { getEvent } from '../actions/event';
 import { styledAttachment } from '../constants/Component';
 import getCroppedImg from '../constants/Images';
 import { numberPx, px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
 import { imagesObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Pagination } from './pagination';
-import { RoundedButton } from './rounded-button';
 import { StateContext } from './state-provider';
 
 export const StyledAttachment = ({ index, data, setIndex }) => {
@@ -201,7 +201,9 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
             className="flex w-full items-center justify-between"
           >
             <div>
-              {index !== 0 ? (
+              {index === 0 ? (
+                <div style={{ width: px(24) }} />
+              ) : (
                 <Icon
                   type={TypesIcon.ARROWLEFT}
                   viewBox="0 0 21 14"
@@ -210,8 +212,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                   className={`${disabled && 'opacity-30'}`}
                   onClick={disabled ? null : changeSlideIndexMinus}
                 />
-              ) : (
-                <div style={{ width: px(24) }} />
               )}
             </div>
             <div>
@@ -228,7 +228,9 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 {styledAttachment?.[index]?.title}
               </p>
             </div>
-            {index !== 5 ? (
+            {index === 5 ? (
+              <div style={{ width: px(21) }} />
+            ) : (
               <Icon
                 type={TypesIcon.ARROWRIGHT}
                 viewBox="0 0 21 14"
@@ -237,8 +239,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 className={`${disabled && 'opacity-30'}`}
                 onClick={disabled ? null : changeSlideIndexPlus}
               />
-            ) : (
-              <div style={{ width: px(21) }}></div>
             )}
           </div>
           <div
@@ -318,26 +318,38 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
           }}
           className="flex items-center justify-center"
         >
-          <RoundedButton
+          <CircleButton
             onClick={event => {
               setDisabledConfirm(true);
               handleSave(event);
             }}
-            bgShadow
             disabled={!filesSrc || disabledConfirm}
+            icon={{
+              type: TypesIcon.CONFIRM,
+              viewBox: '0 0 19.59 24.806',
+              width: px(19.59),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            onClick={() => handleNavigate()}
+            icon={{
+              type: TypesIcon.CONFIRM,
+              viewBox: '0 0 17 50',
+              width: px(17),
+              height: px(50),
+            }}
+          />
+          <CircleButton
+            onClick={() => handleNavigate()}
+            ref={inputRef}
+            icon={{
+              type: TypesIcon.GALLERY,
+              viewBox: '0 0 26.827 23.512',
+              width: px(17),
+              height: px(50),
+            }}
           >
-            <Icon
-              type={TypesIcon.CONFIRM}
-              viewBox="0 0 19.59 24.806"
-              width={px(19.59)}
-              height={px(50)}
-            />
-          </RoundedButton>
-
-          <RoundedButton onClick={() => handleNavigate()} bgShadow>
-            <Icon type={TypesIcon.INFO} viewBox="0 0 17 50" width={px(17)} height={px(50)} />
-          </RoundedButton>
-          <RoundedButton ref={inputRef} onClick={() => {}} bgShadow>
             <label
               htmlFor="upload-photo"
               style={{
@@ -346,13 +358,6 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
               }}
               className="flex items-center justify-center"
             >
-              <Icon
-                fill="#0A84FE"
-                type={TypesIcon.GALLERY}
-                viewBox="0 0 26.827 23.512"
-                width={px(26.827)}
-                height={px(23.512)}
-              />
               <input
                 className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
                 ref={inputRef}
@@ -363,15 +368,16 @@ export const StyledAttachment = ({ index, data, setIndex }) => {
                 onChange={handleImgChange}
               />
             </label>
-          </RoundedButton>
-          <RoundedButton onClick={() => handleDeletePhoto()} bgShadow>
-            <Icon
-              type={TypesIcon.SMALLBASKET}
-              viewBox="0 0 20.5 25.231"
-              width={px(20.5)}
-              height={px(25.231)}
-            />
-          </RoundedButton>
+          </CircleButton>
+          <CircleButton
+            onClick={() => handleDeletePhoto()}
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
         </div>
       </div>
     </div>

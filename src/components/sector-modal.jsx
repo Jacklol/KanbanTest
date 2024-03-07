@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
 
 import { px } from '../constants/Px';
-import { Button, Dropdown } from '../new-architecture/shared';
 import { useProfile } from '../new-architecture/profile/hooks';
 import { Sector } from '../new-architecture/profile/offers/components/fishing-menu/components';
 import { mapSectorToFields } from '../new-architecture/profile/offers/helpers/sector.helpers';
+import { Button, Dropdown } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { ModalHeader } from './modal-header';

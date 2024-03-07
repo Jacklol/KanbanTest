@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-import { authActiveIdSelector, authSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';
 import { EditProfilePage } from './edit';
@@ -42,6 +42,7 @@ const ROUTES = [
 const Stack = () => {
   const auth = useSelector(authSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
@@ -51,7 +52,7 @@ const Stack = () => {
     setUpdateFunction: setUpdateProfileFunction,
   } = useProfile();
 
-  const getData = () => getProfile({ objectId: activeId }).then(setProfile);
+  const getData = () => getProfile({ objectId: activeId, activeType }).then(setProfile);
 
   useEffect(() => {
     if (onStack) {

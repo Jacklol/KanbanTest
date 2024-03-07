@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import InputMask from 'react-input-mask';
+
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import InputMask from 'react-input-mask';
 
 export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled }) => {
   const [country, setCountry] = useState({
@@ -28,10 +29,10 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
 
   useEffect(() => {
     if (phone) {
-      if (phone?.substring(0, 2) === '+3') {
+      if (phone?.slice(0, 2) === '+3') {
         setCountry(countryData[1]);
       }
-      if (phone?.substring(0, 2) === '+7') {
+      if (phone?.slice(0, 2) === '+7') {
         setCountry(countryData[0]);
       }
     } else setPhone(country.phoneCode);
@@ -56,7 +57,8 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
       >
         <div className={` flex w-full cursor-pointer flex-row  items-center  justify-between `}>
           <div
-            className=" flex flex-row items-center "
+            aria-hidden
+            className=" flex flex-row items-center  text-black"
             style={{
               paddingLeft: px(10),
               columnGap: px(10),
@@ -66,11 +68,11 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
           >
             <Icon type={country.svg} viewBox="0 0 22 14.667" width={px(30)} height={px(24)} />
 
-            <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox={'0 0 8 6'} />
+            <Icon type={TypesIcon.ARROWDOWN} width={px(8)} height={px(5.17)} viewBox="0 0 8 6" />
           </div>
           <InputMask
             mask={country.phoneCode === '+7' ? '+7 (999) 999-99-99' : '+375 (99) 999-99-99'}
-            className="w-[90%] font-normal outline-none disabled:bg-[transparent]"
+            className="w-[90%] font-normal text-black outline-none disabled:bg-[transparent]"
             style={{
               fontSize: px(22),
               lineHeight: px(29),

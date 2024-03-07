@@ -42,6 +42,12 @@ export const ServiceFields = ({ error }) => {
       setSectorFields({ number: services?.find?.(i => i?.startsWith('lure'))?.[4] || '0' });
   }, [JSON.stringify(sectorFields)]);
 
+  const changeHandler = e => {
+    e === undefined
+      ? setSectorFields({ services: e })
+      : setSectorFields({ services: [e] });
+  };
+
   return (
     <Division type={type} open>
       <CheckboxFieldGroup
@@ -70,9 +76,9 @@ export const ServiceFields = ({ error }) => {
           { label: 'Прикормка № 7', value: 'lure7' },
         ]}
         value={services?.[0]}
-        onChange={services => setSectorFields({ services: [services] })}
+        onChange={services => changeHandler(services)}
       />
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full" style={{ paddingTop: px(4) }}>
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -88,7 +94,7 @@ export const ServiceFields = ({ error }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginRight: px(34),
+            marginRight: px(80),
             color: error === 'number' ? 'red' : 'inherit',
           }}
         >
@@ -142,7 +148,7 @@ export const ServiceFields = ({ error }) => {
         >
           Фото. Видео
         </p>
-        <div>
+        <div style={{ marginRight: px(-15), marginLeft: px(-15) }}>
           <DynamicImageSlider
             items={photos}
             onChange={photos =>
@@ -152,7 +158,7 @@ export const ServiceFields = ({ error }) => {
         </div>
       </div>
 
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full">
         <p
           className="font-normal opacity-50"
           style={{
@@ -172,13 +178,14 @@ export const ServiceFields = ({ error }) => {
             paddingLeft: 18,
             paddingRight: 18,
             bottom: 20,
+            textareaHeight: 180,
           }}
           value={objectDescription}
           setValue={(_, objectDescription) =>
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between">
+        <div className="flex flex-row items-center justify-between" >
           <Button
             fontSize={20}
             lineHeight={26}

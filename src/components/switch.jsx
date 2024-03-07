@@ -1,10 +1,9 @@
-'use client';
-
 import { motion } from 'framer-motion';
 import React from 'react';
+
 import { px } from '../constants/Px';
 
-export const Switch = ({ className, toggle, setToggle, disabled }) => (
+export const Switch = ({ className, toggle, setToggle, disabled, setShowAlert }) => (
   <motion.div
     layout
     layoutRoot
@@ -20,10 +19,10 @@ export const Switch = ({ className, toggle, setToggle, disabled }) => (
     onClick={() => {
       !disabled && setToggle(!toggle);
     }}
-    aria-hidden='true'
+    aria-hidden
   >
     <motion.div
-      layout='position'
+      layout="position"
       transition={{
         duration: 0.2,
       }}
@@ -31,7 +30,7 @@ export const Switch = ({ className, toggle, setToggle, disabled }) => (
         width: px(27),
         height: px(27),
       }}
-      className='rounded-full bg-white'
+      className="rounded-full bg-white"
     />
   </motion.div>
 );

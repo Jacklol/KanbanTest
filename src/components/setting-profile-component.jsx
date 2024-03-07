@@ -30,11 +30,10 @@ import {
 import { getFormatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
-import Checkboxes from './checkboxes';
-import Footer from './footer';
+import { Checkboxes } from './checkboxes';
+import { Footer } from './footer';
 import { Icon } from './Icon';
 import { Modal, useModal } from './portals';
-import RoundedButton from './rounded-button';
 import SettingProfileAddPhoto from './setting-profile-add-photo';
 import SettingProfileInfo from './setting-profile-info';
 import SettingProfileTitles from './setting-profile-titles';
@@ -151,7 +150,7 @@ export const SettingProfileComponent = ({ profile }) => {
           id: profile?.id,
         }),
       );
-      await dispatch(profilePassport({data: formData, id: 238}));
+      await dispatch(profilePassport({ data: formData, id: 238 }));
       await dispatch(addDeparture({ data: departureData, id: profile?.id }));
       await dispatch(addDocument(documentsData));
       await dispatch(
@@ -418,7 +417,9 @@ export const SettingProfileComponent = ({ profile }) => {
               setStyledComponent={setStyledComponent}
               setAddSlide={setAddSlide}
             />
-            {/* <div>
+            {/* 
+            
+            <div>
               <img className="h-full w-full" src={sliderImage1} alt="photo" />
             </div>
             <div>
@@ -429,22 +430,17 @@ export const SettingProfileComponent = ({ profile }) => {
             </div>
 
             <div className="flex h-full w-full items-center justify-center  ">
-              <RoundedButton
-                bgShadow
-                style={{
-                  width: px(50),
-                  height: px(50),
+              <CircleButton
+                icon={{
+                  type: TypesIcon.GALLERY,
+                  viewBox: '0 0 26.827 23.512',
+                  width: px(26.83),
+                  height: px(23.51),
                 }}
-                className="flex items-center justify-center"
-              >
-                <Icon
-                  type={TypesIcon.GALLERY}
-                  viewBox="0 0 26.827 23.512"
-                  width={px(26.83)}
-                  height={px(23.51)}
-                />
-              </RoundedButton>
-            </div> */}
+              />
+            </div>
+            
+             */}
           </div>
           <SettingProfileTitles
             gap={px(17)}

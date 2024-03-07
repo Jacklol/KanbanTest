@@ -33,6 +33,8 @@ export const AccessGroup = ({ data, sectors, type }) => {
     if (allowanceGroup.id !== data.id) setHide(false);
   }, [allowanceGroup]);
 
+  console.log('sectors', allowanceGroup);
+
   return (
     <section className="container">
       <div>
@@ -80,13 +82,26 @@ export const AccessGroup = ({ data, sectors, type }) => {
           </div>
         </div>
         <p
-          style={{ width: px(260), fontSize: px(15), lineHeight: px(20), marginBottom: px(19) }}
+          style={{
+            width: px(260),
+            fontSize: px(15),
+            lineHeight: px(20),
+            marginBottom: px(19),
+            paddingTop: px(3),
+          }}
           className="font-normal"
         >
           Выберите периоды. Установите права и условия:
         </p>
 
-        {allowanceGroup.id === data.id && hide && <AccessSettings type={type} />}
+        {allowanceGroup.id === data.id && hide && (
+          <AccessSettings
+            type={type}
+            free={sectors[0]?.place?.free}
+            chosenNumber={allowanceGroup?.placeNumber}
+            number={sectors[0]?.place?.number}
+          />
+        )}
       </div>
     </section>
   );

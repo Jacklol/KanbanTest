@@ -22,11 +22,11 @@ import { Map, YMaps } from 'react-yandex-maps';
 import { getEvent } from '../../actions/event';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import { RoundedButton } from '../../components';
 import { Icon } from '../../components/Icon';
 import { Modal } from '../../components/portals';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 import { feedbackRatingSelector, feedbackSelector } from '../../selectors/event-review';
@@ -241,28 +241,25 @@ export const ObjectPage = () => {
               <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
             </button>
             <div>
-              <RoundedButton
-                style={{
-                  position: 'relative',
-                  margin: 'auto',
-                  cursor: auth ? 'pointer' : 'default',
-                }}
-                bgColor={
-                  favouritesCards?.some(item => item?.eventId === event?.id) ? '#39CA1C' : 'white'
-                }
-                bgShadow
+              <CircleButton
                 onClick={handleFavourites}
-              >
-                <Icon
-                  fill={
-                    favouritesCards?.some(item => item?.eventId === event?.id) ? 'white' : '#0a84fe'
-                  }
-                  type={TypesIcon.STAR}
-                  width={px(27.5)}
-                  height={px(26.233)}
-                  viewBox="0 0 27.5 26.233"
-                />
-              </RoundedButton>
+                icon={{
+                  type: TypesIcon.STAR,
+                  viewBox: '0 0 27.5 26.233',
+                  width: px(27.5),
+                  height: px(26.233),
+                  fill: `${
+                    favouritesCards?.some(item => item?.eventId === event?.id)
+                      ? '#ffffff'
+                      : '#0a84fe'
+                  }`,
+                }}
+                className={`${
+                  favouritesCards?.some(item => item?.eventId === event?.id)
+                    ? 'bg-[#39CA1C]'
+                    : 'bg-white'
+                }`}
+              />
             </div>
           </div>
           <Tabs
@@ -525,71 +522,46 @@ export const ObjectPage = () => {
                       className="absolute flex"
                       style={{ left: px(75), gap: px(10), top: px(116) }}
                     >
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor="#0A84FE"
-                          bgShadow
-                          onClick={openBooking}
-                        >
-                          <Icon
-                            type={TypesIcon.CHAIR}
-                            width={px(24.1)}
-                            height={px(26.8)}
-                            viewBox="0 0 24.1 26.8"
-                          />
-                        </RoundedButton>
-                      </div>
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor="white"
-                          bgShadow
-                          onClick={() => setShowAdPopup(true)}
-                        >
-                          <Icon
-                            type={TypesIcon.DIRECTION}
-                            width={px(23.4)}
-                            height={px(23.4)}
-                            viewBox="0 0 23.4 23.4"
-                            fill="#0A84FE"
-                          />
-                        </RoundedButton>
-                      </div>
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                            cursor: auth ? 'pointer' : 'default',
-                          }}
-                          bgColor={
+                      <CircleButton
+                        onClick={openBooking}
+                        icon={{
+                          type: TypesIcon.CHAIR,
+                          viewBox: '0 0 24.1 26.8',
+                          width: px(24.1),
+                          height: px(26.8),
+                          fill: '#FFFFFF',
+                        }}
+                        className="!bg-[#0A84FE]"
+                      />
+                      <CircleButton
+                        onClick={() => setShowAdPopup(true)}
+                        icon={{
+                          type: TypesIcon.DIRECTION,
+                          viewBox: '0 0 23.4 23.4',
+                          width: px(23.4),
+                          height: px(23.4),
+                          fill: '#0A84FE',
+                        }}
+                      />
+                      <CircleButton
+                        onClick={handleFavourites}
+                        icon={{
+                          type: TypesIcon.STAR,
+                          viewBox: '0 0 27.5 26.233',
+                          width: px(27.5),
+                          height: px(26.233),
+                          fill: `${
                             favouritesCards?.some(item => item?.eventId === event?.id)
-                              ? '#39CA1C'
-                              : 'white'
-                          }
-                          bgShadow
-                          onClick={handleFavourites}
-                        >
-                          <Icon
-                            fill={
-                              favouritesCards?.some(item => item?.eventId === event?.id)
-                                ? 'white'
-                                : '#0a84fe'
-                            }
-                            type={TypesIcon.STAR}
-                            width={px(27.5)}
-                            height={px(26.233)}
-                            viewBox="0 0 27.5 26.233"
-                          />
-                        </RoundedButton>
-                      </div>
+                              ? '#ffffff'
+                              : '#0a84fe'
+                          }`,
+                        }}
+                        className={`${
+                          favouritesCards?.some(item => item?.eventId === event?.id)
+                            ? 'bg-[#39CA1C]'
+                            : 'bg-[#ffffff]'
+                        }`}
+                      />
                     </div>
                   </div>
                 ),
@@ -597,6 +569,7 @@ export const ObjectPage = () => {
             ]}
           />
         </main>
+<<<<<<< HEAD
         {/* <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
@@ -619,6 +592,8 @@ export const ObjectPage = () => {
             />
           )}
         </Modal> */}
+=======
+>>>>>>> develop
       </div>
       <Modal
         isOpen={showAdPopup}

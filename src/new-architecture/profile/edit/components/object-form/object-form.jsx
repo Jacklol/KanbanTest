@@ -1,15 +1,17 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { addAttachment } from '../../../../../api/attachment';
-import { DatePicker, HeaderColorBack } from '../../../../../components';
+import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
+import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
@@ -25,6 +27,8 @@ export const ObjectForm = ({ object }) => {
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
+
+  const schemas = useSelector(schemaObjectSelector);
 
   useLayoutEffect(() => {
     setFields(mapObjectToFields(object));
@@ -120,23 +124,21 @@ export const ObjectForm = ({ object }) => {
         buttonTitle="Применить"
         isLine
       />
-      <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(object, fields);
-              await updateProfileFunction();
-              setIsLoading(false);
-              navigate(`/user-object`);
-            }
-          }}
-        />
-      </div>
+      <BackButton
+        onClick={async () => {
+          if (!isLoading) {
+            setIsLoading(true);
+            await updateProfile(object, fields);
+            await updateProfileFunction();
+            setIsLoading(false);
+            navigate(`/user-object`);
+          }
+        }}
+      />
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(85),
+          paddingTop: px(25),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
@@ -408,11 +410,11 @@ export const ObjectForm = ({ object }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.schemas?.map(src => ({
-                src,
+              items={schemas?.map(schema => ({
+                src: schema.src,
               }))}
-              onEdit={() => navigate(`/object-description/${object?.id}/shema/new`)}
-              onAdd={() => navigate(`/object-description/${object?.id}/shema/new`)}
+              onEdit={() => navigate(`/schemas`)}
+              onAdd={() => navigate(`/schemas`)}
               crop={{
                 width: 141,
                 height: 216,
@@ -732,6 +734,8 @@ export const ObjectForm = ({ object }) => {
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),
+                className: 'text-[#0a84fe]',
+                fill: '#0a84fe',
               }}
             />
           </div>

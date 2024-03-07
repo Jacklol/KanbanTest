@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-null */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -6,14 +7,12 @@ import { Map, Placemark, YMaps } from 'react-yandex-maps';
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
 import { px } from '../constants/Px';
+import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
 import { cardsSelector } from '../selectors/event';
 import { favouritesSelector } from '../selectors/favourites';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
-import { Icon } from './Icon';
-import { ReturnButton } from './return-button';
-import { RoundedButton } from './rounded-button';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -49,10 +48,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     if (auth) dispatch(getFavourites());
   }, []);
 
-  const handleClose = () => {
-    navigate(-1);
-  };
-
   const handleNavigateLogin = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === selectedCard?.id))
@@ -65,9 +60,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
 
   return (
     <div className="map-container">
-      <div className="return-button-fixed" onClick={handleClose}>
-        <ReturnButton />
-      </div>
+      <BackButton
+        onClick={() => {
+          navigate(-1);
+        }}
+        circle
+      />
       <div
         style={{
           position: 'relative',
@@ -82,7 +80,10 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           <Map
             {...props}
             defaultState={{
-              center: [cards && cards[0]?.coordinates[0], cards && cards[0]?.coordinates[1]],
+              center: [
+                cards && cards[0]?.EventContact?.coordinates[0],
+                cards && cards[0]?.EventContact?.coordinates[1],
+              ],
               zoom: 5,
             }}
             modules={['geoObject.addon.hint']}
@@ -91,25 +92,36 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               setSelectedCard(null);
             }}
           >
-            {cards?.map(({ name, coordinates, id }) => (
-              <Placemark
-                geometry={[coordinates[0], coordinates[1]]}
-                options={{
-                  iconColor: 'red',
-                }}
-                properties={{
-                  hintContent: name,
-                }}
-                onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
-              />
-            ))}
+            {cards
+              ?.filter(card => !card.deletedAt)
+              ?.map(({ name, EventContact, id }) => (
+                <Placemark
+                  key={name + id}
+                  geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
+                  options={{
+                    iconColor: 'red',
+                  }}
+                  properties={{
+                    hintContent: name,
+                  }}
+                  onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
+                />
+              ))}
           </Map>
         </YMaps>
         {selectedCard && (
           <div className="fixed   left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 transform">
             <div>
-              <RoundedButton
-                bgColor="#FF0A0A"
+              <CircleButton
+                onClick={() => setSelectedCard(null)}
+                icon={{
+                  type: TypesIcon.CLOSE,
+                  viewBox: '0 0 17 17',
+                  width: px(17),
+                  height: px(17),
+                  fill: '#ffffff',
+                }}
+                className="!bg-[#FF0A0A]"
                 style={{
                   zIndex: '100000000',
                   position: 'absolute',
@@ -119,53 +131,46 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   height: 'min(calc(40 * 0.3125vw), calc(40 * 2.4px))',
                   border: 'min(calc(1 * 0.3125vw), calc(1 * 2.4px)) solid white',
                 }}
-                onClick={() => setSelectedCard(null)}
-              >
-                <Icon
-                  type={TypesIcon.CLOSE}
-                  fill="#fff"
-                  width={px(17)}
-                  height={px(17)}
-                  viewBox="0 0 17 17"
-                />
-              </RoundedButton>
+              />
               <Card
                 id={selectedCard?.id}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
-                addressTitle={selectedCard?.region}
-                address={selectedCard?.address}
-                image={selectedCard?.image}
+                addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
+                address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
+                image={
+                  selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                    ? `${process.env?.REACT_APP_STATIC_URL}${
+                        selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      }`
+                    : selectedCard?.image
+                }
                 className="w-full"
                 outlined
                 setShowPopup={SetShowPopup}
               />
-              <RoundedButton
-                style={{
-                  position: 'relative',
-                  margin: 'auto',
-                  marginTop: px(16),
-                }}
-                bgColor={
-                  favouritesCards?.some(item => item?.eventId === selectedCard?.id)
-                    ? '#39CA1C'
-                    : 'white'
-                }
-                bgShadow
-                onClick={handleNavigateLogin}
+              <div
+                className="flex w-full items-center justify-center"
+                style={{ paddingTop: px(16) }}
               >
-                <Icon
-                  fill={
-                    favouritesCards?.some(item => item?.eventId === selectedCard?.id)
+                <CircleButton
+                  onClick={handleNavigateLogin}
+                  icon={{
+                    type: TypesIcon.STAR,
+                    viewBox: '0 0 27.5 26.233',
+                    width: px(27.5),
+                    height: px(26.233),
+                    fill: favouritesCards?.some(item => item?.eventId === selectedCard?.id)
                       ? 'white'
-                      : '#0a84fe'
-                  }
-                  type={TypesIcon.STAR}
-                  width={px(27.5)}
-                  height={px(26.233)}
-                  viewBox="0 0 27.5 26.233"
+                      : '#0a84fe',
+                  }}
+                  className={`${
+                    favouritesCards?.some(item => item?.eventId === selectedCard?.id)
+                      ? '!bg-[#39CA1C]'
+                      : '!bg-[#ffffff]'
+                  }`}
                 />
-              </RoundedButton>
+              </div>
             </div>
           </div>
         )}

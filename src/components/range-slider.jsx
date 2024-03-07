@@ -12,12 +12,15 @@ export const RangeSlider = ({
   snapRange = 30,
   value: defaultValue = 10000,
   onChange,
-  marks: defaultMarks,
+  marks: defaultMarks = [],
+  free,
 }) => {
   const constraintsRef = useRef(null);
   const [value, setValue] = useState(defaultValue);
   const [trackWidth, setTrackWidth] = useState(null);
   const controls = useAnimation();
+
+  console.log('val', value);
 
   useEffect(() => {
     if (constraintsRef?.current) {
@@ -51,11 +54,11 @@ export const RangeSlider = ({
             }}
           />
         ))}
-        <div className='range-slider__knob range-slider__knob--grey' />
+        <div className="range-slider__knob range-slider__knob--grey" />
         {trackWidth && (
           <motion.div
-            className='range-slider__knob'
-            drag='x'
+            className="range-slider__knob"
+            drag="x"
             initial={{
               x: mapRange(defaultValue, min, max, 0, trackWidth),
             }}
@@ -63,7 +66,7 @@ export const RangeSlider = ({
             dragMomentum={false}
             onDragEnd={() => {
               const { delta, point } = marks
-                ?.map((mark) => ({
+                ?.map(mark => ({
                   delta: Math.abs(value - mark),
                   point: mark,
                 }))
@@ -76,8 +79,13 @@ export const RangeSlider = ({
                 });
                 const mapped = mapRange(x, 0, trackWidth, min, max);
                 const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
-                const returnedValue =
-                  newValue < 8400 ? Math.round(newValue / 8.535) : newValue < 9000 ? 1000 : 10000;
+                const returnedValue = free
+                  ? newValue
+                  : newValue < 8400
+                    ? Math.round(newValue / 8.535)
+                    : newValue < 9000
+                      ? 1000
+                      : 10_000;
                 setValue(returnedValue);
                 return onChange(returnedValue);
               }
@@ -87,8 +95,13 @@ export const RangeSlider = ({
             onDrag={(event, info) => {
               const mapped = mapRange(info?.point?.x, 0, trackWidth, min, max);
               const newValue = Math.round(mapped < min ? min : mapped > max ? max : mapped);
-              const returnedValue =
-                newValue < 8100 ? Math.round(newValue / 8.535) : newValue < 9000 ? 8535 : 10000;
+              const returnedValue = free
+                ? newValue
+                : newValue < 8100
+                  ? Math.round(newValue / 8.535)
+                  : newValue < 9000
+                    ? 8535
+                    : 10_000;
               setValue(returnedValue);
               return onChange(returnedValue === 8535 ? 1000 : returnedValue);
             }}

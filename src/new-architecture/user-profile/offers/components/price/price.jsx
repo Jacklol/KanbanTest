@@ -1,22 +1,12 @@
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { sectionUpdate } from '../../../../../actions/section/thunks/section-update';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
-import { SectorModal } from '../../../../../components';
 import { selectionsDate } from '../../../../../constants/Component';
-import { sectorModal } from '../../../../../constants/Component/sector-modal';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  Button,
-  Dropdown,
-  Icon,
-  Picker,
-  RoundedButton,
-  ScrollButtonsContainer,
-} from '../../../../shared';
+import { Button, CircleButton, Dropdown, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -1464,23 +1454,23 @@ export const Price = () => {
 
       {selectedSector && (
         <ScrollButtonsContainer>
-          <RoundedButton bgShadow onClick={() => setShowGroupPicker(true)}>
-            <Icon
-              type={TypesIcon.MOVETOANOTHERGROUP}
-              viewBox="0 0 26.215 30.616"
-              width={px(26.215)}
-              height={px(30.616)}
-            />
-          </RoundedButton>
-          {/* TODO */}
-          <RoundedButton bgShadow onClick={() => {}}>
-            <Icon
-              type={TypesIcon.SMALLBASKET}
-              viewBox="0 0 20.5 25.231"
-              width={px(20.5)}
-              height={px(25.231)}
-            />
-          </RoundedButton>
+          <CircleButton
+            onClick={() => setShowGroupPicker(true)}
+            icon={{
+              type: TypesIcon.MOVETOANOTHERGROUP,
+              viewBox: '0 0 26.215 30.616',
+              width: px(26.215),
+              height: px(30.616),
+            }}
+          />
+          <CircleButton
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
         </ScrollButtonsContainer>
       )}
 

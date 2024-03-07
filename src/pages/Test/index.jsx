@@ -4,23 +4,8 @@ import 'swiper/css/pagination';
 
 import React, { useEffect, useState } from 'react';
 
-import {
-  Button,
-  Checkbox,
-  DatePicker,
-  DropdownList,
-  FooterDropdown,
-  RoundedButton,
-} from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { FishingMenu } from '../../components/fishing-menu';
-import { Icon } from '../../components/Icon';
-import { PriceMenu } from '../../components/price-menu';
-import { appealsPage } from '../../constants/Component';
-import { px } from '../../constants/Px';
-import { location } from '../../reducers/location/index';
-import { TypesIcon } from '../../types/TypesIcon';
-import { Modal } from '../../new-architecture/shared';
 
 export const Test = () => {
   const [locationsNameId, setLocationsNameId] = useState({ title: '', id: '' });

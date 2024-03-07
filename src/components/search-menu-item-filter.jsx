@@ -6,13 +6,11 @@ import { useNavigate } from 'react-router';
 import { locationEvent } from '../actions/event';
 import { px } from '../constants/Px';
 import usePosition from '../hooks/usePosition';
+import { BackButton, CircleButton } from '../new-architecture/shared';
 import { cardsSelector } from '../selectors/event';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
-import { HeaderColorBack } from './header-colorback';
-import { Icon } from './Icon';
 import { RangeSlider } from './range-slider';
-import { RoundedButton } from './rounded-button';
 import { SearchMenuFilterBlock } from './search-menu-filter-block';
 import { StateContext } from './state-provider';
 
@@ -128,13 +126,10 @@ export const SearchMenuItemFilter = ({
 
   return (
     <div className="global-container">
-      <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack onClick={handleNavigate} />
-      </div>
-
+      <BackButton onClick={handleNavigate} />
       <div
         style={{
-          paddingTop: px(80),
+          paddingTop: px(20),
           paddingBottom: px(22),
         }}
       >
@@ -219,24 +214,29 @@ export const SearchMenuItemFilter = ({
              ${isVisible ? 'opacity-100' : 'opacity-0'} `}
             >
               {!!selectedOptions?.length && (
-                <RoundedButton onClick={handleClear} bgShadow>
-                  <Icon
-                    type={TypesIcon.ROUNDEDRETURN}
-                    viewBox="0 0 28.451 26.164"
-                    width={px(28.451)}
-                    height={px(26.164)}
-                  />
-                </RoundedButton>
-              )}
-              <RoundedButton onClick={handleNavigate} bgShadow>
-                <Icon
-                  type={TypesIcon.SEARCH}
-                  viewBox="0 0 22.357 22.357"
-                  width={px(22.357)}
-                  height={px(22.357)}
-                  fill="#0a84fe"
+                <CircleButton
+                  onClick={handleClear}
+                  icon={{
+                    type: TypesIcon.ROUNDEDRETURN,
+                    viewBox: '0 0 28.451 26.164',
+                    width: px(28.451),
+                    height: px(26.164),
+                    className: 'text-[#0a84fe]',
+                    fill: '#0a84fe',
+                  }}
                 />
-              </RoundedButton>
+              )}
+              <CircleButton
+                onClick={handleNavigate}
+                icon={{
+                  type: TypesIcon.SEARCH,
+                  viewBox: '0 0 22.357 22.357',
+                  width: px(22.357),
+                  height: px(22.357),
+                  className: 'text-[#0a84fe]',
+                  fill: '#0a84fe',
+                }}
+              />
             </div>
           </div>
           <div />
