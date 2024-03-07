@@ -94,7 +94,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               !currentSector?.objects?.includes('ecoHouse') &&
               !currentSector?.objects?.includes('trailer') &&
               !currentSector?.objects?.includes('alcove') &&
-              !currentSector?.objects?.includes('tent')
+              !currentSector?.objects?.includes('tent') &&
+              !currentSector?.direction.includes('winter')
             : false,
         visible: eventType === 'FISHING',
         label:
@@ -137,7 +138,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         ),
         active:
           eventType === 'FISHING'
-            ? currentSector?.place.some(item => item.name === 'winterFromIce')
+            ? currentSector?.place.some(item => item.name === 'winterFromIce') ||
+              currentSector?.direction.includes('winter')
             : false,
         visible: eventType === 'FISHING',
         label: 'ЗИМНЯЯ СО ЛЬДА',
@@ -849,13 +851,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         ),
                       },
                       {
-                        label: 'FREE ZONE',
-                        value: 'free',
-                        number: currentSector?.place?.find(
-                          item => item?.name === 'free' && item.value,
-                        ),
-                      },
-                      {
                         label: 'ЗИМНЯЯ СО ЛЬДА',
                         value: 'winterFromIce',
                         number: currentSector?.place?.find(
@@ -866,7 +861,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       { label: 'Понтон', value: 'pontoon' },
                       { label: 'Английский', value: 'english' },
                       { label: 'Дикий берег', value: 'wild' },
-                    ].filter(item => currentSector?.place?.map(p => p.name) === item.value)}
+                    ].filter(item => currentSector.place.find(place => place.name === item.value))}
                   />
                 )}
                 {currentSector?.landscape?.length > 0 && (
