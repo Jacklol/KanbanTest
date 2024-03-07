@@ -139,12 +139,17 @@ export const Test = () => {
     <div className="global-container">
       <main>
         <div className="flex-column flex ">
-          <button onClick={() => modal(1)}>рыбалка</button>
-          <button onClick={() => modal(2)}>отдых</button>
-          <button onClick={() => modal(3)}>услуги</button>
+          <button aria-hidden type="button" onClick={() => modal(1)}>
+            рыбалка
+          </button>
+          <button aria-hidden type="button" onClick={() => modal(2)}>
+            отдых
+          </button>
+          <button aria-hidden type="button" onClick={() => modal(3)}>
+            услуги
+          </button>
         </div>
-
-        <DraggableModal show={isShow} onClose={() => setIsShow(false)}>
+        <Modal isOpen={isShow} onClose={() => setIsShow(false)}>
           <FishingMenu
             selectedObjectFiltersService={selectedObjectFiltersService}
             setSelectedObjectFiltersService={setSelectedObjectFiltersService}
@@ -160,7 +165,7 @@ export const Test = () => {
             setSchemaUrl={setSchemaUrl}
             similarSector={similarSector}
           />
-        </DraggableModal>
+        </Modal>
       </main>
     </div>
   );

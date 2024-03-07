@@ -6,7 +6,7 @@ import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
 import { SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { CircleButton, Modal } from '../../../../../../shared';
+import { CircleButton, Modal, ScrollButtonsContainer } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
@@ -77,50 +77,42 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
             await updateProfile();
           }}
         />
-
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={handleSelectedAll}
+            icon={{
+              type: TypesIcon.GROUP,
+              viewBox: '0 0 30.783 30.783',
+              width: px(30.783),
+              height: px(30.783),
             }}
-            className="flex"
-          >
+          />
+          {hideIfInAGroup ? (
             <CircleButton
-              onClick={handleSelectedAll}
+              onClick={() => {
+                setHideIfInAGroup(false);
+              }}
               icon={{
-                type: TypesIcon.GROUP,
-                viewBox: '0 0 30.783 30.783',
-                width: px(30.783),
-                height: px(30.783),
+                type: TypesIcon.REMOVEALPHABET,
+                viewBox: '0 0 26 41',
+                width: px(26),
+                height: px(41),
               }}
             />
-            {hideIfInAGroup ? (
-              <CircleButton
-                onClick={() => {
-                  setHideIfInAGroup(false);
-                }}
-                icon={{
-                  type: TypesIcon.REMOVEALPHABET,
-                  viewBox: '0 0 26 41',
-                  width: px(26),
-                  height: px(41),
-                }}
-              />
-            ) : (
-              <CircleButton
-                onClick={() => {
-                  setHideIfInAGroup(false);
-                }}
-                icon={{
-                  type: TypesIcon.ALPHABET,
-                  viewBox: '0 0 8.939 40.957',
-                  width: px(8.939),
-                  height: px(40.957),
-                }}
-              />
-            )}
-          </div>
-        </div>
+          ) : (
+            <CircleButton
+              onClick={() => {
+                setHideIfInAGroup(false);
+              }}
+              icon={{
+                type: TypesIcon.ALPHABET,
+                viewBox: '0 0 8.939 40.957',
+                width: px(8.939),
+                height: px(40.957),
+              }}
+            />
+          )}
+        </ScrollButtonsContainer>
       </div>
     </Modal>
   );

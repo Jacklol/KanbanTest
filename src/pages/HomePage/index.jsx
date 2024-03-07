@@ -139,7 +139,6 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
-
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}

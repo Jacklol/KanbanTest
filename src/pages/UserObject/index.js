@@ -16,7 +16,7 @@ import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { ImageLoaderModal } from '../../new-architecture/shared';
+import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
@@ -107,11 +107,9 @@ export const UserObjectPage = () => {
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={1} data={data} />
-        </DraggableModal>
-      </div>
+      <Modal isOpen={show} onClose={handleClose}>
+        <StyledAvatar index={1} data={data} />
+      </Modal>
       <main>
         <div
           onClick={() => setShowAvatarLoaderModal(true)}
