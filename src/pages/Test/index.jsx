@@ -16,9 +16,7 @@ import {
   DatePicker,
   DropdownList,
   FooterSlider,
-  HeaderColorBack,
   ObjectDescriptionTextarea,
-  RoundedButton,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { FishingMenu } from '../../components/fishing-menu';
@@ -80,9 +78,9 @@ export const Test = () => {
 
   return (
     <>
-      <div className="fixed left-0 top-0 z-10 w-full bg-[white]">
+      {/* <div className="fixed left-0 top-0 z-10 w-full bg-[white]">
         <HeaderColorBack onClick={async () => console.log('Back')} />
-      </div>
+      </div> */}
 
       {!showInformationForm && (
         <div
@@ -313,7 +311,7 @@ export const Test = () => {
             zIndex: 10,
           }}
         >
-          <RoundedButton bgShadow onClick={() => setShowInformationForm(true)}>
+          {/* <RoundedButton bgShadow onClick={() => setShowInformationForm(true)}>
             <Icon
               type={TypesIcon.PLUS}
               width={px(19.785)}
@@ -321,7 +319,7 @@ export const Test = () => {
               viewBox="0 0 19.785 19.785"
               fill="#0A84FE"
             />
-          </RoundedButton>
+          </RoundedButton> */}
           {/* {sortedSectors.length > 0 && (
               <RoundedButton bgShadow>
                 <Icon

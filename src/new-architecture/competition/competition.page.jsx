@@ -17,7 +17,6 @@ import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
-import { RoundedButton } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -38,7 +37,7 @@ import {
 } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
-import { Icon } from '../shared';
+import { CircleButton, Icon } from '../shared';
 /* import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal'; */
 
@@ -266,7 +265,17 @@ export const CompetitionPage = () => {
               <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
             </button>
             <div>
-              <RoundedButton
+              <CircleButton
+                onClick={handleFavourites}
+                icon={{
+                  type: TypesIcon.STAR,
+                  viewBox: '0 0 27.5 26.2335',
+                  width: px(27.5),
+                  heigh: px(26.233),
+                  fill: '#0A84FE',
+                }}
+              />
+              {/* <RoundedButton
                 style={{
                   position: 'relative',
                   margin: 'auto',
@@ -291,7 +300,7 @@ export const CompetitionPage = () => {
                   height={px(26.233)}
                   viewBox="0 0 27.5 26.233"
                 />
-              </RoundedButton>
+              </RoundedButton> */}
             </div>
           </div>
 
