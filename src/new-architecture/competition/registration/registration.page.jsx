@@ -14,11 +14,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getCompetitionEvent } from '../../../actions/competition';
 import competition from '../../../assets/images/competition.png';
-import { CardInformation, HeaderColorBack } from '../../../components';
+import { CardInformation } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
 import { competitionEventsSelector } from '../../../selectors/competition';
-import { Button } from '../../shared';
+import { BackButton, Button } from '../../shared';
 import { useCompetition } from '../hooks';
 
 export const CompetitionRegistrationPage = () => {
@@ -59,7 +59,7 @@ export const CompetitionRegistrationPage = () => {
     <>
       <div className="global-container">
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={async () => navigate(`/competition/${id}`)} />
+          <BackButton onClick={async () => navigate(`/competition/${id}`)} />
         </div>
         <div
           className="w-full"

@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, deleteAttachment, updateAttachment } from '../../actions/attachment';
 import { getEvent } from '../../actions/event';
-import { Button, HeaderColorBack } from '../../components';
+import { Button } from '../../components';
 import { px } from '../../constants/Px';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';

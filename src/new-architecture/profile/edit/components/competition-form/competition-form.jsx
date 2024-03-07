@@ -5,11 +5,11 @@ import { useNavigate } from 'react-router';
 
 import { addAttachment } from '../../../../../api/attachment';
 import { addCompetitionAttachment } from '../../../../../api/competition';
-import { DatePicker, HeaderColorBack } from '../../../../../components';
+import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
@@ -121,7 +121,7 @@ export const CompetitionForm = ({ competition }) => {
         isLine
       />
       <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
+        <BackButton
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);

@@ -14,11 +14,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
 import competition from '../../../../assets/images/competition.png';
-import { CardInformation, HeaderColorBack } from '../../../../components';
+import { CardInformation } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { Button, CircleButton } from '../../../shared';
+import { BackButton, Button, CircleButton } from '../../../shared';
 import { useCompetition } from '../../hooks';
 import { InformationForm } from '../components/information-form/information-form';
 
@@ -62,7 +62,7 @@ export const CompetitionRegistrationEditPage = () => {
     <>
       <div className="global-container">
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => navigate('/user-competition')} />
+          <BackButton onClick={() => navigate('/user-competition')} />
         </div>
 
         {!showInformationForm && (
