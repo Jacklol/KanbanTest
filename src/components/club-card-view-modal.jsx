@@ -6,10 +6,9 @@ import { restoreDeleteCardHolder } from '../api/card-holder/delete-card-holder';
 import qrCode from '../assets/images/qr-code.png';
 import { addLeadingZeros, formattedExpirationDate } from '../constants/Function';
 import { px } from '../constants/Px';
-import { CardInformation, CircleButton } from '../new-architecture/shared';
+import { BackButton, CardInformation, CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
-import { HeaderColorBack } from './header-colorback';
 
 export const ClubCardViewModal = ({
   data,
@@ -56,7 +55,7 @@ export const ClubCardViewModal = ({
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">
-            <HeaderColorBack onClick={() => setShowCardTypeView(false)} />
+            <BackButton onClick={() => setShowCardTypeView(false)} />
             <div className="container" style={{ paddingTop: px(10) }}>
               <div
                 className=" flex flex-col overflow-hidden bg-white"

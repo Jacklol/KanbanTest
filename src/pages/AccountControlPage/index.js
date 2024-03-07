@@ -5,10 +5,11 @@ import { useNavigate } from 'react-router';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import { AdminManager, CustomAlert, Main, RoundedButton, TruncatedText } from '../../components';
+import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components';
 import { Icon } from '../../components/Icon';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -17,24 +18,12 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
   const [adminId, setAdminId] = useState();
-  const [expand, setExpand] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [deleteReq, setDeleteReq] = useState(false);
   const admins = useSelector(adminsSelector);
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
-
-  const linkToMenu =
-    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
-
-  const handleShowAdmins = () => {
-    setShowAdmins(!showAdmins);
-  };
-
-  const addAdmin = () => {
-    navigate('/add-administrator');
-  };
 
   const removeAdmin = () => {
     dispatch(deleteAdmin({ profileAdminId: adminId }));
@@ -126,64 +115,31 @@ export const AccountControl = () => {
           marginBottom: px(28),
         }}
       >
-        <RoundedButton
-          bgShadow
-          style={{
-            height: px(60),
-            width: px(60),
-            backgroundColor: `${showAdmins ? '#39CA1C' : 'white'}`,
+        <CircleButton
+          onClick={() => setShowAdmins(!showAdmins)}
+          icon={{
+            type: TypesIcon.PEOPLES,
+            viewBox: '0 0 39.58 25.131',
+            width: px(39.58),
+            height: px(25.131),
+            fill: `${showAdmins ? 'white' : 'black'}`,
+            stroke: `${showAdmins ? 'white' : 'black'}`,
           }}
-          onClick={handleShowAdmins}
-        >
-          <Icon
-            fill={`${showAdmins ? 'white' : 'black'}`}
-            type={TypesIcon.PEOPLES}
-            width={px(39.58)}
-            height={px(25.131)}
-            viewBox="0 0 39.58 25.131"
-          />
-        </RoundedButton>
-        <RoundedButton
-          bgShadow
-          style={{
-            height: px(60),
-            width: px(60),
+          style={{ backgroundColor: `${showAdmins ? '#39CA1C' : '#ffffff'}` }}
+        />
+        <CircleButton
+          onClick={() => {
+            navigate('/add-administrator');
           }}
-          onClick={addAdmin}
-        >
-          <div className="relative w-full">
-            <div
-              className="absolute flex items-center justify-center"
-              style={{
-                top: 0,
-                bottom: 0,
-                left: px(12),
-              }}
-            >
-              <Icon
-                type={TypesIcon.PLUS}
-                width={px(19.785)}
-                height={px(19.785)}
-                viewBox="0 0 19.785 19.785"
-              />
-            </div>
-            <div
-              className="absolute flex items-center justify-center"
-              style={{
-                top: 0,
-                bottom: 0,
-                right: px(12),
-              }}
-            >
-              <Icon
-                type={TypesIcon.PERSON}
-                width={px(20.226)}
-                height={px(23.012)}
-                viewBox="0 0 20.226 23.012"
-              />
-            </div>
-          </div>
-        </RoundedButton>
+          icon={{
+            type: TypesIcon.ADDPROFILE,
+            viewBox: '0 0 40 40',
+            width: px(40),
+            height: px(40),
+            fill: `${showAdmins ? 'white' : 'black'}`,
+            stroke: `${showAdmins ? 'white' : 'black'}`,
+          }}
+        />
       </div>
       {showAdmins && (
         <>
@@ -196,7 +152,7 @@ export const AccountControl = () => {
                 viewBox="0 0 26.1 34.8"
               />
             </div>
-            <p className="font-normal" styles={{ fontSize: px(20), lineHeight: px(26) }}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
               Администраторы
             </p>
           </div>

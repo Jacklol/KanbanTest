@@ -1,20 +1,13 @@
 import React, { useContext } from 'react';
 
 import { px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
+import { TypesIcon } from '../types/TypesIcon';
 import { ResultsListItem } from './results-list-item';
-import { RoundedReturn } from './rounded-return';
-import SearchInputResultsNoItem from './search-input-results-no-item';
+import { SearchInputResultsNoItem } from './search-input-results-no-item';
 import { StateContext } from './state-provider';
 
-export const ResultsList = ({
-  /* resultsListItems, */
-  setResultsListOpen,
-  searchInputOpen,
-  searchResult,
-  setSearchInputOpen,
-  searchValue,
-  setSearchValue,
-}) => {
+export const ResultsList = ({ setResultsListOpen }) => {
   const { resultsListItems } = useContext(StateContext);
   return (
     <div className="results-list-container-overflow">
@@ -43,7 +36,17 @@ export const ResultsList = ({
               </div>
             ))
           )}
-          <RoundedReturn setSearchInputOpen={setResultsListOpen} />
+          <CircleButton
+            onClick={setResultsListOpen}
+            icon={{
+              type: TypesIcon.ROUNDEDRETURN,
+              viewBox: '0 0 28.451 26.164',
+              width: px(28.451),
+              height: px(26.164),
+              className: 'text-[#0a84fe]',
+              fill: '#0a84fe',
+            }}
+          />
         </div>
       </div>
     </div>

@@ -6,13 +6,13 @@ import { SwiperSlide } from 'swiper/react';
 
 import { getCards, sendCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import { CustomAlert, FooterSlider, HeaderColorBack, SearchCardModal } from '../../components';
+import { FooterSlider, SearchCardModal } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
 import { addLeadingZeros, standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
-import { CircleButton } from '../../new-architecture/shared';
+import { BackButton, CircleButton } from '../../new-architecture/shared';
 import { SortModal } from '../../new-architecture/shared/modal/components';
 import { format2DigitDate } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -84,7 +84,7 @@ export const ClubCardsPage = () => {
   console.log('CURRENT SORT OPTION---', sortOption);
   return (
     <div className="global-container ">
-      <HeaderColorBack onClick={() => navigate(-1)} />
+      <BackButton onClick={() => navigate(-1)} />
       <main>
         <div style={{ paddingBottom: px(80) }}>
           <p

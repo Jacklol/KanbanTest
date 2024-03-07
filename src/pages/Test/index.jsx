@@ -7,8 +7,6 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import React, { useEffect, useState } from 'react';
-import { Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
 
 import competition from '../../assets/images/competition.png';
 import {
@@ -24,14 +22,6 @@ import {
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { FishingMenu } from '../../components/fishing-menu';
-import { Icon } from '../../components/Icon';
-import { PriceMenu } from '../../components/price-menu';
-import { appealsPage, blockTheAccountPageTimeData } from '../../constants/Component';
-import { px } from '../../constants/Px';
-import { Textarea } from '../../new-architecture/shared';
-import { CheckboxFieldGroup } from '../../new-architecture/shared/checkbox-field-group';
-import { location } from '../../reducers/location/index';
-import { TypesIcon } from '../../types/TypesIcon';
 
 export const Test = () => {
   const [showInformationForm, setShowInformationForm] = useState(false);

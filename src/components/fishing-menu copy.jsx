@@ -1,14 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import { getEvent } from '../actions/event';
 import { px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
+import { galleryObjectSelector } from '../selectors/get-event';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { Filter } from './filter';
-import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
-import { galleryObjectSelector } from '../selectors/get-event';
-import { useSelector, useDispatch } from 'react-redux';
-import { getEvent } from '../actions/event';
 
 export const FishingMenu = ({
   objectDropdownList,
@@ -101,8 +100,7 @@ export const FishingMenu = ({
             bottom: px(54),
           }}
         >
-          <RoundedButton
-            bgShadow
+          <CircleButton
             onClick={() => {
               setShowFilters(true);
               setLocationsNameId({
@@ -110,15 +108,14 @@ export const FishingMenu = ({
                 title: objectDropdownList[0].title,
               });
             }}
-          >
-            <Icon
-              type={TypesIcon.PLUS}
-              width={px(19.785)}
-              height={px(19.785)}
-              viewBox="0 0 19.785 19.785"
-              fill="#0A84FE"
-            />
-          </RoundedButton>
+            icon={{
+              type: TypesIcon.PLUS,
+              viewBox: '0 0 19.785 19.785',
+              width: px(19.785),
+              heigh: px(19.785),
+              fill: '#0A84FE',
+            }}
+          />
         </div>
       )}
     </div>

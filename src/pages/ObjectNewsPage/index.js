@@ -8,11 +8,11 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
-import { Button, HeaderColorBack, PeriodDatepicker } from '../../components';
+import { Button, PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -490,7 +490,7 @@ export const ObjectNewsPage = () => {
     if (news && news[index]?.id && images[index].src) {
       /* console.log('update');
       await dispatch(updateNews({ id: news[index]?.id, data: formData })); */
-      for (let i = 0; i < images.length; i++) {
+      for (const [i, image] of images.entries()) {
         const formData = new FormData();
         formData.append(
           'title',
@@ -498,10 +498,10 @@ export const ObjectNewsPage = () => {
             ? inputsData?.title
             : news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.title || inputsData?.title,
         );
         formData.append(
@@ -510,10 +510,10 @@ export const ObjectNewsPage = () => {
             ? inputsData?.subtitle
             : news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.subtitle || inputsData?.subtitle,
         );
         formData.append(
@@ -522,10 +522,10 @@ export const ObjectNewsPage = () => {
             ? inputsData?.body
             : news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.body || inputsData?.body,
         );
         formData.append('priority', i);
@@ -536,10 +536,10 @@ export const ObjectNewsPage = () => {
             ? toISO8601(startDate, time)
             : news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.startsAt,
         ); // ?
         formData.append(
@@ -548,18 +548,18 @@ export const ObjectNewsPage = () => {
             ? toISO8601(endDate, endTime)
             : news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.startsAt,
         ); // ?
         if (
           news?.find(
             item =>
-              item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+              item?.images[item?.images.length - 1]?.url === image?.src ||
               `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[i]?.src,
+                image?.src,
           )?.id
         )
           await dispatch(
@@ -567,15 +567,15 @@ export const ObjectNewsPage = () => {
               data: formData,
               id: news?.find(
                 item =>
-                  item?.images[item?.images.length - 1]?.url === images[i]?.src ||
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
                   `${process.env.REACT_APP_STATIC_URL}${
                     item?.images[item?.images.length - 1]?.url
-                  }` === images[i]?.src,
+                  }` === image?.src,
               )?.id,
             }),
           );
         else {
-          formData.append('files', await urlToBlob(images[i].src));
+          formData.append('files', await urlToBlob(image.src));
           const { payload } = await dispatch(addNews(formData));
         }
       }
@@ -597,12 +597,10 @@ export const ObjectNewsPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack onClick={() => navigate('/user-object')} />
-        </div>
+        <BackButton onClick={() => navigate('/user-object')} />
         <div
           style={{
-            marginTop: px(79),
+            marginTop: px(29),
           }}
         >
           <div

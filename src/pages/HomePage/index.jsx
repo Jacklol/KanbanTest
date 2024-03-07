@@ -6,6 +6,7 @@ import ad5Image from '@assets/images/ad-5.png';
 import boomImage from '@assets/images/boom.png';
 import cocktailImage from '@assets/images/cocktail.png';
 import icecreamImage from '@assets/images/icecream.png';
+import mapBtnImg from '@assets/images/map-btn-img.png';
 import {
   default as sliderImage1,
   default as sliderImage2,
@@ -15,9 +16,7 @@ import {
 } from '@assets/images/slider/1.png';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
-import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import SettingsButton from '@components/settings-button';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -30,7 +29,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import { Popup } from '../../new-architecture/shared';
+import { CircleButton, Popup } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -85,10 +84,6 @@ export const HomePage = () => {
     setSubscription(e);
 
     setIsValidEmail(regexEmail.test(e));
-  };
-
-  const handleNavigateMap = () => {
-    navigate('/map');
   };
 
   useEffect(() => {
@@ -425,8 +420,26 @@ export const HomePage = () => {
       <div
         className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
       >
-        <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-        <MapButton onClick={handleNavigateMap} />
+        <CircleButton
+          onClick={() => {
+            navigate('/filter');
+          }}
+          icon={{
+            type: TypesIcon.SETTINGSFILTER,
+            viewBox: '0 0 20 20',
+            width: px(20),
+            height: px(20),
+            fill: '#ffffff',
+            stroke: '#0a84fe',
+          }}
+        />
+        <CircleButton
+          onClick={() => {
+            navigate('/map');
+          }}
+        >
+          <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
+        </CircleButton>
       </div>
 
       {showAdPopup && (
