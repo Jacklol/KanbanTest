@@ -53,6 +53,8 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
+  console.log(events);
+
   const PROFILE = events
     ? [
         { id: 100_000_000, name: profile?.name, iconName: '' },
@@ -62,7 +64,7 @@ export const SelectProfile = () => {
         // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' }
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
@@ -70,7 +72,9 @@ export const SelectProfile = () => {
           profile?.administered?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
         )
         ?.concat(
-          profile?.EventAdmin?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
+          profile?.EventAdmin?.filter(item => !events.map(ev => ev.id).includes(item.eventId))?.map(
+            admin => ({ ...admin.event, type: 'administeredObject' }),
+          ),
         )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
