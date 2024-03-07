@@ -44,8 +44,8 @@ export const ChatWithSupport = () => {
       <p className=" whitespace-pre-wrap font-normal" style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}>
         {`Надежная и эффективная помощь\nв разрешении технических проблем`}
       </p>
-      <div className="flex flex-col gap-[10px]" style={{ paddingTop: px(18) }}>
-        <div style={{ marginBottom: px(1) }} className="flex gap-[16.4px]">
+      <div className="flex flex-col" style={{ paddingTop: px(18), gap: px(10) }}>
+        <div style={{ marginBottom: px(1), gap:px(16.4) }} className="flex">
           <div>
             <Icon
               width={px(31.6)}
@@ -56,12 +56,12 @@ export const ChatWithSupport = () => {
           </div>
           <p className="font-normal">Ваша соц. сеть</p>
         </div>
-        <div className="flex justify-center gap-[30px]">
-          <div className="flex flex-col items-center gap-[13px]">
+        <div className="flex justify-center" style={{ gap: px(30)}}>
+          <div className="flex flex-col items-center" style={{gap:px(13)}}>
             <div>
               <Icon width={px(50)} height={px(50)} viewBox="0 0 50 50" type={TypesIcon.WHATSUP} />
             </div>
-            <div className="pl-[9px]">
+            <div style={{paddingLeft:px(9)}}>
               <Checkbox
                 checked={selectedMessager === 'whatsapp'}
                 onChange={() => handleMessagerSelect('whatsapp')}
@@ -69,11 +69,11 @@ export const ChatWithSupport = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-[12px]">
+          <div className="flex flex-col items-center" style={{gap:px(12)}}>
             <div>
               <Icon width={px(51)} height={px(51)} viewBox="0 0 51 51" type={TypesIcon.TELEGRAM} />
             </div>
-            <div className="pl-[9px]">
+            <div style={{paddingLeft:px(9)}}>
               <Checkbox
                 checked={selectedMessager === 'telegram'}
                 onChange={() => handleMessagerSelect('telegram')}
@@ -81,11 +81,11 @@ export const ChatWithSupport = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-[11px]">
-            <div className="mt-[-2px] opacity-50">
+          <div className="flex flex-col items-center" style={{gap:px(11)}}>
+            <div className=" opacity-50" style={{marginTop:px(-2)}}>
               <Icon width={px(50)} height={px(54)} viewBox="0 0 50 54" type={TypesIcon.VIBER} />
             </div>
-            <div className="pl-[9px]">
+            <div style={{paddingLeft:px(9)}} >
               {/* <Checkbox
                 checked={selectedMessager === 'viber'}
                 onChange={() => handleMessagerSelect('viber')}
