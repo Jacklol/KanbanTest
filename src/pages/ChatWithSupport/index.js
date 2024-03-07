@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Checkbox, Main } from '../../components';
+import { Button, Checkbox, Main } from '../../components';
 import { Icon } from '../../components/Icon';
 import { appealsPage } from '../../constants/Component';
 import { px } from '../../constants/Px';
@@ -40,12 +40,12 @@ export const ChatWithSupport = () => {
     }
   };
   return (
-    <Main title="Служба техподдержки" light>
-      <span className="block" style={{ fontSize: px(15), marginTop: px(24) }}>
-        Надежная и эффективная помощь в разрешении технических проблем
-      </span>
-      <div className="flex flex-col gap-[10px]" style={{ paddingTop: px(15) }}>
-        <div style={{ marginBottom: px(10) }} className="flex gap-[16.4px]">
+    <Main title="Служба техподдержки" light lineHeight={32} paddingTop={25}>
+      <p className=" whitespace-pre-wrap font-normal" style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}>
+        {`Надежная и эффективная помощь\nв разрешении технических проблем`}
+      </p>
+      <div className="flex flex-col gap-[10px]" style={{ paddingTop: px(18) }}>
+        <div style={{ marginBottom: px(1) }} className="flex gap-[16.4px]">
           <div>
             <Icon
               width={px(31.6)}
@@ -93,28 +93,15 @@ export const ChatWithSupport = () => {
             </div>
           </div>
         </div>
-        <button
-          type="button"
+        <Button
           onClick={handleLinkClick}
-          style={{
-            display: 'block',
-            fontSize: px(24),
-            lineHeight: px(32),
-            height: px(60),
-            paddingTop: px(13),
-            marginTop: px(10),
-            textAlign: 'center',
-            borderRadius: 0,
-            color: '#fff',
-            fontWeight: '400',
-            padding: 0,
-            background: '#0a84fe',
-          }}
+          borderRadius={0}
+          height={60}
           disabled={!selectedMessager}
           className={`w-fullC ${!selectedMessager && 'opacity-50'} `}
         >
           Перейти
-        </button>
+        </Button>
       </div>
     </Main>
   );
