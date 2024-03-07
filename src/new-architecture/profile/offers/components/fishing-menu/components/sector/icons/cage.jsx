@@ -1,7 +1,12 @@
 import React from 'react';
 
 export const CageIcon = props => (
-  <svg viewBox="0 0 57 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 57 36"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <g clipPath="url(#clip0_4031_2183)">
       <g opacity="0.5">
         <path

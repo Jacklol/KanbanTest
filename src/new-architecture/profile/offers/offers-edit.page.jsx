@@ -4,10 +4,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal, ScrollButtonsContainer } from '../../shared';
+import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
-import { AccessModal, AddLocationModal, FishingMenu, PriceModal } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersEditPage = () => {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ export const OffersEditPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -97,7 +97,7 @@ export const OffersEditPage = () => {
                 style={{
                   width: px(290),
                   marginBottom: px(10),
-                  paddingTop: px(9),
+                  paddingTop: px(9)
                 }}
               >
                 <Dropdown
@@ -388,7 +388,11 @@ export const OffersEditPage = () => {
             </div>
           </>
         )}
-        <ScrollButtonsContainer>
+        <div
+          className={`bottom_overlay-buttons ${
+            scrollActive ? 'scroll-active' : 'scroll-no-active'
+          }`}
+        >
           <CircleButton
             icon={{
               type: TypesIcon.ADDPLUS,
@@ -429,7 +433,7 @@ export const OffersEditPage = () => {
             }}
             onClick={() => setShowPriceMenuModal(true)}
           />
-        </ScrollButtonsContainer>
+        </div>
         {/* <div
           className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{
@@ -478,22 +482,27 @@ export const OffersEditPage = () => {
             onClick={() => setShowPriceMenuModal(true)}
           />
         </div> */}
-        <AddLocationModal
-          show={showAddLocationModal}
-          onClose={() => {
-            setShowFishingMenuModal(true);
-            setShowAddLocationModal(false);
-          }}
-        />
-        <AccessModal
-          activeIndex={activeIndex}
-          setActiveIndex={setActiveIndex}
-          openChoice={() => {}}
-          show={showAccessMenuModal}
-          onClose={() => setShowAccessMenuModal(false)}
-        />
-        <FishingMenu show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)} />
-        <PriceModal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)} />
+
+        <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
+          <AddLocation
+            onClose={() => {
+              setShowFishingMenuModal(true);
+              setShowAddLocationModal(false);
+            }}
+          />
+        </Modal>
+
+        <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+          <FishingMenu />
+        </Modal>
+
+        <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
+          <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
+        </Modal>
+
+        <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+          <Price />
+        </Modal>
       </main>
     </div>
   );

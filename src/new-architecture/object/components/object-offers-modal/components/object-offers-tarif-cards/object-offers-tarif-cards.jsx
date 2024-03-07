@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { TariffСard } from '../../../../../../components/tariff-card';
+import { TariffCard } from '../../../../../../components';
 import { px } from '../../../../../utils';
 
 const fillEmptyTariffCards = tariffCards => {
@@ -33,13 +33,13 @@ const fillEmptyTariffCards = tariffCards => {
   return filledTariffCards.slice(0, maxTariffCards);
 };
 
-export const ObjectOffersTariffСards = ({ tariffCards }) => {
+export const ObjectOffersTariffCards = ({ tariffCards }) => {
   const filledTariffCards = fillEmptyTariffCards(tariffCards);
 
   return (
     <div className="flex items-center justify-center" style={{ gap: px(10), height: px(150) }}>
       {filledTariffCards.map((tariff, index) => (
-        <TariffСard
+        <TariffCard
           key={index}
           price={tariff.cost}
           time={tariff.periodStart}
@@ -61,4 +61,4 @@ export const ObjectOffersTariffСards = ({ tariffCards }) => {
   );
 };
 
-export default ObjectOffersTariffСards;
+export default ObjectOffersTariffCards;

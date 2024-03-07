@@ -36,7 +36,7 @@ import {
   FieldGroupView,
   ObjectOffersIcons,
   ObjectOffersSectors,
-  ObjectOffersTariffСards,
+  ObjectOffersTariffCards,
   SortModal,
 } from './components';
 
@@ -491,8 +491,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               currentSector?.services?.includes('lure4') ||
               currentSector?.services?.includes('lure5') ||
               currentSector?.services?.includes('lure6') ||
-              currentSector?.services?.includes('lure7') ||
-              currentSector?.services?.includes('lure8')
+              currentSector?.services?.includes('lure7')
             : false,
         visible: eventType === 'SERVICE',
         label: currentSector?.services?.includes('lure1')
@@ -509,9 +508,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ? 'Прикормка 6'
                     : currentSector?.services?.includes('lure7')
                       ? 'Прикормка 7'
-                      : currentSector?.services?.includes('lure8')
-                        ? 'Прикормка 8'
-                        : '',
+                      : '',
       },
     ],
     [currentSector, eventType],
@@ -652,7 +649,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 </div>
                 <ObjectOffersSectors sectors={sortedSectors} setCurrentSector={setCurrentSector} />
                 <ObjectOffersIcons icons={icons} />
-                <ObjectOffersTariffСards tariffCards={tariffCards} />
+                <ObjectOffersTariffCards tariffCards={tariffCards} />
               </div>
             </div>
           )}
@@ -783,37 +780,39 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 )}
               </div>
             </div>
-            <div style={{ paddingTop: px(20) }}>
-              <p
-                className="container text-white"
-                style={{
-                  marginBottom: px(9),
-                  fontSize: px(32),
-                  lineHeight: px(43),
-                }}
-              >
-                На схеме
-              </p>
-              <div style={{ height: px(290), width: '100%' }}>
-                {currentSector?.schemas?.length > 0 ? (
-                  <Slider
-                    images={currentSector?.schemas?.map(schema => ({
-                      type: 'image',
-                      src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
-                    }))}
-                    setShowSearch={setShowSearch}
-                    sliderInRegistrationCard
-                    prevModalOpen
-                  />
-                ) : (
-                  <img
-                    className="h-full w-full object-cover"
-                    src={`${bannerPlaceholder}`}
-                    alt="bannerPlaceholder"
-                  />
-                )}
+            {eventType !== 'SERVICE' && (
+              <div style={{ paddingTop: px(20) }}>
+                <p
+                  className="container text-white"
+                  style={{
+                    marginBottom: px(9),
+                    fontSize: px(32),
+                    lineHeight: px(43),
+                  }}
+                >
+                  На схеме
+                </p>
+                <div style={{ height: px(290), width: '100%' }}>
+                  {currentSector?.schemas?.length > 0 ? (
+                    <Slider
+                      images={currentSector?.schemas?.map(schema => ({
+                        type: 'image',
+                        src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
+                      }))}
+                      setShowSearch={setShowSearch}
+                      sliderInRegistrationCard
+                      prevModalOpen
+                    />
+                  ) : (
+                    <img
+                      className="h-full w-full object-cover"
+                      src={`${bannerPlaceholder}`}
+                      alt="bannerPlaceholder"
+                    />
+                  )}
+                </div>
               </div>
-            </div>
+            )}
             <div style={{ paddingTop: px(20) }}>
               <p
                 className="container text-white"
@@ -860,6 +859,19 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ].filter(item => currentSector?.landscape?.includes(item?.value))}
                   />
                 )}
+                {eventType === 'FISHING' && currentSector?.conditions?.length > 0 && (
+                  <FieldGroupView
+                    title="Условия на месте"
+                    items={[
+                      { id: 1, label: 'Стоянка у места ловли', value: 'parking' },
+                      { id: 2, label: 'Электричество', value: 'electricity' },
+                      { id: 3, label: 'Wi-Fi', value: 'wifi' },
+                      { id: 4, label: 'Видеонаблюдение', value: 'video' },
+                      { id: 5, label: 'Туалет', value: 'toilet' },
+                      { id: 6, label: 'Уборка мусора', value: 'cleaning' },
+                    ].filter(item => currentSector?.conditions?.includes(item?.value))}
+                  />
+                )}
                 {currentSector?.objects?.length > 0 && (
                   <FieldGroupView
                     title={`${
@@ -878,12 +890,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                             { label: 'Эко-Домик', value: 'ecoHouse' },
                             { label: 'Вагончик', value: 'trailer' },
                             { label: 'Сафари - тент,лодж,...', value: 'safari' },
+                            { label: 'Коттедж', value: 'cottage' },
+                            { label: 'Баня, сауна, ...', value: 'bath' },
                           ].filter(item => currentSector?.objects?.includes(item?.value))
                         : eventType === 'REST'
                           ? [
                               { label: 'Отель', value: 'hotel' },
                               { label: 'Коттедж', value: 'cottage' },
-                              { label: 'Домик', value: 'littleHouse' },
+                              { label: 'Домик', value: 'house' },
+                              { label: 'Эко - Домик', value: 'ecoHouse' },
                               { label: 'Беседка', value: 'alcovObject' },
                               { label: 'Сафари - тент,лодж,...', value: 'safariTent' },
                               { label: 'Баня,сауна,...', value: 'bath' },
@@ -970,7 +985,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       ),
                     )}
                   />
-                ) : eventType === 'REST' && currentSector?.facilities?.length > 0 ? (
+                ) : eventType === 'REST' && currentSector?.conveniences?.length > 0 ? (
                   <FieldGroupView
                     title="Удобства в объекте"
                     items={[
@@ -997,7 +1012,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
                       { id: 18, label: 'Охрана', value: 'guard' },
                       { id: 19, label: 'Уборка мусора', value: 'cleaning' },
-                    ].filter(item => currentSector?.conditions?.includes(item?.value))}
+                    ].filter(item => currentSector?.conveniences?.map(c => c === item?.value))}
                   />
                 ) : (
                   ''
@@ -1010,19 +1025,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       { label: 'Спортивная', value: 'sport' },
                       { label: 'Любительская', value: 'love' },
                     ].filter(item => currentSector?.fishingType === item?.value)}
-                  />
-                )}
-                {eventType === 'FISHING' && currentSector?.conditions?.length > 0 && (
-                  <FieldGroupView
-                    title="Условия на месте"
-                    items={[
-                      { id: 1, label: 'Стоянка у места ловли', value: 'parking' },
-                      { id: 2, label: 'Электричество', value: 'electricity' },
-                      { id: 3, label: 'Wi-Fi', value: 'wifi' },
-                      { id: 4, label: 'Видеонаблюдение', value: 'video' },
-                      { id: 5, label: 'Туалет', value: 'toilet' },
-                      { id: 6, label: 'Уборка мусора', value: 'cleaning' },
-                    ].filter(item => currentSector?.conditions?.includes(item?.value))}
                   />
                 )}
                 {eventType === 'FISHING' && currentSector?.discipline?.length > 0 && (
@@ -1187,9 +1189,25 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   <FieldGroupView
                     title="Услуги"
                     items={[
-                      { label: 'Лодка', value: 'boatService' },
-                      { label: 'Снасти', value: 'snastiService' },
-                      { label: 'Прикормка', value: 'foodService' },
+                      { label: 'Прокат лодки', value: 'boat' },
+                      { label: 'Со своей лодкой', value: 'myBoat' },
+                      { label: 'Аренда кораблика', value: 'dinghy' },
+                      { label: 'Со своим корабликом', value: 'myDinghy' },
+                      { label: 'Аренда мата для рыбы', value: 'fishMat' },
+                      { label: 'Аренда удилища', value: 'fishingRod' },
+                      { label: 'Аренда спиннинга', value: 'spinning' },
+                      { label: 'Аренда подсака', value: 'landingNet' },
+                      { label: 'Садок', value: 'cage' },
+                      { label: 'Аренда маркер. поплавка', value: 'float' },
+                      { label: 'Инструктор', value: 'instructor' },
+                      { label: 'Аренда мангала', value: 'grill' },
+                      { label: 'Прикормка № 1', value: 'lure1' },
+                      { label: 'Прикормка № 2', value: 'lure2' },
+                      { label: 'Прикормка № 3', value: 'lure3' },
+                      { label: 'Прикормка № 4', value: 'lure4' },
+                      { label: 'Прикормка № 5', value: 'lure5' },
+                      { label: 'Прикормка № 6', value: 'lure6' },
+                      { label: 'Прикормка № 7', value: 'lure7' },
                     ].filter(item => currentSector?.services?.includes(item?.value))}
                   />
                 )}

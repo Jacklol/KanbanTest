@@ -4,7 +4,7 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const TariffСard = ({
+export const TariffCard = ({
   price,
   time,
   endTime,
@@ -89,4 +89,4 @@ export const TariffСard = ({
   </div>
 );
 
-export default TariffСard;
+export default TariffCard;

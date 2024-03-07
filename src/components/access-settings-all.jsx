@@ -71,7 +71,6 @@ export const AccessSettingsAll = () => {
     weekends,
     refund0,
     refund50,
-    refund75,
     openStart,
     openEnd,
     isOpen,
@@ -94,7 +93,6 @@ export const AccessSettingsAll = () => {
             workdays,
             refund0,
             refund50,
-            refund75,
             isOpen,
             openStart,
             openEnd,
@@ -267,36 +265,14 @@ export const AccessSettingsAll = () => {
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
           <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-            <span
-              style={{ color: '#0A84FE' }}
-              onClick={() => setShowSeventyPicker(true)}
-              aria-hidden
-            >
-              {refund75 || '75 %'}
-            </span>{' '}
-            возврат в период (часов)
+            75 % возврат за (часов)
           </p>
           <p
             style={{ fontSize: px(20), lineHeight: px(20) }}
             className="font-normal text-[#39CA24]"
           >
-            72-120
+            72
           </p>
-          <Picker
-            singleItem
-            title="Начало от номера"
-            show={showSeventyPicker}
-            onClose={() => setShowSeventyPicker(false)}
-            data={{
-              refund75: interestData.interest.slice(50, -1),
-            }}
-            onChange={({ refund75 }) => setAllownaceGroup({ refund75 })}
-            value={{
-              refund75,
-            }}
-            button
-            isLine
-          />
         </div>
 
         <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>

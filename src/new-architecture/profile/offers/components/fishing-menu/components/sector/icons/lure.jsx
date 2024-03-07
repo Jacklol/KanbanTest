@@ -1,7 +1,12 @@
 import React from 'react';
 
 export const LureIcon = props => (
-  <svg viewBox="0 0 27 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+   viewBox="0 0 27 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <circle opacity="0.5" cx="6.5" cy="8.5" r="3.5" fill="currentColor" />
     <circle opacity="0.5" cx="11.5" cy="2.5" r="2.5" fill="currentColor" />
     <circle opacity="0.5" cx="11" cy="15" r="2" fill="currentColor" />

@@ -1,7 +1,12 @@
 import React from 'react';
 
 export const ShoreIcon = props => (
-  <svg viewBox="0 0 31 29" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 31 29"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <g clipPath="url(#clip0_4031_1715)">
       <g opacity="0.5">
         <path d="M15.3066 17.547V13.853H9.00264V17.547H15.3066Z" fill="currentColor" />

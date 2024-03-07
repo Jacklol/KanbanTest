@@ -99,7 +99,7 @@ export { StyledShema } from './styled-shema';
 export { StyledVideo } from './styled-video';
 export { Switch } from './switch';
 export { Tabs } from './tabs';
-export { TariffСard } from './tariff-card';
+export { TariffCard } from './tariff-card';
 export { TariffInfo } from './tariff-info';
 export { TruncatedText } from './trancated-text';
 export { YandexMap } from './yandex-map';

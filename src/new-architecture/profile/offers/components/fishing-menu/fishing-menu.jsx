@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 
 import { px } from '../../../../../constants/Px';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, Dropdown, ScrollButtonsContainer } from '../../../../shared';
+import { CircleButton, Dropdown } from '../../../../shared';
 import { useProfile } from '../../../hooks';
 import { sortOptions } from '../../constants/sort-options';
 import { mapSectorToFields } from '../../helpers/sector.helpers';
@@ -24,7 +24,7 @@ export const FishingMenu = () => {
     [JSON.stringify(locations), selectedLocationId],
   );
 
-  const { sections: sectors, type: locationCategory } = selectedLocation || {};
+  const { sections: sectors, type: locationCategory } = selectedLocation;
 
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
@@ -103,8 +103,14 @@ export const FishingMenu = () => {
           )}
         </div>
       </div>
-      {/* {!showSectorForm && (
-        <ScrollButtonsContainer>
+      {!showSectorForm && (
+        <div
+          className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
+          style={{
+            bottom: px(54),
+            gap: px(10),
+          }}
+        >
           <CircleButton
             onClick={() => {
               setCurrentSector();
@@ -118,7 +124,7 @@ export const FishingMenu = () => {
               fill: '#0A84FE',
             }}
           />
-          {sortedSectors?.length > 0 && (
+          {sortedSectors.length > 0 && (
             <CircleButton
               onClick={() => setShowSortModal(true)}
               icon={{
@@ -131,8 +137,8 @@ export const FishingMenu = () => {
               className="text-[#0A84FE]"
             />
           )}
-        </ScrollButtonsContainer>
-      )} */}
+        </div>
+      )}
 
       <SortModal
         show={showSortModal}

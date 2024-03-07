@@ -2,18 +2,18 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
 import { CircleButton, Icon, Modal } from '../../shared';
 import { px } from '../../utils';
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
-import { AccessModal, AddLocationModal, FishingMenu, PriceModal } from './components';
+import { Access, AddLocation, FishingMenu, Price } from './components';
 
 export const OffersPage = () => {
   const navigate = useNavigate();
-  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
+  const [showAddLocaionModal, setShowAddLocationModal] = useState(false);
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [showAccessMenuModal, setShowAccessMenuModal] = useState(false);
   const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
@@ -133,7 +133,7 @@ export const OffersPage = () => {
                 ? `${process.env.REACT_APP_STATIC_URL}${
                     object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
                   }`
-                : avatarPlaceholder
+                : `${avatarPlaceholder}`
             }
             alt="map"
             style={{
@@ -192,16 +192,26 @@ export const OffersPage = () => {
         />
       </section>
 
-      <AddLocationModal
-        show={showAddLocationModal}
-        onClose={() => {
-          setShowFishingMenuModal(true);
-          setShowAddLocationModal(false);
-        }}
-      />
-      <AccessModal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)} />
-      <FishingMenu show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)} />
-      <PriceModal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)} />
+      <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
+        <AddLocation
+          onClose={() => {
+            setShowFishingMenuModal(true);
+            setShowAddLocationModal(false);
+          }}
+        />
+      </Modal>
+
+      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+        <FishingMenu />
+      </Modal>
+
+      <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
+        <Access />
+      </Modal>
+
+      <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+        <Price />
+      </Modal>
     </>
   );
 };
