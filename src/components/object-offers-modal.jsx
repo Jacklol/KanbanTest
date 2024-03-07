@@ -1,26 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { getLocations } from '../actions/location/thunks';
 import offersBackground from '../assets/images/offers-bg.png';
-import {
-  filterObjectBathData,
-  filterObjectData,
-  filterObjectLandscapeData,
-  filterObjectRestData,
-  filterPlaceData,
-  fishingFilterData,
-} from '../constants/Component/index';
+import { filterObjectData, filterPlaceData, fishingFilterData } from '../constants/Component/index';
 import { px } from '../constants/Px';
 import { galleryObjectSelector } from '../selectors/get-event';
-import { locationsSelector } from '../selectors/location';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import { Icon } from './Icon';
 import { ObjectOffersCharacteristics } from './object-offers-characteristics';
 import { ObjectOffersIcons } from './object-offers-icons';
 import { ObjectOffersSectors } from './object-offers-sectors';
-import { ObjectOffersTarifCards } from './object-offers-tarif-cards';
+import { ObjectOffersTariffСards } from './object-offers-tarif-cards';
 import { Slider } from './slider';
 
 export const ObjectOffersModal = ({
@@ -30,7 +21,6 @@ export const ObjectOffersModal = ({
   activeTarifIndex,
   icons,
   setShowSearch,
-  event,
   locations,
 }) => {
   const gallery = useSelector(galleryObjectSelector);
@@ -102,7 +92,7 @@ export const ObjectOffersModal = ({
           <div className="" style={{ paddingTop: px(10), paddingBottom: px(20) }}>
             <ObjectOffersIcons icons={icons} />
           </div>
-          <ObjectOffersTarifCards activeTarifIndex={activeTarifIndex} />
+          <ObjectOffersTariffСards activeTarifIndex={activeTarifIndex} />
         </div>
       </div>
       <div>

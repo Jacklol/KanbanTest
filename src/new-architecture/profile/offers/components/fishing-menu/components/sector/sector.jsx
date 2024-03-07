@@ -30,6 +30,8 @@ import {
   SpinningIcon,
 } from './icons';
 import { BoatIcon } from './icons/boat';
+import { IceText } from './icons/iceText';
+import { SnowFlakeIcon } from './icons/snowflake';
 
 const orderObject = unordered =>
   Object.keys(unordered)
@@ -189,7 +191,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
             }}
           />
         </div>
-      ) : sector?.direction?.includes?.('winter') ? (
+      ) : sector?.place?.includes?.('winterFromIce') ? (
         <div
           style={{
             paddingTop: px(8),
@@ -470,17 +472,41 @@ export const Sector = ({ sector, active, onClick, id }) => {
               {sector?.number}
             </p>
           </div>
-          <p
-            style={{
-              fontSize: px(15),
-              lineHeight: px(20),
-            }}
-            className={`${
-              active ? 'text-[#000000]' : 'text-[#FFFFFF]'
-            } text-center font-normal opacity-50`}
-          >
-            сектор
-          </p>
+          <div className="relative">
+            {sector?.direction?.includes('winter') && (
+              <div className="absolute top-1/2 w-full -translate-y-1/2 text-[#FFFFFF]">
+                <div style={{ marginLeft: px(4) }}>
+                  <SnowFlakeIcon
+                    style={{
+                      width: px(14),
+                      height: px(14),
+                      color: '#FFFFFF',
+                    }}
+                  />
+                </div>
+                <div className="absolute top-1/2 -translate-y-1/2" style={{ right: px(-6) }}>
+                  <IceText
+                    style={{
+                      width: px(24),
+                      height: px(14),
+                      color: '#FFFFFF',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+            <p
+              style={{
+                fontSize: px(15),
+                lineHeight: px(20),
+              }}
+              className={`${
+                active ? 'text-[#000000]' : 'text-[#FFFFFF]'
+              } text-center font-normal opacity-50`}
+            >
+              сектор
+            </p>
+          </div>
         </>
       )}
 

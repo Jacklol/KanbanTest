@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { sumThreeStrings } from '../constants/Function';
 import { px } from '../constants/Px';
 
-export const TarifInfo = ({
+export const TariffInfo = ({
   openPicker,
   header,
   pickerDate,
@@ -449,4 +449,4 @@ export const TarifInfo = ({
   );
 };
 
-export default TarifInfo;
+export default TariffInfo;

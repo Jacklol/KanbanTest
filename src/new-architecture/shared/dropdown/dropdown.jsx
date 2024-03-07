@@ -6,7 +6,7 @@ import { Icon } from '../icon';
 
 export const Dropdown = ({ items, value, light, onChange, style }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState(items?.find(i => i?.value === value));
+  const [selected, setSelected] = useState(items?.find(i => i?.value === value || items?.[0]));
 
   useEffect(() => {
     if (onChange) onChange(selected?.value);

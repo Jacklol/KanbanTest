@@ -141,7 +141,7 @@ export const ObjectPage = () => {
 
           <main>
             <div className="relative" style={{ marginBottom: px(75) }}>
-              <div>
+              <div style={{ height: px(250) }}>
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
@@ -149,10 +149,14 @@ export const ObjectPage = () => {
                       object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl
                     }`}
                     alt="heroImage"
-                    className="w-full"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
-                  <img src={bannerPlaceholder} alt="banner-placeholder" />
+                  <img
+                    className="h-full w-full object-cover"
+                    src={bannerPlaceholder}
+                    alt="banner-placeholder"
+                  />
                 )}
               </div>
               <div
@@ -344,7 +348,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'GAME')
                               ?.imageUrl ? (
@@ -354,7 +358,7 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Рыбалка"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (
@@ -377,7 +381,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'RECREATION')
                               ?.imageUrl ? (
@@ -387,11 +391,15 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Игра"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <img
+                                className="h-full w-full object-cover"
+                                src={bannerPlaceholder}
+                                alt="banner-placeholder"
+                              />
                             )}
                           </div>
                           <p
@@ -410,7 +418,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'SERVICE') ? (
                               <img
@@ -419,7 +427,7 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Игра"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (

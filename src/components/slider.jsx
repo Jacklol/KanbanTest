@@ -6,7 +6,7 @@ import 'swiper/scss';
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -31,9 +31,12 @@ export const Slider = ({
   gallery,
   setAddSlide,
   openModal,
-  isOpen,
+  prevModalOpen,
 }) => {
-  console.log('isOpen:', isOpen);
+  const { state } = useLocation();
+  useEffect(() => {
+    console.log('state', state);
+  }, [state]);
   const navigate = useNavigate();
   const id = useSelector(authActiveIdSelector);
 
@@ -87,7 +90,7 @@ export const Slider = ({
 
   const openPopup = inx => {
     setSelectedSlideIndex(inx);
-    navigate('/slider', { state: { images, isOpen } });
+    navigate('/slider', { state: { images, isOpen: prevModalOpen } });
   };
 
   return (
@@ -125,7 +128,7 @@ export const Slider = ({
               src={img.src}
               className="slider__image"
               alt={`slider-${index_}`}
-              onClick={sliderInRegistrationCard ? null : () => openPopup(index_)}
+              onClick={() => openPopup(index_)}
               aria-hidden
             />
           ) : img.type === 'youtube' ? (

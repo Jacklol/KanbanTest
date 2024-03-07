@@ -1,64 +1,36 @@
-import React, { useMemo } from 'react';
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { TypesIcon } from '../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../shared';
 import { px } from '../../../../../utils';
 
-export const ObjectOffersIcons = ({ icon }) => (
-  <div style={{ gap: px(8) }} className="flex items-center justify-center">
-    <div style={{ gap: px(8) }} className="flex items-center justify-center">
-      <div
-        className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          // eslint-disable-next-line sonarjs/no-duplicate-string
-          icon !== 'shore' && 'opacity-30'
-        }`}
-        style={{ width: px(42), height: px(43) }}
-        disabled
-      >
-        <Icon
-          type={TypesIcon.SHORELANDSCAPEAVATAR}
-          viewBox="0 0 31 29"
-          width={px(31)}
-          height={px(29)}
-        />
-      </div>
-      <div
-        className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          icon !== 'tent' && 'opacity-30'
-        }`}
-        style={{ width: px(42), height: px(43) }}
-        disabled
-      >
-        <Icon type={TypesIcon.CANOPYAVATAR} viewBox="0 0 35 27" width={px(35)} height={px(27)} />
-      </div>
-      <div
-        className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          icon !== 'house' && 'opacity-30'
-        }`}
-        style={{ width: px(42), height: px(43) }}
-        disabled
-      >
-        <Icon type={TypesIcon.HOUSEAVATAR} viewBox="0 0 27 30" width={px(27)} height={px(30)} />
-      </div>
-      <div
-        className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          icon !== 'free' && 'opacity-30'
-        }`}
-        style={{ width: px(42), height: px(43) }}
-        disabled
-      >
-        <Icon type={TypesIcon.FREEZONEAVATAR} viewBox="0 0 36 35" width={px(36)} height={px(35)} />
-      </div>
-      <div
-        className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] text-white ${
-          icon !== 'bath' && 'opacity-30'
-        }`}
-        style={{ width: px(42), height: px(43) }}
-        disabled
-      >
-        <Icon type={TypesIcon.BATHHOUSEAVATAR} viewBox="0 0 36 33" width={px(36)} height={px(33)} />
-      </div>
-    </div>
+export const ObjectOffersIcons = ({ icons }) => (
+  <div
+    className="w-full"
+    style={{
+      gap: px(8),
+      marginTop: px(10),
+      marginBottom: px(20),
+      height: px(43),
+      paddingLeft: px(15),
+      paddingRight: px(15),
+    }}
+  >
+    <Swiper spaceBetween={8} slidesPerView={6}>
+      {icons
+        ?.filter(icon => icon.visible === true)
+        .map(icon => (
+          <SwiperSlide key={icon?.id}>
+            <div
+              className={`flex items-center justify-center rounded-[15%] border-[1px] border-solid border-[#444444] ${
+                icon?.active ? '' : 'opacity-30'
+              }`}
+              style={{ width: px(42), height: px(43), paddingLeft: px(6), paddingRight: px(6) }}
+            >
+              <div className="active">{icon?.element}</div>
+            </div>
+          </SwiperSlide>
+        ))}
+    </Swiper>
   </div>
 );
 
