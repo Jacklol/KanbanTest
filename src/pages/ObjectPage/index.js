@@ -569,31 +569,6 @@ export const ObjectPage = () => {
             ]}
           />
         </main>
-<<<<<<< HEAD
-        {/* <ScrollUpToTopArrow
-          scrollActive={scrollActiveBottom}
-          handleScrollToTop={handleScrollToTop}
-        />
-        <ScrollButtonsContainer>
-        <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-        <MapButton onClick={handleNavigateMap} />
-      </ScrollButtonsContainer>
-        <Modal isOpen={show} onClose={() => setShowAdPopup(false)}>
-          {styledComponent === 'Attachment' && (
-            <StyledAttachment index={index} data={data} setIndex={setIndex} />
-          )}
-          {styledComponent === 'Gallery' && (
-            <StyledGallery
-              index={galleryIndex}
-              data={data}
-              setIndex={setGalleryIndex}
-              setAddSlide={setAddSlide}
-              addSlide={addSlide}
-            />
-          )}
-        </Modal> */}
-=======
->>>>>>> develop
       </div>
       <Modal
         isOpen={showAdPopup}

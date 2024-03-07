@@ -27,7 +27,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import { CircleButton, Modal, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
+import { CircleButton, Popup } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -100,6 +100,7 @@ export const HomePage = () => {
 
   useEffect(() => {
     if (window.location.hash === '#ad') {
+      toggleLockClass();
       setShowAdPopup(true);
     }
   }, []);
@@ -138,7 +139,6 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
-
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -372,7 +372,9 @@ export const HomePage = () => {
       </main>
       <Footer />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
-      <ScrollButtonsContainer>
+      <div
+        className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
+      >
         <CircleButton
           onClick={() => {
             navigate('/filter');
@@ -393,24 +395,21 @@ export const HomePage = () => {
         >
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
-      </ScrollButtonsContainer>
+      </div>
 
-      <Modal
-        show={showAdPopup}
-        onClose={() => {
-          setShowAdPopup(false);
-        }}
-      >
-        <div className="home__ad-container-overflow">
-          <div className="home__ad home__ad--5">
-            <div className="container">
-              <Link to="https://yudginstudio.by" target="_blank">
-                <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
-              </Link>
+      {showAdPopup && (
+        <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
+          <div className="home__ad-container-overflow">
+            <div className="home__ad home__ad--5">
+              <div className="container">
+                <Link to="https://yudginstudio.by" target="_blank">
+                  <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </Modal>
+        </DraggableModal>
+      )}
     </div>
   );
 };
