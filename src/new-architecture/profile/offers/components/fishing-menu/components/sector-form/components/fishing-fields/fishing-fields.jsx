@@ -21,7 +21,7 @@ export const FishingFields = ({ error }) => {
     setData: setProfile,
     initialState: { sectorFields: defaultSectorFields },
   } = useProfile();
-
+  console.log('sectorFields', sectorFields);
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
   const [division3, setDivision3] = useState(false);
@@ -51,15 +51,21 @@ export const FishingFields = ({ error }) => {
     fish,
     capacityNumber,
     freeZoneNumber,
+    winterFromIceNumber,
     photos,
     schemas,
   } = sectorFields || {};
 
   useLayoutEffect(() => {
-    if (place?.includes?.('free')) {
+    if (place?.includes?.('free') && !place?.includes?.('winterFromIce')) {
       if (place?.length > 2)
         setSectorFields({
           place: ['free', place?.filter(p => p !== 'free')?.[1]],
+        });
+    } else if (place?.includes?.('winterFromIce') && !place?.includes?.('free')) {
+      if (place?.length > 2)
+        setSectorFields({
+          place: ['winterFromIce', place?.filter(p => p !== 'winterFromIce')?.[1]],
         });
     } else if (place?.length > 1) setSectorFields({ place: [place[1]] });
   }, [place]);
@@ -102,6 +108,24 @@ export const FishingFields = ({ error }) => {
                 formatValue: c => c?.freeZoneNumber,
               },
             },
+            {
+              label: 'ЗИМНЯЯ СО ЛЬДА',
+              value: 'winterFromIce',
+              picker: {
+                title: 'ЗИМНЯЯ СО ЛЬДА',
+                data: {
+                  winterFromIceNumber: assistantDataWithZero?.assistant.map(mappedItem =>
+                    mappedItem.toString(),
+                  ),
+                },
+                value: {
+                  winterFromIceNumber,
+                },
+                onChange: setSectorFields,
+                formatValue: c => c?.winterFromIceNumber,
+              },
+            },
+
             { label: 'Мостик', value: 'bridge' },
             { label: 'Понтон', value: 'pontoon' },
             { label: 'Английский', value: 'english' },
@@ -109,7 +133,10 @@ export const FishingFields = ({ error }) => {
           ]}
           value={place}
           onChange={place => setSectorFields({ place })}
-          onClear={() => setSectorFields({ freeZoneNumber: defaultSectorFields?.freeZoneNumber })}
+          onClear={() => {
+            setSectorFields({ freeZoneNumber: defaultSectorFields?.freeZoneNumber });
+            setSectorFields({ winterFromIceNumber: defaultSectorFields?.winterFromIceNumber });
+          }}
         />
         <CheckboxFieldGroup
           multiple
@@ -318,9 +345,12 @@ export const FishingFields = ({ error }) => {
               setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
             }
           />
-          <div className="flex flex-row items-center justify-between"  style={{
-          paddingBottom:px(20)
-        }}>
+          <div
+            className="flex flex-row items-center justify-between"
+            style={{
+              paddingBottom: px(20),
+            }}
+          >
             <Button
               fontSize={20}
               lineHeight={26}

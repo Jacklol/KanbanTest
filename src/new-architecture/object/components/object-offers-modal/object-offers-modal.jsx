@@ -85,8 +85,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         ),
         active:
           eventType === 'FISHING'
-            ? !currentSector?.place?.free &&
-              !currentSector?.place?.ice &&
+            ? !currentSector?.place?.some(item => item.name === 'winterFromIce') &&
+              !currentSector?.place?.some(item => item.name === 'free') &&
               !currentSector?.objects?.includes('cottage') &&
               !currentSector?.objects?.includes('bath') &&
               !currentSector?.objects?.includes('safari') &&
@@ -119,7 +119,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'FISHING' ? currentSector?.place.free === 'true' : false,
+        active:
+          eventType === 'FISHING' ? currentSector?.place.some(item => item.name === 'free') : false,
         visible: eventType === 'FISHING',
         label: 'FREE ZONE',
       },
@@ -134,9 +135,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             }}
           />
         ),
-        active: eventType === 'FISHING' ? currentSector?.place.ice === true : false,
+        active:
+          eventType === 'FISHING'
+            ? currentSector?.place.some(item => item.name === 'winterFromIce')
+            : false,
         visible: eventType === 'FISHING',
-        label: 'ICE',
+        label: 'ЗИМНЯЯ СО ЛЬДА',
       },
       {
         id: 4,
@@ -833,16 +837,36 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ]}
                   />
                 )}
-                {currentSector?.place && Object?.values(currentSector?.place).includes('true') && (
+                {currentSector?.place.length > 0 && (
                   <FieldGroupView
                     title="Место"
                     items={[
-                      { label: 'FREE ZONE', value: 'free', number: currentSector?.place?.number },
+                      {
+                        label: 'FREE ZONE',
+                        value: 'free',
+                        number: currentSector?.place?.find(
+                          item => item?.name === 'free' && item.value,
+                        ),
+                      },
+                      {
+                        label: 'FREE ZONE',
+                        value: 'free',
+                        number: currentSector?.place?.find(
+                          item => item?.name === 'free' && item.value,
+                        ),
+                      },
+                      {
+                        label: 'ЗИМНЯЯ СО ЛЬДА',
+                        value: 'winterFromIce',
+                        number: currentSector?.place?.find(
+                          item => item?.name === 'winterFromIce' && item.value,
+                        ),
+                      },
                       { label: 'Мостик', value: 'bridge' },
                       { label: 'Понтон', value: 'pontoon' },
                       { label: 'Английский', value: 'english' },
                       { label: 'Дикий берег', value: 'wild' },
-                    ].filter(item => currentSector?.place[item.value] === 'true')}
+                    ].filter(item => currentSector?.place?.map(p => p.name) === item.value)}
                   />
                 )}
                 {currentSector?.landscape?.length > 0 && (

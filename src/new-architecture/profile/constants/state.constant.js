@@ -13,6 +13,7 @@ export const INITIAL_STATE = {
     name: '',
     objectDescription: '',
     freeZoneNumber: 0,
+    winterFromIceNumber: 0,
     capacityNumber: 0,
     sleepPlaces: 0,
     facilities: undefined,
