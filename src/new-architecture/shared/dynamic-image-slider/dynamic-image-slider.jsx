@@ -285,13 +285,11 @@ export const DynamicImageSlider = ({
             src: item?.src,
             first: item?.first,
           },
-          crop:
-            item?.crop ?? schemas
-              ? { width: 141, height: 215 }
-              : defaultCrop ?? {
-                  width: 320,
-                  height: 290,
-                },
+          crop: item?.crop ??
+            defaultCrop ?? {
+              width: 320,
+              height: 290,
+            },
         }))}
       />
     </>
