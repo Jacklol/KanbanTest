@@ -18,6 +18,7 @@ import { TypesIcon } from '../types/TypesIcon';
 import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { Modal } from './portals';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -234,15 +235,14 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           </li>
         </ul>
       </nav>
-
-      <DraggableModal
-        show={showSearch}
+      <Modal
+        isOpen={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
-      </DraggableModal>
+      </Modal>
       {showFilter}
     </header>
   );

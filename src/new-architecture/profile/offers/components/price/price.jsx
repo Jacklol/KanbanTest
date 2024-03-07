@@ -7,7 +7,14 @@ import { changeSectionGroup } from '../../../../../actions/section-group/thunks'
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Icon, Picker } from '../../../../shared';
+import {
+  Button,
+  CircleButton,
+  Dropdown,
+  Icon,
+  Picker,
+  ScrollButtonsContainer,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -385,49 +392,42 @@ export const Price = () => {
       )}
 
       {selectedSector && (
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={() => setShowGroupPicker(true)}
+            icon={{
+              type: TypesIcon.MOVETOANOTHERGROUP,
+              viewBox: '0 0 26.215 30.616',
+              width: px(26.215),
+              height: px(30.616),
             }}
-            className="flex"
-          >
-            <CircleButton
-              onClick={() => setShowGroupPicker(true)}
-              icon={{
-                type: TypesIcon.MOVETOANOTHERGROUP,
-                viewBox: '0 0 26.215 30.616',
-                width: px(26.215),
-                height: px(30.616),
-              }}
-            />
-            {/* TODO */}
-            <CircleButton
-              onClick={async () => {
-                await handleMoveSector({
-                  data: {
-                    connect: {
-                      sectionIds: [],
-                    },
-                    disconnect: {
-                      sectionIds: [selectedSector],
-                    },
+          />
+          {/* TODO */}
+          <CircleButton
+            onClick={async () => {
+              await handleMoveSector({
+                data: {
+                  connect: {
+                    sectionIds: [],
                   },
-                  id: locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
-                });
-                setProfile({ selectedSector: undefined });
-              }}
-              icon={{
-                type: TypesIcon.SMALLBASKET,
-                viewBox: '0 0 20.5 25.231',
-                width: px(20.5),
-                height: px(25.231),
-              }}
-            />
-          </div>
-        </div>
+                  disconnect: {
+                    sectionIds: [selectedSector],
+                  },
+                },
+                id: locations
+                  ?.find(item => item.id === selectedLocationId)
+                  ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+              });
+              setProfile({ selectedSector: undefined });
+            }}
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
+        </ScrollButtonsContainer>
       )}
       <Picker
         singleItem

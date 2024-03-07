@@ -19,6 +19,7 @@ import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 const startPeriod = `Начало периода`;
 const endPeriod = `Конец периода`;
@@ -1313,45 +1314,36 @@ export const SelectionPage = () => {
             openPrice();
           }}
         />
-
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={handleSelectedAll}
+            icon={{
+              type: TypesIcon.GROUP,
+              viewBox: '0 0 30.783 30.783',
+              width: px(30.783),
+              height: px(30.783),
             }}
-            className="flex"
-          >
+          />
+          {selectedItems?.length ? (
             <CircleButton
-              onClick={handleSelectedAll}
               icon={{
-                type: TypesIcon.GROUP,
-                viewBox: '0 0 30.783 30.783',
-                width: px(30.783),
-                height: px(30.783),
+                type: TypesIcon.REMOVEALPHABET,
+                viewBox: '0 0 26 41',
+                width: px(26),
+                height: px(41),
               }}
             />
-
-            {selectedItems?.length ? (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.REMOVEALPHABET,
-                  viewBox: '0 0 26 41',
-                  width: px(26),
-                  height: px(41),
-                }}
-              />
-            ) : (
-              <CircleButton
-                icon={{
-                  type: TypesIcon.ALPHABET,
-                  viewBox: '0 0 8.939 40.957',
-                  width: px(8.939),
-                  height: px(40.957),
-                }}
-              />
-            )}
-          </div>
-        </div>
+          ) : (
+            <CircleButton
+              icon={{
+                type: TypesIcon.ALPHABET,
+                viewBox: '0 0 8.939 40.957',
+                width: px(8.939),
+                height: px(40.957),
+              }}
+            />
+          )}
+        </ScrollButtonsContainer>
       </div>
     </div>
   );

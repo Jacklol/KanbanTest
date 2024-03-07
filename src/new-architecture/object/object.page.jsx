@@ -277,7 +277,7 @@ export const ObjectPage = () => {
                   className={`${
                     favouritesCards?.some(item => item?.eventId === object?.id)
                       ? '!bg-[#39CA1C]'
-                      : '!bg-white'
+                      : ''
                   }`}
                 />
               </div>
@@ -691,7 +691,6 @@ export const ObjectPage = () => {
                             height: px(23.4),
                             fill: '#0A84FE',
                           }}
-                          className="!bg-[#0A84FE]"
                         />
                         <CircleButton
                           onClick={handleFavourites}
@@ -707,7 +706,7 @@ export const ObjectPage = () => {
                           className={`${
                             favouritesCards?.some(item => item?.eventId === object?.id)
                               ? '!bg-[#39CA1C]'
-                              : '!bg-white'
+                              : ''
                           }`}
                         />
                       </div>

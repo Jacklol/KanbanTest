@@ -13,7 +13,7 @@ import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
-import { ImageLoaderModal } from '../shared';
+import { ImageLoaderModal, Modal } from '../shared';
 import { urlToBlob } from '../utils/blob';
 
 const OPTIONS = [
@@ -273,11 +273,9 @@ export const ProfilePage = () => {
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={0} />
-        </DraggableModal>
-      </div>
+      <Modal isOpen={show} onClose={handleClose}>
+        <StyledAvatar index={0} />
+      </Modal>
       <main>
         <div
           aria-hidden

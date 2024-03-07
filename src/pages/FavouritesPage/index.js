@@ -7,7 +7,7 @@ import { FavouritesCards } from '../../components/favourites-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
-import { CircleButton } from '../../new-architecture/shared';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -69,7 +69,11 @@ export const FavouritesPage = () => {
           minWidth: px(320),
           /* width: '100vw', */
         }}
-        className={cards?.filter(card => !card?.event.deletedAt)?.length > 0 ? 'bg-green z-[5]' : 'z-[5] bg-white'}
+        className={
+          cards?.filter(card => !card?.event.deletedAt)?.length > 0
+            ? 'bg-green z-[5]'
+            : 'z-[5] bg-white'
+        }
       >
         {cards?.filter(card => !card?.event.deletedAt)?.length === 0 && (
           <div className="container" style={{ width: '100%' }}>
@@ -87,10 +91,7 @@ export const FavouritesPage = () => {
           </div>
         </div>
       </section>
-      <div
-        style={{ bottom: '54px' }}
-        className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
-      >
+      <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {
             navigate('/filter');
@@ -111,7 +112,7 @@ export const FavouritesPage = () => {
         >
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
-      </div>
+      </ScrollButtonsContainer>
     </>
   );
 };
