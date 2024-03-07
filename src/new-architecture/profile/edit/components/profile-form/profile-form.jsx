@@ -10,7 +10,7 @@ import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getProfileById } from '../../../../../actions/profile';
 import { getEvent } from '../../../../../api/event';
 import { deleteImage } from '../../../../../api/image';
-import { getProfile, getProfileById } from '../../../../../api/profile';
+import { getProfile } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
