@@ -66,19 +66,22 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       <div className="cursor-pointer" style={{ height: px(290) }}>
-        {registrationCardInformation?.images.length === [] ? (
-          <img src={bannerPlaceholder} alt="slider-image" />
-        ) : (
-          <Slider
-            images={
-              registrationCardInformation?.images?.map(item => ({
-                type: 'image',
-                src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
-              })) || []
-            }
-            isOpen={isOpen}
-          />
-        )}
+        <Slider
+          images={
+            registrationCardInformation?.images.length > 0
+              ? registrationCardInformation?.images?.map(item => ({
+                  type: 'image',
+                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                }))
+              : [
+                  {
+                    type: 'image',
+                    src: `${bannerPlaceholder}` || '',
+                  },
+                ]
+          }
+          isOpen={isOpen}
+        />
       </div>
       <div className="container">
         <div
@@ -92,7 +95,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
             style={{ paddingBottom: px(25) }}
           >
             <p
-              className="... w-full truncate font-light"
+              className="... w-full truncate text-center font-light"
               style={{
                 fontSize: px(32),
                 lineHeight: px(43),
