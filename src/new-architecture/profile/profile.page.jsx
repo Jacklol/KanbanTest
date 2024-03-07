@@ -36,6 +36,7 @@ const OPTIONS = [
     viewBox: '0 0 26.128 30.074',
     link: 'verify-face-id',
     bottom: px(20.9),
+    personal: true,
   },
   {
     id: 3,
@@ -178,6 +179,7 @@ const OPTIONS = [
     viewBox: '0 0 30.48 27.582',
     link: 'transfer',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 17,
@@ -415,91 +417,95 @@ export const ProfilePage = () => {
           ))}
         </div>
         <Banner />
-        <div
-          id="registration"
-          className=" flex flex-col items-start"
-          style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
-        >
+        {activeType !== 'administeredProfile' && (
           <div
-            className="w-full"
-            style={{
-              fontSize: `${px(32)}`,
-              lineHeight: `${px(43)}`,
-              paddingTop: `${px(20)}`,
-            }}
+            id="registration"
+            className=" flex flex-col items-start"
+            style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
           >
-            Добавить кабинет
+            <div
+              className="w-full"
+              style={{
+                fontSize: `${px(32)}`,
+                lineHeight: `${px(43)}`,
+                paddingTop: `${px(20)}`,
+              }}
+            >
+              Добавить кабинет
+            </div>
+            <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
+              Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
+            </p>
           </div>
-          <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
-            Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
-          </p>
-        </div>
-        <div
-          style={{
-            paddingBottom: px(10),
-          }}
-        >
+        )}
+        {activeType !== 'administeredProfile' && (
           <div
             style={{
-              paddingTop: ` ${px(10)}`,
-              marginBottom: `${px(10)}`,
-              paddingRight: `${px(15)}`,
-              paddingLeft: `${px(15)}`,
+              paddingBottom: px(10),
             }}
           >
-            <div className="border-[2px] border-solid border-black border-opacity-30">
-              {PAGE_OPTIONS?.map(item => (
-                <div
-                  key={item.id}
-                  className={`flex  
-                flex-row items-center border-opacity-30 ${
-                  item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
-                }`}
-                  onClick={
-                    item.id === 1
-                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                      : item.id === 2
-                        ? () => console.log('tour')
-                        : () => console.log('competition')
-                    /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                        : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
-                  }
-                  onKeyDown={
-                    item.id === 1
-                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                      : item.id === 2
-                        ? () => console.log('tour')
-                        : () => console.log('competition')
-                    /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                        : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
-                  }
-                >
-                  <h1
-                    className="
-                    font-normal "
-                    style={{
-                      fontSize: `${px(20)}`,
-                      lineHeight: `${px(26)}`,
-                      paddingTop: px(22),
-                      paddingBottom: px(22),
-                      paddingLeft: `${px(18)}`,
-                    }}
+            <div
+              style={{
+                paddingTop: ` ${px(10)}`,
+                marginBottom: `${px(10)}`,
+                paddingRight: `${px(15)}`,
+                paddingLeft: `${px(15)}`,
+              }}
+            >
+              <div className="border-[2px] border-solid border-black border-opacity-30">
+                {PAGE_OPTIONS?.map(item => (
+                  <div
+                    key={item.id}
+                    className={`flex  
+                  flex-row items-center border-opacity-30 ${
+                    item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
+                  }`}
+                    onClick={
+                      item.id === 1
+                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                        : item.id === 2
+                          ? () => console.log('tour')
+                          : () => console.log('competition')
+                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                    }
+                    onKeyDown={
+                      item.id === 1
+                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                        : item.id === 2
+                          ? () => console.log('tour')
+                          : () => console.log('competition')
+                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                    }
                   >
-                    {item.name}
-                  </h1>
-                </div>
-              ))}
+                    <h1
+                      className="
+                      font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                        paddingTop: px(22),
+                        paddingBottom: px(22),
+                        paddingLeft: `${px(18)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <section className="home__ad home__ad--2">
-            <div className="container">
-              <Link to="https://https://yudginstudio.by" target="_blank">
-                <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-              </Link>
-            </div>
-          </section>
-        </div>
+            <section className="home__ad home__ad--2">
+              <div className="container">
+                <Link to="https://https://yudginstudio.by" target="_blank">
+                  <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
+                </Link>
+              </div>
+            </section>
+          </div>
+        )}
         <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
