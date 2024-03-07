@@ -102,7 +102,7 @@ export const SelectProfile = () => {
   };
 
   useEffect(() => {
-    if (profile?.id) {
+    if (profile?.id) { // TODO
       dispatch(getProfileById({ id: activeId }));
     } else {
       dispatch(getProfile());
