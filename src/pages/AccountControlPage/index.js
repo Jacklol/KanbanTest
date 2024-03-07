@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { deleteEventAdmin } from '../../actions/event-admin/thunks';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
@@ -14,6 +15,7 @@ import { eventObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
+import { getEvent } from '../../actions/event';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -28,7 +30,7 @@ export const AccountControl = () => {
   const event = useSelector(eventObjectSelector);
   const adm = useSelector(adminsSelector);
   const admins = activeType === 'object' ? event?.EventAdmin : adm;
-
+  console.log(admins);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
@@ -40,8 +42,13 @@ export const AccountControl = () => {
     navigate('/add-administrator');
   };
 
-  const removeAdmin = () => {
-    dispatch(deleteAdmin({ profileAdminId: adminId }));
+  const removeAdmin = async () => {
+    await dispatch(
+      activeType === 'object'
+        ? deleteEventAdmin({ profileAdminId: adminId })
+        : deleteAdmin({ profileAdminId: adminId }),
+    );
+    if (activeType === 'object') dispatch(getEvent({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());

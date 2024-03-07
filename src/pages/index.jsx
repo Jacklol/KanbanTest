@@ -280,14 +280,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.accountControl}
         element={
           <RootRouter>
             <AccountControl />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.blockTheAccount}
         element={

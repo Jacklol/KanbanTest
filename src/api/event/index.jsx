@@ -1,5 +1,6 @@
 export { addEvent } from './add-event';
 export { blockEvent } from './block-event';
+export { blockEventAdmin } from './block-event-admin';
 export { cancelDelete } from './cancel-delete';
 export { deleteEvent } from './delete-event';
 export { getEvent } from './get-event';

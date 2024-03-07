@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
 import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
+import { authActiveType } from '../selectors/auth';
 import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { RoundedButton } from './rounded-button';
 import { Switch } from './switch';
+import { useProfile } from '../new-architecture/profile/hooks';
+import { getEventAdmins } from '../actions/event-admin/thunks';
+import { getEvent } from '../actions/event';
 
 export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
   const dispatch = useDispatch();
@@ -18,19 +23,30 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [control, setControl] = useState(false);
   const profileById = useSelector(profileByIdSelector);
   const [avatar, setAvatar] = useState();
+  const activeType = useSelector(authActiveType);
 
   const handleControl = () => {
-    if (admin.status === 'PENDING') setControl(!control);
+    if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
 
-  const handleLock = () => {
-    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }));
+  const handleLock = async () => {
+    await dispatch(
+      activeType === 'object' || activeType === 'administeredObject'
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'BLOCKED', name: admin.name } })
+        : blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }),
+    );
     setControl(false);
     setToggle(false);
+    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
   };
 
-  const handleUnlock = () => {
-    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'PENDING' }));
+  const handleUnlock = async () => {
+    await dispatch(
+      activeType === 'object' || activeType === 'administeredObject'
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin.name } })
+        : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+    );
+    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
   };
 
   useEffect(() => {
@@ -66,7 +82,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(185),
             }}
           >
-            {admin.name}
+            {admin.admin.name}
           </p>
           <p
             className="font-normal"
@@ -84,7 +100,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            Управляющий
+            {admin.name}
           </p>
         </div>
       </div>
@@ -96,12 +112,13 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         }}
       >
         <RoundedButton
+          disabled
           bgShadow
           onClick={handleControl}
           style={{
             height: px(60),
             width: px(60),
-            backgroundColor: `${control && admin.status === 'PENDING' ? '#39CA1C' : 'white'}`,
+            backgroundColor: `${control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') ? '#39CA1C' : 'white'}`,
           }}
         >
           <Icon
@@ -109,10 +126,10 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             width={px(28.47)}
             height={px(28.47)}
             viewBox="0 0 28.47 28.47"
-            fill={`${control && admin.status === 'PENDING' ? 'white' : '#0a84fe'}`}
+            fill={`${control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') ? 'white' : '#0a84fe'}`}
           />
         </RoundedButton>
-        {admin.status === 'PENDING' ? (
+        {(admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') ? (
           <RoundedButton
             onClick={handleLock}
             bgShadow
@@ -150,7 +167,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox="0 0 20.5 25.2" />
         </RoundedButton>
       </div>
-      {control && admin.status === 'PENDING' && (
+      {control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') && (
         <div>
           <p
             style={{

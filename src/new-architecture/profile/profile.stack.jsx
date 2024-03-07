@@ -11,6 +11,7 @@ import { OffersEditPage, OffersPage } from './offers';
 import { ProfilePage } from './profile.page';
 import { getProfile } from './services/profile.service';
 import { UserObjectPage } from '../../pages/UserObject';
+import { AccountControl } from '../../pages/AccountControlPage';
 
 const ROUTES = [
   {
@@ -41,6 +42,11 @@ const ROUTES = [
   {
     path: '/user-object',
     element: UserObjectPage,
+    private_: true,
+  },
+  {
+    path: '/account-control',
+    element: AccountControl,
     private_: true,
   },
 ];
