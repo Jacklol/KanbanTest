@@ -1,15 +1,13 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { Link, useLocation } from 'react-router-dom';
+
+import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
-import { Icon } from '../../components/Icon';
 
 export const SMSPage = () => {
   const navigate = useNavigate();
-  const handleNavigate = () => {
-    navigate(-1);
-  };
 
   const { pathname } = useLocation();
 
@@ -18,49 +16,76 @@ export const SMSPage = () => {
   }, [pathname]);
 
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-        <div className='bg-[white] min-h-screen h-auto flex flex-column' style={{
-          gap: px(36),
-          padding: `${px(79)} ${px(8)} ${px(20)} ${px(15)}`,
-        }}>
-          <div className='search-menu-item-preferences-close' onClick={handleNavigate}>
-            <Icon
-              type={TypesIcon.CLOSE}
-              width={px(17)}
-              height={px(17)}
-              viewBox={'0 0 17 17'}
-            />
+        <div
+          className="flex-column flex h-auto min-h-screen bg-[white]"
+          style={{
+            gap: px(36),
+            padding: `${px(79)} ${px(8)} ${px(20)} ${px(15)}`,
+          }}
+        >
+          <div
+            className="search-menu-item-preferences-close"
+            onClick={() => {
+              navigate(-1);
+            }}
+          >
+            <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
           </div>
           <div>
-            <h1 className='font-light' style={{
-              marginBottom: px(22)
-            }}>SMS Код</h1>
-            <p className='opacity-50 font-normal' style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}>Важно</p>
-            <p className='font-normal' style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-              width:px(237),
-            }}>
+            <h1
+              className="font-light"
+              style={{
+                marginBottom: px(22),
+              }}
+            >
+              SMS Код
+            </h1>
+            <p
+              className="font-normal opacity-50"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              Важно
+            </p>
+            <p
+              className="font-normal"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                width: px(237),
+              }}
+            >
               - SMS приходит только в странах: Российская Федерация, Республика Армения, Республика
               Беларусь, Республика Казахстан, Кыргызская Республика
             </p>
           </div>
           <div>
-            <p className='opacity-50 font-normal' style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}>Не приходит SMS с кодом</p>
-            <div className='flex flex-column' style={{
-              gap: px(22)
-            }}>
-              <p className='font-normal' style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}>
+            <p
+              className="font-normal opacity-50"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              Не приходит SMS с кодом
+            </p>
+            <div
+              className="flex-column flex"
+              style={{
+                gap: px(22),
+              }}
+            >
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+              >
                 Среди наиболее распространенных причин:
                 <br />
                 - режим полета, активированный на мобильном устройстве;
@@ -75,10 +100,13 @@ export const SMSPage = () => {
                 телефона, код страны или оператора - неполадки или сбой в работе сайта;
                 <br />- …;
               </p>
-              <p className='font-normal' style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}>
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+              >
                 Что можно сделать:
                 <br />
                 1. Проверить наличие свободного места и убедиться в стабильности сигнала сотовой
@@ -94,10 +122,18 @@ export const SMSPage = () => {
                 минут мобильный интернет или Wi-Fi и снова запросить код подтверждения.
                 <br />
                 5. Если перечисленные выше рекомендации не помогли решить проблему, необходимо
-                обратиться в<Link className='text-[#0a84fe] font-normal' to={'#'} style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}> службу поддержки.</Link>
+                обратиться в
+                <Link
+                  className="font-normal text-[#0a84fe]"
+                  to="#"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  {' '}
+                  службу поддержки.
+                </Link>
               </p>
             </div>
           </div>

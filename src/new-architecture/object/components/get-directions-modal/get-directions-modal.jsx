@@ -25,9 +25,20 @@ export const GetDirectionsModal = ({ show, onClose, title, directions, contacts 
         `}
       </p>
       <div className="flex justify-center" style={{ marginBottom: px(5), gap: px(13) }}>
-        {directions.map(item => (
+        {directions.map((item, index) => (
           <div key={item.id} style={{ width: px(58), height: px(58) }}>
-            <img src={item.imageSrc} alt="apple-maps" className="h-full w-full object-cover" />
+            <a
+              href={
+                index === 3
+                  ? `http://maps.google.com/maps?daddr=${contacts.coordinates[0]},${contacts.coordinates[1]}&amp;ll=`
+                  : index === 2 || index === 1
+                    ? `https://yandex.ru/maps/?rtext=~${contacts.coordinates[0]},${contacts.coordinates[1]}&rtt=mt`
+                    : `http://maps.apple.com/?q=${contacts.coordinates[0]},${contacts.coordinates[1]}`
+              }
+            >
+              <img src={item.imageSrc} alt="apple-maps" className="h-full w-full object-cover" />
+            </a>
+            {/* <img src={item.imageSrc} alt="apple-maps" className="h-full w-full object-cover" /> */}
           </div>
         ))}
       </div>

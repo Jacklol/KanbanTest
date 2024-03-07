@@ -10,19 +10,20 @@ import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getProfileById } from '../../../../../actions/profile';
 import { getEvent } from '../../../../../api/event';
 import { deleteImage } from '../../../../../api/image';
-import { getProfile } from '../../../../../api/profile';
+import { getProfile, getProfileById } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
-import {
-  Checkboxes,
-  Footer,
-  HeaderColorBack,
-  SettingProfileTitles,
-} from '../../../../../components';
+import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { DynamicImageSlider, Icon, ImageLoaderModal, InputWithMask } from '../../../../shared';
+import {
+  BackButton,
+  DynamicImageSlider,
+  Icon,
+  ImageLoaderModal,
+  InputWithMask,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
@@ -86,7 +87,7 @@ export const ProfileForm = ({ profile }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(89),
+          paddingTop: px(29),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>

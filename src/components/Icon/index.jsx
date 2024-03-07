@@ -8,6 +8,7 @@ import { ReactComponent as activeNight } from './icons/active-night.svg';
 import { ReactComponent as activeSun } from './icons/active-sun.svg';
 import { ReactComponent as ad } from './icons/ad.svg';
 import { ReactComponent as addPlus } from './icons/add-plus.svg';
+import { ReactComponent as addProfile } from './icons/add-profile.svg';
 import { ReactComponent as adminControl } from './icons/admin-control.svg';
 import { ReactComponent as adminList } from './icons/admin-list.svg';
 import { ReactComponent as alcoveAvatar } from './icons/alcove_avatar.svg';
@@ -157,6 +158,7 @@ import { ReactComponent as sector } from './icons/sector.svg';
 import { ReactComponent as security } from './icons/security.svg';
 import { ReactComponent as sertificate } from './icons/sertificate.svg';
 import { ReactComponent as settings } from './icons/settings.svg';
+import { ReactComponent as settingsFilter } from './icons/settings_filter.svg';
 import { ReactComponent as seven } from './icons/seven.svg';
 import { ReactComponent as shoreLandscapeAvatar } from './icons/shore_landscape_avatar.svg';
 import { ReactComponent as smallBasket } from './icons/small-basket.svg';
@@ -374,6 +376,7 @@ const sprite = {
   [TypesIcon.DROPDOWNTRIANGLE]: dropDownTriangle,
   [TypesIcon.RUB]: rub,
   [TypesIcon.INFOCURSIVE]: infoCursive,
+  [TypesIcon.SETTINGSFILTER]: settingsFilter,
   [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.OPENMAIL]: openMail,
   [TypesIcon.CIRCLES]: circles,
@@ -383,6 +386,7 @@ const sprite = {
   [TypesIcon.NOTEBOOK]: notebook,
   [TypesIcon.FRAME]: frame,
   [TypesIcon.RECORDS]: records,
+  [TypesIcon.ADDPROFILE]: addProfile,
 };
 
 export const Icon = props => {
