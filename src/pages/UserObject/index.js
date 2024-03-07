@@ -1,6 +1,6 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -52,11 +52,20 @@ export const UserObjectPage = () => {
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
 
-  const gallery = useSelector(galleryObjectSelector);
+  const gallery = useMemo(
+    () =>
+      data?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
+        ?.map?.(att => ({
+          src: `${process?.env?.REACT_APP_STATIC_URL}${att?.imageUrl}`,
+          priority: att?.priority,
+        }))
+        ?.sort?.((a, b) => a?.priority - b?.priority),
+    [data],
+  );
 
   console.log(
-    'gallery',
-    [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map((image, key) => ({
+    'gallery2',
+    [gallery?.filter?.(image => image?.src !== '') || [], undefined]?.map((image, key) => ({
       image: { src: image?.src },
       key,
       label: 'Галерея',
@@ -253,45 +262,55 @@ export const UserObjectPage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-            (image, key) => ({
-              image: { src: image?.src },
-              key,
-              label: 'Галерея',
-              crop: {
-                width: 320,
-                height: 290,
-              },
-            }),
-          )}
+          items={
+            gallery?.filter?.(image => image?.src !== '')?.length === 0
+              ? [undefined]
+              : [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
+                  (image, key) => ({
+                    image: {
+                      src: image?.src,
+                      first: !image?.priority,
+                    },
+                    first: key === 0,
+                    key,
+                    label: 'Галерея',
+                    crop: {
+                      width: 320,
+                      height: 290,
+                    },
+                  }),
+                )
+          }
           onChange={async filesObject => {
             console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
-              ?.filter(i => i)
+              ?.filter(i => i && i?.src !== undefined)
               ?.map((item, key) => ({
                 // ...items?.[key],
                 ...item,
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
+            console.log('filesObject', filesObject);
             console.log('files', files);
 
             await removeAttachments(data?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
-                files.map(async image => {
+                files.map(async (image, index) => {
                   const formData = new FormData();
 
-                  formData.append('file', await urlToBlob(image?.src));
+                  formData.append('file', await urlToBlob(image?.src, index));
                   formData.append('eventId', data?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addAttachment(formData));
+                  await dispatch(addAttachment(formData));
                 }),
               );
+              dispatch(getEvent({ id: data?.id }));
             }
           }}
+          canBeFirst
         />
 
         <div
