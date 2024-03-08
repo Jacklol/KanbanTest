@@ -70,7 +70,7 @@ export const ProfileForm = ({ profile }) => {
   return (
     <>
       <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
+        <BackButton
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
@@ -83,6 +83,19 @@ export const ProfileForm = ({ profile }) => {
             }
           }}
         />
+        {/* <HeaderColorBack
+          onClick={async () => {
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(dispatch, fields, profile?.id);
+              await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
+              setIsLoading(false);
+              navigate(`/profile`);
+            }
+          }}
+        /> */}
       </div>
       <div
         style={{
