@@ -8,6 +8,7 @@ import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getProfileById } from '../../../../../actions/profile';
+import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
 import { getEvent } from '../../../../../api/event';
 import { deleteImage } from '../../../../../api/image';
 import { getProfile } from '../../../../../api/profile';
@@ -57,11 +58,11 @@ export const ProfileForm = ({ profile }) => {
 
     (async () => {
       if (rec1)
-        getProfileById({ id: rec1 })
+        getProfileByIdRequest({ id: rec1 })
           ?.then(({ data }) => setRec1Error(!data))
           ?.catch(() => setRec1Error(true));
       if (rec2)
-        getProfileById({ id: rec2 })
+        getProfileByIdRequest({ id: rec2 })
           ?.then(({ data }) => setRec2Error(!data))
           ?.catch(() => setRec2Error(true));
     })();
@@ -100,7 +101,7 @@ export const ProfileForm = ({ profile }) => {
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(29),
+          paddingTop: px(79),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
