@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
@@ -40,6 +41,7 @@ import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
 /* import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal'; */
+import { useCompetition } from './hooks';
 
 export const CompetitionPage = () => {
   const navigate = useNavigate();
@@ -55,7 +57,7 @@ export const CompetitionPage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
-  const competition = useSelector(competitionSelector); // TODO
+  // const competition = useSelector(competitionSelector); // TODO
   const images = useSelector(imagesObjectSelector); // TODO
   /* const feedback = useSelector(feedbackSelector); */ // TODO
   /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
@@ -63,6 +65,9 @@ export const CompetitionPage = () => {
   /* const feedbackRatingNoAuth = useSelector(feedbackRatingSelectorNoAuth); */ // TODO
 
   /* const rating = auth ? feedbackRating : feedbackRatingNoAuth; */ // TODO
+  const {
+    data: { cabinet },
+  } = useCompetition();
 
   const gallery = useSelector(galleryObjectSelector); // TODO
   const schemas = useSelector(schemaObjectSelector); // TODO
@@ -74,9 +79,9 @@ export const CompetitionPage = () => {
 
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.eventId === competition?.id))
-        dispatch(deleteFavourites({ id: competition?.id }));
-      else dispatch(addFavourites({ ...competition, eventId: competition?.id }));
+      if (favouritesCards?.some(item => item?.eventId === cabinet?.id))
+        dispatch(deleteFavourites({ id: cabinet?.id }));
+      else dispatch(addFavourites({ ...cabinet, eventId: cabinet?.id }));
     } else {
       navigate('/login');
     }
@@ -84,8 +89,8 @@ export const CompetitionPage = () => {
 
   const openReg = () => {
     if (
-      competition?.competitionEvents?.length > 0 &&
-      competition?.competitionEvents?.some(item => item.isRegistrationOpen)
+      cabinet?.competitionEvents?.length > 0 &&
+      cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
     )
       navigate(`/competition/registration/${id}`);
   }; // TODO
@@ -123,6 +128,8 @@ export const CompetitionPage = () => {
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
+  console.log(cabinet);
+
   return (
     <main>
       <div className="global-container">
@@ -143,10 +150,10 @@ export const CompetitionPage = () => {
         <main>
           <div className="relative" style={{ marginBottom: px(75) }}>
             <div>
-              {competition && competition?.attachments?.find(image => image.type === 'BANNER') ? (
+              {cabinet && cabinet?.attachments?.find(image => image.type === 'BANNER') ? (
                 <img
                   src={`${process.env.REACT_APP_STATIC_URL}${
-                    competition?.attachments?.find(image => image.type === 'BANNER')?.url
+                    cabinet?.attachments?.find(image => image.type === 'BANNER')?.url
                   }`}
                   alt="heroImage"
                   className="w-full"
@@ -165,10 +172,10 @@ export const CompetitionPage = () => {
                 borderRadius: px(15),
               }}
             >
-              {competition && competition?.attachments?.find(image => image.type === 'LOGO') ? (
+              {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') ? (
                 <img
                   src={`${process.env.REACT_APP_STATIC_URL}${
-                    competition?.attachments?.find(image => image.type === 'LOGO')?.url
+                    cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
                   }`}
                   alt="logo"
                   className="w-full"
@@ -185,9 +192,9 @@ export const CompetitionPage = () => {
             }}
             className="text-center font-normal"
           >
-            {competition?.name || ''}
+            {cabinet?.name || ''}
           </p>
-          {competition?.contacts?.country && competition?.contacts?.town && (
+          {cabinet?.contacts?.country && cabinet?.contacts?.town && (
             <p
               style={{
                 marginBottom: px(10),
@@ -197,10 +204,10 @@ export const CompetitionPage = () => {
               }}
               className="flex justify-center"
             >
-              <span>{competition?.contacts?.country || ''}</span>
+              <span>{cabinet?.contacts?.country || ''}</span>
               <span>/</span>
-              <span>{competition?.contacts?.town || ''}</span>
-              <span>{competition?.contacts?.street || ''}</span>
+              <span>{cabinet?.contacts?.town || ''}</span>
+              <span>{cabinet?.contacts?.street || ''}</span>
             </p>
           )}
           {/*  <div
@@ -244,8 +251,8 @@ export const CompetitionPage = () => {
                 fontSize: px(20),
                 borderRadius: px(100),
                 opacity:
-                  competition?.competitionEvents?.length > 0 &&
-                  competition?.competitionEvents?.some(item => item.isRegistrationOpen)
+                  cabinet?.competitionEvents?.length > 0 &&
+                  cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
                     ? 1
                     : 0.5,
               }}
@@ -310,7 +317,7 @@ export const CompetitionPage = () => {
                 title: 'Описание',
                 body: (
                   <div className="container">
-                    {competition?.description && (
+                    {cabinet?.description && (
                       <p
                         style={{
                           marginBottom: px(9),
@@ -321,7 +328,7 @@ export const CompetitionPage = () => {
                         Описание
                       </p>
                     )}
-                    {competition?.description && (
+                    {cabinet?.description && (
                       <p
                         style={{
                           marginBottom: px(27),
@@ -329,7 +336,7 @@ export const CompetitionPage = () => {
                           lineHeight: px(26),
                         }}
                       >
-                        {competition?.description}
+                        {cabinet?.description}
                       </p>
                     )}
                   </div>
@@ -504,7 +511,7 @@ export const CompetitionPage = () => {
                     </p>
                     <div style={{ paddingRight: px(2) }}>
                       <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {competition?.contacts?.termsAndRules || ''}
+                        {cabinet?.contacts?.termsAndRules || ''}
                       </p>
                     </div>
                   </div>
@@ -551,6 +558,110 @@ export const CompetitionPage = () => {
                 body: (
                   <div className="container" style={{ marginBottom: px(20) }}>
                     <img src={glory} alt="glory" style={{ width: '100%' }} />
+                  </div>
+                ),
+              },
+              {
+                title: 'Контакты',
+                body: (
+                  <div style={{ marginBottom: px(20) }} className="relative w-full">
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        paddingLeft: px(15),
+                        paddingRight: px(15),
+                        fontWeight: 400,
+                        marginBottom: px(19),
+                      }}
+                      className="line-clamp-3"
+                    >
+                      {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
+                        cabinet?.contacts?.region ? `${cabinet?.contacts?.region}, ` : ''
+                      }
+                      ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
+                      ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}
+                      ${cabinet?.contacts?.street || ''}
+                      `}
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        paddingLeft: px(19),
+                        fontWeight: 400,
+                        marginBottom: px(10),
+                      }}
+                    >
+                      Карта местности
+                    </p>
+                    <YMaps className="w-full" style={{ height: px(290) }}>
+                      <div style={{ height: px(290) }}>
+                        <Map
+                          style={{ height: px(290) }}
+                          defaultState={{
+                            /* center: [
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
+                              event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
+                            ], */
+                            center: [
+                              cabinet?.contacts?.coordinates?.[0],
+                              cabinet?.contacts?.coordinates?.[1],
+                            ],
+                            zoom: 8,
+                          }}
+                          behaviors={{ disable: ['drag'] }}
+                        />
+                      </div>
+                    </YMaps>
+                    <div style={{ paddingBottom: px(80), paddingTop: px(19), paddingLeft: px(15) }}>
+                      <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                        ID кабинета: {id}
+                      </p>
+                    </div>
+                    <div
+                      className="absolute flex"
+                      style={{ left: px(75), gap: px(10), bottom: px(241) }}
+                    >
+                      <CircleButton
+                        /* onClick={openBooking} */
+                        icon={{
+                          type: TypesIcon.CHAIR,
+                          viewBox: '0 0 24.1 26.8',
+                          width: px(24.1),
+                          height: px(26.8),
+                        }}
+                        className="!bg-[#0A84FE]"
+                      />
+                      <CircleButton
+                        onClick={() => setShowAdPopup(true)}
+                        icon={{
+                          type: TypesIcon.DIRECTION,
+                          viewBox: '0 0 23.4 23.4',
+                          width: px(23.4),
+                          height: px(23.4),
+                          fill: '#0A84FE',
+                        }}
+                        className="!bg-[#0A84FE]"
+                      />
+                      <CircleButton
+                        onClick={handleFavourites}
+                        icon={{
+                          type: TypesIcon.STAR,
+                          viewBox: '0 0 27.5 26.233',
+                          width: px(27.5),
+                          height: px(26.233),
+                          fill: favouritesCards?.some(item => item?.eventId === cabinet?.id)
+                            ? 'white'
+                            : '#0a84fe',
+                        }}
+                        className={`${
+                          favouritesCards?.some(item => item?.eventId === cabinet?.id)
+                            ? '!bg-[#39CA1C]'
+                            : '!bg-white'
+                        }`}
+                      />
+                    </div>
                   </div>
                 ),
               },
@@ -650,12 +761,12 @@ export const CompetitionPage = () => {
           />
         </main>
       </div>
-      <GetDirectionsModal
+      {/* <GetDirectionsModal
         show={showAdPopup}
         onClose={() => setShowAdPopup(false)}
         title="Проложить маршрут"
         directions={directions}
-      />
+      /> */}
       {/* <ObjectOffersModal
         show={offersOpen}
         onClose={() => {

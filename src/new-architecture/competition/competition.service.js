@@ -1,6 +1,6 @@
 import { getCompetitionCabinet, getCompetitionEvent } from '../../api/competition';
 
-export const getCompetition = async ({ competitionId = 3 }) => {
+export const getCompetition = async ({ competitionId }) => {
   const [cabinet, competitions] = (
     await Promise.allSettled([
       getCompetitionCabinet({ id: competitionId }),

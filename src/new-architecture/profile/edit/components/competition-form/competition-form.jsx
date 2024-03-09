@@ -235,46 +235,10 @@ export const CompetitionForm = ({ competition }) => {
                     height: 183,
                   },
                 },
-                {
-                  label: 'Предложения. Игра',
-                  key: 'game',
-                  src: fields?.attachments?.game,
-                  crop: {
-                    width: 141,
-                    height: 110,
-                    style: {
-                      borderRadius: `${px(15)} ${px(15)} 0 0`,
-                    },
-                  },
-                },
-                {
-                  label: 'Предложения. Отдых',
-                  key: 'recreation',
-                  src: fields?.attachments?.recreation,
-                  crop: {
-                    width: 141,
-                    height: 110,
-                    style: {
-                      borderRadius: `${px(15)} ${px(15)} 0 0`,
-                    },
-                  },
-                },
-                {
-                  label: 'Предложения. Услуги',
-                  key: 'service',
-                  src: fields?.attachments?.service,
-                  crop: {
-                    width: 141,
-                    height: 110,
-                    style: {
-                      borderRadius: `${px(15)} ${px(15)} 0 0`,
-                    },
-                  },
-                },
               ]}
               onChange={async files => {
                 await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
+                  ['LOGO', 'POSTCARD', 'BANNER'].map(type =>
                     removeAttachments(competition?.id, type),
                   ),
                 );
