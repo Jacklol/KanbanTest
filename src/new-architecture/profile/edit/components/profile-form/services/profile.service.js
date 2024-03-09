@@ -5,12 +5,13 @@ import {
   profileSocials,
   updateProfile as updateProfileAction,
 } from '../../../../../../actions/profile';
-import { addRecommendation, deleteRecommendation } from '../../../../../../actions/recommendation';
+import { addRecommendation, deleteRecommendation, updateRecommendation } from '../../../../../../actions/recommendation';
 import { deleteImage } from '../../../../../../api/image';
 import { getProfile as getProfileApi } from '../../../../../../api/profile';
 import { urlToBlob } from '../../../../../utils/blob';
 
 export const updateProfile = async (dispatch, fields, id) => {
+  console.log(id);
   try {
     const { data: profile } = await getProfileApi();
 
