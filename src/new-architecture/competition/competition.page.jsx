@@ -21,7 +21,11 @@ import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
-import { competitionSelector } from '../../selectors/competition';
+import {
+  competitionNewsSelector,
+  competitionSchemasSelector,
+  competitionSelector,
+} from '../../selectors/competition';
 import { eventSelector } from '../../selectors/event';
 /* import {
   feedbackRatingSelector,
@@ -70,8 +74,8 @@ export const CompetitionPage = () => {
   } = useCompetition();
 
   const gallery = useSelector(galleryObjectSelector); // TODO
-  const schemas = useSelector(schemaObjectSelector); // TODO
-  const news = useSelector(newsObjectSelector); // TODO
+  const schemas = useSelector(competitionSchemasSelector); // TODO
+  const news = useSelector(competitionNewsSelector); // TODO
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -517,16 +521,22 @@ export const CompetitionPage = () => {
                   </div>
                 ),
               },
-              schemas &&
-                schemas[0].id && {
+              cabinet?.attachments &&
+                cabinet?.attachments?.some(image => image.type === 'SCHEMA') && {
                   title: 'Карты, Схемы',
                   body: (
                     <div className="container" style={{ marginBottom: px(40) }}>
-                      {schemas && schemas[0].id && (
-                        <SliderMaps
-                          images={schemas?.map(item => ({ title: item.title, src: item.src }))}
-                        />
-                      )}
+                      {cabinet?.attachments &&
+                        cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
+                          <SliderMaps
+                            images={cabinet?.attachments
+                              ?.filter(item => item.type === 'SCHEMA')
+                              ?.map(item => ({
+                                title: item.title,
+                                src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                              }))}
+                          />
+                        )}
                     </div>
                   ),
                 },
