@@ -4,6 +4,7 @@ export const INITIAL_COMPETITION_FIELDS = {
   attachments: {},
   gallery: [],
   schemas: [],
+  protocols: [],
   contacts: {
     coordinates: '',
     country: '',

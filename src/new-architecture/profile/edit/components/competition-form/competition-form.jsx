@@ -368,8 +368,44 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.schemas?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/object-description/${competition?.id}/shema/new`)}
-              onAdd={() => navigate(`/object-description/${competition?.id}/shema/new`)}
+              onEdit={() => navigate(`/schemas`)}
+              onAdd={() => navigate(`/schemas`)}
+              crop={{
+                width: 141,
+                height: 216,
+              }}
+            />
+          </div>
+
+          <p
+            style={{
+              fontSize: px(32),
+              lineHeight: px(43),
+            }}
+            className="whitespace-pre-wrap  font-light"
+          >
+            Протоколы
+          </p>
+          <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+            Дополнительные материалы
+            <br />
+            улучшат привлекательность и сервис
+          </p>
+
+          <div
+            style={{
+              marginTop: px(20),
+              marginBottom: px(40),
+              marginLeft: px(-15),
+              marginRight: px(-15),
+            }}
+          >
+            <DynamicImageSlider
+              items={fields?.protocols?.map(src => ({
+                src,
+              }))}
+              onEdit={() => navigate(`/protocols`)}
+              onAdd={() => navigate(`/protocols`)}
               crop={{
                 width: 141,
                 height: 216,

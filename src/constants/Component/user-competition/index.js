@@ -40,7 +40,7 @@ export const userCompetitionData = props => [
     width: 26.004,
     height: 25.951,
     viewBox: '0 0 26.004 25.951',
-    link: 'object-news',
+    link: 'news',
     bottom: px(22.3),
   },
   /* {
@@ -62,7 +62,7 @@ export const userCompetitionData = props => [
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
     // eslint-disable-next-line sonarjs/no-duplicate-string
-    link: 'user-object',
+    link: 'schemas',
     bottom: px(25),
   },
   {
@@ -72,7 +72,7 @@ export const userCompetitionData = props => [
     width: 27.41,
     height: 19.172,
     viewBox: '0 0 27.41 19.172',
-    link: 'card-types',
+    link: 'protocols',
     bottom: px(22.9),
   },
   /* {

@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_COMPETITION_FIELDS } from '../constants/competition.constants';
 
@@ -29,10 +30,16 @@ export const mapCompetitionToFields = object => ({
         src: `${process.env.REACT_APP_STATIC_URL}${url}`,
         first: index === 0,
       })) ?? INITIAL_COMPETITION_FIELDS?.gallery,
-  /* schemas:
-    object?.EventAttachment?.filter?.(att => att?.type === 'SCHEMA')?.map(
-      ({ imageUrl }) => `${process.env.REACT_APP_STATIC_URL}${imageUrl}`,
-    ) ?? INITIAL_OBJECT_FIELDS?.schemas, */
+  schemas:
+    object?.attachments
+      ?.filter?.(att => att?.type === 'SCHEMA')
+      ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
+    INITIAL_OBJECT_FIELDS?.schemas,
+  protocols:
+    object?.attachments
+      ?.filter?.(att => att?.type === 'PROTOCOL')
+      ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
+    INITIAL_OBJECT_FIELDS?.protocols,
   contacts: {
     coordinates:
       object?.contacts?.coordinates?.join?.(', ') ??
