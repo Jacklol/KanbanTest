@@ -5,12 +5,13 @@ import {
   profileSocials,
   updateProfile as updateProfileAction,
 } from '../../../../../../actions/profile';
-import { addRecommendation, deleteRecommendation } from '../../../../../../actions/recommendation';
+import { addRecommendation, deleteRecommendation, updateRecommendation } from '../../../../../../actions/recommendation';
 import { deleteImage } from '../../../../../../api/image';
 import { getProfile as getProfileApi } from '../../../../../../api/profile';
 import { urlToBlob } from '../../../../../utils/blob';
 
 export const updateProfile = async (dispatch, fields, id) => {
+  console.log(id);
   try {
     const { data: profile } = await getProfileApi();
 
@@ -65,14 +66,20 @@ export const updateProfile = async (dispatch, fields, id) => {
     if (fields?.recommends?.[0])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 
     if (fields?.recommends?.[1])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 

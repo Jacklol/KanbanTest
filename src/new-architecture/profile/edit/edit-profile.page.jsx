@@ -36,7 +36,9 @@ export const EditProfilePage = () => {
   return (
     <div className="global-container ">
       <main>
-        {(object) && Object?.values?.(object)?.length && (activeType === 'object' || activeType === 'administeredObject') ? (
+        {object &&
+        Object?.values?.(object)?.length &&
+        (activeType === 'object' || activeType === 'administeredObject') ? (
           <ObjectForm object={object} />
         ) : competition && activeType === 'competition' && Object?.values?.(competition)?.length ? (
           <CompetitionForm competition={competition} />
