@@ -13,6 +13,7 @@ import { Icon } from './Icon';
 export const CardCompetition = ({
   className,
   image,
+  item,
   fullSize,
   title,
   addressTitle,
@@ -30,7 +31,9 @@ export const CardCompetition = ({
   // TODO
   const handleClick = id =>
     blocked === 'BLOCKED'
-      ? navigate('/open-soon')
+      ? navigate('/holiday', {
+          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+        })
       : competitions
         ? navigate(`/competition/${id}`)
         : navigate(`/object/${id}`);

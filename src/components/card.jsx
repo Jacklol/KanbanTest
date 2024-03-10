@@ -74,7 +74,7 @@ export const Card = ({
             )}
           </div>
           <div className="relative mx-auto">
-            {blocked === 'ACTIVE' && competitions ? (
+            {blocked === 'ACTIVE' ? (
               <></>
             ) : (
               <Icon

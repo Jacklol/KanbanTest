@@ -75,6 +75,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                 <CardCompetition
                   blocked={item.status}
                   image={item?.image}
+                  item={item}
                   addressTitle={item?.contacts?.district}
                   address={item?.contacts?.town}
                   title={item?.name}
@@ -97,6 +98,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                 <CardCompetition
                   competitions={competitions}
                   id={item?.id}
+                  item={item}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.contacts?.district}
@@ -142,6 +144,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                 }}
               >
                 <CardCompetition
+                  item={item}
                   image={item?.image}
                   link={item?.link}
                   addressTitle={item?.contacts?.district}
@@ -166,6 +169,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                 <CardCompetition
                   competitions={competitions}
                   id={item?.id}
+                  item={item}
                   title={item?.name}
                   blocked={item.status}
                   addressTitle={item?.contacts?.district}

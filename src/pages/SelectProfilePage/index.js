@@ -16,6 +16,7 @@ import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -90,7 +91,8 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
     navigate(
       active === 100_000_000 || cabinetType === 'administeredProfile'
