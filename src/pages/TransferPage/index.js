@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { getProfileEvent } from '../../actions/event';
+import { getProfileEvent, transferEvent } from '../../actions/event';
 import { getProfile, getProfileById } from '../../actions/profile';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
@@ -16,7 +16,7 @@ import {
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
-import { addLeadingZeros } from '../../constants/Function';
+import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { profileEventSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
@@ -37,6 +37,7 @@ export const TransferPage = () => {
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(profileEventSelector);
   const [isValid, setIsValid] = useState(true);
+  const [eventId, setEventId] = useState();
 
   const date = new Date();
   const hour = date?.getHours();
@@ -79,7 +80,9 @@ export const TransferPage = () => {
   };
 
   const handleSubmit = () => {
-    /* dispatch(addAdmin({adminID: value})); */
+    dispatch(
+      transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+    );
     setConfirm(false);
     setSubmit(true);
   };
@@ -183,8 +186,12 @@ export const TransferPage = () => {
             item?.id !== 1 && (
               <div>
                 <div
+                  aria-hidden
                   className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
-                  onClick={() => select(item?.id)}
+                  onClick={() => {
+                    select(item?.id);
+                    setEventId(item?.id);
+                  }}
                   style={{
                     height: px(70),
                     paddingLeft: px(18),

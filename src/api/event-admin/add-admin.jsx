@@ -1,6 +1,6 @@
 import { request } from '@/helpers/api/request';
 
-export const addAdmin = async (data) => {
+export const addEventAdmin = async (data) => {
   const response = await request({
     url: `event-admin/invite`,
     method: 'POST',

@@ -18,7 +18,7 @@ import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { eventSelector } from '../../selectors/event';
 import {
   eventObjectSelector,
@@ -51,6 +51,7 @@ export const UserObjectPage = () => {
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
+  const activeType = useSelector(authActiveType);
 
   const gallery = useMemo(
     () =>
@@ -216,47 +217,49 @@ export const UserObjectPage = () => {
             paddingBottom: px(10),
           }}
         >
-          {userObjectData?.({ setShowGalleryLoader })?.map(item => (
-            <div
-              className={`flex cursor-pointer flex-row items-center  ${
-                item.id === userObjectData?.().length
-                  ? ''
-                  : 'border-b-solid border-b-[1px] border-b-black'
-              }`}
-              style={{
-                paddingTop: `${px(19)}`,
-                paddingBottom: item.bottom,
-                height: px(70),
-              }}
-              key={item.id}
-              onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-              onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-            >
-              {item?.iconName && (
-                <div
+          {userObjectData?.({ setShowGalleryLoader })
+            ?.filter(item => (activeType === 'administeredObject' ? !item.personal : item))
+            ?.map(item => (
+              <div
+                className={`flex cursor-pointer flex-row items-center  ${
+                  item.id === userObjectData?.().length
+                    ? ''
+                    : 'border-b-solid border-b-[1px] border-b-black'
+                }`}
+                style={{
+                  paddingTop: `${px(19)}`,
+                  paddingBottom: item.bottom,
+                  height: px(70),
+                }}
+                key={item.id}
+                onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+              >
+                {item?.iconName && (
+                  <div
+                    style={{
+                      width: `${px(48)}`,
+                    }}
+                  >
+                    <Icon
+                      width={px(item.width)}
+                      height={px(item.height)}
+                      viewBox={item.viewBox}
+                      type={item.iconName}
+                    />
+                  </div>
+                )}
+                <h1
+                  className="font-normal "
                   style={{
-                    width: `${px(48)}`,
+                    fontSize: `${px(20)}`,
+                    lineHeight: `${px(26)}`,
                   }}
                 >
-                  <Icon
-                    width={px(item.width)}
-                    height={px(item.height)}
-                    viewBox={item.viewBox}
-                    type={item.iconName}
-                  />
-                </div>
-              )}
-              <h1
-                className="font-normal "
-                style={{
-                  fontSize: `${px(20)}`,
-                  lineHeight: `${px(26)}`,
-                }}
-              >
-                {item.name}
-              </h1>
-            </div>
-          ))}
+                  {item.name}
+                </h1>
+              </div>
+            ))}
         </div>
 
         <ImageLoaderModal

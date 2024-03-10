@@ -7,6 +7,7 @@ import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import {
   authActiveIdSelector,
+  authActiveType,
   authSelector,
   isBiometricSelector,
   isCodeSelector,
@@ -31,12 +32,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const activeId = useSelector(authActiveIdSelector);
   const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
+  const activeType = useSelector(authActiveType);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const golfButtonNavigate =
-    activeId === 100_000_000 || activeId === undefined ? '/' : `/object/${activeId}`;
+    activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
+      ? '/'
+      : `/object/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
