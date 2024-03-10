@@ -1,6 +1,3 @@
-export { addRecommendation, ADD_RECOMMENDATION } from './add-recommendation';
-export { deleteRecommendation, DELETE_RECOMMENDATION } from './delete-recommendation';
-
-
-
-
+export { ADD_RECOMMENDATION, addRecommendation } from './add-recommendation';
+export { DELETE_RECOMMENDATION, deleteRecommendation } from './delete-recommendation';
+export { UPDATE_RECOMMENDATION, updateRecommendation } from './update-recommendation';

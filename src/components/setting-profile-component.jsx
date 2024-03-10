@@ -152,11 +152,14 @@ export const SettingProfileComponent = ({ profile }) => {
       );
       await dispatch(profilePassport({ data: formData, id: 238 }));
       await dispatch(addDeparture({ data: departureData, id: profile?.id }));
-      await dispatch(addDocument(documentsData));
+      await dispatch(addDocument({ data: documentsData, id: profile?.id }));
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(inputRecomendation?.recommendedId),
-          recommendedId2: Number.parseInt(inputRecomendation?.recommendedId2),
+          data: {
+            recommendedId: Number.parseInt(inputRecomendation?.recommendedId),
+            recommendedId2: Number.parseInt(inputRecomendation?.recommendedId2),
+          },
+          id: profile?.id,
         }),
       );
       // await dispatch(addRecommendation({ recommendedId: Number.parseInt(inputRecomendation?.recommendedId2) }));
