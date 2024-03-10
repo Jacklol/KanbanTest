@@ -281,6 +281,7 @@ export const CompetitionForm = ({ competition }) => {
             style={{
               marginLeft: px(-15),
               marginRight: px(-15),
+              marginBottom: px(40),
             }}
           >
             <DynamicImageSlider
@@ -307,39 +308,6 @@ export const CompetitionForm = ({ competition }) => {
               }}
             />
           </div>
-
-          <p
-            className="whitespace-pre-wrap font-light"
-            style={{ fontSize: px(32), lineHeight: px(32), marginTop: px(40) }}
-          >
-            Условия
-            <br />и правила
-          </p>
-          <p
-            className="whitespace-pre-wrap font-normal"
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-          >
-            Необходимые нормативы
-            <br />
-            поведения на вашем объекте
-          </p>
-
-          <Textarea
-            placeholder="Введите текст"
-            title="Основные положения"
-            textareaHight={px(80)}
-            style={{
-              height: px(130),
-              marginTop: px(20),
-              marginBottom: px(40),
-              paddingTop: px(4),
-              paddingLeft: px(18),
-              paddingRight: px(33),
-              paddingBottom: px(22),
-            }}
-            value={fields?.termsAndRules}
-            onChange={value => setFields({ ...fields, termsAndRules: value })}
-          />
 
           <p
             style={{
@@ -677,7 +645,7 @@ export const CompetitionForm = ({ competition }) => {
               placeholderOpacity
               bluePlaceholder
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={15}
               country={fields?.contacts?.country || 'Россия'}
@@ -693,7 +661,7 @@ export const CompetitionForm = ({ competition }) => {
               placeholder="Прикрепить"
               placeholderOpacity
               bluePlaceholder
-            />
+            /> */}
             <StyledInput
               isBorder
               id={16}

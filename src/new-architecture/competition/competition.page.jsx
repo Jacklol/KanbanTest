@@ -8,7 +8,7 @@ import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigation, useParams } from 'react-router-dom';
 import { Map, YMaps } from 'react-yandex-maps';
 
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
@@ -81,11 +81,13 @@ export const CompetitionPage = () => {
     setIsLocked(!isLocked);
   };
 
+  console.log(favouritesCards);
+
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.eventId === cabinet?.id))
+      if (favouritesCards?.some(item => item?.competitionCabinetId === cabinet?.id))
         dispatch(deleteFavourites({ id: cabinet?.id }));
-      else dispatch(addFavourites({ ...cabinet, eventId: cabinet?.id }));
+      else dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id }));
     } else {
       navigate('/login');
     }
@@ -123,6 +125,7 @@ export const CompetitionPage = () => {
   }, [id]);
 
   const [offersOpen, setOffersOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('');
   const [activeLocation, setActiveLocation] = useState(0);
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
@@ -316,6 +319,7 @@ export const CompetitionPage = () => {
           </div>
 
           <Tabs
+            setActiveTab={setActiveTab}
             tabsArray={[
               {
                 title: 'Описание',
@@ -343,108 +347,6 @@ export const CompetitionPage = () => {
                         {cabinet?.description}
                       </p>
                     )}
-                  </div>
-                ),
-              },
-              {
-                title: 'Предложения',
-                body: (
-                  <div className="container">
-                    <p
-                      style={{
-                        marginBottom: px(9),
-                        fontSize: px(32),
-                        lineHeight: px(43),
-                      }}
-                    >
-                      Предложения
-                    </p>
-                    <div className="grid grid-cols-2" style={{ gap: px(8), marginBottom: px(22) }}>
-                      <div
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('FISHING');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                      >
-                        <div>
-                          {images && images[3]?.src ? (
-                            <img
-                              src={images[3]?.src}
-                              alt="Рыбалка"
-                              className="w-full"
-                              style={{ height: px(110) }}
-                            />
-                          ) : (
-                            <img src={bannerPlaceholder} alt="banner-placeholder" />
-                          )}
-                        </div>
-                        <p
-                          className="text-center font-normal"
-                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                        >
-                          Рыбалка
-                        </p>
-                      </div>
-                      <div
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('REST');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                      >
-                        <div>
-                          {images && images[4]?.src ? (
-                            <img
-                              src={images[4]?.src}
-                              alt="Игра"
-                              className="w-full"
-                              style={{ height: px(110) }}
-                            />
-                          ) : (
-                            <img src={bannerPlaceholder} alt="banner-placeholder" />
-                          )}
-                        </div>
-                        <p
-                          className="text-center font-normal"
-                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                        >
-                          Отдых
-                        </p>
-                      </div>
-                      <div
-                        aria-hidden
-                        onClick={() => {
-                          setEventType('SERVICE');
-                          setOffersOpen(true);
-                        }}
-                        className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
-                        style={{ height: px(192), width: px(141), borderRadius: px(15) }}
-                      >
-                        <div>
-                          {images && images[5]?.src ? (
-                            <img
-                              src={images[5]?.src}
-                              alt="Игра"
-                              className="w-full"
-                              style={{ height: px(110) }}
-                            />
-                          ) : (
-                            <img src={bannerPlaceholder} alt="banner-placeholder" />
-                          )}
-                        </div>
-                        <p
-                          className="text-center font-normal"
-                          style={{ paddingTop: px(20), fontSize: px(15), lineHeight: px(20) }}
-                        >
-                          Услуги
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 ),
               },
@@ -499,28 +401,6 @@ export const CompetitionPage = () => {
                   </div>
                 ),
               },
-              {
-                title: 'Условия и правила',
-                body: (
-                  <div className="container" style={{ marginBottom: px(20) }}>
-                    <p
-                      className="font-normal"
-                      style={{
-                        marginBottom: px(10),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                    >
-                      Условия и правила:
-                    </p>
-                    <div style={{ paddingRight: px(2) }}>
-                      <p style={{ fontSize: px(15), lineHeight: px(20) }}>
-                        {cabinet?.contacts?.termsAndRules || ''}
-                      </p>
-                    </div>
-                  </div>
-                ),
-              },
               cabinet?.attachments &&
                 cabinet?.attachments?.some(image => image.type === 'SCHEMA') && {
                   title: 'Карты, Схемы',
@@ -540,37 +420,25 @@ export const CompetitionPage = () => {
                     </div>
                   ),
                 },
-              {
-                title: 'Статистика',
-                body: (
-                  <div className="container" style={{ marginBottom: px(20) }}>
-                    <div
-                      className="rounded-[50%] bg-[#A1C935]"
-                      style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
-                    />
-                    <p
-                      className="text-center font-normal"
-                      style={{ marginBottom: px(28), fontSize: px(15), lineHeight: px(20) }}
-                    >
-                      Аналитика. Опыт. Исследования
-                    </p>
-                    <p
-                      className="text-center font-normal text-[#0A84FE]"
-                      style={{ fontSize: px(15), lineHeight: px(20) }}
-                    >
-                      Доступна в Текущих и Прошлых Бронях
-                    </p>
-                  </div>
-                ),
-              },
-              {
-                title: 'Зал славы',
-                body: (
-                  <div className="container" style={{ marginBottom: px(20) }}>
-                    <img src={glory} alt="glory" style={{ width: '100%' }} />
-                  </div>
-                ),
-              },
+              cabinet?.attachments &&
+                cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && {
+                  title: 'Протоколы',
+                  body: (
+                    <div className="container" style={{ marginBottom: px(40) }}>
+                      {cabinet?.attachments &&
+                        cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && (
+                          <SliderMaps
+                            images={cabinet?.attachments
+                              ?.filter(item => item.type === 'PROTOCOL')
+                              ?.map(item => ({
+                                title: item.title,
+                                src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                              }))}
+                          />
+                        )}
+                    </div>
+                  ),
+                },
               {
                 title: 'Контакты',
                 body: (
@@ -605,6 +473,44 @@ export const CompetitionPage = () => {
                     >
                       Карта местности
                     </p>
+                    <div className="relative">
+                      <div
+                        className="absolute flex"
+                        style={{ left: px(105), gap: px(10), top: px(116), zIndex: 5 }}
+                      >
+                        <CircleButton
+                          onClick={() => setShowAdPopup(true)}
+                          icon={{
+                            type: TypesIcon.DIRECTION,
+                            viewBox: '0 0 23.4 23.4',
+                            width: px(23.4),
+                            height: px(23.4),
+                            fill: '#0A84FE',
+                          }}
+                        />
+                        <CircleButton
+                          onClick={handleFavourites}
+                          icon={{
+                            type: TypesIcon.STAR,
+                            viewBox: '0 0 27.5 26.233',
+                            width: px(27.5),
+                            height: px(26.233),
+                            fill: favouritesCards?.some(
+                              item => item?.competitionCabinetId === cabinet?.id,
+                            )
+                              ? 'white'
+                              : '#0a84fe',
+                          }}
+                          className={`${
+                            favouritesCards?.some(
+                              item => item?.competitionCabinetId === cabinet?.id,
+                            )
+                              ? '!bg-[#39CA1C]'
+                              : '!bg-white'
+                          }`}
+                        />
+                      </div>
+                    </div>
                     <YMaps className="w-full" style={{ height: px(290) }}>
                       <div style={{ height: px(290) }}>
                         <Map
@@ -624,25 +530,149 @@ export const CompetitionPage = () => {
                         />
                       </div>
                     </YMaps>
-                    <div style={{ paddingBottom: px(80), paddingTop: px(19), paddingLeft: px(15) }}>
+                    <div
+                      className="flex flex-col"
+                      style={{
+                        paddingBottom: px(80),
+                        paddingTop: px(19),
+                        paddingLeft: px(15),
+                        gap: px(18),
+                      }}
+                    >
                       <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                         ID кабинета: {id}
                       </p>
+                      <div>
+                        <p
+                          className="opacity-50"
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          <span className="inline-block" style={{ width: px(118) }}>
+                            Телефон 1
+                          </span>
+                          <span className="inline-block">{`${cabinet?.contacts?.mainPhoneStartTime} - ${cabinet?.contacts?.mainPhoneEndTime}`}</span>
+                        </p>
+                        <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                          {cabinet?.contacts?.mainPhone}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p
+                          className="opacity-50"
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          <span className="inline-block" style={{ width: px(118) }}>
+                            Телефон 2
+                          </span>
+                          <span className="inline-block">{`${cabinet?.contacts?.secondaryPhoneStartTime} - ${cabinet?.contacts?.secondaryPhoneEndTime}`}</span>
+                        </p>
+                        <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                          {cabinet?.contacts?.secondaryPhone}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p
+                          className="opacity-50"
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          Почта электронная
+                        </p>
+                        <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                          {cabinet?.contacts?.email}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p
+                          className="opacity-50"
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          Web-страница сайта
+                        </p>
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                            color: '#0A84FE',
+                          }}
+                        >
+                          {cabinet?.contacts?.websiteLink}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p
+                          className="opacity-50"
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          Страница в соц. сети
+                        </p>
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                            color: '#0A84FE',
+                          }}
+                        >
+                          {cabinet?.contacts?.socialPageLink}
+                        </p>
+                      </div>
+
+                      <div className="flex justify-center" style={{ gap: px(46) }}>
+                        <a href={cabinet?.contacts?.whatsAppLink} target="_blank">
+                          <Icon
+                            width={px(30)}
+                            height={px(30)}
+                            viewBox="0 0 50 50"
+                            type={TypesIcon.WHATSUP}
+                          />
+                        </a>
+                        <a href={cabinet?.contacts?.telegramLink} target="_blank">
+                          <Icon
+                            width={px(29)}
+                            height={px(29)}
+                            viewBox="0 0 51 51"
+                            type={TypesIcon.TELEGRAM}
+                          />
+                        </a>
+                        <a href={cabinet?.contacts?.viberLink} target="_blank">
+                          <Icon
+                            width={px(29)}
+                            height={px(31)}
+                            viewBox="0 0 50 54"
+                            type={TypesIcon.VIBER}
+                          />
+                        </a>
+                      </div>
                     </div>
-                    <div
+                    {/* <div
                       className="absolute flex"
-                      style={{ left: px(75), gap: px(10), bottom: px(241) }}
+                      style={{ left: px(105), gap: px(10), bottom: px(241) }}
                     >
-                      <CircleButton
-                        /* onClick={openBooking} */
-                        icon={{
-                          type: TypesIcon.CHAIR,
-                          viewBox: '0 0 24.1 26.8',
-                          width: px(24.1),
-                          height: px(26.8),
-                        }}
-                        className="!bg-[#0A84FE]"
-                      />
                       <CircleButton
                         onClick={() => setShowAdPopup(true)}
                         icon={{
@@ -652,7 +682,6 @@ export const CompetitionPage = () => {
                           height: px(23.4),
                           fill: '#0A84FE',
                         }}
-                        className="!bg-[#0A84FE]"
                       />
                       <CircleButton
                         onClick={handleFavourites}
@@ -671,112 +700,21 @@ export const CompetitionPage = () => {
                             : '!bg-white'
                         }`}
                       />
-                    </div>
+                    </div> */}
                   </div>
                 ),
               },
-              /* {
-                title: 'Контакты',
-                body: (
-                  <div
-                    style={{ marginBottom: px(20), height: px(290) }}
-                    className="relative w-full"
-                  >
-                    <YMaps className="w-full" style={{ height: px(290) }}>
-                      <div style={{ height: px(290) }}>
-                        <Map
-                          style={{ height: px(290) }}
-                          defaultState={{
-                            center: [competition?.coordinates[0], competition?.coordinates[1]],
-                            zoom: 8,
-                          }}
-                          behaviors={{ disable: ['drag'] }}
-                        />
-                      </div>
-                    </YMaps>
-                    <div
-                      className="absolute flex"
-                      style={{ left: px(75), gap: px(10), top: px(116) }}
-                    >
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor="#0A84FE"
-                          bgShadow
-                          onClick={openBooking}
-                        >
-                          <Icon
-                            type={TypesIcon.CHAIR}
-                            width={px(24.1)}
-                            height={px(26.8)}
-                            viewBox="0 0 24.1 26.8"
-                          />
-                        </RoundedButton>
-                      </div>
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                          }}
-                          bgColor="white"
-                          bgShadow
-                          onClick={() => setShowAdPopup(true)}
-                        >
-                          <Icon
-                            type={TypesIcon.DIRECTION}
-                            width={px(23.4)}
-                            height={px(23.4)}
-                            viewBox="0 0 23.4 23.4"
-                            fill="#0A84FE"
-                          />
-                        </RoundedButton>
-                      </div>
-                      <div>
-                        <RoundedButton
-                          style={{
-                            position: 'relative',
-                            margin: 'auto',
-                            cursor: auth ? 'pointer' : 'default',
-                          }}
-                          bgColor={
-                            favouritesCards?.some(item => item?.eventId === competition?.id)
-                              ? '#39CA1C'
-                              : 'white'
-                          }
-                          bgShadow
-                          onClick={handleFavourites}
-                        >
-                          <Icon
-                            fill={
-                              favouritesCards?.some(item => item?.eventId === competition?.id)
-                                ? 'white'
-                                : '#0a84fe'
-                            }
-                            type={TypesIcon.STAR}
-                            width={px(27.5)}
-                            height={px(26.233)}
-                            viewBox="0 0 27.5 26.233"
-                          />
-                        </RoundedButton>
-                      </div>
-                    </div>
-                  </div>
-                ),
-              }, */
             ]}
           />
         </main>
       </div>
-      {/* <GetDirectionsModal
+      <GetDirectionsModal
         show={showAdPopup}
         onClose={() => setShowAdPopup(false)}
         title="Проложить маршрут"
         directions={directions}
-      /> */}
+        contacts={cabinet?.contacts}
+      />
       {/* <ObjectOffersModal
         show={offersOpen}
         onClose={() => {
