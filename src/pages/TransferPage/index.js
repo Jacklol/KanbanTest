@@ -18,7 +18,7 @@ import {
 } from '../../constants/Component';
 import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { profileEventSelector } from '../../selectors/event';
+import { eventsSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -35,7 +35,7 @@ export const TransferPage = () => {
   const [submit, setSubmit] = useState(false);
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
-  const profileEvent = useSelector(profileEventSelector);
+  const profileEvent = useSelector(eventsSelector);
   const [isValid, setIsValid] = useState(true);
   const [eventId, setEventId] = useState();
 
