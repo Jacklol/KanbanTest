@@ -174,6 +174,7 @@ export const SchemaPage = () => {
           <DynamicImageSlider
             schemas
             withText
+            crop={{ width: 141, height: 215 }}
             clearText={() => setInputsData({ title: '' })}
             items={schema
               /* ?.slice()
