@@ -397,7 +397,7 @@ export const ProfileForm = ({ profile }) => {
                 console.log('files', files);
                 setFields({ ...fields, documents: files });
 
-                const { data: profile } = await getProfile();
+                /* const { data: profile } = await getProfile(); */
 
                 if (profile?.documents?.id) {
                   await dispatch(
@@ -419,7 +419,7 @@ export const ProfileForm = ({ profile }) => {
                     ),
                   );
 
-                  await dispatch(addDocument(formData));
+                  await dispatch(addDocument({ data: formData, id: profile?.id }));
                 }
 
                 updateProfileFunction();
@@ -487,7 +487,7 @@ export const ProfileForm = ({ profile }) => {
               items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={async files => {
                 setFields({ ...fields, departures: files });
-                const { data: profile } = await getProfile();
+                /* const { data: profile } = await getProfile(); */
                 if (profile?.departure?.id) {
                   if (profile?.departure?.images?.length) {
                     await Promise.all?.(

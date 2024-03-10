@@ -66,14 +66,20 @@ export const updateProfile = async (dispatch, fields, id) => {
     if (fields?.recommends?.[0])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 
     if (fields?.recommends?.[1])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 
