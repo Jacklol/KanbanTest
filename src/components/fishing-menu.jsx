@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { getEvent } from '../actions/event';
 import { sectorModal } from '../constants/Component/sector-modal';
 import { px } from '../constants/Px';
-import { CircleButton } from '../new-architecture/shared';
+import { CircleButton, ScrollButtonsContainer } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
 import Filter from './filter';
@@ -136,13 +136,7 @@ export const FishingMenu = ({
         </div>
       </div>
       {!showFilters && (
-        <div
-          className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
-          style={{
-            bottom: px(54),
-            gap: px(10),
-          }}
-        >
+        <ScrollButtonsContainer>
           <CircleButton
             onClick={() => {
               setShowFilters(true);
@@ -174,7 +168,7 @@ export const FishingMenu = ({
               className="text-[#0A84FE]"
             />
           )}
-        </div>
+        </ScrollButtonsContainer>
       )}
     </div>
   );

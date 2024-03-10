@@ -10,7 +10,7 @@ import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
 import { Card } from './card';
 
-export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards, competitions }) => {
+export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
@@ -20,7 +20,7 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards, competi
   ];
   /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
-  const cards = useSelector(cardsSelector);
+  // const cards = useSelector(cardsSelector);
   const competitionCabinets = useSelector(listOfCompetitionsSelector);
 
   const [selectedCard, setSelectedCard] = useState({});

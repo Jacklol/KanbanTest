@@ -30,6 +30,7 @@ import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import { CircleButton, Popup } from '../../new-architecture/shared';
+import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -44,6 +45,7 @@ export const HomePage = () => {
   const prevScrollTop = useRef(0);
 
   const profile = useSelector(profileSelector);
+  const cards = useSelector(cardsSelector);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -144,7 +146,6 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
-
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -253,13 +254,18 @@ export const HomePage = () => {
             >
               Заголовок
             </h2>
-            <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
+            <div
+              className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
+                showAllEventsCards && 'show-all'
+              }`}
+            >
               <EventsCards
+                cards={cards}
                 setShowAllEventsCards={setShowAllEventsCards}
                 showAllEventsCards={showAllEventsCards}
               />
             </div>
-            {!showAllEventsCards && (
+            {!showAllEventsCards && cards?.length > 7 && (
               <div
                 className="m-auto cursor-pointer whitespace-nowrap"
                 style={{

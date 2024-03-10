@@ -23,6 +23,7 @@ export const DropdownList = ({ objectDropdownList, index, setActiveIndex, light 
     });
     setIsOpen(false);
   }
+
   return (
     <div
       style={{

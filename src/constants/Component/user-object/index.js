@@ -133,6 +133,7 @@ export const userObjectData = props => [
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
     bottom: px(22.8),
+    personal: true,
   },
   {
     id: 14,
@@ -194,6 +195,7 @@ export const userObjectData = props => [
     viewBox: '0 0 21 28',
     link: 'block-account',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 20,
@@ -204,5 +206,6 @@ export const userObjectData = props => [
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
     bottom: px(25),
+    personal: true,
   },
 ];

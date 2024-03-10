@@ -1,12 +1,15 @@
 import React, { useMemo } from 'react';
+import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 
+import { acceptAdmins } from '../../../actions/profile-admin/thunks/accept-admins';
 import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../Icon';
 
 export const NotificationTypeInvite = ({ item }) => {
+  const dispatch = useDispatch();
   const notificationMessage = useMemo(
     () => ({
       message: item?.body?.message || '',
@@ -17,7 +20,7 @@ export const NotificationTypeInvite = ({ item }) => {
   );
   const handleAcceptInvite = async additionalLink => {
     try {
-      const response = await fetch(`${additionalLink}/accept?invite=129`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}${additionalLink}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -44,7 +47,8 @@ export const NotificationTypeInvite = ({ item }) => {
           aria-hidden
           className="cursor-pointer text-[#0A84FE] underline"
           onClick={() => {
-            handleAcceptInvite(item?.additionalLink);
+            // handleAcceptInvite(item?.additionalLink);
+            dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));
           }}
           style={{ display: 'inline', marginLeft: px(5) }}
         >

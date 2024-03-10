@@ -12,7 +12,7 @@ import { LoyaltyCard } from '../../components/loyalty-card';
 import { addLeadingZeros, standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
-import { BackButton, CircleButton } from '../../new-architecture/shared';
+import { BackButton, CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { SortModal } from '../../new-architecture/shared/modal/components';
 import { format2DigitDate } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
@@ -226,24 +226,18 @@ export const ClubCardsPage = () => {
             onClose={() => setShowSearchCardModal(false)}
             buttonTitle="Найти"
           />
-          <div className="bottom_overlay-buttons">
-            <div
-              style={{
-                gap: px(10),
+          <ScrollButtonsContainer>
+            <CircleButton
+              onClick={() => setShowSortModal(true)}
+              icon={{
+                type: TypesIcon.SORT,
+                viewBox: '0 0 25 23.607',
+                width: px(25),
+                height: px(23.607),
               }}
-              className="flex"
-            >
-              <CircleButton
-                onClick={() => setShowSortModal(true)}
-                icon={{
-                  type: TypesIcon.SORT,
-                  viewBox: '0 0 25 23.607',
-                  width: px(25),
-                  height: px(23.607),
-                }}
-                className="text-[#0A84FE]"
-              />
-              {/* <CircleButton
+              className="text-[#0A84FE]"
+            />
+            {/* <CircleButton
                 onClick={() => setShowAlert(true)}
                 icon={{
                   type: TypesIcon.CARDBACK,
@@ -253,18 +247,17 @@ export const ClubCardsPage = () => {
                 }}
                 className="text-[#0A84FE]"
               /> */}
-              <CircleButton
-                onClick={() => setShowSearchCardModal(true)}
-                icon={{
-                  type: TypesIcon.SEARCH,
-                  viewBox: '0 0 22.357 22.357',
-                  width: px(22.357),
-                  height: px(22.357),
-                }}
-                className="text-[#0A84FE]"
-              />
-            </div>
-          </div>
+            <CircleButton
+              onClick={() => setShowSearchCardModal(true)}
+              icon={{
+                type: TypesIcon.SEARCH,
+                viewBox: '0 0 22.357 22.357',
+                width: px(22.357),
+                height: px(22.357),
+              }}
+              className="text-[#0A84FE]"
+            />
+          </ScrollButtonsContainer>
         </div>
       </main>
     </div>
