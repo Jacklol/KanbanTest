@@ -70,12 +70,12 @@ export const FavouritesPage = () => {
           /* width: '100vw', */
         }}
         className={
-          cards?.filter(card => !card?.event.deletedAt)?.length > 0
+          cards?.filter(card => !card?.event?.deletedAt)?.length > 0
             ? 'bg-green z-[5]'
             : 'z-[5] bg-white'
         }
       >
-        {cards?.filter(card => !card?.event.deletedAt)?.length === 0 && (
+        {cards?.filter(card => !card?.event?.deletedAt)?.length === 0 && (
           <div className="container" style={{ width: '100%' }}>
             <p
               className="text-center  font-normal "
