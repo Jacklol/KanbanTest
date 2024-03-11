@@ -44,7 +44,7 @@ export const ObjectNewsPage = () => {
       key,
     })),
   );
-
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   useEffect(() => {
     setImgArray(news);
     setImages(
@@ -480,118 +480,128 @@ export const ObjectNewsPage = () => {
   }, [index, imgArray]);
 
   const handleSave = async () => {
-    /* const formData = new FormData();
+    try {
+      setDisabledButtonSubmit(true);
+      /* const formData = new FormData();
     formData.append('title', inputsData.title);
     formData.append('subtitle', inputsData.subtitle);
     formData.append('body', inputsData.body);
     formData.append('startsAt', toISO8601(startDate, time));
     formData.append('endsAt', toISO8601(endDate, endTime));
     formData.append('eventId', id); */
-    if (news && news[index]?.id && images[index].src) {
-      /* console.log('update');
+      if (news && news[index]?.id && images[index].src) {
+        /* console.log('update');
       await dispatch(updateNews({ id: news[index]?.id, data: formData })); */
-      for (const [i, image] of images.entries()) {
-        const formData = new FormData();
-        formData.append(
-          'title',
-          i === index
-            ? inputsData?.title
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.title || inputsData?.title,
-        );
-        formData.append(
-          'subtitle',
-          i === index
-            ? inputsData?.subtitle
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.subtitle || inputsData?.subtitle,
-        );
-        formData.append(
-          'body',
-          i === index
-            ? inputsData?.body
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.body || inputsData?.body,
-        );
-        formData.append('priority', i);
-        formData.append('eventId', id);
-        formData.append(
-          'startsAt',
-          i === index
-            ? toISO8601(startDate, time)
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.startsAt,
-        ); // ?
-        formData.append(
-          'endsAt',
-          i === index
-            ? toISO8601(endDate, endTime)
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.startsAt,
-        ); // ?
-        if (
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === image?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                image?.src,
-          )?.id
-        )
-          await dispatch(
-            updateNews({
-              data: formData,
-              id: news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.id,
-            }),
+        for (const [i, image] of images.entries()) {
+          const formData = new FormData();
+          formData.append(
+            'title',
+            i === index
+              ? inputsData?.title
+              : news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.title || inputsData?.title,
           );
-        else {
-          formData.append('files', await urlToBlob(image.src));
-          const { payload } = await dispatch(addNews(formData));
+          formData.append(
+            'subtitle',
+            i === index
+              ? inputsData?.subtitle
+              : news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.subtitle || inputsData?.subtitle,
+          );
+          formData.append(
+            'body',
+            i === index
+              ? inputsData?.body
+              : news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.body || inputsData?.body,
+          );
+          formData.append('priority', i);
+          formData.append('eventId', id);
+          formData.append(
+            'startsAt',
+            i === index
+              ? toISO8601(startDate, time)
+              : news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.startsAt,
+          ); // ?
+          formData.append(
+            'endsAt',
+            i === index
+              ? toISO8601(endDate, endTime)
+              : news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.startsAt,
+          ); // ?
+          if (
+            news?.find(
+              item =>
+                item?.images[item?.images.length - 1]?.url === image?.src ||
+                `${process.env.REACT_APP_STATIC_URL}${
+                  item?.images[item?.images.length - 1]?.url
+                }` === image?.src,
+            )?.id
+          )
+            await dispatch(
+              updateNews({
+                data: formData,
+                id: news?.find(
+                  item =>
+                    item?.images[item?.images.length - 1]?.url === image?.src ||
+                    `${process.env.REACT_APP_STATIC_URL}${
+                      item?.images[item?.images.length - 1]?.url
+                    }` === image?.src,
+                )?.id,
+              }),
+            );
+          else {
+            formData.append('files', await urlToBlob(image.src));
+            const { payload } = await dispatch(addNews(formData));
+          }
         }
+        setDisabledButtonSubmit(false);
+      } else {
+        const formData = new FormData();
+        formData.append('files', await urlToBlob(images[index].src));
+        formData.append('title', inputsData.title);
+        formData.append('subtitle', inputsData.subtitle);
+        formData.append('body', inputsData.body);
+        formData.append('startsAt', toISO8601(startDate, time));
+        formData.append('endsAt', toISO8601(endDate, endTime));
+        formData.append('eventId', id);
+        formData.append('priority', index);
+        await dispatch(addNews(formData));
+        setDisabledButtonSubmit(false);
       }
-    } else {
-      const formData = new FormData();
-      formData.append('files', await urlToBlob(images[index].src));
-      formData.append('title', inputsData.title);
-      formData.append('subtitle', inputsData.subtitle);
-      formData.append('body', inputsData.body);
-      formData.append('startsAt', toISO8601(startDate, time));
-      formData.append('endsAt', toISO8601(endDate, endTime));
-      formData.append('eventId', id);
-      formData.append('priority', index);
-      await dispatch(addNews(formData));
+      dispatch(getEvent({ id }));
+      setDisabledButtonSubmit(false);
+    } catch (error) {
+      console.error('Error in handleSave:', error);
+      setDisabledButtonSubmit(false);
     }
-    dispatch(getEvent({ id }));
   };
 
   return (
@@ -747,7 +757,8 @@ export const ObjectNewsPage = () => {
               inputsData.body === '' ||
               inputsData.title === '' ||
               inputsData.subtitle === '' ||
-              !images[index]?.src
+              !images[index]?.src ||
+              disabledButtonSubmit
             }
           >
             Применить
