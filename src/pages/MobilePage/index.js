@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -11,7 +11,9 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+
+  const { pathname, search } = useLocation();
+
   const activeId = useSelector(authActiveIdSelector);
   const [privacyPolicyOpen, setPrivacyPolicyOpen] = useState(false);
   const navigeRoute = link => {
@@ -22,7 +24,11 @@ export const MobilePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+
+    if (search === '?openPrivacy=true') {
+      setPrivacyPolicyOpen(true);
+    }
+  }, [pathname, search]);
 
   return (
     <>

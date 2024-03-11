@@ -1,17 +1,20 @@
-import ad2Image from '@assets/images/ad-2.png';
-import ad3Image from '@assets/images/ad-3.png';
-import ad5Image from '@assets/images/ad-5.png';
-import boomImage from '@assets/images/boom.png';
-import cocktailImage from '@assets/images/cocktail.png';
-import icecreamImage from '@assets/images/icecream.png';
+import ad1Image from '@assets/images/ads/1.png';
+import ad2Image from '@assets/images/ads/2.png';
+import ad3Image from '@assets/images/ads/3.png';
+import ad4Image from '@assets/images/ads/4.png';
+import ad5Image from '@assets/images/ads/5.png';
+import ad6Image from '@assets/images/ads/6.png';
+import ad7Image from '@assets/images/ads/7.png';
+import ad8Image from '@assets/images/ads/8.png';
+
+// import ad2Image from '@assets/images/ad-2.png';
+// import ad3Image from '@assets/images/ad-3.png';
+// import ad5Image from '@assets/images/ad-5.png';
 import mapBtnImg from '@assets/images/map-btn-img.png';
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
+import sliderImage1 from '@assets/images/slider/new1.png';
+import sliderImage2 from '@assets/images/slider/new2.png';
+import sliderImage3 from '@assets/images/slider/new3.png';
+import sliderImage4 from '@assets/images/slider/new4.png';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
@@ -164,8 +167,6 @@ export const HomePage = () => {
               { type: 'image', src: sliderImage2 },
               { type: 'image', src: sliderImage3 },
               { type: 'image', src: sliderImage4 },
-              { type: 'youtube', src: '/video-example.mp4' },
-              { type: 'image', src: sliderImage5 },
             ]}
             setShowSearch={setShowSearch}
           />
@@ -179,13 +180,13 @@ export const HomePage = () => {
               }}
               className="home_page_main-title"
             >
-              Стань членом
+              Найди идеи для
               <br />
-              клуба
+              вдохновения на
               <br />
-              БРОНИРУЙ и
+              БРОНИРУЙ
               <br />
-              ИГРАЙ
+              РЫБАЛКУ. РФ
             </h1>
             <h2
               style={{
@@ -193,7 +194,7 @@ export const HomePage = () => {
               }}
               className="home_page_main-title"
             >
-              Создай профиль члена клуба и
+              Создай профиль и
               <br />
               получи доступ к лучшим
               <br />
@@ -208,9 +209,16 @@ export const HomePage = () => {
               className="cursor-pointer"
               style={{
                 marginTop: px(25),
+              }}
+              src={ad1Image}
+            />
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
                 marginBottom: px(10),
               }}
-              src={boomImage}
+              src={ad2Image}
             />
             <div
               style={{
@@ -221,29 +229,46 @@ export const HomePage = () => {
               className="row "
             >
               <div className="col cursor-pointer  ">
-                <ImageBlock src={icecreamImage} />
-              </div>
-              <div className="col">
                 <ImageBlock
+                  src={ad3Image}
                   video
-                  src={cocktailImage}
                   adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
                 />
               </div>
+              <div className="col">
+                <ImageBlock src={ad4Image} />
+              </div>
             </div>
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
+                marginBottom: px(10),
+              }}
+              src={ad5Image}
+            />
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
+                marginBottom: px(10),
+              }}
+              src={ad6Image}
+            />
           </div>
         </section>
         <section
           style={{
             paddingTop: px(10),
             paddingBottom: px(20),
+            backgroundColor: 'rgba(11, 131, 254, 0.3)',
           }}
-          className="bg-green "
         >
           <div className="container">
             <h2
               style={{
-                marginBottom: px(20),
+                marginBottom: px(60),
+                opacity: 0,
               }}
               className="h1"
             >
@@ -276,7 +301,7 @@ export const HomePage = () => {
         <section className="home__ad home__ad--2">
           <div className="container ">
             <Link to="https://https://yudginstudio.by" target="_blank">
-              <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>
@@ -284,8 +309,8 @@ export const HomePage = () => {
           style={{
             paddingTop: px(10),
             paddingBottom: px(20),
+            backgroundColor: 'rgba(11, 131, 254, 0.3)',
           }}
-          className="bg-green"
         >
           <div className="container ">
             <p
@@ -309,8 +334,8 @@ export const HomePage = () => {
                 lineHeight: px(25),
               }}
             >
-              Следите за последними новостями о компаниях и продуктах из мира гольфа
-              <br />и получите скидку 15%
+              Следите за последними новостями о компаниях и продуктах из мира рыбалки
+              <br />и получайте вознаграждения
             </p>
             <form onSubmit={handleSubmit}>
               <Input
@@ -331,7 +356,7 @@ export const HomePage = () => {
                 style={{
                   marginBottom: px(20),
                 }}
-                label="Принимаю условия<br>политики конфиденциальности<br>и даю согласие на обработку персональных данных"
+                label={`Принимаю условия<br><a href="/mobile?openPrivacy=true" class="checkbox-label-link">политики конфиденциальности</a> и<br>даю согласие на обработку персональных данных`}
                 labelDisabled
               />
               <div
@@ -374,7 +399,7 @@ export const HomePage = () => {
           </div>
         </section>
         <section className="home__ad home__ad--3 ip-0 cursor-pointer">
-          <img src={ad3Image} className="home__ad-image" alt="home-ad-3" />
+          <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
       <Footer />

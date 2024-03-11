@@ -13,7 +13,7 @@ import { px } from '../../constants/Px';
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [phone, setPhone] = useState('');
   const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
@@ -116,7 +116,11 @@ export const RegistrationPage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+
+    if (search === '?rulesAndConditionsOpen=true') {
+      setRulesAndConditionsOpen(true);
+    }
+  }, [pathname, search]);
 
   useEffect(() => {
     if (showAlert) {

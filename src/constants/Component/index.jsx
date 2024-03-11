@@ -640,9 +640,15 @@ export const footerNetworkIcons = [
   },
 ];
 export const footerProjectXOptions = [
-  { id: 1, value: 'option1', label: 'Option 1', link: '#' },
-  { id: 2, value: 'option2', label: 'Option 2', link: '#' },
-  { id: 3, value: 'option3', label: 'Option 3', link: '#' },
+  { id: 1, value: 'option1', label: 'О Бронируйрыбалку.рф', link: '#' },
+  { id: 2, value: 'option2', label: 'Добавить Объект или Услугу', link: '/profile#registration' },
+  { id: 3, value: 'option3', label: 'Стать акционером', link: '#' },
+];
+
+export const footerChatOptions = [
+  { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
+  { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
+  { id: 3, value: 'option3', label: 'Номер телефона - +7495….', link: '#' },
 ];
 
 export const footerAdvertOptions = [
@@ -739,7 +745,7 @@ export const getData = data => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
   const days = getDaysInMonth(data?.year, selectionsDate?.month?.indexOf(data?.month) + 1);
- 
+
   if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
