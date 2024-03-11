@@ -98,8 +98,8 @@ export const AccessGroup = ({ data, sectors, type }) => {
           <AccessSettings
             type={type}
             free={sectors[0]?.place[0]?.name === 'free'}
-            chosenNumber={allowanceGroup?.placeNumber}
-            number={sectors[0]?.place?.number}
+            chosenNumber={allowanceGroup?.placeNumber || sectors[0]?.place[0]?.number}
+            number={sectors[0]?.place[0]?.number}
           />
         )}
       </div>

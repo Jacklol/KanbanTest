@@ -13,18 +13,23 @@ export const ImageBlock = ({ className, video, src, adLink, ...properties }) => 
         <Link to={adLink}>
           <img className={`image-block__image video `} alt="block" src={src} />
         </Link>
-        {video && (
-          <div className="image-block__image__video-add">
-            <Link to={adLink} target="_blank">
-              <img className={`image-block__image video `} alt="block" src={src} />
-            </Link>
-            {video && (
-              <Link to={adLink} className={`image-block__play-button video `} target="_blank">
-                <Icon viewBox="0 0 50 50" width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
-              </Link>
-            )}
-          </div>
-        )}
+        <div
+          style={{
+            backgroundColor: '#06AAEC',
+            width: px(80),
+            height: px(80),
+            position: 'absolute',
+            zIndex: 2,
+          }}
+        />
+        <div className="image-block__image__video-add">
+          <Link to={adLink} target="_blank">
+            <img className={`image-block__image video `} alt="block" src={src} />
+          </Link>
+          <Link to={adLink} className={`image-block__play-button video `} target="_blank">
+            <Icon viewBox="0 0 50 50" width={px(50)} height={px(50)} type={TypesIcon.VIDEO} />
+          </Link>
+        </div>
       </div>
     )}
   </div>

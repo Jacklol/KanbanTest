@@ -1,6 +1,6 @@
 import React from 'react'; // TODO: check component and rework if needed
 
-import { Icon } from '@/components/Icon';
+import { Icon } from '../icon';
 
 export const CircleButton = ({
   className,
