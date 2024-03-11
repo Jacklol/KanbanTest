@@ -13,6 +13,7 @@ export { getCompetitionCabinet } from './get-competition-cabinet';
 export { getCompetitionCabinetByProfile } from './get-competition-cabinet-by-profile';
 export { getCompetitionEvent } from './get-competition-event';
 export { getCompetitions } from './get-competitions';
+export { transferCompetition } from './transfer-competition';
 export { updateCompetitionAttachment } from './update-competition-attachment';
 export { updateCompetitionCabinet } from './update-competition-cabinet';
 export { updateCompetitionEvent } from './update-competition-event';

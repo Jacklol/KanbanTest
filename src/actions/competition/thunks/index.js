@@ -20,6 +20,7 @@ export {
 } from './get-competition-cabinet-by-profile';
 export { GET_COMPETITION_EVENT, getCompetitionEvent } from './get-competition-event';
 export { GET_COMPETITIONS, getCompetitions } from './get-competitions';
+export { TRANSFER_COMPETITION, transferCompetition } from './transfer-competition';
 export {
   UPDATE_COMPETITION_ATTACHMENT,
   updateCompetitionAttachment,
