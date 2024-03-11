@@ -24,7 +24,7 @@ export const FavouritesCards = () => {
 
   return (
     <>
-      {cards?.filter(card => !card?.event.deletedAt)?.length === 1 ? (
+      {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (
         <div className='col w-1/2'>
           <div
             onClick={(e) => {
@@ -33,8 +33,8 @@ export const FavouritesCards = () => {
           >
             <Card
               id={cards[0]?.event?.id}
-              title={cards[0]?.event.name}
-              blocked={cards[0].event.status}
+              title={cards[0]?.event?.name}
+              blocked={cards[0].event?.status}
               addressTitle={cards[0]?.event?.EventContact?.region || cards[0]?.event?.EventContact?.district || cards[0]?.event?.region}
               address={cards[0]?.event?.EventContact?.town || cards[0]?.event?.address}
               image={
@@ -66,9 +66,9 @@ export const FavouritesCards = () => {
                 >
                   <Card
                   id={item?.event?.id}
-                    title={item?.event.name}
-                    blocked={item.event.status}
-                    addressTitle={item?.event.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
+                    title={item?.event?.name}
+                    blocked={item.event?.status}
+                    addressTitle={item?.event?.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
                     address={item?.event?.EventContact?.town || item?.event?.address}
                     image={
                       item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
