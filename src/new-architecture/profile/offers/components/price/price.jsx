@@ -352,7 +352,7 @@ export const Price = () => {
       </div>
 
       {locations &&
-        selectedLocation.sectionGroups
+        selectedLocation?.sectionGroups
           ?.slice()
           .sort((a, b) => a.id - b.id)
           .map(item => (
