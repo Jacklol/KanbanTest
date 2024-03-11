@@ -105,7 +105,7 @@ export const FavouritesCards = () => {
                     id={item?.event?.id}
                     title={item?.event?.name}
                     blocked={item.event?.status}
-                    addressTitle={item?.event.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
+                    addressTitle={item?.event?.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
                     address={item?.event?.EventContact?.town || item?.event?.address}
                     image={
                       item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
