@@ -15,7 +15,6 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
-import { competitionLogoSelector } from '../selectors/competition';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -33,11 +32,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(
-    activeType === 'object' || activeType === 'administeredObject'
-      ? logoObjectSelector
-      : competitionLogoSelector,
-  );
+  const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -48,9 +43,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
       ? '/'
-      : activeType === 'object'
-        ? `/object/${activeId}`
-        : `/competition/${activeId}`;
+      : `/object/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);

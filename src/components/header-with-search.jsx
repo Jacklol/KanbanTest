@@ -11,7 +11,6 @@ import {
   authSelector,
   isBiometricSelector,
 } from '../selectors/auth';
-import { competitionLogoSelector } from '../selectors/competition';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -35,11 +34,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
   /* const logo = useSelector(logoObjectSelector); */
 
-  const logo = useSelector(
-    activeType === 'object' || activeType === 'administeredObject'
-      ? logoObjectSelector
-      : competitionLogoSelector,
-  );
+  const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
 
   const closeSearch = () => {
