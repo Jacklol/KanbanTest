@@ -189,12 +189,19 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar-item__link"
               to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile' ? logo : profile?.id) ? (
+              {auth &&
+              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                ? logo
+                : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {(activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile' ? logo : profile?.profileImage?.url) ? (
+                  {(
+                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                      ? logo
+                      : profile?.profileImage?.url
+                  ) ? (
                     <img
                       alt="avatar"
                       style={{
@@ -203,7 +210,9 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                         borderRadius: px(40),
                       }}
                       src={`${process.env.REACT_APP_STATIC_URL}${
-                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile' ? logo : profile?.profileImage?.url
+                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                          ? logo
+                          : profile?.profileImage?.url
                       }`}
                     />
                   ) : (
