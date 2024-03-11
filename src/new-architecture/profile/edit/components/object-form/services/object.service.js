@@ -1,6 +1,8 @@
-import { deleteAttachment } from '../../../../../../api/attachment';
+import { getEvent as getEventAction } from '../../../../../../actions/event';
+import { addAttachment, deleteAttachment } from '../../../../../../api/attachment';
 import { updateContacts } from '../../../../../../api/contacts';
 import { getEvent, updateEvent } from '../../../../../../api/event';
+import { urlToBlob } from '../../../../../utils/blob';
 
 export const removeAttachments = async (eventId, type) => {
   const {
@@ -14,8 +16,47 @@ export const removeAttachments = async (eventId, type) => {
   }
 };
 
-export const updateProfile = async (object, fields) => {
+export const updateProfile = async (dispatch, object, fields) => {
   try {
+    // REMOVING ATTACHMENTS
+    await Promise.all(
+      ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE', 'GALLERY'].map(type =>
+        removeAttachments(object?.id, type),
+      ),
+    );
+
+    // UPDATE GALLERY
+    if (fields?.gallery?.length) {
+      await Promise.all(
+        fields?.gallery?.map?.(async (image, index) => {
+          if (image?.src) {
+            const formData = new FormData();
+
+            formData.append('file', await urlToBlob(image?.src, index));
+            formData.append('eventId', object?.id);
+            formData.append('type', 'GALLERY');
+            await addAttachment(formData);
+          }
+        }),
+      );
+    }
+
+    // UPDATE ATTACHMENTS
+    if (fields?.attachments?.length) {
+      await Promise.all(
+        fields?.attachments.map(async image => {
+          if (image?.src) {
+            const formData = new FormData();
+            formData.append('file', await urlToBlob(image?.src));
+            formData.append('eventId', object?.id);
+            formData.append('type', image?.key?.toUpperCase());
+            await addAttachment(formData);
+          }
+        }),
+      );
+    }
+
+    // UPDATE OBJECT FIELDS
     await Promise.all([
       updateEvent({
         dataObj: {
@@ -64,6 +105,8 @@ export const updateProfile = async (object, fields) => {
         },
       }),
     ]);
+
+    await dispatch(getEventAction({ id: object?.id }));
   } catch {
     console.log('error');
   }

@@ -76,7 +76,11 @@ export const ObjectPage = () => {
   const handleFavourites = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === object?.id))
-        dispatch(deleteFavourites({ id: object?.id }));
+        dispatch(
+          deleteFavourites({
+            id: favouritesCards.find(item => item?.eventId === object?.id)?.id,
+          }),
+        );
       else dispatch(addFavourites({ ...object, eventId: object?.id }));
     } else {
       navigate('/login');

@@ -2,9 +2,9 @@
 import React, { useLayoutEffect, useState } from 'react';
 
 import { Checkbox } from '../../../components/checkbox';
+import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
-import { Icon } from '..';
 import { CheckboxField } from '../checkbox-field';
 
 export const CheckboxFieldGroup = ({

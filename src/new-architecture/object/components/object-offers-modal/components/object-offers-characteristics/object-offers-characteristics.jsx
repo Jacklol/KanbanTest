@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 import { Checkbox } from '../../../../../../components/checkbox';
+import { Icon } from '../../../../../../components/Icon';
 import { TypesIcon } from '../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../shared';
 import { px } from '../../../../../utils';
 
 export const ObjectOffersCharacteristics = ({ characteristicsItems }) => {

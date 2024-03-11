@@ -53,7 +53,11 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const handleNavigateLogin = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === selectedCard?.id))
-        dispatch(deleteFavourites({ id: selectedCard?.id }));
+        dispatch(
+          deleteFavourites({
+            id: favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id,
+          }),
+        );
       else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard?.id }));
     } else {
       navigate('/login');

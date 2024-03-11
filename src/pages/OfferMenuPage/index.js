@@ -21,10 +21,10 @@ import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
 import { sortValues } from '../../constants/Component/sector';
 import { px } from '../../constants/Px';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
-import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 
 const toFormData = object => {
   const formData = new FormData();

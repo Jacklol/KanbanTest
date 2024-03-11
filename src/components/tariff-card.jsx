@@ -20,8 +20,9 @@ export const TariffCard = ({
       borderRadius: px(15),
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
     }}
-    className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center`}
-    disabled={disabled}
+    className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center ${
+      disabled ? 'opacity-30' : ''
+    }`}
   >
     <div
       style={{

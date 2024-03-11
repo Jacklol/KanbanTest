@@ -3,8 +3,9 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
+import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal, ScrollButtonsContainer } from '../../shared';
+import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
@@ -81,7 +82,7 @@ export const OffersEditPage = () => {
                 style={{
                   width: px(290),
                   marginBottom: px(10),
-                  paddingTop: px(9)
+                  paddingTop: px(9),
                 }}
               >
                 <Dropdown

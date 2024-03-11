@@ -6,7 +6,6 @@ import ad5Image from '@assets/images/ads/5.png';
 import ad6Image from '@assets/images/ads/6.png';
 import ad7Image from '@assets/images/ads/7.png';
 import ad8Image from '@assets/images/ads/8.png';
-
 // import ad2Image from '@assets/images/ad-2.png';
 // import ad3Image from '@assets/images/ad-3.png';
 // import ad5Image from '@assets/images/ad-5.png';
@@ -30,7 +29,7 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import { CircleButton, Popup } from '../../new-architecture/shared';
+import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
@@ -404,9 +403,7 @@ export const HomePage = () => {
       </main>
       <Footer />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
-      <div
-        className={`bottom_overlay-buttons ${scrollActive ? 'scroll-active' : 'scroll-no-active'}`}
-      >
+      <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {
             navigate('/filter');
@@ -427,7 +424,7 @@ export const HomePage = () => {
         >
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
-      </div>
+      </ScrollButtonsContainer>
 
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
