@@ -97,7 +97,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
         {allowanceGroup.id === data.id && hide && (
           <AccessSettings
             type={type}
-            free={sectors[0]?.place?.free}
+            free={sectors[0]?.place[0]?.name === 'free'}
             chosenNumber={allowanceGroup?.placeNumber}
             number={sectors[0]?.place?.number}
           />

@@ -314,32 +314,6 @@ export const CompetitionPage = () => {
                       : ''
                   }`}
                 />
-                {/* <RoundedButton
-                  style={{
-                    position: 'relative',
-                    margin: 'auto',
-                    cursor: auth ? 'pointer' : 'default',
-                  }}
-                  bgColor={
-                    favouritesCards?.some(item => item?.eventId === competition?.id)
-                      ? '#39CA1C'
-                      : 'white'
-                  }
-                  bgShadow
-                  onClick={handleFavourites}
-                >
-                  <Icon
-                    fill={
-                      favouritesCards?.some(item => item?.eventId === competition?.id)
-                        ? 'white'
-                        : '#0a84fe'
-                    }
-                    type={TypesIcon.STAR}
-                    width={px(27.5)}
-                    height={px(26.233)}
-                    viewBox="0 0 27.5 26.233"
-                  />
-                </RoundedButton> */}
               </div>
             </div>
 
@@ -520,6 +494,23 @@ export const CompetitionPage = () => {
                               viewBox: '0 0 27.5 26.233',
                               width: px(27.5),
                               height: px(26.233),
+                              fill: favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                                ? 'white'
+                                : '#0a84fe',
+                            }}
+                            className={`${
+                              favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                                ? '!bg-[#39CA1C]'
+                                : ''
+                            }`}
+                          />
+                          {/* <CircleButton
+                            onClick={handleFavourites}
+                            icon={{
+                              type: TypesIcon.STAR,
+                              viewBox: '0 0 27.5 26.233',
+                              width: px(27.5),
+                              height: px(26.233),
                               fill: favouritesCards?.some(
                                 item => item?.competitionCabinetId === cabinet?.id,
                               )
@@ -533,7 +524,7 @@ export const CompetitionPage = () => {
                                 ? '!bg-[#39CA1C]'
                                 : '!bg-white'
                             }`}
-                          />
+                          /> */}
                         </div>
                       </div>
                       <YMaps className="w-full" style={{ height: px(290) }}>
@@ -567,131 +558,161 @@ export const CompetitionPage = () => {
                         <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                           ID кабинета: {id}
                         </p>
-                        <div>
-                          <p
-                            className="opacity-50"
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                            }}
-                          >
-                            <span className="inline-block" style={{ width: px(118) }}>
-                              Телефон 1
-                            </span>
-                            <span className="inline-block">{`${cabinet?.contacts?.mainPhoneStartTime} - ${cabinet?.contacts?.mainPhoneEndTime}`}</span>
-                          </p>
-                          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                            {cabinet?.contacts?.mainPhone}
-                          </p>
-                        </div>
+                        {cabinet?.contacts?.mainPhone && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              <span className="inline-block" style={{ width: px(118) }}>
+                                Телефон 1
+                              </span>
+                              {cabinet?.contacts?.mainPhoneStartTime &&
+                                cabinet?.contacts?.mainPhoneEndTime && (
+                                  <span className="inline-block">{`${cabinet?.contacts?.mainPhoneStartTime} - ${cabinet?.contacts?.mainPhoneEndTime}`}</span>
+                                )}
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {cabinet?.contacts?.mainPhone}
+                            </p>
+                          </div>
+                        )}
 
-                        <div>
-                          <p
-                            className="opacity-50"
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                            }}
-                          >
-                            <span className="inline-block" style={{ width: px(118) }}>
-                              Телефон 2
-                            </span>
-                            <span className="inline-block">{`${cabinet?.contacts?.secondaryPhoneStartTime} - ${cabinet?.contacts?.secondaryPhoneEndTime}`}</span>
-                          </p>
-                          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                            {cabinet?.contacts?.secondaryPhone}
-                          </p>
-                        </div>
+                        {cabinet?.contacts?.secondaryPhone && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              <span className="inline-block" style={{ width: px(118) }}>
+                                Телефон 2
+                              </span>
+                              {cabinet?.contacts?.secondaryPhoneStartTime &&
+                                cabinet?.contacts?.secondaryPhoneEndTime && (
+                                  <span className="inline-block">{`${cabinet?.contacts?.secondaryPhoneStartTime} - ${cabinet?.contacts?.secondaryPhoneEndTime}`}</span>
+                                )}
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {cabinet?.contacts?.secondaryPhone}
+                            </p>
+                          </div>
+                        )}
 
-                        <div>
-                          <p
-                            className="opacity-50"
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                            }}
-                          >
-                            Почта электронная
-                          </p>
-                          <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                            {cabinet?.contacts?.email}
-                          </p>
-                        </div>
+                        {cabinet?.contacts?.email && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Почта электронная
+                            </p>
+                            <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                              {cabinet?.contacts?.email}
+                            </p>
+                          </div>
+                        )}
 
-                        <div>
-                          <p
-                            className="opacity-50"
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                            }}
-                          >
-                            Web-страница сайта
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                              color: '#0A84FE',
-                            }}
-                          >
-                            {cabinet?.contacts?.websiteLink}
-                          </p>
-                        </div>
+                        {cabinet?.contacts?.websiteLink && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Web-страница сайта
+                            </p>
+                            <p
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                                color: '#0A84FE',
+                              }}
+                            >
+                              {cabinet?.contacts?.websiteLink}
+                            </p>
+                          </div>
+                        )}
 
-                        <div>
-                          <p
-                            className="opacity-50"
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                            }}
-                          >
-                            Страница в соц. сети
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(20),
-                              lineHeight: px(26),
-                              fontWeight: 400,
-                              color: '#0A84FE',
-                            }}
-                          >
-                            {cabinet?.contacts?.socialPageLink}
-                          </p>
-                        </div>
+                        {cabinet?.contacts?.socialPageLink && (
+                          <div>
+                            <p
+                              className="opacity-50"
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                              }}
+                            >
+                              Страница в соц. сети
+                            </p>
+                            <p
+                              style={{
+                                fontSize: px(20),
+                                lineHeight: px(26),
+                                fontWeight: 400,
+                                color: '#0A84FE',
+                              }}
+                            >
+                              {cabinet?.contacts?.socialPageLink}
+                            </p>
+                          </div>
+                        )}
 
                         <div className="flex justify-center" style={{ gap: px(46) }}>
-                          <a href={cabinet?.contacts?.whatsAppLink} target="_blank">
-                            <Icon
-                              width={px(30)}
-                              height={px(30)}
-                              viewBox="0 0 50 50"
-                              type={TypesIcon.WHATSUP}
-                            />
-                          </a>
-                          <a href={cabinet?.contacts?.telegramLink} target="_blank">
-                            <Icon
-                              width={px(29)}
-                              height={px(29)}
-                              viewBox="0 0 51 51"
-                              type={TypesIcon.TELEGRAM}
-                            />
-                          </a>
-                          <a href={cabinet?.contacts?.viberLink} target="_blank">
-                            <Icon
-                              width={px(29)}
-                              height={px(31)}
-                              viewBox="0 0 50 54"
-                              type={TypesIcon.VIBER}
-                            />
-                          </a>
+                          {cabinet?.contacts?.whatsAppLink && (
+                            <a
+                              href={cabinet?.contacts?.whatsAppLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon
+                                width={px(30)}
+                                height={px(30)}
+                                viewBox="0 0 50 50"
+                                type={TypesIcon.WHATSUP}
+                              />
+                            </a>
+                          )}
+                          {cabinet?.contacts?.telegramLink && (
+                            <a
+                              href={cabinet?.contacts?.telegramLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Icon
+                                width={px(29)}
+                                height={px(29)}
+                                viewBox="0 0 51 51"
+                                type={TypesIcon.TELEGRAM}
+                              />
+                            </a>
+                          )}
+                          {cabinet?.contacts?.viberLink && (
+                            <a href={cabinet?.contacts?.viberLink} target="_blank" rel="noreferrer">
+                              <Icon
+                                width={px(29)}
+                                height={px(31)}
+                                viewBox="0 0 50 54"
+                                type={TypesIcon.VIBER}
+                              />
+                            </a>
+                          )}
                         </div>
                       </div>
                       {/* <div
