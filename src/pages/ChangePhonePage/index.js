@@ -60,10 +60,8 @@ export const ChangePhonePage = () => {
       if (payload?.data?.verificationCode) {
         alert(`Ваш код ${payload?.data?.verificationCode}`);
         setIsSendPhone(true);
-      } else if (payload?.statusCode === 409) {
-        alert('Этот номер телефона уже используется');
       } else {
-        alert('Что-то пошло не так');
+        alert('Этот номер телефона уже используется');
       }
     } catch (error) {
       console.error('Ошибка при обновлении профиля:', error);
