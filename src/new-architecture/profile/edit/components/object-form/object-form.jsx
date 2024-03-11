@@ -282,26 +282,26 @@ export const ObjectForm = ({ object }) => {
                 },
               ]}
               onChange={async files => {
-                await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
-                    removeAttachments(object?.id, type),
-                  ),
-                );
-                if (files?.length) {
-                  console.log('loading Images', files);
-                  await Promise.all(
-                    files.map(async image => {
-                      if (image?.src) {
-                        const formData = new FormData();
-                        formData.append('file', await urlToBlob(image?.src));
-                        formData.append('eventId', object?.id);
-                        formData.append('type', image?.key?.toUpperCase());
-                        await addAttachment(formData);
-                        updateProfileFunction();
-                      }
-                    }),
-                  );
-                }
+                // await Promise.all(
+                //   ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
+                //     removeAttachments(object?.id, type),
+                //   ),
+                // );
+                // if (files?.length) {
+                //   console.log('loading Images', files);
+                //   await Promise.all(
+                //     files.map(async image => {
+                //       if (image?.src) {
+                //         const formData = new FormData();
+                //         formData.append('file', await urlToBlob(image?.src));
+                //         formData.append('eventId', object?.id);
+                //         formData.append('type', image?.key?.toUpperCase());
+                //         await addAttachment(formData);
+                //         updateProfileFunction();
+                //       }
+                //     }),
+                //   );
+                // }
               }}
             />
           </div>
@@ -345,7 +345,6 @@ export const ObjectForm = ({ object }) => {
                         formData.append('eventId', object?.id);
                         formData.append('type', 'GALLERY');
                         await addAttachment(formData);
-                        updateProfileFunction();
                       }),
                   );
                 }
