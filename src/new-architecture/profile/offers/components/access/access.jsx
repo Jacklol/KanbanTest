@@ -16,7 +16,7 @@ import { AccessGroup } from './components/access-group';
 
 export const Access = () => {
   const dispatch = useDispatch();
-  const [type, setType] = useState();
+  const [type, setType] = useState('REST');
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -238,7 +238,6 @@ export const Access = () => {
             />
           </div>
         </div>
-
         <div
           style={{
             width: px(90),
