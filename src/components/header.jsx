@@ -17,7 +17,7 @@ import {
 } from '../selectors/auth';
 import { competitionLogoSelector } from '../selectors/competition';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
-import { profileSelector } from '../selectors/profile';
+import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Search } from './search';
@@ -28,7 +28,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const navigate = useNavigate();
 
   const auth = useSelector(authSelector);
-  const profile = useSelector(profileSelector);
+  // const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
@@ -204,12 +204,19 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               className="navbar-item__link"
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
+              {auth &&
+              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                ? logo
+                : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {(activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url) ? (
+                  {(
+                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                      ? logo
+                      : profile?.profileImage?.url
+                  ) ? (
                     <img
                       alt="avatar"
                       style={{
@@ -218,7 +225,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                         borderRadius: px(40),
                       }}
                       src={`${process.env.REACT_APP_STATIC_URL}${
-                        activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url
+                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                          ? logo
+                          : profile?.profileImage?.url
                       }`}
                     />
                   ) : (
