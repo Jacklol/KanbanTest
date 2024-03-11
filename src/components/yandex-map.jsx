@@ -13,6 +13,8 @@ import { cardsSelector } from '../selectors/event';
 import { favouritesSelector } from '../selectors/favourites';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
+import deafultPlacemark from '../assets/images/placemarks/default.svg';
+import defaultFavPlacemark from '../assets/images/placemarks/default-fav.svg';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -68,9 +70,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
       />
       <div
         style={{
-          position: 'relative',
+          position: 'fixed',
+          top: 0,
+          bottom: 0,
           overflow: 'hidden',
-          height: '100vh',
+          width: '100vw',
+          height: '100dvh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -99,7 +104,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   key={name + id}
                   geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
                   options={{
-                    iconColor: 'red',
+                    // iconColor: 'red',
+                    iconLayout: 'default#image',
+                    iconImageHref: favouritesCards?.some(item => item?.eventId === id)
+                      ? defaultFavPlacemark
+                      : deafultPlacemark,
+                    iconImageSize: [50, 50],
                   }}
                   properties={{
                     hintContent: name,

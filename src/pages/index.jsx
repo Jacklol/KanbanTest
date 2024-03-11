@@ -75,6 +75,7 @@ import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 import { UserCompetitionPage } from './UserCompetition';
+import { ChatWithSupport } from './ChatWithSupport';
 
 export const Router = () => (
   <StateProvider>
@@ -262,6 +263,14 @@ export const Router = () => (
         element={
           <RootRouter>
             <AppealsPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.chatWithSupport}
+        element={
+          <RootRouter>
+            <ChatWithSupport />
           </RootRouter>
         }
       />

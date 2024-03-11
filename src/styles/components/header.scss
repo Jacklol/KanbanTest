@@ -32,13 +32,12 @@
   }
   &__item {
     &-text {
-      font-size: px(12);
+      font-size: px(20);
       line-height: px(16);
-      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: px(90);
+      margin-right: px(70);
       font-weight: 700;
     }
   }

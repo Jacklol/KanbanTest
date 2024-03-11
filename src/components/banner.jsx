@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import ad1Image from '../assets/images/ad-1.png';
+import ad1Image from '../assets/images/ads/0.png';
 import { px } from '../constants/Px';
 
 export const Banner = () => (

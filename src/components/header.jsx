@@ -6,6 +6,8 @@ import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { LogoIcon } from '../new-architecture/icons';
+import { Modal } from '../new-architecture/shared';
 import {
   authActiveIdSelector,
   authActiveType,
@@ -17,10 +19,8 @@ import { competitionLogoSelector } from '../selectors/competition';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
-import { Modal } from './portals';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -127,17 +127,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">бронируй и играй</p>
+              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link" to={golfButtonNavigate}>
-                <Icon
-                  type={TypesIcon.GOLF}
-                  width={px(25.213)}
-                  height={px(30.251)}
-                  viewBox="0 0 25.213 30.251"
+                <LogoIcon
+                  style={{
+                    width: px(35.7),
+                    height: px(40),
+                  }}
                 />
               </Link>
             </li>
@@ -245,7 +245,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
         </ul>
       </nav>
       <Modal
-        isOpen={showSearch}
+        show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}

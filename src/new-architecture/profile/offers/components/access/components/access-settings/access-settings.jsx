@@ -438,6 +438,7 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
           allownce
           title="Бронирование при наличии"
           items={[
+            { label: 'Фото ваших выездов', value: 'tripsPhoto' },
             {
               label: 'Клубная карта',
               value: 'card',
