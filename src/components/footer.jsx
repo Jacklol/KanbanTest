@@ -3,6 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
+import mastercardImage from '../assets/images/payments/mastercard.png';
+import mirImage from '../assets/images/payments/mir.png';
+import mtspayImage from '../assets/images/payments/mtspay.png';
+import spbImage from '../assets/images/payments/spb.png';
+import unionpayImage from '../assets/images/payments/unionpay.png';
+import visaImage from '../assets/images/payments/visa.png';
+import yapayImage from '../assets/images/payments/yapay.png';
 import {
   footerAdvertOptions,
   footerCardsSliderIcons,
@@ -11,19 +18,11 @@ import {
   footerProjectXOptions,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
-
-import mirImage from '../assets/images/payments/mir.png';
-import mastercardImage from '../assets/images/payments/mastercard.png';
-import visaImage from '../assets/images/payments/visa.png';
-import unionpayImage from '../assets/images/payments/unionpay.png';
-import spbImage from '../assets/images/payments/spb.png';
-import yapayImage from '../assets/images/payments/yapay.png';
-import mtspayImage from '../assets/images/payments/mtspay.png';
-import { numberPx } from '../new-architecture/utils';
 
 export const Footer = () => {
   const { pathname } = useLocation();
@@ -70,7 +69,12 @@ export const Footer = () => {
         <div className="footer__dropdowns">
           <FooterDropdown footerIcon label="Booking.fishing" options={footerProjectXOptions} />
           <FooterDropdown footerIcon label="Реклама" options={footerAdvertOptions} />
-          <FooterDropdown footerIcon label="Чат. Обращения" options={footerChatOptions} />
+          <FooterDropdown
+            footerIcon
+            paddingTop={18}
+            label="Чат. Обращения"
+            options={footerChatOptions}
+          />
         </div>
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">

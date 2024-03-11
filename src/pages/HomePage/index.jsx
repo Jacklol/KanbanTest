@@ -176,7 +176,7 @@ export const HomePage = () => {
           <div className="container">
             <h1
               style={{
-                marginTop: px(10),
+                marginTop: px(20),
               }}
               className="home_page_main-title"
             >
@@ -191,14 +191,16 @@ export const HomePage = () => {
             <h2
               style={{
                 marginTop: px(5),
+                marginLeft: px(-15),
+                marginRight: px(-15)
               }}
               className="home_page_main-title"
             >
               Создай профиль и
               <br />
-              получи доступ к лучшим
+              получи доступ к лучшим услугам
               <br />
-              услугам, источникам
+              и источникам
             </h2>
           </div>
         </section>
@@ -208,7 +210,7 @@ export const HomePage = () => {
             <ImageBlock
               className="cursor-pointer"
               style={{
-                marginTop: px(25),
+                marginTop: px(20),
               }}
               src={ad1Image}
             />

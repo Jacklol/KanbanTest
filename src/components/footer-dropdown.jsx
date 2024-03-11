@@ -44,7 +44,7 @@ export const FooterDropdown = ({
         onClick={handleClose}
         onKeyDown={handleClose}
         style={{
-          paddingBottom: px(isOpen ? 20 : 0),
+          paddingBottom: px(isOpen ? 25 : 0),
         }}
       >
         {label && (
