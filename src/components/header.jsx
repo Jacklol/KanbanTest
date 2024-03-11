@@ -5,6 +5,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { LogoIcon } from '../new-architecture/icons';
+import { Modal } from '../new-architecture/shared';
 import {
   authActiveIdSelector,
   authActiveType,
@@ -15,11 +17,8 @@ import {
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
-import { Modal } from './portals';
-import { LogoIcon } from '../new-architecture/icons';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -237,7 +236,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
         </ul>
       </nav>
       <Modal
-        isOpen={showSearch}
+        show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
