@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
+import { Icon } from '../icon';
 
 export const Dropdown = ({ items, value: defaultValue, light, onChange, style }) => {
   const [isOpen, setIsOpen] = useState(false);
