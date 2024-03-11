@@ -19,6 +19,7 @@ export const SectorModal = ({
   handleNavigateBack,
   buttonTitle,
   onClick,
+  disabled,
 }) => {
   const {
     data: { locations, selectedLocationId },
@@ -134,6 +135,7 @@ export const SectorModal = ({
                   height={60}
                   borderRadius={0}
                   onClick={onClick}
+                  disabled={disabled}
                 >
                   {buttonTitle}
                 </Button>

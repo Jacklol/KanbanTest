@@ -20,6 +20,7 @@ import { CardsTypesProfilePage } from './CardsTypesProfilePage';
 import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
+import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
@@ -73,7 +74,6 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { ChatWithSupport } from './ChatWithSupport';
 
 export const Router = () => (
   <StateProvider>

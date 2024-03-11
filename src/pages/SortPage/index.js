@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 import { Checkbox, Main, SearchCardModal } from '../../components';
 import { Icon } from '../../components/Icon';
