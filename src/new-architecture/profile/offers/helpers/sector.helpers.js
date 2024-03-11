@@ -29,12 +29,16 @@ export const mapSectorToFields = sector => {
     objectDescription: sector?.description ?? def?.objectDescription,
     name: sector?.name ?? def?.name,
     watersideObject: sector?.objects ?? def?.watersideObject,
-    place: sector?.place ? objectToArray(sector?.place) : def?.place,
+    place: sector?.place?.map?.(({ name }) => name) ?? def?.place,
     objectType: sector?.objectType ? objectToArray(sector?.objectType)?.[0] : def?.objectType,
     sleepPlaces:
       sector?.conveniences?.find?.(({ name }) => name === 'bed')?.number ?? def?.sleepPlaces,
     capacityNumber: sector?.objectType?.number ?? def?.capacityNumber,
-    freeZoneNumber: sector?.place?.number ?? def?.freeZoneNumber,
+    freeZoneNumber:
+      sector?.place?.find?.(({ name }) => name === 'free')?.number ?? def?.freeZoneNumber,
+    winterFromIceNumber:
+      sector?.place?.find?.(({ name }) => name === 'winterFromIce')?.number ??
+      def?.winterFromIceNumber,
     photos:
       sector?.images
         ?.sort?.((a, b) => a.priority - b.priority)
@@ -66,6 +70,7 @@ export const mapFieldsToPayload = async (fields, location) => {
     fish: fishType,
     capacityNumber,
     freeZoneNumber,
+    winterFromIceNumber,
     sleepPlaces,
     forRest,
     aquazone,
@@ -90,10 +95,11 @@ export const mapFieldsToPayload = async (fields, location) => {
     })),
     fishingType,
     additionalConditions,
-    place: {
-      ...arrayToObject(place),
-      number: freeZoneNumber,
-    },
+    place: place?.map?.(p => ({
+      name: p,
+      number:
+        p === 'free' ? freeZoneNumber : p === 'winterFromIce' ? winterFromIceNumber : undefined,
+    })),
     description,
     name,
     services,

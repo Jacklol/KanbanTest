@@ -5,8 +5,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { LogoIcon } from '../new-architecture/icons';
+import { Modal } from '../new-architecture/shared';
 import {
   authActiveIdSelector,
+  authActiveType,
   authSelector,
   isBiometricSelector,
   isCodeSelector,
@@ -14,7 +17,6 @@ import {
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
 
@@ -30,12 +32,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const activeId = useSelector(authActiveIdSelector);
   const logo = useSelector(logoObjectSelector);
   const name = useSelector(nameObjectSelector);
+  const activeType = useSelector(authActiveType);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
-const golfButtonNavigate = 
-  activeId === 100_000_000 || activeId === undefined ? '/' : `/object/${activeId}`
+  const golfButtonNavigate =
+    activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
+      ? '/'
+      : `/object/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -113,17 +118,17 @@ const golfButtonNavigate =
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">бронируй и играй</p>
+              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link" to={golfButtonNavigate}>
-                <Icon
-                  type={TypesIcon.GOLF}
-                  width={px(25.213)}
-                  height={px(30.251)}
-                  viewBox="0 0 25.213 30.251"
+                <LogoIcon
+                  style={{
+                    width: px(35.7),
+                    height: px(40),
+                  }}
                 />
               </Link>
             </li>
@@ -230,15 +235,14 @@ const golfButtonNavigate =
           </li>
         </ul>
       </nav>
-
-      <DraggableModal
+      <Modal
         show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
-      </DraggableModal>
+      </Modal>
       {showFilter}
     </header>
   );

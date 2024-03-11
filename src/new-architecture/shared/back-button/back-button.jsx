@@ -27,7 +27,9 @@ export const BackButton = ({ onClick, marker, circle }) => (
               width: px(11.6),
               height: px(19.76),
             }}
-            className="bg-transparent"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
+            }}
           />
         ) : (
           <Icon

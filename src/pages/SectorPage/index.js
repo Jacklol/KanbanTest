@@ -10,6 +10,7 @@ import { sectorModal } from '../../constants/Component/sector-modal/index';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
+import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 export const SectorPage = () => {
   const dispatch = useDispatch();
@@ -19,9 +20,6 @@ export const SectorPage = () => {
 
   const handleClose = () => {
     show(false);
-  };
-  const handleCloseSort = () => {
-    setShowSort(false);
   };
   const [selectedOption, setSelectedOption] = useState('default');
 
@@ -51,48 +49,41 @@ export const SectorPage = () => {
               data={sectorModal}
               handleComponentClick={handleComponentClick}
             />
-            <div className="bottom_overlay-buttons">
-              <div
-                style={{
-                  gap: px(10),
+            <ScrollButtonsContainer>
+              <CircleButton
+                icon={{
+                  type: TypesIcon.ADDPLUS,
+                  viewBox: '0 0 27 27',
+                  width: px(27),
+                  height: px(27),
                 }}
-                className="flex"
-              >
+              />
+              {sectorModal.length > 0 && (
                 <CircleButton
-                  icon={{
-                    type: TypesIcon.ADDPLUS,
-                    viewBox: '0 0 27 27',
-                    width: px(27),
-                    height: px(27),
+                  onClick={() => {
+                    setShow(false);
+                    setShowSort(true);
                   }}
+                  icon={{
+                    type: TypesIcon.FILTER,
+                    viewBox: '0 0 25 24',
+                    width: px(25),
+                    height: px(24),
+                    fill: '#0A84FE',
+                  }}
+                  className="text-[#0A84FE]"
                 />
-                {sectorModal.length > 0 && (
-                  <CircleButton
-                    onClick={() => {
-                      setShow(false);
-                      setShowSort(true);
-                    }}
-                    icon={{
-                      type: TypesIcon.FILTER,
-                      viewBox: '0 0 25 24',
-                      width: px(25),
-                      height: px(24),
-                      fill: '#0A84FE',
-                    }}
-                    className="text-[#0A84FE]"
-                  />
-                )}
-              </div>
-            </div>
+              )}
+            </ScrollButtonsContainer>
           </Modal>
-          <DraggableModal show={showSort} onClose={handleCloseSort}>
+          <Modal isOpen={show} onClose={() => setShowSort(false)}>
             <SortModal
               title="Сортировка"
               data={sortValues}
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
             />
-          </DraggableModal>
+          </Modal>
         </div>
       </main>
     </div>

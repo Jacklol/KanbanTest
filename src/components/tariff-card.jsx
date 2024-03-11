@@ -4,14 +4,14 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-export const TarifCard = ({
+export const TariffCard = ({
   price,
   time,
   endTime,
   typeTime,
   bgClassName,
-  activeCard,
   priceColor,
+  disabled,
 }) => (
   <div
     style={{
@@ -21,6 +21,7 @@ export const TarifCard = ({
       padding: `${px(7)} ${px(4)} ${px(10)} ${px(5)}`,
     }}
     className={`${bgClassName || 'bg-[#212B35]'} flex flex-col items-center`}
+    disabled={disabled}
   >
     <div
       style={{
@@ -30,13 +31,13 @@ export const TarifCard = ({
       className="flex items-center justify-center"
     >
       <Icon
-        type={typeTime === 'Ночь' ? TypesIcon.SUN : TypesIcon.ACTIVESUN}
+        type={typeTime === 'НОЧЬ' ? TypesIcon.SUN : TypesIcon.ACTIVESUN}
         width={px(30.624)}
         height={px(29.889)}
         viewBox="0 0 30.624 29.889"
       />
       <Icon
-        type={typeTime === 'День' ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
+        type={typeTime === 'ДЕНЬ' ? TypesIcon.NIGHT : TypesIcon.ACTIVENIGHT}
         width={px(23.127)}
         height={px(24.893)}
         viewBox="0 0 23.127 24.893"
@@ -57,7 +58,7 @@ export const TarifCard = ({
         lineHeight: px(20),
       }}
       className="font-light text-[#FFFFFF] opacity-50"
-    >{`${time}-${endTime}`}</p>
+    >{`${time || '00'}-${endTime || '00'}`}</p>
     <p
       style={{
         fontSize: px(20),
@@ -83,9 +84,9 @@ export const TarifCard = ({
       }}
       className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
     >
-      {price}
+      {price || '0000'}
     </p>
   </div>
 );
 
-export default TarifCard;
+export default TariffCard;

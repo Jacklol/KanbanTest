@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { getProfile, profileAvatar } from '../../actions/profile';
+import { getProfile, getProfileById, profileAvatar } from '../../actions/profile';
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
@@ -11,8 +11,9 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { profileSelector } from '../../selectors/profile';
-import { ImageLoaderModal } from '../shared';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { profileByIdSelector, profileSelector } from '../../selectors/profile';
+import { ImageLoaderModal, Modal } from '../shared';
 import { urlToBlob } from '../utils/blob';
 
 const OPTIONS = [
@@ -35,6 +36,7 @@ const OPTIONS = [
     viewBox: '0 0 26.128 30.074',
     link: 'verify-face-id',
     bottom: px(20.9),
+    personal: true,
   },
   {
     id: 3,
@@ -55,6 +57,7 @@ const OPTIONS = [
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
     bottom: px(22.3),
+    personal: true,
   },
   {
     id: 5,
@@ -123,7 +126,7 @@ const OPTIONS = [
     width: 24.96,
     height: 25.42,
     viewBox: '0 0 24.964 25.423',
-    link: 'profile',
+    link: 'chat-with-support',
     bottom: px(23.8),
   },
   {
@@ -165,6 +168,7 @@ const OPTIONS = [
     viewBox: '0 0 21 28',
     link: 'block-account',
     bottom: px(23),
+    personal: true,
   },
   {
     id: 16,
@@ -175,6 +179,7 @@ const OPTIONS = [
     viewBox: '0 0 30.48 27.582',
     link: 'transfer',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 17,
@@ -185,6 +190,7 @@ const OPTIONS = [
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
     bottom: px(25),
+    personal: true,
   },
 ];
 
@@ -206,8 +212,12 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
   const prevScrollTop = useRef(0);
+  const activeType = useSelector(authActiveType);
+  const activeId = useSelector(authActiveIdSelector);
 
-  const profile = useSelector(profileSelector);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
@@ -235,8 +245,16 @@ export const ProfilePage = () => {
     else window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]); */
+
+  useEffect(() => {
+    if (activeType === 'administeredProfile') {
+      dispatch(getProfileById({ id: activeId }));
+    } else {
       dispatch(getProfile());
     }
   }, [profile?.id]);
@@ -255,11 +273,9 @@ export const ProfilePage = () => {
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={0} />
-        </DraggableModal>
-      </div>
+      <Modal isOpen={show} onClose={handleClose}>
+        <StyledAvatar index={0} />
+      </Modal>
       <main>
         <div
           aria-hidden
@@ -356,7 +372,9 @@ export const ProfilePage = () => {
             paddingBottom: px(10),
           }}
         >
-          {OPTIONS?.map(item => (
+          {OPTIONS?.filter(item =>
+            activeType === 'administeredProfile' ? !item.personal : item,
+          )?.map(item => (
             <div
               aria-hidden
               className={`flex cursor-pointer flex-row items-center  ${
@@ -397,91 +415,95 @@ export const ProfilePage = () => {
           ))}
         </div>
         <Banner />
-        <div
-          id="registration"
-          className=" flex flex-col items-start"
-          style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
-        >
+        {activeType !== 'administeredProfile' && (
           <div
-            className="w-full"
-            style={{
-              fontSize: `${px(32)}`,
-              lineHeight: `${px(43)}`,
-              paddingTop: `${px(20)}`,
-            }}
+            id="registration"
+            className=" flex flex-col items-start"
+            style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
           >
-            Добавить кабинет
+            <div
+              className="w-full"
+              style={{
+                fontSize: `${px(32)}`,
+                lineHeight: `${px(43)}`,
+                paddingTop: `${px(20)}`,
+              }}
+            >
+              Добавить кабинет
+            </div>
+            <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
+              Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
+            </p>
           </div>
-          <p className="font-normal" style={{ fontSize: `${px(15)}`, lineHeight: `${px(20)}` }}>
-            Создавайте и управляйте. Делитесь своим опытом и зарабатывайте.
-          </p>
-        </div>
-        <div
-          style={{
-            paddingBottom: px(10),
-          }}
-        >
+        )}
+        {activeType !== 'administeredProfile' && (
           <div
             style={{
-              paddingTop: ` ${px(10)}`,
-              marginBottom: `${px(10)}`,
-              paddingRight: `${px(15)}`,
-              paddingLeft: `${px(15)}`,
+              paddingBottom: px(10),
             }}
           >
-            <div className="border-[2px] border-solid border-black border-opacity-30">
-              {PAGE_OPTIONS?.map(item => (
-                <div
-                  key={item.id}
-                  className={`flex  
-                flex-row items-center border-opacity-30 ${
-                  item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
-                }`}
-                  onClick={
-                    item.id === 1
-                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                      : item.id === 2
-                        ? () => console.log('tour')
-                        : () => console.log('competition')
-                    /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                        : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
-                  }
-                  onKeyDown={
-                    item.id === 1
-                      ? () => navigate(`/registration-object`, { state: { type: 'object' } })
-                      : item.id === 2
-                        ? () => console.log('tour')
-                        : () => console.log('competition')
-                    /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                        : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
-                  }
-                >
-                  <h1
-                    className="
-                    font-normal "
-                    style={{
-                      fontSize: `${px(20)}`,
-                      lineHeight: `${px(26)}`,
-                      paddingTop: px(22),
-                      paddingBottom: px(22),
-                      paddingLeft: `${px(18)}`,
-                    }}
+            <div
+              style={{
+                paddingTop: ` ${px(10)}`,
+                marginBottom: `${px(10)}`,
+                paddingRight: `${px(15)}`,
+                paddingLeft: `${px(15)}`,
+              }}
+            >
+              <div className="border-[2px] border-solid border-black border-opacity-30">
+                {PAGE_OPTIONS?.map(item => (
+                  <div
+                    key={item.id}
+                    className={`flex  
+                  flex-row items-center border-opacity-30 ${
+                    item.id === 3 ? 'border-b-0' : 'border-b-solid border-b-[2px] border-black'
+                  }`}
+                    onClick={
+                      item.id === 1
+                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                        : item.id === 2
+                          ? () => console.log('tour')
+                          : () => console.log('competition')
+                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                    }
+                    onKeyDown={
+                      item.id === 1
+                        ? () => navigate(`/registration-object`, { state: { type: 'object' } })
+                        : item.id === 2
+                          ? () => console.log('tour')
+                          : () => console.log('competition')
+                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                    }
                   >
-                    {item.name}
-                  </h1>
-                </div>
-              ))}
+                    <h1
+                      className="
+                      font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                        paddingTop: px(22),
+                        paddingBottom: px(22),
+                        paddingLeft: `${px(18)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <section className="home__ad home__ad--2">
-            <div className="container">
-              <Link to="https://https://yudginstudio.by" target="_blank">
-                <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-              </Link>
-            </div>
-          </section>
-        </div>
+            <section className="home__ad home__ad--2">
+              <div className="container">
+                <Link to="https://https://yudginstudio.by" target="_blank">
+                  <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
+                </Link>
+              </div>
+            </section>
+          </div>
+        )}
         <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}

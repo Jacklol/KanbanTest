@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
 import { selectionsDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Icon } from '../../../../shared';
+import { Button, CircleButton, Dropdown, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useUserProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -1453,33 +1453,25 @@ export const Price = () => {
       )}
 
       {selectedSector && (
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={() => setShowGroupPicker(true)}
+            icon={{
+              type: TypesIcon.MOVETOANOTHERGROUP,
+              viewBox: '0 0 26.215 30.616',
+              width: px(26.215),
+              height: px(30.616),
             }}
-            className="flex"
-          >
-            <CircleButton
-              onClick={() => setShowGroupPicker(true)}
-              icon={{
-                type: TypesIcon.MOVETOANOTHERGROUP,
-                viewBox: '0 0 26.215 30.616',
-                width: px(26.215),
-                height: px(30.616),
-              }}
-            />
-            {/* TODO */}
-            <CircleButton
-              icon={{
-                type: TypesIcon.SMALLBASKET,
-                viewBox: '0 0 20.5 25.231',
-                width: px(20.5),
-                height: px(25.231),
-              }}
-            />
-          </div>
-        </div>
+          />
+          <CircleButton
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
+        </ScrollButtonsContainer>
       )}
 
       {/* <Picker

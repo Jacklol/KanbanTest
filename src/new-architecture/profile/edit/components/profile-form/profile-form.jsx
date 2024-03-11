@@ -1,19 +1,22 @@
 /* eslint-disable no-shadow */
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { deleteDeparture } from '../../../../../actions/departure';
 import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
 import { addDocument, deleteDocument } from '../../../../../actions/document';
+import { getProfileById } from '../../../../../actions/profile';
 import { getEvent } from '../../../../../api/event';
 import { deleteImage } from '../../../../../api/image';
-import { getProfile, getProfileById } from '../../../../../api/profile';
+import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
+import { getProfile } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -32,6 +35,7 @@ export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const activeType = useSelector(authActiveType);
 
   const { updateFunction: updateProfileFunction } = useProfile();
 
@@ -54,11 +58,11 @@ export const ProfileForm = ({ profile }) => {
 
     (async () => {
       if (rec1)
-        getProfileById({ id: rec1 })
+        getProfileByIdRequest({ id: rec1 })
           ?.then(({ data }) => setRec1Error(!data))
           ?.catch(() => setRec1Error(true));
       if (rec2)
-        getProfileById({ id: rec2 })
+        getProfileByIdRequest({ id: rec2 })
           ?.then(({ data }) => setRec2Error(!data))
           ?.catch(() => setRec2Error(true));
     })();
@@ -66,21 +70,38 @@ export const ProfileForm = ({ profile }) => {
 
   return (
     <>
-      <BackButton
-        onClick={async () => {
-          if (!isLoading) {
-            setIsLoading(true);
-            await updateProfile(dispatch, fields);
-            await updateProfileFunction();
-            setIsLoading(false);
-            navigate(`/profile`);
-          }
-        }}
-      />
+      <div className="fixed top-0 z-10 w-full bg-[white]">
+        <BackButton
+          onClick={async () => {
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(dispatch, fields, profile?.id);
+              await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
+              setIsLoading(false);
+              navigate(`/profile`);
+            }
+          }}
+        />
+        {/* <HeaderColorBack
+          onClick={async () => {
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(dispatch, fields, profile?.id);
+              await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
+              setIsLoading(false);
+              navigate(`/profile`);
+            }
+          }}
+        /> */}
+      </div>
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(29),
+          paddingTop: px(79),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
@@ -376,7 +397,7 @@ export const ProfileForm = ({ profile }) => {
                 console.log('files', files);
                 setFields({ ...fields, documents: files });
 
-                const { data: profile } = await getProfile();
+                /* const { data: profile } = await getProfile(); */
 
                 if (profile?.documents?.id) {
                   await dispatch(
@@ -398,7 +419,7 @@ export const ProfileForm = ({ profile }) => {
                     ),
                   );
 
-                  await dispatch(addDocument(formData));
+                  await dispatch(addDocument({ data: formData, id: profile?.id }));
                 }
 
                 updateProfileFunction();
@@ -466,8 +487,7 @@ export const ProfileForm = ({ profile }) => {
               items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
               onChange={async files => {
                 setFields({ ...fields, departures: files });
-                const { data: profile } = await getProfile();
-
+                /* const { data: profile } = await getProfile(); */
                 if (profile?.departure?.id) {
                   if (profile?.departure?.images?.length) {
                     await Promise.all?.(

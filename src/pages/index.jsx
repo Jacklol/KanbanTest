@@ -73,6 +73,7 @@ import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
+import { ChatWithSupport } from './ChatWithSupport';
 
 export const Router = () => (
   <StateProvider>
@@ -119,14 +120,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.userAccount}
         element={
@@ -256,6 +257,14 @@ export const Router = () => (
         }
       />
       <Route
+        path={routes.chatWithSupport}
+        element={
+          <RootRouter>
+            <ChatWithSupport />
+          </RootRouter>
+        }
+      />
+      <Route
         path={routes.addCard}
         element={
           <RootRouter>
@@ -280,14 +289,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.accountControl}
         element={
           <RootRouter>
             <AccountControl />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.blockTheAccount}
         element={

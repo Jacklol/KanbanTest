@@ -312,7 +312,7 @@ export const PromotionInfo = ({ locationType }) => {
                   )}
                 </div>
               ))}
-              <Picker
+              {/* <Picker
                 singleItem
                 title="Скидка"
                 show={showCost}
@@ -324,7 +324,7 @@ export const PromotionInfo = ({ locationType }) => {
                 value={cost || '0 %'}
                 button
                 isLine
-              />
+              /> */}
               <div style={{ paddingTop: px(26) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal">
                   Период
@@ -384,7 +384,7 @@ export const PromotionInfo = ({ locationType }) => {
                 </div>
               </div>
             </div>
-            {/* <Picker
+            <Picker
               singleItem
               title="Скидка"
               show={showCost}
@@ -396,7 +396,7 @@ export const PromotionInfo = ({ locationType }) => {
               value={cost || '0 %'}
               button
               isLine
-            /> */}
+            />
           </div>
         </div>
       </div>

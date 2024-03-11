@@ -11,8 +11,8 @@ import { ObjectPriceDiscountAction } from './object-price-discount-action';
 import { ObjectTypes } from './object-types';
 import { Period } from './period';
 import { Sector } from './sector';
-import { TarifCard } from './tarif-card';
-import { TarifInfo } from './tarif-info';
+import TariffCard from './tariff-card';
+import { TariffInfo } from './tariff-info';
 
 export const ModalPrice = ({
   dropdownTitle,
@@ -147,7 +147,7 @@ export const ModalPrice = ({
                       paddingRight: px(69),
                     }}
                   >
-                    <TarifCard
+                    <TariffСard
                       price="0"
                       isSunActive={
                         tarifCardValues.find(el => el.value === selectedOption)?.isSunActive
@@ -195,7 +195,7 @@ export const ModalPrice = ({
                     paddingBottom: px(40),
                   }}
                 >
-                  <TarifInfo
+                  <TariffInfo
                     header={getHeader(type, priceDiscountAction)?.title}
                     activeIds={getHeader(type, priceDiscountAction)?.activeIds}
                     type={type}
@@ -215,7 +215,7 @@ export const ModalPrice = ({
                           paddingRight: px(69),
                         }}
                       >
-                        <TarifCard
+                        <TariffCard
                           price={item?.price}
                           time={item?.time}
                           endTime={item?.endTime}

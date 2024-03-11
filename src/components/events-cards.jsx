@@ -5,10 +5,9 @@ import { useNavigate } from 'react-router';
 import { getEvent, locationEvent } from '../actions/event';
 import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
-import { cardsSelector } from '../selectors/event';
 import { Card } from './card';
 
-export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
+export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards }) => {
   const advertCards = [
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
     { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
@@ -17,7 +16,6 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
   ];
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const cards = useSelector(cardsSelector);
   console.log(cards);
   const [selectedCard, setSelectedCard] = useState({});
 

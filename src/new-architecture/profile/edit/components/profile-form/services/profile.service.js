@@ -5,12 +5,13 @@ import {
   profileSocials,
   updateProfile as updateProfileAction,
 } from '../../../../../../actions/profile';
-import { addRecommendation, deleteRecommendation } from '../../../../../../actions/recommendation';
+import { addRecommendation, deleteRecommendation, updateRecommendation } from '../../../../../../actions/recommendation';
 import { deleteImage } from '../../../../../../api/image';
 import { getProfile as getProfileApi } from '../../../../../../api/profile';
 import { urlToBlob } from '../../../../../utils/blob';
 
-export const updateProfile = async (dispatch, fields) => {
+export const updateProfile = async (dispatch, fields, id) => {
+  console.log(id);
   try {
     const { data: profile } = await getProfileApi();
 
@@ -40,14 +41,21 @@ export const updateProfile = async (dispatch, fields) => {
       updateProfileAction({
         name: fields?.name,
         surname: fields?.surname,
-        phone: fields?.phone,
+        // phone: fields?.phone,
         // email: fields?.email,
         country: fields?.country,
         town: fields?.town,
-        id: profile?.id,
+        id: id || profile?.id,
       }),
     );
-    await dispatch(profilePassport({data: formData, id: profile?.id}));
+
+    await dispatch(
+      updateProfileAction({
+        phone: fields?.phone,
+        id: id || profile?.id,
+      }),
+    );
+    await dispatch(profilePassport({ data: formData, id: id || profile?.id }));
 
     if (profile?.recommends?.length) {
       await Promise.all(
@@ -58,14 +66,20 @@ export const updateProfile = async (dispatch, fields) => {
     if (fields?.recommends?.[0])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[0], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 
     if (fields?.recommends?.[1])
       await dispatch(
         addRecommendation({
-          recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          data: {
+            recommendedId: Number.parseInt(fields?.recommends?.[1], 10),
+          },
+          id: id || profile?.id,
         }),
       );
 
@@ -77,11 +91,11 @@ export const updateProfile = async (dispatch, fields) => {
         telegramLinkVisible: fields?.socials?.telegramLinkVisible,
         viberLink: fields?.socials?.viberLink,
         viberLinkVisible: fields?.socials?.viberLinkVisible,
-        id: profile?.id,
+        id: id || profile?.id,
       }),
     );
 
-    await dispatch(addAchievement({ data: achivmentData, id: profile?.id }));
+    await dispatch(addAchievement({ data: achivmentData, id: id || profile?.id }));
     await dispatch(getProfile());
   } catch {
     console.log('error');
