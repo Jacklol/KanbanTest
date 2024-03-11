@@ -34,7 +34,7 @@ export const ChangePhonePage = () => {
     const regex =
       /^((8|\+374|\+9{2}4|\+9{2}5|\+375|\+7|\+380|\+38|\+9{2}6|\+9{2}8|\+9{2}3)[ \-]?)?\(?\d{3,5}\)?(?:[ \-]?\d){5}(([ \-]?\d)?[ \-]?\d)?$/;
     setIsValidPhone(regex.test(input));
-    setPhone(e.target.value);
+    setPhone(input);
   };
 
   const handleChangeCode = event => {
@@ -54,7 +54,7 @@ export const ChangePhonePage = () => {
       const { payload } = await dispatch(
         updateProfile({
           id: profile.id,
-          phone,
+          phone: `+${phone}`,
         }),
       );
       if (payload?.data?.verificationCode) {
