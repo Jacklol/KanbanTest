@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import bannerPlaceholder from '../../../../assets/images/banner-placeholder.png';
 import offersBackground from '../../../../assets/images/offers-bg.png';
@@ -53,23 +53,63 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
-
+  const [promotion, setPromotion] = useState(1);
   console.log('CURRENT SECTOR', currentSector);
   const {
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-
+  useEffect(() => {
+    setObject({ selectedLocation: undefined });
+  }, [show]);
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
 
-  const { sections: sectors } = selectedLocation || '';
+  const { sections: sectors } = selectedLocation || [];
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
-    [sortOption, selectedLocation],
+    [sortOption, locations, selectedLocation],
   );
+
+  useEffect(() => {
+    const promotionArr = locations?.find(item => item.id === selectedLocation?.id)?.sections?.[0]
+      ?.priceGroup?.promotions;
+    let promo = 0;
+    if (promotionArr) {
+      for (const pr of promotionArr) {
+        if (pr.caughtValue && pr.caughtValue !== '0 %') {
+          if (+pr.caughtValue.slice(0, -1) > promo) {
+            promo = pr.caughtValue.slice(0, -1);
+          }
+        }
+        if (pr.withNormValue && pr.withNormValue !== '0 %') {
+          if (+pr.withNormValue.slice(0, -1) > promo) {
+            promo = pr.withNormValue.slice(0, -1);
+          }
+        }
+        if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+          if (+pr.withoutNormValue.slice(0, -1) > promo) {
+            promo = pr.withoutNormValue.slice(0, -1);
+          }
+        }
+        if (pr.helpValue && pr.helpValue !== '0 %') {
+          if (+pr.helpValue.slice(0, -1) > promo) {
+            promo = pr.helpValue.slice(0, -1);
+          }
+        }
+        if (pr.cost && pr.cost !== '0 %') {
+          if (+pr.cost.slice(0, -1) > promo) {
+            promo = pr.cost.slice(0, -1);
+          }
+        }
+      }
+    }
+
+    setPromotion(promo);
+  }, [locations, selectedLocation, promotion]);
+
   const icons = useMemo(
     () => [
       {
@@ -193,7 +233,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 currentSector?.objects?.includes('ecoHouse') ||
                 currentSector?.objects?.includes('trailer'))
             : eventType === 'REST'
-              ? currentSector?.objects?.includes('house') ||
+              ? (!currentSector?.objects?.includes('cottage') &&
+                  !currentSector?.objects?.includes('bath') &&
+                  !currentSector?.objects?.includes('safari') &&
+                  currentSector?.objects?.includes('house')) ||
                 currentSector?.objects?.includes('ecoHouse') ||
                 currentSector?.objects?.includes('trailer')
               : false,
@@ -229,7 +272,13 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               !currentSector?.objects?.includes('trailer') &&
               currentSector?.objects?.includes('alcove')
             : eventType === 'REST'
-              ? currentSector?.objects?.includes('alcove')
+              ? !currentSector?.objects?.includes('cottage') &&
+                !currentSector?.objects?.includes('bath') &&
+                !currentSector?.objects?.includes('safari') &&
+                !currentSector?.objects?.includes('house') &&
+                !currentSector?.objects?.includes('ecoHouse') &&
+                !currentSector?.objects?.includes('trailer') &&
+                currentSector?.objects?.includes('alcove')
               : false,
         visible: eventType === 'FISHING' || eventType === 'REST',
         label: 'Беседка',
@@ -252,7 +301,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               !currentSector?.objects?.includes('cottage') &&
               currentSector?.objects?.includes('bath')
             : eventType === 'REST'
-              ? currentSector?.objects?.includes('bath')
+              ? !currentSector?.objects?.includes('cottage') &&
+                currentSector?.objects?.includes('bath')
               : false,
         visible: eventType === 'FISHING' || eventType === 'REST',
         label: 'Баня, сауна',
@@ -276,7 +326,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               !currentSector?.objects?.includes('bath') &&
               currentSector?.objects?.includes('safari')
             : eventType === 'REST'
-              ? currentSector?.objects?.includes('tent')
+              ? !currentSector?.place?.free &&
+                !currentSector?.place?.ice &&
+                !currentSector?.objects?.includes('cottage') &&
+                !currentSector?.objects?.includes('bath') &&
+                currentSector?.objects?.includes('tent')
               : false,
         visible: eventType === 'FISHING' || eventType === 'REST',
         label: 'Сафари - тент,лодж,...',
@@ -639,7 +693,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     />
                   </div>
                 </div>
-                <div style={{ paddingBottom: px(10), paddingRight: px(15), paddingLeft: px(15) }}>
+                <div
+                  className="relative"
+                  style={{ paddingBottom: px(10), marginRight: px(15), marginLeft: px(15) }}
+                >
                   <Dropdown
                     key={selectedLocation?.id}
                     items={locationsSelector?.map(({ name: label, id: value }) => ({
@@ -652,6 +709,75 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     }
                     light
                   />
+                  {promotion !== 0 && (
+                    <div
+                      style={{
+                        left: px(0),
+                        top: px(14),
+                      }}
+                      className="absolute "
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={px(21.622)}
+                        height={px(23.801)}
+                        viewBox="0 0 21.622 23.801"
+                      >
+                        <g
+                          id="Group_3198"
+                          data-name="Group 3198"
+                          transform="translate(-236.309 -665.069)"
+                        >
+                          <g
+                            id="Group_2650"
+                            data-name="Group 2650"
+                            transform="translate(925.674 429.009) rotate(90)"
+                          >
+                            <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+                              <path
+                                id="Union_24"
+                                data-name="Union 24"
+                                d="M10.255,17.454,0,23.8V0H21.078V23.8Z"
+                                transform="translate(0 0)"
+                                fill="red"
+                              />
+                            </g>
+                          </g>
+                          <g
+                            id="Личная_информация"
+                            data-name="Личная информация"
+                            transform="translate(82.93 425.979)"
+                          >
+                            <text
+                              id="_20"
+                              data-name="20"
+                              transform="translate(155 252)"
+                              fill="#fff"
+                              fontSize="10"
+                              fontFamily="Helvetica-Bold, Helvetica"
+                              fontWeight="700"
+                            >
+                              <tspan x={`${promotion > 9 ? 0 : 3}`} y="0">
+                                {promotion}
+                              </tspan>
+                            </text>
+                            <text
+                              id="_"
+                              data-name="%"
+                              transform="translate(166 252)"
+                              fill="#fff"
+                              fontSize="10"
+                              fontFamily="Helvetica"
+                            >
+                              <tspan x={`${promotion > 9 ? 0 : -3}`} y="0">
+                                %
+                              </tspan>
+                            </text>
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                  )}
                 </div>
                 <ObjectOffersSectors sectors={sortedSectors} setCurrentSector={setCurrentSector} />
                 <ObjectOffersIcons icons={icons} />
@@ -1031,7 +1157,11 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       { id: 17, label: 'Видеонаблюдение', value: 'videoInObject' },
                       { id: 18, label: 'Охрана', value: 'guard' },
                       { id: 19, label: 'Уборка мусора', value: 'cleaning' },
-                    ].filter(item => currentSector?.conveniences?.map(c => c === item?.value))}
+                    ].filter(item =>
+                      currentSector.conveniences.some(
+                        convenience => convenience.name === item.value,
+                      ),
+                    )}
                   />
                 ) : (
                   ''

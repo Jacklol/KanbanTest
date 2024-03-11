@@ -1,9 +1,9 @@
 import React from 'react';
 
+import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { CircleButton } from '../circle-button';
-import { Icon } from '../icon';
 
 export const BackButton = ({ onClick, marker, circle }) => (
   <div style={{ height: px(60) }}>

@@ -10,10 +10,10 @@ import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getProfileById } from '../../../../../actions/profile';
 import { getEvent } from '../../../../../api/event';
 import { deleteImage } from '../../../../../api/image';
-import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
-import { getProfile } from '../../../../../api/profile';
+import { getProfile, getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
@@ -21,7 +21,6 @@ import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
   DynamicImageSlider,
-  Icon,
   ImageLoaderModal,
   InputWithMask,
 } from '../../../../shared';

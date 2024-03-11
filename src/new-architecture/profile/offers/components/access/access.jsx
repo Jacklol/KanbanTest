@@ -6,15 +6,9 @@ import { useDispatch } from 'react-redux';
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, CustomAlert } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  Button,
-  CircleButton,
-  Dropdown,
-  Icon,
-  Picker,
-  ScrollButtonsContainer,
-} from '../../../../shared';
+import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';
@@ -422,8 +416,8 @@ export const Access = () => {
             onClick={() => {
               if (
                 locations
-                  ?.find(item => item.id === selectedLocationId)
-                  ?.sections?.find(item => item.id === selectedSector)?.place.free
+                  ?.find(item => item?.id === selectedLocationId)
+                  ?.sections?.find(item => item?.id === selectedSector)?.place?.free
               ) {
                 setAlert(true);
               } else setShowGroupPicker(true);
@@ -435,7 +429,6 @@ export const Access = () => {
               height: px(30.616),
             }}
           />
-          {/* TODO */}
           <CircleButton
             onClick={async () => {
               await handleMoveSector({
@@ -449,7 +442,7 @@ export const Access = () => {
                 },
                 id: locations
                   ?.find(item => item.id === selectedLocationId)
-                  ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+                  ?.sections?.find(item => item?.id === selectedSector)?.sectionAllowanceGroupId,
               });
               setProfile({ selectedSector: undefined });
             }}

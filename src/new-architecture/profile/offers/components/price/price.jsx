@@ -6,15 +6,9 @@ import { useDispatch } from 'react-redux';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  Button,
-  CircleButton,
-  Dropdown,
-  Icon,
-  Picker,
-  ScrollButtonsContainer,
-} from '../../../../shared';
+import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';

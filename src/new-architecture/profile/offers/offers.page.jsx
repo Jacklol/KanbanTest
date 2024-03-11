@@ -2,12 +2,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
+import { Icon } from '../../../components/Icon';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Icon, Modal } from '../../shared';
+import { CircleButton, Modal } from '../../shared';
 import { px } from '../../utils';
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 

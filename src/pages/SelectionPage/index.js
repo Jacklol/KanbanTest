@@ -16,10 +16,9 @@ import {
 import { sectorModal } from '../../constants/Component/sector-modal';
 import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { CircleButton } from '../../new-architecture/shared';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { sectorsSelector } from '../../selectors/sector';
 import { TypesIcon } from '../../types/TypesIcon';
-import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 const startPeriod = `Начало периода`;
 const endPeriod = `Конец периода`;
