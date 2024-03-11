@@ -13,6 +13,7 @@ import {
   NotificationTypeInviteRequest,
   NotificationTypeInviteResponse,
 } from '../../components/notification-type';
+import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 import { RegistrationCardModal } from '../../components/registration-card-modal';
 import { StateContext } from '../../components/state-provider';
 import { getFormatDate, getFormatDateHours } from '../../constants/Function';
@@ -27,7 +28,6 @@ import {
   offersSelector,
 } from '../../selectors/notification';
 import { TypesIcon } from '../../types/TypesIcon';
-import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
 
 export const NotificationsPage = () => {
   const { state } = useLocation();
@@ -75,7 +75,7 @@ export const NotificationsPage = () => {
   useEffect(() => {
     dispatch(getNotification());
   }, []);
-  console.log(notification);
+
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -201,25 +201,44 @@ export const NotificationsPage = () => {
           <div className="relative flex flex-col" style={{ gap: px(10) }}>
             {data?.length ? (
               eventDate.map(itemDate => (
-                <div
-                  key={data?.id}
-                  style={{
-                    position: 'relative',
-                  }}
-                >
+                <div key={data?.id} style={{ position: 'relative' }}>
                   {data
-                    ?.filter(item => item?.content.toLowerCase().includes(searchReq.toLowerCase()))
+                    ?.filter(
+                      item =>
+                        item?.body.message?.toLowerCase().includes(searchReq.toLowerCase()) ||
+                        (item?.body.name &&
+                          item?.body.name.toLowerCase().includes(searchReq.toLowerCase())) ||
+                        (item?.body.cardName &&
+                          item?.body.cardName.toLowerCase().includes(searchReq.toLowerCase())) ||
+                        (item?.body.cardStatus &&
+                          `${item?.body.cardStatus}%`.includes(searchReq)) ||
+                        (item?.body.openUntill &&
+                          new Date(item?.body.openUntill).toLocaleDateString().includes(searchReq)),
+                    )
                     ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
                     .length > 0 ? (
                     <>
                       <DateContainer itemDate={itemDate} />
                       <div className="relative flex flex-col " style={{ gap: px(10) }}>
                         {data
-                          ?.filter(item =>
-                            item?.content.toLowerCase().includes(searchReq.toLowerCase()),
+                          ?.filter(
+                            item =>
+                              item?.body.message?.toLowerCase().includes(searchReq.toLowerCase()) ||
+                              (item?.body.name &&
+                                item?.body.name.toLowerCase().includes(searchReq.toLowerCase())) ||
+                              (item?.body.cardName &&
+                                item?.body.cardName
+                                  .toLowerCase()
+                                  .includes(searchReq.toLowerCase())) ||
+                              (item?.body.cardStatus &&
+                                `${item?.body.cardStatus}%`.includes(searchReq)) ||
+                              (item?.body.openUntill &&
+                                new Date(item?.body.openUntill)
+                                  .toLocaleDateString()
+                                  .includes(searchReq)),
                           )
                           ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
-                          ?.map(item => (
+                          .map(item => (
                             <div
                               key={item?.id}
                               style={{
