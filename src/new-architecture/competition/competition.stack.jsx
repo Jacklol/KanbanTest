@@ -37,8 +37,8 @@ const ROUTES = [
 
 const Stack = () => {
   const auth = useSelector(authSelector);
-  /* const activeId = window.location.pathname.split('/')[2]; */
-  const activeId = useSelector(authActiveIdSelector);
+  const activeId = window.location.pathname.split('/')[2];
+  /* const activeId = useSelector(authActiveIdSelector); */
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 

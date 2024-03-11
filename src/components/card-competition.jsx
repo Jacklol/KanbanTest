@@ -34,9 +34,7 @@ export const CardCompetition = ({
       ? navigate('/holiday', {
           state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
         })
-      : competitions
-        ? navigate(`/competition/${id}`)
-        : navigate(`/object/${id}`);
+      : navigate(`/competition/${id}`);
 
   return (
     <>

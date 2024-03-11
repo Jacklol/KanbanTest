@@ -85,8 +85,12 @@ export const CompetitionPage = () => {
 
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.competitionCabinetId === cabinet?.id))
-        dispatch(deleteFavourites({ id: cabinet?.id }));
+      if (favouritesCards?.some(item => item?.competitionId === cabinet?.id))
+        dispatch(
+          deleteFavourites({
+            id: favouritesCards.find(item => item.competitionId === cabinet?.id)?.id,
+          }),
+        );
       else dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id }));
     } else {
       navigate('/login');
@@ -134,8 +138,6 @@ export const CompetitionPage = () => {
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
   const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
-
-  console.log(cabinet);
 
   if (cabinet && cabinet?.status === 'BLOCKED')
     navigate('/holiday', {
@@ -285,7 +287,7 @@ export const CompetitionPage = () => {
                 <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
               </button>
               <div>
-                <CircleButton
+                {/* <CircleButton
                   onClick={handleFavourites}
                   icon={{
                     type: TypesIcon.STAR,
@@ -294,6 +296,23 @@ export const CompetitionPage = () => {
                     heigh: px(26.233),
                     fill: '#0A84FE',
                   }}
+                /> */}
+                <CircleButton
+                  onClick={handleFavourites}
+                  icon={{
+                    type: TypesIcon.STAR,
+                    viewBox: '0 0 27.5 26.233',
+                    width: px(27.5),
+                    height: px(26.233),
+                    fill: favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                      ? 'white'
+                      : '#0a84fe',
+                  }}
+                  className={`${
+                    favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                      ? '!bg-[#39CA1C]'
+                      : ''
+                  }`}
                 />
                 {/* <RoundedButton
                   style={{

@@ -62,8 +62,6 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
     [formattedEventsCards, showAllEventsCards],
   );
 
-  console.log('cardsToDisplay', cardsToDisplay);
-
   return (
     <>
       <div className="col w-1/2">
