@@ -1,1 +1,1 @@
-//export { ObjectForm } from './object-form';
+export { ObjectForm } from './object-form';
