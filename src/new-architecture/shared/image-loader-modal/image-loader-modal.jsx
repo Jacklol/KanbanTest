@@ -6,11 +6,11 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
-import { Icon } from '../../../components/Icon';
+import { Icon } from '../../shared/icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { numberPx, px } from '../../utils';
 import { CircleButton } from '../circle-button';
-import { Modal } from '../modal';
+import { Modal } from '../modal/modal';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 import { Checkbox } from '../../../../../components/checkbox';
-import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils';
+import { Icon } from '../../../icon';
 import { Modal } from '../../modal';
 
 export const SortModal = ({ options, closeButton, title, onChange, show, onClose, ...props }) => {
