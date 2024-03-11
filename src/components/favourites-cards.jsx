@@ -20,8 +20,6 @@ export const FavouritesCards = () => {
 
   const [showPopup, SetShowPopup] = useState(false);
 
-  console.log(cards);
-
   return (
     <>
       {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (
@@ -33,6 +31,7 @@ export const FavouritesCards = () => {
           >
             <Card
               id={cards[0]?.event?.id}
+              item={cards[0]?.event}
               title={cards[0]?.event?.name}
               blocked={cards[0].event?.status}
               addressTitle={cards[0]?.event?.EventContact?.region || cards[0]?.event?.EventContact?.district || cards[0]?.event?.region}
@@ -66,6 +65,7 @@ export const FavouritesCards = () => {
                 >
                   <Card
                   id={item?.event?.id}
+                  item={item?.event}
                     title={item?.event?.name}
                     blocked={item.event?.status}
                     addressTitle={item?.event?.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
@@ -103,8 +103,9 @@ export const FavouritesCards = () => {
                 >
                   <Card
                     id={item?.event?.id}
-                    title={item?.event.name}
-                    blocked={item.event.status}
+                    title={item?.event?.name}
+                    item={item?.event}
+                    blocked={item?.event?.status}
                     addressTitle={item?.event.EventContact?.region || item?.event?.EventContact?.district || item?.event?.region}
                     address={item?.event?.EventContact?.town || item?.event?.address}
                     image={

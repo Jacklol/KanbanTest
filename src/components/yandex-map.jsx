@@ -144,6 +144,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               />
               <Card
                 id={selectedCard?.id}
+                item={selectedCard}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
                 addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
