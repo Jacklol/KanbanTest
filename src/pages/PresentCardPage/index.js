@@ -8,7 +8,6 @@ import { cardHolderAccept, cardHolderInvite } from '../../actions/card-holder/th
 import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
-  Button,
   CustomAlert,
   DatePicker,
   Main,
@@ -27,7 +26,7 @@ import {
   toISO8601,
 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { CardInformation } from '../../new-architecture/shared';
+import { Button, CardInformation } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';
@@ -77,7 +76,6 @@ export const PresentCardPage = () => {
   const onCLickButtonSubmit = async () => {
     try {
       setDisabledButtonSubmit(true);
-
       const jsonData = {
         status: state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
         message: values?.comment,
@@ -92,11 +90,8 @@ export const PresentCardPage = () => {
         state?.presentCardFrom === 'notifications'
           ? state?.profileId
           : Number.parseInt(values?.profileId.replaceAll(/\D/g, ''), 10);
-
       const { payload } = await dispatch(cardHolderAccept({ profileId, data: jsonData }));
-
       console.log('test data', payload, payload?.statusCode);
-
       if (
         payload?.statusCode === 200 ||
         payload?.status === 200 ||

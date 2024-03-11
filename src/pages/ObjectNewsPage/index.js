@@ -8,11 +8,11 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
-import { Button, PeriodDatepicker } from '../../components';
+import { PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { BackButton, Button, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
