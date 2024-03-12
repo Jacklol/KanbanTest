@@ -177,7 +177,7 @@ export const ImageLoaderModal = ({
                     }}
                     showGrid={false}
                     minZoom={(currentItem?.crop?.width || 200) / 320}
-                    maxZoom={2.5}
+                    maxZoom={3}
                   />
                 )}
                 <Icon
@@ -202,7 +202,7 @@ export const ImageLoaderModal = ({
                   aria-hidden
                   onClick={() => {
                     setCurrentItem({
-                      zoom: 1.2 * currentItem.zoom > 2.5 ? 2.5 : 1.2 * currentItem.zoom,
+                      zoom: 1.2 * currentItem.zoom > 3 ? 3 : 1.2 * currentItem.zoom,
                     });
                   }}
                 >
