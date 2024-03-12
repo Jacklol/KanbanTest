@@ -49,7 +49,7 @@ const Stack = () => {
   } = useCompetition();
   const getData = () =>
     getCompetition({
-      competitionId: Number.isNaN(window.location.pathname.split('/')[2])
+      competitionId: isNaN(window.location.pathname.split('/')[2])
         ? activeId
         : window.location.pathname.split('/')[2],
     }).then(setCompetition);

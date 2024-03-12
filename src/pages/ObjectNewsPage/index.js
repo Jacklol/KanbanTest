@@ -31,10 +31,14 @@ export const ObjectNewsPage = () => {
   const [index, setIndex] = useState(0);
   const activeType = useSelector(authActiveType);
   const data = useSelector(
-    activeType === 'competition' ? competitionSelector : eventObjectSelector,
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSelector
+      : eventObjectSelector,
   );
   const news = useSelector(
-    activeType === 'competition' ? competitionNewsSelector : newsObjectSelector,
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionNewsSelector
+      : newsObjectSelector,
   );
   const navigate = useNavigate();
 
@@ -226,11 +230,15 @@ export const ObjectNewsPage = () => {
 
   const del = async () => {
     await dispatch(
-      activeType === 'competition'
+      activeType === 'competition' || activeType === 'administeredCompetition'
         ? deleteCompetitionNews({ id: news[index]?.id })
         : deleteNews({ id: news[index]?.id }),
     );
-    await dispatch(activeType === 'competition' ? getCompetitionCabinet({ id }) : getEvent({ id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   };
 
   const handleDelete = () => {
@@ -313,7 +321,11 @@ export const ObjectNewsPage = () => {
   ];
 
   useEffect(() => {
-    dispatch(activeType === 'competition' ? getCompetitionCabinet({ id }) : getEvent({ id }));
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   }, [id]);
 
   useEffect(() => {
@@ -579,7 +591,7 @@ export const ObjectNewsPage = () => {
                 image?.src,
           )?.id
         )
-          await dispatch(activeType === 'competition'
+          await dispatch(activeType === 'competition' || activeType === 'administeredCompetition'
             ? updateCompetitionNews({
               data: formData,
               id: news?.find(
@@ -604,7 +616,7 @@ export const ObjectNewsPage = () => {
         else {
           formData.append('files', await urlToBlob(image.src));
           const { payload } = await dispatch(
-            activeType === 'competition' ? createCompetitionNews(formData) : addNews(formData),
+            activeType === 'competition' || activeType === 'administeredCompetition' ? createCompetitionNews(formData) : addNews(formData),
           );
         }
       }
@@ -620,10 +632,16 @@ export const ObjectNewsPage = () => {
       formData.append('eventId', id);
       formData.append('priority', index);
       await dispatch(
-        activeType === 'competition' ? createCompetitionNews(formData) : addNews(formData),
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? createCompetitionNews(formData)
+          : addNews(formData),
       );
     }
-    dispatch(activeType === 'competition' ? getCompetitionCabinet({ id }) : getEvent({ id }));
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   };
 
   return (

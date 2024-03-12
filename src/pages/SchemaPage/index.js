@@ -30,7 +30,9 @@ export const SchemaPage = () => {
   const activeType = useSelector(authActiveType);
 
   const schema = useSelector(
-    activeType === 'competition' ? competitionSchemasSelector : schemaObjectSelector,
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSchemasSelector
+      : schemaObjectSelector,
   );
 
   const [images, setImages] = useState(
@@ -79,13 +81,17 @@ export const SchemaPage = () => {
 
   const del = async () => {
     await dispatch(
-      activeType === 'competition'
+      activeType === 'competition' || activeType === 'administeredCompetition'
         ? deleteCompetitionAttachment({
             id: schema?.find(item => item?.src === images[index]?.src)?.id,
           })
         : deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
     );
-    await dispatch(activeType === 'competition' ? getCompetitionCabinet({ id }) : getEvent({ id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
     handleNavigateObject();
   };
 
@@ -110,7 +116,7 @@ export const SchemaPage = () => {
         formDateFile.append('type', 'SCHEMA');
         if (schema?.find(item => item?.src === image?.src)?.id)
           await dispatch(
-            activeType === 'competition'
+            activeType === 'competition' || activeType === 'administeredCompetition'
               ? updateCompetitionAttachment({
                 data: formDateFile,
                 id: schema?.find(item => item?.src === image?.src)?.id,
@@ -122,13 +128,17 @@ export const SchemaPage = () => {
           );
         else {
           const { payload } = await dispatch(
-            activeType === 'competition'
+            activeType === 'competition' || activeType === 'administeredCompetition'
               ? addCompetitionAttachment(formDateFile)
               : addAttachment(formDateFile),
           );
         }
       }
-      dispatch(activeType === 'competition' ? getCompetitionCabinet({ id }) : getEvent({ id }));
+      dispatch(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? getCompetitionCabinet({ id })
+          : getEvent({ id }),
+      );
       handleNavigateObject();
     } else {
       const formDateFile = new FormData();
@@ -138,7 +148,7 @@ export const SchemaPage = () => {
       formDateFile.append('cabinetId', id);
       formDateFile.append('type', 'SCHEMA');
       formDateFile.append('priority', index);
-      if (activeType === 'competition') {
+      if (activeType === 'competition' || activeType === 'administeredCompetition') {
         const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
         dispatch(getCompetitionCabinet({ id }));
         if (payload?.status === 201) {
@@ -168,7 +178,11 @@ export const SchemaPage = () => {
         <BackButton
           onClick={() => {
             if (state) {
-              navigate(activeType === 'competition' ? '/user-competition' : '/user-object');
+              navigate(
+                activeType === 'competition' || activeType === 'administeredCompetition'
+                  ? '/user-competition'
+                  : '/user-object',
+              );
             } else {
               navigate(`/profile/edit`);
             }
