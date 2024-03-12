@@ -663,21 +663,28 @@ export const CompetitionForm = ({ competition }) => {
               bluePlaceholder
             /> */}
             <StyledInput
-              isBorder
               id={16}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.id}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, id: e.target.value },
-                })
-              }
+              onChange={() => {}}
+              title="ID кабинета"
+              textOpacity={50}
+              placeholder=""
+              bigTitle
+              placeholderOpacity
+              disabled
+            />
+            <StyledInput
+              id={16}
+              country={fields?.contacts?.country || 'Россия'}
+              value={fields?.createdById}
+              onChange={() => {}}
               title="ID кабинета Управляющего"
               textOpacity={50}
               placeholder=""
               bigTitle
               placeholderOpacity
+              disabled
             />
           </form>
           <div

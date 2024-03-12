@@ -62,7 +62,11 @@ export const CompetitionRegistrationEditPage = () => {
     <>
       <div className="global-container">
         <div className="fixed top-0 z-10 w-full bg-[white]">
-          <BackButton onClick={() => navigate('/user-competition')} />
+          <BackButton
+            onClick={() =>
+              showInformationForm ? setShowInformationForm(false) : navigate('/user-competition')
+            }
+          />
         </div>
 
         {!showInformationForm && (

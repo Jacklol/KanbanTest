@@ -43,19 +43,8 @@ export const userCompetitionData = props => [
     link: 'news',
     bottom: px(22.3),
   },
-  /* {
-    id: 5,
-    name: 'Условия и правила',
-    iconName: 'RULES',
-    width: 16,
-    height: 24,
-    viewBox: '0 0 16 24',
-    link: 'user-object',
-    bottom: px(23.9),
-  }, */
-
   {
-    id: 6,
+    id: 5,
     name: 'Карты. Схемы',
     iconName: 'CARDS',
     width: 29.117,
@@ -66,7 +55,7 @@ export const userCompetitionData = props => [
     bottom: px(25),
   },
   {
-    id: 7,
+    id: 6,
     name: 'Протоколы',
     iconName: 'CLUBCARTS',
     width: 27.41,
@@ -75,38 +64,8 @@ export const userCompetitionData = props => [
     link: 'protocols',
     bottom: px(22.9),
   },
-  /* {
-    id: 8,
-    name: 'Сертификаты',
-    iconName: 'SERTIFICATE',
-    width: 23.19,
-    height: 23.19,
-    viewBox: '0 0 23.188 23.188',
-    link: 'user-object',
-    bottom: px(23.6),
-  },
   {
-    id: 9,
-    name: 'Статистика',
-    iconName: 'STATISTICS',
-    width: 20.851,
-    height: 23.127,
-    viewBox: '0 0 20.851 23.127',
-    link: 'user-object',
-    bottom: px(25),
-  },
-  {
-    id: 10,
-    name: 'Зал славы',
-    iconName: 'HALLOFGLORY',
-    width: 18.013,
-    height: 23,
-    viewBox: '0 0 18.013 23',
-    link: 'user-object',
-    bottom: px(25),
-  }, */
-  {
-    id: 11,
+    id: 7,
     name: 'Контакты',
     iconName: 'DIRECTION',
     width: 23.423,
@@ -116,7 +75,7 @@ export const userCompetitionData = props => [
     bottom: px(23.8),
   },
   {
-    id: 12,
+    id: 8,
     name: 'Подписки',
     iconName: 'SUBSCRIPTIONS',
     width: 25.827,
@@ -126,7 +85,7 @@ export const userCompetitionData = props => [
     bottom: px(23.8),
   },
   {
-    id: 13,
+    id: 9,
     name: 'Управление кабинетом',
     iconName: 'CONTROL',
     width: 28.47,
@@ -137,7 +96,7 @@ export const userCompetitionData = props => [
     personal: true,
   },
   {
-    id: 14,
+    id: 10,
     name: 'Реклама',
     iconName: 'AD',
     width: 30.086,
@@ -148,7 +107,7 @@ export const userCompetitionData = props => [
   },
 
   {
-    id: 15,
+    id: 11,
     name: 'Чат',
     iconName: 'SUPPORT',
     width: 24.964,
@@ -158,7 +117,7 @@ export const userCompetitionData = props => [
     bottom: px(23),
   },
   {
-    id: 16,
+    id: 12,
     name: 'Обращения',
     iconName: 'APPEALS',
     width: 24.964,
@@ -168,7 +127,7 @@ export const userCompetitionData = props => [
     bottom: px(25),
   },
   {
-    id: 17,
+    id: 13,
     name: 'Позвонить нам',
     iconName: 'CALL',
     width: 27.27,
@@ -178,7 +137,7 @@ export const userCompetitionData = props => [
     bottom: px(25),
   },
   {
-    id: 18,
+    id: 14,
     name: 'Мобильная версия',
     iconName: 'MOBILE',
     width: 25.68,
@@ -188,7 +147,7 @@ export const userCompetitionData = props => [
     bottom: px(25),
   },
   {
-    id: 19,
+    id: 15,
     name: 'Заблокировать кабинет',
     iconName: 'BLOCK',
     width: 21,
@@ -199,7 +158,7 @@ export const userCompetitionData = props => [
     personal: true,
   },
   {
-    id: 20,
+    id: 16,
     name: 'Удалить кабинет',
     iconName: 'DELETE',
     width: 20.5,

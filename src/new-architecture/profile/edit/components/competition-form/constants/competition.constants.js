@@ -1,6 +1,7 @@
 export const INITIAL_COMPETITION_FIELDS = {
   name: '',
   description: '',
+  createdById: '',
   attachments: {},
   gallery: [],
   schemas: [],

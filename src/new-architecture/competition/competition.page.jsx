@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
@@ -27,19 +28,8 @@ import {
   competitionSelector,
 } from '../../selectors/competition';
 import { eventSelector } from '../../selectors/event';
-/* import {
-  feedbackRatingSelector,
-  feedbackRatingSelectorNoAuth,
-  feedbackSelector,
-  feedbackSelectorNoAuth,
-} from '../../selectors/event-review'; */
 import { favouritesSelector } from '../../selectors/favourites';
-import {
-  galleryObjectSelector,
-  imagesObjectSelector,
-  newsObjectSelector,
-  schemaObjectSelector,
-} from '../../selectors/get-event';
+import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -209,20 +199,21 @@ export const CompetitionPage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && cabinet?.contacts?.town && (
+            {cabinet?.contacts?.country && cabinet?.contacts?.district && (
               <p
                 style={{
                   marginBottom: px(10),
-                  gap: px(5),
                   fontSize: px(15),
                   lineHeight: px(20),
+                  paddingLeft: px(15),
+                  paddingRight: px(15),
+                  textAlign: 'center',
                 }}
-                className="flex justify-center"
+                /* className="flex justify-center" */
               >
-                <span>{cabinet?.contacts?.country || ''}</span>
+                <span>{`${cabinet?.contacts?.country} ` || ''}</span>
                 <span>/</span>
-                <span>{cabinet?.contacts?.town || ''}</span>
-                <span>{cabinet?.contacts?.street || ''}</span>
+                <span>{` ${cabinet?.contacts?.district}` || ''}</span>
               </p>
             )}
             {/*  <div

@@ -9,6 +9,7 @@ const attachmentToSrc = (object, type) => {
 };
 
 export const mapCompetitionToFields = object => ({
+  createdById: object?.createdById ?? INITIAL_COMPETITION_FIELDS?.createdById,
   name: object?.name ?? INITIAL_COMPETITION_FIELDS?.name,
   description: object?.description ?? INITIAL_COMPETITION_FIELDS?.description,
   /* termsAndRules: object?.EventContact?.termsAndRules ?? INITIAL_OBJECT_FIELDS?.termsAndRules, */
