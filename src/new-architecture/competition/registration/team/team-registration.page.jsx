@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { addCompetitionRegistration } from '../../../../actions/competition';
 import { getProfileById } from '../../../../actions/profile';
@@ -13,6 +13,7 @@ import { px } from '../../../utils';
 
 export const TeamRegistrationPage = () => {
   const { pathname, state } = useLocation();
+  const navigate = useNavigate();
 
   const [teamName, setTeamName] = useState('');
   const [country, setCountry] = useState('');
@@ -112,6 +113,10 @@ export const TeamRegistrationPage = () => {
           <div className="flex items-center" style={{ gap: px(10), marginBottom: px(25) }}>
             <Checkbox checked={agreement} onChange={() => setAgreement(!agreement)} />
             <p
+              aria-hidden
+              onClick={() => {
+                navigate('/');
+              }}
               style={{
                 fontSize: px(15),
                 fontWeight: 400,
