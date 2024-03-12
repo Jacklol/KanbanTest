@@ -893,7 +893,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               >
                 Фото. Видео
               </p>
-              <div style={{ height: px(290), width: '100%' }}>
+              <div  className='bg-white' style={{ height: px(290), width: '100%' }}>
                 {currentSector?.images?.length > 0 ? (
                   <Slider
                     images={currentSector?.images?.map(image => ({
@@ -904,11 +904,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     sliderInRegistrationCard
                   />
                 ) : (
-                  <img
-                    className="h-full w-full object-cover"
-                    src={`${bannerPlaceholder}`}
-                    alt="bannerPlaceholder"
-                  />
+                  // <img
+                  //   className="h-full w-full object-cover"
+                  //   src={`${bannerPlaceholder}`}
+                  //   alt="bannerPlaceholder"
+                  // />
+                  <div />
                 )}
               </div>
             </div>
@@ -924,7 +925,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   На схеме
                 </p>
-                <div style={{ height: px(290), width: '100%' }}>
+                <div className='bg-white' style={{ height: px(290), width: '100%' }}>
                   {currentSector?.schemas?.length > 0 ? (
                     <Slider
                       images={currentSector?.schemas?.map(schema => ({
@@ -936,11 +937,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       prevModalOpen
                     />
                   ) : (
-                    <img
-                      className="h-full w-full object-cover"
-                      src={`${bannerPlaceholder}`}
-                      alt="bannerPlaceholder"
-                    />
+                    // <img
+                    //   className="h-full w-full object-cover"
+                    //   src={`${bannerPlaceholder}`}
+                    //   alt="bannerPlaceholder"
+                    // />
+                    <div/>
                   )}
                 </div>
               </div>

@@ -369,7 +369,8 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p
@@ -402,11 +403,12 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img
-                                className="h-full w-full object-cover"
-                                src={bannerPlaceholder}
-                                alt="banner-placeholder"
-                              />
+                              // <img
+                              //   className="h-full w-full object-cover"
+                              //   src={bannerPlaceholder}
+                              //   alt="banner-placeholder"
+                              // />
+                              <div />
                             )}
                           </div>
                           <p
@@ -438,7 +440,8 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p
