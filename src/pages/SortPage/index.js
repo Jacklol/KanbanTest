@@ -18,7 +18,6 @@ export const SortPage = () => {
           gap: px(10),
           marginBottom: px(33),
         }}
-        registration
         className="flex  items-center justify-center"
       >
         <Icon type={TypesIcon.SORT} viewBox="0 0 25 23.607" width={px(25)} height={px(23.607)} />
