@@ -15,6 +15,8 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
 import deafultPlacemark from '../assets/images/placemarks/default.svg';
 import defaultFavPlacemark from '../assets/images/placemarks/default-fav.svg';
+import halfPlacemark from '../assets/images/placemarks/half-sport.svg';
+import halfFavPlacemark from '../assets/images/placemarks/half-sport-fav.svg';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -64,6 +66,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     }
   };
 
+  console.log(cards[0]?.Location?.map(loc => loc.sectionGroups).flat().map(sg => sg.prices).flat().filter(item => item.isCaught).length);
+
   return (
     <div className="map-container">
       <BackButton
@@ -90,8 +94,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
             {...props}
             defaultState={{
               center: [
-                cards && cards[0]?.EventContact?.coordinates[0],
-                cards && cards[0]?.EventContact?.coordinates[1],
+                cards && cards[3]?.EventContact?.coordinates[0],
+                cards && cards[3]?.EventContact?.coordinates[1],
               ],
               zoom: 5,
             }}
@@ -103,7 +107,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           >
             {cards
               ?.filter(card => !card.deletedAt)
-              ?.map(({ name, EventContact, id }) => (
+              ?.map(({ name, EventContact, id, Location }) => (
                 <Placemark
                   key={name + id}
                   geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
@@ -111,8 +115,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                     // iconColor: 'red',
                     iconLayout: 'default#image',
                     iconImageHref: favouritesCards?.some(item => item?.eventId === id)
-                      ? defaultFavPlacemark
-                      : deafultPlacemark,
+                      ? Location?.map(loc => loc.sectionGroups).flat().map(sg => sg.prices).flat().filter(item => item.isCaught).length > 0 ? halfFavPlacemark : defaultFavPlacemark
+                      : Location?.map(loc => loc.sectionGroups).flat().map(sg => sg.prices).flat().filter(item => item.isCaught).length > 0 ? halfPlacemark : deafultPlacemark,
                     iconImageSize: [50, 50],
                   }}
                   properties={{
