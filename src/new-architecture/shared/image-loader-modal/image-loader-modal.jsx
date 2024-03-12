@@ -229,7 +229,12 @@ export const ImageLoaderModal = ({
                   className="flex items-center justify-center"
                   aria-hidden
                   onClick={() => {
-                    setCurrentItem({ zoom: currentItem.zoom / 1.2 });
+                    setCurrentItem({
+                      zoom:
+                        currentItem.zoom / 1.2 < (currentItem?.crop?.width || 200) / 320
+                          ? (currentItem?.crop?.width || 200) / 320
+                          : currentItem.zoom / 1.2,
+                    });
                   }}
                 >
                   <Icon
