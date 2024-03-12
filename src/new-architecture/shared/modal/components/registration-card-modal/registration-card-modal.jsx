@@ -32,6 +32,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     };
     fetchData();
   }, [profileId, eventId]);
+  console.log('activeClubCard', activeClubCard);
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
