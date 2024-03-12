@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
 import { getEventAdmins } from '../actions/event-admin/thunks';
@@ -24,6 +25,8 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [avatar, setAvatar] = useState();
   const activeType = useSelector(authActiveType);
 
+  console.log(admin);
+
   const handleControl = () => {
     if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
@@ -31,21 +34,37 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const handleLock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin?.id, data: { status: 'BLOCKED', name: admin?.name } })
-        : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
+        ? blockEventAdmin({
+            eventAdminId: admin?.id,
+            data: { status: 'BLOCKED', name: admin?.name },
+          })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'BLOCKED', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
     );
+
     setControl(false);
     setToggle(false);
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   const handleUnlock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
         ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'ACTIVE', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   useEffect(() => {

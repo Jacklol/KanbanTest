@@ -14,10 +14,10 @@ export const userCompetitionData = props => [
   {
     id: 2,
     name: 'Регистрация',
-    iconName: 'HOME',
-    width: 26.596,
-    height: 29.892,
-    viewBox: '0 0 26.596 29.892',
+    iconName: 'HUMAN',
+    width: 24.98,
+    height: 24.98,
+    viewBox: '0 0 24.98 24.98',
     link: `competition/registration/edit`,
     bottom: px(20.9),
   },
@@ -134,6 +134,7 @@ export const userCompetitionData = props => [
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
     bottom: px(22.8),
+    personal: true,
   },
   {
     id: 14,
@@ -195,6 +196,7 @@ export const userCompetitionData = props => [
     viewBox: '0 0 21 28',
     link: 'block-account',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 20,
@@ -205,5 +207,6 @@ export const userCompetitionData = props => [
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
     bottom: px(25),
+    personal: true,
   },
 ];

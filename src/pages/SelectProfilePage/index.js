@@ -79,6 +79,11 @@ export const SelectProfile = () => {
         )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
+        ?.concat(
+          profile?.competitionAdmim
+            ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
+            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
+        )
     : [];
 
   const onClickButtonSubmit = async () => {

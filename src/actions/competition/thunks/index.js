@@ -3,6 +3,7 @@ export {
   ADD_COMPETITION_REGISTRATION,
   addCompetitionRegistration,
 } from './add-competition-registration';
+export { BLOCK_COMPETITION_ADMIN, blockCompetitionAdmin } from './block-competition-admin';
 export { BLOCK_COMPETITION_CABINET, blockCompetitionCabinet } from './block-competition-cabinet';
 export { CREATE_COMPETITION_EVENT, createCompetitionEvent } from './create-competition-event';
 export { CREATE_COMPETITION_NEWS, createCompetitionNews } from './create-competition-news';

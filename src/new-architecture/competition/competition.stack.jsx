@@ -37,8 +37,8 @@ const ROUTES = [
 
 const Stack = () => {
   const auth = useSelector(authSelector);
-  const activeId = window.location.pathname.split('/')[2];
-  /* const activeId = useSelector(authActiveIdSelector); */
+  /* const activeId = window.location.pathname.split('/')[2]; */
+  const activeId = useSelector(authActiveIdSelector);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
@@ -47,7 +47,12 @@ const Stack = () => {
     setData: setCompetition,
     setUpdateFunction: setUpdateCompetitionFunction,
   } = useCompetition();
-  const getData = () => getCompetition({ competitionId: activeId }).then(setCompetition);
+  const getData = () =>
+    getCompetition({
+      competitionId: Number.isNaN(window.location.pathname.split('/')[2])
+        ? activeId
+        : window.location.pathname.split('/')[2],
+    }).then(setCompetition);
 
   useEffect(() => {
     if (onStack) {

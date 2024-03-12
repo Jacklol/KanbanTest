@@ -1,6 +1,7 @@
 export { addCompetitionAdmin } from './add-competition-admin';
 export { addCompetitionAttachment } from './add-competition-attachment';
 export { addCompetitionRegistration } from './add-competition-registration';
+export { blockCompetitionAdmin } from './block-competition-admin';
 export { blockCompetitionCabinet } from './block-competition-cabinet';
 export { cancelDeleteCabinet } from './cancel-delete-cabinet';
 export { createCompetitionCabinet } from './create-competition-cabinet';

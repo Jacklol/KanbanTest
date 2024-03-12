@@ -40,7 +40,9 @@ export const EditProfilePage = () => {
         Object?.values?.(object)?.length &&
         (activeType === 'object' || activeType === 'administeredObject') ? (
           <ObjectForm object={object} />
-        ) : competition && activeType === 'competition' && Object?.values?.(competition)?.length ? (
+        ) : competition &&
+          (activeType === 'competition' || activeType === 'administeredCompetition') &&
+          Object?.values?.(competition)?.length ? (
           <CompetitionForm competition={competition} />
         ) : (
           <ProfileForm profile={profile} />
