@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
@@ -12,11 +13,10 @@ import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { eventObjectSelector } from '../../selectors/get-event';
+import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
-import { getEvent } from '../../actions/event';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -30,6 +30,7 @@ export const AccountControl = () => {
   const event = useSelector(eventObjectSelector);
   const adm = useSelector(adminsSelector);
   const admins = activeType === 'object' ? event?.EventAdmin : adm;
+  const name = useSelector(nameObjectSelector);
   console.log(admins);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
@@ -86,25 +87,17 @@ export const AccountControl = () => {
           gap: px(10),
         }}
       >
-        <img
-          className="rounded-[50%]"
-          src={
-            activeType === 'object'
-              ? event?.EventAttachment?.find(item => item.type === 'LOGO')
-                ? `${process.env.REACT_APP_STATIC_URL}${
-                    event?.EventAttachment?.find(item => item.type === 'LOGO').imageUrl
-                  }`
-                : avatarPlaceholder
-              : profile?.avatar?.url
-                ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
-                : avatarPlaceholder
-          }
-          alt="user"
-          style={{
-            height: px(60),
-            width: px(60),
-          }}
-        />
+        <div
+          style={{ height: px(40), width: px(40) }}
+          className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+        >
+          {' '}
+          <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+            {activeId && activeId !== 100_000_000
+              ? name?.charAt(0)?.toUpperCase()
+              : profile?.name?.charAt(0)?.toUpperCase()}
+          </p>
+        </div>
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
