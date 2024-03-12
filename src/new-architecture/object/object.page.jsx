@@ -183,7 +183,8 @@ export const ObjectPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  <div />
                 )}
               </div>
             </div>
