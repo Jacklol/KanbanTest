@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { addCompetitionRegistration } from '../../../../actions/competition';
 import { getProfileById } from '../../../../actions/profile';
 import { Checkbox, Main } from '../../../../components';
+import { RulesAndConditionsModal } from '../../../../components/rules-and-conditions-modal';
 import { StyledInput } from '../../../../components/styled-input';
 import { regexEmail } from '../../../../constants/Component';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -13,8 +14,8 @@ import { px } from '../../../utils';
 
 export const TeamRegistrationPage = () => {
   const { pathname, state } = useLocation();
-  const navigate = useNavigate();
 
+  const [rulesAndConditionsOpen, setRulesAndConditionsOpen] = useState(false);
   const [teamName, setTeamName] = useState('');
   const [country, setCountry] = useState('');
   const [town, setTown] = useState('');
@@ -115,7 +116,7 @@ export const TeamRegistrationPage = () => {
             <p
               aria-hidden
               onClick={() => {
-                navigate('/');
+                setRulesAndConditionsOpen(true);
               }}
               style={{
                 fontSize: px(15),
@@ -164,6 +165,14 @@ export const TeamRegistrationPage = () => {
           </Button>
         </Main>
       </div>
+      {rulesAndConditionsOpen && (
+        <RulesAndConditionsModal
+          isOpen={rulesAndConditionsOpen}
+          onClose={() => {
+            setRulesAndConditionsOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 };
