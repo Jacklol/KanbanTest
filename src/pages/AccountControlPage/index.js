@@ -88,7 +88,7 @@ export const AccountControl = () => {
         }}
       >
         <div
-          style={{ height: px(40), width: px(40) }}
+          style={{ height: px(60), width: px(60) }}
           className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
         >
           {' '}

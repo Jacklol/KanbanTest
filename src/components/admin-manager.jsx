@@ -12,10 +12,10 @@ import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
 import { CircleButton } from '../new-architecture/shared';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
+import { nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Switch } from './switch';
-import { nameObjectSelector } from '../selectors/get-event';
 
 export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
   const dispatch = useDispatch();
@@ -67,16 +67,14 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         }}
       >
         <div
-          style={{ height: px(40), width: px(40) }}
+          style={{ height: px(60), width: px(60) }}
           className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
         >
-          {' '}
           <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
-            {activeId && activeId !== 100_000_000
-              ? name?.charAt(0)?.toUpperCase()
-              : profile?.name?.charAt(0)?.toUpperCase()}
+            {admin?.admin?.name?.charAt(0)?.toUpperCase()}
           </p>
         </div>
+
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
