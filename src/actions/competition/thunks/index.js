@@ -6,6 +6,7 @@ export {
 export { BLOCK_COMPETITION_CABINET, blockCompetitionCabinet } from './block-competition-cabinet';
 export { CREATE_COMPETITION_EVENT, createCompetitionEvent } from './create-competition-event';
 export { CREATE_COMPETITION_NEWS, createCompetitionNews } from './create-competition-news';
+export { DELETE_COMPETITION_ADMIN, deleteCompetitionAdmin } from './delete-competition-admin';
 export {
   DELETE_COMPETITION_ATTACHMENT,
   deleteCompetitionAttachment,

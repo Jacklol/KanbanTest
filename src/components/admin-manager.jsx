@@ -31,8 +31,8 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const handleLock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'BLOCKED', name: admin.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }),
+        ? blockEventAdmin({ eventAdminId: admin?.id, data: { status: 'BLOCKED', name: admin?.name } })
+        : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
     );
     setControl(false);
     setToggle(false);
@@ -42,7 +42,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const handleUnlock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin.name } })
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
         : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
@@ -81,7 +81,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(185),
             }}
           >
-            {admin.admin.name}
+            {admin?.admin?.name}
           </p>
           <p
             className="font-normal"
@@ -90,7 +90,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {addLeadingZeros(admin.adminId)}
+            ID: {addLeadingZeros(admin?.adminId)}
           </p>
           <p
             className="font-normal"
@@ -99,7 +99,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            {admin.name}
+            {admin?.name}
           </p>
         </div>
       </div>

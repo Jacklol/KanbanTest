@@ -73,10 +73,9 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
+import { UserCompetitionPage } from './UserCompetition';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
-import { UserCompetitionPage } from './UserCompetition';
-import { ChatWithSupport } from './ChatWithSupport';
 
 export const Router = () => (
   <StateProvider>

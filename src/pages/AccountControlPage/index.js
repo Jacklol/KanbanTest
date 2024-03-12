@@ -17,6 +17,8 @@ import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
 import { getEvent } from '../../actions/event';
+import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
+import { deleteCompetitionAdmin } from '../../actions/competition/thunks';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -28,9 +30,16 @@ export const AccountControl = () => {
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const event = useSelector(eventObjectSelector);
+  const competition = useSelector(competitionSelector);
   const adm = useSelector(adminsSelector);
-  const admins = activeType === 'object' ? event?.EventAdmin : adm;
-  console.log(admins);
+
+  const admins =
+    activeType === 'object'
+      ? event?.EventAdmin
+      : activeType === 'competition'
+        ? competition?.admins
+        : adm;
+
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
@@ -46,7 +55,9 @@ export const AccountControl = () => {
     await dispatch(
       activeType === 'object'
         ? deleteEventAdmin({ profileAdminId: adminId })
-        : deleteAdmin({ profileAdminId: adminId }),
+        : activeType === 'competition'
+          ? deleteCompetitionAdmin({ profileAdminId: adminId })
+          : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
   };
@@ -58,7 +69,18 @@ export const AccountControl = () => {
   }, []);
 
   return (
-    <Main title="Управление кабинетом" light lineHeight={32}>
+    <Main
+      title="Управление кабинетом"
+      light
+      lineHeight={32}
+      navigatePatch={
+        activeType === 'object'
+          ? '/user-object'
+          : activeType === 'competition'
+            ? '/user-competition'
+            : '/profile'
+      }
+    >
       <TruncatedText
         data={{
           textBefore:
