@@ -6,54 +6,70 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../new-architecture/utils';
 
-const Slide = ({ slide }) => (
+const Slide = ({ slide, border }) => (
   <div style={{ position: 'relative', zIndex: 5 }}>
     <img src={slide.src} className="sliderNews__image" alt={`slider-${slide.title}`} />
     <div
       style={{
         position: 'absolute',
-        top: px(38),
+        top: px(0),
         width: '100%',
-        height: px(166),
-        paddingLeft: px(10),
-        paddingRight: px(10),
-        backgroundColor: '#FFFFFF',
+        height: px(290),
         overflowY: 'auto',
         overflowX: 'hidden',
+        border: border ? '2px solid red' : 'none',
       }}
     >
-      <p
+      <div
+        className="flex items-center justify-center"
         style={{
-          marginBottom: px(5),
-          fontSize: px(20),
-          lineHeight: px(26),
-          color: '#000000',
-          fontWeight: 400,
-          textAlign: 'center',
+          height: px(290),
         }}
       >
-        {slide.title}
-      </p>
-      <p
-        style={{
-          marginBottom: px(5),
-          fontSize: px(20),
-          lineHeight: px(26),
-          color: '#000000',
-          textAlign: 'center',
-        }}
-      >
-        {slide.subtitle}
-      </p>
-      <p
-        style={{
-          fontSize: px(15),
-          lineHeight: px(20),
-          color: '#000000',
-        }}
-      >
-        {slide.body}
-      </p>
+        <p
+          style={{
+            marginBottom: px(5),
+            fontSize: px(20),
+            lineHeight: px(26),
+            color: '#FFFFFF',
+            fontWeight: 400,
+            textAlign: 'center',
+          }}
+        >
+          {slide.title}
+        </p>
+      </div>
+      <div style={{ paddingBottom: px(84), paddingTop: px(15) }}>
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            minHeight: px(116),
+            paddingLeft: px(15),
+            paddingRight: px(15),
+          }}
+        >
+          <p
+            style={{
+              marginBottom: px(5),
+              fontSize: px(20),
+              lineHeight: px(26),
+              color: '#000000',
+              textAlign: 'left',
+            }}
+          >
+            {slide.subtitle}
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: '#000000',
+            }}
+          >
+            {slide.body}
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 );
@@ -103,16 +119,16 @@ export const SliderNews = ({ images, news }) => {
 
   return (
     <Swiper
-      slidesPerView={1.103}
+      slidesPerView={1.165}
       spaceBetween={10}
       centeredSlides
       className={`home_page-hero ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`}
       ref={sliderRef}
       onRealIndexChange={element => setActiveIndex(element.activeIndex)}
     >
-      {images?.map(img => (
+      {images?.map((img, index) => (
         <SwiperSlide key={img.title}>
-          <Slide slide={img} news={news} />
+          <Slide slide={img} news={news} border={index === activeIndex} />
         </SwiperSlide>
       ))}
     </Swiper>

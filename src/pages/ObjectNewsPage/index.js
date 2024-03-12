@@ -638,6 +638,7 @@ export const ObjectNewsPage = () => {
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            crop={{ width: 270, height: 290 }}
           />
 
           <div
