@@ -72,7 +72,7 @@ export const CompetitionRegistrationPage = () => {
           <div style={{ marginBottom: px(17) }}>
             <p style={{ fontSize: px(32), lineHeight: px(43), textAlign: 'center' }}>Регистрация</p>
             <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
-              Добавьте соревнование
+              Виртуальные карты лояльности
             </p>
           </div>
           <Swiper

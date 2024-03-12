@@ -79,7 +79,9 @@ export const CompetitionRegistrationEditPage = () => {
                 Регистрация
               </p>
               <p style={{ fontSize: px(15), lineHeight: px(20), textAlign: 'center' }}>
-                Добавьте соревнование
+                {competitions?.length === 0
+                  ? 'Добавьте соревнование'
+                  : 'Виртуальные карты лояльности'}
               </p>
             </div>
             <Swiper
