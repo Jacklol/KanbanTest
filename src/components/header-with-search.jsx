@@ -15,6 +15,7 @@ import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { competitionLogoSelector } from '../selectors/competition';
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
@@ -34,7 +35,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
   /* const logo = useSelector(logoObjectSelector); */
 
-  const logo = useSelector(logoObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
 
   const closeSearch = () => {

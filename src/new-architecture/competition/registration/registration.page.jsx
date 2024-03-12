@@ -76,6 +76,7 @@ export const CompetitionRegistrationPage = () => {
             </p>
           </div>
           <Swiper
+            className="home_page-heroadd"
             slidesPerView={1.1852}
             spaceBetween={10}
             cards
