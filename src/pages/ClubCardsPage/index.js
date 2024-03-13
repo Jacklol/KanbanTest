@@ -9,11 +9,12 @@ import { getEvent } from '../../api/event';
 import { FooterSlider, SearchCardModal } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { LoyaltyCard } from '../../components/loyalty-card';
-import { addLeadingZeros, standartDate } from '../../constants/Function';
+import { standartDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { sortOptionsCards } from '../../new-architecture/constants/sort-options';
 import { BackButton, CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { SortModal } from '../../new-architecture/shared/modal/components';
+import { ClubCardViewModal } from '../../new-architecture/shared/modal/components/club-card-view-modal/club-card-view-modal';
 import { format2DigitDate } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardsSelector } from '../../selectors/card';
@@ -31,6 +32,9 @@ export const ClubCardsPage = () => {
   const [activeCardId, setActiveCardId] = useState();
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [event, setEvent] = useState([]);
+  const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const [activeCardView, setActiveCardView] = useState();
+  const [cardHolderId, setCardHolderId] = useState();
   useEffect(() => {
     const fetchEvent = async () => {
       try {
@@ -43,14 +47,38 @@ export const ClubCardsPage = () => {
       }
     };
     fetchEvent();
-  }, [activeId]);
+  }, [activeId, cardHolderId]);
 
   const sortedCards = useMemo(() => {
-    if (sortOption.id === 6) {
-      return cards ? cards.filter(card => card.deletedAt !== null).sort(sortOption.cb) : [];
+    if (sortOption.id === 5) {
+      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
     }
-    return cards ? cards.filter(card => card.deletedAt === null).sort(sortOption.cb) : [];
-  }, [cards, sortOption]);
+    if (sortOption.id === 6) {
+      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
+    }
+    if (sortOption.id === 7) {
+      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
+    }
+    return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
+  }, [cards, sortOption, cardHolderId]);
+  const sortedClubCardHolders = useMemo(() => {
+    if (sortOption.id === 5) {
+      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
+        sortOption.cb,
+      );
+    }
+    if (sortOption.id === 6) {
+      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null).sort(
+        sortOption.cb,
+      );
+    }
+    if (sortOption.id === 7) {
+      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null)
+        .filter(c => new Date(c?.openUntill) < new Date())
+        .sort(sortOption.cb);
+    }
+    return cards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
+  }, [cards, activeIndex, sortOption, cardHolderId]);
 
   const slider = useMemo(
     () =>
@@ -64,27 +92,17 @@ export const ClubCardsPage = () => {
           openUntill: format2DigitDate(card?.openUntill),
         },
       })),
-    [sortedCards],
+    [sortedCards, cardHolderId],
   );
-
-  const onClickButtonSubmit = useCallback(() => {
-    setShowAlert(false);
-    if (activeId) {
-      dispatch(sendCards({ objectId: activeId }));
-    }
-  }, [dispatch, activeId]);
-
   useEffect(() => {
     if (activeId) {
       dispatch(getCards({ eventId: activeId }));
     }
-  }, [activeId]);
-  console.log('CARDS-', cards);
-  console.log('sortedCards--', sortedCards);
-  console.log('CURRENT SORT OPTION---', sortOption);
+  }, [activeId, cardHolderId]);
+  console.log('clubcardspage: cardHolderId', cardHolderId);
   return (
     <>
-      <div className="global-container ">
+      <div className="global-container">
         <BackButton onClick={() => navigate(-1)} />
         <main>
           <div style={{ paddingBottom: px(80) }}>
@@ -176,27 +194,45 @@ export const ClubCardsPage = () => {
               }}
               className="flex flex-col"
             >
-              {sortedCards?.[activeIndex]?.ClubCardHolders.map(item => (
-                <LoyaltyCard
-                  key={item?.id}
-                  data={{
-                    location:
-                      item?.profile?.town || ('' && item?.profile?.country) || ''
-                        ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
-                        : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
-                    profileId: addLeadingZeros(item?.profileId?.toString()),
-                    profileName: item?.profile?.name,
-                    profileLogo: item?.profile?.avatar?.url,
-                    createdAt: standartDate(item.createdAt),
-                    openUntill: standartDate(item.openUntill),
-                    cardNumber: addLeadingZeros(item?.id.toString()),
-                    cardName: sortedCards?.[activeIndex]?.name,
-                  }}
-                  type="Classic"
-                  onChangeCardId={() => setActiveCardId(addLeadingZeros(item?.id?.toString()))}
-                  activeCardId={activeCardId}
-                />
-              ))}
+              {sortedClubCardHolders.length > 0 ? (
+                sortedClubCardHolders?.map(item => (
+                  <LoyaltyCard
+                    key={item?.id}
+                    data={{
+                      location:
+                        item?.profile?.town || ('' && item?.profile?.country) || ''
+                          ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
+                          : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
+                      profileId: item?.profileId?.toString(),
+                      profileName: item?.profile?.name,
+                      profileLogo: item?.profile?.avatar?.url,
+                      createdAt: standartDate(item.createdAt),
+                      openUntill: standartDate(item.openUntill),
+                      cardNumber: item?.cardId.toString(),
+                      cardName: sortedCards?.[activeIndex]?.name,
+                    }}
+                    type="Classic"
+                    onChangeCardId={() => {
+                      setActiveCardView(sortedCards?.[activeIndex]);
+                      setCardHolderId(item);
+                      setShowCardTypeView(true);
+                    }}
+                    activeCardId={activeCardId}
+                  />
+                ))
+              ) : (
+                <div>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className="text-center font-normal opacity-50"
+                  >
+                    Клиентов данной карты не найдено
+                  </p>
+                </div>
+              )}
             </div>
             {/* {showAlert && (
             <CustomAlert
@@ -261,6 +297,15 @@ export const ClubCardsPage = () => {
           setShowSortModal(false);
         }}
       />
+      {showCardTypeView && (
+        <ClubCardViewModal
+          showCardTypeView={showCardTypeView}
+          setShowCardTypeView={setShowCardTypeView}
+          data={activeCardView}
+          cardHolderId={cardHolderId}
+          setCardHolderId={setCardHolderId}
+        />
+      )}
     </>
   );
 };

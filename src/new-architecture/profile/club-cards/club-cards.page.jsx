@@ -67,16 +67,18 @@ export const ClubCardsPage = () => {
       setDisabledButtonDelete(false);
     }
   };
-
+  console.log(cards);
   const sortedCards = useMemo(() => {
     if (sortOption.id === 6) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.deletedAt !== null).sort(sortOption.cb)
+        ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
         : [];
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date())
+        ? cards
+            .filter(c => c.openUntill !== null && new Date(c.openUntill) <= new Date())
+            .filter(c => c.status !== 'BLOCKED')
         : [];
     }
     return cards
@@ -209,7 +211,6 @@ export const ClubCardsPage = () => {
                       value: sortedCards?.[activeIndex]?.card?.receiptConditions,
                     },
                   ]}
-                  cardHolder
                 />
                 <CardInformation
                   key={`cardInfoDropDowns-${activeIndex}`}
@@ -261,7 +262,6 @@ export const ClubCardsPage = () => {
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
                 {sortOption?.id !== 6 && (
                   <Button
@@ -326,19 +326,16 @@ export const ClubCardsPage = () => {
             />
           )}
           <ScrollButtonsContainer>
-            {sortedCards.length > 1 && (
-              <CircleButton
-                onClick={() => setShowSortModal(true)}
-                icon={{
-                  type: TypesIcon.SORT,
-                  viewBox: '0 0 25 24',
-                  width: px(25),
-                  height: px(23.61),
-                }}
-                className="text-[#0A84FE]"
-              />
-            )}
-
+            <CircleButton
+              onClick={() => setShowSortModal(true)}
+              icon={{
+                type: TypesIcon.SORT,
+                viewBox: '0 0 25 24',
+                width: px(25),
+                height: px(23.61),
+              }}
+              className="text-[#0A84FE]"
+            />
             {sortedCards.length > 0 && (
               <CircleButton
                 onClick={() => {

@@ -4,7 +4,6 @@ import { useDispatch } from 'react-redux';
 import { cardHolderInvite } from '../../../../actions/card-holder/thunks';
 import { CustomAlert, ObjectDescriptionTextarea, TruncatedText } from '../../../../components';
 import { FileUpload } from '../../../../components/file-upload';
-import { addLeadingZeros } from '../../../../constants/Function';
 import { Button, Modal } from '../../../shared';
 import { capitalizeFirstLetter, px } from '../../../utils';
 
@@ -140,7 +139,7 @@ export const RequestClubCardModal = ({
 
           <input
             className="... h-full w-full truncate border-[1px] border-solid border-[#000000] font-[400] text-[#000000] placeholder-[#000000] opacity-30 outline-none"
-            placeholder={`ID: ${addLeadingZeros(values.profileId)}`}
+            placeholder={`ID: ${values?.profileId || ''}`}
             style={{
               fontSize: px(20),
               lineHeight: px(26),

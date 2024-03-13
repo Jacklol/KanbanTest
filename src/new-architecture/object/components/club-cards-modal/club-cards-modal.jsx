@@ -166,14 +166,12 @@ export const ClubCardsModal = ({ show, onClose }) => {
                             return '00/00';
                           })(),
                         },
-                        {
+                        clubCards?.[activeIndex]?.cardPaymentType !== 'FREE' && {
                           id: 4,
                           title: { label: 'Условия получения' },
                           value: clubCards?.[activeIndex]?.receiptConditions,
-                          disabled: clubCards?.[activeIndex]?.cardPaymentType === 'FREE',
                         },
                       ]}
-                      cardHolder
                     />
                     <CardInformation
                       key={`cardInfoDropdowns-${activeIndex}`}
@@ -221,7 +219,6 @@ export const ClubCardsModal = ({ show, onClose }) => {
                         },
                       ]}
                       dropDown
-                      cardHolder
                     />
                   </div>
                 </div>

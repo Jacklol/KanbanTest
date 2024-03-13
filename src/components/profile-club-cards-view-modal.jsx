@@ -11,6 +11,7 @@ import { LoyaltyCard } from './loyalty-card';
 export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeCardId, setActiveCardId] = useState();
+  console.log('data', data);
   const profileClubCard = useMemo(
     () =>
       data?.map(item => ({
@@ -24,13 +25,20 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
         )[0]?.imageUrl,
         displayLogo: item?.card?.displayLogo,
         profile: {
-          location: `${item?.profile?.town}, ${item?.profile?.country}`,
-          profileId: addLeadingZeros(item?.profileId?.toString()),
+          location:
+            item?.profile?.town && item?.profile?.country
+              ? `${item?.profile?.town}, ${item?.profile?.country}`
+              : item?.profile?.country
+                ? `${item?.profile?.country}`
+                : item?.profile?.town
+                  ? `${item?.profile?.town}`
+                  : '',
+          profileId: item?.profileId?.toString(),
           profileName: item.profile?.name,
           profileLogo: item?.profile?.avatar?.url,
           createdAt: standartDate(item.createdAt),
           openUntill: standartDate(item.openUntill),
-          cardNumber: addLeadingZeros(item?.id.toString()),
+          cardNumber: item?.cardId?.toString(),
           cardName: item.card?.name,
         },
       })),

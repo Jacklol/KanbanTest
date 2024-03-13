@@ -183,15 +183,19 @@ export const NotificationsPage = () => {
               >
                 <div
                   style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
                     borderRadius: px(50),
                     height: px(38),
                     paddingLeft: px(15),
+                    paddingRight: px(15),
                   }}
-                  className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
+                  className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 "
                 >
-                  {item?.length > 8 ? `${item.slice(0, 8)}...` : item}
+                  <p
+                    className="... w-full truncate font-normal"
+                    style={{ fontSize: px(20), lineHeight: px(26) }}
+                  >
+                    {item}
+                  </p>
                 </div>
               </SwiperSlide>
             ))}
