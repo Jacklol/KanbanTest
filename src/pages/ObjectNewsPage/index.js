@@ -41,7 +41,6 @@ export const ObjectNewsPage = () => {
       : newsObjectSelector,
   );
   const navigate = useNavigate();
-  const activeType = useSelector(authActiveType);
 
   const id = useSelector(authActiveIdSelector);
 

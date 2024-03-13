@@ -17,7 +17,6 @@ import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-eve
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
-import { getEvent } from '../../actions/event';
 import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 

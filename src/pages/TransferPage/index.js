@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getCompetitions, transferCompetition } from '../../actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '../../actions/event';
 import { getProfile, getProfileById } from '../../actions/profile';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
@@ -19,8 +18,8 @@ import {
 } from '../../constants/Component';
 import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { competitionsSelector } from '../../selectors/competition';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { nameObjectSelector } from '../../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
