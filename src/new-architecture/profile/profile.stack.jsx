@@ -5,7 +5,7 @@ import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';
-import { EditProfilePage } from './edit';
+import { EditProfilePage } from './edit/edit-profile.page';
 import { useProfile } from './hooks';
 import { OffersEditPage, OffersPage } from './offers';
 import { ProfilePage } from './profile.page';

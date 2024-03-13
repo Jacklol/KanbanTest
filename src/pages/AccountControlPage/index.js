@@ -17,6 +17,8 @@ import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-eve
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
+import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
+import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -28,10 +30,16 @@ export const AccountControl = () => {
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const event = useSelector(eventObjectSelector);
+  const competition = useSelector(competitionSelector);
   const adm = useSelector(adminsSelector);
-  const admins = activeType === 'object' ? event?.EventAdmin : adm;
+
+  const admins =
+    activeType === 'object'
+      ? event?.EventAdmin
+      : activeType === 'competition'
+        ? competition?.admins
+        : adm;
   const name = useSelector(nameObjectSelector);
-  console.log(admins);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
@@ -47,19 +55,35 @@ export const AccountControl = () => {
     await dispatch(
       activeType === 'object'
         ? deleteEventAdmin({ profileAdminId: adminId })
-        : deleteAdmin({ profileAdminId: adminId }),
+        : activeType === 'competition'
+          ? deleteCompetitionAdmin({ profileAdminId: adminId })
+          : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());
+    if (activeType === 'object') dispatch(getEvent({ id: activeId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
   }, []);
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
 
   return (
-    <Main title="Управление кабинетом" light lineHeight={32} navigatePatch={activeType?'/user-object':'/profile'}>
+    <Main
+      title="Управление кабинетом"
+      light
+      lineHeight={32}
+      navigatePatch={
+        activeType === 'object'
+          ? '/user-object'
+          : activeType === 'competition'
+            ? '/user-competition'
+            : '/profile'
+      }
+    >
       <TruncatedText
         data={{
           textBefore:
@@ -107,7 +131,11 @@ export const AccountControl = () => {
               width: px(185),
             }}
           >
-            {activeType === 'object' ? event?.name : profile?.name}
+            {activeType === 'object'
+              ? event?.name
+              : activeType === 'competition'
+                ? competition?.name
+                : profile?.name}
           </p>
           <p
             className="font-normal"

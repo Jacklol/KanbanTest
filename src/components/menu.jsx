@@ -1,13 +1,16 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { CircleButton } from '../new-architecture/shared';
 import { px } from '../new-architecture/utils';
+import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 
 export const Menu = ({ activeId }) => {
   const navigate = useNavigate();
+  const activeType = useSelector(authActiveType);
 
   return (
     <>
@@ -243,7 +246,15 @@ export const Menu = ({ activeId }) => {
           }}
         />
         <CircleButton
-          onClick={() => navigate(activeId ? '/profile' : '/user-object')}
+          onClick={() =>
+            navigate(
+              activeId
+                ? '/profile'
+                : activeType === 'object' || activeType === 'administeredObject'
+                  ? '/user-object'
+                  : '/user-competition',
+            )
+          }
           style={{
             position: 'absolute',
             top: px(181),

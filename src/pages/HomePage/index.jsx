@@ -37,6 +37,7 @@ import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
+import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -60,6 +61,8 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
+
   const [openCookies, setOpenCookies] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -355,6 +358,45 @@ export const HomePage = () => {
             </Link>
           </div>
         </section>
+
+        <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            marginBottom: px(10),
+          }}
+          className="bg-green "
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Соревнования
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <CompetitionCards
+                setShowAllEventsCards={setShowAllCompetitionsCards}
+                showAllEventsCards={showAllCompetitionsCards}
+                competitions
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section>
+
         <section
           style={{
             paddingTop: px(10),

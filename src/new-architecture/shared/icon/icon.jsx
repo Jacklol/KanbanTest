@@ -187,6 +187,7 @@ import { ReactComponent as trash } from './icons/trash.svg';
 import { ReactComponent as unlock } from './icons/unlock.svg';
 import { ReactComponent as userPhoto } from './icons/user-photo.svg';
 import { ReactComponent as viber } from './icons/viber.svg';
+import { ReactComponent as vibersmall } from './icons/vibersmall.svg';
 import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
@@ -563,6 +564,7 @@ const sprite = {
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
   [TypesIcon.DIAGRAMS]: diagrams,
+  [TypesIcon.VIBERSMALL]: vibersmall,
 };
 
 export const Icon = props => {

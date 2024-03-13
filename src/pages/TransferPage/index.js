@@ -2,9 +2,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { getCompetitions, transferCompetition } from '../../actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '../../actions/event';
 import { getProfile, getProfileById } from '../../actions/profile';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
@@ -19,6 +19,7 @@ import {
 import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
+import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { nameObjectSelector } from '../../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
@@ -38,6 +39,7 @@ export const TransferPage = () => {
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(eventsSelector);
+  const competitions = useSelector(competitionsSelector);
   const [isValid, setIsValid] = useState(true);
   const [eventId, setEventId] = useState();
   const name = useSelector(nameObjectSelector);
@@ -56,17 +58,19 @@ export const TransferPage = () => {
     year: `${currentYear}` || '2023',
   });
 
+  console.log([...profileEvent, ...competitions]);
+
   function select(e) {
-    profileEvent?.map(elem => {
+    [...profileEvent, ...competitions]?.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
-    if (!profileEvent || !profileEvent[0]) return;
+    if ((!profileEvent || !profileEvent[0]) && (!competitions || !competitions[0])) return;
     if (isOpen) {
-      setSelectedOption(profileEvent[0]?.name);
+      setSelectedOption([...profileEvent, ...competitions][0]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -83,9 +87,18 @@ export const TransferPage = () => {
   };
 
   const handleSubmit = () => {
-    dispatch(
-      transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
-    );
+    if (profileEvent.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+      );
+    if (competitions.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferCompetition({
+          toId: +value,
+          competitionCabinetId: eventId,
+          transferStartsAt: toISO8601(startDate, time),
+        }),
+      );
     setConfirm(false);
     setSubmit(true);
   };
@@ -104,6 +117,7 @@ export const TransferPage = () => {
   useEffect(() => {
     if (profile?.id) {
       dispatch(getProfileEvent({ id: profile?.id }));
+      // dispatch(getCompetitions());
     }
   }, [profile?.id]);
 
@@ -159,6 +173,7 @@ export const TransferPage = () => {
         }}
       >
         <div
+          aria-hidden
           className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
           onClick={mainSelect}
           style={{
@@ -176,7 +191,9 @@ export const TransferPage = () => {
               paddingRight: px(4),
             }}
           >
-            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption || 'Выбрать кабинет'}
+            {isOpen && (profileEvent || competitions)
+              ? [...profileEvent, ...competitions][0]?.name
+              : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -184,10 +201,10 @@ export const TransferPage = () => {
         </div>
       </div>
       {isOpen &&
-        profileEvent?.map(
+        [...profileEvent, ...competitions]?.map(
           item =>
             item?.id !== 1 && (
-              <div>
+              <div key={item?.name}>
                 <div
                   aria-hidden
                   className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
@@ -296,6 +313,7 @@ export const TransferPage = () => {
                           {el?.subTitle}
                         </p>
                         <p
+                          aria-hidden
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),
