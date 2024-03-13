@@ -6,8 +6,8 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
-import { Icon } from '../../shared/icon';
 import { TypesIcon } from '../../../types/TypesIcon';
+import { Icon } from '../../shared/icon';
 import { numberPx, px } from '../../utils';
 import { CircleButton } from '../circle-button';
 import { Modal } from '../modal/modal';
@@ -177,7 +177,7 @@ export const ImageLoaderModal = ({
                     }}
                     showGrid={false}
                     minZoom={(currentItem?.crop?.width || 200) / 320}
-                    maxZoom={2}
+                    maxZoom={3}
                   />
                 )}
                 <Icon
@@ -201,7 +201,9 @@ export const ImageLoaderModal = ({
                   className="flex items-center justify-center"
                   aria-hidden
                   onClick={() => {
-                    setCurrentItem({ zoom: 1.2 * currentItem.zoom });
+                    setCurrentItem({
+                      zoom: 1.2 * currentItem.zoom > 3 ? 3 : 1.2 * currentItem.zoom,
+                    });
                   }}
                 >
                   <Icon
@@ -227,7 +229,12 @@ export const ImageLoaderModal = ({
                   className="flex items-center justify-center"
                   aria-hidden
                   onClick={() => {
-                    setCurrentItem({ zoom: currentItem.zoom / 1.2 });
+                    setCurrentItem({
+                      zoom:
+                        currentItem.zoom / 1.2 < (currentItem?.crop?.width || 200) / 320
+                          ? (currentItem?.crop?.width || 200) / 320
+                          : currentItem.zoom / 1.2,
+                    });
                   }}
                 >
                   <Icon
