@@ -23,6 +23,7 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import {
+  competitionGallerySelector,
   competitionNewsSelector,
   competitionSchemasSelector,
   competitionSelector,
@@ -63,15 +64,13 @@ export const CompetitionPage = () => {
     data: { cabinet },
   } = useCompetition();
 
-  const gallery = useSelector(galleryObjectSelector); // TODO
+  const gallery = useSelector(competitionGallerySelector); // TODO
   const schemas = useSelector(competitionSchemasSelector); // TODO
   const news = useSelector(competitionNewsSelector); // TODO
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
-
-  console.log(favouritesCards);
 
   const handleFavourites = () => {
     if (auth) {
