@@ -37,7 +37,9 @@ export const MobilePage = () => {
         light
         navigatePatch={`${
           activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-            ? '/user-object'
+            ? activeType === 'object' || activeType === 'administeredObject'
+              ? '/user-object'
+              : '/user-competition'
             : '/profile'
         }`}
       >
