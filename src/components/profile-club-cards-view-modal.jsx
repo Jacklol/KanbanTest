@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { SwiperSlide } from 'swiper/react';
 
-import { addLeadingZeros, formattedExpirationDate, standartDate } from '../constants/Function';
+import { formattedExpirationDate, standartDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { BackButton } from '../new-architecture/shared';
 import { FooterSlider } from './footer-slider';
@@ -11,7 +11,6 @@ import { LoyaltyCard } from './loyalty-card';
 export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeCardId, setActiveCardId] = useState();
-  console.log('data', data);
   const profileClubCard = useMemo(
     () =>
       data?.map(item => ({
@@ -140,9 +139,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                         }}
                         type={profileClubCard?.[activeIndex]?.profile?.cardName}
                         onChangeCardId={() =>
-                          setActiveCardId(
-                            addLeadingZeros(profileClubCard?.[activeIndex]?.id?.toString()),
-                          )
+                          setActiveCardId(profileClubCard?.[activeIndex]?.id?.toString())
                         }
                         activeCardId={activeCardId}
                       />

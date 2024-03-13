@@ -49,6 +49,15 @@ export const ClubCardViewModal = ({
   const [disabledButtonBlock, setDisabledButtonBlock] = useState(false);
   const [event, setEvent] = useState();
   const [toggle, setToggle] = useState(false);
+  const [time, setTime] = useState({
+    hour: event?.blockStartAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
+  });
+  const [startDate, setStartDate] = useState({
+    day: event?.blockStartAt?.slice(8, 10) || `${new Date()?.getDate()}` || '1',
+    month:
+      event?.blockStartAt?.slice(5, 7) || selectionsDate?.month[new Date()?.getMonth()] || 'Январь',
+    year: event?.blockStartAt?.slice(0, 4) || `${new Date()?.getFullYear()}` || '2023',
+  });
   const [endTime, setEndTime] = useState({
     hour: event?.blockEndsAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
   });
