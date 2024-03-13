@@ -149,8 +149,8 @@ export const AppealsPage = () => {
               </div>
               <div className="pl-[9px]">
                 <Checkbox
-                  checked={selectedMessager === 'viber'}
-                  onChange={() => setSelectedMessager('viber')}
+                  checked={false}
+                  // onChange={() => setSelectedMessager('viber')}
                 />
               </div>
             </div>
