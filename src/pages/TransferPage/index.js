@@ -362,7 +362,7 @@ export const TransferPage = () => {
                       {' '}
                       <p
                         className="font-light text-black"
-                        style={{ fontSize: px(32), lineHeight: px(43) }}
+                        style={{ fontSize: px(40), lineHeight: px(43) }}
                       >
                         {activeId && activeId !== 100_000_000
                           ? name?.charAt(0)?.toUpperCase()
@@ -488,7 +488,7 @@ export const TransferPage = () => {
                 {' '}
                 <p
                   className="font-light text-black"
-                  style={{ fontSize: px(32), lineHeight: px(43) }}
+                  style={{ fontSize: px(40), lineHeight: px(43) }}
                 >
                   {activeId && activeId !== 100_000_000
                     ? name?.charAt(0)?.toUpperCase()

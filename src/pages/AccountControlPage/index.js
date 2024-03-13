@@ -92,7 +92,7 @@ export const AccountControl = () => {
           className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
         >
           {' '}
-          <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+          <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
             {activeId && activeId !== 100_000_000
               ? name?.charAt(0)?.toUpperCase()
               : profile?.name?.charAt(0)?.toUpperCase()}

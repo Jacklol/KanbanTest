@@ -146,7 +146,7 @@ export const OffersPage = () => {
             style={{ height: px(80), width: px(80) }}
             className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50 bg-white"
           >
-            <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+            <p className="font-light text-black" style={{ fontSize: px(60), lineHeight: px(43) }}>
               {object?.name?.charAt(0)?.toUpperCase()}
             </p>
           </div>
