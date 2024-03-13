@@ -125,7 +125,7 @@ export const FavouritesCards = () => {
                       setShowPopup={SetShowPopup}
                     />
                   )}
-                  {item?.competition && (
+                  {item?.competition && !item?.competition?.deletedAt && (
                     <CardCompetition
                       item={item?.competition}
                       id={item?.competition?.id}
@@ -196,7 +196,7 @@ export const FavouritesCards = () => {
                       setShowPopup={SetShowPopup}
                     />
                   )}
-                  {item?.competition && (
+                  {item?.competition && !item?.competition?.deletedAt && (
                     <CardCompetition
                       item={item?.competition}
                       id={item?.competition?.id}
