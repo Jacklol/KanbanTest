@@ -82,6 +82,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
               await dispatch(
                 createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
               );
+              await updateProfile();
               setDisabledButtonSubmit(false);
               onClose();
             } else {
