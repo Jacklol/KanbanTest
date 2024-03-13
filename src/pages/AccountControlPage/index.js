@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
 import { getProfile } from '../../actions/profile';
@@ -13,12 +14,11 @@ import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { eventObjectSelector } from '../../selectors/get-event';
+import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
+import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
-import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
-import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -32,10 +32,6 @@ export const AccountControl = () => {
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
   const adm = useSelector(adminsSelector);
-<<<<<<< HEAD
-  const admins = activeType === 'object' ? event?.EventAdmin : adm;
-  console.log(admins);
-=======
 
   const admins =
     activeType === 'object'
@@ -44,7 +40,6 @@ export const AccountControl = () => {
         ? competition?.admins
         : adm;
   const name = useSelector(nameObjectSelector);
->>>>>>> develop
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 

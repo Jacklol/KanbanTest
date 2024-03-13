@@ -36,6 +36,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const activeType = useSelector(authActiveType);
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
+  const logoObj = useSelector(logoObjectSelector);
 
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
@@ -252,17 +253,43 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                 //   height={px(40)}
                 //   viewBox="0 0 40 40"
                 // />
-                <div
-                  style={{ height: px(40), width: px(40) }}
-                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                >
-                  <p
-                    className="font-light text-black"
-                    style={{ fontSize: px(32), lineHeight: px(43) }}
-                  >
-                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
-                  </p>
-                </div>
+                <>
+                  {logoObj && (
+                    <img
+                      alt="avatar"
+                      style={{
+                        width: px(40),
+                        height: px(40),
+                        borderRadius: px(40),
+                      }}
+                      src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
+                    />
+                  )}
+                  {!logoObj && (
+                    <div
+                      style={{ height: px(40), width: px(40) }}
+                      className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                    >
+                      <p
+                        className="font-light text-black"
+                        style={{ fontSize: px(32), lineHeight: px(43) }}
+                      >
+                        {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                      </p>
+                    </div>
+                  )}
+                </>
+                // <div
+                //   style={{ height: px(40), width: px(40) }}
+                //   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                // >
+                //   <p
+                //     className="font-light text-black"
+                //     style={{ fontSize: px(32), lineHeight: px(43) }}
+                //   >
+                //     {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                //   </p>
+                // </div>
               )}
             </Link>
           </li>
