@@ -36,7 +36,7 @@ const Slide = ({ slide, border }) => (
             textAlign: 'center',
           }}
         >
-          {slide.title}
+          {slide.title.toUpperCase()}
         </p>
       </div>
       <div style={{ paddingBottom: px(84), paddingTop: px(15) }}>
@@ -46,6 +46,8 @@ const Slide = ({ slide, border }) => (
             minHeight: px(116),
             paddingLeft: px(15),
             paddingRight: px(15),
+            paddingBottom: px(20),
+            paddingTop: px(15),
           }}
         >
           <p
@@ -60,14 +62,17 @@ const Slide = ({ slide, border }) => (
             {slide.subtitle}
           </p>
           <p
+            className="break-words"
             style={{
               fontSize: px(15),
               lineHeight: px(20),
               color: '#000000',
+              whiteSpace: 'pre-wrap',
             }}
-          >
-            {slide.body}
-          </p>
+            dangerouslySetInnerHTML={{
+              __html: slide.body.replace('\n', '&#10;'),
+            }}
+          />
         </div>
       </div>
     </div>
