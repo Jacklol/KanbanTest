@@ -16,6 +16,7 @@ export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';
 export { ClubCardViewModal } from './club-card-view-modal';
 export { ContactsObjectDescriptionPage } from './contacts-object-description-page';
+export { CookiesModal } from './cookies-modal';
 export { CreateSimilarFilters } from './create-similar-filters';
 export { CustomAlert } from './custom-alert';
 export { DateContainer } from './date-container';

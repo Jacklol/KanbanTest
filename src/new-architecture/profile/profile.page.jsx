@@ -106,7 +106,7 @@ const OPTIONS = [
     width: 27.41,
     height: 19.17,
     viewBox: '0 0 27.41 19.172',
-    link: 'profile/club-cards',
+    link: 'profile',
     bottom: px(25),
   },
   {
@@ -195,7 +195,7 @@ const OPTIONS = [
 ];
 
 const PAGE_OPTIONS = [
-  { id: 1, name: 'Игра. Отдых. Услуги' },
+  { id: 1, name: 'Рыбалка. Отдых. Услуги' },
   { id: 2, name: 'Гиды. Обучение. Туры' },
   { id: 3, name: 'Турниры. Соревнования' },
 ];
@@ -278,30 +278,30 @@ export const ProfilePage = () => {
       </Modal>
       <main>
         <div
-          aria-hidden
-          onClick={() => setShowAvatarLoaderModal(true)}
-          className="  flex cursor-pointer flex-col items-center "
+          className="  flex cursor-pointer flex-col items-center"
           style={{ paddingTop: `${px(29)}` }}
         >
-          {profile?.profileImage?.url ? (
-            <img
-              alt="avatar"
-              style={{
-                width: px(40),
-                height: px(40),
-                borderRadius: px(40),
-              }}
-              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
-            />
-          ) : (
-            <Icon
-              className="cursor-pointer"
-              width={px(40)}
-              height={px(40)}
-              viewBox="0 0 40 40"
-              type="USERPHOTO"
-            />
-          )}
+          <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
+            {profile?.profileImage?.url ? (
+              <img
+                alt="avatar"
+                style={{
+                  width: px(40),
+                  height: px(40),
+                  borderRadius: px(40),
+                }}
+                src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+              />
+            ) : (
+              <Icon
+                className="cursor-pointer"
+                width={px(40)}
+                height={px(40)}
+                viewBox="0 0 40 40"
+                type="USERPHOTO"
+              />
+            )}
+          </div>
           <ImageLoaderModal
             show={showAvatarLoaderModal}
             noDelete
@@ -439,13 +439,13 @@ export const ProfilePage = () => {
         {activeType !== 'administeredProfile' && (
           <div
             style={{
-              paddingBottom: px(10),
+              paddingBottom: px(16),
             }}
           >
             <div
               style={{
                 paddingTop: ` ${px(10)}`,
-                marginBottom: `${px(10)}`,
+                marginBottom: `${px(20)}`,
                 paddingRight: `${px(15)}`,
                 paddingLeft: `${px(15)}`,
               }}
@@ -493,13 +493,7 @@ export const ProfilePage = () => {
               </div>
             </div>
 
-            <section className="home__ad home__ad--2">
-              <div className="container">
-                <Link to="https://https://yudginstudio.by" target="_blank">
-                  <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-                </Link>
-              </div>
-            </section>
+            <Banner />
           </div>
         )}
         <Footer />

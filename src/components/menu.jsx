@@ -228,6 +228,7 @@ export const Menu = ({ activeId }) => {
           }
         />
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(136),
@@ -271,6 +272,7 @@ export const Menu = ({ activeId }) => {
           }}
         />
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(216),

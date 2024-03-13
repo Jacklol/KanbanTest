@@ -94,7 +94,7 @@ export const ServiceFields = ({ error }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginRight: px(80),
+            marginRight: px(64),
             color: error === 'number' ? 'red' : 'inherit',
           }}
         >
@@ -105,8 +105,8 @@ export const ServiceFields = ({ error }) => {
           onClick={() => {
             setShowNumberPicker(true);
           }}
-          className="cursor-pointer font-normal text-[#0A84FE]"
-          style={{ fontSize: px(15), lineHeight: px(20) }}
+          className="cursor-pointer font-light text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
         >
           {number || 0}
         </p>

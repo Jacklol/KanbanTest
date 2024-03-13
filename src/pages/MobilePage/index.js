@@ -9,11 +9,10 @@ import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
+
 export const MobilePage = () => {
   const navigate = useNavigate();
-
-  const { pathname, search } = useLocation();
-
+  const { pathname, search, state } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
   const [privacyPolicyOpen, setPrivacyPolicyOpen] = useState(false);
   const navigeRoute = link => {
@@ -91,6 +90,9 @@ export const MobilePage = () => {
         <PrivacyPolicyModal
           isOpen={privacyPolicyOpen}
           onClose={() => {
+            if(!state?.prevPath){
+              navigate(-1)
+            } else
             setPrivacyPolicyOpen(false);
           }}
         />
