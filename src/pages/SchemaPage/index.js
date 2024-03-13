@@ -5,14 +5,21 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, deleteAttachment, updateAttachment } from '../../actions/attachment';
+import {
+  addCompetitionAttachment,
+  deleteCompetitionAttachment,
+  getCompetitionCabinet,
+  updateCompetitionAttachment,
+} from '../../actions/competition';
 import { getEvent } from '../../actions/event';
-import { Button, HeaderColorBack } from '../../components';
+import { Button } from '../../components';
 import { px } from '../../constants/Px';
 import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { competitionSchemasSelector } from '../../selectors/competition';
 import { schemaObjectSelector } from '../../selectors/get-event';
 
 export const SchemaPage = () => {
@@ -21,7 +28,13 @@ export const SchemaPage = () => {
   const { pathname, state } = useLocation();
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
-  const schema = useSelector(schemaObjectSelector);
+  const activeType = useSelector(authActiveType);
+
+  const schema = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSchemasSelector
+      : schemaObjectSelector,
+  );
 
   const [images, setImages] = useState(
     schema
@@ -70,9 +83,17 @@ export const SchemaPage = () => {
 
   const del = async () => {
     await dispatch(
-      deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? deleteCompetitionAttachment({
+            id: schema?.find(item => item?.src === images[index]?.src)?.id,
+          })
+        : deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
     );
-    await dispatch(getEvent({ id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
     handleNavigateObject();
   };
 
@@ -93,31 +114,54 @@ export const SchemaPage = () => {
         );
         formDateFile.append('priority', i);
         formDateFile.append('eventId', id);
+        formDateFile.append('cabinetId', id);
         formDateFile.append('type', 'SCHEMA');
         if (schema?.find(item => item?.src === image?.src)?.id)
           await dispatch(
-            updateAttachment({
-              data: formDateFile,
-              id: schema?.find(item => item?.src === image?.src)?.id,
-            }),
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? updateCompetitionAttachment({
+                data: formDateFile,
+                id: schema?.find(item => item?.src === image?.src)?.id,
+              })
+              : updateAttachment({
+                data: formDateFile,
+                id: schema?.find(item => item?.src === image?.src)?.id,
+              }),
           );
         else {
-          const { payload } = await dispatch(addAttachment(formDateFile));
+          const { payload } = await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? addCompetitionAttachment(formDateFile)
+              : addAttachment(formDateFile),
+          );
         }
       }
-      dispatch(getEvent({ id }));
+      dispatch(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? getCompetitionCabinet({ id })
+          : getEvent({ id }),
+      );
       handleNavigateObject();
     } else {
       const formDateFile = new FormData();
       formDateFile.append('file', await urlToBlob(images[index].src, index));
       formDateFile.append('title', inputsData?.title);
       formDateFile.append('eventId', id);
+      formDateFile.append('cabinetId', id);
       formDateFile.append('type', 'SCHEMA');
       formDateFile.append('priority', index);
-      const { payload } = await dispatch(addAttachment(formDateFile));
-      dispatch(getEvent({ id }));
-      if (payload?.status === 201) {
-        handleNavigateObject();
+      if (activeType === 'competition' || activeType === 'administeredCompetition') {
+        const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
+        dispatch(getCompetitionCabinet({ id }));
+        if (payload?.status === 201) {
+          handleNavigateObject();
+        }
+      } else {
+        const { payload } = await dispatch(addAttachment(formDateFile));
+        dispatch(getEvent({ id }));
+        if (payload?.status === 201) {
+          handleNavigateObject();
+        }
       }
     }
   };
@@ -134,9 +178,16 @@ export const SchemaPage = () => {
     <div className="global-container ">
       <main>
         <BackButton
-          onClick={async () => {
-            await updateProfile(dispatch, state?.object, state?.fields);
-            navigate(`/profile/edit`);
+          onClick={() => {
+            if (state) {
+              navigate(
+                activeType === 'competition' || activeType === 'administeredCompetition'
+                  ? '/user-competition'
+                  : '/user-object',
+              );
+            } else {
+              navigate(`/profile/edit`);
+            }
           }}
         />
         <div

@@ -2,14 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { deleteCompetitionCabinet } from '../../actions/competition';
 import { deleteEvent } from '../../actions/event';
 import { Button, CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 export const DeleteAccountPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const activeType = useSelector(authActiveType);
 
   const activeId = useSelector(authActiveIdSelector);
 
@@ -25,7 +27,11 @@ export const DeleteAccountPage = () => {
 
   const Submit = async () => {
     try {
-      const { payload } = await dispatch(deleteEvent({ id: activeId }));
+      const { payload } = await dispatch(
+        activeType === 'object'
+          ? deleteEvent({ id: activeId })
+          : deleteCompetitionCabinet({ id: activeId }),
+      );
 
       if (payload?.status === 200) {
         navigate('/profile');

@@ -2,7 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import ad4Image from '../assets/images/ad-4.png';
+import holidayBanner from '../assets/images/holidayBanner.jpg';
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
@@ -38,7 +38,7 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
           <div className="home-add-popup-content-photo-text">
             <div className="home__ad home__ad--4">
               <Link to="https://yudginstudio.by" target="_blank">
-                <img src={ad4Image} className="home__ad-image" alt="home-ad-4" />
+                <img src={holidayBanner} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <div

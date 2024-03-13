@@ -261,6 +261,7 @@ export const AddLoyalCardPage = () => {
             value={values?.kind}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -272,6 +273,7 @@ export const AddLoyalCardPage = () => {
             value={values?.type}
             button
             isLine
+            dontSetDefaultValue
           />
           <PickerInput
             singleItem
@@ -295,6 +297,7 @@ export const AddLoyalCardPage = () => {
             value={values?.cardDiscount}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -309,6 +312,7 @@ export const AddLoyalCardPage = () => {
             value={values?.activeDate}
             button
             isLine
+            dontSetDefaultValue
           />
           <div
             style={{

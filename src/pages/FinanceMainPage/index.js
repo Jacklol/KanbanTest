@@ -122,6 +122,7 @@ export const FinanceMainPage = () => {
             value={values?.legalForm}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -133,6 +134,7 @@ export const FinanceMainPage = () => {
             value={values?.tax}
             button
             isLine
+            dontSetDefaultValue
           />
           <form
             style={{
