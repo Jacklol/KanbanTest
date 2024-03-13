@@ -71,7 +71,7 @@ export const userObjectData = props => [
     width: 27.41,
     height: 19.172,
     viewBox: '0 0 27.41 19.172',
-    link: 'card-types',
+    link: 'user-object',
     bottom: px(22.9),
   },
   {

@@ -24,6 +24,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { Banner } from '../../components/banner';
+import { CookiesModal } from '../../components/cookies-modal';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -59,6 +60,7 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [openCookies, setOpenCookies] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -450,7 +452,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer />
+      <Footer setOpenCookies={setOpenCookies} />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
@@ -546,6 +548,14 @@ export const HomePage = () => {
             </div>
           </div>
         </DraggableModal>
+      )}
+      {openCookies && (
+        <CookiesModal
+          isOpen={openCookies}
+          onClose={() => {
+            setOpenCookies(false);
+          }}
+        />
       )}
     </div>
   );

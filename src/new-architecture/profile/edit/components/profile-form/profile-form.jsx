@@ -393,7 +393,7 @@ export const ProfileForm = ({ profile }) => {
               Регистрационная карта
             </p>
             <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-              Гарантия для сложных бронирований
+              Гарантии для сложных бронирований
             </p>
           </div>
 
