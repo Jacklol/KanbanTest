@@ -40,7 +40,7 @@ export const AccountControl = () => {
       : activeType === 'competition'
         ? competition?.admins
         : adm;
-
+  const name = useSelector(nameObjectSelector);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
 
