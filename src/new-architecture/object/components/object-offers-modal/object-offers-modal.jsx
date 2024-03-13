@@ -29,7 +29,7 @@ import {
   SpinningIcon,
 } from '../../../profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
-import { Dropdown, Modal } from '../../../shared';
+import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../../shared';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import {
@@ -893,7 +893,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               >
                 Фото. Видео
               </p>
-              <div  className='bg-white' style={{ height: px(290), width: '100%' }}>
+              <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                 {currentSector?.images?.length > 0 ? (
                   <Slider
                     images={currentSector?.images?.map(image => ({
@@ -925,7 +925,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   На схеме
                 </p>
-                <div className='bg-white' style={{ height: px(290), width: '100%' }}>
+                <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                   {currentSector?.schemas?.length > 0 ? (
                     <Slider
                       images={currentSector?.schemas?.map(schema => ({
@@ -942,7 +942,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     //   src={`${bannerPlaceholder}`}
                     //   alt="bannerPlaceholder"
                     // />
-                    <div/>
+                    <div />
                   )}
                 </div>
               </div>
@@ -1450,6 +1450,17 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               </div>
             )}
           </div>
+          <ScrollButtonsContainer>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CHAIR,
+                viewBox: '0 0 24.1 26.8',
+                width: px(24.1),
+                height: px(26.8),
+              }}
+              className="!bg-[#0A84FE]"
+            />
+          </ScrollButtonsContainer>
         </div>
       </Modal>
       <SortModal
