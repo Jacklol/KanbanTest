@@ -170,7 +170,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           <div className="flex flex-row items-center">
             <p
               className="font-normal"
-              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(64) }}
             >
               Номер
             </p>
@@ -181,8 +181,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
                 // setShow(true);
                 setShowNumberPicker(true);
               }}
-              className="cursor-pointer font-normal text-[#0A84FE]"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              className="cursor-pointer font-light text-[#0A84FE]"
+              style={{ fontSize: px(20), lineHeight: px(26) }}
             >
               {number || 0}
             </p>
