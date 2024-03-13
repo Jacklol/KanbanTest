@@ -502,7 +502,7 @@ export const ProfileForm = ({ profile }) => {
           />
 
           <StyledInput
-            title="Спотивная команда"
+            title="Спортивная команда"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.team}
             onChange={e =>
@@ -516,7 +516,7 @@ export const ProfileForm = ({ profile }) => {
             placeholderOpacity={50}
           />
           <StyledInput
-            title="Спотивный клуб"
+            title="Спортивный клуб"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.club}
             onChange={e =>

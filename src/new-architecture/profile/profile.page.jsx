@@ -278,30 +278,30 @@ export const ProfilePage = () => {
       </Modal>
       <main>
         <div
-          aria-hidden
-          onClick={() => setShowAvatarLoaderModal(true)}
-          className="  flex cursor-pointer flex-col items-center "
+          className="  flex cursor-pointer flex-col items-center"
           style={{ paddingTop: `${px(29)}` }}
         >
-          {profile?.profileImage?.url ? (
-            <img
-              alt="avatar"
-              style={{
-                width: px(40),
-                height: px(40),
-                borderRadius: px(40),
-              }}
-              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
-            />
-          ) : (
-            <Icon
-              className="cursor-pointer"
-              width={px(40)}
-              height={px(40)}
-              viewBox="0 0 40 40"
-              type="USERPHOTO"
-            />
-          )}
+          <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
+            {profile?.profileImage?.url ? (
+              <img
+                alt="avatar"
+                style={{
+                  width: px(40),
+                  height: px(40),
+                  borderRadius: px(40),
+                }}
+                src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+              />
+            ) : (
+              <Icon
+                className="cursor-pointer"
+                width={px(40)}
+                height={px(40)}
+                viewBox="0 0 40 40"
+                type="USERPHOTO"
+              />
+            )}
+          </div>
           <ImageLoaderModal
             show={showAvatarLoaderModal}
             noDelete
