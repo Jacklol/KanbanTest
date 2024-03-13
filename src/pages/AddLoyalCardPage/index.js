@@ -251,6 +251,7 @@ export const AddLoyalCardPage = () => {
                 },
               },
             ]}
+            clickable
           />
           <Picker
             singleItem

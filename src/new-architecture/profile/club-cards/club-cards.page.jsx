@@ -67,8 +67,11 @@ export const ClubCardsPage = () => {
       setDisabledButtonDelete(false);
     }
   };
-  console.log(cards);
+  console.log('cards', cards);
   const sortedCards = useMemo(() => {
+    if (sortOption.id === 5) {
+      return cards && cards.length > 0 ? cards.filter(c => c.status === 'BLOCKED') : [];
+    }
     if (sortOption.id === 6) {
       return cards && cards.length > 0
         ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
@@ -76,9 +79,7 @@ export const ClubCardsPage = () => {
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards
-            .filter(c => c.openUntill !== null && new Date(c.openUntill) <= new Date())
-            .filter(c => c.status !== 'BLOCKED')
+        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date())
         : [];
     }
     return cards

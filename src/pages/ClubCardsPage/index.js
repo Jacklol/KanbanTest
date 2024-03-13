@@ -29,7 +29,6 @@ export const ClubCardsPage = () => {
   const [showSortModal, setShowSortModal] = useState(false);
   const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeCardId, setActiveCardId] = useState();
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [event, setEvent] = useState([]);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
@@ -217,7 +216,6 @@ export const ClubCardsPage = () => {
                       setCardHolderId(item);
                       setShowCardTypeView(true);
                     }}
-                    activeCardId={activeCardId}
                   />
                 ))
               ) : (

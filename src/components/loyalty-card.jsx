@@ -18,16 +18,13 @@ export const LoyaltyCard = ({
     cardName,
   },
   onChangeCardId,
-  activeCardId,
 }) => (
   <div
     style={{
       height: px(210),
       padding: `${px(6)} ${px(10)} ${px(8)}   ${px(10)}`,
     }}
-    className={`border-[1px] border-solid  ${
-      activeCardId === cardNumber ? 'border-[#0A84FE]' : 'border-[#DDDDDD]'
-    }`}
+    className="border-[1px] border-solid border-[#DDDDDD]"
     onClick={() => onChangeCardId()}
     onKeyDown={() => onChangeCardId()}
   >

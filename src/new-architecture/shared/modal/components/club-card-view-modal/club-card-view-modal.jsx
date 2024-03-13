@@ -32,7 +32,6 @@ export const ClubCardViewModal = ({
   cardHolderId,
   setCardHolderId,
 }) => {
-  console.log('cardHolderId', cardHolderId);
   useEffect(() => {
     if (showCardTypeView) {
       document.documentElement.classList.add('lock');
@@ -43,7 +42,6 @@ export const ClubCardViewModal = ({
   }, [showCardTypeView]);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [disabledButtonBlock, setDisabledButtonBlock] = useState(false);
