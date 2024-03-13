@@ -378,7 +378,7 @@ export const Access = () => {
         </div>
       </div>
 
-      <div className="container" style={{ marginBottom: px(20) }}>
+      <div className="container" style={{ marginBottom: px(22) }}>
         <Dropdown
           key={selectedLocationId}
           items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
