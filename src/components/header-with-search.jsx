@@ -11,6 +11,7 @@ import {
   authSelector,
   isBiometricSelector,
 } from '../selectors/auth';
+import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -28,10 +29,12 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const [searchValue, setSearchValue] = useState('');
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
   const auth = useSelector(authSelector);
-
+  const eventSelectorData = useSelector(eventSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
-
+  useEffect(() => {
+    console.log(`obj ${JSON.stringify(eventSelectorData)}`);
+  }, [eventSelectorData]);
   /* const logo = useSelector(logoObjectSelector); */
 
   const logo = useSelector(logoObjectSelector);
@@ -215,19 +218,22 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                <div
+                  style={{ height: px(40), width: px(40) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                >
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(32), lineHeight: px(43) }}
+                  >
+                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                  </p>
+                </div>
               )}
             </Link>
           )}

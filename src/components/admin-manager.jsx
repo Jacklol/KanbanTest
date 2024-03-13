@@ -11,8 +11,9 @@ import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
 import { CircleButton } from '../new-architecture/shared';
-import { authActiveType } from '../selectors/auth';
-import { profileByIdSelector } from '../selectors/profile';
+import { authActiveIdSelector, authActiveType } from '../selectors/auth';
+import { nameObjectSelector } from '../selectors/get-event';
+import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Switch } from './switch';
 
@@ -23,7 +24,9 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const profileById = useSelector(profileByIdSelector);
   const [avatar, setAvatar] = useState();
   const activeType = useSelector(authActiveType);
-
+  const name = useSelector(nameObjectSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const profile = useSelector(profileSelector);
   const handleControl = () => {
     if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
@@ -63,15 +66,15 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           gap: px(10),
         }}
       >
-        <img
-          className="rounded-[50%]"
-          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
-          alt="user"
-          style={{
-            height: px(60),
-            width: px(60),
-          }}
-        />
+        <div
+          style={{ height: px(60), width: px(60) }}
+          className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+        >
+          <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+            {admin?.admin?.name?.charAt(0)?.toUpperCase()}
+          </p>
+        </div>
+
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"

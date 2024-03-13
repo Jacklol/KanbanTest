@@ -18,7 +18,9 @@ import {
 } from '../../constants/Component';
 import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
 import { eventsSelector } from '../../selectors/event';
+import { nameObjectSelector } from '../../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -38,7 +40,8 @@ export const TransferPage = () => {
   const profileEvent = useSelector(eventsSelector);
   const [isValid, setIsValid] = useState(true);
   const [eventId, setEventId] = useState();
-
+  const name = useSelector(nameObjectSelector);
+  const activeId = useSelector(authActiveIdSelector);
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -352,19 +355,20 @@ export const TransferPage = () => {
                       gap: px(10),
                     }}
                   >
-                    <img
-                      className="rounded-[50%]"
-                      src={
-                        profile?.avatar?.url
-                          ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
-                          : avatarPlaceholder
-                      }
-                      alt="user"
-                      style={{
-                        height: px(60),
-                        width: px(60),
-                      }}
-                    />
+                    <div
+                      style={{ height: px(60), width: px(60) }}
+                      className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                    >
+                      {' '}
+                      <p
+                        className="font-light text-black"
+                        style={{ fontSize: px(40), lineHeight: px(43) }}
+                      >
+                        {activeId && activeId !== 100_000_000
+                          ? name?.charAt(0)?.toUpperCase()
+                          : profile?.name?.charAt(0)?.toUpperCase()}
+                      </p>
+                    </div>
                     <div>
                       <p
                         className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -477,22 +481,23 @@ export const TransferPage = () => {
                 gap: px(10),
               }}
             >
-              <img
-                className="rounded-[50%]"
-                src={
-                  profileById?.avatar?.url
-                    ? `${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`
-                    : avatarPlaceholder
-                }
-                alt="user"
-                style={{
-                  height: px(60),
-                  width: px(60),
-                }}
-              />
+              <div
+                style={{ height: px(60), width: px(60) }}
+                className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+              >
+                {' '}
+                <p
+                  className="font-light text-black"
+                  style={{ fontSize: px(40), lineHeight: px(43) }}
+                >
+                  {activeId && activeId !== 100_000_000
+                    ? name?.charAt(0)?.toUpperCase()
+                    : profileById?.name?.charAt(0)?.toUpperCase()}
+                </p>
+              </div>
               <div>
                 <p
-                  className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
