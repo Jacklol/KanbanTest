@@ -642,6 +642,11 @@ export const ObjectNewsPage = () => {
         ? getCompetitionCabinet({ id })
         : getEvent({ id }),
     );
+    navigate(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? '/user-competition'
+        : '/user-object',
+    );
   };
 
   return (
