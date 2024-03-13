@@ -9,14 +9,14 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const AppealsPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState();
-  const [telegramLink, setTelegramLink] = useState({});
   const [selectedMessager, setSelectedMessager] = useState('');
+
+  const messagerLinks = appealsPage?.find(obj => obj?.title === selectedOption);
 
   function select(e) {
     appealsPage.map(elem => {
       if (e === elem?.id) {
         setSelectedOption(elem?.title);
-        setTelegramLink(elem);
       }
     });
     setIsOpen(false);
@@ -156,7 +156,7 @@ export const AppealsPage = () => {
             </div>
           </div>
           <a
-            href={telegramLink[selectedMessager]}
+            href={messagerLinks[selectedMessager]}
             target="_blank"
             rel="noreferrer"
             style={{
