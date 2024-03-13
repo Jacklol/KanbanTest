@@ -697,10 +697,10 @@ export const CompetitionPage = () => {
                           {cabinet?.contacts?.viberLink && (
                             <a href={cabinet?.contacts?.viberLink} target="_blank" rel="noreferrer">
                               <Icon
-                                width={px(29)}
-                                height={px(31)}
-                                viewBox="0 0 50 54"
-                                type={TypesIcon.VIBER}
+                                width={px(28.814)}
+                                height={px(31.106)}
+                                viewBox="0 0 28.814 31.106"
+                                type={TypesIcon.VIBERSMALL}
                               />
                             </a>
                           )}

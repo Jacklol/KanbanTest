@@ -71,7 +71,7 @@ export const userCompetitionData = props => [
     width: 23.423,
     height: 23.423,
     viewBox: '0 0 23.423 23.423',
-    link: 'user-object',
+    link: 'profile/edit#contacts',
     bottom: px(23.8),
   },
   {
@@ -81,7 +81,7 @@ export const userCompetitionData = props => [
     width: 25.827,
     height: 25.827,
     viewBox: '0 0 25.827 25.827',
-    link: 'user-object',
+    link: 'user-competition',
     bottom: px(23.8),
   },
   {
@@ -102,7 +102,7 @@ export const userCompetitionData = props => [
     width: 30.086,
     height: 25.674,
     viewBox: '0 0 30.086 25.674',
-    link: 'user-object',
+    link: 'user-competition',
     bottom: px(25),
   },
 
@@ -113,7 +113,7 @@ export const userCompetitionData = props => [
     width: 24.964,
     height: 25.423,
     viewBox: '0 0 24.964 25.423',
-    link: 'user-object',
+    link: 'user-competition',
     bottom: px(23),
   },
   {
@@ -133,7 +133,7 @@ export const userCompetitionData = props => [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'user-object',
+    link: 'user-competition',
     bottom: px(25),
   },
   {

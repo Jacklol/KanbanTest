@@ -130,7 +130,7 @@ export const FavouritesCards = () => {
                       item={item?.competition}
                       id={item?.competition?.id}
                       title={item?.competition?.name}
-                      blocked={item.competition?.status}
+                      blocked={item?.competition?.status}
                       addressTitle={
                         item?.competition?.contacts?.region ||
                         item?.competition?.EventContact?.district ||
@@ -201,7 +201,7 @@ export const FavouritesCards = () => {
                       item={item?.competition}
                       id={item?.competition?.id}
                       title={item?.competition?.name}
-                      blocked={item.competition?.status}
+                      blocked={item?.competition?.status}
                       addressTitle={
                         item?.competition?.contacts?.region ||
                         item?.competition?.EventContact?.district ||

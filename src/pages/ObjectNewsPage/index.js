@@ -647,7 +647,15 @@ export const ObjectNewsPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <BackButton onClick={() => navigate('/user-object')} />
+        <BackButton
+          onClick={() =>
+            navigate(
+              activeType === 'competition' || activeType === 'administeredCompetition'
+                ? '/user-competition'
+                : '/user-object',
+            )
+          }
+        />
         <div
           style={{
             marginTop: px(29),

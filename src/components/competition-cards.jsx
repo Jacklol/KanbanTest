@@ -35,6 +35,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
     () =>
       competitions
         ? competitionCabinets
+            ?.filter(card => !card.deletedAt)
             ?.map((eventCard, index) => {
               if (index === 2) return [eventCard, advertCards[0]];
               if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
@@ -42,6 +43,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
             })
             .flat()
         : cards
+            ?.filter(card => !card.deletedAt)
             ?.map((eventCard, index) => {
               if (index === 2) return [eventCard, advertCards[0]];
               if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];

@@ -35,7 +35,7 @@ export const CardCompetition = ({
           state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
         })
       : navigate(`/competition/${id}`);
-
+        console.log(blocked);
   return (
     <>
       {link ? (
@@ -66,7 +66,7 @@ export const CardCompetition = ({
         >
           <div className="relative mx-auto">
             {/* ======TODO====== */}
-            {blocked === 'ACTIVE' && competitions ? (
+            {blocked === 'ACTIVE' ? (
               <></>
             ) : (
               <Icon

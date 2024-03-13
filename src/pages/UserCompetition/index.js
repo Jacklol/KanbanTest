@@ -49,7 +49,7 @@ export const UserCompetitionPage = () => {
   /* const data = useSelector(eventObjectSelector); */
   const logo = useSelector(competitionLogoSelector);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
   const competition = useSelector(competitionSelector);

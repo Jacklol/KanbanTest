@@ -12,7 +12,7 @@ const onSuccess = id => async dispatch => {
     addModal({
       id: 13,
       data: {
-        title: 'Заявка отрправлена',
+        title: 'Заявка отправлена',
         buttonLeftText: 'Ok',
         single: true,
       },

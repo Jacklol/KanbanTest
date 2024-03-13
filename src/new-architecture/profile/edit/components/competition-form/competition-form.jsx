@@ -379,6 +379,7 @@ export const CompetitionForm = ({ competition }) => {
                 height: 216,
               }}
             />
+            <div id="contacts" />
           </div>
 
           <p

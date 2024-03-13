@@ -8,12 +8,14 @@ import { profileByIdSelector, profileSelector } from '../../../selectors/profile
 import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
 import { ProfileForm } from './components/profile-form';
+import { useLocation } from 'react-router';
 /* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
   const dispatch = useDispatch();
+  const { pathname, hash } = useLocation();
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
@@ -24,6 +26,11 @@ export const EditProfilePage = () => {
   } = useProfile();
 
   /* console.log(object || event); */
+
+  useEffect(() => {
+    if (hash.includes('#')) window.location.href = '#contacts';
+    else window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     if (profile?.id) {

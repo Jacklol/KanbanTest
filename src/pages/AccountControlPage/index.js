@@ -18,7 +18,7 @@ import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
 import { getEvent } from '../../actions/event';
 import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
-import { deleteCompetitionAdmin } from '../../actions/competition/thunks';
+import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 
 export const AccountControl = () => {
   const [showAdmins, setShowAdmins] = useState(false);
@@ -60,9 +60,12 @@ export const AccountControl = () => {
           : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());
+    if (activeType === 'object') dispatch(getEvent({ id: activeId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
   }, []);
   useEffect(() => {
     dispatch(getAdmins());
@@ -136,7 +139,11 @@ export const AccountControl = () => {
               width: px(185),
             }}
           >
-            {activeType === 'object' ? event?.name : profile?.name}
+            {activeType === 'object'
+              ? event?.name
+              : activeType === 'competition'
+                ? competition?.name
+                : profile?.name}
           </p>
           <p
             className="font-normal"
