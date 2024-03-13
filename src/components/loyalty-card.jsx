@@ -42,6 +42,21 @@ export const LoyaltyCard = ({
       <div className="relative" style={{ width: px(41), height: px(32), overflow: 'hidden' }}>
         <div className="absolute z-[2] overflow-hidden" style={{ top: px(0), left: px(0) }}>
           <Icon type={TypesIcon.CARD} viewBox="0 0 41 33.02" width={px(41)} height={px(33)} />
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              width: px(20),
+              height: px(20),
+              position: 'absolute',
+              top: '50%',
+              left: '40%',
+              transform: 'translate(-50%, -50%)',
+              textAlign: 'center',
+            }}
+          >
+            {profileName?.charAt(0)?.toUpperCase()}
+          </p>
         </div>
         {profileLogo && (
           <img

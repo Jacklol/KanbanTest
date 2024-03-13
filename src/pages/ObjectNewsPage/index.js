@@ -41,6 +41,7 @@ export const ObjectNewsPage = () => {
       : newsObjectSelector,
   );
   const navigate = useNavigate();
+  const activeType = useSelector(authActiveType);
 
   const id = useSelector(authActiveIdSelector);
 
@@ -701,6 +702,7 @@ export const ObjectNewsPage = () => {
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            crop={{ width: 270, height: 290 }}
           />
 
           <div

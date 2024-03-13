@@ -14,6 +14,7 @@ import {
 import { getEvent } from '../../actions/event';
 import { Button } from '../../components';
 import { px } from '../../constants/Px';
+import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -75,7 +76,8 @@ export const SchemaPage = () => {
     });
   }, [JSON.stringify(images), index]);
 
-  const handleNavigateObject = () => {
+  const handleNavigateObject = async () => {
+    await updateProfile(dispatch, state?.object, state?.fields);
     navigate(`/profile/edit`);
   };
 

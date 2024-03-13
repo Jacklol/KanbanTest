@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/prefer-array-flat-map */
 /* eslint-disable unicorn/no-null */
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -6,6 +7,12 @@ import { Map, Placemark, YMaps } from 'react-yandex-maps';
 
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
+import defultPlacemark from '../assets/images/placemarks/default.svg';
+import defaultFavPlacemark from '../assets/images/placemarks/default-fav.svg';
+import halfPlacemark from '../assets/images/placemarks/half-sport.svg';
+import halfFavPlacemark from '../assets/images/placemarks/half-sport-fav.svg';
+import sportPlacemark from '../assets/images/placemarks/sport.svg';
+import sportFavPlacemark from '../assets/images/placemarks/sport-fav.svg';
 import { px } from '../constants/Px';
 import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
@@ -13,8 +20,6 @@ import { cardsSelector } from '../selectors/event';
 import { favouritesSelector } from '../selectors/favourites';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
-import deafultPlacemark from '../assets/images/placemarks/default.svg';
-import defaultFavPlacemark from '../assets/images/placemarks/default-fav.svg';
 
 export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }) => {
   const navigate = useNavigate();
@@ -90,8 +95,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
             {...props}
             defaultState={{
               center: [
-                cards && cards[0]?.EventContact?.coordinates[0],
-                cards && cards[0]?.EventContact?.coordinates[1],
+                (cards && cards[0]?.EventContact?.coordinates[0]) || 55.45,
+                (cards && cards[0]?.EventContact?.coordinates[1]) || 37.36,
               ],
               zoom: 5,
             }}
@@ -103,7 +108,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           >
             {cards
               ?.filter(card => !card.deletedAt)
-              ?.map(({ name, EventContact, id }) => (
+              ?.map(({ name, EventContact, id, Location }) => (
                 <Placemark
                   key={name + id}
                   geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
@@ -111,8 +116,28 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                     // iconColor: 'red',
                     iconLayout: 'default#image',
                     iconImageHref: favouritesCards?.some(item => item?.eventId === id)
-                      ? defaultFavPlacemark
-                      : deafultPlacemark,
+                      ? Location?.map(loc => loc.sections)
+                          .flat()
+                          .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
+                        ? sportFavPlacemark
+                        : Location?.map(loc => loc.sectionGroups)
+                              .flat()
+                              .map(sg => sg.prices)
+                              .flat()
+                              .filter(item => item.isCaught).length > 0
+                          ? halfFavPlacemark
+                          : defaultFavPlacemark
+                      : Location?.map(loc => loc.sections)
+                            .flat()
+                            .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
+                        ? sportPlacemark
+                        : Location?.map(loc => loc.sectionGroups)
+                              .flat()
+                              .map(sg => sg.prices)
+                              .flat()
+                              .filter(item => item.isCaught).length > 0
+                          ? halfPlacemark
+                          : defultPlacemark,
                     iconImageSize: [50, 50],
                   }}
                   properties={{
@@ -148,6 +173,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
               />
               <Card
                 id={selectedCard?.id}
+                item={selectedCard}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
                 addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}

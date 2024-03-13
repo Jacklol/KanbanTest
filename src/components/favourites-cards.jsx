@@ -22,8 +22,6 @@ export const FavouritesCards = () => {
 
   const [showPopup, SetShowPopup] = useState(false);
 
-  console.log(cards);
-
   return (
     <>
       {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (

@@ -47,7 +47,8 @@ export const Card = ({
               alt="card-pic"
             />
           ) : (
-            <img src={bannerPlaceholder} alt="banner-placeholder" />
+            // <img src={bannerPlaceholder} alt="banner-placeholder" />
+            <div />
           )}
         </Link>
       ) : (
@@ -92,7 +93,8 @@ export const Card = ({
                 alt="card-pic"
               />
             ) : (
-              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                          // <img src={bannerPlaceholder} alt="banner-placeholder" />
+            <div />
             )}
           </div>
           <div

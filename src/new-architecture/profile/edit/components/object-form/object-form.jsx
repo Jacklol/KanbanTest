@@ -373,8 +373,12 @@ export const ObjectForm = ({ object }) => {
               items={schemas?.map(schema => ({
                 src: schema.src,
               }))}
-              onEdit={() => navigate(`/schemas`)}
-              onAdd={() => navigate(`/schemas`)}
+              onEdit={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
+              onAdd={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
               crop={{
                 width: 141,
                 height: 216,

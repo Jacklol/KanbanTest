@@ -156,11 +156,12 @@ export const ObjectPage = () => {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <img
-                    className="h-full w-full object-cover"
-                    src={bannerPlaceholder}
-                    alt="banner-placeholder"
-                  />
+                  // <img
+                  //   className="h-full w-full object-cover"
+                  //   src={bannerPlaceholder}
+                  //   alt="banner-placeholder"
+                  // />
+                  <div />
                 )}
               </div>
               <div
@@ -171,6 +172,7 @@ export const ObjectPage = () => {
                   height: px(130),
                   width: px(130),
                   borderRadius: px(15),
+                  border: '1px solid rgba(0, 0, 0, 0.16)',
                 }}
               >
                 {object?.EventAttachment &&
@@ -183,7 +185,8 @@ export const ObjectPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  <div />
                 )}
               </div>
             </div>
@@ -366,7 +369,8 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p
@@ -399,11 +403,12 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img
-                                className="h-full w-full object-cover"
-                                src={bannerPlaceholder}
-                                alt="banner-placeholder"
-                              />
+                              // <img
+                              //   className="h-full w-full object-cover"
+                              //   src={bannerPlaceholder}
+                              //   alt="banner-placeholder"
+                              // />
+                              <div />
                             )}
                           </div>
                           <p
@@ -435,7 +440,8 @@ export const ObjectPage = () => {
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p

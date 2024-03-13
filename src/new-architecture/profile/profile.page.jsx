@@ -417,10 +417,10 @@ export const ProfilePage = () => {
         <Banner />
         {activeType !== 'administeredProfile' && (
           <div
-            id="registration"
-            className=" flex flex-col items-start"
+            className="relative flex flex-col items-start"
             style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
           >
+            <div id="registration" className="absolute" style={{ top: px(-60) }} />
             <div
               className="w-full"
               style={{
