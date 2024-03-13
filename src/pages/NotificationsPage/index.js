@@ -360,7 +360,9 @@ export const NotificationsPage = () => {
                                           className="font-light text-black"
                                           style={{ fontSize: px(32), lineHeight: px(43) }}
                                         >
-                                          {item?.body?.name?.charAt(0)?.toUpperCase()}
+                                          {item?.body?.name
+                                            ? item?.body?.name?.charAt(0)?.toUpperCase()
+                                            : item?.body?.eventName?.charAt(0)?.toUpperCase()}
                                         </p>
                                       </div>
                                     )}
