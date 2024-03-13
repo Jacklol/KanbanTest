@@ -15,7 +15,7 @@ import { px } from '../../constants/Px';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
 export const ObjectNewsPage = () => {
@@ -25,6 +25,7 @@ export const ObjectNewsPage = () => {
   const data = useSelector(eventObjectSelector);
   const news = useSelector(newsObjectSelector);
   const navigate = useNavigate();
+  const activeType = useSelector(authActiveType);
 
   const id = useSelector(authActiveIdSelector);
 
@@ -592,6 +593,11 @@ export const ObjectNewsPage = () => {
       await dispatch(addNews(formData));
     }
     dispatch(getEvent({ id }));
+    navigate(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? '/user-competition'
+        : '/user-object',
+    );
   };
 
   return (
@@ -638,6 +644,7 @@ export const ObjectNewsPage = () => {
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            crop={{ width: 270, height: 290 }}
           />
 
           <div
