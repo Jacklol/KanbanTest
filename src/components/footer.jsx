@@ -3,6 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
+import mastercardImage from '../assets/images/payments/mastercard.png';
+import mirImage from '../assets/images/payments/mir.png';
+import mtspayImage from '../assets/images/payments/mtspay.png';
+import spbImage from '../assets/images/payments/spb.png';
+import unionpayImage from '../assets/images/payments/unionpay.png';
+import visaImage from '../assets/images/payments/visa.png';
+import yapayImage from '../assets/images/payments/yapay.png';
 import {
   footerAdvertOptions,
   footerCardsSliderIcons,
@@ -11,23 +18,14 @@ import {
   footerProjectXOptions,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-import mirImage from '../assets/images/payments/mir.png';
-import mastercardImage from '../assets/images/payments/mastercard.png';
-import visaImage from '../assets/images/payments/visa.png';
-import unionpayImage from '../assets/images/payments/unionpay.png';
-import spbImage from '../assets/images/payments/spb.png';
-import yapayImage from '../assets/images/payments/yapay.png';
-import mtspayImage from '../assets/images/payments/mtspay.png';
-import { numberPx } from '../new-architecture/utils';
-
-export const Footer = () => {
+export const Footer = ({ setOpenCookies }) => {
   const { pathname } = useLocation();
-
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
@@ -132,7 +130,14 @@ export const Footer = () => {
         </div>
         <div className="footer__bottom-links">
           <Link to="/mobile?openPrivacy=true">Privacy</Link>
-          <Link href="/registration?rulesAndConditionsOpen=true">Cookies</Link>
+          <p
+            aria-hidden
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
+            onClick={() => setOpenCookies(true)}
+          >
+            Cookies
+          </p>
           <Link href="/terms-of-use">Terms and conditions</Link>
           <Link href="/rss-news">RSS News</Link>
           <Link href="/of-use">of Use</Link>
