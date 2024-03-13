@@ -29,7 +29,9 @@ import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
+import LogoIcon from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
+import { DraggableModal as VideoModal } from '../../new-architecture/shared/modal';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
@@ -143,6 +145,51 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
+
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+
+  const openVideoModal = () => {
+    setIsVideoModalOpen(true);
+    navigate('#video-modal');
+  };
+
+  const closeVideoModal = () => {
+    // setIsVideoModalOpen(false);
+    // navigate(-1);
+    setTimeout(() => {
+      setIsVideoModalOpen(false);
+      navigate(-1);
+    }, 200);
+  };
+
+  const checkHash = () => {
+    if (window.location.hash) {
+      openVideoModal();
+    }
+  };
+
+  useEffect(() => {
+    checkHash();
+  }, []);
+
+  const playVideo = () => {
+    const video = document.querySelector('#my-video');
+    if (video) {
+      video.requestFullscreen();
+      video.addEventListener('loadedmetadata', () => {
+        video.play();
+      });
+      video.addEventListener('ended', closeVideoModal);
+    } else {
+      console.error('#my-video не найден');
+    }
+  };
+
+  const handleVideoLoad = () => {
+    const video = document.querySelector('#my-video');
+    video.style.display = 'block';
+  };
+
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -159,6 +206,8 @@ export const HomePage = () => {
         profile={profile}
       />
       <main>
+
+
         <div className="cursor-pointer">
           <Slider
             images={[
@@ -170,7 +219,6 @@ export const HomePage = () => {
             setShowSearch={setShowSearch}
           />
         </div>
-
         <section>
           <div className="container">
             <h1
@@ -227,13 +275,14 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div className="col cursor-pointer  ">
+              <div onClick={openVideoModal} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
-                  adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
+                  // adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
                 />
               </div>
+
               <div className="col">
                 <ImageBlock src={ad4Image} />
               </div>
@@ -425,7 +474,66 @@ export const HomePage = () => {
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
       </ScrollButtonsContainer>
+      {isVideoModalOpen || window.location.hash === '#video-modal' ? (
+          <VideoModal onClose={closeVideoModal}>
+            <div
+              style={{
+                display: 'flex',
+                height: '100%',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <button
+                type="button"
+                className="play-button"
+                onClick={playVideo}
+                style={{
+                  fontSize: '4rem',
+                  width: px(50),
+                  height: px(50),
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '50%',
+                  border: '1px solid #00000029',
+                  boxShadow: '2px 4px 6px 0 #00000029',
+                }}
+              >
+                <div
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <LogoIcon
+                    style={{
+                      width: px(23),
+                      height: px(26),
+                      margin: 0,
+                      padding: 0,
+                    }}
+                  />
+                </div>
+              </button>
 
+              <video
+                id="my-video"
+                controls
+                autoPlay
+                muted
+                onLoadedMetadata={handleVideoLoad}
+                className="absolute bottom-[-1000px]"
+              >
+                <source src="/video-example.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </VideoModal>
+        ) : null}
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <div className="home__ad-container-overflow">
