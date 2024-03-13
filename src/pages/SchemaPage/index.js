@@ -8,6 +8,7 @@ import { addAttachment, deleteAttachment, updateAttachment } from '../../actions
 import { getEvent } from '../../actions/event';
 import { Button, HeaderColorBack } from '../../components';
 import { px } from '../../constants/Px';
+import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -20,7 +21,6 @@ export const SchemaPage = () => {
   const { pathname, state } = useLocation();
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
-
   const schema = useSelector(schemaObjectSelector);
 
   const [images, setImages] = useState(
@@ -63,7 +63,8 @@ export const SchemaPage = () => {
     });
   }, [JSON.stringify(images), index]);
 
-  const handleNavigateObject = () => {
+  const handleNavigateObject = async () => {
+    await updateProfile(dispatch, state?.object, state?.fields);
     navigate(`/profile/edit`);
   };
 
@@ -133,12 +134,9 @@ export const SchemaPage = () => {
     <div className="global-container ">
       <main>
         <BackButton
-          onClick={() => {
-            if (state) {
-              navigate('/user-object');
-            } else {
-              navigate(`/profile/edit`);
-            }
+          onClick={async () => {
+            await updateProfile(dispatch, state?.object, state?.fields);
+            navigate(`/profile/edit`);
           }}
         />
         <div
