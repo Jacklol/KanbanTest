@@ -118,7 +118,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                     iconImageHref: favouritesCards?.some(item => item?.eventId === id)
                       ? Location?.map(loc => loc.sections)
                           .flat()
-                          .every(item => item.fishingType === 'sport')
+                          .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
                         ? sportFavPlacemark
                         : Location?.map(loc => loc.sectionGroups)
                               .flat()
@@ -129,7 +129,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                           : defaultFavPlacemark
                       : Location?.map(loc => loc.sections)
                             .flat()
-                            .every(item => item.fishingType === 'sport')
+                            .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
                         ? sportPlacemark
                         : Location?.map(loc => loc.sectionGroups)
                               .flat()
