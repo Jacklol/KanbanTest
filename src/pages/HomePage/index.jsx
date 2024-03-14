@@ -177,6 +177,21 @@ export const HomePage = () => {
     const video = document.querySelector('#my-video');
     video.style.display = 'block';
   };
+  const handleFullscreenChange = () => {
+    const video = document.querySelector('#my-video');
+    if (document.fullscreenElement === video) {
+      /* empty */
+    } else {
+      closeVideoModal();
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   return (
     <div className="global-container">
