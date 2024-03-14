@@ -53,29 +53,45 @@ export const UserObjectPage = () => {
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const gallery = useMemo(
-    () =>
-      data?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
-        ?.map?.(att => ({
-          src: `${process?.env?.REACT_APP_STATIC_URL}${att?.imageUrl}`,
-          priority: att?.priority,
-        }))
-        ?.sort?.((a, b) => a?.priority - b?.priority),
-    [data],
-  );
-
-  console.log(
-    'gallery2',
-    [gallery?.filter?.(image => image?.src !== '') || [], undefined]?.map((image, key) => ({
-      image: { src: image?.src },
+  const gallery = useMemo(() => {
+    const sortedItems = data?.EventAttachment?.filter(
+      att => att?.type === 'GALLERY' && att?.src !== '',
+    )
+      .map(att => ({
+        src: `${process?.env?.REACT_APP_STATIC_URL}${att?.imageUrl}`,
+        priority: att?.priority,
+      }))
+      ?.sort?.((a, b) => a?.priority - b?.priority);
+    if (!sortedItems) {
+      return [
+        {
+          image: {
+            src: undefined,
+            first: true,
+          },
+          key: 0,
+          label: 'Галерея',
+          crop: {
+            width: 320,
+            height: 290,
+          },
+        },
+      ];
+    } else
+    {return [...sortedItems, undefined]?.map((image, key) => ({
+      image: {
+        src: image?.src,
+        first: !image?.priority,
+      },
+      first: key === 0,
       key,
       label: 'Галерея',
       crop: {
         width: 320,
         height: 290,
       },
-    })),
-  );
+    }))}
+  }, [data]);
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
@@ -265,25 +281,7 @@ export const UserObjectPage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={
-            gallery?.filter?.(image => image?.src !== '')?.length === 0
-              ? [undefined]
-              : [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-                  (image, key) => ({
-                    image: {
-                      src: image?.src,
-                      first: !image?.priority,
-                    },
-                    first: key === 0,
-                    key,
-                    label: 'Галерея',
-                    crop: {
-                      width: 320,
-                      height: 290,
-                    },
-                  }),
-                )
-          }
+          items={gallery}
           onChange={async filesObject => {
             console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)

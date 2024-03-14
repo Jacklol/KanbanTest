@@ -90,6 +90,11 @@ export const ObjectForm = ({ object }) => {
   const setSecondaryPhoneEndTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
 
+    useEffect(() =>{
+      updateProfileFunction()
+    },[])
+
+
   return (
     <>
       <DatePicker
