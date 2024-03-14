@@ -124,15 +124,6 @@ export const AccountControl = () => {
         }}
       >
         {getImageUrl() ? (
-          <div
-            style={{ height: px(60), width: px(60) }}
-            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-          >
-            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-              {profile?.name?.charAt(0)?.toUpperCase() || ''}
-            </p>
-          </div>
-        ) : (
           <img
             className="rounded-[50%]"
             src={getImageUrl()}
@@ -142,6 +133,15 @@ export const AccountControl = () => {
               width: px(60),
             }}
           />
+        ) : (
+          <div
+            style={{ height: px(60), width: px(60) }}
+            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+          >
+            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+              {profile?.name?.charAt(0)?.toUpperCase() || ''}
+            </p>
+          </div>
         )}
 
         <div>
