@@ -40,11 +40,19 @@ export const mapCompetitionToFields = object => {
       street: object?.contacts?.street,
       email: object?.contacts?.email,
       mainPhone: object?.contacts?.mainPhone,
-      mainPhoneStartTime: object?.contacts?.mainPhoneStartTime,
-      mainPhoneEndTime: object?.contacts?.mainPhoneEndTime,
+      mainPhoneStartTime:
+        object?.contacts?.mainPhoneStartTime ??
+        INITIAL_COMPETITION_FIELDS?.contacts?.mainPhoneStartTime,
+      mainPhoneEndTime:
+        object?.contacts?.mainPhoneEndTime ??
+        INITIAL_COMPETITION_FIELDS?.contacts?.mainPhoneEndTime,
       secondaryPhone: object?.contacts?.secondaryPhone,
-      secondaryPhoneStartTime: object?.contacts?.secondaryPhoneStartTime,
-      secondaryPhoneEndTime: object?.contacts?.secondaryPhoneEndTime,
+      secondaryPhoneStartTime:
+        object?.contacts?.secondaryPhoneStartTime ??
+        INITIAL_COMPETITION_FIELDS?.contacts?.secondaryPhoneStartTime,
+      secondaryPhoneEndTime:
+        object?.contacts?.secondaryPhoneEndTime ??
+        INITIAL_COMPETITION_FIELDS?.contacts?.secondaryPhoneEndTime,
       websiteLink: object?.contacts?.websiteLink,
       secondaryWebsiteLink: object?.contacts?.secondaryWebsiteLink,
       socialPageLink: object?.contacts?.socialPageLink,
