@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -22,6 +23,7 @@ import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { ImgLogo } from './header-component/img-logo-obj';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -36,7 +38,8 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const activeType = useSelector(authActiveType);
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
-
+  const logoObj = useSelector(logoObjectSelector);
+  const id = useSelector(authActiveIdSelector);
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -110,6 +113,10 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       };
     }
   }, [profile, onMessage, onError]);
+
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
 
   return (
     <header className="header">
@@ -246,23 +253,18 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                   )}
                 </div>
               ) : (
-                // <Icon
-                //   type={TypesIcon.HEADERPROFILE}
-                //   width={px(40)}
-                //   height={px(40)}
-                //   viewBox="0 0 40 40"
-                // />
-                <div
-                  style={{ height: px(40), width: px(40) }}
-                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                >
-                  <p
-                    className="font-light text-black"
-                    style={{ fontSize: px(32), lineHeight: px(43) }}
-                  >
-                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
-                  </p>
-                </div>
+                <>
+                  {auth ? (
+                    <ImgLogo logoObj={logoObj} eventSelectorData={eventSelectorData} />
+                  ) : (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
+                </>
               )}
             </Link>
           </li>
