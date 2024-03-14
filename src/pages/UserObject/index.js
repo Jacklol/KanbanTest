@@ -37,6 +37,18 @@ const removeAttachments = async (eventId, type) => {
     await Promise.all(filtered?.map(({ id }) => deleteAttachment({ id })));
   }
 };
+const initialObject = {
+  image: {
+    src: undefined,
+    first: false,
+  },
+  key: 0,
+  label: 'Галерея',
+  crop: {
+    width: 320,
+    height: 290,
+  },
+};
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
@@ -53,19 +65,6 @@ export const UserObjectPage = () => {
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const initialObject = {
-    image: {
-      src: undefined,
-      first: true,
-    },
-    key: 0,
-    label: 'Галерея',
-    crop: {
-      width: 320,
-      height: 290,
-    },
-  };
-
   const gallery = useMemo(() => {
     const sortedItems = data?.EventAttachment?.filter(
       att => att?.type === 'GALLERY' && att?.src !== '',
@@ -81,9 +80,8 @@ export const UserObjectPage = () => {
     return [...sortedItems, initialObject]?.map((image, key) => ({
       image: {
         src: image?.src,
-        first: !image?.priority,
+        first: key === 0,
       },
-      first: key === 0,
       key,
       label: 'Галерея',
       crop: {
@@ -283,7 +281,6 @@ export const UserObjectPage = () => {
           onClose={() => setShowGalleryLoader(false)}
           items={gallery}
           onChange={async filesObject => {
-            console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
               ?.filter(i => i && i?.src !== undefined)
               ?.map((item, key) => ({
@@ -296,7 +293,7 @@ export const UserObjectPage = () => {
             console.log('files', files);
 
             await removeAttachments(data?.id, 'GALLERY');
-
+            dispatch(getEvent({ id: data?.id }));
             if (files?.length) {
               await Promise.all(
                 files.map(async (image, index) => {
@@ -308,8 +305,8 @@ export const UserObjectPage = () => {
                   await dispatch(addAttachment(formData));
                 }),
               );
-              dispatch(getEvent({ id: data?.id }));
             }
+            dispatch(getEvent({ id: data?.id }));
           }}
           canBeFirst
         />
