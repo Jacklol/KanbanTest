@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -37,7 +38,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
   const logoObj = useSelector(logoObjectSelector);
-
+  const id = useSelector(authActiveIdSelector);
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -111,6 +112,10 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       };
     }
   }, [profile, onMessage, onError]);
+
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
 
   return (
     <header className="header">
@@ -248,32 +253,32 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                 </div>
               ) : (
                 <>
-                  {logoObj && auth && (
-                    <img
-                      alt="avatar"
-                      style={{
-                        width: px(40),
-                        height: px(40),
-                        borderRadius: px(40),
-                        border: '1px solid gray',
-                      }}
-                      src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
-                    />
-                  )}
-                  {!logoObj && auth && (
-                    <div
-                      style={{ height: px(40), width: px(40) }}
-                      className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                    >
-                      <p
-                        className="font-light text-black"
-                        style={{ fontSize: px(32), lineHeight: px(43) }}
+                  {auth ? (
+                    logoObj ? (
+                      <img
+                        alt="avatar"
+                        style={{
+                          width: px(40),
+                          height: px(40),
+                          borderRadius: px(40),
+                          border: '1px solid gray',
+                        }}
+                        src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
+                      />
+                    ) : (
+                      <div
+                        style={{ height: px(40), width: px(40) }}
+                        className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                       >
-                        {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
-                      </p>
-                    </div>
-                  )}
-                  {!auth && (
+                        <p
+                          className="font-light text-black"
+                          style={{ fontSize: px(32), lineHeight: px(43) }}
+                        >
+                          {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                        </p>
+                      </div>
+                    )
+                  ) : (
                     <Icon
                       type={TypesIcon.HEADERPROFILE}
                       width={px(40)}
