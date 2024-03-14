@@ -4,27 +4,20 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { addAttachment, updateAttachment } from '../../actions/attachment';
 import { getEvent } from '../../actions/event';
-import { deleteAttachment } from '../../api/attachment';
+import { addAttachment, deleteAttachment } from '../../api/attachment';
 import { getEvent as getEventApi } from '../../api/event';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
-import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { mapObjectToFields } from '../../new-architecture/profile/edit/components/object-form/helpers/object.helpers';
+import { useProfile } from '../../new-architecture/profile/hooks';
 import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { eventSelector } from '../../selectors/event';
-import {
-  eventObjectSelector,
-  galleryObjectSelector,
-  logoObjectSelector,
-} from '../../selectors/get-event';
+import { authActiveType } from '../../selectors/auth';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -37,59 +30,30 @@ const removeAttachments = async (eventId, type) => {
     await Promise.all(filtered?.map(({ id }) => deleteAttachment({ id })));
   }
 };
-const initialObject = {
-  image: {
-    src: undefined,
-    first: false,
-  },
-  key: 0,
-  label: 'Галерея',
-  crop: {
-    width: 320,
-    height: 290,
-  },
-};
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
-  const data = useSelector(eventObjectSelector);
-  const logo = useSelector(logoObjectSelector);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
-  const event = useSelector(eventSelector);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const gallery = useMemo(() => {
-    const sortedItems = data?.EventAttachment?.filter(
-      att => att?.type === 'GALLERY' && att?.src !== '',
-    )
-      .map(att => ({
-        src: `${process?.env?.REACT_APP_STATIC_URL}${att?.imageUrl}`,
-        priority: att?.priority,
-      }))
-      ?.sort?.((a, b) => a?.priority - b?.priority);
-    if (!sortedItems) {
-      return [initialObject];
-    }
-    return [...sortedItems, initialObject]?.map((image, key) => ({
-      image: {
-        src: image?.src,
-        first: key === 0,
-      },
-      key,
-      label: 'Галерея',
-      crop: {
-        width: 320,
-        height: 290,
-      },
-    }));
-  }, [data]);
+  const {
+    updateFunction: updateProfileFunction,
+    data: { object },
+  } = useProfile();
+
+  const fields = useMemo(() => mapObjectToFields(object), [JSON.stringify(object)]);
+
+  const logo = useMemo(
+    () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+    [JSON.stringify(fields?.attachments)],
+  );
+
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
@@ -104,8 +68,6 @@ export const UserObjectPage = () => {
       state: { prevPath: pathname },
     });
   };
-
-  const zeroId = addLeadingZeros(id);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -124,15 +86,11 @@ export const UserObjectPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-    dispatch(getEvent({ id }));
-  }, [id]);
-
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
       <Modal isOpen={show} onClose={handleClose}>
-        <StyledAvatar index={1} data={data} />
+        <StyledAvatar index={1} data={object} />
       </Modal>
       <main>
         <div
@@ -149,7 +107,7 @@ export const UserObjectPage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
+              src={logo}
             />
           ) : (
             <Icon
@@ -163,41 +121,38 @@ export const UserObjectPage = () => {
 
           <ImageLoaderModal
             show={showAvatarLoaderModal}
+            label="Логотип"
+            crop={{
+              width: 130,
+              height: 130,
+              style: {
+                borderRadius: px(15),
+              },
+            }}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
-              const id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+              const id = object?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
 
               if (id) await deleteAttachment({ id });
 
               if (avatar?.src) {
                 const formData = new FormData();
                 formData.append('file', await urlToBlob(avatar?.src));
-                formData.append('eventId', data?.id);
+                formData.append('eventId', object?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(addAttachment(formData));
+                await addAttachment(formData);
               }
 
-              if (id || avatar?.src) {
-                await dispatch(getEvent({ id: data?.id }));
-              }
+              await updateProfileFunction();
+              await dispatch(getEvent({ id: object?.id }));
 
               handleClose();
             }}
             items={[
               {
-                label: 'Логотип',
                 key: 'avatar',
-                image: logo
-                  ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${logo}`,
-                    }
-                  : undefined,
-                crop: {
-                  width: 130,
-                  height: 130,
-                  style: {
-                    borderRadius: px(15),
-                  },
+                image: {
+                  src: logo,
                 },
               },
             ]}
@@ -213,14 +168,14 @@ export const UserObjectPage = () => {
               className="line-clamp-1 overflow-x-hidden"
               style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}
             >
-              {event?.name?.length <= 15
-                ? event?.name || ''
-                : event?.name?.slice(0, 15)?.length === 15
-                  ? `${event?.name?.slice(0, 14)}...`
-                  : event?.name?.slice(0, 15)}
+              {object?.name?.length <= 15
+                ? object?.name || ''
+                : object?.name?.slice(0, 15)?.length === 15
+                  ? `${object?.name?.slice(0, 14)}...`
+                  : object?.name?.slice(0, 15)}
             </h1>
           </div>
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
+          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${object?.id}`}</h1>
         </div>
 
         <div
@@ -279,34 +234,44 @@ export const UserObjectPage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={gallery}
+          label="Галерея"
+          crop={{
+            width: 320,
+            height: 290,
+          }}
+          items={[
+            ...fields?.gallery?.map?.(({ src, first }) => ({
+              image: {
+                src,
+                first,
+              },
+            })),
+            undefined,
+          ]}
           onChange={async filesObject => {
             const files = Object?.values?.(filesObject)
               ?.filter(i => i && i?.src !== undefined)
-              ?.map((item, key) => ({
-                // ...items?.[key],
+              ?.map(item => ({
                 ...item,
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-            console.log('filesObject', filesObject);
-            console.log('files', files);
 
-            await removeAttachments(data?.id, 'GALLERY');
-            dispatch(getEvent({ id: data?.id }));
+            await removeAttachments(object?.id, 'GALLERY');
+
             if (files?.length) {
               await Promise.all(
                 files.map(async (image, index) => {
                   const formData = new FormData();
 
                   formData.append('file', await urlToBlob(image?.src, index));
-                  formData.append('eventId', data?.id);
+                  formData.append('eventId', object?.id);
                   formData.append('type', 'GALLERY');
-                  await dispatch(addAttachment(formData));
+                  await addAttachment(formData);
                 }),
               );
             }
-            dispatch(getEvent({ id: data?.id }));
+            await updateProfileFunction();
           }}
           canBeFirst
         />
