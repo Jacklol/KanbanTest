@@ -53,6 +53,19 @@ export const UserObjectPage = () => {
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
+  const initialObject = {
+    image: {
+      src: undefined,
+      first: true,
+    },
+    key: 0,
+    label: 'Галерея',
+    crop: {
+      width: 320,
+      height: 290,
+    },
+  };
+
   const gallery = useMemo(() => {
     const sortedItems = data?.EventAttachment?.filter(
       att => att?.type === 'GALLERY' && att?.src !== '',
@@ -63,22 +76,9 @@ export const UserObjectPage = () => {
       }))
       ?.sort?.((a, b) => a?.priority - b?.priority);
     if (!sortedItems) {
-      return [
-        {
-          image: {
-            src: undefined,
-            first: true,
-          },
-          key: 0,
-          label: 'Галерея',
-          crop: {
-            width: 320,
-            height: 290,
-          },
-        },
-      ];
+      return [initialObject];
     }
-    return [...sortedItems, undefined]?.map((image, key) => ({
+    return [...sortedItems, initialObject]?.map((image, key) => ({
       image: {
         src: image?.src,
         first: !image?.priority,
