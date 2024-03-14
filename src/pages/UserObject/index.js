@@ -77,8 +77,8 @@ export const UserObjectPage = () => {
           },
         },
       ];
-    } else
-    {return [...sortedItems, undefined]?.map((image, key) => ({
+    }
+    return [...sortedItems, undefined]?.map((image, key) => ({
       image: {
         src: image?.src,
         first: !image?.priority,
@@ -90,7 +90,7 @@ export const UserObjectPage = () => {
         width: 320,
         height: 290,
       },
-    }))}
+    }));
   }, [data]);
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
