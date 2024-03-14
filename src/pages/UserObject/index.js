@@ -187,49 +187,87 @@ export const UserObjectPage = () => {
         >
           {userObjectData?.({ setShowGalleryLoader })
             ?.filter(item => (activeType === 'administeredObject' ? !item.personal : item))
-            ?.map(item => (
-              <div
-                className={`flex cursor-pointer flex-row items-center  ${
-                  item.id === userObjectData?.().length
-                    ? ''
-                    : 'border-b-solid border-b-[1px] border-b-black'
-                }`}
-                style={{
-                  paddingTop: `${px(19)}`,
-                  paddingBottom: item.bottom,
-                  height: px(70),
-                }}
-                key={item.id}
-                onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-                onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-              >
-                {item?.iconName && (
+            ?.map(item =>
+              item?.phoneNumber ? (
+                <a className="text-[black]" key={item.id} href={item?.link}>
                   <div
+                    className={`'border-b-solid border-b-black' flex cursor-pointer  
+                     flex-row items-center border-b-[1px]
+                `}
                     style={{
-                      width: `${px(48)}`,
+                      paddingTop: `${px(19)}`,
+                      paddingBottom: item.bottom,
+                      height: px(70),
                     }}
                   >
-                    <Icon
-                      width={px(item.width)}
-                      height={px(item.height)}
-                      viewBox={item.viewBox}
-                      type={item.iconName}
-                    />
+                    {item?.iconName && (
+                      <div
+                        style={{
+                          width: `${px(48)}`,
+                        }}
+                      >
+                        <Icon
+                          width={px(item.width)}
+                          height={px(item.height)}
+                          viewBox={item.viewBox}
+                          type={item.iconName}
+                        />
+                      </div>
+                    )}
+                    <h1
+                      className="font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
                   </div>
-                )}
-                <h1
-                  className="font-normal "
+                </a>
+              ) : (
+                <div
+                  className={`flex cursor-pointer flex-row items-center  ${
+                    item.id === userObjectData?.().length
+                      ? ''
+                      : 'border-b-solid border-b-[1px] border-b-black'
+                  }`}
                   style={{
-                    fontSize: `${px(20)}`,
-                    lineHeight: `${px(26)}`,
+                    paddingTop: `${px(19)}`,
+                    paddingBottom: item.bottom,
+                    height: px(70),
                   }}
+                  key={item.id}
+                  onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                  onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
                 >
-                  {item.name}
-                </h1>
-              </div>
-            ))}
+                  {item?.iconName && (
+                    <div
+                      style={{
+                        width: `${px(48)}`,
+                      }}
+                    >
+                      <Icon
+                        width={px(item.width)}
+                        height={px(item.height)}
+                        viewBox={item.viewBox}
+                        type={item.iconName}
+                      />
+                    </div>
+                  )}
+                  <h1
+                    className="font-normal "
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                    }}
+                  >
+                    {item.name}
+                  </h1>
+                </div>
+              ),
+            )}
         </div>
-
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}

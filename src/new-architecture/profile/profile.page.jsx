@@ -146,8 +146,9 @@ const OPTIONS = [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'profile',
+    link: 'tel:+74951479784',
     bottom: px(22.8),
+    phoneNumber: true,
   },
   {
     id: 14,
@@ -374,45 +375,85 @@ export const ProfilePage = () => {
         >
           {OPTIONS?.filter(item =>
             activeType === 'administeredProfile' ? !item.personal : item,
-          )?.map(item => (
-            <div
-              aria-hidden
-              className={`flex cursor-pointer flex-row items-center  ${
-                item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
-              }`}
-              style={{
-                paddingTop: `${px(19)}`,
-                paddingBottom: item.bottom,
-                height: px(70),
-              }}
-              key={item.id}
-              onClick={() => navigeRoute(item?.link)}
-            >
-              {item?.iconName && (
+          )?.map(item =>
+            item?.phoneNumber ? (
+              <a key={item.id} className=" text-[black]" href={item?.link}>
                 <div
+                  aria-hidden
+                  className={`border-b-solid flex cursor-pointer flex-row  
+                    items-center border-b-[1px] border-b-black
+                  `}
                   style={{
-                    width: `${px(48)}`,
+                    paddingTop: `${px(19)}`,
+                    paddingBottom: item.bottom,
+                    height: px(70),
                   }}
                 >
-                  <Icon
-                    width={px(item.width)}
-                    height={px(item.height)}
-                    viewBox={item.viewBox}
-                    type={item.iconName}
-                  />
+                  {item?.iconName && (
+                    <div
+                      style={{
+                        width: `${px(48)}`,
+                      }}
+                    >
+                      <Icon
+                        width={px(item.width)}
+                        height={px(item.height)}
+                        viewBox={item.viewBox}
+                        type={item.iconName}
+                      />
+                    </div>
+                  )}
+                  <h1
+                    className="font-normal "
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                    }}
+                  >
+                    {item.name}
+                  </h1>
                 </div>
-              )}
-              <h1
-                className="font-normal "
+              </a>
+            ) : (
+              <div
+                aria-hidden
+                className={`flex cursor-pointer flex-row items-center  ${
+                  item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
+                }`}
                 style={{
-                  fontSize: `${px(20)}`,
-                  lineHeight: `${px(26)}`,
+                  paddingTop: `${px(19)}`,
+                  paddingBottom: item.bottom,
+                  height: px(70),
                 }}
+                key={item.id}
+                onClick={() => navigeRoute(item?.link)}
               >
-                {item.name}
-              </h1>
-            </div>
-          ))}
+                {item?.iconName && (
+                  <div
+                    style={{
+                      width: `${px(48)}`,
+                    }}
+                  >
+                    <Icon
+                      width={px(item.width)}
+                      height={px(item.height)}
+                      viewBox={item.viewBox}
+                      type={item.iconName}
+                    />
+                  </div>
+                )}
+                <h1
+                  className="font-normal "
+                  style={{
+                    fontSize: `${px(20)}`,
+                    lineHeight: `${px(26)}`,
+                  }}
+                >
+                  {item.name}
+                </h1>
+              </div>
+            ),
+          )}
         </div>
         <Banner />
         {activeType !== 'administeredProfile' && (
