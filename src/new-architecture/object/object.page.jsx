@@ -332,7 +332,12 @@ export const ObjectPage = () => {
                 {
                   title: 'Предложения',
                   body: (
-                    <div className="container">
+                    <div
+                      className="container"
+                      style={{
+                        minHeight: activeTab === 'Предложения' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <p
                         style={{
                           marginBottom: px(9),
@@ -459,7 +464,13 @@ export const ObjectPage = () => {
                   object?.EventAttachment.some(image => image.type === 'GALLERY') && {
                     title: 'Галерея',
                     body: (
-                      <div className="cursor-pointer" style={{ marginBottom: px(20) }}>
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         <p
                           className="container"
                           style={{
@@ -487,7 +498,13 @@ export const ObjectPage = () => {
                 object?.EventNews?.length > 0 && {
                   title: 'Новости',
                   body: (
-                    <div style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       {object?.EventNews?.length > 0 && (
                         <p
                           className="container"
@@ -512,10 +529,17 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
-                {
+                object?.EventContact?.termsAndRules && {
                   title: 'Условия и правила',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight:
+                          activeTab === 'Условия и правила' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <p
                         className="font-normal"
                         style={{
@@ -548,7 +572,14 @@ export const ObjectPage = () => {
                   object?.EventAttachment.some(image => image.type === 'SCHEMA') && {
                     title: 'Карты, Схемы',
                     body: (
-                      <div className="container" style={{ marginBottom: px(40) }}>
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(40),
+                          minHeight:
+                            activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         {object?.EventAttachment &&
                           object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -566,7 +597,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Клубные карты',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <img
                         src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
                         alt="club-cards-object"
@@ -594,7 +631,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Статистика',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <div
                         className="rounded-[50%] bg-[#A1C935]"
                         style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
@@ -617,7 +660,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Зал славы',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <img src={glory} alt="glory" style={{ width: '100%' }} />
                     </div>
                   ),
