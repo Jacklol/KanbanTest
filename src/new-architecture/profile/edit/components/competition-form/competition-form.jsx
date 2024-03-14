@@ -14,6 +14,8 @@ import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
 import { updateCompetition } from './services/competition.service';
 
+const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
+
 export const CompetitionForm = ({ competition }) => {
   const [fields, setFields] = useState();
   const [id, setId] = useState();
@@ -207,7 +209,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+                  src: getSrc(fields, 'logo'),
                   crop: {
                     width: 130,
                     height: 130,
@@ -219,7 +221,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: fields?.attachments?.find?.(att => att?.key === 'postcard')?.src,
+                  src: getSrc(fields, 'postcard'),
                   crop: {
                     width: 141,
                     height: 110,
@@ -228,7 +230,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: fields?.attachments?.find?.(att => att?.key === 'banner')?.src,
+                  src: getSrc(fields, 'banner'),
                   crop: {
                     width: 320,
                     height: 183,
