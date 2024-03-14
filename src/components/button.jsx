@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { px } from '../constants/Px/index';
 
 export const Button = ({
@@ -18,12 +19,11 @@ export const Button = ({
   marginBottom,
   borderRadius,
   ...props
-}) => {
-
-  return (
-    <button
-      {...props}
-      className={`button ${className || ''}  
+}) => (
+  <button
+    type="button"
+    {...props}
+    className={`button ${className || ''}  
       
       ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
       
@@ -33,25 +33,24 @@ export const Button = ({
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
       
        `}
-      style={{
-        fontSize: px(fontSize || 20),
-        lineHeight: px(lineHeight || 26),
-        height: px(height || 50),
-        marginTop: px(marginTop),
-        marginBottom: px(marginBottom),
-        borderRadius: borderRadius !== undefined ? px(borderRadius) : px(25),
-        color: color ? `${color}` : '#fff',
-        background:bgColor!==undefined? `${bgColor}`: '#0a84fe',
-        opacity:disabled?bgOpacityDisabled? bgOpacityDisabled: 0.5:null,
-        cursor: disabled && 'default',
-        ...style
-      }}
-      onClick={onClick}
-      disabled={disabled}
-    >
-      {children}
-    </button>
-  );
-};
+    style={{
+      fontSize: px(fontSize || 20),
+      lineHeight: px(lineHeight || 26),
+      height: px(height || 50),
+      marginTop: px(marginTop),
+      marginBottom: px(marginBottom),
+      borderRadius: borderRadius ? px(25) : px(borderRadius),
+      color: color ? `${color}` : '#fff',
+      background: bgColor ? `${bgColor}` : '#0a84fe',
+      opacity: disabled ? bgOpacityDisabled || 0.5 : null,
+      cursor: disabled && 'default',
+      ...style,
+    }}
+    onClick={onClick}
+    disabled={disabled}
+  >
+    {children}
+  </button>
+);
 
 export default Button;

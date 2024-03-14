@@ -54,8 +54,6 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
-  console.log(events);
-
   const PROFILE = events
     ? [
         { id: 100_000_000, name: profile?.name, iconName: '' },
@@ -111,7 +109,8 @@ export const SelectProfile = () => {
   };
 
   useEffect(() => {
-    if (profile?.id) { // TODO
+    if (profile?.id) {
+      // TODO
       dispatch(getProfileById({ id: activeId }));
     } else {
       dispatch(getProfile());

@@ -20,10 +20,6 @@ export const ChangePhonePage = () => {
   const profile = useSelector(profileSelector);
 
   useEffect(() => {
-    console.log('profile:', profile);
-  }, [profile]);
-
-  useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
@@ -69,8 +65,6 @@ export const ChangePhonePage = () => {
   };
 
   const handleSendEntrance = async event => {
-    console.log('profile:', profile);
-    console.log('profile:', profile);
     event.preventDefault();
     if (!profile || !profile.id) {
       alert('ID не найден. Перезайдите в кабинет.');

@@ -108,9 +108,6 @@ export const ObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
-  useEffect(() => {
-    console.log('EVENT:', event);
-  }, [event]);
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const sectors = [

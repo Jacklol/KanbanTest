@@ -56,8 +56,6 @@ export const TransferPage = () => {
     year: `${currentYear}` || '2023',
   });
 
-  console.log([...profileEvent, ...competitions]);
-
   function select(e) {
     [...profileEvent, ...competitions]?.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.name);

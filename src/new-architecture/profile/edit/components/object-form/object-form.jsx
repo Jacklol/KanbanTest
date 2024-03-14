@@ -72,9 +72,6 @@ export const ObjectForm = ({ object }) => {
     setShow(true);
   };
 
-  console.log('Object', object);
-  console.log('fields', fields);
-
   const setMainPhoneStartTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
 

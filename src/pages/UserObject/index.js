@@ -64,19 +64,6 @@ export const UserObjectPage = () => {
     [data],
   );
 
-  console.log(
-    'gallery2',
-    [gallery?.filter?.(image => image?.src !== '') || [], undefined]?.map((image, key) => ({
-      image: { src: image?.src },
-      key,
-      label: 'Галерея',
-      crop: {
-        width: 320,
-        height: 290,
-      },
-    })),
-  );
-
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -285,7 +272,6 @@ export const UserObjectPage = () => {
                 )
           }
           onChange={async filesObject => {
-            console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
               ?.filter(i => i && i?.src !== undefined)
               ?.map((item, key) => ({
@@ -294,16 +280,11 @@ export const UserObjectPage = () => {
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-            console.log('filesObject', filesObject);
-            console.log('files', files);
-
             await removeAttachments(data?.id, 'GALLERY');
-
             if (files?.length) {
               await Promise.all(
                 files.map(async (image, index) => {
                   const formData = new FormData();
-
                   formData.append('file', await urlToBlob(image?.src, index));
                   formData.append('eventId', data?.id);
                   formData.append('type', 'GALLERY');

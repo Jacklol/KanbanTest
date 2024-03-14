@@ -66,9 +66,6 @@ export const ObjectPage = () => {
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
-  useEffect(() => {
-    console.log('activeTab', activeTab);
-  });
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };

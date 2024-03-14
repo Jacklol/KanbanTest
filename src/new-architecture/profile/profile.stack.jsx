@@ -73,8 +73,6 @@ const Stack = () => {
     }
   }, [onStack]);
 
-  console.log('USER PROFILE STACK STATE:', profileData);
-
   return (
     <Routes>
       {ROUTES?.map(({ private_, element: Element, ...route }) => (
