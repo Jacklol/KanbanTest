@@ -70,12 +70,14 @@ export const SelectProfile = () => {
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
         ?.concat(
-          profile?.administered?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
+          profile?.administered
+            ?.filter(item => item.status === 'ACTIVE')
+            ?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
         )
         ?.concat(
-          profile?.EventAdmin?.filter(item => !events.map(ev => ev.id).includes(item.eventId))?.map(
-            admin => ({ ...admin.event, type: 'administeredObject' }),
-          ),
+          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === 'ACTIVE')
+            ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
+            ?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
         )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
