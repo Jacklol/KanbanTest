@@ -6,15 +6,9 @@ import { useDispatch } from 'react-redux';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  Button,
-  CircleButton,
-  Dropdown,
-  Icon,
-  Picker,
-  ScrollButtonsContainer,
-} from '../../../../shared';
+import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -24,7 +18,7 @@ export const Price = () => {
   const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
-  const [type, setType] = useState('FISHING');
+  const [type, setType] = useState();
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -358,7 +352,7 @@ export const Price = () => {
       </div>
 
       {locations &&
-        selectedLocation.sectionGroups
+        selectedLocation?.sectionGroups
           ?.slice()
           .sort((a, b) => a.id - b.id)
           .map(item => (

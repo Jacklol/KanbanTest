@@ -3,15 +3,7 @@ import React from 'react';
 import { formatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 
-export const PeriodBlock = ({
-  show,
-  gap = 14,
-  paddingBottom = 20,
-  pickerDate,
-  date,
-  activeDate,
-}) => {
-  console.log(activeDate);
+export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, date }) => {
   const data = [
     {
       id: 121,
@@ -34,12 +26,12 @@ export const PeriodBlock = ({
         {
           id: 1,
           subTitle: 'Дата',
-
           time: formatDate({
             day: pickerDate?.day,
             month: pickerDate?.month,
             year: pickerDate?.year,
           }),
+          onClick: show,
         },
       ],
     },
@@ -90,7 +82,6 @@ export const PeriodBlock = ({
                     {element?.subTitle}
                   </p>
                 )}
-
                 {element?.time && (
                   <>
                     <div
@@ -101,7 +92,7 @@ export const PeriodBlock = ({
                       className={`font-normal ${
                         element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
                       } `}
-                      onClick={show}
+                      onClick={element?.onClick}
                       onKeyDown={show}
                     >
                       {element?.time}

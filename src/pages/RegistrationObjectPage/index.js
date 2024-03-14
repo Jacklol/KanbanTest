@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { addEvent } from '../../actions/event';
 import { getProfile } from '../../actions/profile';
@@ -7,6 +8,7 @@ import { Button, Input, Main } from '../../components';
 import { PhoneInput } from '../../components/phoneInput';
 import { regexPhone } from '../../constants/Component';
 import { profileSelector } from '../../selectors/profile';
+import { createCompetitionCabinet } from '../../actions/competition/thunks/create-competition-cabinet';
 
 export const RegistrationObjectPage = () => {
   const dispatch = useDispatch();
@@ -14,11 +16,18 @@ export const RegistrationObjectPage = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
+  const { state } = useLocation();
+
+  console.log(state);
 
   const onSubmit = async event_ => {
     event_.preventDefault();
     try {
-      await dispatch(addEvent({ name }));
+      state.type === 'object'
+        ? await dispatch(addEvent({ name }))
+        : state.type === 'competition'
+          ? await dispatch(createCompetitionCabinet({ name, description: '' }))
+          : () => {};
     } catch {
       console.log('RegistrationObjectPage');
     } finally {

@@ -4,29 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { deleteDeparture } from '../../../../../actions/departure';
-import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
-import { addDocument, deleteDocument } from '../../../../../actions/document';
 import { getProfileById } from '../../../../../actions/profile';
-import { getEvent } from '../../../../../api/event';
-import { deleteImage } from '../../../../../api/image';
 import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
-import { getProfile } from '../../../../../api/profile';
 import ad2Image from '../../../../../assets/images/ad-2.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  BackButton,
-  DynamicImageSlider,
-  Icon,
-  ImageLoaderModal,
-  InputWithMask,
-} from '../../../../shared';
+import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
@@ -392,38 +379,7 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                // TODO: get rid of this
-                console.log('files', files);
-                setFields({ ...fields, documents: files });
-
-                /* const { data: profile } = await getProfile(); */
-
-                if (profile?.documents?.id) {
-                  await dispatch(
-                    deleteDocument({
-                      id: profile?.documents?.id,
-                      body: {
-                        imageIds: profile?.documents?.images?.map?.(i => i.id),
-                      },
-                    }),
-                  );
-                }
-
-                if (files?.length) {
-                  const formData = new FormData();
-
-                  await Promise.all(
-                    files?.map?.(async (file, index) =>
-                      formData.append('files', await urlToBlob(file?.src, index)),
-                    ),
-                  );
-
-                  await dispatch(addDocument({ data: formData, id: profile?.id }));
-                }
-
-                updateProfileFunction();
-              }}
+              onChange={files => setFields({ ...fields, documents: files })}
             />
           </div>
 
@@ -437,7 +393,7 @@ export const ProfileForm = ({ profile }) => {
               Регистрационная карта
             </p>
             <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-              Гарантия для сложных бронирований
+              Гарантии для сложных бронирований
             </p>
           </div>
 
@@ -485,31 +441,7 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                setFields({ ...fields, departures: files });
-                /* const { data: profile } = await getProfile(); */
-                if (profile?.departure?.id) {
-                  if (profile?.departure?.images?.length) {
-                    await Promise.all?.(
-                      profile?.departure?.images?.map(image => deleteImage({ id: image?.id })),
-                    );
-                  }
-                }
-
-                if (files?.length) {
-                  const formData = new FormData();
-
-                  await Promise.all(
-                    files?.map?.(async (file, index) =>
-                      formData.append('files', await urlToBlob(file?.src, index)),
-                    ),
-                  );
-
-                  await dispatch(addDeparture({ data: formData, id: profile?.id }));
-                }
-
-                updateProfileFunction();
-              }}
+              onChange={files => setFields({ ...fields, departures: files })}
             />
           </div>
           <SettingProfileTitles
@@ -570,7 +502,7 @@ export const ProfileForm = ({ profile }) => {
           />
 
           <StyledInput
-            title="Спотивная команда"
+            title="Спортивная команда"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.team}
             onChange={e =>
@@ -584,7 +516,7 @@ export const ProfileForm = ({ profile }) => {
             placeholderOpacity={50}
           />
           <StyledInput
-            title="Спотивный клуб"
+            title="Спортивный клуб"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.club}
             onChange={e =>

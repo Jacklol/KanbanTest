@@ -15,6 +15,8 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
+import { competitionLogoSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
@@ -32,18 +34,23 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(logoObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
+
+  const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
       ? '/'
-      : `/object/${activeId}`;
+      : activeType === 'object'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -234,19 +241,28 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                // <Icon
+                //   type={TypesIcon.HEADERPROFILE}
+                //   width={px(40)}
+                //   height={px(40)}
+                //   viewBox="0 0 40 40"
+                // />
+                <div
+                  style={{ height: px(40), width: px(40) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                >
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(32), lineHeight: px(43) }}
+                  >
+                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                  </p>
+                </div>
               )}
             </Link>
           </li>

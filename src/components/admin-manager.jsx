@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
 import { getEventAdmins } from '../actions/event-admin/thunks';
@@ -11,8 +12,9 @@ import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 import { useProfile } from '../new-architecture/profile/hooks';
 import { CircleButton } from '../new-architecture/shared';
-import { authActiveType } from '../selectors/auth';
-import { profileByIdSelector } from '../selectors/profile';
+import { authActiveIdSelector, authActiveType } from '../selectors/auth';
+import { nameObjectSelector } from '../selectors/get-event';
+import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Switch } from './switch';
 
@@ -24,6 +26,8 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [avatar, setAvatar] = useState();
   const activeType = useSelector(authActiveType);
 
+  console.log(admin);
+
   const handleControl = () => {
     if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
@@ -31,21 +35,37 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const handleLock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'BLOCKED', name: admin.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }),
+        ? blockEventAdmin({
+            eventAdminId: admin?.id,
+            data: { status: 'BLOCKED', name: admin?.name },
+          })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'BLOCKED', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
     );
+
     setControl(false);
     setToggle(false);
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   const handleUnlock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'ACTIVE', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   useEffect(() => {
@@ -63,15 +83,15 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           gap: px(10),
         }}
       >
-        <img
-          className="rounded-[50%]"
-          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
-          alt="user"
-          style={{
-            height: px(60),
-            width: px(60),
-          }}
-        />
+        <div
+          style={{ height: px(60), width: px(60) }}
+          className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+        >
+          <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+            {admin?.admin?.name?.charAt(0)?.toUpperCase()}
+          </p>
+        </div>
+
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -81,7 +101,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(185),
             }}
           >
-            {admin.admin.name}
+            {admin?.admin?.name}
           </p>
           <p
             className="font-normal"
@@ -90,7 +110,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {addLeadingZeros(admin.adminId)}
+            ID: {addLeadingZeros(admin?.adminId)}
           </p>
           <p
             className="font-normal"
@@ -99,7 +119,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            {admin.name}
+            {admin?.name}
           </p>
         </div>
       </div>

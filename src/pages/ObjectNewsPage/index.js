@@ -6,24 +6,40 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
+import {
+  createCompetitionNews,
+  deleteCompetitionNews,
+  getCompetitionCabinet,
+  updateCompetitionNews,
+} from '../../actions/competition';
 import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
-import { PeriodDatepicker } from '../../components';
+import { Button, PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
 import { /* getMonth, */ toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { BackButton, Button, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { competitionNewsSelector, competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
 export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
-  const data = useSelector(eventObjectSelector);
-  const news = useSelector(newsObjectSelector);
+  const activeType = useSelector(authActiveType);
+  const data = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSelector
+      : eventObjectSelector,
+  );
+  const news = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionNewsSelector
+      : newsObjectSelector,
+  );
   const navigate = useNavigate();
 
   const id = useSelector(authActiveIdSelector);
@@ -44,7 +60,7 @@ export const ObjectNewsPage = () => {
       key,
     })),
   );
-  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
+
   useEffect(() => {
     setImgArray(news);
     setImages(
@@ -213,8 +229,16 @@ export const ObjectNewsPage = () => {
   };
 
   const del = async () => {
-    await dispatch(deleteNews({ id: news[index]?.id }));
-    await dispatch(getEvent({ id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? deleteCompetitionNews({ id: news[index]?.id })
+        : deleteNews({ id: news[index]?.id }),
+    );
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   };
 
   const handleDelete = () => {
@@ -297,7 +321,11 @@ export const ObjectNewsPage = () => {
   ];
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   }, [id]);
 
   useEffect(() => {
@@ -480,134 +508,162 @@ export const ObjectNewsPage = () => {
   }, [index, imgArray]);
 
   const handleSave = async () => {
-    try {
-      setDisabledButtonSubmit(true);
-      /* const formData = new FormData();
+    /* const formData = new FormData();
     formData.append('title', inputsData.title);
     formData.append('subtitle', inputsData.subtitle);
     formData.append('body', inputsData.body);
     formData.append('startsAt', toISO8601(startDate, time));
     formData.append('endsAt', toISO8601(endDate, endTime));
     formData.append('eventId', id); */
-      if (news && news[index]?.id && images[index].src) {
-        /* console.log('update');
+    if (news && news[index]?.id && images[index].src) {
+      /* console.log('update');
       await dispatch(updateNews({ id: news[index]?.id, data: formData })); */
-        for (const [i, image] of images.entries()) {
-          const formData = new FormData();
-          formData.append(
-            'title',
-            i === index
-              ? inputsData?.title
-              : news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.title || inputsData?.title,
-          );
-          formData.append(
-            'subtitle',
-            i === index
-              ? inputsData?.subtitle
-              : news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.subtitle || inputsData?.subtitle,
-          );
-          formData.append(
-            'body',
-            i === index
-              ? inputsData?.body
-              : news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.body || inputsData?.body,
-          );
-          formData.append('priority', i);
-          formData.append('eventId', id);
-          formData.append(
-            'startsAt',
-            i === index
-              ? toISO8601(startDate, time)
-              : news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.startsAt,
-          ); // ?
-          formData.append(
-            'endsAt',
-            i === index
-              ? toISO8601(endDate, endTime)
-              : news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.startsAt,
-          ); // ?
-          if (
-            news?.find(
-              item =>
-                item?.images[item?.images.length - 1]?.url === image?.src ||
-                `${process.env.REACT_APP_STATIC_URL}${
-                  item?.images[item?.images.length - 1]?.url
-                }` === image?.src,
-            )?.id
-          )
-            await dispatch(
-              updateNews({
-                data: formData,
-                id: news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === image?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === image?.src,
-                )?.id,
-              }),
-            );
-          else {
-            formData.append('files', await urlToBlob(image.src));
-            const { payload } = await dispatch(addNews(formData));
-          }
-        }
-        setDisabledButtonSubmit(false);
-      } else {
+      for (const [i, image] of images.entries()) {
         const formData = new FormData();
-        formData.append('files', await urlToBlob(images[index].src));
-        formData.append('title', inputsData.title);
-        formData.append('subtitle', inputsData.subtitle);
-        formData.append('body', inputsData.body);
-        formData.append('startsAt', toISO8601(startDate, time));
-        formData.append('endsAt', toISO8601(endDate, endTime));
+        formData.append(
+          'title',
+          i === index
+            ? inputsData?.title
+            : news?.find(
+                item =>
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
+                  `${process.env.REACT_APP_STATIC_URL}${
+                    item?.images[item?.images.length - 1]?.url
+                  }` === image?.src,
+              )?.title || inputsData?.title,
+        );
+        formData.append(
+          'subtitle',
+          i === index
+            ? inputsData?.subtitle
+            : news?.find(
+                item =>
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
+                  `${process.env.REACT_APP_STATIC_URL}${
+                    item?.images[item?.images.length - 1]?.url
+                  }` === image?.src,
+              )?.subtitle || inputsData?.subtitle,
+        );
+        formData.append(
+          'body',
+          i === index
+            ? inputsData?.body
+            : news?.find(
+                item =>
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
+                  `${process.env.REACT_APP_STATIC_URL}${
+                    item?.images[item?.images.length - 1]?.url
+                  }` === image?.src,
+              )?.body || inputsData?.body,
+        );
+        formData.append('priority', i);
         formData.append('eventId', id);
-        formData.append('priority', index);
-        await dispatch(addNews(formData));
-        setDisabledButtonSubmit(false);
+        formData.append('competitionId', id);
+        formData.append(
+          'startsAt',
+          i === index
+            ? toISO8601(startDate, time)
+            : news?.find(
+                item =>
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
+                  `${process.env.REACT_APP_STATIC_URL}${
+                    item?.images[item?.images.length - 1]?.url
+                  }` === image?.src,
+              )?.startsAt,
+        ); // ?
+        formData.append(
+          'endsAt',
+          i === index
+            ? toISO8601(endDate, endTime)
+            : news?.find(
+                item =>
+                  item?.images[item?.images.length - 1]?.url === image?.src ||
+                  `${process.env.REACT_APP_STATIC_URL}${
+                    item?.images[item?.images.length - 1]?.url
+                  }` === image?.src,
+              )?.startsAt,
+        ); // ?
+        if (
+          news?.find(
+            item =>
+              item?.images[item?.images.length - 1]?.url === image?.src ||
+              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
+                image?.src,
+          )?.id
+        )
+          await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? updateCompetitionNews({
+                  data: formData,
+                  id: news?.find(
+                    item =>
+                      item?.images[item?.images.length - 1]?.url === image?.src ||
+                      `${process.env.REACT_APP_STATIC_URL}${
+                        item?.images[item?.images.length - 1]?.url
+                      }` === image?.src,
+                  )?.id,
+                })
+              : updateNews({
+                  data: formData,
+                  id: news?.find(
+                    item =>
+                      item?.images[item?.images.length - 1]?.url === image?.src ||
+                      `${process.env.REACT_APP_STATIC_URL}${
+                        item?.images[item?.images.length - 1]?.url
+                      }` === image?.src,
+                  )?.id,
+                }),
+          );
+        else {
+          formData.append('files', await urlToBlob(image.src));
+          const { payload } = await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? createCompetitionNews(formData)
+              : addNews(formData),
+          );
+        }
       }
-      dispatch(getEvent({ id }));
-      setDisabledButtonSubmit(false);
-    } catch (error) {
-      console.error('Error in handleSave:', error);
-      setDisabledButtonSubmit(false);
+    } else {
+      const formData = new FormData();
+      formData.append('files', await urlToBlob(images[index].src));
+      formData.append('title', inputsData.title);
+      formData.append('subtitle', inputsData.subtitle);
+      formData.append('body', inputsData.body);
+      formData.append('startsAt', toISO8601(startDate, time));
+      formData.append('endsAt', toISO8601(endDate, endTime));
+      formData.append('competitionId', id);
+      formData.append('eventId', id);
+      formData.append('priority', index);
+      await dispatch(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? createCompetitionNews(formData)
+          : addNews(formData),
+      );
     }
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
+    navigate(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? '/user-competition'
+        : '/user-object',
+    );
   };
 
   return (
     <div className="global-container ">
       <main>
-        <BackButton onClick={() => navigate('/user-object')} />
+        <BackButton
+          onClick={() =>
+            navigate(
+              activeType === 'competition' || activeType === 'administeredCompetition'
+                ? '/user-competition'
+                : '/user-object',
+            )
+          }
+        />
         <div
           style={{
             marginTop: px(29),
@@ -648,6 +704,7 @@ export const ObjectNewsPage = () => {
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            crop={{ width: 270, height: 290 }}
           />
 
           <div
@@ -752,13 +809,12 @@ export const ObjectNewsPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            onClick={() => handleSave()}
+            onClick={handleSave}
             disabled={
               inputsData.body === '' ||
               inputsData.title === '' ||
               inputsData.subtitle === '' ||
-              !images[index]?.src ||
-              disabledButtonSubmit
+              !images[index]?.src
             }
           >
             Применить

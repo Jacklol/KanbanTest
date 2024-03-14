@@ -22,6 +22,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const [selectedAll, setSelectedAll] = useState(false);
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
   const [alert, setAlert] = useState(false);
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const {
     data: { locations, selectedLocationId },
     updateFunction: updateProfile,
@@ -59,6 +60,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
+          disabled={disabledButtonSubmit}
           data={
             price
               ? hideIfInAGroup
@@ -75,10 +77,14 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
+            setDisabledButtonSubmit(true);
             if (price) {
               await dispatch(
                 createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
               );
+              await updateProfile();
+              setDisabledButtonSubmit(false);
+              onClose();
             } else {
               if (
                 selectedItems.length > 1 &&
@@ -89,11 +95,14 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 )
               ) {
                 setAlert(true);
+                setDisabledButtonSubmit(false);
+                onClose();
               } else {
                 await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
                 );
                 await updateProfile();
+                setDisabledButtonSubmit(false);
                 onClose();
               }
             }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
@@ -19,6 +20,8 @@ export const Card = ({
   outlined,
   link,
   id,
+  competitionImage,
+  competitions,
   blocked,
   setShowPopup,
   ...props
@@ -37,14 +40,15 @@ export const Card = ({
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
         >
-          {image ? (
+          {image || competitionImage ? (
             <img
-              src={`${image}`}
+              src={`${competitions ? competitionImage : image}`}
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt="card-pic"
             />
           ) : (
-            <img src={bannerPlaceholder} alt="banner-placeholder" />
+            // <img src={bannerPlaceholder} alt="banner-placeholder" />
+            <div />
           )}
         </Link>
       ) : (
@@ -82,14 +86,15 @@ export const Card = ({
                 type={TypesIcon.BIGLOCK}
               />
             )}
-            {image ? (
+            {image || competitionImage ? (
               <img
-                src={`${image}`}
+                src={`${competitions ? competitionImage : image}`}
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
             ) : (
-              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                          // <img src={bannerPlaceholder} alt="banner-placeholder" />
+            <div />
             )}
           </div>
           <div

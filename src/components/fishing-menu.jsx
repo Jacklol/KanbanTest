@@ -7,7 +7,7 @@ import { px } from '../constants/Px';
 import { CircleButton, ScrollButtonsContainer } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { DropdownList } from './dropdown-list';
-import Filter from './filter';
+import { Filter } from './filter';
 
 export const FishingMenu = ({
   id,

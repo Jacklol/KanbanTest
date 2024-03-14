@@ -9,8 +9,10 @@ import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
-import { BackButton, CardInformation, CircleButton } from '../../..';
+import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
+import { CardInformation } from '../../../card-information';
+import { CircleButton } from '../../../circle-button';
 
 export const ClubCardViewModal = ({
   data,
@@ -56,6 +58,7 @@ export const ClubCardViewModal = ({
 
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
+  console.log('clubCardData', data);
   const clubCardData = useMemo(
     () => ({
       logoUrl:

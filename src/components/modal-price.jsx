@@ -11,7 +11,7 @@ import { ObjectPriceDiscountAction } from './object-price-discount-action';
 import { ObjectTypes } from './object-types';
 import { Period } from './period';
 import { Sector } from './sector';
-import TariffCard from './tariff-card';
+import { TariffCard } from './tariff-card';
 import { TariffInfo } from './tariff-info';
 
 export const ModalPrice = ({

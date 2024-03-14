@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 import { Checkbox } from '../../../../../components/checkbox';
-import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils';
+import { Icon } from '../../../icon';
 import { Modal } from '../../modal';
 
 export const SortModal = ({ options, closeButton, title, onChange, show, onClose, ...props }) => {
@@ -25,7 +25,7 @@ export const SortModal = ({ options, closeButton, title, onChange, show, onClose
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>
       {closeButton && show && (
-        <div className="scrollable-container fixed top-[0] z-[21] h-full w-full max-w-[768px] bg-white">
+        <div className="scrollable-container fixed top-[0] z-[101] h-full w-full max-w-[768px] bg-white">
           <div
             className="absolute z-[22]"
             style={{ top: px(19), right: px(28) }}
