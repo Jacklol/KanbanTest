@@ -406,7 +406,7 @@ export const Access = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} noDraggable />
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)}/>
       )}
 
       {selectedSector && (
@@ -461,8 +461,8 @@ export const Access = () => {
         onClick={async () => {
           if (
             locations
-              ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.accessGroup.id === id)?.place.free
+              ?.find(item => item?.id === selectedLocationId)
+              ?.sections?.find(item => item?.accessGroup?.id === id)?.place?.free
           )
             setAlert(true);
           else {

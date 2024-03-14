@@ -79,7 +79,7 @@ export const TransferPage = () => {
   const changeHandler = async e => {
     setValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const handleSubmit = () => {
