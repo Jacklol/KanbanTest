@@ -59,7 +59,6 @@ export const VerifyFaceIdPage = () => {
       );
     } catch {
       console.log(error, 'error');
-      // setError(true);
     }
   };
 

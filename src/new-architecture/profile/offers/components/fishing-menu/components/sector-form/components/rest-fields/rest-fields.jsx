@@ -74,8 +74,6 @@ export const RestFields = ({ error }) => {
     });
   }, [JSON.stringify(watersideObject)]);
 
-  console.log('SECTOR FIELDS REST', sectorFields);
-
   const changeHandler = e => {
     e === undefined
       ? setSectorFields({ watersideObject: e })
@@ -143,8 +141,6 @@ export const RestFields = ({ error }) => {
             sectorShoreLetter: alphabet?.letters,
           }}
           onChange={v => {
-            console.log('PICKER ON CHANGE', v);
-
             setSectorFields({
               ...sectorFields,
               number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
@@ -409,9 +405,12 @@ export const RestFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between" style={{
-          paddingBottom:px(20)
-        }}>
+        <div
+          className="flex flex-row items-center justify-between"
+          style={{
+            paddingBottom: px(20),
+          }}
+        >
           <Button
             fontSize={20}
             lineHeight={26}

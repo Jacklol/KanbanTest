@@ -68,9 +68,6 @@ export const CompetitionForm = ({ competition }) => {
     setShow(true);
   };
 
-  console.log('Object', competition);
-  console.log('fields', fields);
-
   const setMainPhoneStartTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
 
@@ -243,7 +240,6 @@ export const CompetitionForm = ({ competition }) => {
                   ),
                 );
                 if (files?.length) {
-                  console.log('loading Images', files);
                   await Promise.all(
                     files.map(async image => {
                       if (image?.src) {

@@ -61,7 +61,6 @@ const Stack = () => {
     }
   }, [onStack]);
 
-  console.log('COMPETITION STACK STATE:', competitionData);
   return (
     <Routes>
       {ROUTES?.map(({ private_, element: Element, ...route }) => (

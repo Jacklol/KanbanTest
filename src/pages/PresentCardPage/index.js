@@ -85,13 +85,11 @@ export const PresentCardPage = () => {
           { hour: values?.endTime },
         ),
       };
-      console.log(jsonData?.openUntill);
       const profileId =
         state?.presentCardFrom === 'notifications'
           ? state?.profileId
           : Number.parseInt(values?.profileId.replaceAll(/\D/g, ''), 10);
       const { payload } = await dispatch(cardHolderAccept({ profileId, data: jsonData }));
-      console.log('test data', payload, payload?.statusCode);
       if (
         payload?.statusCode === 200 ||
         payload?.status === 200 ||
@@ -339,7 +337,7 @@ export const PresentCardPage = () => {
         marginTop={20}
         height={60}
         borderRadius={0}
-        onClick={() => onCLickButtonSubmit()}
+        onClick={onCLickButtonSubmit}
         disabled={disabledButtonSubmit}
       >
         Вручить карту

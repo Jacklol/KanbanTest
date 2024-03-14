@@ -12,7 +12,6 @@ export const ProfileProvider = ({ children }) => {
     () => ({
       data,
       setData: payload => {
-        console.log('initiated profile state change', payload);
         console.trace();
 
         return setData(prevState =>

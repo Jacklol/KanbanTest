@@ -16,7 +16,6 @@ export const SliderPage = () => {
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const { state } = useLocation();
-  console.log('state:', state?.isOpen);
   const closePopup = () => {
     if (state?.isOpen) {
       navigate(-1, { state: { ...state, isOpen: true } });

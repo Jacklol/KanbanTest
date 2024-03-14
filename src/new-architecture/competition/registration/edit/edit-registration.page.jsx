@@ -56,8 +56,6 @@ export const CompetitionRegistrationEditPage = () => {
         60_000,
     );
 
-  /* console.log(competitions[activeIndex]?.placeDescription); */
-
   return (
     <>
       <div className="global-container">

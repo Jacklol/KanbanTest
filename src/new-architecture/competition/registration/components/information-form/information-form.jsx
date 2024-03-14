@@ -91,17 +91,14 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   };
 
   useEffect(() => {
-    console.log('end');
     setFields({ periodEnd: end });
   }, [end]);
 
   useEffect(() => {
-    console.log('start', start);
     setFields({ periodStart: start });
   }, [start]);
 
   useEffect(() => {
-    console.log('startReg', startReg);
     setFields({ registrationStart: startReg });
   }, [startReg]);
 
@@ -129,9 +126,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       setEnabled(false);
     else setEnabled(true);
   }, [dataForRequest, calendar, common, registration, result, rank, rule, fall]);
-
-  console.log('start', start);
-  console.log('dataForRequest', dataForRequest);
 
   return (
     <div

@@ -18,8 +18,6 @@ export const RegistrationObjectPage = () => {
   const [isValidPhone, setIsValidPhone] = useState(true);
   const { state } = useLocation();
 
-  console.log(state);
-
   const onSubmit = async event_ => {
     event_.preventDefault();
     try {

@@ -117,7 +117,6 @@ export const getMonth = date => {
 };
 
 export const toISO8601 = (data, hour) => {
-  console.log('data', data);
   const date = new Date(
     // eslint-disable-next-line no-unsafe-optional-chaining
     `${data?.year}/${monthObject[data?.month]}/${data?.day} ${hour?.hour}`,
@@ -174,7 +173,6 @@ const months = {
 };
 
 export function formatDateForCard(month, year) {
-  console.log(month, year);
   const formattedMonth = months?.[month];
 
   const formattedYear = year?.toString()?.slice(-2);

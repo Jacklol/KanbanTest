@@ -516,8 +516,6 @@ export const ObjectNewsPage = () => {
     formData.append('endsAt', toISO8601(endDate, endTime));
     formData.append('eventId', id); */
     if (news && news[index]?.id && images[index].src) {
-      /* console.log('update');
-      await dispatch(updateNews({ id: news[index]?.id, data: formData })); */
       for (const [i, image] of images.entries()) {
         const formData = new FormData();
         formData.append(
@@ -583,35 +581,22 @@ export const ObjectNewsPage = () => {
                   }` === image?.src,
               )?.startsAt,
         ); // ?
-        if (
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === image?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                image?.src,
-          )?.id
-        )
+        const newsId = news?.find(
+          item =>
+            item?.images[item?.images.length - 1]?.url === image?.src ||
+            `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
+              image?.src,
+        )?.id;
+        if (newsId)
           await dispatch(
             activeType === 'competition' || activeType === 'administeredCompetition'
               ? updateCompetitionNews({
                   data: formData,
-                  id: news?.find(
-                    item =>
-                      item?.images[item?.images.length - 1]?.url === image?.src ||
-                      `${process.env.REACT_APP_STATIC_URL}${
-                        item?.images[item?.images.length - 1]?.url
-                      }` === image?.src,
-                  )?.id,
+                  id: newsId,
                 })
               : updateNews({
                   data: formData,
-                  id: news?.find(
-                    item =>
-                      item?.images[item?.images.length - 1]?.url === image?.src ||
-                      `${process.env.REACT_APP_STATIC_URL}${
-                        item?.images[item?.images.length - 1]?.url
-                      }` === image?.src,
-                  )?.id,
+                  id: newsId,
                 }),
           );
         else {
@@ -809,9 +794,7 @@ export const ObjectNewsPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            onClick={() => {
-              handleSave();
-            }}
+            onClick={handleSave}
             disabled={
               inputsData.body === '' ||
               inputsData.title === '' ||

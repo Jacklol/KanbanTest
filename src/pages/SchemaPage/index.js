@@ -120,13 +120,13 @@ export const SchemaPage = () => {
           await dispatch(
             activeType === 'competition' || activeType === 'administeredCompetition'
               ? updateCompetitionAttachment({
-                data: formDateFile,
-                id: schema?.find(item => item?.src === image?.src)?.id,
-              })
+                  data: formDateFile,
+                  id: schema?.find(item => item?.src === image?.src)?.id,
+                })
               : updateAttachment({
-                data: formDateFile,
-                id: schema?.find(item => item?.src === image?.src)?.id,
-              }),
+                  data: formDateFile,
+                  id: schema?.find(item => item?.src === image?.src)?.id,
+                }),
           );
         else {
           const { payload } = await dispatch(

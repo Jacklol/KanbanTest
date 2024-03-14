@@ -74,9 +74,6 @@ export const BlockTheAccountPage = () => {
     setToggle(!toggle);
   };
 
-  console.log(activeId);
-  console.log('showAlert', startDate?.day);
-
   useLayoutEffect(() => {
     setShowAlert(!showAlert);
   }, [toggle]);
@@ -318,14 +315,26 @@ export const BlockTheAccountPage = () => {
                         : el?.id === 3
                           ? `${endTime?.hour}`
                           : el?.id === 2
-                            ? `${+startDate?.day < 10 && startDate?.day.length < 2 ? '0' + startDate?.day : startDate?.day}.${
+                            ? `${
+                                +startDate?.day < 10 && startDate?.day.length < 2
+                                  ? '0' + startDate?.day
+                                  : startDate?.day
+                              }.${
                                 selectionsDate?.month?.indexOf(+startDate?.month) + 1 < 10
-                                  ? startDate?.month.length === 2 ? startDate?.month : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                                  ? startDate?.month.length === 2
+                                    ? startDate?.month
+                                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(startDate?.month) + 1
                               }.${String(startDate?.year)?.slice(2, 4)}`
-                            : `${+endDate?.day < 10 && endDate?.day.length < 2 ? '0' + endDate?.day : endDate?.day}.${
+                            : `${
+                                +endDate?.day < 10 && endDate?.day.length < 2
+                                  ? '0' + endDate?.day
+                                  : endDate?.day
+                              }.${
                                 selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                  ? endDate?.month.length === 2 ? endDate?.month : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                                  ? endDate?.month.length === 2
+                                    ? endDate?.month
+                                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(endDate?.month) + 1
                               }.${String(endDate?.year)?.slice(2, 4)}`}
                     </p>

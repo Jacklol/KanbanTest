@@ -54,7 +54,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
   const [promotion, setPromotion] = useState(1);
-  console.log('CURRENT SECTOR', currentSector);
   const {
     data: { locations, object, selectedLocation },
     setData: setObject,
@@ -893,7 +892,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               >
                 Фото. Видео
               </p>
-              <div  className='bg-white' style={{ height: px(290), width: '100%' }}>
+              <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                 {currentSector?.images?.length > 0 ? (
                   <Slider
                     images={currentSector?.images?.map(image => ({
@@ -925,7 +924,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   На схеме
                 </p>
-                <div className='bg-white' style={{ height: px(290), width: '100%' }}>
+                <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                   {currentSector?.schemas?.length > 0 ? (
                     <Slider
                       images={currentSector?.schemas?.map(schema => ({
@@ -942,7 +941,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     //   src={`${bannerPlaceholder}`}
                     //   alt="bannerPlaceholder"
                     // />
-                    <div/>
+                    <div />
                   )}
                 </div>
               </div>

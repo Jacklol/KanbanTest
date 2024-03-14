@@ -74,14 +74,8 @@ export const Test = () => {
     });
   };
 
-  console.log(object);
-
   return (
     <>
-      {/* <div className="fixed left-0 top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack onClick={async () => console.log('Back')} />
-      </div> */}
-
       {!showInformationForm && (
         <div
           className="w-full"
