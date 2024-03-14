@@ -95,7 +95,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
             style={{ height: px(60), width: px(60) }}
             className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
           >
-            <p className="font-light text-black" style={{ fontSize: px(32), lineHeight: px(43) }}>
+            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
               {admin?.admin?.name?.charAt(0)?.toUpperCase() || ''}
             </p>
           </div>
