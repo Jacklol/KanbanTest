@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { amiriFont } from '../constants/Font';
 import { numberPx } from '../new-architecture/utils';
 
 const Slide = ({ slide }) => {
@@ -44,6 +45,9 @@ const Slide = ({ slide }) => {
         onClick={() => {
           // eslint-disable-next-line new-cap
           const doc = new jsPDF();
+          doc.addFileToVFS('Amiri-Regular.ttf', amiriFont);
+          doc.addFont('Amiri-Regular.ttf', 'Amiri', 'normal');
+          doc.setFont('Amiri');
           doc.addImage(slide.src, 'png', 35, 20, 141, 215);
           doc.setFontSize(25);
           doc.setTextColor(0, 0, 0);
