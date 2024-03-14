@@ -48,7 +48,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
       ? '/'
-      : activeType === 'object'
+      : activeType === 'object' || activeType === 'administeredObject'
         ? `/object/${activeId}`
         : `/competition/${activeId}`;
 
