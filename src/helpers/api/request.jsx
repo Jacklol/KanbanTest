@@ -2,6 +2,7 @@ import StatusCode from '@types/Errors';
 import axios from 'axios';
 import { config } from '../../config';
 import { ServerRequestError } from './errors';
+import { refresh } from '../../api/auth';
 
 export const axiosInstance = axios.create({
   withCredentials: true,
@@ -34,11 +35,20 @@ export const request = async ({
   try {
     return await axiosInstance(options);
   } catch (error) {
-    const typedError = error;
+    const isAuthorizeError = error.response.status === StatusCode.UNAUTHORIZED;
 
-    const { message, response: { status = StatusCode.INTERNAL_SERVER_ERROR } = {} } =
-      typedError || {};
+    if (isAuthorizeError) {
+      try {
+        await refresh();
+      } catch {
+        console.log('request refresh error');
+      }
 
-    throw new ServerRequestError(message, status, typedError?.response?.data);
+      try {
+       return await axiosInstance(options);
+      } catch (error_) {
+        throw new ServerRequestError(error_.message, error_?.response.status, error_?.response?.data);
+      }
+    }
   }
 };
