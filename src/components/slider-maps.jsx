@@ -8,6 +8,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { amiriFont } from '../constants/Font';
 import { numberPx, px } from '../new-architecture/utils';
+import { Icon } from '../new-architecture/shared';
+import TypesIcon from '../types/TypesIcon';
 
 const Slide = ({ slide }) => {
   const [isHover, setIsHover] = useState(false);
@@ -49,6 +51,7 @@ const Slide = ({ slide }) => {
         />
         <p
           aria-hidden
+          className="flex items-center justify-center"
           style={{
             cursor: 'pointer',
             backgroundColor: '#313131',
@@ -59,6 +62,7 @@ const Slide = ({ slide }) => {
             fontSize: numberPx(15),
             width: '100%',
             transition: '0.3s',
+            gap: px(13),
           }}
           onClick={() => {
             // eslint-disable-next-line new-cap
@@ -73,7 +77,15 @@ const Slide = ({ slide }) => {
             doc.save('doc.pdf');
           }}
         >
-          СКАЧАТЬ
+          <span>
+            <Icon
+              type={TypesIcon.ARROWDOWNLOAD}
+              width={px(6.669)}
+              height={px(10.003)}
+              viewBox="0 0 6.669 10.003"
+            />
+          </span>
+          <span>СКАЧАТЬ</span>
         </p>
       </div>
     </div>
