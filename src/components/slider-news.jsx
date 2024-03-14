@@ -34,6 +34,9 @@ const Slide = ({ slide, border }) => (
             color: '#FFFFFF',
             fontWeight: 400,
             textAlign: 'center',
+            width: px(270),
+            paddingLeft: px(10),
+            paddingRight: px(10),
             whiteSpace: 'pre-wrap',
           }}
           dangerouslySetInnerHTML={{
