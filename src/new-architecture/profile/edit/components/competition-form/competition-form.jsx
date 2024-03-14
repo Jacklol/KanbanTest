@@ -1,20 +1,18 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { addAttachment } from '../../../../../api/attachment';
-import { addCompetitionAttachment } from '../../../../../api/competition';
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
-import { removeAttachments, updateCompetition } from './services/competition.service';
+import { updateCompetition } from './services/competition.service';
 
 export const CompetitionForm = ({ competition }) => {
   const [fields, setFields] = useState();
@@ -22,6 +20,7 @@ export const CompetitionForm = ({ competition }) => {
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -125,7 +124,7 @@ export const CompetitionForm = ({ competition }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateCompetition(competition, fields);
+              await updateCompetition(dispatch, competition, fields);
               await updateProfileFunction();
               setIsLoading(false);
               navigate(`/user-competition`);
@@ -208,7 +207,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: fields?.attachments?.logo,
+                  src: fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
                   crop: {
                     width: 130,
                     height: 130,
@@ -220,7 +219,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: fields?.attachments?.postcard,
+                  src: fields?.attachments?.find?.(att => att?.key === 'postcard')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -229,35 +228,14 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: fields?.attachments?.banner,
+                  src: fields?.attachments?.find?.(att => att?.key === 'banner')?.src,
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={async files => {
-                await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER'].map(type =>
-                    removeAttachments(competition?.id, type),
-                  ),
-                );
-                if (files?.length) {
-                  console.log('loading Images', files);
-                  await Promise.all(
-                    files.map(async image => {
-                      if (image?.src) {
-                        const formData = new FormData();
-                        formData.append('file', await urlToBlob(image?.src));
-                        formData.append('cabinetId', competition?.id);
-                        formData.append('type', image?.key?.toUpperCase());
-                        await addCompetitionAttachment(formData);
-                        updateProfileFunction();
-                      }
-                    }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, attachments: files })}
             />
           </div>
 
@@ -286,26 +264,7 @@ export const CompetitionForm = ({ competition }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                await removeAttachments(competition?.id, 'GALLERY');
-
-                if (files?.length) {
-                  await Promise.all(
-                    files
-                      ?.slice?.()
-                      ?.sort?.((a, b) => Number(b.first) - Number(a.first))
-                      ?.map?.(async (image, index) => {
-                        const formData = new FormData();
-
-                        formData.append('file', await urlToBlob(image?.src, index));
-                        formData.append('cabinetId', competition?.id);
-                        formData.append('type', 'GALLERY');
-                        await addCompetitionAttachment(formData);
-                        updateProfileFunction();
-                      }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, gallery: files })}
             />
           </div>
 
@@ -646,23 +605,6 @@ export const CompetitionForm = ({ competition }) => {
               placeholderOpacity
               bluePlaceholder
             />
-            {/* <StyledInput
-              isBorder
-              id={15}
-              country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.secondaryWebsiteLink}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, secondaryWebsiteLink: e.target.value },
-                })
-              }
-              title="Web-страница сайта"
-              textOpacity={50}
-              placeholder="Прикрепить"
-              placeholderOpacity
-              bluePlaceholder
-            /> */}
             <StyledInput
               id={16}
               country={fields?.contacts?.country || 'Россия'}

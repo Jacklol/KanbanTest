@@ -2,27 +2,20 @@
 import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_COMPETITION_FIELDS } from '../constants/competition.constants';
 
-const attachmentToSrc = (object, type) => {
-  const src = object?.attachments?.find?.(att => att?.type === type)?.url;
-
-  return src ? `${process.env.REACT_APP_STATIC_URL}${src}` : undefined;
-};
-
 export const mapCompetitionToFields = object => ({
   createdById: object?.createdById ?? INITIAL_COMPETITION_FIELDS?.createdById,
   name: object?.name ?? INITIAL_COMPETITION_FIELDS?.name,
   description: object?.description ?? INITIAL_COMPETITION_FIELDS?.description,
-  /* termsAndRules: object?.EventContact?.termsAndRules ?? INITIAL_OBJECT_FIELDS?.termsAndRules, */
-  attachments: {
-    logo: attachmentToSrc(object, 'LOGO') ?? INITIAL_COMPETITION_FIELDS?.attachments?.logo,
-    banner: attachmentToSrc(object, 'BANNER') ?? INITIAL_COMPETITION_FIELDS?.attachments?.banner,
-    game: attachmentToSrc(object, 'GAME') ?? INITIAL_COMPETITION_FIELDS?.attachments?.game,
-    service: attachmentToSrc(object, 'SERVICE') ?? INITIAL_COMPETITION_FIELDS?.attachments?.service,
-    postcard:
-      attachmentToSrc(object, 'POSTCARD') ?? INITIAL_COMPETITION_FIELDS?.attachments?.postcard,
-    recreation:
-      attachmentToSrc(object, 'RECREATION') ?? INITIAL_COMPETITION_FIELDS?.attachments?.recreation,
-  },
+  attachments:
+    object?.attachments
+      ?.filter?.(
+        att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA' && att?.type !== 'PROTOCOL',
+      )
+      ?.map(({ url, type: t }, index) => ({
+        src: `${process.env.REACT_APP_STATIC_URL}${url}`,
+        first: index === 0,
+        key: t?.toLowerCase(),
+      })) ?? INITIAL_COMPETITION_FIELDS?.attachments,
   gallery:
     object?.attachments
       ?.filter?.(att => att?.type === 'GALLERY')
@@ -88,6 +81,7 @@ export const getInitialFields = object => {
     attachments: prevFields?.attachments,
     gallery: prevFields?.gallery,
     schemas: prevFields?.schemas,
+    protocols: prevFields?.protocols,
     contacts: {
       ...INITIAL_COMPETITION_FIELDS?.contacts,
       id: addLeadingZeros(object?.contacts?.id ?? object?.id),
