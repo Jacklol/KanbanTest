@@ -247,25 +247,20 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                   )}
                 </div>
               ) : (
-                // <Icon
-                //   type={TypesIcon.HEADERPROFILE}
-                //   width={px(40)}
-                //   height={px(40)}
-                //   viewBox="0 0 40 40"
-                // />
                 <>
-                  {logoObj && (
+                  {logoObj && auth && (
                     <img
                       alt="avatar"
                       style={{
                         width: px(40),
                         height: px(40),
                         borderRadius: px(40),
+                        border: '1px solid gray',
                       }}
                       src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
                     />
                   )}
-                  {!logoObj && (
+                  {!logoObj && auth && (
                     <div
                       style={{ height: px(40), width: px(40) }}
                       className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
@@ -278,18 +273,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                       </p>
                     </div>
                   )}
+                  {!auth && (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
                 </>
-                // <div
-                //   style={{ height: px(40), width: px(40) }}
-                //   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                // >
-                //   <p
-                //     className="font-light text-black"
-                //     style={{ fontSize: px(32), lineHeight: px(43) }}
-                //   >
-                //     {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
-                //   </p>
-                // </div>
               )}
             </Link>
           </li>
