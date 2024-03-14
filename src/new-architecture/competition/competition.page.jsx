@@ -163,7 +163,8 @@ export const CompetitionPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <img src={bannerPlaceholder} alt="banner-placeholder" />
+                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                  <div style={{ height: px(290), width: '100%' }}/>
                 )}
               </div>
               <div
@@ -174,6 +175,7 @@ export const CompetitionPage = () => {
                   height: px(130),
                   width: px(130),
                   borderRadius: px(15),
+                  border: `1px solid rgba(0, 0, 0, 0.16)`,
                 }}
               >
                 {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') ? (
@@ -185,7 +187,8 @@ export const CompetitionPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  null
                 )}
               </div>
             </div>

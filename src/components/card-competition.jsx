@@ -35,7 +35,7 @@ export const CardCompetition = ({
           state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
         })
       : navigate(`/competition/${id}`);
-        console.log(blocked);
+  console.log(blocked);
   return (
     <>
       {link ? (
@@ -51,9 +51,8 @@ export const CardCompetition = ({
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt="card-pic"
             />
-          ) : (
-            <img src={bannerPlaceholder} alt="banner-placeholder" />
-          )}
+          ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
+          null}
         </Link>
       ) : (
         <div
@@ -83,9 +82,8 @@ export const CardCompetition = ({
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
-            ) : (
-              <img src={bannerPlaceholder} alt="banner-placeholder" />
-            )}
+            ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
+            null}
           </div>
           <div
             style={{
