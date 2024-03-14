@@ -809,7 +809,9 @@ export const ObjectNewsPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            onClick={handleSave}
+            onClick={() => {
+              handleSave();
+            }}
             disabled={
               inputsData.body === '' ||
               inputsData.title === '' ||

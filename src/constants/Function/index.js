@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 
-import { selectionsDate, userCardMonthDate } from '../Component';
+import { monthObject, selectionsDate, userCardMonthDate } from '../Component';
 import { headers } from '../Component/modal-price';
 
 export const getFormatDate = (dateString, isHours, feedback) => {
@@ -86,7 +86,8 @@ export const saveEmptyFile = fileType => {
 };
 
 export const formatDate = dateObject => {
-  const day = dateObject.day < 10 && dateObject.day.length < 2 ? `0${dateObject.day}` : dateObject.day;
+  const day =
+    dateObject.day < 10 && dateObject.day.length < 2 ? `0${dateObject.day}` : dateObject.day;
   const month = selectionsDate.month.indexOf(dateObject.month) + 1;
   const monthString = month < 10 ? `0${month}` : month;
   const year = String(dateObject.year).slice(2, 4);
@@ -116,11 +117,11 @@ export const getMonth = date => {
 };
 
 export const toISO8601 = (data, hour) => {
+  console.log('data', data);
   const date = new Date(
     // eslint-disable-next-line no-unsafe-optional-chaining
-    `${selectionsDate?.month?.indexOf(data?.month) + 1} ${data?.day} ${data?.year} ${hour?.hour}`,
+    `${data?.year}/${monthObject[data?.month]}/${data?.day} ${hour?.hour}`,
   );
-  console.log(date);
   return date.toISOString();
 };
 
