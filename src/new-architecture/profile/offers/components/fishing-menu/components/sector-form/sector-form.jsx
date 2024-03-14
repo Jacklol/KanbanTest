@@ -51,33 +51,15 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const { type: locationCategory } = selectedLocation;
 
   useEffect(() => {
-    console.log('settingdefault sector', defaultSector, mapSectorToFields(defaultSector));
     setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
 
-  // useEffect(() => {
-  //   if (defaultSector?.locationId !== selectedLocationId) {
-  //     console.log('changed location', defaultSector?.locationId, selectedLocationId);
-  //     setCreation(true);
-  //     console.log('setting default sector fields');
-  //     setSectorFields(INITIAL_STATE?.sectorFields);
-  //     console.log('sector fields', sectorFields);
-  //   }
-  // }, [defaultSector?.locationId, selectedLocationId]);
-
   useDidMountEffect(() => {
-    console.log('changed location', defaultSector?.locationId, selectedLocationId);
     setCreation(true);
-    console.log('setting default sector fields');
     setSectorFields(INITIAL_STATE?.sectorFields);
-    console.log('sector fields', sectorFields);
   }, [selectedLocationId]);
 
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
-
-  console.log('SECTOR FIELDS', sectorFields);
-
-  console.log('DEFAULT SECTOR', defaultSector);
 
   const validate = () => {
     if (!number || number === '0') {

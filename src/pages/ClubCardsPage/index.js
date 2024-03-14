@@ -79,9 +79,7 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId]);
-  console.log('CARDS-', cards);
-  console.log('sortedCards--', sortedCards);
-  console.log('CURRENT SORT OPTION---', sortOption);
+
   return (
     <>
       <div className="global-container ">

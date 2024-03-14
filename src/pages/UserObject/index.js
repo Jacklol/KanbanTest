@@ -54,7 +54,6 @@ export const UserObjectPage = () => {
     [JSON.stringify(fields?.attachments)],
   );
 
-
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -256,14 +255,12 @@ export const UserObjectPage = () => {
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
             await removeAttachments(object?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
                 files.map(async (image, index) => {
                   const formData = new FormData();
-
                   formData.append('file', await urlToBlob(image?.src, index));
                   formData.append('eventId', object?.id);
                   formData.append('type', 'GALLERY');

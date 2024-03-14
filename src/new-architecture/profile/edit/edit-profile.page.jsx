@@ -25,8 +25,6 @@ export const EditProfilePage = () => {
     data: { object, competition },
   } = useProfile();
 
-  /* console.log(object || event); */
-
   useEffect(() => {
     if (hash.includes('#')) window.location.href = '#contacts';
     else window.scrollTo(0, 0);

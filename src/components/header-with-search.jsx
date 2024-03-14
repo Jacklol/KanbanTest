@@ -11,18 +11,17 @@ import {
   authSelector,
   isBiometricSelector,
 } from '../selectors/auth';
+import { competitionLogoSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { competitionLogoSelector } from '../selectors/competition';
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
-  /* const profile = useSelector(profileSelector); */
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
@@ -33,10 +32,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const eventSelectorData = useSelector(eventSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
-  useEffect(() => {
-    console.log(`obj ${JSON.stringify(eventSelectorData)}`);
-  }, [eventSelectorData]);
-  /* const logo = useSelector(logoObjectSelector); */
+  const logoObj = useSelector(logoObjectSelector);
 
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
@@ -156,14 +152,6 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar__item navbar-item"
             >
               <a href="/notifications" className="navbar-item__link notifications">
-                {/* <span
-                  style={{
-                    right: px(-15),
-                  }}
-                >
-                  {unreadNotificationsCount || 0}
-                </span> */}
-
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
@@ -223,6 +211,17 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     </p>
                   )}
                 </div>
+              ) : logoObj ? (
+                <img
+                  alt="avatar"
+                  style={{
+                    width: px(40),
+                    height: px(40),
+                    borderRadius: px(40),
+                    border: '1px solid gray',
+                  }}
+                  src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
+                />
               ) : (
                 <div
                   style={{ height: px(40), width: px(40) }}

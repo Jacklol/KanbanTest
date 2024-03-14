@@ -60,7 +60,6 @@ export const UserCompetitionPage = () => {
   const activeType = useSelector(authActiveType);
 
   const gallery = useSelector(competitionGallerySelector); // TODO
-  console.log(gallery);
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -271,7 +270,6 @@ export const UserCompetitionPage = () => {
             }),
           )}
           onChange={async filesObject => {
-            console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
               ?.filter(i => i)
               ?.map((item, key) => ({
@@ -280,8 +278,6 @@ export const UserCompetitionPage = () => {
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
-            console.log('files', files);
 
             await removeAttachments(competition?.id, 'GALLERY');
 

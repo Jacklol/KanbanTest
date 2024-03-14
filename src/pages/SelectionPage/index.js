@@ -53,7 +53,6 @@ export const SelectionPage = () => {
   ];
 
   const [selectedGroupId, setSelectedGroupId] = useState();
-  console.log(selectedGroupId);
 
   const handleOpenGroup = id => {
     setSelectedGroupId(id);
