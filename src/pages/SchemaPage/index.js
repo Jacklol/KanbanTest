@@ -78,7 +78,15 @@ export const SchemaPage = () => {
 
   const handleNavigateObject = async () => {
     await updateProfile(dispatch, state?.object, state?.fields);
-    navigate(`/profile/edit`);
+    if (state.prevPath) {
+      navigate(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? '/user-competition'
+          : '/user-object',
+      );
+    } else {
+      navigate(`/profile/edit`);
+    }
   };
 
   const del = async () => {
@@ -179,7 +187,7 @@ export const SchemaPage = () => {
       <main>
         <BackButton
           onClick={() => {
-            if (state) {
+            if (state.prevPath) {
               navigate(
                 activeType === 'competition' || activeType === 'administeredCompetition'
                   ? '/user-competition'
