@@ -39,7 +39,7 @@ export const Button = ({
       height: px(height || 50),
       marginTop: px(marginTop),
       marginBottom: px(marginBottom),
-      borderRadius: borderRadius ? px(25) : px(borderRadius),
+      borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
       color: color ? `${color}` : '#fff',
       background: bgColor ? `${bgColor}` : '#0a84fe',
       opacity: disabled ? bgOpacityDisabled || 0.5 : null,

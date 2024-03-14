@@ -56,6 +56,8 @@ export const ImageLoaderModal = ({
     [JSON.stringify(currentItem)],
   );
 
+  useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
+
   useLayoutEffect(() => {
     setItems(
       defaultItems?.map((item, index) => ({
@@ -69,8 +71,6 @@ export const ImageLoaderModal = ({
         key: item?.key || index,
       })),
     );
-
-    setCurrentKey(defaultItems?.[0]?.key || 0);
   }, [JSON.stringify(defaultItems)]);
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export const ImageLoaderModal = ({
       onClose={() => {
         if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
         if (onClose) onClose();
-        setCurrentKey(defaultItems?.[0]?.key);
+        setCurrentKey(defaultItems?.[0]?.key || 0);
       }}
       customHeader={ImageLoaderModalHeader}
       customHeaderProps={modalHeaderProps}
