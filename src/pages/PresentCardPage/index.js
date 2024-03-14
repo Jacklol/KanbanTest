@@ -339,7 +339,7 @@ export const PresentCardPage = () => {
         marginTop={20}
         height={60}
         borderRadius={0}
-        onClick={onCLickButtonSubmit}
+        onClick={() => onCLickButtonSubmit()}
         disabled={disabledButtonSubmit}
       >
         Вручить карту
