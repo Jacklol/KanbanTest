@@ -71,17 +71,20 @@ export const AccountControl = () => {
     dispatch(getAdmins());
   }, []);
 
-  const imageUrl =
-    activeType === 'object'
-      ? event?.EventAttachment?.find(item => item.type === 'LOGO')
-        ? `${process.env.REACT_APP_STATIC_URL}${
-            event?.EventAttachment?.find(item => item.type === 'LOGO').imageUrl
-          }`
-        : avatarPlaceholder
-      : profile?.avatar?.url
-        ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
-        : avatarPlaceholder;
-
+  const getImageUrl = () => {
+    if (activeType === 'object') {
+      const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
+      if (logo) {
+        return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
+      }
+      return avatarPlaceholder;
+    }
+    const avatar = profile?.avatar?.url;
+    if (avatar) {
+      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
+    }
+    return avatarPlaceholder;
+  };
   return (
     <Main
       title="Управление кабинетом"
@@ -122,7 +125,7 @@ export const AccountControl = () => {
           gap: px(10),
         }}
       >
-        {imageUrl === avatarPlaceholder ? (
+        {getImageUrl === avatarPlaceholder ? (
           <div
             style={{ height: px(60), width: px(60) }}
             className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
