@@ -44,10 +44,10 @@ const Slide = ({ slide }) => {
         onClick={() => {
           // eslint-disable-next-line new-cap
           const doc = new jsPDF();
-          doc.addImage(slide.src, 'png', 15, 40, 90, 80);
-          doc.setFontSize(40);
+          doc.addImage(slide.src, 'png', 35, 20, 141, 215);
+          doc.setFontSize(25);
           doc.setTextColor(0, 0, 0);
-          doc.text(slide.title, 100, 30);
+          doc.text(slide.title, 35, 255);
           doc.save('doc.pdf');
         }}
       >
