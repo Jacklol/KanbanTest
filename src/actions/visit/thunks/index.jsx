@@ -1,1 +1,1 @@
-export { getVisit, GET_VISIT } from './get-visit';
+export { GET_VISIT, getVisit } from './get-visit';

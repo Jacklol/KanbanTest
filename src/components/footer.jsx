@@ -3,21 +3,29 @@ import { Link, useLocation } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
+import mastercardImage from '../assets/images/payments/mastercard.png';
+import mirImage from '../assets/images/payments/mir.png';
+import mtspayImage from '../assets/images/payments/mtspay.png';
+import spbImage from '../assets/images/payments/spb.png';
+import unionpayImage from '../assets/images/payments/unionpay.png';
+import visaImage from '../assets/images/payments/visa.png';
+import yapayImage from '../assets/images/payments/yapay.png';
 import {
   footerAdvertOptions,
   footerCardsSliderIcons,
+  footerChatOptions,
   footerNetworkIcons,
   footerProjectXOptions,
 } from '../constants/Component';
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-export const Footer = () => {
+export const Footer = ({ setOpenCookies }) => {
   const { pathname } = useLocation();
-
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
@@ -58,9 +66,9 @@ export const Footer = () => {
           </div>
         </div>
         <div className="footer__dropdowns">
-          <FooterDropdown footerIcon label="Проект X" options={footerProjectXOptions} />
+          <FooterDropdown footerIcon label="Booking.fishing" options={footerProjectXOptions} />
           <FooterDropdown footerIcon label="Реклама" options={footerAdvertOptions} />
-          <FooterDropdown footerIcon label="Чат. Обращения" options={footerProjectXOptions} />
+          <FooterDropdown footerIcon label="Чат. Обращения" options={footerChatOptions} />
         </div>
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">
@@ -73,37 +81,67 @@ export const Footer = () => {
             <p>Безопасные покупки</p>
           </div>
           <div className="footer__payment-methods-images" ref={paymentMethodsReference}>
-            <FooterSlider slidesPerView={3} gap={15}>
-              {footerCardsSliderIcons.map(item => (
-                <SwiperSlide key={item?.id} className="swiper-slide">
-                  <div className={`footer__payment-methods-images-img ${item?.className}`}>
-                    <Icon
-                      type={item?.type}
-                      width={item?.width}
-                      height={item?.height}
-                      viewBox={item?.viewBox}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
+            <FooterSlider slidesPerView={3} gap={numberPx(15)}>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={mirImage} alt="mir" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={mastercardImage} alt="mastercard" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={visaImage} alt="visa" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={unionpayImage} alt="unionpay" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={spbImage} alt="spb" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={yapayImage} alt="yapay" />
+                </div>
+              </SwiperSlide>
+              <SwiperSlide className="swiper-slide">
+                <div className="footer__payment-methods-images-img">
+                  <img src={mtspayImage} alt="mtspay" />
+                </div>
+              </SwiperSlide>
             </FooterSlider>
           </div>
         </div>
         <div className="footer__copyright">
           <p>
-            <span>©2021 Бронируй и Играй.com</span>
-            <span>- P.I.V.A It573838756</span>
-            <span>Информационное агентство,</span>
+            <span>2024 Booking.fishing</span>
+            <span>Бронирование</span>
+            <span>рыбалки по всему миру. </span>
             <span>© Все права защищены</span>
           </p>
         </div>
         <div className="footer__bottom-links">
-          <Link to="/privacy">Privacy</Link>
-          <Link href="/">Cookies</Link>
-          <Link href="/">Terms and conditions</Link>
-          <Link href="/">RSS News</Link>
-          <Link href="/">of Use</Link>
-          <Link href="/">Rss Products</Link>
+          <Link to="/mobile?openPrivacy=true">Privacy</Link>
+          <p
+            aria-hidden
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
+            onClick={() => setOpenCookies(true)}
+          >
+            Cookies
+          </p>
+          <Link href="/terms-of-use">Terms and conditions</Link>
+          <Link href="/rss-news">RSS News</Link>
+          <Link href="/of-use">of Use</Link>
+          <Link href="/rss-products">Rss Products</Link>
         </div>
       </div>
     </footer>

@@ -1,0 +1,484 @@
+/* eslint-disable no-shadow */
+/* eslint-disable sonarjs/no-duplicate-string */
+import React, { useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
+// TODO: move to new arch (everything) and alias
+import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
+import { TypesIcon } from '../../../../../types/TypesIcon';
+import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
+import { px } from '../../../../utils';
+import { useProfile } from '../../../hooks';
+import { GroupModal } from '../access/components';
+import { PriceGroup } from './components';
+
+export const Price = () => {
+  const dispatch = useDispatch();
+  const [showGroupModal, setShowGroupModal] = useState(false);
+
+  const [type, setType] = useState();
+  const [priceDiscountAction, setPriceDiscountAction] = useState('price');
+  const [showGroupPicker, setShowGroupPicker] = useState(false);
+  const [groups, setGroups] = useState([]);
+  const [id, setId] = useState();
+
+  const {
+    data: { locations, selectedLocationId, selectedSector },
+    setData: setProfile,
+    updateFunction: updateProfile,
+  } = useProfile();
+
+  const selectedLocation = useMemo(
+    () => locations?.find(location => location.id === selectedLocationId) || locations[0],
+    [locations, selectedLocationId],
+  );
+
+  const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
+
+  const handleMoveSector = async (data, sectionId) => {
+    await dispatch(changeSectionGroup(data, sectionId));
+    updateProfile();
+  };
+
+  return (
+    <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
+      <p
+        className="mb-[20px] text-center"
+        style={{
+          paddingTop: px(5),
+          marginBottom: px(22),
+        }}
+      >
+        Цена. Скидка. Акции
+      </p>
+      <div className="container flex justify-between" style={{ marginBottom: px(20) }}>
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(19.9),
+              paddingLeft: px(19.9),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.BIGFISH}
+              viewBox="0 0 50.226 22.966"
+              width={px(50.226)}
+              height={px(22.966)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>МОСТИК</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            НАВЕС
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ДОМИК
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            FREE ZONE
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            РЫБАЛКА
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox
+              checked={type === 'FISHING'}
+              onChange={() => {
+                setType('FISHING');
+                setProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                });
+              }}
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(36),
+              paddingLeft: px(36),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.RELAX}
+              viewBox="0 0 17.987 42.916"
+              width={px(17.987)}
+              height={px(42.916)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ОТЕЛЬ</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            КОТТЕДЖ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            БЕСЕДКА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            БАНЯ, САУНА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            ОТДЫХ
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox
+              checked={type === 'REST'}
+              onChange={() => {
+                setType('REST');
+                setProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'REST')?.id,
+                });
+              }}
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            width: px(90),
+            height: px(222),
+            border: '1px solid black',
+            borderRadius: px(15),
+            backgroundColor: '#082341',
+            paddingTop: px(20),
+            paddingBottom: px(10),
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              paddingRight: px(16.5),
+              paddingLeft: px(21.1),
+              height: px(43),
+              marginBottom: px(12),
+            }}
+          >
+            <Icon
+              type={TypesIcon.BOAT}
+              viewBox="0 0 52.429 42.517"
+              width={px(52.429)}
+              height={px(42.517)}
+            />
+          </div>
+          <p style={{ fontSize: px(10), lineHeight: px(14), color: 'white' }}>ЛОДКА</p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            СНАСТИ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ПРИКОРМКА
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ОБОРУДОВАНИЕ
+          </p>
+          <p
+            style={{
+              fontSize: px(10),
+              lineHeight: px(14),
+              color: 'white',
+              marginTop: px(-1),
+            }}
+          >
+            ...
+          </p>
+          <p
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              color: 'white',
+              marginTop: px(10),
+              marginBottom: px(10),
+            }}
+          >
+            УСЛУГИ
+          </p>
+          <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
+            <Checkbox
+              checked={type === 'SERVICE'}
+              onChange={() => {
+                setType('SERVICE');
+                setProfile({
+                  selectedLocationId: locations?.find(l => l?.type === 'SERVICE')?.id,
+                });
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="container" style={{ marginBottom: px(20) }}>
+        <ObjectPriceDiscountAction
+          priceDiscountAction={priceDiscountAction}
+          handlePriceDiscountActionChange={handlePriceDiscountActionChange}
+        />
+      </div>
+
+      <div className="container" style={{ marginBottom: px(20) }}>
+        <Dropdown
+          key={selectedLocationId}
+          items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
+          // eslint-disable-next-line unicorn/consistent-destructuring
+          value={selectedLocation?.id}
+          onChange={id => {
+            setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id });
+            setType(locations?.find(i => i?.id === id)?.type);
+          }}
+        />
+      </div>
+
+      {locations &&
+        selectedLocation?.sectionGroups
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <PriceGroup
+              priceDiscountAction={priceDiscountAction}
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(it => it.sectionGroupId === item.id)}
+            />
+          ))}
+      <div className="container" style={{ marginBottom: px(60) }}>
+        <Button
+          marginTop={0}
+          borderRadius={0}
+          height={60}
+          className="w-full"
+          onClick={() => setShowGroupModal(true)}
+        >
+          Создать новую группу
+        </Button>
+      </div>
+
+      {showGroupModal && (
+        <GroupModal
+          show={showGroupModal}
+          onClose={() => setShowGroupModal(false)}
+          noDraggable
+          price
+        />
+      )}
+
+      {selectedSector && (
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={() => setShowGroupPicker(true)}
+            icon={{
+              type: TypesIcon.MOVETOANOTHERGROUP,
+              viewBox: '0 0 26.215 30.616',
+              width: px(26.215),
+              height: px(30.616),
+            }}
+          />
+          {/* TODO */}
+          <CircleButton
+            onClick={async () => {
+              await handleMoveSector({
+                data: {
+                  connect: {
+                    sectionIds: [],
+                  },
+                  disconnect: {
+                    sectionIds: [selectedSector],
+                  },
+                },
+                id: locations
+                  ?.find(item => item.id === selectedLocationId)
+                  ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+              });
+              setProfile({ selectedSector: undefined });
+            }}
+            icon={{
+              type: TypesIcon.SMALLBASKET,
+              viewBox: '0 0 20.5 25.231',
+              width: px(20.5),
+              height: px(25.231),
+            }}
+          />
+        </ScrollButtonsContainer>
+      )}
+      <Picker
+        singleItem
+        title="Группа"
+        show={showGroupPicker}
+        onClick={async () => {
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [],
+              },
+              disconnect: {
+                sectionIds: [selectedSector],
+              },
+            },
+            id: locations
+              ?.find(item => item.id === selectedLocationId)
+              ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+          });
+          await handleMoveSector({
+            data: {
+              connect: {
+                sectionIds: [selectedSector],
+              },
+              disconnect: {
+                sectionIds: [],
+              },
+            },
+            id,
+          });
+          setProfile({ selectedSector: undefined });
+        }}
+        onClose={() => setShowGroupPicker(false)}
+        data={{
+          groups: locations
+            ?.filter(item => item.id === selectedLocationId)[0]
+            ?.sectionGroups.map(item => item.groupNumber)
+            // eslint-disable-next-line unicorn/prefer-spread
+            .slice()
+            .sort(),
+        }}
+        onChange={({ groups }) => {
+          setId(
+            locations
+              ?.filter(item => item.id === selectedLocationId)[0]
+              ?.sectionGroups?.find(item => item.groupNumber === groups)?.id,
+          );
+          setGroups(groups);
+        }}
+        value={{
+          groups,
+        }}
+        button
+        isLine
+      />
+    </div>
+  );
+};
+
+export default Price;

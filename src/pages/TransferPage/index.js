@@ -1,19 +1,27 @@
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import user from '../../assets/images/jonnyDeph.jpg';
+/* eslint-disable no-shadow */
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getCompetitions, transferCompetition } from '../../actions/competition/thunks';
+import { getProfileEvent, transferEvent } from '../../actions/event';
+import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
+import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
-import Checkbox from '../../components/checkbox';
-import StyledInput from '../../components/styled-input';
-import Switch from '../../components/switch';
+import { StyledInput } from '../../components/styled-input';
+import { Switch } from '../../components/switch';
 import {
-  appealsPage,
   getDaysInMonth,
   selectionsDate,
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
+import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector } from '../../selectors/auth';
+import { competitionsSelector } from '../../selectors/competition';
+import { eventsSelector } from '../../selectors/event';
+import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const TransferPage = () => {
@@ -27,6 +35,12 @@ export const TransferPage = () => {
   const [value, setValue] = useState();
   const [confirm, setConfirm] = useState(false);
   const [submit, setSubmit] = useState(false);
+  const profile = useSelector(profileSelector);
+  const profileById = useSelector(profileByIdSelector);
+  const profileEvent = useSelector(eventsSelector);
+  const competitions = useSelector(competitionsSelector);
+  const [isValid, setIsValid] = useState(true);
+  const [eventId, setEventId] = useState();
 
   const date = new Date();
   const hour = date?.getHours();
@@ -43,44 +57,77 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    appealsPage.map((elem) => {
-      if (e === elem?.id) setSelectedOption(elem?.title);
+    [...profileEvent, ...competitions]?.map(elem => {
+      if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
+    if ((!profileEvent || !profileEvent[0]) && (!competitions || !competitions[0])) return;
     if (isOpen) {
-      setSelectedOption(appealsPage[0]?.title);
+      setSelectedOption([...profileEvent, ...competitions][0]?.name);
     }
     setIsOpen(!isOpen);
   }
 
-  const openPicker = (value) => {
+  const openPicker = value => {
     setId(value);
     setShow(true);
   };
 
-  const changeHandler = (e) => {
+  const changeHandler = async e => {
     setValue(e.target.value);
+    const rezult = await dispatch(getProfileById({ id: e.target.value }));
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const handleSubmit = () => {
-    /* dispatch(addAdmin({adminID: value})); */
+    if (profileEvent.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+      );
+    if (competitions.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferCompetition({
+          toId: +value,
+          competitionCabinetId: eventId,
+          transferStartsAt: toISO8601(startDate, time),
+        }),
+      );
     setConfirm(false);
     setSubmit(true);
   };
 
+  const handleConfirm = value => {
+    dispatch(getProfileById({ id: value }));
+    setConfirm(true);
+  };
+
+  useEffect(() => {
+    if (!profile?.id) {
+      dispatch(getProfile());
+    }
+  }, [profile?.id]);
+
+  useEffect(() => {
+    if (profile?.id) {
+      dispatch(getProfileEvent({ id: profile?.id }));
+      // dispatch(getCompetitions());
+    }
+  }, [profile?.id]);
+
   return (
     <Main
-      title='Перевод кабинета'
+      title={`Перевод\nкабинета`}
       light
       lineHeight={32}
-      titleClassName='pt-[7px] pr-[30px] pb-[4px]'
+      marginTop={px(10)}
+      titleClassName="pt-[7px] pr-[30px] pb-[4px]"
     >
       <DatePicker
         singleItem={id === 1}
-        title='Календарь'
+        title="Календарь"
         setShow={setShow}
         show={show}
         isDate={id === 2}
@@ -101,10 +148,11 @@ export const TransferPage = () => {
         }
         setPickerValue={id === 1 ? setTime : setStartDate}
         pickerValue={id === 1 ? time : startDate}
-        buttonTitle='Применить'
+        buttonTitle="Применить"
+        isLine
       />
       <p
-        className='font-normal'
+        className="font-normal"
         style={{
           width: px(290),
           fontSize: px(15),
@@ -121,7 +169,8 @@ export const TransferPage = () => {
         }}
       >
         <div
-          className='flex flex-row justify-between items-center border-solid border-[1px] border-black border-opacity-30'
+          aria-hidden
+          className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
           onClick={mainSelect}
           style={{
             width: px(290),
@@ -131,27 +180,34 @@ export const TransferPage = () => {
           }}
         >
           <p
-            className='font-normal'
+            className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              paddingRight: px(4),
             }}
           >
-            {isOpen ? appealsPage[0].title : selectedOption ? selectedOption : 'Выбрать кабинет'}
+            {isOpen && (profileEvent || competitions)
+              ? [...profileEvent, ...competitions][0]?.name
+              : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
-            <Icon width={px(8)} height={px(6)} viewBox='0 0 8 6' type={TypesIcon.ARROWDOWN} />
+            <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
           )}
         </div>
       </div>
       {isOpen &&
-        appealsPage?.map(
-          (item) =>
+        [...profileEvent, ...competitions]?.map(
+          item =>
             item?.id !== 1 && (
-              <div>
+              <div key={item?.name}>
                 <div
-                  className=' flex flex-row justify-start items-center border-solid border-t-[0px] border-[1px] border-black border-opacity-30'
-                  onClick={() => select(item?.id)}
+                  aria-hidden
+                  className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
+                  onClick={() => {
+                    select(item?.id);
+                    setEventId(item?.id);
+                  }}
                   style={{
                     height: px(70),
                     paddingLeft: px(18),
@@ -163,9 +219,9 @@ export const TransferPage = () => {
                       fontSize: px(20),
                       lineHeight: px(26),
                     }}
-                    className='font-normal'
+                    className="... w-full overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   >
-                    {item.title}
+                    {item?.name}
                   </p>
                 </div>
               </div>
@@ -174,18 +230,42 @@ export const TransferPage = () => {
 
       {selectedOption && !isOpen && (
         <div
-          className='mt-[17px]'
           style={{
             width: px(290),
+            marginTop: px(17),
           }}
         >
-          <div className='flex items-center mb-[10px]'>
-            <div className='mr-[51px]'>
-              <p className='text-[20px] leading-[26px] text-[black] font-normal'>Перевод</p>
-              <p className='text-[15px] leading-[20px] text-[black] font-normal'>Указать период</p>
+          <div className=" flex items-center">
+            <div
+              style={{
+                marginRight: px(51),
+              }}
+            >
+              <p
+                className=" font-normal text-[black]"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                Перевод
+              </p>
+              <p
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className=" w-full font-normal text-[black]"
+              >
+                Указать период
+              </p>
             </div>
-            <div className='mr-[36px]'>
-              <Checkbox onChange={(e) => setIsChecked(e.target.checked)} checked={isChecked} />
+            <div
+              style={{
+                marginRight: px(36),
+              }}
+            >
+              <Checkbox onChange={e => setIsChecked(e.target.checked)} checked={isChecked} />
             </div>
             <div>
               <Switch toggle={toggle} setToggle={setToggle} />
@@ -194,14 +274,18 @@ export const TransferPage = () => {
 
           {isChecked && (
             <div>
-              <div className='mb-[20px]'>
-                <div className='flex flex-col'>
+              <div
+                style={{
+                  marginBottom: px(20),
+                }}
+              >
+                <div className="flex flex-col">
                   <p
                     style={{
                       fontSize: px(15),
                       lineHeight: px(20),
                     }}
-                    className='opacity-50  font-normal'
+                    className="font-normal  opacity-50"
                   >
                     {transferTheAccountPageTimeData?.title}
                   </p>
@@ -210,9 +294,9 @@ export const TransferPage = () => {
                     style={{
                       gap: px(10),
                     }}
-                    className='flex flex-row'
+                    className="flex flex-row"
                   >
-                    {transferTheAccountPageTimeData?.data?.map((el) => (
+                    {transferTheAccountPageTimeData?.data?.map(el => (
                       <div key={el?.id}>
                         <p
                           style={{
@@ -220,30 +304,31 @@ export const TransferPage = () => {
                             lineHeight: px(20),
                             paddingBottom: px(20),
                           }}
-                          className='font-normal  opacity-50'
+                          className="font-normal  opacity-50"
                         >
                           {el?.subTitle}
                         </p>
                         <p
+                          aria-hidden
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),
                           }}
-                          className='text-black font-normal'
+                          className="font-normal text-black"
                           onClick={() => {
                             openPicker(el?.id);
                           }}
                         >
                           {el?.id === 1
                             ? `${time?.hour}`
-                            : `${+startDate?.day < 10 ? '0' + startDate?.day : startDate?.day}.${
+                            : `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
                                 selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
-                                  ? '0' + (selectionsDate?.month?.indexOf(startDate?.month) + 1)
+                                  ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(startDate?.month) + 1
                               }.${String(startDate?.year).slice(2, 4)}`}
                         </p>
                         <hr
-                          className='text-black opacity-30'
+                          className="text-black opacity-30"
                           style={{
                             marginTop: px(5),
                           }}
@@ -256,49 +341,79 @@ export const TransferPage = () => {
 
               {toggle && (
                 <div>
-                  <p className='text-[32px] leading-[43px] text-[black]'>Переход</p>
-                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                  <p
+                    className="font-light text-[black]"
+                    style={{
+                      fontSize: px(32),
+                      lineHeight: px(32),
+                    }}
+                  >
+                    Переход
+                  </p>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      marginBottom: px(20),
+                    }}
+                    className="font-normal text-[black]"
+                  >
                     Введите номер ID кабинета нового управляющего. После подтверждения будет
                     произведен переход Кабинета в установленное вами время. Все права и условия на
                     управление перейдут новому владельцу
                   </p>
                   <div
-                    className='flex flex-row'
+                    className="flex flex-row"
                     style={{
                       paddingBottom: px(20),
                       gap: px(10),
                     }}
                   >
-                    <img
-                      className='rounded-[50%]'
-                      src={user}
-                      alt='user'
-                      style={{
-                        height: px(60),
-                        width: px(60),
-                      }}
-                    />
+                    {profile?.avatar?.url ? (
+                      <img
+                        className="rounded-[50%]"
+                        src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                        alt="user"
+                        style={{
+                          height: px(60),
+                          width: px(60),
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{ height: px(60), width: px(60) }}
+                        className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                      >
+                        <p
+                          className="font-light text-black"
+                          style={{ fontSize: px(40), lineHeight: px(43) }}
+                        >
+                          {profile?.name?.charAt(0)?.toUpperCase() || ''}
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <p
-                        className='font-normal'
+                        className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
+                          width: px(220),
                         }}
                       >
-                        Григорий Отрепьев
+                        {profile?.name}
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
                         }}
                       >
-                        ID: 75847575
+                        ID: {addLeadingZeros(profile?.id)}
                       </p>
                       <p
-                        className='font-normal'
+                        className="font-normal"
                         style={{
                           fontSize: px(15),
                           lineHeight: px(20),
@@ -308,28 +423,48 @@ export const TransferPage = () => {
                       </p>
                     </div>
                   </div>
-                  <p className='text-[20px] leading-[26px] text-[black] font-normal'>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                    }}
+                    className=" font-normal text-[black]"
+                  >
                     Новый управляющий
                   </p>
-                  <p className='mb-[20px] text-[15px] leading-[20px] text-[black] font-normal'>
+                  <p
+                    style={{
+                      fontSize: px(15),
+                      lineHeight: px(20),
+                      marginBottom: px(20),
+                    }}
+                    className=" font-normal  text-[black]"
+                  >
                     Кабинет нового управляющего должен быть заполнен, активен и подтвержден
                     модератором сайта
                   </p>
-                  <div className='mb-[10px]'>
+                  <div
+                    style={{
+                      marginBottom: px(10),
+                    }}
+                  >
                     <StyledInput
-                      onChange={(e) => changeHandler(e)}
+                      numberType
+                      onChange={e => changeHandler(e)}
                       value={value}
-                      placeholder='Введите ID кабинета ...'
+                      placeholder="Введите ID кабинета ..."
                       textOpacity={50}
                       placeholderOpacity={50}
                       isSettingsProfilePage
+                      error={!isValid}
                     />
                   </div>
                   <Button
+                    disabled={!isValid || !value}
                     height={60}
                     borderRadius={0}
-                    className='w-full'
-                    onClick={() => setConfirm(true)}
+                    className="w-full"
+                    onClick={() => handleConfirm(value)}
                   >
                     Отправить на заверение
                   </Button>
@@ -344,51 +479,74 @@ export const TransferPage = () => {
           onClickButtonSubmit={handleSubmit}
           onClickButtonClose={() => setConfirm(false)}
           /* title={'Временно заблокировать кабинет??'} */
-          buttonLeftText={'Отмена'}
-          buttonRightText={'Да'}
+          buttonLeftText="Отмена"
+          buttonRightText="Да"
         >
           <div
-            className='font-[400] self-center'
+            className="self-center font-[400]"
             style={{
               padding: `${px(21)} ${px(19)} ${px(19)} ${px(20)}`,
             }}
           >
-            <p className='text-center mb-[10px] text-[20px] leading-[26px] font-normal'>
+            <p
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+                marginBottom: px(10),
+              }}
+              className=" text-center font-normal "
+            >
               Подтверждение
             </p>
             <div
-              className='flex flex-row'
+              className="flex flex-row"
               style={{
                 gap: px(10),
               }}
             >
-              <img
-                className='rounded-[50%]'
-                src={user}
-                alt='user'
-                style={{
-                  height: px(60),
-                  width: px(60),
-                }}
-              />
+              {profileById?.avatar?.url ? (
+                <img
+                  className="rounded-[50%]"
+                  src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+                  alt="user"
+                  style={{
+                    height: px(60),
+                    width: px(60),
+                  }}
+                />
+              ) : (
+                <div
+                  style={{ height: px(60), width: px(60) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                >
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(40), lineHeight: px(43) }}
+                  >
+                    {profileById?.name?.charAt(0)?.toUpperCase() || ''}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <p
-                  className='font-normal'
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
+                    width: px(180),
                   }}
                 >
-                  Григорий Отрепьев
+                  {profileById?.name}
                 </p>
                 <p
-                  className='font-normal'
+                  className="font-normal"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                   }}
                 >
-                  ID: 75847575
+                  ID: {addLeadingZeros(profileById?.id)}
                 </p>
               </div>
             </div>
@@ -399,9 +557,9 @@ export const TransferPage = () => {
         <CustomAlert
           onClickButtonSubmit={() => setSubmit(false)}
           /* onClickButtonClose={() => setSubmit(false)} */
-          title={'Временно'}
+          title="Смена управляющего произошла успешно"
           single
-          buttonRightText={'Ок'}
+          buttonRightText="Ок"
         />
       )}
     </Main>

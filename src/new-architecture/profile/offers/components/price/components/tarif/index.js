@@ -1,0 +1,1 @@
+export { Tarif } from './tarif';

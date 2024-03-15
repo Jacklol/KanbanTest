@@ -1,5 +1,5 @@
 import { useDragControls } from 'framer-motion';
-import { createContext, useState } from 'react';
+import { createContext, useContext, useRef, useState } from 'react';
 
 export const StateContext = createContext();
 
@@ -10,7 +10,10 @@ export const StateProvider = ({ children }) => {
     svgUrl: 'FLAGRUSSIAN',
     iconUrl: '/russia.png',
   });
+
   const [selectedOptions, setSelectedOptions] = useState([]);
+  const scrollRef = useRef(null);
+
   const [selectedOptionsTitle, setSelectedOptionsTitle] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const dragControls = useDragControls();
@@ -62,6 +65,7 @@ export const StateProvider = ({ children }) => {
         handleShow,
         show,
         handleClose,
+        scrollRef,
       }}
     >
       {children}

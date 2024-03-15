@@ -1,158 +1,285 @@
-
 import {
   default as sliderImage1,
   default as sliderImage2,
   default as sliderImage3,
   default as sliderImage4,
 } from '@assets/images/slider/1.png';
-import Slider from './slider';
-import Banner from './banner';
-import { px } from '../constants/Px/index'
+import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { getRegistrationCard } from '../actions/profile';
+import bannerPlaceholder from '../assets/images/banner-placeholder.png';
+import { addLeadingZeros } from '../constants/Function';
+import { px } from '../constants/Px/index';
+import { ClubCardViewModal } from '../new-architecture/shared/modal';
+import { TypesIcon } from '../types/TypesIcon';
+import { Banner } from './banner';
+import { Icon } from './Icon';
+import { Modal } from './portals';
+import { Slider } from './slider';
 
-export const RegistrationCardModal = () => {
-  const data = [
-    { id: 1, title: 'Рекомендации', info: ['ID: 12643784', 'ID: 12643784'] },
-    { id: 2, title: 'Спортивная команда', info: 'Газмяс или ID: 12643784' },
-    { id: 3, title: 'Спортивный клуб', info: 'Вперпед или ID: 12643784' },
-    { id: 4, title: 'Книжка спортсмена', info: 'Вперпед или ID: 12643784' },
-    { id: 5, title: 'Клубная карта', info: ['0000000000000000', 'Classic'] },
-  ];
+export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, eventId } }) => {
+  const dispatch = useDispatch();
+  const [registrationCardData, setRegistrationCardData] = useState();
+  const [activeClubCard, setActiveClubCard] = useState();
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const result = await dispatch(getRegistrationCard({ profileId, eventId }));
+        if (result?.payload?.data) {
+          setRegistrationCardData(result?.payload?.data);
+        }
+      } catch (error) {
+        console.error('Error fetching registration card data:', error);
+      }
+    };
+    fetchData();
+  }, [profileId, eventId]);
+  useEffect(() => {
+    if (isOpen) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
 
+    return () => document.documentElement.classList.remove('lock');
+  }, [isOpen]);
+  // mapped received information
+  const registrationCardInformation = useMemo(
+    () => ({
+      id: `ID: ${addLeadingZeros(registrationCardData?.id) || '0000'}`,
+      name: `${registrationCardData?.name || ''} ${registrationCardData?.surname || ''}`,
+      recommends:
+        registrationCardData?.recommends?.map(r => `ID: ${addLeadingZeros(r.recommendedId)}`) || [],
+      sportAchievementsTeam: registrationCardData?.sportAchivments?.team || '',
+      sportAchievementsClub: registrationCardData?.sportAchivments?.club || '',
+      sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',
+      clubCards: registrationCardData?.ClubCardHolder || [],
+      images: registrationCardData?.departure?.images || [],
+    }),
+    [registrationCardData],
+  );
+  console.log(registrationCardInformation?.images);
+  console.log('registrationCardData', registrationCardData);
+  const [showCardTypeView, setShowCardTypeView] = useState(false);
+  console.log();
   return (
-    <div className='search ' style={{
-      paddingLeft:px(0),
-      paddingRight: px(0),
-      marginRight:px(-3),
-    }}>
-      <div  className='search-container-overflow ' >
-        <div className='flex flex-column outline-white' style={{
-          paddingBottom:px(20),
-        }}>
-          <p
-            className='font-light'
-            style={{
-              paddingTop: px(22),
-              paddingBottom: px(12),
-              fontSize: px(20),
-              lineHeight: px(26),
-              marginLeft:px(50)
-            }}
-          >
-            Регистрационная карта
-          </p>
-          <div  >
-            <Slider
-              images={[
-                { type: 'image', src: sliderImage1 },
-                { type: 'image', src: sliderImage2 },
-                { type: 'image', src: sliderImage3 },
-                { type: 'image', src: sliderImage4 },
-              ]}
-              sliderInRegistrationCard
-            />
-          </div>
-<div className='flex flex-column  ' style={{
-  paddingLeft:px(15),
-  paddingRight:px(15)
-}}>
-  <p
-    className='font-light'
-    style={{
-      fontSize: px(32),
-      lineHeight: px(43),
-      paddingLeft:px(51)
-    }}
-  >
-    Лариса Игра
-  </p>
-  <p
-    className='font-normal'
-    style={{
-      paddingBottom: px(20),
-      fontSize: px(20),
-      lineHeight: px(26),
-      paddingLeft:px(92)
-    }}
-  >
-    ID: 12643784
-  </p>
-
-
-      <p
-        className='font-light'
-        style={{
-          paddingBottom: px(25),
-          fontSize: px(32),
-          lineHeight: px(43),
-        }}
-      >
-        Гарантии
-      </p>
-
-      {data.map((item) => (
+    <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
+      <div className="cursor-pointer" style={{ height: px(290) }}>
+        <Slider
+          images={
+            registrationCardInformation?.images.length > 0
+              ? registrationCardInformation?.images?.map(item => ({
+                  type: 'image',
+                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                }))
+              : [
+                  // {
+                  //   type: 'image',
+                  //   src: `${bannerPlaceholder}` || '',
+                  // },
+                ]
+          }
+          isOpen={isOpen}
+        />
+      </div>
+      <div className="container">
         <div
-          className=' flex flex-column'
+          className="flex-column flex outline-white"
           style={{
-            paddingBottom: item.id == [data.length] ? px(20) : px(24),
+            paddingBottom: px(20),
           }}
         >
-          <p
-            className='font-normal'
-            style={{
-              fontSize: px(20),
-              lineHeight: px(26),
-            }}
+          <div
+            className="flex flex-col items-center justify-center"
+            style={{ paddingBottom: px(25) }}
           >
-            {item.title}
-          </p>
-
-          {item.id == 1 ? (
-            item.info.map((element) => (
-              <p
-                className='text-[#0a84fe] font-normal'
+            <p
+              className="... w-full truncate text-center font-light"
+              style={{
+                fontSize: px(32),
+                lineHeight: px(43),
+              }}
+            >
+              {registrationCardInformation?.name}
+            </p>
+            <p
+              className="font-normal"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(26),
+              }}
+            >
+              {registrationCardInformation?.id}
+            </p>
+          </div>
+          <div className="flex flex-col items-start justify-start">
+            <h3
+              className="font-light"
+              style={{
+                fontSize: px(32),
+                lineHeight: px(43),
+              }}
+            >
+              Оценка
+            </h3>
+            <p style={{ fontSize: px(15), lineHeight: px(20) }}>От владельцев объектов</p>
+            <div
+              className="flex items-center justify-center font-normal text-[#39CA1C]"
+              style={{
+                marginTop: px(25),
+                marginBottom: px(25),
+                fontSize: px(20),
+                lineHeight: px(26),
+                gap: px(10),
+              }}
+              aria-hidden
+            >
+              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                {[1, 2, 3, 4, 5].map(e => (
+                  <Icon
+                    key={e}
+                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                    width={px(15)}
+                    height={px(16)}
+                    viewBox="0 0 15 16"
+                  />
+                ))}
+              </div>
+              <p>10</p>
+              <p>Отзывов</p>
+            </div>
+            <div className="flex w-full flex-col items-start justify-start">
+              <h3
+                className="font-light"
                 style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
+                  paddingBottom: px(25),
+                  fontSize: px(32),
+                  lineHeight: px(43),
                 }}
               >
-                {element}
-              </p>
-            ))
-          ) : item.id==5? <div className='flex flex-row' style={{
-            gap:px(40)
-          }}>{item.info.map((element) => (
-
-            <p
-              className='text-[#0a84fe] font-normal'
+                Гарантии
+              </h3>
+              <div className="flex w-full flex-col " style={{ gap: px(24) }}>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Рекомендации</h4>
+                  {registrationCardInformation?.recommends.length > 0 ? (
+                    <div className="flex flex-col items-start justify-start">
+                      {registrationCardInformation?.recommends?.map(recommendedId => (
+                        <p key={recommendedId} style={{ fontSize: px(15), lineHeight: px(20) }}>
+                          {recommendedId}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    ''
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Спортивная команда</h4>
+                  {registrationCardInformation?.sportAchievementsTeam && (
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      className="w-full break-words"
+                    >
+                      {registrationCardInformation?.sportAchievementsTeam}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Спортивный клуб</h4>
+                  {registrationCardInformation?.sportAchievementsClub && (
+                    <p
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      className="w-full break-words"
+                    >
+                      {registrationCardInformation?.sportAchievementsClub}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Книжка спортсмена</h4>
+                  {registrationCardInformation?.sportAchievementsAthletesBook ? (
+                    <a
+                      href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                      className="... truncate text-[#0A84FE]"
+                      target="_blank"
+                      style={{ fontSize: px(15), lineHeight: px(20) }}
+                      rel="noreferrer"
+                    >
+                      Просмотреть изображение
+                    </a>
+                  ) : (
+                    ''
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="font-[400]">Клубные карты</h4>
+                  {registrationCardInformation?.clubCards?.length > 0
+                    ? registrationCardInformation?.clubCards?.map(item => (
+                        <div
+                          aria-hidden
+                          key={item?.id}
+                          className="flex items-center justify-start"
+                          style={{ gap: px(40) }}
+                          onClick={() => {
+                            setShowCardTypeView(true);
+                            setActiveClubCard(item);
+                          }}
+                        >
+                          <p className="text-[#0A84FE]">{item?.id}</p>
+                          <p className="text-[#0A84FE]">{item?.card?.name}</p>
+                        </div>
+                      ))
+                    : ''}
+                </div>
+              </div>
+            </div>
+            {/* <div
+              className="flex items-center justify-center font-normal text-[#39CA1C]"
               style={{
-                fontSize: px(15),
-                lineHeight: px(20),
+                marginBottom: px(20),
+                fontSize: px(20),
+                lineHeight: px(26),
+                gap: px(11),
               }}
+              // onClick={() => navigate('/object-feedback', { state: event?.id })}
+              aria-hidden
             >
-              {element}
-            </p>
-          ))}</div>: (
-            <p
-              className='text-[#0a84fe] font-normal'
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-            >
-              {item.info}
-            </p>
-          )}
+              <div className="flex flex-row" style={{ gap: px(4.7) }}>
+                {[1, 2, 3, 4, 5].map(e => (
+                  <Icon
+                    key={e}
+                    type={
+                      rating >= e - 0.5
+                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
+                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
+                    }
+                    width={px(15)}
+                    height={px(16)}
+                    viewBox="0 0 15 16"
+                  />
+                ))}
+              </div>
+              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
+              <p>Отзывов</p>
+            </div> */}
+          </div>
         </div>
-      ))}
-
-</div>
-           <Banner />
-
-        </div>
-
-    </div></div>
-
-
+      </div>
+      <div style={{ paddingBottom: px(20) }}>
+        <Banner />
+      </div>
+      {showCardTypeView && (
+        <ClubCardViewModal
+          showCardTypeView={showCardTypeView}
+          setShowCardTypeView={setShowCardTypeView}
+          data={activeClubCard}
+          removeDeleteButton
+        />
+      )}
+    </Modal>
   );
 };
+
+export default RegistrationCardModal;

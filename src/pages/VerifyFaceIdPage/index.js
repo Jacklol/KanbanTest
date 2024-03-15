@@ -3,11 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { authCodeDelete, signupBiometric } from '../../actions/auth';
+import { deleteBiometric } from '../../actions/profile';
 import { signupChallenge } from '../../api/auth';
 import { CustomAlert, Main, Switch } from '../../components';
 import { Icon } from '../../components/Icon';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
+import { isBiometricSelector } from '../../selectors/auth';
 
 const cbor = require('cbor');
 
@@ -15,9 +17,9 @@ export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  // const isBiometric = useSelector(isBiometricSelector);
+  const isBiometric = useSelector(isBiometricSelector);
+  const [toggle, setToggle] = useState(!!isBiometric);
 
-  const [toggle, setToggle] = useState(false);
   const [error, setError] = useState(false);
 
   const handleNavigate = async ({ patch, deleteCode }) => {
@@ -36,13 +38,16 @@ export const VerifyFaceIdPage = () => {
     event.preventDefault();
     try {
       const response = await signupChallenge(cbor.encode({}));
-      console.log(response, 'res');
+
+      console.log('$$$ response', response);
+
       const parsedOptions = await cbor.decodeFirstSync(response?.data);
-      console.log(parsedOptions, 'parsedOptions');
+
       const credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-      console.log(credential, 'credential');
+
+      console.log('$$$ credential', credential);
 
       const responseBiometric = await dispatch(
         signupBiometric(
@@ -56,10 +61,9 @@ export const VerifyFaceIdPage = () => {
           }),
         ),
       );
-      console.log('response biometric', responseBiometric);
-    } catch {
-      console.log(error, 'error');
-      // setError(true);
+    } catch (error_) {
+      console.log('$$$ error', error_);
+      console.log(error_, 'error');
     }
   };
 
@@ -68,7 +72,9 @@ export const VerifyFaceIdPage = () => {
     setError(false);
   };
   const onClickToggle = event => {
-    if (!toggle) {
+    if (toggle) {
+      dispatch(deleteBiometric());
+    } else {
       genKey(event);
     }
   };
@@ -79,11 +85,12 @@ export const VerifyFaceIdPage = () => {
 
   return (
     <Main
-      navigatePatch="/user-profile"
+      navigatePatch="/profile"
       title="Вход и Надежность"
       light
       lineHeight={32}
       paddingBottom
+      titleWidth
     >
       <div
         style={{
@@ -102,6 +109,7 @@ export const VerifyFaceIdPage = () => {
             style={{
               fontSize: px(20),
               lineHeight: px(26),
+              width: px(219),
             }}
             className="font-normal"
           >

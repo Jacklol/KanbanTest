@@ -1,52 +1,79 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 
 import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
-import { selectionsDate } from '../../constants/Component';
+import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
 
+  const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
+  const linkToMenu =
+    activeId === 100_000_000 || activeId === undefined
+      ? '/profile'
+      : activeType === 'object'
+        ? '/user-object'
+        : '/user-competition';
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  const renderTextContent = () => {
+    if (!state?.blockMessage) return '';
+
+    return (
+      <div className="flex items-center justify-center">
+        <div style={{ width: px(172) }}>
+          <p
+            style={{ fontSize: px(20), lineHeight: px(26), wordBreak: 'break-word' }}
+            className="line-clamp-3 text-center font-normal opacity-50"
+          >
+            {state?.blockMessage || ''}
+          </p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderEndTimeContent = () => {
+    if (!state?.endDate?.slice(11, 16)) return '';
+
+    const formattedTime = `${state?.endDate?.slice(11, 16)}`;
+
+    const formattedData = `${formatDate({
+      day: state?.endDate?.slice(8, 10),
+      month: state?.endDate?.slice(5, 7),
+      year: state?.endDate?.slice(0, 4),
+    })}`;
+
+    return (
+      <div className="card__popup">
+        <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
+        <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
+          {`${formattedTime} ${state?.endDate?.slice(8, 10)}.${state?.endDate?.slice(5, 7)}.
+          ${state?.endDate?.slice(0, 4)}`}
+        </p>
+      </div>
+    );
+  };
+
   return (
     <div className="global-container">
       <main>
-        <HomeAddPopup path="/user-profile">
-          {state?.text && (
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-              className="font-normal opacity-50"
-            >
-              {state?.text}
-            </p>
-          )}
-          {state?.endTime?.hour && (
-            <div className="card__popup">
-              <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
-              <p
-                style={{
-                  fontSize: px(20),
-                  lineHeight: px(26),
-                }}
-                className="font-normal opacity-50"
-              >
-                {`${state?.endTime?.hour} ${state?.endDate?.day}.${selectionsDate?.month?.indexOf(
-                  state?.endDate?.month,
-                )}.${String(state?.endDate?.year).slice(2, 4)}`}
-              </p>
-            </div>
-          )}
+        <HomeAddPopup path={linkToMenu}>
+          {renderTextContent()}
+          {renderEndTimeContent()}
         </HomeAddPopup>
       </main>
     </div>
   );
 };
+
+export default HolidayPage;

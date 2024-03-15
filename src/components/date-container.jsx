@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { px } from '../constants/Px';
-import { getFormatDate } from '../constants/Function';
+
 import { userCardMonthDate } from '../constants/Component';
+import { getFormatDate } from '../constants/Function';
+import { px } from '../constants/Px';
 
 export const DateContainer = ({ itemDate }) => {
   const ref = useRef();
@@ -24,7 +25,7 @@ export const DateContainer = ({ itemDate }) => {
   return (
     <div
       ref={ref}
-      className='flex justify-center z-50 duration-300'
+      className="z-50 flex justify-center duration-300"
       style={{
         position: 'sticky',
         top: px(69),
@@ -34,18 +35,22 @@ export const DateContainer = ({ itemDate }) => {
       <p
         className={`${
           scrolling ? 'shadow-[0px_3px_6px_0_rgba(0,0,0,0.3)]' : ''
-        } mb-[10px] px-[15px] py-[5px] text-[15px] leading-[20px] font-bold z-50 bg-white rounded-[50px] duration-300`}
+        } z-50 bg-white font-bold duration-300`}
+        style={{
+          marginBottom: px(10),
+          borderRadius: px(50),
+          padding: `${px(5)} ${px(15)} ${px(5)} ${px(15)} `,
+          fontSize: px(15),
+          lineHeight: px(20),
+        }}
       >{`${
         formatDate === itemDate
-          ? 'Сегодня, ' +
-            itemDate.split('.')[0] +
-            ' ' +
-            userCardMonthDate[itemDate.split('.')[1] - 1].toLowerCase()
-          : itemDate.split('.')[0] +
-            ' ' +
-            userCardMonthDate[itemDate.split('.')[1] - 1].toLowerCase() +
-            ' ' +
-            itemDate.split('.')[2]
+          ? `Сегодня, ${itemDate.split('.')[0]} ${userCardMonthDate[
+              itemDate.split('.')[1] - 1
+            ].toLowerCase()}`
+          : `${itemDate.split('.')[0]} ${userCardMonthDate[
+              itemDate.split('.')[1] - 1
+            ].toLowerCase()} ${itemDate.split('.')[2]}`
       }`}</p>
     </div>
   );

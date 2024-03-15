@@ -1,70 +1,84 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
+// eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
+
 import { getNotification } from '../../actions/notification';
-import { Banner, FooterSlider, HeaderWithSearch, DateContainer } from '../../components';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px/index';
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
+import user from '../../assets/images/jonnyDeph.jpg';
+import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
 import {
+  NotificationTypeInvite,
+  NotificationTypeInviteRequest,
+  NotificationTypeInviteResponse,
+} from '../../components/notification-type';
+import { NotificationTypeInviteResponseDirect } from '../../components/notification-type/notification-type-invite-response-direct';
+import { RegistrationCardModal } from '../../components/registration-card-modal';
+import { StateContext } from '../../components/state-provider';
+import { getFormatDate, getFormatDateHours } from '../../constants/Function';
+import { px } from '../../constants/Px/index';
+import { Icon } from '../../new-architecture/shared';
+import { formatCreditCardNumber } from '../../new-architecture/utils/format-credit-card-number';
+import {
+  eventDateSelector,
   eventNameSelector,
   notificationEventsSelector,
   notificationSelector,
-  eventDateSelector,
   offersSelector,
 } from '../../selectors/notification';
-import user from '../../assets/images/jonnyDeph.jpg';
-import { getFormatDate, getFormatDateHours } from '../../constants/Function';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const NotificationsPage = () => {
-  const dispatch = useDispatch();
-  const { pathname } = useLocation();
+  const { state } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
-  const paymentMethodsRef = useRef(null);
+  // states for RegistrationCardModal
+  const [registrationCardProfileId, setRegistrationCardProfileId] = useState();
+  const [registrationEventId, setRegistrationEventId] = useState();
+
   const events = useSelector(notificationEventsSelector);
   const notification = useSelector(notificationSelector);
+  const offers = useSelector(offersSelector);
   const eventName = useSelector(eventNameSelector);
   const eventDate = useSelector(eventDateSelector);
-  const offers = useSelector(offersSelector);
-  const [searchReq, setSearchReq] = useState('');
+  const dispatch = useDispatch();
 
-  const [showAdd, setShowAdd] = useState(false);
   const [id, setId] = useState(1);
   const [eventId, setEventId] = useState(0);
-  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [data, setData] = useState(notification);
+  const [searchReq, setSearchReq] = useState('');
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [menuToggleOpen, setMenuToggleOpen] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
 
-  const handleChangeId = (id) => {
+  useEffect(() => {
+    if (id === 1) {
+      if (eventId === 0) {
+        setData(notification);
+      } else {
+        setData(events?.filter(ev => ev?.eventName === eventId)[0]?.notifications);
+      }
+    } else {
+      setData(offers);
+    }
+  }, [eventId, events, id, notification, offers]);
+  const handleChangeId = id => {
     setId(id);
     setEventId(0);
   };
 
-  const handleChangeEventId = (eventId) => {
+  const handleChangeEventId = eventId => {
     setEventId(eventId);
   };
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   useEffect(() => {
     dispatch(getNotification());
   }, []);
 
-  useEffect(() => {
-    if (id === 1) {
-      eventId === 0
-        ? setData(notification)
-        : setData(events?.filter((ev) => ev?.eventName === eventId)[0].notifications);
-    } else {
-      setData(offers);
-    }
-  }, [eventId, events, id, notification, offers]);
-
   return (
-    <div className='global-container'>
+    <div className="global-container">
       {!menuToggleOpen && <Banner />}
-
       <HeaderWithSearch
         menuToggleOpen={menuToggleOpen}
         setMenuToggleOpen={setMenuToggleOpen}
@@ -86,9 +100,11 @@ export const NotificationsPage = () => {
             gap: px(10),
             paddingLeft: px(15),
           }}
-          className='flex '
+          className="flex "
         >
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -101,6 +117,8 @@ export const NotificationsPage = () => {
             Уведомления
           </button>
           <button
+            aria-hidden
+            type="button"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -113,20 +131,18 @@ export const NotificationsPage = () => {
             Предложения
           </button>
         </div>
-
         <div
           style={{
             paddingTop: px(20),
             paddingBottom: px(22),
             paddingLeft: px(15),
           }}
-          ref={paymentMethodsRef}
         >
-          <FooterSlider slidesPerView='auto' gap={10}>
+          <FooterSlider slidesPerView="auto" gap={10}>
             <SwiperSlide
               key={0}
               style={{
-                width: px(60),
+                width: px(64),
                 height: px(38),
               }}
               onClick={() => handleChangeEventId(0)}
@@ -141,7 +157,7 @@ export const NotificationsPage = () => {
                   height: px(38),
                   paddingLeft: px(15),
                 }}
-                className='flex items-center  border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointer'
+                className="flex cursor-pointer  items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
               >
                 Все
               </div>
@@ -165,14 +181,13 @@ export const NotificationsPage = () => {
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),
-
                     borderRadius: px(50),
                     height: px(38),
                     paddingLeft: px(15),
                   }}
-                  className='flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal cursor-pointers'
+                  className="cursor-pointers flex items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
                 >
-                  {item?.length > 8 ? `${item.substring(0, 8)}...` : item}
+                  {item?.length > 8 ? `${item.slice(0, 8)}...` : item}
                 </div>
               </SwiperSlide>
             ))}
@@ -183,110 +198,242 @@ export const NotificationsPage = () => {
             position: 'relative',
           }}
         >
-          <div className={`relative flex flex-col gap-[10px]`}>
-            {!!data?.length ? (
-              eventDate.map((itemDate) => (
-                <div
-                  style={{
-                    position: 'relative',
-                  }}
-                >
-                  {data
-                    ?.filter((item) =>
-                      item?.content.toLowerCase().includes(searchReq.toLowerCase()),
-                    )
-                    ?.filter((item) => getFormatDate(item?.createdAt, true).trim() === itemDate)
-                    .length > 0 ? (
-                    <>
-                      <DateContainer itemDate={itemDate} />
-                      <div className={`relative flex flex-col gap-[10px]`}>
-                        {data
-                          ?.filter((item) =>
-                            item?.content.toLowerCase().includes(searchReq.toLowerCase()),
-                          )
-                          ?.filter(
-                            (item) => getFormatDate(item?.createdAt, true).trim() === itemDate,
-                          )
-                          ?.map((item) => (
-                            <div
-                              key={item?.id}
-                              style={{
-                                paddingRight: px(15),
-                                paddingLeft: px(15),
-                              }}
-                              className='flex'
-                            >
+          <div className="relative flex flex-col" style={{ gap: px(10) }}>
+            {data?.length
+              ? eventDate.map(itemDate => (
+                  <div key={data?.id} style={{ position: 'relative' }}>
+                    {data
+                      ?.filter(
+                        item =>
+                          item?.body.message?.toLowerCase().includes(searchReq.toLowerCase()) ||
+                          (item?.body.name &&
+                            item?.body.name.toLowerCase().includes(searchReq.toLowerCase())) ||
+                          (item?.body.cardName &&
+                            item?.body.cardName.toLowerCase().includes(searchReq.toLowerCase())) ||
+                          (item?.body.cardStatus &&
+                            `${item?.body.cardStatus}%`.includes(searchReq)) ||
+                          (item?.body.openUntill &&
+                            new Date(item?.body.openUntill)
+                              .toLocaleDateString()
+                              .includes(searchReq)) ||
+                          (item?.body.holderName &&
+                            item?.body.holderName
+                              .toLowerCase()
+                              .includes(searchReq.toLowerCase())) ||
+                          (item?.body.holderProfileId &&
+                            `${item?.body.holderProfileId}`.includes(searchReq)) ||
+                          (item?.body.eventName &&
+                            item?.body.eventName.toLowerCase().includes(searchReq.toLowerCase())) ||
+                          (item?.body.cardActiveDate &&
+                            item?.body.cardActiveDate.includes(searchReq)) ||
+                          (item?.body.cardType &&
+                            item?.body.cardType === 'DISCOUNT' &&
+                            searchReq.toLowerCase().includes('скидочная')) ||
+                          (item?.body.cardType === 'CLUB' &&
+                            searchReq.toLowerCase().includes('клубная')) ||
+                          (item?.body.cardType &&
+                            (searchReq.toLowerCase().includes('запрос карты'.toLowerCase()) ||
+                              (item?.body.cardType === 'DISCOUNT' &&
+                                searchReq.toLowerCase().includes('скидочная')) ||
+                              (item?.body.cardType === 'CLUB' &&
+                                searchReq.toLowerCase().includes('клубная')) ||
+                              (searchReq.toLowerCase().includes('запрос'.toLowerCase()) &&
+                                (item?.body.cardType === 'DISCOUNT' ||
+                                  item?.body.cardType === 'CLUB')))) ||
+                          (item?.body.holderPlastic &&
+                            item?.body.holderPlastic === searchReq.replace('№', '')),
+                      )
+                      ?.filter(item => getFormatDate(item?.createdAt, true).trim() === itemDate)
+                      .length > 0 ? (
+                      <>
+                        <DateContainer itemDate={itemDate} />
+                        <div className="relative flex flex-col " style={{ gap: px(10) }}>
+                          {data
+                            ?.filter(
+                              item =>
+                                item?.body.message
+                                  ?.toLowerCase()
+                                  .includes(searchReq.toLowerCase()) ||
+                                (item?.body.name &&
+                                  item?.body.name
+                                    .toLowerCase()
+                                    .includes(searchReq.toLowerCase())) ||
+                                (item?.body.cardName &&
+                                  item?.body.cardName
+                                    .toLowerCase()
+                                    .includes(searchReq.toLowerCase())) ||
+                                (item?.body.cardStatus &&
+                                  `${item?.body.cardStatus}%`.includes(searchReq)) ||
+                                (item?.body.openUntill &&
+                                  new Date(item?.body.openUntill)
+                                    .toLocaleDateString()
+                                    .includes(searchReq)) ||
+                                (item?.body.holderName &&
+                                  item?.body.holderName
+                                    .toLowerCase()
+                                    .includes(searchReq.toLowerCase())) ||
+                                (item?.body.holderProfileId &&
+                                  `${item?.body.holderProfileId}`.includes(searchReq)) ||
+                                (item?.body.eventName &&
+                                  item?.body.eventName
+                                    .toLowerCase()
+                                    .includes(searchReq.toLowerCase())) ||
+                                (item?.body.cardActiveDate &&
+                                  item?.body.cardActiveDate.includes(searchReq)) ||
+                                (item?.body.cardType &&
+                                  item?.body.cardType === 'DISCOUNT' &&
+                                  searchReq.toLowerCase().includes('скидочная')) ||
+                                (item?.body.cardType === 'CLUB' &&
+                                  searchReq.toLowerCase().includes('клубная')) ||
+                                (item?.body.cardType &&
+                                  (searchReq.toLowerCase().includes('запрос карты'.toLowerCase()) ||
+                                    (item?.body.cardType === 'DISCOUNT' &&
+                                      searchReq.toLowerCase().includes('скидочная')) ||
+                                    (item?.body.cardType === 'CLUB' &&
+                                      searchReq.toLowerCase().includes('клубная')) ||
+                                    (searchReq.toLowerCase().includes('запрос'.toLowerCase()) &&
+                                      (item?.body.cardType === 'DISCOUNT' ||
+                                        item?.body.cardType === 'CLUB')))) ||
+                                (item?.body.holderPlastic &&
+                                  item?.body.holderPlastic === searchReq.replace('№', '')),
+                            )
+                            ?.filter(
+                              item => getFormatDate(item?.createdAt, true).trim() === itemDate,
+                            )
+                            .map(item => (
                               <div
+                                key={item?.id}
                                 style={{
-                                  width: px(51),
-                                  paddingTop: px(5),
-                                  paddingBottom: px(14),
+                                  paddingRight: px(15),
+                                  paddingLeft: px(15),
+                                  gap: px(10),
                                 }}
-                                className='flex flex-col justify-between'
+                                className="flex "
                               >
-                                <div>
-                                  <p
-                                    style={{
-                                      fontSize: px(15),
-                                      lineHeight: px(20),
-                                      color: item?.isRead ? '#000000' : '#FF0A0A',
-                                    }}
-                                  >
-                                    {getFormatDateHours(item?.createdAt)}
-                                  </p>
-                                </div>
-                                <img
-                                  alt='avatar'
+                                <div
                                   style={{
-                                    width: px(40),
-                                    height: px(40),
-                                    borderRadius: px(40),
+                                    width: px(51),
+                                    paddingTop: px(5),
+                                    paddingBottom: px(14),
                                   }}
-                                  src={user}
-                                />
+                                  className="flex flex-col justify-between "
+                                >
+                                  <div>
+                                    <p
+                                      style={{
+                                        fontSize: px(15),
+                                        lineHeight: px(20),
+                                        color: item?.isRead ? '#000000' : '#FF0A0A',
+                                      }}
+                                    >
+                                      {getFormatDateHours(item?.createdAt)}
+                                    </p>
+                                  </div>
+                                  <div
+                                    style={{ width: px(40), height: px(40), borderRadius: px(100) }}
+                                  >
+                                    {item?.notificationAvatar ? (
+                                      <img
+                                        alt="avatar"
+                                        style={{
+                                          width: px(40),
+                                          height: px(40),
+                                          borderRadius: px(40),
+                                        }}
+                                        src={`${process.env.REACT_APP_STATIC_URL}${item?.notificationAvatar}`}
+                                      />
+                                    ) : (
+                                      // <img
+                                      //   alt="avatar"
+                                      //   style={{
+                                      //     width: px(40),
+                                      //     height: px(40),
+                                      //     borderRadius: px(40),
+                                      //   }}
+                                      //   src={avatarPlaceholder}
+                                      // />
+                                      <div
+                                        style={{ height: px(40), width: px(40) }}
+                                        className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                                      >
+                                        <p
+                                          className="font-light text-black"
+                                          style={{ fontSize: px(32), lineHeight: px(43) }}
+                                        >
+                                          {item?.body?.name
+                                            ? item?.body?.name?.charAt(0)?.toUpperCase()
+                                            : item?.body?.eventName?.charAt(0)?.toUpperCase()}
+                                        </p>
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                                <div
+                                  style={{
+                                    paddingLeft: px(10),
+                                    paddingRight: px(10),
+                                    minWidth: px(240),
+                                    borderRadius: px(10),
+                                  }}
+                                  className="flex  flex-1 flex-col bg-[#F7F9FC]"
+                                >
+                                  {item?.notificationType === 'INVITE_REQUEST' ? (
+                                    <NotificationTypeInviteRequest
+                                      item={item}
+                                      states={{
+                                        setRegistrationCardModalOpen,
+                                        setRegistrationCardProfileId,
+                                        setRegistrationEventId,
+                                      }}
+                                    />
+                                  ) : item?.notificationType === 'INVITE' ? (
+                                    <NotificationTypeInvite item={item} />
+                                  ) : item?.notificationType === 'INVITE_RESPONSE' ? (
+                                    <NotificationTypeInviteResponse item={item} />
+                                  ) : item?.notificationType === 'INVITE_RESPONSE_DIRECT' ? (
+                                    <NotificationTypeInviteResponseDirect item={item} />
+                                  ) : (
+                                    ''
+                                  )}
+                                </div>
                               </div>
-                              <div
-                                style={{
-                                  paddingLeft: px(10),
-                                }}
-                                className='flex  flex-col flex-1 bg-[#F7F9FC] rounded-[10px]'
-                              >
-                                <p>{item?.content}</p>
-                              </div>
-                            </div>
-                          ))}
+                            ))}
+                        </div>
+                      </>
+                    ) : (
+                      <div>
+                        <p
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                          }}
+                          className="whitespace-pre-wrap text-center font-normal opacity-50"
+                        >
+                          {`По вашему запросу ничего\nне найдено`}
+                        </p>
                       </div>
-                    </>
-                  ) : (
-                    <div>
-                      <p
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }}
-                        className='font-normal opacity-50 whitespace-pre-wrap text-center'
-                      >
-                        {`По вашему запросу ничего\nне найдено`}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              ))
-            ) : (
-              <div>
-                <p
-                  style={{
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                  }}
-                  className='font-normal opacity-50 whitespace-pre-wrap text-center'
-                >
-                  {`По вашему запросу ничего\nне найдено`}
-                </p>
-              </div>
-            )}
+                    )}
+                  </div>
+                ))
+              : // <div>
+                //   <p
+                //     style={{
+                //       fontSize: px(20),
+                //       lineHeight: px(26),
+                //     }}
+                //     className="whitespace-pre-wrap text-center font-normal opacity-50"
+                //   >
+                //     {`По вашему запросу ничего\nне найдено`}
+                //   </p>
+                // </div>
+                null}
           </div>
         </div>
+        <RegistrationCardModal
+          isOpen={registrationCardModalOpen}
+          onClose={() => setRegistrationCardModalOpen(false)}
+          data={{ profileId: registrationCardProfileId, eventId: registrationEventId }}
+        />
       </main>
     </div>
   );

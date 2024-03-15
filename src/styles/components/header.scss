@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   z-index: 100;
-  
+
   &__input:focus {
     outline: none !important;
   }
@@ -32,13 +32,12 @@
   }
   &__item {
     &-text {
-      font-size: px(12);
+      font-size: px(20);
       line-height: px(16);
-      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: px(90);
+      margin-right: px(70);
       font-weight: 700;
     }
   }
@@ -69,14 +68,11 @@
         background-color: transparent;
       }
     }
-    &:hover {
-      background-color: rgb(231, 231, 231);
-    }
+
     &.notifications {
       position: relative;
       span {
         position: absolute;
-        width: px(31);
         height: px(23);
         border-radius: px(20);
         background-color: #ff0a0a;
@@ -88,6 +84,13 @@
         justify-content: center;
         top: 0;
         right: px(-12.5);
+        width: px(31);
+        height: px(23);
+        &.circle {
+          width: px(23.8);
+          height: px(23);
+          right: px(0);
+        }
       }
     }
   }

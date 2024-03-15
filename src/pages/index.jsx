@@ -3,6 +3,9 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { CompetitionStack } from '../new-architecture/competition';
+import { ObjectStack } from '../new-architecture/object';
+import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
 import { AccountControl } from './AccountControlPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
@@ -14,9 +17,11 @@ import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
 import { BookingPage } from './BookingPage';
-import { CardsTypesPage } from './CardsTypesPage';
+import { CardsTypesProfilePage } from './CardsTypesProfilePage';
+import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
+import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
@@ -30,7 +35,6 @@ import { FavouritesPage } from './FavouritesPage';
 import { FeedbackPage } from './FeedbackPage';
 import { FilterPage } from './FilterPage';
 import { FinanceMainPage } from './FinanceMainPage';
-import { FinancePage } from './FinancePage';
 import { History } from './History';
 import { HolidayPage } from './HolidayPage';
 import { HomePage } from './HomePage';
@@ -47,16 +51,19 @@ import { NotificationsPage } from './NotificationsPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
 import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
-import { ObjectPage } from './ObjectPage';
+import { ObjectNewsPage } from './ObjectNewsPage';
+import { OfferMenuPage } from './OfferMenuPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
 import { PrivacyPage } from './PrivacyPage';
-import { ProfilePage } from './ProfilePage';
 import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
-import { RulesAndConditionsPage } from './RulesAndConditionsPage';
+import { SchemaPage } from './SchemaPage';
+import { SectorPage } from './SectorPage';
+import { SelectionPage } from './SelectionPage';
+import { SelectProfile } from './SelectProfilePage';
 import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
@@ -66,7 +73,8 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
-import { UserProfile } from './UserProfile';
+import { UserCompetitionPage } from './UserCompetition';
+import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (
@@ -74,10 +82,18 @@ export const Router = () => (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route
-        path={routes.profile}
+        path="/old-offers"
         element={
           <RootRouter>
-            <ProfilePage />
+            <OfferMenuPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.selectProfile}
+        element={
+          <RootRouter>
+            <SelectProfile />
           </RootRouter>
         }
       />
@@ -99,14 +115,6 @@ export const Router = () => (
         }
       />
       <Route
-        path={routes.finance}
-        element={
-          <RootRouter>
-            <FinancePage />
-          </RootRouter>
-        }
-      />
-      <Route
         path={routes.objectDescription}
         element={
           <RootRouter>
@@ -114,11 +122,19 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.userProfile}
+      {/* <Route
+        path={routes.userObject}
         element={
           <RootRouter>
-            <UserProfile />
+            <UserObjectPage />
+          </RootRouter>
+        }
+      /> */}
+      <Route
+        path={routes.userCompetition}
+        element={
+          <RootRouter>
+            <UserCompetitionPage />
           </RootRouter>
         }
       />
@@ -133,14 +149,7 @@ export const Router = () => (
 
       <Route path={routes.openSoon} element={<OpenSoonPage />} />
 
-      <Route
-        path={routes.sms}
-        element={
-          <RootRouter>
-            <SMSPage />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.sms} element={<SMSPage />} />
 
       <Route
         path={routes.verifyFaceId}
@@ -258,6 +267,14 @@ export const Router = () => (
         }
       />
       <Route
+        path={routes.chatWithSupport}
+        element={
+          <RootRouter>
+            <ChatWithSupport />
+          </RootRouter>
+        }
+      />
+      <Route
         path={routes.addCard}
         element={
           <RootRouter>
@@ -282,14 +299,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.accountControl}
         element={
           <RootRouter>
             <AccountControl />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.blockTheAccount}
         element={
@@ -339,19 +356,20 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.test}
-        element={
-          <RootRouter>
-            <Test />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.test} element={<Test />} />
       <Route
         path={routes.cardTypes}
         element={
           <RootRouter>
             <CardsTypesPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.cardsTypesProfile}
+        element={
+          <RootRouter>
+            <CardsTypesProfilePage />
           </RootRouter>
         }
       />
@@ -411,14 +429,7 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
-        path={routes.objectFeedback}
-        element={
-          <RootRouter>
-            <ObjectFeedbackPage />
-          </RootRouter>
-        }
-      />
+      <Route path={routes.objectFeedback} element={<ObjectFeedbackPage />} />
       <Route
         path={routes.demand}
         element={
@@ -472,19 +483,55 @@ export const Router = () => (
         }
       />
 
+      <Route
+        path={`${routes.objectNews}`}
+        element={
+          <RootRouter>
+            <ObjectNewsPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={`${routes.shema}`}
+        element={
+          <RootRouter>
+            <SchemaPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.sector}
+        element={
+          <RootRouter>
+            <SectorPage />
+          </RootRouter>
+        }
+      />
+
+      <Route
+        path={routes.selection}
+        element={
+          <RootRouter>
+            <SelectionPage />
+          </RootRouter>
+        }
+      />
+
       <Route path={routes.filter} element={<FilterPage />} />
       <Route path={routes.login} element={<LoginPage />} />
       <Route path={routes.registration} element={<RegistrationPage />} />
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      <Route path={`${routes.object}/:id`} element={<ObjectPage />} />
       <Route path={routes.booking} element={<BookingPage />} />
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
-      <Route path={routes.rulesAndConditions} element={<RulesAndConditionsPage />} />
     </Routes>
+    <ProfileStack />
+    <ObjectStack />
+    <CompetitionStack />
   </StateProvider>
 );

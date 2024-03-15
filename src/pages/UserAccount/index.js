@@ -1,8 +1,15 @@
 import React, { useContext, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getProfile } from '../../actions/profile';
 import { Header, Menu } from '../../components';
 import { StateContext } from '../../components/state-provider';
-import { getProfile } from '../../actions/profile';
-import { useDispatch, useSelector } from 'react-redux';
+import {
+  menuCompetitionItems,
+  menuObjectItems,
+  menuProfileItems,
+} from '../../constants/Component/menu';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
 export const UserAccount = () => {
@@ -10,6 +17,15 @@ export const UserAccount = () => {
   const dispatch = useDispatch();
 
   const profile = useSelector(profileSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
+
+  const data =
+    activeId === 100_000_000 || activeId === undefined
+      ? menuProfileItems
+      : activeType === 'object'
+        ? menuObjectItems
+        : menuCompetitionItems;
 
   useEffect(() => {
     if (!profile?.id) {
@@ -17,12 +33,16 @@ export const UserAccount = () => {
     }
   }, [profile?.id]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className='global-container'>
+    <div className="global-container">
       <main>
-        <div className='bg-[white]'>
+        <div className="bg-[white]">
           <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-          <Menu />
+          <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
         </div>
       </main>
     </div>

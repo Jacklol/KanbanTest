@@ -1,46 +1,54 @@
-import ad2Image from '@assets/images/ad-2.png';
-import ad3Image from '@assets/images/ad-3.png';
-import ad5Image from '@assets/images/ad-5.png';
-import boomImage from '@assets/images/boom.png';
-import cocktailImage from '@assets/images/cocktail.png';
-import icecreamImage from '@assets/images/icecream.png';
-import {
-  default as sliderImage1,
-  default as sliderImage2,
-  default as sliderImage3,
-  default as sliderImage4,
-  default as sliderImage5,
-} from '@assets/images/slider/1.png';
+import ad1Image from '@assets/images/ads/1.png';
+import ad2Image from '@assets/images/ads/2.png';
+import ad3Image from '@assets/images/ads/3.png';
+import ad4Image from '@assets/images/ads/4.png';
+import ad5Image from '@assets/images/ads/5.png';
+import ad6Image from '@assets/images/ads/6.png';
+import ad7Image from '@assets/images/ads/7.png';
+import ad8Image from '@assets/images/ads/8.png';
+// import ad2Image from '@assets/images/ad-2.png';
+// import ad3Image from '@assets/images/ad-3.png';
+// import ad5Image from '@assets/images/ad-5.png';
+import mapBtnImg from '@assets/images/map-btn-img.png';
+import sliderImage1 from '@assets/images/slider/new1.png';
+import sliderImage2 from '@assets/images/slider/new2.png';
+import sliderImage3 from '@assets/images/slider/new3.png';
+import sliderImage4 from '@assets/images/slider/new4.png';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
-import { MapButton } from '@components/map-btn';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import SettingsButton from '@components/settings-button';
-import { useContext, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Banner from '../../components/banner';
-import EventsCards from '../../components/events-cards';
-import { StateContext } from '../../components/state-provider';
-import { px } from '../../constants/Px';
-import { regexEmail } from './../../constants/Component/index';
-import { Icon } from '../../components/Icon';
-import { TypesIcon } from '../../types/TypesIcon';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { subscribeSelector } from '../../selectors/subscription';
-import { addSubscription } from '../../actions/subscription';
-import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
-import { profileSelector } from '../../selectors/profile';
-import { getProfile } from '../../actions/profile';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getProfile } from '../../actions/profile';
+import { addSubscription } from '../../actions/subscription';
+import { Banner } from '../../components/banner';
+import { CookiesModal } from '../../components/cookies-modal';
+import { EventsCards } from '../../components/events-cards';
+import { Icon } from '../../components/Icon';
+import { StateContext } from '../../components/state-provider';
+import { regexEmail } from '../../constants/Component/index';
+import { px } from '../../constants/Px';
+import LogoIcon from '../../new-architecture/icons/logo';
+import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
+import { DraggableModal as VideoModal } from '../../new-architecture/shared/modal';
+import { cardsSelector } from '../../selectors/event';
+import { profileSelector } from '../../selectors/profile';
+import { subscribeSelector } from '../../selectors/subscription';
+import { TypesIcon } from '../../types/TypesIcon';
+import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
 
   const profile = useSelector(profileSelector);
+  const cards = useSelector(cardsSelector);
 
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -53,7 +61,9 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
+  const [openCookies, setOpenCookies] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -66,29 +76,25 @@ export const HomePage = () => {
   };
 
   const dispatch = useDispatch();
-  const isSubscribed = useSelector(subscribeSelector)
+  const isSubscribed = useSelector(subscribeSelector);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = e => {
     e.preventDefault();
 
-    dispatch(addSubscription({ email: subscription }))
-    setIsChecked(isSubscribed)
-   
+    dispatch(addSubscription({ email: subscription }));
+    setIsChecked(isSubscribed);
+    setShowSubscriptionPopup(true);
   };
 
-  const handleChangeEmail = (e) => {
+  const handleChangeEmail = e => {
     setSubscription(e);
 
     setIsValidEmail(regexEmail.test(e));
   };
 
-  const handleNavigateMap = () => {
-    navigate('/map');
-  };
-
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = document.documentElement.scrollTop;
+      const { scrollTop } = document.documentElement;
       if (scrollTop > prevScrollTop.current + 3) {
         setScrollActive(false);
       } else if (scrollTop < prevScrollTop.current - 1) {
@@ -138,264 +144,442 @@ export const HomePage = () => {
   }, [pathname]);
 
   useEffect(() => {
-    showSearch ? disableBodyScroll(document.querySelector('body')) : enableBodyScroll(document.querySelector('body'))
-  }, [showSearch])
+    if (showSearch) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
+  }, [showSearch]);
+
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+
+  const openVideoModal = () => {
+    setIsVideoModalOpen(true);
+    navigate('#video-modal');
+  };
+
+  const closeVideoModal = () => {
+    setTimeout(() => {
+      setIsVideoModalOpen(false);
+      navigate(-1);
+    }, 200);
+  };
+
+  const playVideo = () => {
+    const video = document.querySelector('#my-video');
+    if (video) {
+      video.requestFullscreen();
+      video.addEventListener('loadedmetadata', () => {
+        video.play();
+      });
+      video.addEventListener('ended', closeVideoModal);
+    } else {
+      console.error('#my-video не найден');
+    }
+  };
+
+  const handleVideoLoad = () => {
+    const video = document.querySelector('#my-video');
+    video.style.display = 'block';
+  };
+  const handleFullscreenChange = () => {
+    const video = document.querySelector('#my-video');
+    if (document.fullscreenElement === video) {
+      /* empty */
+    } else {
+      closeVideoModal();
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   return (
-    <>
-      <div className='global-container'>
-        {!menuToggleOpen && <Banner />}
-        <Header
-          menuToggleOpen={menuToggleOpen}
-          setMenuToggleOpen={setMenuToggleOpen}
-          showFilter={showFilter}
-          setShowFilter={setShowFilter}
-          showSearch={showSearch}
-          setShowSearch={setShowSearch}
-          toggleLockClass={toggleLockClass}
-          showAdd={showAdd}
-          setShowAdd={setShowAdd}
-          profile={profile}
-        />
-        <main>
-          <div className='cursor-pointer'>
-            <Slider
-              images={[
-                { type: 'image', src: sliderImage1 },
-                { type: 'image', src: sliderImage2 },
-                { type: 'image', src: sliderImage3 },
-                { type: 'image', src: sliderImage4 },
-                { type: 'youtube', src: '/video-example.mp4' },
-                { type: 'image', src: sliderImage5 },
-              ]}
-              setShowSearch={setShowSearch}
-            />
+    <div className="global-container">
+      {!menuToggleOpen && <Banner />}
+      <Header
+        menuToggleOpen={menuToggleOpen}
+        setMenuToggleOpen={setMenuToggleOpen}
+        showFilter={showFilter}
+        setShowFilter={setShowFilter}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        toggleLockClass={toggleLockClass}
+        showAdd={showAdd}
+        setShowAdd={setShowAdd}
+        profile={profile}
+      />
+      <main>
+        <div className="cursor-pointer">
+          <Slider
+            images={[
+              { type: 'image', src: sliderImage1 },
+              { type: 'image', src: sliderImage2 },
+              { type: 'image', src: sliderImage3 },
+              { type: 'image', src: sliderImage4 },
+            ]}
+            setShowSearch={setShowSearch}
+          />
+        </div>
+        <section>
+          <div className="container">
+            <h1
+              style={{
+                marginTop: px(10),
+              }}
+              className="home_page_main-title"
+            >
+              Найди идеи для
+              <br />
+              вдохновения на
+              <br />
+              БРОНИРУЙ
+              <br />
+              РЫБАЛКУ. РФ
+            </h1>
+            <h2
+              style={{
+                marginTop: px(5),
+              }}
+              className="home_page_main-title"
+            >
+              Создай профиль и
+              <br />
+              получи доступ к лучшим
+              <br />
+              услугам, источникам
+            </h2>
           </div>
+        </section>
 
-
-          <section>
-            <div className='container'>
-              <h1
-                style={{
-                  marginTop: px(10),
-                }}
-                className='home_page_main-title'
-              >
-                Стань членом
-                <br />
-                клуба
-                <br />
-                БРОНИРУЙ и
-                <br />
-                ИГРАЙ
-              </h1>
-              <h2
-                style={{
-                  marginTop: px(5),
-                }}
-                className='home_page_main-title'
-              >
-                Создай профиль члена клуба и
-                <br />
-                получи доступ к лучшим
-                <br />
-                услугам, источникам
-              </h2>
-            </div>
-          </section>
-
-          <section>
-            <div className='container'>
-              <ImageBlock
-                className='cursor-pointer'
-                style={{
-                  marginTop: px(25),
-                  marginBottom: px(10),
-                }}
-                src={boomImage}
-              />
-              <div
-                style={{
-                  marginBottom: px(10),
-                  marginRight: px(0),
-                  marginLeft:px(-5)
-
-                }}
-                className='row '
-              >
-                <div className='col cursor-pointer  '>
-                  <ImageBlock src={icecreamImage} />
-                </div>
-                <div className='col'>
+        <section>
+          <div className="container">
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(25),
+              }}
+              src={ad1Image}
+            />
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
+                marginBottom: px(10),
+              }}
+              src={ad2Image}
+            />
+            <div
+              style={{
+                marginBottom: px(10),
+                marginRight: px(0),
+                marginLeft: px(-5),
+              }}
+              className="row "
+            >
+              <div onClick={openVideoModal} className="col cursor-pointer  ">
                 <ImageBlock
-                    video
-                    src={cocktailImage}
-                    adLink='https://www.youtube.com/watch?v=9VBDUmS5I0k'
-                  />        
-                </div>
+                  src={ad3Image}
+                  video
+                  // adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
+                />
+              </div>
+
+              <div className="col">
+                <ImageBlock src={ad4Image} />
               </div>
             </div>
-          </section>
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
+                marginBottom: px(10),
+              }}
+              src={ad5Image}
+            />
+            <ImageBlock
+              className="cursor-pointer"
+              style={{
+                marginTop: px(10),
+                marginBottom: px(10),
+              }}
+              src={ad6Image}
+            />
+          </div>
+        </section>
+        <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            backgroundColor: 'rgba(11, 131, 254, 0.3)',
+          }}
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(60),
+                opacity: 0,
+              }}
+              className="h1"
+            >
+              Заголовок
+            </h2>
+            <div
+              className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
+                showAllEventsCards && 'show-all'
+              }`}
+            >
+              <EventsCards
+                cards={cards}
+                setShowAllEventsCards={setShowAllEventsCards}
+                showAllEventsCards={showAllEventsCards}
+              />
+            </div>
+            {!showAllEventsCards && cards?.length > 7 && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section>
+        <section className="home__ad home__ad--2">
+          <div className="container ">
+            <Link to="https://https://yudginstudio.by" target="_blank">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+            </Link>
+          </div>
+        </section>
 
-            }}
-            className='bg-green '
-          >
-            <div className='container'>
-              <h2
+        {/* <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            marginBottom: px(10),
+          }}
+          className="bg-green "
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Соревнования
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <CompetitionCards
+                setShowAllEventsCards={setShowAllCompetitionsCards}
+                showAllEventsCards={showAllCompetitionsCards}
+                competitions
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section> */}
+
+        <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            backgroundColor: 'rgba(11, 131, 254, 0.3)',
+          }}
+        >
+          <div className="container ">
+            <p
+              style={{
+                marginBottom: px(10),
+                fontSize: px(20),
+                lineHeight: px(25),
+              }}
+              className="text-center font-normal"
+            >
+              <strong>
+                Подпишитесь на нашу
+                <br />
+                рассылку
+              </strong>
+            </p>
+            <p
+              className="text-center font-light"
+              style={{
+                fontSize: px(20),
+                lineHeight: px(25),
+              }}
+            >
+              Следите за последними новостями о компаниях и продуктах из мира рыбалки
+              <br />и получайте вознаграждения
+            </p>
+            <form onSubmit={handleSubmit}>
+              <Input
+                style={{
+                  marginTop: px(10),
+                  marginBottom: px(25),
+                }}
+                className={`${!isValidEmail && 'error'}`}
+                placeholder="E-mail"
+                onChange={e => handleChangeEmail(e.target.value)}
+                value={subscription}
+              />
+
+              <Checkbox
+                onChange={e => setIsChecked(e.target.checked)}
+                checked={isChecked}
+                isChecked={isChecked}
                 style={{
                   marginBottom: px(20),
                 }}
-                className='h1'
+                label={`Принимаю условия<br><a href="/mobile?openPrivacy=true" class="checkbox-label-link">политики конфиденциальности</a> и<br>даю согласие на обработку персональных данных`}
+                labelDisabled
+              />
+              <div
+                className="m-auto"
+                style={{
+                  width: px(183),
+                }}
               >
-                Заголовок
-              </h2>
-              <div className={`row events-cards-container ${showAllEventsCards && 'show-all'}`}>
-                <EventsCards
-                  setShowAllEventsCards={setShowAllEventsCards}
-                  showAllEventsCards={showAllEventsCards}
-                />
-              </div>
-              {!showAllEventsCards && (
-                <div
-                  className='m-auto whitespace-nowrap'
+                <Button
+                  aria-hidden
+                  marginTop={20}
+                  bgColorHover="#0a84fe"
+                  type="submit"
+                  disabled={!isChecked || !isValidEmail || !subscription}
+                  className="flex flex-row "
                   style={{
-                    marginTop: px(2),
-                    width:px(156),
+                    gap: px(9.6),
                   }}
                 >
-                  <Button
-
-                    onClick={() => setShowAllEventsCards(true)}
-
-                  >
-                    Показать все
-                  </Button>
-                </div>
-              )}
-            </div>
-          </section>
-          <section className='home__ad home__ad--2'>
-            <div className='container '>
-              <Link to='https://https://yudginstudio.by' target="_blank">
-                <img src={ad2Image} className='home__ad-image' alt='home-ad-2' />
-              </Link>
-            </div>
-          </section>
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-
-            }}
-            className='bg-green'
-          >
-            <div className='container ' >
-              <p
-                style={{
-                  marginBottom: px(10),
-                  fontSize:px(20),
-                  lineHeight:px(25)
-                }}
-                className='text-center font-normal'
-              >
-                <strong>
-                  Подпишитесь на нашу
-                  <br />
-                  рассылку
-                </strong>
-              </p>
-              <p className='text-center font-light' style={{
-                fontSize:px(20),
-                lineHeight:px(25)
-              }}>
-                Следите за последними новостями о компаниях и продуктах из мира гольфа
-                <br />и получите скидку 15%
-              </p>
-              <form onSubmit={handleSubmit}>
-                <Input
-                  style={{
-                    marginTop: px(10),
-                    marginBottom: px(25),
-                  }}
-                  className={`${!isValidEmail && 'error'}`}
-                  placeholder='E-mail'
-                  onChange={(e) => handleChangeEmail(e.target.value)}
-                  value={subscription}
-                />
-
-                <Checkbox
-                  onChange={(e) => setIsChecked(e.target.checked)}
-                  checked={isChecked}
-                  isChecked={isChecked}
-                  style={{
-                    marginBottom: px(20),
-                  }}
-                  label='Принимаю условия<br>'
-                  link='политики конфиденциальности'
-                  subLabel=' и даю согласие на обработку персональных данных'
-                />
-                <div className='m-auto' style={{
-                  width:px(183),
-                }}>
-                  <Button
-                    marginTop={20}
-                    bgColorHover={'#0a84fe'}
-                    type='submit'
-                     disabled={!isChecked || !isValidEmail || !subscription}
-                    className='flex flex-row '
-                    style={{
-                      gap:px(9.6)
-                    }}
-                  >
-                    <Icon
-                      type={TypesIcon.MAILSUBSCRIBE}
-                      width={px(19.393)}
-                      height={px(12.929)}
-                      viewBox={'0 0 19.393 12.929'}
-                    />
+                  <Icon
+                    type={TypesIcon.MAILSUBSCRIBE}
+                    width={px(19.393)}
+                    height={px(12.929)}
+                    viewBox="0 0 19.393 12.929"
+                  />
                   Подписаться
-                  </Button>
-                </div>
-
-              </form>
-            </div>
-          </section>
-          <section className='home__ad home__ad--3 ip-0 cursor-pointer'>
-            <img src={ad3Image} className='home__ad-image' alt='home-ad-3' />
-          </section>
-        </main>
-        <Footer />
-        <ScrollUpToTopArrow
-          scrollActive={scrollActiveBottom}
-          handleScrollToTop={handleScrollToTop}
+                </Button>
+              </div>
+            </form>
+            {showSubscriptionPopup && (
+              <Popup
+                data={{
+                  single: true,
+                  title: 'Спасибо за подписку на рассылку',
+                  buttonLeftText: 'Ок',
+                }}
+                onClose={() => setShowSubscriptionPopup(false)}
+              />
+            )}
+          </div>
+        </section>
+        <section className="home__ad home__ad--3 ip-0 cursor-pointer">
+          <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
+        </section>
+      </main>
+      <Footer setOpenCookies={setOpenCookies} />
+      <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
+      <ScrollButtonsContainer>
+        <CircleButton
+          onClick={() => {
+            navigate('/filter');
+          }}
+          icon={{
+            type: TypesIcon.SETTINGSFILTER,
+            viewBox: '0 0 20 20',
+            width: px(20),
+            height: px(20),
+            fill: '#ffffff',
+            stroke: '#0a84fe',
+          }}
         />
-        <div
-          className={`bottom_overlay-buttons ${
-            scrollActive ? 'scroll-active' : 'scroll-no-active'
-          }`}
+        <CircleButton
+          onClick={() => {
+            navigate('/map');
+          }}
         >
-          <SettingsButton showSearch={showSearch} setShowSearch={setShowSearch} />
-          <MapButton onClick={handleNavigateMap} />
-        </div>
-
-        {showAdPopup && (
-          <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
-            <div className='home__ad-container-overflow'>
-              <div className='home__ad home__ad--5'>
-                <div className='container'>
-                  <Link to='https://yudginstudio.by' target="_blank">
-                    <img src={ad5Image} className='home__ad-image' alt='home-ad-1' />
-                  </Link>
-                </div>
+          <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
+        </CircleButton>
+      </ScrollButtonsContainer>
+      {isVideoModalOpen || window.location.hash === '#video-modal' ? (
+        <VideoModal onClose={closeVideoModal}>
+          <div className="flex h-full flex-col items-center justify-center">
+            <button
+              type="button"
+              className="play-button flex items-center justify-center"
+              onClick={playVideo}
+              style={{
+                fontSize: '4rem',
+                width: px(50),
+                height: px(50),
+                borderRadius: '50%',
+                border: '1px solid #00000029',
+                boxShadow: '2px 4px 6px 0 #00000029',
+              }}
+            >
+              <div className="flex h-full w-full items-center justify-center">
+                <LogoIcon
+                  style={{
+                    width: px(23),
+                    height: px(26),
+                    margin: 0,
+                    padding: 0,
+                  }}
+                />
+              </div>
+            </button>
+            <video
+              id="my-video"
+              controls
+              autoPlay
+              muted
+              onLoadedMetadata={handleVideoLoad}
+              className="absolute bottom-[-10000px]"
+            >
+              <source src="/home-video.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </VideoModal>
+      ) : null}
+      {showAdPopup && (
+        <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
+          <div className="home__ad-container-overflow">
+            <div className="home__ad home__ad--5">
+              <div className="container">
+                <Link to="https://yudginstudio.by" target="_blank">
+                  <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
+                </Link>
               </div>
             </div>
-          </DraggableModal>
-        )}
-      </div>
-    </>
+          </div>
+        </DraggableModal>
+      )}
+      {openCookies && (
+        <CookiesModal
+          isOpen={openCookies}
+          onClose={() => {
+            setOpenCookies(false);
+          }}
+        />
+      )}
+    </div>
   );
 };

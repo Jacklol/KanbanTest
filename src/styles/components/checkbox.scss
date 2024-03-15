@@ -1,79 +1,90 @@
 .checkbox-label {
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-    user-select: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  &.green {
+    & .checkbox {
+      &-input:checked + &-custom:after,
+      &-input:checked + &-select-card:after {
+        background-color: #39ca1c;
+      }
+    }
+  }
+}
+.green .checkbox-input:checked + .checkbox-custom:after,
+.checkbox-input:checked + .checkbox-select-card:after {
+  background-color: #39ca1c;
 }
 
-
-
 .checkbox {
-    &-input {
-        display: none;
-    }
+  &-input {
+    display: none;
+  }
 
-    &-custom {
-        min-width: px(31);
-        min-height: px(31);
-        border: px(1) solid #3f3f3f;
-        background-color: white;
-        border-radius: 50%;
- 
-        position: relative;
+  &-custom {
+    min-width: px(31);
+    min-height: px(31);
+    border: px(1) solid #3f3f3f;
+    background-color: white;
+    border-radius: 50%;
 
+    position: relative;
+  }
+  &-margin {
+    margin-right: px(10);
+  }
+  &-select-card {
+    min-width: px(31);
+    min-height: px(31);
+    border: px(1) solid #3f3f3f;
+    background-color: white;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 0;
+  }
+  &-input:checked + &-custom:after,
+  &-input:checked + &-select-card:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: px(17);
+    min-height: px(17);
+    background-color: #0a84fe !important;
+    border-radius: 50%;
+  }
+  &-label {
+    &-text {
+      font-size: px(15);
+      line-height: px(20);
+      color: #000;
+      cursor: pointer;
     }
-    &-margin {
-        margin-right: px(10);
-   
+    &-checked {
+      font-size: px(15);
+      line-height: px(20);
+      font-weight: 400;
+      color: #0a84fe !important;
 
+      & > a {
+        color: #0a84fe !important;
+        font-weight: 400;
+      }
     }
-    &-select-card{
-        min-width: px(31);
-        min-height: px(31);
-        border: px(1) solid #3f3f3f;
-        background-color: white;
-        border-radius: 50%;
-        position: relative;
-        margin-right: 0;
+    &-link {
+      font-size: px(15);
+      line-height: px(20);
+      color: #000;
+      cursor: pointer;
+      text-decoration: underline;
     }
-    &-input:checked + &-custom:after, &-input:checked + &-select-card:after  {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        min-width: px(17);
-        min-height: px(17);
-        background-color: #0a84fe;
-        border-radius: 50%;
+    &-underline {
+      font-size: px(15);
+      line-height: px(20);
+      cursor: pointer;
+      text-decoration: underline;
     }
-    &-label {
-        &-text {
-            font-size: px(15);
-            line-height: px(20);
-            color: #000;
-            cursor: pointer;        
-        }
-        &-checked {
-            font-size: px(15);
-            line-height: px(20);
-            font-weight: 400;
-            color: #0A84FE;           
-       
-        }    
-        &-link {
-            font-size: px(15);
-            line-height: px(20);
-            color: #000;
-            cursor: pointer; 
-            text-decoration: underline;           
-        }
-        &-underline {
-            font-size: px(15);
-            line-height: px(20);
-            color: #0a84fe;  
-            cursor: pointer; 
-            text-decoration: underline;           
-        }
-    }
+  }
 }

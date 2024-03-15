@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import { profileAvatar } from '../actions/profile';
+import { numberPx, px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { numberPx, px } from '../constants/Px';
-import { useDispatch } from 'react-redux';
-import { profileAvatar } from '../actions/profile';
-
 
 export const Avatar = ({ profile }) => {
-
   const dispatch = useDispatch();
   const data = [
     {
@@ -36,7 +35,7 @@ export const Avatar = ({ profile }) => {
   const [error, setError] = useState('');
   const [filesSrc, setFilesSrc] = useState({});
 
-  const onChangeHandler = (event) => {
+  const onChangeHandler = event => {
     if (event.target.files) {
       const { files } = event.target;
 
@@ -56,8 +55,8 @@ export const Avatar = ({ profile }) => {
 
           const reader = new FileReader();
 
-          reader.onload = (ev) => {
-            setFilesSrc((prevState) => ({
+          reader.addEventListener('load', ev => {
+            setFilesSrc(prevState => ({
               ...prevState,
               [file.name]: String(ev.target?.result) || '',
             }));
@@ -65,8 +64,8 @@ export const Avatar = ({ profile }) => {
             const formDateFile = new FormData();
             formDateFile.append('files', file);
             formDateFile.append('files', file);
-            dispatch(profileAvatar(formDateFile));
-          };
+            dispatch(profileAvatar({ data: formDateFile, id: profile?.id }));
+          });
 
           reader.readAsDataURL(file);
         }
@@ -75,17 +74,16 @@ export const Avatar = ({ profile }) => {
   };
 
   return (
-    <div className='global-container z-50 '>
+    <div className="global-container z-50 ">
       <main>
         <div
-          className='min-h-screen h-auto'
+          className="h-auto min-h-screen"
           style={{
             paddingTop: px(2),
           }}
         >
-        
           <p
-            className='text-center font-light'
+            className="text-center font-light"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -94,9 +92,9 @@ export const Avatar = ({ profile }) => {
             Аватар
           </p>
           <div
-            className='w-full border-solid border-black border-opacity-30 border-2  flex items-center justify-center'
+            className="flex w-full items-center justify-center border-2  border-solid border-black border-opacity-30"
             style={{
-              marginTop: px(12), 
+              marginTop: px(12),
               marginBottom: px(10),
               height: px(224),
             }}
@@ -106,7 +104,7 @@ export const Avatar = ({ profile }) => {
             ) : (
               <Icon
                 type={TypesIcon.USERPHOTO}
-                viewBox='0 0 40 40'
+                viewBox="0 0 40 40"
                 width={px(204)}
                 height={px(204)}
               />
@@ -117,7 +115,7 @@ export const Avatar = ({ profile }) => {
                 width: px(204),
                 height: px(204),
               }}
-              className='absolute  rounded-full bg-black opacity-30  z-10000'
+              className="z-10000  absolute rounded-full bg-black  opacity-30"
             />
           </div>
           <div
@@ -127,29 +125,29 @@ export const Avatar = ({ profile }) => {
             }}
           >
             <div
-              className='flex flex-row justify-center items-center'
+              className="flex flex-row items-center justify-center"
               style={{
                 gap: px(28),
               }}
             >
-              <Icon type={TypesIcon.ARROWLEFT} viewBox='0 0 21 14' width={px(21)} height={px(14)} />
+              <Icon type={TypesIcon.ARROWLEFT} viewBox="0 0 21 14" width={px(21)} height={px(14)} />
               <Icon
                 type={TypesIcon.ARROWRIGHT}
-                viewBox='0 0 21 14'
+                viewBox="0 0 21 14"
                 width={px(21)}
                 height={px(14)}
               />
             </div>
             <div
-              className=' flex flex-row justify-between items-center'
+              className=" flex flex-row items-center justify-between"
               style={{
                 marginTop: px(14),
               }}
             >
-              {data.map((item) =>
+              {data.map(item =>
                 item.id == 2 ? (
                   <label
-                    className='flex flex-column justify-center items-center'
+                    className="flex-column flex items-center justify-center"
                     onClick={() => {
                       setIsClick(item.id);
                     }}
@@ -175,17 +173,17 @@ export const Avatar = ({ profile }) => {
                     </p>
 
                     <input
-                      className='overflow-hidden w-0 h-0 leading-0 m-0 p-0 opacity-0'
+                      className="leading-0 m-0 h-0 w-0  p-0 opacity-0"
                       ref={ref}
-                      id='upload-photo'
-                      type='file'
+                      id="upload-photo"
+                      type="file"
                       multiple
                       onChange={onChangeHandler}
                     />
                   </label>
                 ) : (
                   <button
-                    className='flex flex-column justify-center items-center'
+                    className="flex-column flex items-center justify-center"
                     onClick={() => {
                       setIsClick(item.id);
                     }}
@@ -215,7 +213,7 @@ export const Avatar = ({ profile }) => {
             </div>
 
             <button
-              className='w-full text-white bg-[#0A84FE]'
+              className="w-full bg-[#0A84FE] text-white"
               style={{
                 marginTop: px(10),
                 fontSize: px(20),

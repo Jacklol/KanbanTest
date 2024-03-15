@@ -6,6 +6,9 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
+        & .disabled {
+            cursor: default;
+        }
     }
     &-checkbox {
         .checkbox-custom {
@@ -13,6 +16,7 @@
             border-radius: 0;
             min-width: px(17);
             min-height: px(17);
+            background-color: transparent;
         }
         .checkbox-input:checked + .checkbox-custom {
             border: 0;

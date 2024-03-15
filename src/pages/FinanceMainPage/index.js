@@ -1,92 +1,66 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+
 import { addLegalInformation } from '../../actions/mail/thunks';
-import {
-  Button,
-  CustomAlert,
-  DatePicker,
-  HeaderColorBack,
-  RoundedButton
-} from '../../components';
-import FileUpload from '../../components/ file-upload';
-import { Icon } from '../../components/Icon';
-import SettingProfileInfo from '../../components/setting-profile-info';
-import {
-  financePlaceholder,
-  financePlaceholderInfo,
-  nalog,
-  organization,
-} from '../../constants/Component';
+import { Button, CustomAlert } from '../../components';
+import { FileUpload } from '../../components/file-upload';
+import { SettingProfileInfo } from '../../components/setting-profile-info';
+import { financePlaceholder, financePlaceholderInfo } from '../../constants/Component';
+import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import {
+  BackButton,
+  CircleButton,
+  Picker,
+  ScrollButtonsContainer,
+} from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname, state } = useLocation();
-  const prevScrollTop = useRef(0);
-
+  const { pathname } = useLocation();
+  const [id, setId] = useState();
   const [selectedFiles, setSelectedFiles] = useState([]);
-  const [scrollActive, setScrollActive] = useState(true);
-  const [type, setType] = useState({
-    legal_form: '',
-  });
-  const [tax, setTax] = useState({
-    tax: '',
-  });
-  const handleCloseAlert = () => {
-    setError(false);
-  };
+  const [fileUploadLimit, setFileUploadLimit] = useState(false);
   const [show, setShow] = useState(false);
-  const [id, setId] = useState(null);
-  const [error, setError] = useState(false);
-  const [finaceInfo, setFinaceInfo] = useState({
-    legal_form: '',
-    organization_name: '',
+  const [values, setValues] = useState({
+    legalForm: '',
+    organizationName: '',
     tax: '',
     inn: '',
     kpp: '',
     bik: '',
-    payment_account: '',
+    paymentAccount: '',
   });
-
-  const handleNavigateBack = () => {
-    navigate(state?.prevPath);
-  };
-
-  const handleFileUpload = (event) => {
+  const onClickButtonSubmit = event => {
     event?.preventDefault();
-
     const formData = new FormData();
-    for (let i = 0; i < selectedFiles.length; i++) {
-      const file = selectedFiles[i];
+    for (const file of selectedFiles) {
       if (file.size > 2 * 1024 * 1024) {
-        setError(true);
+        setFileUploadLimit(true);
         return;
       }
       formData.append('files', file);
     }
-    formData.append('legal_form', finaceInfo?.legal_form);
-    formData.append('organization_name', finaceInfo?.organization_name);
-    formData.append('tax', finaceInfo?.tax);
-    formData.append('inn', finaceInfo?.inn);
-    formData.append('kpp', finaceInfo?.kpp);
-    formData.append('bik', finaceInfo?.bik);
-    formData.append('payment_account', finaceInfo?.payment_account);
-    dispatch(addLegalInformation(formData));
-  };
-
-  const openPicker = (value) => {
-    setId(value);
-    if (value === 2 || value === 0) {
-      setShow(true);
+    formData.append('legal_form', values?.legalForm);
+    formData.append('organization_name', values?.organizationName);
+    formData.append('tax', values?.tax);
+    formData.append('inn', values?.inn);
+    formData.append('kpp', values?.kpp);
+    formData.append('bik', values?.bik);
+    formData.append('payment_account', values?.paymentAccount);
+    try {
+      dispatch(addLegalInformation(formData));
+    } catch (error) {
+      console.error('Error dispatching addLegalInformation:', error);
     }
   };
 
   const handleRemoveAll = () => {
-    setFinaceInfo({
-      legal_form: '',
+    setValues({
+      legalForm: '',
       organization_name: '',
       tax: '',
       inn: '',
@@ -97,67 +71,32 @@ export const FinanceMainPage = () => {
     setSelectedFiles([]);
   };
 
-  const handleNavigateInfo = () => {
-    navigate('/demand');
+  const openPicker = value => {
+    setId(value);
+    if (value === 2 || value === 0) {
+      setShow(true);
+    }
   };
-
-  useEffect(() => {
-    if (type?.legal_form) {
-      setFinaceInfo({
-        ...finaceInfo,
-        legal_form: type?.legal_form,
-      });
-    }
-  }, [type?.legal_form]);
-
-  useEffect(() => {
-    if (tax?.tax) {
-      setFinaceInfo({
-        ...finaceInfo,
-        tax: tax?.tax,
-      });
-    }
-  }, [tax?.tax]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const element = document.getElementById('scroll');
-      const scrollTop = element.scrollTop;
-      const height = element.scrollHeight - element.clientHeight - 150;
-
-      if (scrollTop > height || scrollTop > prevScrollTop.current) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
-    };
-
-    const element = document.getElementById('scroll');
-    element.addEventListener('scroll', handleScroll);
-    return () => element.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
   return (
-    <div className='search-menu-item-filter-container'>
-      <HeaderColorBack onClick={handleNavigateBack} />
-      <div id='scroll' className='search-menu-item-filter-overflow '>
+    <div className="search-menu-item-filter-container">
+      <BackButton
+        onClick={() => {
+          navigate('/profile');
+        }}
+      />
+      <div id="scroll" className="search-menu-item-filter-overflow ">
         <div
           style={{
             padding: `${px(0)} ${px(12)} ${px(18)} ${px(15)}`,
           }}
-          className='flex flex-col'
+          className="flex flex-col"
         >
           <p
             style={{
               fontSize: px(32),
               lineHeight: px(43),
             }}
-            className={`font-light text-[#000000] whitespace-pre-wrap `}
+            className={`whitespace-pre-wrap font-light text-[#000000] `}
           >
             Финансы
           </p>
@@ -166,85 +105,107 @@ export const FinanceMainPage = () => {
               fontSize: px(15),
               lineHeight: px(20),
             }}
-            className={`font-normal text-[#000000]`}
+            className="font-normal text-[#000000]"
           >
             Добавьте организацию и банковские реквизиты для приема платежей за ваши услуги и товары
           </p>
-
-          <DatePicker
-            singleItem={true}
-            title={id === 0 ? 'Выбор ОПФ':'Налоговый режим'}
-            setShow={setShow}
-            show={show}
-            data={id === 0 ? organization : nalog}
-            setPickerValue={id === 0 ? setType : setTax}
-            pickerValue={id === 0 ? type : tax}
-            buttonTitle='Применить'
+          <Picker
+            singleItem
+            title="Выбор ОПФ"
+            show={id === 0 && show}
+            onClose={() => setShow(false)}
+            data={createObjectDram(
+              ['legalForm'],
+              ['НПД', 'ИП', 'ООО', 'АО', 'Физическое лицо', 'Самозанятый'],
+            )}
+            onChange={({ legalForm }) => setValues({ ...values, legalForm })}
+            value={values?.legalForm}
+            button
+            isLine
+            dontSetDefaultValue
+          />
+          <Picker
+            singleItem
+            title="Выбор ОПФ"
+            show={id === 2 && show}
+            onClose={() => setShow(false)}
+            data={createObjectDram(['tax'], ['НПД', 'УСН', 'УСХН', 'ПСН'])}
+            onChange={({ tax }) => setValues({ ...values, tax })}
+            value={values?.tax}
+            button
+            isLine
+            dontSetDefaultValue
           />
           <form
             style={{
               paddingBottom: px(65),
             }}
-            className='flex flex-col'
+            className="flex flex-col"
           >
             <SettingProfileInfo
-            isBorder={true}
-              setValues={setFinaceInfo}
+              isBorder
+              setValues={setValues}
               placeholders={financePlaceholderInfo}
               titles={financePlaceholder}
-              valuesObj={finaceInfo}
+              valuesObj={values}
               isMarginBottom
-              values={finaceInfo}
+              values={values}
               onClick={openPicker}
             />
-            <FileUpload selectedFiles={selectedFiles} setSelectedFiles={setSelectedFiles} />
+            <FileUpload
+              title="Карточка клиента"
+              uploadButton="Прикрепить файл"
+              bordered
+              selectedFiles={selectedFiles}
+              setSelectedFiles={setSelectedFiles}
+            />
             <Button
-              onClick={handleFileUpload}
+              onClick={onClickButtonSubmit}
               borderRadius={0}
               height={60}
-              className='w-full focus:outline-none focus:shadow-outline'
+              className="focus:shadow-outline w-full focus:outline-none"
               style={{
                 padding: `0 ${px(17)}`,
               }}
-              disabled={
-                selectedFiles?.length === 0 ||
-                finaceInfo?.legal_form === '' ||
-                finaceInfo.bik === '' ||
-                finaceInfo.inn === '' ||
-                finaceInfo.kpp === '' ||
-                finaceInfo.payment_account === '' ||
-                finaceInfo.tax === '' ||
-                finaceInfo.organization_name === ''
-              }
+              disabled={selectedFiles?.length === 0 || Object.values(values).includes('')}
             >
               Добавить
             </Button>
-            <div
-              className={`bottom_overlay-buttons ${
-                scrollActive ? 'scroll-active' : 'scroll-no-active'
-              }`}
-            >
-              <RoundedButton onClick={handleNavigateInfo} bgShadow>
-                <Icon type={TypesIcon.INFO} viewBox='0 0 17 50' width={px(17)} height={px(50)} />
-              </RoundedButton>
-              {(!Object?.values(finaceInfo)?.every((value) => value === '') ||
-                !!selectedFiles?.length) && (
-                  <RoundedButton onClick={handleRemoveAll} bgShadow>
-                    <Icon
-                      type={TypesIcon.ROUNDEDRETURN}
-                      viewBox='0 0 28.451 26.164'
-                      width={px(28.451)}
-                      height={px(26.164)}
-                    />
-                  </RoundedButton>
-                )}
-            </div>
-            {error && (
+            <ScrollButtonsContainer>
+              <CircleButton
+                onClick={() => {
+                  navigate('/demand', { state: { prevPath: pathname } });
+                }}
+                icon={{
+                  type: TypesIcon.INFO,
+                  viewBox: '0 0 17 50',
+                  width: px(17),
+                  height: px(50),
+                }}
+                className="text-[#0A84FE]"
+              />
+              {(Object?.values(values)?.some(value => value !== '') || !!selectedFiles?.length) && (
+                <CircleButton
+                  onClick={handleRemoveAll}
+                  icon={{
+                    type: TypesIcon.ROUNDEDRETURN,
+                    viewBox: '0 0 28.451 26.164',
+                    width: px(28.451),
+                    height: px(26.164),
+                    className: 'text-[#0a84fe]',
+                    fill: '#0a84fe',
+                  }}
+                />
+              )}
+            </ScrollButtonsContainer>
+            {fileUploadLimit && (
               <CustomAlert
-                onClickButtonSubmit={handleCloseAlert}
+                onClickButtonSubmit={() => {
+                  setFileUploadLimit(false);
+                }}
                 single
-                title={'Размер файла не должен превышать 2 Мегабайта'}
-                buttonRightText={'Ок'}
+                title="Размер файла не должен превышать 2 Мегабайта"
+                buttonRightText="Ок"
               />
             )}
           </form>

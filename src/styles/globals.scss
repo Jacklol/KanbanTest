@@ -3,7 +3,7 @@
 * {
   box-sizing: border-box;
 }
-*:disabled{
+*:disabled {
   background: transparent;
 }
 
@@ -35,8 +35,15 @@ main {
   flex-direction: column;
 }
 
-.overflow-hidden {
-  overflow: hidden;
+.scrollable-container {
+  max-height: 100dvh;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .lock {
@@ -49,8 +56,8 @@ main {
   justify-content: center;
 }
 
-.swiper-zoom-container{
+.swiper-zoom-container {
   display: flex;
-      align-items: center;
-      justify-content: center;
-  }
+  align-items: center;
+  justify-content: center;
+}

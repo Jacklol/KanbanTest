@@ -1,5 +1,1 @@
-export { addAchievement, ADD_ACHIEVEMENT } from './add-achievement';
-
-
-
-
+export { ADD_ACHIEVEMENT, addAchievement } from './add-achievement';

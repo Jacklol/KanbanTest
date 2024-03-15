@@ -75,6 +75,9 @@
     "import/no-extraneous-dependencies": ["error", { "devDependencies": true }],
     "jsx-a11y/no-static-element-interactions": "off",
     "unicorn/prefer-module": "off",
+    "unicorn/no-lonely-if": "off",
+    "sonarjs/no-collapsible-if": "off",
+    "unicorn/prevent-abbreviations": "off",
     "jsx-a11y/alt-text": [
       2,
       {
@@ -85,6 +88,12 @@
         "input[type=\"image\"]": ["InputImage"]
       }
     ],
-    "react/no-danger": "off"
+    "react/no-danger": "off",
+    "sonarjs/cognitive-complexity": "off",
+    "react/display-name": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-await-expression-member": "off",
+    "security/detect-object-injection": "off",
+    "unicorn/no-array-reduce": "off"
   }
 }

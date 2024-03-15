@@ -1,15 +1,29 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react/jsx-no-useless-fragment */
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getCompetitionCabinet } from '../actions/competition/thunks';
+import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
-import { authSelector, isBiometricSelector, isCodeSelector } from '../selectors/auth';
-import { profileSelector } from '../selectors/profile';
+import { LogoIcon } from '../new-architecture/icons';
+import { Modal } from '../new-architecture/shared';
+import {
+  authActiveIdSelector,
+  authActiveType,
+  authSelector,
+  isBiometricSelector,
+  isCodeSelector,
+} from '../selectors/auth';
+import { competitionLogoSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
+import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { DraggableModal } from './draggable-modal';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { ImgLogo } from './header-component/img-logo-obj';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -17,11 +31,29 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const navigate = useNavigate();
 
   const auth = useSelector(authSelector);
-  const profile = useSelector(profileSelector);
+  // const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
+  const name = useSelector(nameObjectSelector);
+  const logoObj = useSelector(logoObjectSelector);
+  const id = useSelector(authActiveIdSelector);
+  const eventSelectorData = useSelector(eventSelector);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
+
+  const golfButtonNavigate =
+    activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
+      ? '/'
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -41,6 +73,51 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [profile?.id]);
 
+  const onMessage = useCallback(event => {
+    try {
+      const data = JSON.parse(event.data);
+      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
+    } catch (error) {
+      console.error('Error parsing event data:', error);
+    }
+  }, []);
+
+  const onError = useCallback(error => {
+    console.error('EventSource error:', error);
+  }, []);
+
+  useEffect(() => {
+    if (activeId && activeId !== 100_000_000) {
+      dispatch(
+        activeType === 'object'
+          ? getEvent({ id: activeId })
+          : getCompetitionCabinet({ id: activeId }),
+      );
+    }
+  }, [activeId]);
+
+  // eslint-disable-next-line consistent-return
+  useEffect(() => {
+    if (auth) {
+      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+        withCredentials: true,
+      });
+
+      eventSource.addEventListener('message', onMessage);
+      eventSource.addEventListener('error', onError);
+
+      return () => {
+        eventSource.close();
+        eventSource.removeEventListener('message', onMessage);
+        eventSource.removeEventListener('error', onError);
+      };
+    }
+  }, [profile, onMessage, onError]);
+
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
+
   return (
     <header className="header">
       <nav className="header__navbar navbar">
@@ -49,7 +126,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
             className="navbar__item navbar-item "
             style={{ marginRight: px(6), marginLeft: px(-6) }}
           >
-            <div className="navbar-item__link " onClick={handleOpen} onKeyDown={handleOpen}>
+            <div className="navbar-item__link  " onClick={handleOpen} onKeyDown={handleOpen}>
               <div>
                 <Icon
                   type={TypesIcon.BLACKSEARCH}
@@ -63,17 +140,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">бронируй и играй</p>
+              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link" to="/">
-                <Icon
-                  type={TypesIcon.GOLF}
-                  width={px(25.213)}
-                  height={px(30.251)}
-                  viewBox="0 0 25.213 30.251"
+              <Link className="navbar-item__link" to={golfButtonNavigate}>
+                <LogoIcon
+                  style={{
+                    width: px(35.7),
+                    height: px(40),
+                  }}
                 />
               </Link>
             </li>
@@ -115,8 +192,16 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           )}
           {auth && (
             <li className="navbar__item navbar-item">
-              <Link className="navbar-item__link notifications" to="/login">
-                <span>15</span>
+              <Link className="navbar-item__link notifications" to="/notifications">
+                {unreadNotificationsCount >= 10 ? (
+                  <span className="">{unreadNotificationsCount}</span>
+                ) : unreadNotificationsCount > 0 ? (
+                  <span className="circle flex items-center justify-center">
+                    {unreadNotificationsCount}
+                  </span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
@@ -130,41 +215,69 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
           <li className="navbar__item navbar-item">
             <Link
               className="navbar-item__link"
-              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
+              to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && profile?.id ? (
+              {auth &&
+              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                ? logo
+                : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  <p
-                    className="font-light text-black"
-                    style={{ fontSize: px(32), lineHeight: px(43) }}
-                  >
-                    {profile?.name?.charAt(0)?.toUpperCase()}
-                  </p>
+                  {(
+                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                      ? logo
+                      : profile?.profileImage?.url
+                  ) ? (
+                    <img
+                      alt="avatar"
+                      style={{
+                        width: px(40),
+                        height: px(40),
+                        borderRadius: px(40),
+                      }}
+                      src={`${process.env.REACT_APP_STATIC_URL}${
+                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                          ? logo
+                          : profile?.profileImage?.url
+                      }`}
+                    />
+                  ) : (
+                    <p
+                      className="font-light text-black"
+                      style={{ fontSize: px(32), lineHeight: px(43) }}
+                    >
+                      {profile?.name?.charAt(0)?.toUpperCase()}
+                    </p>
+                  )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                <>
+                  {auth ? (
+                    <ImgLogo logoObj={logoObj} eventSelectorData={eventSelectorData} />
+                  ) : (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
+                </>
               )}
             </Link>
           </li>
         </ul>
       </nav>
-
-      <DraggableModal
+      <Modal
         show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
-      </DraggableModal>
+      </Modal>
       {showFilter}
     </header>
   );

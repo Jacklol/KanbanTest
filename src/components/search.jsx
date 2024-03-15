@@ -1,75 +1,65 @@
-import React, { useContext, useEffect, useState } from "react"
-import { ResultsList } from "./results-list"
-import RoundedReturn from "./rounded-return"
-import SearchInput from "./search-input"
-import { SearchMenu } from "./search-menu"
-import { StateContext } from "./state-provider"
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { searchSelector } from '../selectors/search';
+
 import { search } from '../actions/search';
+import { px } from '../constants/Px';
+import { CircleButton } from '../new-architecture/shared';
+import { searchSelector } from '../selectors/search';
+import { TypesIcon } from '../types/TypesIcon';
+import { ResultsList } from './results-list';
+import { SearchInput } from './search-input';
+import { SearchMenu } from './search-menu';
+import { StateContext } from './state-provider';
 
-export const Search = ({searchMenuOpen,setSearchMenuOpen,  }) => { 
-    const {  selectedPreferences , resultsListOpen, setResultsListOpen } = useContext(StateContext);
+export const Search = ({ searchMenuOpen, setSearchMenuOpen }) => {
+  const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
+  const [searchInputOpen, setSearchInputOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const [resultsListItems, setResultsListItems] = useState([]);
+  const dispatch = useDispatch();
+  const searchedData = useSelector(searchSelector);
+  const clearSearchInput = () => {
+    setSearchValue('');
+  };
+  useEffect(() => {
+    dispatch(search(searchValue));
+  }, [searchValue]);
 
-    const [searchInputOpen, setSearchInputOpen] = useState(false)
-    const [searchValue, setSearchValue] = useState("")
-    const [resultsListItems, setResultsListItems] = useState([])
+  return (
+    <>
+      <div className="search">
+        <SearchInput
+          searchInputOpen={searchInputOpen}
+          searchInputResult={searchedData}
+          setSearchInputOpen={setSearchInputOpen}
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+          clearSearchInput={clearSearchInput}
+        />
 
-    const dispatch = useDispatch();
-    const searchedData = useSelector(searchSelector)
+        <SearchMenu
+          selectedPreferences={selectedPreferences}
+          setResultsListItems={setResultsListItems}
+          resultsListItems={resultsListItems}
+          setResultsListOpen={setResultsListOpen}
+          searchMenuOpen={searchMenuOpen}
+          setSearchMenuOpen={setSearchMenuOpen}
+        />
+      </div>
 
-    const clearSearchInput = () => {
-        setSearchValue("")
-    }
+      {resultsListOpen && (
+        <ResultsList
+          resultsListItems={resultsListItems}
+          setResultsListOpen={setResultsListOpen}
+          searchInputOpen={searchInputOpen}
+          searchInputResult={searchedData}
+          setSearchInputOpen={setSearchInputOpen}
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+        />
+      )}
+    </>
+  );
+};
 
-    useEffect(() => {
-        dispatch(search(searchValue))
-    }, [searchValue])
-  
-    return (
-        <>
-            <div className='search'>
-                <div className='search-container-overflow'   >
-                
-                    <SearchInput
-                        searchInputOpen={searchInputOpen}
-                        searchInputResult={searchedData}
-                        setSearchInputOpen={setSearchInputOpen}
-                        searchValue={searchValue}
-                        setSearchValue={setSearchValue}
-                        clearSearchInput={clearSearchInput}
-                    />
-     
-                    <SearchMenu                   
-                        selectedPreferences={selectedPreferences}
-                        setResultsListItems={setResultsListItems}
-                        resultsListItems={resultsListItems}
-                        setResultsListOpen={setResultsListOpen}
-                        searchMenuOpen={searchMenuOpen}
-                        setSearchMenuOpen={setSearchMenuOpen}
-                    />
-                </div>
-            </div>
-   
-            {searchInputOpen && (
-                <RoundedReturn
-                    setSearchInputOpen={setSearchInputOpen}
-                    clearSearchInput={clearSearchInput}
-                />
-            )}
-            {resultsListOpen && (
-                <ResultsList
-                    resultsListItems={resultsListItems}
-                    setResultsListOpen={setResultsListOpen}
-                    searchInputOpen={searchInputOpen}
-                    searchInputResult={searchedData}
-                    setSearchInputOpen={setSearchInputOpen}
-                    searchValue={searchValue}
-                    setSearchValue={setSearchValue}
-                />
-            )}
-        </>
-    )
-}
-
-export default Search
+export default Search;

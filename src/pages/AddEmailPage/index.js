@@ -47,7 +47,7 @@ export const AddEmailPage = () => {
   };
 
   return (
-    <Registration title="Регистрация" navigatePatch="/settings-profile">
+    <Registration title="Регистрация" navigatePatch="/profile/edit">
       <form onSubmit={onSubmit}>
         <div className="reg">
           <Input

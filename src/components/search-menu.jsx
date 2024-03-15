@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
+
 import { filtersDataArray } from '../data/filters';
 import SearchMenuItem from './search-menu-item';
 import { StateContext } from './state-provider';
@@ -7,20 +8,22 @@ export const SearchMenu = ({ selectedPreferences, searchMenuOpen, setSearchMenuO
   const { setSelectedItem } = useContext(StateContext);
 
   const [searchMenuItems, setSearchMenuItems] = useState(filtersDataArray);
-  const handleMenuItemClick = (index) => {
+  const handleMenuItemClick = index => {
     setSelectedItem(searchMenuItems[index]);
     setSearchMenuOpen(!searchMenuOpen);
   };
   useEffect(() => {
-    searchMenuOpen
-      ? document.body.classList.add('overflow-hidden')
-      : document.body.classList.remove('overflow-hidden');
+    if (searchMenuOpen) {
+      document.documentElement.classList.add('lock');
+    } else {
+      document.documentElement.classList.remove('lock');
+    }
 
-    return () => document.body.classList.remove('overflow-hidden');
+    return () => document.documentElement.classList.remove('lock');
   }, [searchMenuOpen]);
   return (
-    <div className='search-menu-container'>
-      <div className='search-menu medium'>
+    <div className="search-menu-container">
+      <div className="search-menu medium">
         <SearchMenuItem
           isCountry
           handleMenuItemClick={handleMenuItemClick}

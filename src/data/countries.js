@@ -11,13 +11,15 @@ export const countriesDataArray = [
         ],
         currencies: [{ name: "RUB" }, { name: "USD" }, { name: "CNY" }],
         regions: [
-            { name: "Рязанская область" },
-            { name: "Смоленская область" },
-            { name: "Тамбовская область" },
-            { name: "Тверская область" },
-            { name: "Тульская область" },
-            { name: "Ярославская область" },
-            { name: "г. Москва" },
+            { name: "Все" },
+            { name: "Дальневосточный" },
+            { name: "Приволжский" },
+            { name: "Северо-Западный" },
+            { name: "Северо-Кавказский" },
+            { name: "Сибирский" },
+            { name: "Уральский" },
+            { name: "Центральный" },
+            { name: "Южный" },
         ],
     },
     {
@@ -39,7 +41,7 @@ export const countriesDataArray = [
     {
         countryName: "Казахстан",
         iconUrl: "/belarus.png",
-        svgUrl: "FLAGBELARUS",
+        svgUrl: "KAZAKHSTAN",
         languages: [{ name: "Казахский" }, { name: "Русский" }],
         currencies: [{ name: "BYN" }, { name: "USD" }, { name: "CYN" }],
         regions: [

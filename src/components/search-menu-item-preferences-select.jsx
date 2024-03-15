@@ -6,6 +6,7 @@ import { StateContext } from './state-provider';
 import { Icon } from './Icon';
 import { TypesIcon } from '../types/TypesIcon';
 import { px } from '../constants/Px';
+import { Modal } from './portals';
 export const SearchMenuItemPreferencesSelect = ({
   title,
   value,
@@ -31,8 +32,10 @@ export const SearchMenuItemPreferencesSelect = ({
 
   return (
     <>
-      <Select className={`search-menu-item-preferences-select`} onClick={() => setIsOpen(!isOpen)}>
-        <div className='search-menu-item-preferences-select-container'>
+      <Select className="search-menu-item-preferences-select" 
+      // onClick={() => setIsOpen(!isOpen)}
+      >
+        <div className="search-menu-item-preferences-select-container">
           {title && <p>{title}</p>}
           {selectedCountry ? (
             <h3>{selectedCountry}</h3>
@@ -50,20 +53,15 @@ export const SearchMenuItemPreferencesSelect = ({
           )}
         </div>
       </Select>
-      <DraggableModal
-        show={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-        }}
-      >
-        <div className='opened-options'>
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <div className="opened-options">
           <div
-            className='start '
-            onPointerDown={(e) => {
+            className="start "
+            onPointerDown={e => {
               dragControls.start(e);
             }}
           >
-            <div className=' search-menu-item-preferences-select-container'>
+            <div className=" search-menu-item-preferences-select-container">
               {title && <p>{title}</p>}
               {selectedCountry ? (
                 <h3>{selectedCountry}</h3>
@@ -77,7 +75,7 @@ export const SearchMenuItemPreferencesSelect = ({
             </div>
           </div>
 
-          <div className='search-menu-item-preferences-options-overflow'>
+          <div className="search-menu-item-preferences-options-overflow">
             {options.map((option, index) => (
               <SearchMenuItemPreferencesOption
                 key={index}
@@ -92,7 +90,7 @@ export const SearchMenuItemPreferencesSelect = ({
             ))}
           </div>
         </div>
-      </DraggableModal>
+      </Modal>
     </>
   );
 };

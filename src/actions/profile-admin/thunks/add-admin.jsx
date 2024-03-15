@@ -11,7 +11,7 @@ const onFail = (error) => async (dispatch) => {
       addModal({
         id: 6,
         data: {
-          title: 'Такой пользователь не зарегистрирован. Вы можете пригласить его к управлению',
+          title: 'Такой пользователь не зарегистрирован либо уже добавлен. Вы не можете пригласить его к управлению',
           buttonLeftText: 'Ok',
           single: true,
         },
@@ -29,10 +29,9 @@ const onSuccess =  (data) => async (dispatch) => {
         buttonLeftText: 'Ok',
         single: true,
       },
-      path: 'account-control'
+      path: 'account-control',
     }),
   );
-
 };
 
 export const addAdmin = createAsyncThunk(
