@@ -38,16 +38,14 @@ export const VerifyFaceIdPage = () => {
     event.preventDefault();
     try {
       const response = await signupChallenge(cbor.encode({}));
-
-      console.log('$$$ response', response);
+      console.log('response', response);
 
       const parsedOptions = await cbor.decodeFirstSync(response?.data);
 
       const credential = await navigator.credentials.create({
         publicKey: parsedOptions,
       });
-
-      console.log('$$$ credential', credential);
+      console.log(' credential', credential);
 
       const responseBiometric = await dispatch(
         signupBiometric(
@@ -62,7 +60,6 @@ export const VerifyFaceIdPage = () => {
         ),
       );
     } catch (error_) {
-      console.log('$$$ error', error_);
       console.log(error_, 'error');
     }
   };
