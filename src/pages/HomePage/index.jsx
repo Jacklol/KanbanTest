@@ -24,9 +24,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { Banner } from '../../components/banner';
+import CompetitionCards from '../../components/competition-cards';
 import { CookiesModal } from '../../components/cookies-modal';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
+import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
@@ -37,7 +39,6 @@ import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
-import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -64,6 +65,7 @@ export const HomePage = () => {
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
   const [openCookies, setOpenCookies] = useState(false);
+  const [openPrivacy, setOpenPrivacy] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -441,17 +443,36 @@ export const HomePage = () => {
                 onChange={e => handleChangeEmail(e.target.value)}
                 value={subscription}
               />
+              <div className="flex flex-row">
+                <Checkbox
+                  onChange={e => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  isChecked={isChecked}
+                  style={{
+                    marginBottom: px(20),
+                  }}
+                />
+                <p
+                  className={`${isChecked && 'text-[#0A84FE]'}`}
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Принимаю условия
+                  <br />
+                  <u
+                    aria-hidden
+                    onClick={() => setOpenPrivacy(true)}
+                    className={` ${isChecked && 'text-[#0A84FE]'}`}
+                  >
+                    {`политики конфиденциальности\n`}
+                  </u>
+                   и<br />
+                  даю согласие на обработку персональных данных
+                </p>
+              </div>
 
-              <Checkbox
-                onChange={e => setIsChecked(e.target.checked)}
-                checked={isChecked}
-                isChecked={isChecked}
-                style={{
-                  marginBottom: px(20),
-                }}
-                label={`Принимаю условия<br><a href="/mobile?openPrivacy=true" class="checkbox-label-link">политики конфиденциальности</a> и<br>даю согласие на обработку персональных данных`}
-                labelDisabled
-              />
               <div
                 className="m-auto"
                 style={{
@@ -577,6 +598,14 @@ export const HomePage = () => {
           isOpen={openCookies}
           onClose={() => {
             setOpenCookies(false);
+          }}
+        />
+      )}
+      {openPrivacy && (
+        <PrivacyPolicyModal
+          isOpen={openPrivacy}
+          onClose={() => {
+            setOpenPrivacy(false);
           }}
         />
       )}
