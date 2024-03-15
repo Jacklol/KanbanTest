@@ -147,6 +147,7 @@ export const HomePage = () => {
   }, [showSearch]);
 
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const videoRef = useRef(null);
 
   const openVideoModal = () => {
     setIsVideoModalOpen(true);
@@ -154,42 +155,56 @@ export const HomePage = () => {
   };
 
   const closeVideoModal = () => {
-    setTimeout(() => {
-      setIsVideoModalOpen(false);
-      navigate(-1);
-    }, 200);
+    setIsVideoModalOpen(false);
+    navigate(-1);
   };
 
   const playVideo = () => {
-    const video = document.querySelector('#my-video');
+    const video = videoRef.current;
     if (video) {
-      video.requestFullscreen();
+      // video.addEventListener('ended', closeVideoModal); // не работает на ios
+      if (video.requestFullscreen) {
+        video.requestFullscreen();
+      } 
+      // else if (video.webkitEnterFullscreen) {
+      //   video.webkitEnterFullscreen();
+      // } 
+      else {
+        console.error('Полноэкранный режим не поддерживается на этом устройстве');
+      }
       video.addEventListener('loadedmetadata', () => {
         video.play();
       });
-      video.addEventListener('ended', closeVideoModal);
+      video.addEventListener('timeupdate', () => { // не работает на ios
+        if (video.currentTime === video.duration) {
+          closeVideoModal();
+        }
+      });
     } else {
       console.error('#my-video не найден');
     }
   };
 
-  const handleVideoLoad = () => {
-    const video = document.querySelector('#my-video');
-    video.style.display = 'block';
-  };
+  // const handleVideoLoad = () => {
+  //   const video = document.querySelector('#my-video');
+  //   video.style.display = 'block';
+  // };
   const handleFullscreenChange = () => {
-    const video = document.querySelector('#my-video');
-    if (document.fullscreenElement === video) {
-      /* empty */
+    const video = videoRef.current;
+    if (document.fullscreenElement === video || document.webkitFullscreenElement === video) {
+      /* ничего не делаем */
     } else {
       closeVideoModal();
+      video.removeEventListener('ended', closeVideoModal);
     }
   };
 
   useEffect(() => {
     document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
     };
   }, []);
 
@@ -276,7 +291,7 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div onClick={openVideoModal} className="col cursor-pointer  ">
+              <div aria-hidden onClick={openVideoModal} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
@@ -503,11 +518,13 @@ export const HomePage = () => {
               </div>
             </button>
             <video
+              ref={videoRef}
               id="my-video"
               controls
               autoPlay
               muted
-              onLoadedMetadata={handleVideoLoad}
+              // playsinline webkit-playsinline
+              // onLoadedMetadata={handleVideoLoad}
               className="absolute bottom-[-10000px]"
             >
               <source src="/home-video.mp4" type="video/mp4" />
