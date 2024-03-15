@@ -22,7 +22,8 @@ export const Main = ({
   withUserId,
   titleWidth,
   marginTop,
-  paddingTop
+  paddingTop,
+  fixed
   // eslint-disable-next-line sonarjs/cognitive-complexity
 }) => {
   const navigete = useNavigate();
@@ -43,7 +44,7 @@ export const Main = ({
     <div className="global-container">
       <main>
         <div style={{ paddingBottom: paddingBottom && px(80) }}>
-          <div className="w-full " style={{ height: px(60) }}>
+          <div className={`w-full ${fixed && 'fixed bg-[white]'}`} style={{ height: px(60) }}>
             {withUserId && (
               <div
                 style={{ top: px(22) }}

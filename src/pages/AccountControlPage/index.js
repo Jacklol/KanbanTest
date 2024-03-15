@@ -95,6 +95,8 @@ export const AccountControl = () => {
             ? '/user-competition'
             : '/profile'
       }
+      fixed
+      paddingTop={60}
     >
       <TruncatedText
         data={{

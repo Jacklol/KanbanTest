@@ -21,11 +21,11 @@ import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
+import { ImgLogo } from './header-component/img-logo-obj';
 import { Icon } from './Icon';
 import { Search } from './search';
-import { ImgLogo } from './header-component/img-logo-obj';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
@@ -119,7 +119,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   }, [id]);
 
   return (
-    <header className="header">
+    <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
       <nav className="header__navbar navbar">
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           <li

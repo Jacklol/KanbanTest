@@ -108,7 +108,7 @@ export const VerifyFaceIdPage = () => {
             }}
             className="font-normal"
           >
-            Использовать Touch ID
+            Face ID и Touch ID
           </p>
           <p
             style={{
@@ -117,7 +117,7 @@ export const VerifyFaceIdPage = () => {
             }}
             className="font-normal opacity-80"
           >
-            Для входа и подтверждения операций
+            Использовать для входа и подтверждения операций
           </p>
         </div>
         <div

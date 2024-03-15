@@ -356,7 +356,11 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link to="https://https://yudginstudio.by" target="_blank">
+            <Link
+              to="https://https://yudginstudio.by"
+              target="_blank"
+              className="pointer-events-none"
+            >
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
@@ -468,7 +472,7 @@ export const HomePage = () => {
                   >
                     {`политики конфиденциальности\n`}
                   </u>
-                   и<br />
+                  и<br />
                   даю согласие на обработку персональных данных
                 </p>
               </div>
