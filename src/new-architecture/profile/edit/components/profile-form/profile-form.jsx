@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 import { getProfileById } from '../../../../../actions/profile';
 import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
-import ad2Image from '../../../../../assets/images/ad-2.png';
+import ad7Image from '../../../../../assets/images/ads/7.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
@@ -697,8 +697,8 @@ export const ProfileForm = ({ profile }) => {
         </div>
         <section className="home__ad home__ad--2">
           <div className="container">
-            <Link to="https://yudginstudio.by" target="_blank">
-              <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
+            <Link to="https://yudginstudio.by" target="_blank" className="pointer-events-none">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

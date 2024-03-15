@@ -131,8 +131,7 @@ export const DemandPage = () => {
               </p>
 
               <Link
-                href="#"
-                target="_blank"
+                to="/chat-with-support"
                 rel="noreferrer"
                 style={{
                   fontSize: px(15),

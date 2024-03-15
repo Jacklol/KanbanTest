@@ -25,7 +25,7 @@ import { ImgLogoHeader } from './header-component/img-logo-header';
 import { Icon } from './Icon';
 import { Search } from './search';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
@@ -125,7 +125,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   }, [id]);
 
   return (
-    <header className="header">
+    <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
       <nav className="header__navbar navbar">
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           <li
