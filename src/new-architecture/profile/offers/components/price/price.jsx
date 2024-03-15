@@ -36,12 +36,24 @@ export const Price = () => {
     [locations, selectedLocationId],
   );
 
+  const selectedSectorItem = useMemo(
+    () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
+    [selectedLocation, selectedSector],
+  );
+
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
 
   const handleMoveSector = async (data, sectionId) => {
     await dispatch(changeSectionGroup(data, sectionId));
     updateProfile();
   };
+
+  const isSectorFree = useMemo(
+    () =>
+      selectedSectorItem?.place[0].name === 'free' ||
+      selectedSectorItem?.place[0].name === 'winterFromIce',
+    [locations, selectedLocationId, selectedSector],
+  );
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -386,11 +398,7 @@ export const Price = () => {
           <CircleButton
             // onClick={() => setShowGroupPicker(true)}
             onClick={() => {
-              if (
-                locations
-                  ?.find(item => item?.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free'
-              ) {
+              if (isSectorFree) {
                 setAlert(true);
               } else setShowGroupPicker(true);
             }}
@@ -434,9 +442,10 @@ export const Price = () => {
         show={showGroupPicker}
         onClick={async () => {
           if (
-            locations
-              ?.find(item => item?.id === selectedLocationId)
-              ?.sections?.find(item => item?.priceGroup?.id === id)?.place[0].name === 'free'
+            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
+              ?.name === 'free' ||
+            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
+              ?.name === 'winterFromIce'
           )
             setAlert(true);
           else {
@@ -467,48 +476,16 @@ export const Price = () => {
             setProfile({ selectedSector: undefined });
           }
         }}
-        /* onClick={async () => {
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [],
-              },
-              disconnect: {
-                sectionIds: [selectedSector],
-              },
-            },
-            id: locations
-              ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
-          });
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [selectedSector],
-              },
-              disconnect: {
-                sectionIds: [],
-              },
-            },
-            id,
-          });
-          setProfile({ selectedSector: undefined });
-        }} */
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: locations
-            ?.filter(item => item.id === selectedLocationId)[0]
-            ?.sectionGroups.map(item => item.groupNumber)
+          groups: selectedLocation?.sectionGroups
+            .map(item => item.groupNumber)
             // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}
         onChange={({ groups }) => {
-          setId(
-            locations
-              ?.filter(item => item.id === selectedLocationId)[0]
-              ?.sectionGroups?.find(item => item.groupNumber === groups)?.id,
-          );
+          setId(selectedLocation?.sectionGroups?.find(item => item.groupNumber === groups)?.id);
           setGroups(groups);
         }}
         value={{
