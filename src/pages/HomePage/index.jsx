@@ -126,16 +126,16 @@ export const HomePage = () => {
       }
     };
 
-    videoRef.current.addEventListener('fullscreenchange', handleFullscreen);
-    videoRef.current.addEventListener('mozfullscreenchange', handleFullscreen);
-    videoRef.current.addEventListener('webkitfullscreenchange', handleFullscreen);
-    videoRef.current.addEventListener('webkitendfullscreen', handleFullscreen);
+    videoRef?.current?.addEventListener?.('fullscreenchange', handleFullscreen);
+    videoRef?.current?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+    videoRef?.current?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+    videoRef?.current?.addEventListener?.('webkitendfullscreen', handleFullscreen);
 
     return () => {
-      videoRef.current.removeEventListener('fullscreenchange', handleFullscreen);
-      videoRef.current.removeEventListener('mozfullscreenchange', handleFullscreen);
-      videoRef.current.removeEventListener('webkitfullscreenchange', handleFullscreen);
-      videoRef.current.removeEventListener('webkitendfullscreen', handleFullscreen);
+      videoRef?.current?.removeEventListener?.('fullscreenchange', handleFullscreen);
+      videoRef?.current?.removeEventListener?.('mozfullscreenchange', handleFullscreen);
+      videoRef?.current?.removeEventListener?.('webkitfullscreenchange', handleFullscreen);
+      videoRef?.current?.removeEventListener?.('webkitendfullscreen', handleFullscreen);
     };
   }, []);
 
