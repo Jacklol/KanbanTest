@@ -22,6 +22,7 @@ export const Picker = ({
   changeDocumentType,
   onClose,
   type,
+  group,
   dontSetDefaultValue,
   ...rest
 }) => {
@@ -39,7 +40,7 @@ export const Picker = ({
   }, [defaultValue]);
 
   useEffect(() => {
-    if (onChange) onChange(value);
+    if (onChange && group) onChange(value);
   }, [value]);
 
   const handleClick = async () => {

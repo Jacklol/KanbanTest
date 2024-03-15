@@ -460,6 +460,7 @@ export const Access = () => {
         </ScrollButtonsContainer>
       )}
       <Picker
+        group
         singleItem
         title="Группа"
         show={showGroupPicker}

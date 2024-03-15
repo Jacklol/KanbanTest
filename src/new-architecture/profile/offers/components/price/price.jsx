@@ -437,6 +437,7 @@ export const Price = () => {
         </ScrollButtonsContainer>
       )}
       <Picker
+        group
         singleItem
         title="Группа"
         show={showGroupPicker}
