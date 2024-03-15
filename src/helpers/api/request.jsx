@@ -9,19 +9,6 @@ export const axiosInstance = axios.create({
   withCredentials: true,
 });
 
-axiosInstance.interceptors.response.use(
-  response => response,
-  async function (error) {
-    const originalRequest = error.config;
-    if (error.response.status === StatusCode.UNAUTHORIZED && !originalRequest._retry) {
-      originalRequest._retry = true;
-      await refresh();
-      return axiosInstance(originalRequest);
-    }
-    throw error;
-  },
-);
-
 export const getApiPath = () => {
   const { baseUrl } = config;
   return `${baseUrl}`;
