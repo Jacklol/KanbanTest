@@ -89,12 +89,12 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 selectedItems.includes(
                   locations
                     ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place.free)?.id,
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
                 )
               ) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
-                onClose();
+                /* onClose(); */
               } else {
                 await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),

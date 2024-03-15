@@ -406,7 +406,7 @@ export const Access = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)}/>
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} />
       )}
 
       {selectedSector && (
@@ -416,7 +416,7 @@ export const Access = () => {
               if (
                 locations
                   ?.find(item => item?.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.place?.free
+                  ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free'
               ) {
                 setAlert(true);
               } else setShowGroupPicker(true);
@@ -462,7 +462,7 @@ export const Access = () => {
           if (
             locations
               ?.find(item => item?.id === selectedLocationId)
-              ?.sections?.find(item => item?.accessGroup?.id === id)?.place?.free
+              ?.sections?.find(item => item?.accessGroup?.id === id)?.place[0].name === 'free'
           )
             setAlert(true);
           else {
