@@ -294,8 +294,12 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.schemas?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/schemas`)}
-              onAdd={() => navigate(`/schemas`)}
+              onEdit={() => {
+                navigate(`/schemas`, { state: { competition, fields } });
+              }}
+              onAdd={() => {
+                navigate(`/schemas`, { state: { competition, fields } });
+              }}
               crop={{
                 width: 141,
                 height: 216,

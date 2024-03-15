@@ -346,7 +346,13 @@ export const CompetitionPage = () => {
                   gallery.some(image => image.src) && {
                     title: 'Галерея',
                     body: (
-                      <div style={{ marginBottom: px(20) }}>
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         <p
                           className="container"
                           style={{
@@ -368,7 +374,13 @@ export const CompetitionPage = () => {
                 news?.length > 0 && {
                   title: 'Новости',
                   body: (
-                    <div style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       {news?.length > 0 && (
                         <p
                           className="container"
@@ -397,7 +409,14 @@ export const CompetitionPage = () => {
                   cabinet?.attachments?.some(image => image.type === 'SCHEMA') && {
                     title: 'Карты, Схемы',
                     body: (
-                      <div className="container" style={{ marginBottom: px(40) }}>
+                      <div
+                        className="container cursor-pointer"
+                        style={{
+                          marginBottom: px(40),
+                          minHeight:
+                            activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -416,7 +435,13 @@ export const CompetitionPage = () => {
                   cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && {
                     title: 'Протоколы',
                     body: (
-                      <div className="container" style={{ marginBottom: px(40) }}>
+                      <div
+                        className="container cursor-pointer"
+                        style={{
+                          marginBottom: px(40),
+                          minHeight: activeTab === 'Протоколы' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && (
                             <SliderMaps
@@ -487,7 +512,9 @@ export const CompetitionPage = () => {
                               viewBox: '0 0 27.5 26.233',
                               width: px(27.5),
                               height: px(26.233),
-                              fill: favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                              fill: favouritesCards?.some(
+                                item => item?.competitionId === cabinet?.id,
+                              )
                                 ? 'white'
                                 : '#0a84fe',
                             }}
