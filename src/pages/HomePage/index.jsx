@@ -61,6 +61,7 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [isVideoHidden, setIsVideoHidden] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
 
@@ -123,6 +124,7 @@ export const HomePage = () => {
       if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
         videoRef.current.pause();
         videoRef.current.currentTime = 0;
+        setIsVideoHidden(true);
       }
     };
 
@@ -175,6 +177,7 @@ export const HomePage = () => {
   }, [showSearch]);
 
   const playVideo = () => {
+    setIsVideoHidden(false);
     videoRef.current.webkitEnterFullscreen();
     if (!videoRef.current.playing) videoRef.current.play();
     setIsVideoModalOpen(false);
@@ -510,7 +513,7 @@ export const HomePage = () => {
         preload="auto"
         playsinline
         controls
-        className="absolute bottom-[-10000px]"
+        className={`absolute ${isVideoHidden ? 'hidden' : ''}`}
       >
         <source src="/home-video.mp4" type="video/mp4" />
       </video>
