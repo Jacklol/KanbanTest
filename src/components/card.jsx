@@ -17,6 +17,7 @@ export const Card = ({
   title,
   addressTitle,
   address,
+  street,
   outlined,
   link,
   id,
@@ -28,7 +29,11 @@ export const Card = ({
 }) => {
   const navigate = useNavigate();
   const handleClick = id => {
-    blocked === 'BLOCKED' ? navigate('/holiday', { state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt } }) : navigate(`/object/${id}`);
+    blocked === 'BLOCKED'
+      ? navigate('/holiday', {
+          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+        })
+      : navigate(`/object/${id}`);
   };
 
   return (
@@ -93,8 +98,8 @@ export const Card = ({
                 alt="card-pic"
               />
             ) : (
-                          // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            <div />
+              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+              <div />
             )}
           </div>
           <div
@@ -111,9 +116,11 @@ export const Card = ({
             >
               {addressTitle?.length > 31 ? `${addressTitle.slice(0, 31)}...` : addressTitle}
             </p>
-
             <p className="card__address  line-clamp-2">
               {address?.length > 35 ? `${address.slice(0, 35)}...` : address}
+            </p>
+            <p className="card__address  line-clamp-2">
+              {street?.length > 35 ? `${street.slice(0, 35)}...` : street}
             </p>
           </div>
         </div>

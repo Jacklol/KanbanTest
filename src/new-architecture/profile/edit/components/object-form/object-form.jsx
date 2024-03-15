@@ -11,7 +11,13 @@ import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Compo
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
@@ -680,14 +686,7 @@ export const ObjectForm = ({ object }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
@@ -699,7 +698,7 @@ export const ObjectForm = ({ object }) => {
                 fill: '#0a84fe',
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>

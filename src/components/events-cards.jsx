@@ -78,10 +78,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   item={item}
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -105,10 +104,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -153,10 +151,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   item={item}
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -180,10 +177,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
