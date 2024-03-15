@@ -18,6 +18,7 @@ export const removeAttachments = async (eventId, type) => {
 
 export const updateProfile = async (dispatch, object, fields) => {
   try {
+    console.log('fields', fields);
     // REMOVING ATTACHMENTS
     await Promise.all(
       ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE', 'GALLERY'].map(type =>
@@ -80,7 +81,7 @@ export const updateProfile = async (dispatch, object, fields) => {
         id: object?.id,
       }),
       updateContacts({
-        id: object?.id,
+        id: object?.EventContact?.id,
         contactsData: {
           country: fields?.contacts?.country,
           region: fields?.contacts?.region,
