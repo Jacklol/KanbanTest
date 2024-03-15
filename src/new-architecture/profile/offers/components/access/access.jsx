@@ -43,6 +43,17 @@ export const Access = () => {
     updateProfile();
   };
 
+  const isSectorFree = useMemo(
+    () =>
+      locations
+        ?.find(item => item?.id === selectedLocationId)
+        ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free' ||
+      locations
+        ?.find(item => item?.id === selectedLocationId)
+        ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'ice',
+    [locations, selectedLocationId, selectedSector],
+  );
+
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p
@@ -413,13 +424,8 @@ export const Access = () => {
         <ScrollButtonsContainer>
           <CircleButton
             onClick={() => {
-              if (
-                locations
-                  ?.find(item => item?.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free'
-              ) {
-                setAlert(true);
-              } else setShowGroupPicker(true);
+              if (isSectorFree) setAlert(true);
+              else setShowGroupPicker(true);
             }}
             icon={{
               type: TypesIcon.MOVETOANOTHERGROUP,
@@ -459,12 +465,7 @@ export const Access = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
-          if (
-            locations
-              ?.find(item => item?.id === selectedLocationId)
-              ?.sections?.find(item => item?.accessGroup?.id === id)?.place[0].name === 'free'
-          )
-            setAlert(true);
+          if (isSectorFree) setAlert(true);
           else {
             await handleMoveSector({
               data: {
