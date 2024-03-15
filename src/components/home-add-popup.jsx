@@ -38,7 +38,7 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
 
           <div className="home-add-popup-content-photo-text">
             <div className="home__ad home__ad--4">
-              <Link to="https://yudginstudio.by" target="_blank" className="pointer-events-none">
+              <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
                 <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>

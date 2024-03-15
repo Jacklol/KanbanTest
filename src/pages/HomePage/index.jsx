@@ -347,7 +347,7 @@ export const HomePage = () => {
         <section className="home__ad home__ad--2">
           <div className="container ">
             <Link
-              to="https://https://yudginstudio.by"
+              to="https://booking.fishing"
               target="_blank"
               className="pointer-events-none"
             >
@@ -567,7 +567,7 @@ export const HomePage = () => {
           <div className="home__ad-container-overflow">
             <div className="home__ad home__ad--5">
               <div className="container">
-                <Link to="https://yudginstudio.by" target="_blank">
+                <Link to="https://booking.fishing" target="_blank">
                   <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
                 </Link>
               </div>
