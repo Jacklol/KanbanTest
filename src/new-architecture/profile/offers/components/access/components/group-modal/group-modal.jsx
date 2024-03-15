@@ -98,11 +98,16 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
             } else {
               if (
                 selectedItems.length > 1 &&
-                selectedItems.includes(
+                (selectedItems.includes(
                   locations
                     ?.find(item => item.id === selectedLocationId)
                     ?.sections?.find(item => item.place[0].name === 'free')?.id,
-                )
+                ) ||
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'winterFromIce')?.id,
+                ))
               ) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);

@@ -38,8 +38,8 @@ export const Picker = ({
     }
   }, [defaultValue]);
 
-  const handleClick = () => {
-    if (onChange) onChange(value);
+  const handleClick = async () => {
+    if (onChange) await onChange(value);
     if (type === 'datePeriod') {
       if (id === 1) saveEmptyFile(fileType);
       onClick(value, true);

@@ -33,6 +33,11 @@ export const Access = () => {
     [locations, selectedLocationId],
   );
 
+  const selectedSectorItem = useMemo(
+    () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
+    [selectedLocation, selectedSector],
+  );
+
   const setSelectedSector = item =>
     setProfile({
       selectedSector: item,
@@ -45,12 +50,8 @@ export const Access = () => {
 
   const isSectorFree = useMemo(
     () =>
-      locations
-        ?.find(item => item?.id === selectedLocationId)
-        ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free' ||
-      locations
-        ?.find(item => item?.id === selectedLocationId)
-        ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'ice',
+      selectedSectorItem?.place[0].name === 'free' ||
+      selectedSectorItem?.place[0].name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
   );
 
@@ -445,9 +446,7 @@ export const Access = () => {
                     sectionIds: [selectedSector],
                   },
                 },
-                id: locations
-                  ?.find(item => item.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.sectionAllowanceGroupId,
+                id: selectedSectorItem?.sectionAllowanceGroupId,
               });
               setProfile({ selectedSector: undefined });
             }}
@@ -476,9 +475,7 @@ export const Access = () => {
                   sectionIds: [selectedSector],
                 },
               },
-              id: locations
-                ?.find(item => item.id === selectedLocationId)
-                ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+              id: selectedSectorItem?.sectionAllowanceGroupId,
             });
             await handleMoveSector({
               data: {
@@ -496,18 +493,15 @@ export const Access = () => {
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: locations
-            ?.filter(item => item.id === selectedLocationId)[0]
-            ?.allowanceSectionGroups.map(item => item.groupNumber)
+          groups: selectedLocation?.allowanceSectionGroups
+            .map(item => item.groupNumber)
             // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}
         onChange={({ groups }) => {
           setId(
-            locations
-              ?.filter(item => item.id === selectedLocationId)[0]
-              ?.allowanceSectionGroups?.find(item => item.groupNumber === groups)?.id,
+            selectedLocation?.allowanceSectionGroups?.find(item => item.groupNumber === groups)?.id,
           );
           setGroups(groups);
         }}
