@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 // TODO: move to new arch (everything) and alias
-import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Checkbox, CustomAlert, ObjectPriceDiscountAction } from '../../../../../components';
 import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
@@ -23,6 +23,7 @@ export const Price = () => {
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
   const [id, setId] = useState();
+  const [alert, setAlert] = useState(false);
 
   const {
     data: { locations, selectedLocationId, selectedSector },
@@ -377,18 +378,22 @@ export const Price = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal
-          show={showGroupModal}
-          onClose={() => setShowGroupModal(false)}
-          noDraggable
-          price
-        />
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} price />
       )}
 
       {selectedSector && (
         <ScrollButtonsContainer>
           <CircleButton
-            onClick={() => setShowGroupPicker(true)}
+            // onClick={() => setShowGroupPicker(true)}
+            onClick={() => {
+              if (
+                locations
+                  ?.find(item => item?.id === selectedLocationId)
+                  ?.sections?.find(item => item?.id === selectedSector)?.place[0].name === 'free'
+              ) {
+                setAlert(true);
+              } else setShowGroupPicker(true);
+            }}
             icon={{
               type: TypesIcon.MOVETOANOTHERGROUP,
               viewBox: '0 0 26.215 30.616',
@@ -428,6 +433,41 @@ export const Price = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
+          if (
+            locations
+              ?.find(item => item?.id === selectedLocationId)
+              ?.sections?.find(item => item?.priceGroup?.id === id)?.place[0].name === 'free'
+          )
+            setAlert(true);
+          else {
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [],
+                },
+                disconnect: {
+                  sectionIds: [selectedSector],
+                },
+              },
+              id: locations
+                ?.find(item => item.id === selectedLocationId)
+                ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+            });
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [selectedSector],
+                },
+                disconnect: {
+                  sectionIds: [],
+                },
+              },
+              id,
+            });
+            setProfile({ selectedSector: undefined });
+          }
+        }}
+        /* onClick={async () => {
           await handleMoveSector({
             data: {
               connect: {
@@ -453,7 +493,7 @@ export const Price = () => {
             id,
           });
           setProfile({ selectedSector: undefined });
-        }}
+        }} */
         onClose={() => setShowGroupPicker(false)}
         data={{
           groups: locations
@@ -477,6 +517,14 @@ export const Price = () => {
         button
         isLine
       />
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };

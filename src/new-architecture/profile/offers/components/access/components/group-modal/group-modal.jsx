@@ -77,12 +77,24 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           onClick={async () => {
             setDisabledButtonSubmit(true);
             if (price) {
-              await dispatch(
-                createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
-              );
-              await updateProfile();
-              setDisabledButtonSubmit(false);
-              onClose();
+              if (
+                selectedItems.length > 1 &&
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
+                )
+              ) {
+                setAlert(true);
+                setDisabledButtonSubmit(false);
+              } else {
+                await dispatch(
+                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                );
+                await updateProfile();
+                setDisabledButtonSubmit(false);
+                onClose();
+              }
             } else {
               if (
                 selectedItems.length > 1 &&
