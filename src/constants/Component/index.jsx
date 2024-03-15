@@ -233,6 +233,21 @@ export const blockTheAccountPageTimeData = [
   },
 ];
 
+export const monthObject = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
+
 export const selectionsDate = {
   month: [
     'Январь',
@@ -648,7 +663,7 @@ export const footerProjectXOptions = [
 export const footerChatOptions = [
   { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
   { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
-  { id: 3, value: 'option3', label: 'Номер телефона - +7495….', link: '#' },
+  { id: 3, value: 'option3', label: 'Номер телефона - 8 800 505-95-42', link: 'tel:88005059542' },
 ];
 
 export const footerAdvertOptions = [

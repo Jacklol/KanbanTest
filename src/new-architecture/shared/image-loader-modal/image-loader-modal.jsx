@@ -15,15 +15,6 @@ import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
 
-const defaultItemsMapper = item => ({
-  ...item,
-  cropPos: { x: 0, y: 0 },
-  zoom: 1,
-  croppedAreaPixels: undefined,
-  savedImage: item?.image,
-  image: undefined,
-});
-
 export const ImageLoaderModal = ({
   show,
   onClose,
@@ -32,6 +23,8 @@ export const ImageLoaderModal = ({
   canBeFirst,
   noDelete,
   onController,
+  label,
+  crop,
 }) => {
   const [items, setItems] = useState();
   const [currentKey, setCurrentKey] = useState();
@@ -63,18 +56,19 @@ export const ImageLoaderModal = ({
     [JSON.stringify(currentItem)],
   );
 
-  useLayoutEffect(() => {
-    setCurrentKey(defaultItems?.[0]?.key);
-  }, []);
+  useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
 
   useLayoutEffect(() => {
     setItems(
-      defaultItems?.map?.(defaultItemsMapper)?.map(item => ({
-        ...item,
-        savedImage:
-          defaultItems?.find(i => i?.key === item?.key)?.image ||
-          items?.find(i => i?.key === item?.key)?.savedImage,
-        image: items?.find?.(i => i?.key === item?.key)?.image,
+      defaultItems?.map((item, index) => ({
+        crop: item?.crop || crop || { width: 320, height: 290 },
+        label: item?.label || label || 'Фото',
+        cropPos: { x: 0, y: 0 },
+        zoom: 1,
+        croppedAreaPixels: undefined,
+        savedImage: item?.image,
+        image: undefined,
+        key: item?.key || index,
       })),
     );
   }, [JSON.stringify(defaultItems)]);
@@ -118,7 +112,7 @@ export const ImageLoaderModal = ({
       onClose={() => {
         if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
         if (onClose) onClose();
-        setCurrentKey(defaultItems?.[0]?.key);
+        setCurrentKey(defaultItems?.[0]?.key || 0);
       }}
       customHeader={ImageLoaderModalHeader}
       customHeaderProps={modalHeaderProps}

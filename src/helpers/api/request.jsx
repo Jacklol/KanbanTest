@@ -1,5 +1,7 @@
 import StatusCode from '@types/Errors';
 import axios from 'axios';
+
+import { refresh } from '../../api/auth';
 import { config } from '../../config';
 import { ServerRequestError } from './errors';
 

@@ -35,7 +35,6 @@ const Stack = () => {
     }
   }, [onStack]);
 
-  console.log('OBJECT STACK STATE:', objectData);
   return (
     <Routes>
       {ROUTES?.map(({ private_, element: Element, ...route }) => (

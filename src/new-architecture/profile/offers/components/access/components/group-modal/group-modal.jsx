@@ -37,8 +37,6 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
     else setSelectedItems([...selectedItems, item]);
   };
 
-  console.log(locations);
-
   const handleSelectedAll = () => {
     if (selectedAll) {
       setSelectedItems([]);

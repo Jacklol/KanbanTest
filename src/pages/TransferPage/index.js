@@ -21,7 +21,6 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
-import { nameObjectSelector } from '../../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -42,8 +41,7 @@ export const TransferPage = () => {
   const competitions = useSelector(competitionsSelector);
   const [isValid, setIsValid] = useState(true);
   const [eventId, setEventId] = useState();
-  const name = useSelector(nameObjectSelector);
-  const activeId = useSelector(authActiveIdSelector);
+
   const date = new Date();
   const hour = date?.getHours();
   const currentYear = date.getFullYear();
@@ -57,8 +55,6 @@ export const TransferPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: `${currentYear}` || '2023',
   });
-
-  console.log([...profileEvent, ...competitions]);
 
   function select(e) {
     [...profileEvent, ...competitions]?.map(elem => {
@@ -83,7 +79,7 @@ export const TransferPage = () => {
   const changeHandler = async e => {
     setValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const handleSubmit = () => {
@@ -373,20 +369,29 @@ export const TransferPage = () => {
                       gap: px(10),
                     }}
                   >
-                    <div
-                      style={{ height: px(60), width: px(60) }}
-                      className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                    >
-                      {' '}
-                      <p
-                        className="font-light text-black"
-                        style={{ fontSize: px(40), lineHeight: px(43) }}
+                    {profile?.avatar?.url ? (
+                      <img
+                        className="rounded-[50%]"
+                        src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                        alt="user"
+                        style={{
+                          height: px(60),
+                          width: px(60),
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{ height: px(60), width: px(60) }}
+                        className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                       >
-                        {activeId && activeId !== 100_000_000
-                          ? name?.charAt(0)?.toUpperCase()
-                          : profile?.name?.charAt(0)?.toUpperCase()}
-                      </p>
-                    </div>
+                        <p
+                          className="font-light text-black"
+                          style={{ fontSize: px(40), lineHeight: px(43) }}
+                        >
+                          {profile?.name?.charAt(0)?.toUpperCase() || ''}
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <p
                         className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -499,20 +504,30 @@ export const TransferPage = () => {
                 gap: px(10),
               }}
             >
-              <div
-                style={{ height: px(60), width: px(60) }}
-                className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-              >
-                {' '}
-                <p
-                  className="font-light text-black"
-                  style={{ fontSize: px(40), lineHeight: px(43) }}
+              {profileById?.avatar?.url ? (
+                <img
+                  className="rounded-[50%]"
+                  src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+                  alt="user"
+                  style={{
+                    height: px(60),
+                    width: px(60),
+                  }}
+                />
+              ) : (
+                <div
+                  style={{ height: px(60), width: px(60) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {activeId && activeId !== 100_000_000
-                    ? name?.charAt(0)?.toUpperCase()
-                    : profileById?.name?.charAt(0)?.toUpperCase()}
-                </p>
-              </div>
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(40), lineHeight: px(43) }}
+                  >
+                    {profileById?.name?.charAt(0)?.toUpperCase() || ''}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <p
                   className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"

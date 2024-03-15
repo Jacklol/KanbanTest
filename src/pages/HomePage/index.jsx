@@ -159,23 +159,11 @@ export const HomePage = () => {
   };
 
   const closeVideoModal = () => {
-    // setIsVideoModalOpen(false);
-    // navigate(-1);
     setTimeout(() => {
       setIsVideoModalOpen(false);
       navigate(-1);
     }, 200);
   };
-
-  const checkHash = () => {
-    if (window.location.hash) {
-      openVideoModal();
-    }
-  };
-
-  useEffect(() => {
-    checkHash();
-  }, []);
 
   const playVideo = () => {
     const video = document.querySelector('#my-video');
@@ -194,6 +182,21 @@ export const HomePage = () => {
     const video = document.querySelector('#my-video');
     video.style.display = 'block';
   };
+  const handleFullscreenChange = () => {
+    const video = document.querySelector('#my-video');
+    if (document.fullscreenElement === video) {
+      /* empty */
+    } else {
+      closeVideoModal();
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   return (
     <div className="global-container">
@@ -211,8 +214,6 @@ export const HomePage = () => {
         profile={profile}
       />
       <main>
-
-
         <div className="cursor-pointer">
           <Slider
             images={[
@@ -359,7 +360,7 @@ export const HomePage = () => {
           </div>
         </section>
 
-        <section
+        {/* <section
           style={{
             paddingTop: px(10),
             paddingBottom: px(20),
@@ -395,7 +396,7 @@ export const HomePage = () => {
               </div>
             )}
           </div>
-        </section>
+        </section> */}
 
         <section
           style={{
@@ -519,65 +520,45 @@ export const HomePage = () => {
         </CircleButton>
       </ScrollButtonsContainer>
       {isVideoModalOpen || window.location.hash === '#video-modal' ? (
-          <VideoModal onClose={closeVideoModal}>
-            <div
+        <VideoModal onClose={closeVideoModal}>
+          <div className="flex h-full flex-col items-center justify-center">
+            <button
+              type="button"
+              className="play-button flex items-center justify-center"
+              onClick={playVideo}
               style={{
-                display: 'flex',
-                height: '100%',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
+                fontSize: '4rem',
+                width: px(50),
+                height: px(50),
+                borderRadius: '50%',
+                border: '1px solid #00000029',
+                boxShadow: '2px 4px 6px 0 #00000029',
               }}
             >
-              <button
-                type="button"
-                className="play-button"
-                onClick={playVideo}
-                style={{
-                  fontSize: '4rem',
-                  width: px(50),
-                  height: px(50),
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: '50%',
-                  border: '1px solid #00000029',
-                  boxShadow: '2px 4px 6px 0 #00000029',
-                }}
-              >
-                <div
+              <div className="flex h-full w-full items-center justify-center">
+                <LogoIcon
                   style={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    width: px(23),
+                    height: px(26),
+                    margin: 0,
+                    padding: 0,
                   }}
-                >
-                  <LogoIcon
-                    style={{
-                      width: px(23),
-                      height: px(26),
-                      margin: 0,
-                      padding: 0,
-                    }}
-                  />
-                </div>
-              </button>
-
-              <video
-                id="my-video"
-                controls
-                autoPlay
-                muted
-                onLoadedMetadata={handleVideoLoad}
-                className="absolute bottom-[-1000px]"
-              >
-                <source src="/video-example.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </VideoModal>
-        ) : null}
+                />
+              </div>
+            </button>
+            <video
+              id="my-video"
+              controls
+              autoPlay
+              muted
+              onLoadedMetadata={handleVideoLoad}
+              className="absolute bottom-[-10000px]"
+            >
+              <source src="/home-video.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </VideoModal>
+      ) : null}
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <div className="home__ad-container-overflow">

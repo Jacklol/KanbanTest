@@ -69,9 +69,6 @@ export const CompetitionForm = ({ competition }) => {
     setShow(true);
   };
 
-  console.log('Object', competition);
-  console.log('fields', fields);
-
   const setMainPhoneStartTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
 

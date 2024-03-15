@@ -37,7 +37,6 @@ export const ClubCardsPage = () => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
-  console.log(profile);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -111,7 +110,6 @@ export const ClubCardsPage = () => {
       })),
     [sortedCards],
   );
-  console.log('sortedCards:>', sortedCards);
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/profile')} />

@@ -12,8 +12,6 @@ export const sectorRequest = async (fields, location, sectorId) => {
 
   const { schemas, photos } = fields;
 
-  console.log('schemas and photos', schemas, photos);
-
   await Promise.all(
     photos?.map(async ({ src }, index) => formData.append('images', await urlToBlob(src, index))),
   );
@@ -25,7 +23,6 @@ export const sectorRequest = async (fields, location, sectorId) => {
 };
 
 export const propagateSector = async (sector, location, startingNumber, endingNumber) => {
-  console.log(sector);
   const payload = {
     ...sector,
     locationId: location?.id,

@@ -33,8 +33,6 @@ export const AccessGroup = ({ data, sectors, type }) => {
     if (allowanceGroup.id !== data.id) setHide(false);
   }, [allowanceGroup]);
 
-  console.log('sectors', allowanceGroup);
-
   return (
     <section className="container">
       <div>

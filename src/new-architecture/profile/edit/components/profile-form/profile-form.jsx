@@ -30,9 +30,6 @@ export const ProfileForm = ({ profile }) => {
 
   useLayoutEffect(() => setFields(mapProfileToFields(profile)), [profile]);
 
-  console.log('profile', profile);
-  console.log('fields', fields);
-
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
 

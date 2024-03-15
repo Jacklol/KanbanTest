@@ -15,6 +15,7 @@ import { ReactComponent as alphabet } from './icons/alphabet.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
 import { ReactComponent as appeals } from './icons/appeals.svg';
 import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
+import { ReactComponent as arrowDownload } from './icons/arrow-download.svg';
 import { ReactComponent as arrowLeft } from './icons/arrow-left.svg';
 import { ReactComponent as whiteArrowLeft } from './icons/arrow-left-white.svg';
 import { ReactComponent as arrowRight } from './icons/arrow-right.svg';
@@ -565,6 +566,7 @@ const sprite = {
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
   [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.VIBERSMALL]: vibersmall,
+  [TypesIcon.ARROWDOWNLOAD]: arrowDownload,
 };
 
 export const Icon = props => {

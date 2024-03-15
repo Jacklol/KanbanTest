@@ -27,7 +27,7 @@ export const AddAdministratorPage = () => {
   const changeRoomHandler = async e => {
     setRoomValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const addAdministrator = async () => {

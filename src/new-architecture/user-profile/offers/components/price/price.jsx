@@ -54,7 +54,6 @@ export const Price = () => {
   ];
 
   const [selectedGroupId, setSelectedGroupId] = useState();
-  console.log(selectedGroupId);
 
   const handleOpenGroup = id => {
     setSelectedGroupId(id);
@@ -1480,7 +1479,6 @@ export const Price = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={() => {
-          console.log('groups', groups); // TODO
           const formData = new FormData();
           formData.append('groupId', '1');
           handleMoveSector(selectedSector, formData);
