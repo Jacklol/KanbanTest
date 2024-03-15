@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/media-has-caption */
+/* eslint-disable react/no-unknown-property */
 import ad1Image from '@assets/images/ads/1.png';
 import ad2Image from '@assets/images/ads/2.png';
 import ad3Image from '@assets/images/ads/3.png';
@@ -31,7 +33,7 @@ import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
 import LogoIcon from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
-import { DraggableModal as VideoModal } from '../../new-architecture/shared/modal';
+import { Modal } from '../../new-architecture/shared/modal';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
@@ -58,7 +60,10 @@ export const HomePage = () => {
   const [showFilter, setShowFilter] = useState(false);
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const videoRef = useRef(null);
+
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -109,6 +114,29 @@ export const HomePage = () => {
       toggleLockClass();
       setShowAdPopup(true);
     }
+
+    if (window.location.hash === '#video-modal') {
+      setIsVideoModalOpen(true);
+    }
+
+    const handleFullscreen = () => {
+      if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+      }
+    };
+
+    videoRef.current.addEventListener('fullscreenchange', handleFullscreen);
+    videoRef.current.addEventListener('mozfullscreenchange', handleFullscreen);
+    videoRef.current.addEventListener('webkitfullscreenchange', handleFullscreen);
+    videoRef.current.addEventListener('webkitendfullscreen', handleFullscreen);
+
+    return () => {
+      videoRef.current.removeEventListener('fullscreenchange', handleFullscreen);
+      videoRef.current.removeEventListener('mozfullscreenchange', handleFullscreen);
+      videoRef.current.removeEventListener('webkitfullscreenchange', handleFullscreen);
+      videoRef.current.removeEventListener('webkitendfullscreen', handleFullscreen);
+    };
   }, []);
 
   useEffect(() => {
@@ -146,67 +174,11 @@ export const HomePage = () => {
     }
   }, [showSearch]);
 
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const videoRef = useRef(null);
-
-  const openVideoModal = () => {
-    setIsVideoModalOpen(true);
-    navigate('#video-modal');
-  };
-
-  const closeVideoModal = () => {
-    setIsVideoModalOpen(false);
-    navigate(-1);
-  };
-
   const playVideo = () => {
-    const video = videoRef.current;
-    if (video) {
-      // video.addEventListener('ended', closeVideoModal); // не работает на ios
-      if (video.requestFullscreen) {
-        video.requestFullscreen();
-      } 
-      // else if (video.webkitEnterFullscreen) {
-      //   video.webkitEnterFullscreen();
-      // } 
-      else {
-        console.error('Полноэкранный режим не поддерживается на этом устройстве');
-      }
-      video.addEventListener('loadedmetadata', () => {
-        video.play();
-      });
-      video.addEventListener('timeupdate', () => { // не работает на ios
-        if (video.currentTime === video.duration) {
-          closeVideoModal();
-        }
-      });
-    } else {
-      console.error('#my-video не найден');
-    }
+    videoRef.current.webkitEnterFullscreen();
+    if (!videoRef.current.playing) videoRef.current.play();
+    setIsVideoModalOpen(false);
   };
-
-  // const handleVideoLoad = () => {
-  //   const video = document.querySelector('#my-video');
-  //   video.style.display = 'block';
-  // };
-  const handleFullscreenChange = () => {
-    const video = videoRef.current;
-    if (document.fullscreenElement === video || document.webkitFullscreenElement === video) {
-      /* ничего не делаем */
-    } else {
-      closeVideoModal();
-      video.removeEventListener('ended', closeVideoModal);
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
-    };
-  }, []);
 
   return (
     <div className="global-container">
@@ -291,7 +263,7 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div aria-hidden onClick={openVideoModal} className="col cursor-pointer  ">
+              <div aria-hidden onClick={() => playVideo()} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
@@ -490,48 +462,34 @@ export const HomePage = () => {
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
       </ScrollButtonsContainer>
-      {isVideoModalOpen || window.location.hash === '#video-modal' ? (
-        <VideoModal onClose={closeVideoModal}>
-          <div className="flex h-full flex-col items-center justify-center">
-            <button
-              type="button"
-              className="play-button flex items-center justify-center"
-              onClick={playVideo}
-              style={{
-                fontSize: '4rem',
-                width: px(50),
-                height: px(50),
-                borderRadius: '50%',
-                border: '1px solid #00000029',
-                boxShadow: '2px 4px 6px 0 #00000029',
-              }}
-            >
-              <div className="flex h-full w-full items-center justify-center">
-                <LogoIcon
-                  style={{
-                    width: px(23),
-                    height: px(26),
-                    margin: 0,
-                    padding: 0,
-                  }}
-                />
-              </div>
-            </button>
-            <video
-              ref={videoRef}
-              id="my-video"
-              controls
-              autoPlay
-              muted
-              // playsinline webkit-playsinline
-              // onLoadedMetadata={handleVideoLoad}
-              className="absolute bottom-[-10000px]"
-            >
-              <source src="/home-video.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </VideoModal>
-      ) : null}
+      <Modal show={isVideoModalOpen} onClose={() => setIsVideoModalOpen(false)}>
+        <div className="flex h-full flex-col items-center justify-center">
+          <button
+            type="button"
+            className="play-button flex items-center justify-center"
+            onClick={playVideo}
+            style={{
+              fontSize: '4rem',
+              width: px(50),
+              height: px(50),
+              borderRadius: '50%',
+              border: '1px solid #00000029',
+              boxShadow: '2px 4px 6px 0 #00000029',
+            }}
+          >
+            <div className="flex h-full w-full items-center justify-center">
+              <LogoIcon
+                style={{
+                  width: px(23),
+                  height: px(26),
+                  margin: 0,
+                  padding: 0,
+                }}
+              />
+            </div>
+          </button>
+        </div>
+      </Modal>
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <div className="home__ad-container-overflow">
@@ -545,6 +503,17 @@ export const HomePage = () => {
           </div>
         </DraggableModal>
       )}
+      <video
+        ref={videoRef}
+        onEnded={() => videoRef?.current?.webkitExitFullScreen()}
+        id="my-video"
+        preload="auto"
+        playsinline
+        controls
+        className="absolute bottom-[-10000px]"
+      >
+        <source src="/home-video.mp4" type="video/mp4" />
+      </video>
     </div>
   );
 };
