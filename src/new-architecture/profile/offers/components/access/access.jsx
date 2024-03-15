@@ -464,7 +464,13 @@ export const Access = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
-          if (isSectorFree) setAlert(true);
+          if (
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
+              ?.name === 'free' ||
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
+              ?.name === 'winterFromIce'
+          )
+            setAlert(true);
           else {
             await handleMoveSector({
               data: {

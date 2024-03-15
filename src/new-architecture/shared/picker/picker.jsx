@@ -38,6 +38,10 @@ export const Picker = ({
     }
   }, [defaultValue]);
 
+  useEffect(() => {
+    if (onChange) onChange(value);
+  }, [value]);
+
   const handleClick = async () => {
     if (onChange) await onChange(value);
     if (type === 'datePeriod') {
