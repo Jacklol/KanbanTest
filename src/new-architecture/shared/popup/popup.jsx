@@ -27,7 +27,7 @@ export const Popup = ({ onClose, data, onSubmit }) => {
       className={`fixed bottom-0 left-0 right-0 top-0 z-[100] flex items-center justify-center `}
       onClick={data?.onClickButtonClose}
       style={{
-        background: 'rgba(0, 0, 0, 0.5)',
+        background: 'rgba(0, 0, 0, 0.7)',
       }}
       ref={ref}
     >

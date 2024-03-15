@@ -516,7 +516,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer setOpenCookies={setOpenCookies} />
+      <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
