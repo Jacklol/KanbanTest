@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
 
 export const Tabs = ({ tabsArray, setActiveTab }) => {
   console.log(tabsArray);
   const [tab, setTab] = useState(tabsArray[0].title);
+  const ref = useRef();
   return (
     <div>
-      <div className="container w-full overflow-x-hidden" style={{ marginBottom: px(20) }}>
+      <div className="container relative w-full overflow-x-hidden" style={{ marginBottom: px(20) }}>
+        <div ref={ref} className="absolute" style={{ top: px(-60) }} />
         <div
           className="scrollbar-hidden flex w-full items-center justify-start overflow-x-auto"
           style={{ gap: px(10) }}
@@ -18,8 +20,10 @@ export const Tabs = ({ tabsArray, setActiveTab }) => {
                 <button
                   onClick={() => {
                     if (tabsItem.onClick) {
+                      setTimeout(() => ref.current.scrollIntoView({ behavior: 'smooth' }), 100);
                       tabsItem.onClick();
                     } else {
+                      setTimeout(() => ref.current.scrollIntoView({ behavior: 'smooth' }), 100);
                       setTab(tabsItem?.title);
                       setActiveTab(tabsItem?.title);
                     }

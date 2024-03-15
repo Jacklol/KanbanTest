@@ -30,9 +30,6 @@ export const ProfileForm = ({ profile }) => {
 
   useLayoutEffect(() => setFields(mapProfileToFields(profile)), [profile]);
 
-  console.log('profile', profile);
-  console.log('fields', fields);
-
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
 
@@ -393,7 +390,7 @@ export const ProfileForm = ({ profile }) => {
               Регистрационная карта
             </p>
             <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-              Гарантия для сложных бронирований
+              Гарантии для сложных бронирований
             </p>
           </div>
 
@@ -502,7 +499,7 @@ export const ProfileForm = ({ profile }) => {
           />
 
           <StyledInput
-            title="Спотивная команда"
+            title="Спортивная команда"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.team}
             onChange={e =>
@@ -516,7 +513,7 @@ export const ProfileForm = ({ profile }) => {
             placeholderOpacity={50}
           />
           <StyledInput
-            title="Спотивный клуб"
+            title="Спортивный клуб"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.club}
             onChange={e =>

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -15,11 +16,14 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
+import { competitionLogoSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { Search } from './search';
+import { ImgLogo } from './header-component/img-logo-obj';
 
 export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
   const dispatch = useDispatch();
@@ -32,18 +36,24 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(logoObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
+  const logoObj = useSelector(logoObjectSelector);
+  const id = useSelector(authActiveIdSelector);
+  const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
       ? '/'
-      : `/object/${activeId}`;
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -103,6 +113,10 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
       };
     }
   }, [profile, onMessage, onError]);
+
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
 
   return (
     <header className="header">
@@ -234,19 +248,23 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                <>
+                  {auth ? (
+                    <ImgLogo logoObj={logoObj} eventSelectorData={eventSelectorData} />
+                  ) : (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
+                </>
               )}
             </Link>
           </li>

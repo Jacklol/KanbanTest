@@ -21,7 +21,6 @@ export const FishingFields = ({ error }) => {
     setData: setProfile,
     initialState: { sectorFields: defaultSectorFields },
   } = useProfile();
-  console.log('sectorFields', sectorFields);
   const [division1, setDivision1] = useState(false);
   const [division2, setDivision2] = useState(false);
   const [division3, setDivision3] = useState(false);

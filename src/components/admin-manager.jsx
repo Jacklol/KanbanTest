@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
 import { getEventAdmins } from '../actions/event-admin/thunks';
@@ -31,21 +32,37 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const handleLock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'BLOCKED', name: admin.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }),
+        ? blockEventAdmin({
+            eventAdminId: admin?.id,
+            data: { status: 'BLOCKED', name: admin?.name },
+          })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'BLOCKED', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
     );
+
     setControl(false);
     setToggle(false);
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   const handleUnlock = async () => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin.name } })
-        : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'ACTIVE', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   useEffect(() => {
@@ -63,15 +80,27 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           gap: px(10),
         }}
       >
-        <img
-          className="rounded-[50%]"
-          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
-          alt="user"
-          style={{
-            height: px(60),
-            width: px(60),
-          }}
-        />
+        {avatar ? (
+          <img
+            className="rounded-[50%]"
+            src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+            alt="user"
+            style={{
+              height: px(60),
+              width: px(60),
+            }}
+          />
+        ) : (
+          <div
+            style={{ height: px(60), width: px(60) }}
+            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+          >
+            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+              {admin?.admin?.name?.charAt(0)?.toUpperCase() || ''}
+            </p>
+          </div>
+        )}
+
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -81,7 +110,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               width: px(185),
             }}
           >
-            {admin.admin.name}
+            {admin?.admin?.name}
           </p>
           <p
             className="font-normal"
@@ -90,7 +119,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {addLeadingZeros(admin.adminId)}
+            ID: {addLeadingZeros(admin?.adminId)}
           </p>
           <p
             className="font-normal"
@@ -99,7 +128,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            {admin.name}
+            {admin?.name}
           </p>
         </div>
       </div>

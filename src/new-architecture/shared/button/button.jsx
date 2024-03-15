@@ -24,14 +24,9 @@ export const Button = ({
     {...props}
     type="button"
     className={`button ${className || ''}  
-      
       ${bgColor ? `active:bg-[${bgColor}]` : 'active:bg-[#0873de]'}
-      
        ${bgColor ? `hover:bg-[${bgColor}]` : 'hover:bg-[#087bef]'}
-      
-
        ${fontWeight ? `font-[${fontWeight}]` : 'font-normal'}
-      
        `}
     style={{
       fontSize: px(fontSize || 20),

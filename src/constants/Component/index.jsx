@@ -39,30 +39,30 @@ export const appealsPage = [
   {
     id: 1,
     title: 'Финансовый отдел',
-    telegram: 'https://t.me/shama',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 2,
     title: 'Отдел бронирования',
-    telegram: 'https://t.me/shama_nchez',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 3,
     title: 'Отдел претензий',
-    telegram: 'https://t.me/shama_n',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 4,
     title: 'Как улучшить',
-    telegram: 'https://t.me/shama_nche',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
 ];
 
@@ -232,6 +232,21 @@ export const blockTheAccountPageTimeData = [
     ],
   },
 ];
+
+export const monthObject = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
 
 export const selectionsDate = {
   month: [
@@ -648,7 +663,7 @@ export const footerProjectXOptions = [
 export const footerChatOptions = [
   { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
   { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
-  { id: 3, value: 'option3', label: 'Номер телефона - +7495….', link: '#' },
+  { id: 3, value: 'option3', label: 'Номер телефона - 8 800 505-95-42', link: 'tel:88005059542' },
 ];
 
 export const footerAdvertOptions = [

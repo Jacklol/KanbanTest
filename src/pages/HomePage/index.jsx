@@ -26,6 +26,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { Banner } from '../../components/banner';
+import { CookiesModal } from '../../components/cookies-modal';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -38,6 +39,7 @@ import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
+import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -65,6 +67,9 @@ export const HomePage = () => {
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
 
+  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
+
+  const [openCookies, setOpenCookies] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -344,6 +349,45 @@ export const HomePage = () => {
             </Link>
           </div>
         </section>
+
+        {/* <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            marginBottom: px(10),
+          }}
+          className="bg-green "
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Соревнования
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <CompetitionCards
+                setShowAllEventsCards={setShowAllCompetitionsCards}
+                showAllEventsCards={showAllCompetitionsCards}
+                competitions
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section> */}
+
         <section
           style={{
             paddingTop: px(10),
@@ -441,7 +485,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer />
+      <Footer setOpenCookies={setOpenCookies} />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
@@ -517,6 +561,14 @@ export const HomePage = () => {
       >
         <source src="/home-video.mp4" type="video/mp4" />
       </video>
+      {openCookies && (
+        <CookiesModal
+          isOpen={openCookies}
+          onClose={() => {
+            setOpenCookies(false);
+          }}
+        />
+      )}
     </div>
   );
 };

@@ -11,7 +11,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
     }}
     className="relative flex flex-col justify-center"
     onPointerDown={e => {
-      dragControls.start(e);
+      dragControls?.start(e);
     }}
   >
     <div
@@ -52,7 +52,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
       }}
       className="text-center font-light"
       onPointerDown={e => {
-        dragControls.start(e);
+        dragControls?.start(e);
       }}
     >
       {title || 'Пруд бобровый'}

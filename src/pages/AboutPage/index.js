@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import icon from '../../assets/images/favicon.png';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { BackButton } from '../../new-architecture/shared';
@@ -25,7 +26,9 @@ export const AboutPage = () => {
               width: px(41),
               marginTop: px(24),
             }}
-          />
+          >
+            <img src={icon} alt="icon" />
+          </div>
           <p
             className="font-light"
             style={{
@@ -34,7 +37,7 @@ export const AboutPage = () => {
               marginTop: px(20),
             }}
           >
-            Бронирование ......
+            Booking.fishing
           </p>
           <p
             className="font-normal"

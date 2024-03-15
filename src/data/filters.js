@@ -1,6 +1,6 @@
 export const filtersDataArray = [
   {
-    title: `Игра.\nОтдых.Услуги`,
+    title: `Рыбалка.\nОтдых.Услуги`,
     value: 'games',
     eventType: 'game',
     iconUrl: '/games.svg',

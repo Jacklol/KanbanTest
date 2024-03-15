@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
@@ -16,7 +16,7 @@ import { AccessGroup } from './components/access-group';
 
 export const Access = () => {
   const dispatch = useDispatch();
-  const [type, setType] = useState('REST');
+  const [type, setType] = useState();
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -406,7 +406,7 @@ export const Access = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} noDraggable />
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)}/>
       )}
 
       {selectedSector && (
@@ -461,8 +461,8 @@ export const Access = () => {
         onClick={async () => {
           if (
             locations
-              ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.accessGroup.id === id)?.place.free
+              ?.find(item => item?.id === selectedLocationId)
+              ?.sections?.find(item => item?.accessGroup?.id === id)?.place?.free
           )
             setAlert(true);
           else {

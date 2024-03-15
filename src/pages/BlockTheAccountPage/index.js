@@ -1,10 +1,11 @@
 /* eslint-disable prefer-template */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { blockCompetitionCabinet } from '../../actions/competition';
 import { blockEvent } from '../../actions/event';
 import { CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
@@ -17,7 +18,8 @@ import {
   timeDate,
 } from '../../constants/Component';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
 
 export const BlockTheAccountPage = () => {
@@ -29,9 +31,12 @@ export const BlockTheAccountPage = () => {
   const currentYear = date.getFullYear();
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
-  const dateNow = Date.now();
+
   const activeId = useSelector(authActiveIdSelector);
-  const event = useSelector(eventObjectSelector);
+  const activeType = useSelector(authActiveType);
+  const event = useSelector(
+    activeType === 'competition' ? competitionSelector : eventObjectSelector,
+  );
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
   const [isChecked, setIsChecked] = useState(event?.status === 'BLOCKED');
@@ -69,9 +74,6 @@ export const BlockTheAccountPage = () => {
     setToggle(!toggle);
   };
 
-  console.log('event?.blockEndsAt?.slice(5, 7)', event?.blockEndsAt?.slice(5, 7));
-  console.log('showAlert', startDate?.day);
-
   useLayoutEffect(() => {
     setShowAlert(!showAlert);
   }, [toggle]);
@@ -79,34 +81,66 @@ export const BlockTheAccountPage = () => {
   const onClickButtonSubmit = () => {
     if (event?.status === 'BLOCKED') {
       dispatch(
-        blockEvent({
-          eventId: activeId,
-          blockStartsAt: event?.blockStartAt,
-          blockEndsAt: date.toISOString(),
-          blockMessage: '',
-        }),
+        activeType === 'competition'
+          ? blockCompetitionCabinet({
+              data: {
+                /* eventId: activeId, */
+                blockStartsAt: date.toISOString(),
+                blockEndsAt: date.toISOString(),
+                blockMessage: '',
+              },
+              id: activeId,
+            })
+          : blockEvent({
+              eventId: activeId,
+              blockStartsAt: event?.blockStartAt,
+              blockEndsAt: date.toISOString(),
+              blockMessage: '',
+            }),
       );
       navigate('/user-object');
     } else {
       dispatch(
-        blockEvent({
-          eventId: activeId,
-          blockStartsAt: `${startDate?.year}-${
-            selectionsDate?.month?.indexOf(startDate?.month) > 9
-              ? selectionsDate?.month?.indexOf(startDate?.month) + 1
-              : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-          }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
-            time?.hour
-          }:00.000Z`,
-          blockEndsAt: `${endDate?.year}-${
-            selectionsDate?.month?.indexOf(endDate?.month) > 9
-              ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-              : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-          }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-            endTime?.hour
-          }:00.000Z`,
-          blockMessage: value,
-        }),
+        activeType === 'competition'
+          ? blockCompetitionCabinet({
+              data: {
+                eventId: activeId,
+                blockStartsAt: `${startDate?.year}-${
+                  selectionsDate?.month?.indexOf(startDate?.month) > 9
+                    ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
+                  time?.hour
+                }:00.000Z`,
+                blockEndsAt: `${endDate?.year}-${
+                  selectionsDate?.month?.indexOf(endDate?.month) > 9
+                    ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
+                  endTime?.hour
+                }:00.000Z`,
+                blockMessage: value,
+              },
+              id: activeId,
+            })
+          : blockEvent({
+              eventId: activeId,
+              blockStartsAt: `${startDate?.year}-${
+                selectionsDate?.month?.indexOf(startDate?.month) > 9
+                  ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+                  : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+              }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
+                time?.hour
+              }:00.000Z`,
+              blockEndsAt: `${endDate?.year}-${
+                selectionsDate?.month?.indexOf(endDate?.month) > 9
+                  ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+                  : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+              }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
+                endTime?.hour
+              }:00.000Z`,
+              blockMessage: value,
+            }),
       );
       navigate('/holiday', {
         state: {
@@ -281,14 +315,26 @@ export const BlockTheAccountPage = () => {
                         : el?.id === 3
                           ? `${endTime?.hour}`
                           : el?.id === 2
-                            ? `${+startDate?.day < 10 && startDate?.day.length < 2 ? '0' + startDate?.day : startDate?.day}.${
+                            ? `${
+                                +startDate?.day < 10 && startDate?.day.length < 2
+                                  ? '0' + startDate?.day
+                                  : startDate?.day
+                              }.${
                                 selectionsDate?.month?.indexOf(+startDate?.month) + 1 < 10
-                                  ? startDate?.month.length === 2 ? startDate?.month : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                                  ? startDate?.month.length === 2
+                                    ? startDate?.month
+                                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(startDate?.month) + 1
                               }.${String(startDate?.year)?.slice(2, 4)}`
-                            : `${+endDate?.day < 10 && endDate?.day.length < 2 ? '0' + endDate?.day : endDate?.day}.${
+                            : `${
+                                +endDate?.day < 10 && endDate?.day.length < 2
+                                  ? '0' + endDate?.day
+                                  : endDate?.day
+                              }.${
                                 selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
-                                  ? endDate?.month.length === 2 ? endDate?.month : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                                  ? endDate?.month.length === 2
+                                    ? endDate?.month
+                                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                   : selectionsDate?.month?.indexOf(endDate?.month) + 1
                               }.${String(endDate?.year)?.slice(2, 4)}`}
                     </p>

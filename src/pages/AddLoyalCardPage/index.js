@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
@@ -17,8 +17,6 @@ import { authActiveIdSelector } from '../../selectors/auth';
 export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { state } = useLocation();
-  console.log(state);
   const activeId = useSelector(authActiveIdSelector);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
@@ -66,7 +64,6 @@ export const AddLoyalCardPage = () => {
     });
   };
 
-  console.log(event);
   useEffect(() => {
     const fetchEvent = async () => {
       try {
@@ -74,7 +71,6 @@ export const AddLoyalCardPage = () => {
         if (eventData?.data) {
           setEvent(eventData.data);
         }
-        console.log('eventData', eventData);
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -123,9 +119,7 @@ export const AddLoyalCardPage = () => {
       setDisabledButtonCreate(false);
     }
   };
-  useEffect(() => {
-    console.log('values', values);
-  }, [values]);
+
   return (
     <div className="global-container ">
       <BackButton onClick={() => navigate('/card-types')} />
@@ -261,6 +255,7 @@ export const AddLoyalCardPage = () => {
             value={values?.kind}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -272,6 +267,7 @@ export const AddLoyalCardPage = () => {
             value={values?.type}
             button
             isLine
+            dontSetDefaultValue
           />
           <PickerInput
             singleItem
@@ -295,6 +291,7 @@ export const AddLoyalCardPage = () => {
             value={values?.cardDiscount}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -309,6 +306,7 @@ export const AddLoyalCardPage = () => {
             value={values?.activeDate}
             button
             isLine
+            dontSetDefaultValue
           />
           <div
             style={{

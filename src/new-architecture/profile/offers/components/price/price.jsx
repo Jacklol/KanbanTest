@@ -18,7 +18,7 @@ export const Price = () => {
   const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
-  const [type, setType] = useState('REST');
+  const [type, setType] = useState();
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);

@@ -6,16 +6,20 @@ import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
 import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
 
   const activeId = useSelector(authActiveIdSelector);
-
+  const activeType = useSelector(authActiveType);
   const linkToMenu =
-    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
+    activeId === 100_000_000 || activeId === undefined
+      ? '/profile'
+      : activeType === 'object'
+        ? '/user-object'
+        : '/user-competition';
 
   useEffect(() => {
     window.scrollTo(0, 0);
