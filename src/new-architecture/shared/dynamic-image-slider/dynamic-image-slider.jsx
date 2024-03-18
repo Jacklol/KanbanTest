@@ -268,7 +268,8 @@ export const DynamicImageSlider = ({
 
             return {
               ...items?.find?.(i => i?.key === vkey),
-              ...vitem,
+              src: vitem?.src,
+              first: vitem?.first,
             };
           });
 
