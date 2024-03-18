@@ -176,8 +176,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 item={selectedCard}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
-                addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
-                address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
+                addressTitle={selectedCard?.EventContact?.district}
+                address={selectedCard?.EventContact?.town}
+                street={selectedCard?.EventContact?.street}
                 image={
                   selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                     ? `${process.env?.REACT_APP_STATIC_URL}${
