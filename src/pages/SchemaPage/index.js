@@ -14,6 +14,7 @@ import {
 import { getEvent } from '../../actions/event';
 import { Button } from '../../components';
 import { px } from '../../constants/Px';
+import { updateCompetition } from '../../new-architecture/profile/edit/components/competition-form/services/competition.service';
 import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
@@ -77,7 +78,6 @@ export const SchemaPage = () => {
   }, [JSON.stringify(images), index]);
 
   const handleNavigateObject = async () => {
-    await updateProfile(dispatch, state?.object, state?.fields);
     if (state.prevPath) {
       navigate(
         activeType === 'competition' || activeType === 'administeredCompetition'
@@ -85,6 +85,10 @@ export const SchemaPage = () => {
           : '/user-object',
       );
     } else {
+      if (activeType === 'object' || activeType === 'administeredObject')
+        await updateProfile(dispatch, state?.object, state?.fields);
+      if (activeType === 'competition' || activeType === 'administeredCompetition')
+        await updateCompetition(dispatch, state?.competition, state?.fields);
       navigate(`/profile/edit`);
     }
   };
@@ -186,7 +190,7 @@ export const SchemaPage = () => {
     <div className="global-container ">
       <main>
         <BackButton
-          onClick={() => {
+          onClick={async () => {
             if (state?.prevPath) {
               navigate(
                 activeType === 'competition' || activeType === 'administeredCompetition'
@@ -194,6 +198,10 @@ export const SchemaPage = () => {
                   : '/user-object',
               );
             } else {
+              if (activeType === 'object' || activeType === 'administeredObject')
+                await updateProfile(dispatch, state?.object, state?.fields);
+              if (activeType === 'competition' || activeType === 'administeredCompetition')
+                await updateCompetition(dispatch, state?.competition, state?.fields);
               navigate(`/profile/edit`);
             }
           }}

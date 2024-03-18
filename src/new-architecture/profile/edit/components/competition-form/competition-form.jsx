@@ -341,8 +341,8 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/protocols`)}
-              onAdd={() => navigate(`/protocols`)}
+              onEdit={() => navigate(`/protocols`, { state: { competition, fields } })}
+              onAdd={() => navigate(`/protocols`, { state: { competition, fields } })}
               crop={{
                 width: 141,
                 height: 216,
