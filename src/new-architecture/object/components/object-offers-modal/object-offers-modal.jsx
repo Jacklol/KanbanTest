@@ -587,19 +587,47 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }),
     [object],
   );
+  console.log(currentSector?.priceGroup);
   const tariffCards = useMemo(
     () =>
       (currentSector?.priceGroup?.prices || [])
-        .filter(price => price?.type !== 'HOUR')
-        .map(price => ({
-          id: price?.id,
-          priceType: price?.type === 'TWHOUR' ? 'СУТКИ' : price?.type === 'DAY' ? 'ДЕНЬ' : 'НОЧЬ',
-          periodStart: price?.periodStart,
-          periodEnd: price?.periodEnd,
-          cost: price?.cost,
-          disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
-        })),
-    [currentSector?.priceGroup?.prices],
+        .map(price => {
+          const cost =
+            eventType === 'FISHING'
+              ? Math.min(
+                  price?.cost,
+                  price?.withNormValue,
+                  price?.withoutNormValue,
+                  price?.helpValue,
+                  price?.caughtValue,
+                )
+              : price?.cost;
+          return {
+            id: price?.id,
+            priceType:
+              price?.type === 'TWHOUR'
+                ? 'СУТКИ'
+                : price?.type === 'DAY'
+                  ? 'ДЕНЬ'
+                  : price?.type === 'NIGHT'
+                    ? 'НОЧЬ'
+                    : 'ЧАС',
+            periodStart: price?.periodStart,
+            periodEnd: price?.periodEnd,
+            cost,
+            disabled: !price?.periodStart || !price?.periodEnd || !cost,
+          };
+        })
+        .sort((a, b) => {
+          const order = {
+            ДЕНЬ: 1,
+            СУТКИ: 2,
+            НОЧЬ: 3,
+            ЧАС: 4,
+          };
+          return order[a.priceType] - order[b.priceType];
+        }),
+    [currentSector?.priceGroup?.prices, eventType],
   );
 
   return (

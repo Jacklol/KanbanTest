@@ -13,14 +13,15 @@ const fillEmptyTariffCards = tariffCards => {
         cost: '0000',
         periodStart: '00',
         periodEnd: '00',
-        priceType: 'СУТКИ',
+        priceType: 'ДЕНЬ',
       },
       {
         cost: '0000',
         periodStart: '00',
         periodEnd: '00',
-        priceType: 'ДЕНЬ',
+        priceType: 'СУТКИ',
       },
+
       {
         cost: '0000',
         periodStart: '00',
