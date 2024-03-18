@@ -60,7 +60,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     <div className="map-container">
       <BackButton
         onClick={() => {
-          navigate(-1);
+          navigate('/');
         }}
         circle
       />
