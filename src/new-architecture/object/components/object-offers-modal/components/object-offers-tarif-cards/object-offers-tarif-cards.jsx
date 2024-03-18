@@ -13,6 +13,10 @@ const fillEmptyTariffCards = tariffCards => {
     const indexToRemove = tariffCards.findIndex(tariff => tariff?.disabled);
     tariffCards.splice(indexToRemove, 1);
   }
+  if (tariffCards.length > 3 && disabledCount === 1) {
+    return tariffCards.filter(tariff => tariff.disabled === false);
+  }
+
   if (tariffCards.length === 0) {
     tariffCards.push(
       {

@@ -590,16 +590,13 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const tariffCards = useMemo(
     () =>
       (currentSector?.priceGroup?.prices || []).map(price => {
-        const cost =
-          eventType === 'FISHING'
-            ? Math.min(
-                price?.cost,
-                price?.withNormValue,
-                price?.withoutNormValue,
-                price?.helpValue,
-                price?.caughtValue,
-              )
-            : price?.cost;
+        const priceArray = [];
+        if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
+        if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+        if (price.withNormValue !== '0' && price.withNormValue)
+          priceArray.push(+price.withNormValue);
+        if (price.withoutNormValue !== '0' && price.withoutNormValue)
+          priceArray.push(+price.withoutNormValue);
         return {
           id: price?.id,
           priceType:
@@ -612,13 +609,13 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   : 'ЧАС',
           periodStart: price?.periodStart,
           periodEnd: price?.periodEnd,
-          cost,
-          disabled: !price?.periodStart || !price?.periodEnd || !cost,
+          cost: eventType === 'FISHING' ? Math.min(...priceArray) : price?.cost,
+          disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
         };
       }),
     [currentSector?.priceGroup?.prices, eventType],
   );
-
+  console.log(tariffCards);
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
