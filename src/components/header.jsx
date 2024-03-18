@@ -18,7 +18,7 @@ import {
 } from '../selectors/auth';
 import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { logoObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { ImgLogoHeader } from './header-component/img-logo-header';
@@ -37,7 +37,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
-  const name = useSelector(nameObjectSelector);
   const id = useSelector(authActiveIdSelector);
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
