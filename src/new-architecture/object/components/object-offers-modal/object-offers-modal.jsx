@@ -58,14 +58,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-  useEffect(() => {
-    setObject({ selectedLocation: undefined });
-  }, [show]);
+
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-
+  useEffect(() => {
+    setObject({ selectedLocation: locationsSelector[0] });
+  }, [show]);
   const { sections: sectors } = selectedLocation || [];
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
@@ -73,8 +73,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
 
   useEffect(() => {
-    const promotionArr = locations?.find(item => item.id === selectedLocation?.id)?.sections?.[0]
-      ?.priceGroup?.promotions;
+    const promotionArr = locationsSelector?.find(item => item.id === selectedLocation?.id)
+      ?.sections?.[0]?.priceGroup?.promotions;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
@@ -107,7 +107,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
 
     setPromotion(promo);
-  }, [locations, selectedLocation, promotion]);
+  }, [locationsSelector, selectedLocation, promotion]);
 
   const icons = useMemo(
     () => [
@@ -587,46 +587,35 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }),
     [object],
   );
-  console.log(currentSector?.priceGroup);
   const tariffCards = useMemo(
     () =>
-      (currentSector?.priceGroup?.prices || [])
-        .map(price => {
-          const cost =
-            eventType === 'FISHING'
-              ? Math.min(
-                  price?.cost,
-                  price?.withNormValue,
-                  price?.withoutNormValue,
-                  price?.helpValue,
-                  price?.caughtValue,
-                )
-              : price?.cost;
-          return {
-            id: price?.id,
-            priceType:
-              price?.type === 'TWHOUR'
-                ? 'СУТКИ'
-                : price?.type === 'DAY'
-                  ? 'ДЕНЬ'
-                  : price?.type === 'NIGHT'
-                    ? 'НОЧЬ'
-                    : 'ЧАС',
-            periodStart: price?.periodStart,
-            periodEnd: price?.periodEnd,
-            cost,
-            disabled: !price?.periodStart || !price?.periodEnd || !cost,
-          };
-        })
-        .sort((a, b) => {
-          const order = {
-            ДЕНЬ: 1,
-            СУТКИ: 2,
-            НОЧЬ: 3,
-            ЧАС: 4,
-          };
-          return order[a.priceType] - order[b.priceType];
-        }),
+      (currentSector?.priceGroup?.prices || []).map(price => {
+        const cost =
+          eventType === 'FISHING'
+            ? Math.min(
+                price?.cost,
+                price?.withNormValue,
+                price?.withoutNormValue,
+                price?.helpValue,
+                price?.caughtValue,
+              )
+            : price?.cost;
+        return {
+          id: price?.id,
+          priceType:
+            price?.type === 'TWHOUR'
+              ? 'СУТКИ'
+              : price?.type === 'DAY'
+                ? 'ДЕНЬ'
+                : price?.type === 'NIGHT'
+                  ? 'НОЧЬ'
+                  : 'ЧАС',
+          periodStart: price?.periodStart,
+          periodEnd: price?.periodEnd,
+          cost,
+          disabled: !price?.periodStart || !price?.periodEnd || !cost,
+        };
+      }),
     [currentSector?.priceGroup?.prices, eventType],
   );
 
@@ -730,9 +719,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       label,
                       value,
                     }))}
-                    value={selectedLocation?.id}
+                    value={selectedLocation?.id || locationsSelector[0]}
                     onChange={id =>
-                      setObject({ selectedLocation: locations?.find(i => i?.id === id) })
+                      setObject({
+                        selectedLocation:
+                          locationsSelector?.find(i => i?.id === id) || locationsSelector[0],
+                      })
                     }
                     light
                   />
