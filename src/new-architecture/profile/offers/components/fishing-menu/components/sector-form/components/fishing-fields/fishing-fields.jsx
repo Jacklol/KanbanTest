@@ -280,7 +280,12 @@ export const FishingFields = ({ error, type }) => {
           >
             Фото. Видео
           </p>
-          <div>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
             <DynamicImageSlider
               items={photos}
               onChange={photos =>
@@ -302,7 +307,12 @@ export const FishingFields = ({ error, type }) => {
           >
             Схема. Размещение на карте
           </p>
-          <div>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
             <DynamicImageSlider
               items={schemas}
               onChange={schemas =>
