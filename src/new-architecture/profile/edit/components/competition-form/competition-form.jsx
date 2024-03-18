@@ -9,7 +9,14 @@ import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  Icon,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
@@ -684,14 +691,7 @@ export const CompetitionForm = ({ competition }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(competition))}
               icon={{
@@ -701,7 +701,7 @@ export const CompetitionForm = ({ competition }) => {
                 height: px(26.164),
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>
