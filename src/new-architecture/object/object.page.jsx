@@ -9,10 +9,10 @@ import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Map, YMaps } from 'react-yandex-maps';
 
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
@@ -530,7 +530,7 @@ export const ObjectPage = () => {
                   title: 'Условия и правила',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight:
@@ -570,7 +570,7 @@ export const ObjectPage = () => {
                     title: 'Карты, Схемы',
                     body: (
                       <div
-                        className="cursor-pointer"
+                        className="container cursor-pointer"
                         style={{
                           marginBottom: px(40),
                           minHeight:
@@ -658,7 +658,7 @@ export const ObjectPage = () => {
                   title: 'Зал славы',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',

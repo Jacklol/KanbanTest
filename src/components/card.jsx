@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -28,13 +29,12 @@ export const Card = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  const handleClick = id => {
+  const handleClick = objectId =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
           state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
         })
-      : navigate(`/object/${id}`);
-  };
+      : navigate(`/object/${objectId}`);
 
   return (
     <>
@@ -58,6 +58,7 @@ export const Card = ({
         </Link>
       ) : (
         <div
+          aria-hidden
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${
             className || ''
@@ -68,6 +69,7 @@ export const Card = ({
             style={{
               padding: `${px(21)} ${px(8)} ${px(31)} ${px(9)}`,
               height: px(97),
+              minHeight: px(97),
               lineHeight: px(20),
               textAlign: 'center',
             }}
@@ -79,7 +81,7 @@ export const Card = ({
               </p>
             )}
           </div>
-          <div className="relative mx-auto">
+          <div className="relative mx-auto" style={{ minHeight: px(110) }}>
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (

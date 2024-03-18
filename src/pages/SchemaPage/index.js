@@ -187,7 +187,7 @@ export const SchemaPage = () => {
       <main>
         <BackButton
           onClick={() => {
-            if (state.prevPath) {
+            if (state?.prevPath) {
               navigate(
                 activeType === 'competition' || activeType === 'administeredCompetition'
                   ? '/user-competition'

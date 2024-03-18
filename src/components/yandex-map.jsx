@@ -1,9 +1,9 @@
 /* eslint-disable unicorn/prefer-array-flat-map */
 /* eslint-disable unicorn/no-null */
+import { Map, Placemark, YMaps } from '@pbe/react-yandex-maps';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { Map, Placemark, YMaps } from 'react-yandex-maps';
 
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
@@ -25,24 +25,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   const navigate = useNavigate();
 
   const [selectedCard, setSelectedCard] = useState(null);
-  const [showPopup, SetShowPopup] = useState(false);
-  const [size, setSize] = useState({});
 
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
-
-  const resizeHandler = () => {
-    setSize(window.screen.height);
-  };
-
-  window.addEventListener('resize', resizeHandler);
-
-  useEffect(
-    () => () => {
-      window.removeEventListener('resize', resizeHandler);
-    },
-    [window.screen.height],
-  );
 
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
@@ -69,11 +54,13 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     }
   };
 
+  console.log('rerender');
+
   return (
     <div className="map-container">
       <BackButton
         onClick={() => {
-          navigate(-1);
+          navigate('/');
         }}
         circle
       />
@@ -90,7 +77,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           justifyContent: 'center',
         }}
       >
-        <YMaps version="2.1.79">
+        <YMaps version="2.1">
           <Map
             {...props}
             defaultState={{
@@ -107,18 +94,23 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
             }}
           >
             {cards
-              ?.filter(card => !card.deletedAt)
+              ?.filter(
+                card =>
+                  !card.deletedAt &&
+                  card?.EventContact?.coordinates?.[0] &&
+                  card?.EventContact?.coordinates?.[1],
+              )
               ?.map(({ name, EventContact, id, Location }) => (
                 <Placemark
                   key={name + id}
                   geometry={[EventContact.coordinates[0], EventContact.coordinates[1]]}
                   options={{
-                    // iconColor: 'red',
                     iconLayout: 'default#image',
                     iconImageHref: favouritesCards?.some(item => item?.eventId === id)
                       ? Location?.map(loc => loc.sections)
                           .flat()
-                          .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
+                          .every(item => item.fishingType === 'sport') &&
+                        Location?.map(loc => loc.sections).length > 0
                         ? sportFavPlacemark
                         : Location?.map(loc => loc.sectionGroups)
                               .flat()
@@ -129,7 +121,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                           : defaultFavPlacemark
                       : Location?.map(loc => loc.sections)
                             .flat()
-                            .every(item => item.fishingType === 'sport') && Location?.map(loc => loc.sections).length > 0
+                            .every(item => item.fishingType === 'sport') &&
+                          Location?.map(loc => loc.sections).length > 0
                         ? sportPlacemark
                         : Location?.map(loc => loc.sectionGroups)
                               .flat()
@@ -176,8 +169,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 item={selectedCard}
                 title={selectedCard?.name}
                 blocked={selectedCard.status}
-                addressTitle={selectedCard?.EventContact?.region || selectedCard?.region || ''}
-                address={selectedCard?.EventContact?.town || selectedCard?.address || ''}
+                addressTitle={selectedCard?.EventContact?.district}
+                address={selectedCard?.EventContact?.town}
+                street={selectedCard?.EventContact?.street}
                 image={
                   selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                     ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -187,7 +181,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                 }
                 className="w-full"
                 outlined
-                setShowPopup={SetShowPopup}
               />
               <div
                 className="flex w-full items-center justify-center"
