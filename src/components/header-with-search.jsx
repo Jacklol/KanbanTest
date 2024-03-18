@@ -5,18 +5,42 @@ import { Link } from 'react-router-dom';
 
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { getPlasholderName } from '../new-architecture/utils';
 import {
   authActiveIdSelector,
   authActiveType,
   authSelector,
   isBiometricSelector,
 } from '../selectors/auth';
-import { competitionLogoSelector } from '../selectors/competition';
+import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { logoObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+
+const getImageUrl = (activeType, event, competition, profile) => {
+  if (activeType === 'object' || activeType === 'administeredObject') {
+    const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
+    if (logo) {
+      return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
+    }
+  }
+  if (activeType === 'competition' || activeType === 'administeredCompetition') {
+    const competitionLogo = competition?.attachments?.find(item => item.type === 'LOGO');
+    if (competitionLogo) {
+      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.imageUrl}`;
+    }
+  }
+  if (!activeType) {
+    const avatar = profile?.avatar?.url;
+    if (avatar) {
+      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
+    }
+  }
+
+  return null;
+};
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
@@ -32,10 +56,9 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const eventSelectorData = useSelector(eventSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
-  const logoObj = useSelector(logoObjectSelector);
+  const competition = useSelector(competitionSelector);
 
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
-  const name = useSelector(nameObjectSelector);
 
   const closeSearch = () => {
     setSearchValue('');
@@ -211,7 +234,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     </p>
                   )}
                 </div>
-              ) : logoObj ? (
+              ) : getImageUrl(activeType, eventSelectorData, competition, profile) ? (
                 <img
                   alt="avatar"
                   style={{
@@ -220,7 +243,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     borderRadius: px(40),
                     border: '1px solid gray',
                   }}
-                  src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
+                  src={getImageUrl(activeType, eventSelectorData, competition, profile)}
                 />
               ) : (
                 <div
@@ -231,7 +254,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     className="font-light text-black"
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                    {getPlasholderName(activeType, eventSelectorData, competition, profile)}
                   </p>
                 </div>
               )}
