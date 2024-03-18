@@ -6,11 +6,20 @@ export const ImgLogoHeader = ({ activeType, logo, eventSelectorData, competition
   if (
     activeType === 'object' ||
     activeType === 'competition' ||
-    activeType === 'administeredCompetition'
+    activeType === 'administeredCompetition' ||
+    activeType === 'administeredObject'
   ) {
-    const data = activeType === 'object' ? eventSelectorData : competition;
+    const data =
+      activeType === 'object' || activeType === 'administeredObject'
+        ? eventSelectorData
+        : competition;
 
-    return logo ? (
+    const logoAttachment = eventSelectorData?.EventAttachment?.find(
+      attachment => attachment.type === 'LOGO',
+    );
+    const logoObjAdmin = logoAttachment?.imageUrl;
+
+    return logo || logoObjAdmin ? (
       <img
         alt="avatar"
         style={{
@@ -19,7 +28,7 @@ export const ImgLogoHeader = ({ activeType, logo, eventSelectorData, competition
           borderRadius: px(40),
           border: '1px solid gray',
         }}
-        src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
+        src={`${process.env.REACT_APP_STATIC_URL}${logo || logoObjAdmin}`}
       />
     ) : (
       <div
