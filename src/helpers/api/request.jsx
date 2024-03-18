@@ -1,8 +1,8 @@
 import StatusCode from '@types/Errors';
 import axios from 'axios';
+
 import { config } from '../../config';
 import { ServerRequestError } from './errors';
-import { refresh } from '../../api/auth';
 
 export const axiosInstance = axios.create({
   withCredentials: true,
@@ -12,6 +12,19 @@ export const getApiPath = () => {
   const { baseUrl } = config;
   return `${baseUrl}`;
 };
+
+axiosInstance.interceptors.response.use(
+  response => response,
+  async function (error) {
+    const originalRequest = error.config;
+    if (error.response.status === StatusCode.UNAUTHORIZED && !originalRequest._retry) {
+      originalRequest._retry = true;
+      await fetch(`${getApiPath()}/auth/refresh`, { method: 'GET', credentials: 'include' });
+      return axiosInstance(originalRequest);
+    }
+    throw error;
+  },
+);
 
 export const request = async ({
   headers = {},
@@ -35,20 +48,11 @@ export const request = async ({
   try {
     return await axiosInstance(options);
   } catch (error) {
-    const isAuthorizeError = error.response.status === StatusCode.UNAUTHORIZED;
+    const typedError = error;
 
-    if (isAuthorizeError) {
-      try {
-        await refresh();
-      } catch {
-        console.log('request refresh error');
-      }
+    const { message, response: { status = StatusCode.INTERNAL_SERVER_ERROR } = {} } =
+      typedError || {};
 
-      try {
-       return await axiosInstance(options);
-      } catch (error_) {
-        throw new ServerRequestError(error_.message, error_?.response.status, error_?.response?.data);
-      }
-    }
+    throw new ServerRequestError(message, status, typedError?.response?.data);
   }
 };

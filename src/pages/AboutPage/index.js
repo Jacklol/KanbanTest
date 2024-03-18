@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import icon from '../../assets/images/favicon.png';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
+import { LogoIcon } from '../../new-architecture/icons';
 import { BackButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -19,16 +20,12 @@ export const AboutPage = () => {
       <BackButton onClick={() => navigate('/mobile')} />
       <main>
         <div className="flex-column flex items-center justify-center">
-          <div
-            className="rounded-[35%] bg-[#dadada]"
+          <LogoIcon
             style={{
-              height: px(41),
-              width: px(41),
-              marginTop: px(24),
+              width: px(35.7),
+              height: px(40),
             }}
-          >
-            <img src={icon} alt="icon" />
-          </div>
+          />
           <p
             className="font-light"
             style={{

@@ -14,7 +14,7 @@ import { Button } from '../../../../../components';
 import { px } from '../../../../../constants/Px';
 import { authActiveIdSelector } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, PeriodSetter, Textarea } from '../../../../shared';
+import { CircleButton, PeriodSetter, ScrollButtonsContainer, Textarea } from '../../../../shared';
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
 import { capitalizeFirstLetter } from '../../../../utils';
 import { useCompetition } from '../../../hooks';
@@ -556,14 +556,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       >
         Сохранить
       </Button>
-      <div
-        id="scroll"
-        style={{
-          bottom: px(-8),
-        }}
-        className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center  transition-all duration-200
-         ${enabled ? 'opacity-100' : 'opacity-0'}`}
-      >
+      <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {
             setFields({ placeDescription: '' });
@@ -591,7 +584,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             height: px(26.164),
           }}
         />
-      </div>
+      </ScrollButtonsContainer>
     </div>
   );
 };

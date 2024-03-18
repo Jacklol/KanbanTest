@@ -24,7 +24,7 @@ import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-export const Footer = ({ setOpenCookies }) => {
+export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
@@ -54,7 +54,13 @@ export const Footer = ({ setOpenCookies }) => {
           <h2>Подпишитесь на нас</h2>
           <div className="footer__follow-us-links">
             {footerNetworkIcons.map(item => (
-              <a href={item.href} target="_blank" rel="noreferrer" key={item.id}>
+              <a
+                className="pointer-events-none"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                key={item.id}
+              >
                 <Icon
                   type={item.type}
                   width={item.width}
@@ -129,7 +135,14 @@ export const Footer = ({ setOpenCookies }) => {
           </p>
         </div>
         <div className="footer__bottom-links">
-          <Link to="/mobile?openPrivacy=true">Privacy</Link>
+          <p
+            aria-hidden
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
+            onClick={() => setOpenPrivacy(true)}
+          >
+            Privacy
+          </p>
           <p
             aria-hidden
             style={{ fontSize: px(15), lineHeight: px(20) }}

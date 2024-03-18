@@ -34,7 +34,8 @@ export const Notification = () => {
   };
 
   return (
-    <Main title="Уведомления" light lineHeight={32} navigatePatch="/profile" paddingBottom>
+    <Main title="Уведомления" light lineHeight={32} navigatePatch="/profile" paddingBottom fixed
+    paddingTop={60}>
       <div
         style={{
           marginTop: px(9),

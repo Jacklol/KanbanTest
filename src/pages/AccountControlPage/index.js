@@ -7,14 +7,12 @@ import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components';
 import { Icon } from '../../components/Icon';
-import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
+import { competitionLogoSelector, competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -32,6 +30,7 @@ export const AccountControl = () => {
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
   const adm = useSelector(adminsSelector);
+  const competitionLogo = useSelector(competitionLogoSelector);
 
   const admins =
     activeType === 'object'
@@ -78,11 +77,34 @@ export const AccountControl = () => {
         return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
       }
     }
+    if (activeType === 'competition') {
+      if (competitionLogo) {
+        return `${process.env.REACT_APP_STATIC_URL}${competitionLogo}`;
+      }
+    }
     const avatar = profile?.avatar?.url;
     if (avatar) {
       return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
     }
   };
+
+  const getPlasholderName = () => {
+    if (activeType === 'object') {
+      if (event?.name) {
+        return event.name?.charAt(0)?.toUpperCase();
+      }
+    }
+    if (activeType === 'competition') {
+      if (competition?.name) {
+        return competition.name?.charAt(0)?.toUpperCase();
+      }
+    }
+    if (profile?.name) {
+      return profile.name?.charAt(0)?.toUpperCase();
+    }
+    return '';
+  };
+
   return (
     <Main
       title="Управление кабинетом"
@@ -95,6 +117,8 @@ export const AccountControl = () => {
             ? '/user-competition'
             : '/profile'
       }
+      fixed
+      paddingTop={60}
     >
       <TruncatedText
         data={{
@@ -139,7 +163,7 @@ export const AccountControl = () => {
             className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
           >
             <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-              {profile?.name?.charAt(0)?.toUpperCase() || ''}
+              {getPlasholderName()}
             </p>
           </div>
         )}

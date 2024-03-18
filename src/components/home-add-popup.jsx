@@ -2,12 +2,13 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import holidayBanner from '../assets/images/holidayBanner.jpg';
+import ad9Image from '../assets/images/ads/9.png';
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { StateContext } from './state-provider';
+import { ad8Image } from '@assets/images/ads/8.png';
 
 export const HomeAddPopup = ({ children, search, path, book }) => {
   const { pathname } = useLocation();
@@ -37,8 +38,8 @@ export const HomeAddPopup = ({ children, search, path, book }) => {
 
           <div className="home-add-popup-content-photo-text">
             <div className="home__ad home__ad--4">
-              <Link to="https://yudginstudio.by" target="_blank">
-                <img src={holidayBanner} className="home__ad-image" alt="home-ad-4" />
+              <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
+                <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
               </Link>
             </div>
             <div

@@ -18,6 +18,7 @@ export const FooterDropdown = ({
   children,
   handleComponentClick,
   isBorderOpacity,
+  disabledLinks,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -72,7 +73,11 @@ export const FooterDropdown = ({
       {isOpen && options?.length && (
         <ul className="dropdown-options">
           {options?.map(option => (
-            <a href={option?.link} key={option?.value}>
+            <a
+              className={`${option?.disabledLinks && 'pointer-events-none'}`}
+              href={option?.link}
+              key={option?.value}
+            >
               <li
                 key={option?.value}
                 className={`${

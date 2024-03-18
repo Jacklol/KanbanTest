@@ -24,7 +24,7 @@ export const CookiesModal = ({ onClose, isOpen }) => {
             <div
               className="bg-white"
               style={{
-                padding: `${px(20)} ${px(12)} ${px(0)} ${px(15)}`,
+                padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
               }}
             >
               <h1
