@@ -221,7 +221,7 @@ export const BlockTheAccountPage = () => {
           textOpacity={50}
           placeholderOpacity={50}
           title="Ваша надпись на входе"
-          value={value}
+          value={value && value?.toString()?.charAt(0)?.toUpperCase() + value?.toString()?.slice(1)}
           onChange={e => changeHandler(e)}
           placeholder="Введите текст (не > 60 зн.)"
         />
