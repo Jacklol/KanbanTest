@@ -530,7 +530,7 @@ export const ObjectPage = () => {
                   title: 'Условия и правила',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight:
@@ -570,7 +570,7 @@ export const ObjectPage = () => {
                     title: 'Карты, Схемы',
                     body: (
                       <div
-                        className="cursor-pointer"
+                        className="container cursor-pointer"
                         style={{
                           marginBottom: px(40),
                           minHeight:
@@ -658,7 +658,7 @@ export const ObjectPage = () => {
                   title: 'Зал славы',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
