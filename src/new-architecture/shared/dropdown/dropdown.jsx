@@ -1,17 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 import { Icon } from '../icon';
 
-export const Dropdown = ({ items, value, light, onChange, style }) => {
+export const Dropdown = ({ items, value: defaultValue, light, onChange, style }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState(items?.find(i => i?.value === value));
+  const [selectedValue, setSelectedValue] = useState(defaultValue);
+
+  const selectedItem = useMemo(
+    () => items?.find(i => i?.value === selectedValue),
+    [selectedValue, items],
+  );
 
   useEffect(() => {
-    if (onChange) onChange(selected?.value);
-    setIsOpen(false);
-  }, [selected]);
+    setSelectedValue(defaultValue);
+  }, [defaultValue, items]);
 
   return (
     <div
@@ -39,7 +43,7 @@ export const Dropdown = ({ items, value, light, onChange, style }) => {
             lineHeight: px(26),
           }}
         >
-          {selected?.label}
+          {selectedItem?.label}
         </p>
         {!isOpen && (
           <div className={`${light ? 'text-[#ffffff80]' : 'text-black text-opacity-50'}`}>
@@ -50,7 +54,7 @@ export const Dropdown = ({ items, value, light, onChange, style }) => {
 
       {isOpen &&
         items
-          ?.filter(i => i?.label !== selected?.label)
+          ?.filter(i => i?.label !== selectedItem?.label)
           ?.map(item => (
             <div
               key={item?.label}
@@ -58,7 +62,11 @@ export const Dropdown = ({ items, value, light, onChange, style }) => {
               className={`${
                 light ? 'border-[#ffffff80]' : 'border-black'
               } flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-opacity-30`}
-              onClick={() => setSelected(item)}
+              onClick={() => {
+                setSelectedValue(item?.value);
+                if (onChange) onChange(item?.value);
+                setIsOpen(false);
+              }}
               style={{
                 height: px(70),
                 paddingLeft: px(18),

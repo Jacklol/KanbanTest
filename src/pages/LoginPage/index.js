@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { loginEnd, loginStart } from '../../actions/auth';
+import { addActiveType, loginEnd, loginStart } from '../../actions/auth';
 import { Button, Input, Main } from '../../components';
 import { PhoneInput } from '../../components/phoneInput';
 import { px } from '../../constants/Px';
@@ -98,6 +98,10 @@ export const LoginPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    dispatch(addActiveType({ activeType: undefined }));
+  }, []);
+
   return (
     <Main light registration title="Вход" navigatePatch="/">
       <form>
@@ -115,13 +119,14 @@ export const LoginPage = () => {
                 borderRadius: px(0),
                 margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
               }}
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
               placeholder="Ввести код…"
               onChange={handleChangeCode}
               value={code}
+              type="text"
+              name="token"
+              inputmode="numeric"
               pattern="\d{4}"
+              autocomplete="one-time-code"
               required
             />
           </div>

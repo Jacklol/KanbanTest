@@ -1,6 +1,7 @@
-import { HomeAddPopup } from '../../components/home-add-popup';
-import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
+import { HomeAddPopup } from '../../components/home-add-popup';
 
 export const FilterPage = () => {
   const { pathname } = useLocation();
@@ -11,9 +12,9 @@ export const FilterPage = () => {
   return (
     <div className="global-container">
       <main>
-      <HomeAddPopup  search>
-          <p>
-            Выберите раздел с   фильтрами или ищите по названиям, региону, стране
+        <HomeAddPopup search>
+          <p className="whitespace-pre">
+            {`Выберите раздел с\nфильтрами или ищите\nпо названиям, региону,\nстране`}
           </p>
         </HomeAddPopup>
       </main>

@@ -19,7 +19,7 @@ export const CustomAlert = ({
     onClick={onClickButtonClose}
     onKeyDown={onClickButtonClose}
     style={{
-      background: 'rgba(0, 0, 0, 0.5)',
+      background: 'rgba(0, 0, 0, 0.7)',
     }}
   >
     <div

@@ -2,12 +2,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
+import { Icon } from '../../../components/Icon';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Icon, Modal } from '../../shared';
+import { CircleButton, Modal } from '../../shared';
 import { px } from '../../utils';
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
@@ -127,7 +128,7 @@ export const OffersPage = () => {
             borderRadius: px(9999),
           }}
         >
-          <img
+          {/* <img
             src={
               object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
                 ? `${process.env.REACT_APP_STATIC_URL}${
@@ -140,72 +141,16 @@ export const OffersPage = () => {
               width: px(80),
               height: px(80),
             }}
-          />
+          /> */}
+          <div
+            style={{ height: px(80), width: px(80) }}
+            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50 bg-white"
+          >
+            <p className="font-light text-black" style={{ fontSize: px(60), lineHeight: px(43) }}>
+              {object?.name?.charAt(0)?.toUpperCase()}
+            </p>
+          </div>
         </div>
-
-        {/* <RoundedButton
-          bgShadow
-          className="absolute"
-          style={{ top: px(297), left: px(55), zIndex: 6 }}
-        >
-          <Icon
-            onClick={() => {
-              // ssetShowCreateLocation(true);
-              // TODO: open location
-              // openLocation();
-              setShowAddLocationModal(true);
-            }}
-            type={TypesIcon.ADDPLUS}
-            viewBox="0 0 26.95 26.95"
-            width={px(26.95)}
-            height={px(26.95)}
-            fill="#0A84FE"
-          />
-        </RoundedButton>
-
-        <RoundedButton
-          bgShadow
-          className="absolute"
-          style={{ top: px(346), left: px(102), zIndex: 6, backgroundColor: '#39CA1C' }}
-        >
-          <Icon
-            onClick={() => navigate('/offers/edit')}
-            type={TypesIcon.PENSIL}
-            viewBox="0 0 18.51 23.873"
-            width={px(18.51)}
-            height={px(23.873)}
-            fill="#FFFFFF"
-          />
-        </RoundedButton>
-        <RoundedButton
-          bgShadow
-          className="absolute"
-          style={{ top: px(346), left: px(169), zIndex: 6 }}
-        >
-          <Icon
-            onClick={() => setShowAccessMenuModal(true)}
-            type={TypesIcon.ACCESS}
-            viewBox="0 0 24.703 26.238"
-            width={px(24.703)}
-            height={px(26.238)}
-            fill="#0A84FE"
-          />
-        </RoundedButton>
-        <RoundedButton
-          bgShadow
-          className="absolute"
-          style={{ top: px(297), left: px(216), zIndex: 6 }}
-          onClick={() => setShowPriceMenuModal(true)}
-        >
-          <Icon
-            type={TypesIcon.PRICE}
-            viewBox="0 0 23.355 26.228"
-            width={px(23.355)}
-            height={px(26.228)}
-            fill="#0A84FE"
-          />
-        </RoundedButton> */}
-
         <CircleButton
           className="!absolute"
           style={{ top: px(297), left: px(55), zIndex: 6 }}

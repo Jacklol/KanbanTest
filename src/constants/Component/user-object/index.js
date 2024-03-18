@@ -40,7 +40,7 @@ export const userObjectData = props => [
     width: 26.004,
     height: 25.951,
     viewBox: '0 0 26.004 25.951',
-    link: 'object-news',
+    link: 'news',
     bottom: px(22.3),
   },
   {
@@ -61,7 +61,7 @@ export const userObjectData = props => [
     width: 29.117,
     height: 23.077,
     viewBox: '0 0 29.117 23.077',
-    link: 'user-object',
+    link: 'schemas',
     bottom: px(25),
   },
   {
@@ -133,6 +133,7 @@ export const userObjectData = props => [
     viewBox: '0 0 28.474 28.474',
     link: 'account-control',
     bottom: px(22.8),
+    personal: true,
   },
   {
     id: 14,
@@ -172,8 +173,9 @@ export const userObjectData = props => [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'user-object',
+    link: 'tel:+74951479784',
     bottom: px(25),
+    phoneNumber: true,
   },
   {
     id: 18,
@@ -194,6 +196,7 @@ export const userObjectData = props => [
     viewBox: '0 0 21 28',
     link: 'block-account',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 20,
@@ -204,5 +207,6 @@ export const userObjectData = props => [
     viewBox: '0 0 20.5 25.231',
     link: 'delete-account',
     bottom: px(25),
+    personal: true,
   },
 ];

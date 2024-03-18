@@ -1,50 +1,107 @@
+/* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { addAttachment, deleteAttachment, updateAttachment } from '../../actions/attachment';
+import {
+  addCompetitionAttachment,
+  deleteCompetitionAttachment,
+  getCompetitionCabinet,
+  updateCompetitionAttachment,
+} from '../../actions/competition';
 import { getEvent } from '../../actions/event';
-import { Button, HeaderColorBack, ObjectNameObjectDescriptionPage } from '../../components';
-import { DraggableModal } from '../../components/draggable-modal';
-import { SingleSlider } from '../../components/single-slider';
-import { StateContext } from '../../components/state-provider';
-import { StyledShema } from '../../components/styled-shema';
-import { objectShemaPage } from '../../constants/Component';
+import { Button } from '../../components';
 import { px } from '../../constants/Px';
-import { eventObjectSelector, schemaObjectSelector } from '../../selectors/get-event';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
+import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
+import { capitalizeFirstLetter } from '../../new-architecture/utils';
+import { urlToBlob } from '../../new-architecture/utils/blob';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { competitionSchemasSelector } from '../../selectors/competition';
+import { schemaObjectSelector } from '../../selectors/get-event';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-
+  const { pathname, state } = useLocation();
+  const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
 
-  const schema = useSelector(schemaObjectSelector); //  данные с сервера - массив схем
-  console.log('schema', schema);
-  const [imgArray, setImgArray] = useState(schema); // массив данных - изначально то, что получено с сервера
-  const [index, setIndex] = useState(0); // индекс (для данных)
+  const schema = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSchemasSelector
+      : schemaObjectSelector,
+  );
 
-  const { show, handleShow, handleClose } = useContext(StateContext);
-  const data = useSelector(eventObjectSelector); // данные об объекте
+  const [images, setImages] = useState(
+    schema
+      /* ?.slice()
+      .sort((a, b) => a.id - b.id) */
+      ?.map((item, key) => ({
+        src: item?.src,
+        key,
+      })),
+  );
 
-  const [tempImg, setTempImg] = useState(); // загруженное(добавленное) изображение - для отображенія на страніце
+  useEffect(() => {
+    setImages(
+      schema
+        /* ?.slice()
+        .sort((a, b) => a.id - b.id) */
+        ?.map((item, key) => ({
+          src: item?.src,
+          key,
+        })),
+    );
+  }, [schema]);
 
-  const [croppedImage, setCroppedImage] = useState(); // загруженное(добавленное) изображение - для отправки с запросом
-  const [filesSrc, setFilesSrc] = useState();
   const [inputsData, setInputsData] = useState({
-    title: imgArray?.[index]?.title,
+    title: schema && (schema[index]?.title || ''),
   });
 
-  const handleNavigateObject = () => {
-    navigate(`/profile/edit`);
+  useEffect(
+    () =>
+      setInputsData({
+        title: schema && (schema[index]?.title || ''),
+      }),
+    [index, schema],
+  );
+
+  useEffect(() => {
+    setInputsData({
+      title: schema?.find(item => item?.src === images[index]?.src)?.title || '',
+    });
+  }, [JSON.stringify(images), index]);
+
+  const handleNavigateObject = async () => {
+    await updateProfile(dispatch, state?.object, state?.fields);
+    if (state.prevPath) {
+      navigate(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? '/user-competition'
+          : '/user-object',
+      );
+    } else {
+      navigate(`/profile/edit`);
+    }
   };
 
   const del = async () => {
-    await dispatch(deleteAttachment({ id: schema[index]?.id }));
-    await dispatch(getEvent({ id: data?.id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? deleteCompetitionAttachment({
+            id: schema?.find(item => item?.src === images[index]?.src)?.id,
+          })
+        : deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
+    );
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
     handleNavigateObject();
   };
 
@@ -52,112 +109,98 @@ export const SchemaPage = () => {
     del();
   };
 
-  const hadleSave = async croppedImg => {
-    if (croppedImg) {
-      const formDateFile = new FormData();
-      formDateFile.append('file', croppedImg);
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('eventId', id);
-      formDateFile.append('type', 'SCHEMA');
-      const { payload } = await dispatch(addAttachment(formDateFile));
-      if (payload?.status === 201) {
-        handleNavigateObject();
+  const handleSave = async () => {
+    if (schema && schema[index]?.id && images[index].src) {
+      for (const [i, image] of images.entries()) {
+        const formDateFile = new FormData();
+        formDateFile.append('file', await urlToBlob(image.src));
+        formDateFile.append(
+          'title',
+          i === index
+            ? inputsData?.title
+            : schema?.find(item => item?.src === image?.src)?.title || inputsData?.title,
+        );
+        formDateFile.append('priority', i);
+        formDateFile.append('eventId', id);
+        formDateFile.append('cabinetId', id);
+        formDateFile.append('type', 'SCHEMA');
+        if (schema?.find(item => item?.src === image?.src)?.id)
+          await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? updateCompetitionAttachment({
+                  data: formDateFile,
+                  id: schema?.find(item => item?.src === image?.src)?.id,
+                })
+              : updateAttachment({
+                  data: formDateFile,
+                  id: schema?.find(item => item?.src === image?.src)?.id,
+                }),
+          );
+        else {
+          const { payload } = await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? addCompetitionAttachment(formDateFile)
+              : addAttachment(formDateFile),
+          );
+        }
       }
+      dispatch(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? getCompetitionCabinet({ id })
+          : getEvent({ id }),
+      );
+      handleNavigateObject();
     } else {
       const formDateFile = new FormData();
+      formDateFile.append('file', await urlToBlob(images[index].src, index));
       formDateFile.append('title', inputsData?.title);
-      dispatch(updateAttachment({ data: formDateFile, id: schema[index]?.id }));
+      formDateFile.append('eventId', id);
+      formDateFile.append('cabinetId', id);
+      formDateFile.append('type', 'SCHEMA');
+      formDateFile.append('priority', index);
+      if (activeType === 'competition' || activeType === 'administeredCompetition') {
+        const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
+        dispatch(getCompetitionCabinet({ id }));
+        if (payload?.status === 201) {
+          handleNavigateObject();
+        }
+      } else {
+        const { payload } = await dispatch(addAttachment(formDateFile));
+        dispatch(getEvent({ id }));
+        if (payload?.status === 201) {
+          handleNavigateObject();
+        }
+      }
     }
   };
-
-  /* const hadleDelete = async (imageId, croppedImg) => {
-    if (imageId === 'new') {
-      const formDateFile = new FormData();
-      formDateFile.append('file', croppedImg);
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('eventId', id);
-      formDateFile.append('type', 'SCHEMA');
-      const { payload } = await dispatch(addAttachment(formDateFile));
-      if (payload?.status === 201) {
-        handleNavigateObject();
-      }
-    } else {
-      const formDateFile = new FormData();
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('file', croppedImg);
-      dispatch(updateAttachment({ data: formDateFile, id: imageId }));
-    }
-  }; */
-
-  /* useEffect(() => {
-    const blobToBase64 = blob => {
-      const reader = new FileReader();
-      reader.readAsDataURL(blob);
-      return new Promise(resolve => {
-        reader.onloadend = () => {
-          resolve(reader.result);
-        };
-      });
-    };
-    if (croppedImage)
-      blobToBase64(croppedImage).then(res => {
-        setTempImg(res);
-      });
-  }, [croppedImage]); */
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
-    setInputsData({
-      title: imgArray?.[index]?.title,
-    });
-  }, [index]);
-
-  useEffect(() => {
-    if (tempImg) {
-      setImgArray(
-        [...schema, { id: schema.length, src: tempImg, type: 'SCHEMA', title: '' }].filter(
-          item => item.type !== 'blueBg',
-        ),
-      );
-    }
-  }, [tempImg]);
-
-  const checkDisabled = () => {
-    if (index === schema?.length) {
-      return !croppedImage || !inputsData?.title;
-    }
-    return inputsData?.title === imgArray?.[index]?.title || !inputsData?.title;
-  };
+    dispatch(getEvent({ id }));
+  }, []);
 
   return (
     <div className="global-container ">
       <main>
-        <div>
-          <DraggableModal show={show} onClose={handleClose}>
-            <StyledShema
-              setTempImg={setTempImg}
-              setIndex={setIndex}
-              setCroppedImage={setCroppedImage}
-              setFilesSrc={setFilesSrc}
-              filesSrc={filesSrc}
-              images={schema}
-              setInputsData={setInputsData}
-            />
-          </DraggableModal>
-        </div>
-        <div className="fixed top-0 z-10 w-full bg-[white]">
-          <HeaderColorBack
-            onClick={() => {
+        <BackButton
+          onClick={() => {
+            if (state.prevPath) {
+              navigate(
+                activeType === 'competition' || activeType === 'administeredCompetition'
+                  ? '/user-competition'
+                  : '/user-object',
+              );
+            } else {
               navigate(`/profile/edit`);
-            }}
-          />
-        </div>
+            }
+          }}
+        />
         <div
           style={{
-            marginTop: px(79),
+            marginTop: px(29),
           }}
         >
           <div
@@ -185,21 +228,47 @@ export const SchemaPage = () => {
             </p>
           </div>
 
-          <SingleSlider
-            tempImg={tempImg}
-            images={imgArray}
-            handleShow={handleShow}
-            index={index}
-            setIndex={setIndex}
-            setInputsData={setInputsData}
+          <DynamicImageSlider
+            schemas
+            withText
+            crop={{ width: 141, height: 215 }}
+            clearText={() => setInputsData({ title: '' })}
+            items={schema
+              /* ?.slice()
+              .sort((a, b) => a.id - b.id) */
+              ?.map(item => ({
+                src: `${item.src}`,
+              }))}
+            onSwipe={setIndex}
+            onChange={setImages}
           />
 
-          <ObjectNameObjectDescriptionPage
-            setInputsData={setInputsData}
-            inputsData={inputsData}
-            data={objectShemaPage}
-            isUpdate
-          />
+          <div
+            style={{
+              paddingLeft: px(15),
+              paddingRight: px(15),
+              paddingBottom: px(10),
+              paddingTop: px(20),
+            }}
+          >
+            <Textarea
+              maxLength={36}
+              placeholder="Введите текст не более 36 знаков"
+              title="1. Заголовок на обложке"
+              textareaHight={px(90)}
+              style={{
+                height: px(130),
+                marginBottom: px(20),
+                paddingTop: px(4),
+                paddingLeft: px(18),
+                paddingRight: px(18),
+              }}
+              value={inputsData.title}
+              onChange={title =>
+                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
+              }
+            />
+          </div>
         </div>
         <div
           style={{
@@ -212,10 +281,9 @@ export const SchemaPage = () => {
             marginTop={40}
             height={60}
             borderRadius={0}
-            /* disabled={!croppedImage || !inputsData?.title} */
-            disabled={checkDisabled()}
+            disabled={images && (!images[index]?.src || !inputsData?.title)}
             onClick={() => {
-              hadleSave(croppedImage);
+              handleSave();
             }}
           >
             Применить
@@ -240,23 +308,6 @@ export const SchemaPage = () => {
             </div>
           </div>
         </div>
-        {/* <div
-          id="scroll"
-          style={{
-            bottom: px(-8),
-          }}
-          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-        >
-          <RoundedButton onClick={handleClear} bgShadow>
-            <Icon
-              type={TypesIcon.ROUNDEDRETURN}
-              viewBox="0 0 28.451 26.164"
-              width={px(28.451)}
-              height={px(26.164)}
-            />
-          </RoundedButton>
-        </div> */}
       </main>
     </div>
   );

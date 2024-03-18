@@ -74,8 +74,6 @@ export const RestFields = ({ error }) => {
     });
   }, [JSON.stringify(watersideObject)]);
 
-  console.log('SECTOR FIELDS REST', sectorFields);
-
   const changeHandler = e => {
     e === undefined
       ? setSectorFields({ watersideObject: e })
@@ -116,7 +114,7 @@ export const RestFields = ({ error }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginRight: px(34),
+            marginRight: px(64),
             color: error === 'number' ? 'red' : 'inherit',
           }}
         >
@@ -127,8 +125,8 @@ export const RestFields = ({ error }) => {
           onClick={() => {
             setShowNumberPicker(true);
           }}
-          className="cursor-pointer font-normal text-[#0A84FE]"
-          style={{ fontSize: px(15), lineHeight: px(20) }}
+          className="cursor-pointer font-light text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
         >
           {number || 0}
         </p>
@@ -143,8 +141,6 @@ export const RestFields = ({ error }) => {
             sectorShoreLetter: alphabet?.letters,
           }}
           onChange={v => {
-            console.log('PICKER ON CHANGE', v);
-
             setSectorFields({
               ...sectorFields,
               number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
@@ -409,9 +405,12 @@ export const RestFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between" style={{
-          paddingBottom:px(20)
-        }}>
+        <div
+          className="flex flex-row items-center justify-between"
+          style={{
+            paddingBottom: px(20),
+          }}
+        >
           <Button
             fontSize={20}
             lineHeight={26}

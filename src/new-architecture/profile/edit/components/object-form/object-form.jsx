@@ -1,20 +1,27 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { addAttachment } from '../../../../../api/attachment';
-import { DatePicker, HeaderColorBack } from '../../../../../components';
+import { DatePicker } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
+import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
-import { removeAttachments, updateProfile } from './services/object.service';
+import { updateProfile } from './services/object.service';
 
 export const ObjectForm = ({ object }) => {
   const [fields, setFields] = useState();
@@ -22,9 +29,12 @@ export const ObjectForm = ({ object }) => {
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
+
+  const schemas = useSelector(schemaObjectSelector);
 
   useLayoutEffect(() => {
     setFields(mapObjectToFields(object));
@@ -67,9 +77,6 @@ export const ObjectForm = ({ object }) => {
     setIsPeriod(label);
     setShow(true);
   };
-
-  console.log('Object', object);
-  console.log('fields', fields);
 
   const setMainPhoneStartTime = value =>
     setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
@@ -120,23 +127,21 @@ export const ObjectForm = ({ object }) => {
         buttonTitle="Применить"
         isLine
       />
-      <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(object, fields);
-              await updateProfileFunction();
-              setIsLoading(false);
-              navigate(`/user-object`);
-            }
-          }}
-        />
-      </div>
+      <BackButton
+        onClick={async () => {
+          if (!isLoading) {
+            setIsLoading(true);
+            await updateProfile(dispatch, object, fields);
+            await updateProfileFunction();
+            setIsLoading(false);
+            navigate(`/user-object`);
+          }
+        }}
+      />
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(85),
+          paddingTop: px(25),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15) }}>
@@ -215,7 +220,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: fields?.attachments?.logo,
+                  src: fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
                   crop: {
                     width: 130,
                     height: 130,
@@ -227,7 +232,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: fields?.attachments?.postcard,
+                  src: fields?.attachments?.find?.(att => att?.key === 'postcard')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -236,7 +241,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: fields?.attachments?.banner,
+                  src: fields?.attachments?.find?.(att => att?.key === 'banner')?.src,
                   crop: {
                     width: 320,
                     height: 183,
@@ -245,7 +250,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Игра',
                   key: 'game',
-                  src: fields?.attachments?.game,
+                  src: fields?.attachments?.find?.(att => att?.key === 'game')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -257,7 +262,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Отдых',
                   key: 'recreation',
-                  src: fields?.attachments?.recreation,
+                  src: fields?.attachments?.find?.(att => att?.key === 'recreation')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -269,7 +274,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Услуги',
                   key: 'service',
-                  src: fields?.attachments?.service,
+                  src: fields?.attachments?.find?.(att => att?.key === 'service')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -279,28 +284,7 @@ export const ObjectForm = ({ object }) => {
                   },
                 },
               ]}
-              onChange={async files => {
-                await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
-                    removeAttachments(object?.id, type),
-                  ),
-                );
-                if (files?.length) {
-                  console.log('loading Images', files);
-                  await Promise.all(
-                    files.map(async image => {
-                      if (image?.src) {
-                        const formData = new FormData();
-                        formData.append('file', await urlToBlob(image?.src));
-                        formData.append('eventId', object?.id);
-                        formData.append('type', image?.key?.toUpperCase());
-                        await addAttachment(formData);
-                        updateProfileFunction();
-                      }
-                    }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, attachments: files })}
             />
           </div>
 
@@ -328,26 +312,7 @@ export const ObjectForm = ({ object }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                await removeAttachments(object?.id, 'GALLERY');
-
-                if (files?.length) {
-                  await Promise.all(
-                    files
-                      ?.slice?.()
-                      ?.sort?.((a, b) => Number(b.first) - Number(a.first))
-                      ?.map?.(async (image, index) => {
-                        const formData = new FormData();
-
-                        formData.append('file', await urlToBlob(image?.src, index));
-                        formData.append('eventId', object?.id);
-                        formData.append('type', 'GALLERY');
-                        await addAttachment(formData);
-                        updateProfileFunction();
-                      }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, gallery: files })}
             />
           </div>
 
@@ -408,11 +373,15 @@ export const ObjectForm = ({ object }) => {
             }}
           >
             <DynamicImageSlider
-              items={fields?.schemas?.map(src => ({
-                src,
+              items={schemas?.map(schema => ({
+                src: schema.src,
               }))}
-              onEdit={() => navigate(`/object-description/${object?.id}/shema/new`)}
-              onAdd={() => navigate(`/object-description/${object?.id}/shema/new`)}
+              onEdit={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
+              onAdd={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
               crop={{
                 width: 141,
                 height: 216,
@@ -717,14 +686,7 @@ export const ObjectForm = ({ object }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
@@ -732,9 +694,11 @@ export const ObjectForm = ({ object }) => {
                 viewBox: '0 0 28.451 26.164',
                 width: px(28.451),
                 height: px(26.164),
+                className: 'text-[#0a84fe]',
+                fill: '#0a84fe',
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>

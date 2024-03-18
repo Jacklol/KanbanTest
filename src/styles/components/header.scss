@@ -1,7 +1,6 @@
 .header {
-  position: sticky;
   top: 0;
-  width: 100%;
+  width: px(320);
   height: px(60);
   padding: px(10) px(15);
   background-color: white;
@@ -32,13 +31,12 @@
   }
   &__item {
     &-text {
-      font-size: px(12);
+      font-size: px(20);
       line-height: px(16);
-      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: px(90);
+      margin-right: px(70);
       font-weight: 700;
     }
   }

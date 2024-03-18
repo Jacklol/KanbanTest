@@ -15,19 +15,13 @@ export const SliderPage = () => {
   const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
   const [screenWidthVertical, setScreenWidthVertical] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const [isOpenState, setIsOpenState] = useState(false);
   const { state } = useLocation();
-
-  useEffect(() => {
-    if (state && state.isOpen) {
-      setIsOpenState(state.isOpen);
-    }
-  }, [state]);
-
-  console.log('Page SliderPage isOpen:', state?.isOpen);
-
   const closePopup = () => {
-    navigate(-1, { state: { isOpen: state?.isOpen } });
+    if (state?.isOpen) {
+      navigate(-1, { state: { ...state, isOpen: true } });
+    } else {
+      navigate(-1);
+    }
   };
 
   const sliderRef = useRef(null);

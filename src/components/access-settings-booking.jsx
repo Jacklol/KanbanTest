@@ -10,11 +10,13 @@ export const AccessSettingsBooking = ({
   bookingTeam,
   bookingClub,
   bookingBook,
+  tripsPhoto,
   setBookingCard,
   setBookingRecomendation,
   setBookingTeam,
   setBookingClub,
   setBookingBook,
+  setTripsPhoto,
 }) => (
   <div style={{ marginBottom: px(39) }}>
     <p
@@ -23,6 +25,30 @@ export const AccessSettingsBooking = ({
     >
       Бронирование при наличии
     </p>
+    <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
+      <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+        Фото ваших выездов
+      </p>
+      <div style={{ paddingRight: px(8) }}>
+        <Checkbox
+          className="search-menu-filter-block-checkbox"
+          checked={bookingCard}
+          onChange={() => setTripsPhoto(!tripsPhoto)}
+        />
+      </div>
+    </div>
+    <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
+      <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
+        Клубная карта
+      </p>
+      <div style={{ paddingRight: px(8) }}>
+        <Checkbox
+          className="search-menu-filter-block-checkbox"
+          checked={bookingCard}
+          onChange={() => setBookingCard(!bookingCard)}
+        />
+      </div>
+    </div>
     <div className="flex items-center justify-between" style={{ marginBottom: px(20) }}>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
         Клубная карта

@@ -27,8 +27,8 @@
   position: relative;
 }
 /* input disabled #000000 */
-input:disabled{
+input:disabled {
   -webkit-text-fill-color: #000000;
   opacity: 1;
-  color:#000000;
+  color: #000000;
 }

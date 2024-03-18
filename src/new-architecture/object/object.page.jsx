@@ -19,7 +19,6 @@ import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
-import { RoundedButton } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -67,9 +66,6 @@ export const ObjectPage = () => {
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
-  useEffect(() => {
-    console.log('activeTab', activeTab);
-  });
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -77,7 +73,11 @@ export const ObjectPage = () => {
   const handleFavourites = () => {
     if (auth) {
       if (favouritesCards?.some(item => item?.eventId === object?.id))
-        dispatch(deleteFavourites({ id: object?.id }));
+        dispatch(
+          deleteFavourites({
+            id: favouritesCards.find(item => item?.eventId === object?.id)?.id,
+          }),
+        );
       else dispatch(addFavourites({ ...object, eventId: object?.id }));
     } else {
       navigate('/login');
@@ -142,7 +142,7 @@ export const ObjectPage = () => {
 
           <main>
             <div className="relative" style={{ marginBottom: px(75) }}>
-              <div>
+              <div style={{ height: px(250) }}>
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
@@ -150,10 +150,15 @@ export const ObjectPage = () => {
                       object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl
                     }`}
                     alt="heroImage"
-                    className="w-full"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
-                  <img src={bannerPlaceholder} alt="banner-placeholder" />
+                  // <img
+                  //   className="h-full w-full object-cover"
+                  //   src={bannerPlaceholder}
+                  //   alt="banner-placeholder"
+                  // />
+                  <div />
                 )}
               </div>
               <div
@@ -164,6 +169,7 @@ export const ObjectPage = () => {
                   height: px(130),
                   width: px(130),
                   borderRadius: px(15),
+                  border: '1px solid rgba(0, 0, 0, 0.16)',
                 }}
               >
                 {object?.EventAttachment &&
@@ -176,7 +182,8 @@ export const ObjectPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
+                  <div />
                 )}
               </div>
             </div>
@@ -264,32 +271,23 @@ export const ObjectPage = () => {
                 <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
               </button>
               <div>
-                <RoundedButton
-                  style={{
-                    position: 'relative',
-                    margin: 'auto',
-                    cursor: auth ? 'pointer' : 'default',
-                  }}
-                  bgColor={
-                    favouritesCards?.some(item => item?.eventId === object?.id)
-                      ? '#39CA1C'
-                      : 'white'
-                  }
-                  bgShadow
+                <CircleButton
                   onClick={handleFavourites}
-                >
-                  <Icon
-                    fill={
-                      favouritesCards?.some(item => item?.eventId === object?.id)
-                        ? 'white'
-                        : '#0a84fe'
-                    }
-                    type={TypesIcon.STAR}
-                    width={px(27.5)}
-                    height={px(26.233)}
-                    viewBox="0 0 27.5 26.233"
-                  />
-                </RoundedButton>
+                  icon={{
+                    type: TypesIcon.STAR,
+                    viewBox: '0 0 27.5 26.233',
+                    width: px(27.5),
+                    height: px(26.233),
+                    fill: favouritesCards?.some(item => item?.eventId === object?.id)
+                      ? 'white'
+                      : '#0a84fe',
+                  }}
+                  className={`${
+                    favouritesCards?.some(item => item?.eventId === object?.id)
+                      ? '!bg-[#39CA1C]'
+                      : ''
+                  }`}
+                />
               </div>
             </div>
 
@@ -331,7 +329,12 @@ export const ObjectPage = () => {
                 {
                   title: 'Предложения',
                   body: (
-                    <div className="container">
+                    <div
+                      className="container"
+                      style={{
+                        minHeight: activeTab === 'Предложения' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <p
                         style={{
                           marginBottom: px(9),
@@ -354,7 +357,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'GAME')
                               ?.imageUrl ? (
@@ -364,11 +367,12 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Рыбалка"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p
@@ -387,7 +391,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'RECREATION')
                               ?.imageUrl ? (
@@ -397,11 +401,16 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Игра"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img
+                              //   className="h-full w-full object-cover"
+                              //   src={bannerPlaceholder}
+                              //   alt="banner-placeholder"
+                              // />
+                              <div />
                             )}
                           </div>
                           <p
@@ -420,7 +429,7 @@ export const ObjectPage = () => {
                           className="cursor-pointer overflow-hidden shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
                           style={{ height: px(192), width: px(141), borderRadius: px(15) }}
                         >
-                          <div>
+                          <div style={{ width: px(141), height: px(110) }}>
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'SERVICE') ? (
                               <img
@@ -429,11 +438,12 @@ export const ObjectPage = () => {
                                     ?.imageUrl
                                 }`}
                                 alt="Игра"
-                                className="w-full"
+                                className="h-full w-full object-cover"
                                 style={{ height: px(110) }}
                               />
                             ) : (
-                              <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              // <img src={bannerPlaceholder} alt="banner-placeholder" />
+                              <div />
                             )}
                           </div>
                           <p
@@ -451,7 +461,13 @@ export const ObjectPage = () => {
                   object?.EventAttachment.some(image => image.type === 'GALLERY') && {
                     title: 'Галерея',
                     body: (
-                      <div style={{ marginBottom: px(20) }}>
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(20),
+                          minHeight: activeTab === 'Галерея' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         <p
                           className="container"
                           style={{
@@ -470,7 +486,8 @@ export const ObjectPage = () => {
                             src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
                           }))}
                           setShowSearch={setShowSearch}
-                          sliderInRegistrationCard
+                          // sliderInRegistrationCard
+                          sliderInObjectCard
                         />
                       </div>
                     ),
@@ -478,7 +495,13 @@ export const ObjectPage = () => {
                 object?.EventNews?.length > 0 && {
                   title: 'Новости',
                   body: (
-                    <div style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       {object?.EventNews?.length > 0 && (
                         <p
                           className="container"
@@ -503,10 +526,17 @@ export const ObjectPage = () => {
                     </div>
                   ),
                 },
-                {
+                object?.EventContact?.termsAndRules && {
                   title: 'Условия и правила',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight:
+                          activeTab === 'Условия и правила' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <p
                         className="font-normal"
                         style={{
@@ -539,7 +569,14 @@ export const ObjectPage = () => {
                   object?.EventAttachment.some(image => image.type === 'SCHEMA') && {
                     title: 'Карты, Схемы',
                     body: (
-                      <div className="container" style={{ marginBottom: px(40) }}>
+                      <div
+                        className="cursor-pointer"
+                        style={{
+                          marginBottom: px(40),
+                          minHeight:
+                            activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
+                        }}
+                      >
                         {object?.EventAttachment &&
                           object?.EventAttachment.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -557,7 +594,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Клубные карты',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <img
                         src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
                         alt="club-cards-object"
@@ -585,7 +628,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Статистика',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <div
                         className="rounded-[50%] bg-[#A1C935]"
                         style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
@@ -608,7 +657,13 @@ export const ObjectPage = () => {
                 {
                   title: 'Зал славы',
                   body: (
-                    <div className="container" style={{ marginBottom: px(20) }}>
+                    <div
+                      className="cursor-pointer"
+                      style={{
+                        marginBottom: px(20),
+                        minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
+                      }}
+                    >
                       <img src={glory} alt="glory" style={{ width: '100%' }} />
                     </div>
                   ),
@@ -681,71 +736,43 @@ export const ObjectPage = () => {
                         className="absolute flex"
                         style={{ left: px(75), gap: px(10), bottom: px(241) }}
                       >
-                        <div>
-                          <RoundedButton
-                            style={{
-                              position: 'relative',
-                              margin: 'auto',
-                            }}
-                            bgColor="#0A84FE"
-                            bgShadow
-                            onClick={openBooking}
-                          >
-                            <Icon
-                              type={TypesIcon.CHAIR}
-                              width={px(24.1)}
-                              height={px(26.8)}
-                              viewBox="0 0 24.1 26.8"
-                            />
-                          </RoundedButton>
-                        </div>
-                        <div>
-                          <RoundedButton
-                            style={{
-                              position: 'relative',
-                              margin: 'auto',
-                            }}
-                            bgColor="white"
-                            bgShadow
-                            onClick={() => setShowAdPopup(true)}
-                          >
-                            <Icon
-                              type={TypesIcon.DIRECTION}
-                              width={px(23.4)}
-                              height={px(23.4)}
-                              viewBox="0 0 23.4 23.4"
-                              fill="#0A84FE"
-                            />
-                          </RoundedButton>
-                        </div>
-                        <div>
-                          <RoundedButton
-                            style={{
-                              position: 'relative',
-                              margin: 'auto',
-                              cursor: auth ? 'pointer' : 'default',
-                            }}
-                            bgColor={
-                              favouritesCards?.some(item => item?.eventId === object?.id)
-                                ? '#39CA1C'
-                                : 'white'
-                            }
-                            bgShadow
-                            onClick={handleFavourites}
-                          >
-                            <Icon
-                              fill={
-                                favouritesCards?.some(item => item?.eventId === object?.id)
-                                  ? 'white'
-                                  : '#0a84fe'
-                              }
-                              type={TypesIcon.STAR}
-                              width={px(27.5)}
-                              height={px(26.233)}
-                              viewBox="0 0 27.5 26.233"
-                            />
-                          </RoundedButton>
-                        </div>
+                        <CircleButton
+                          onClick={openBooking}
+                          icon={{
+                            type: TypesIcon.CHAIR,
+                            viewBox: '0 0 24.1 26.8',
+                            width: px(24.1),
+                            height: px(26.8),
+                          }}
+                          className="!bg-[#0A84FE]"
+                        />
+                        <CircleButton
+                          onClick={() => setShowAdPopup(true)}
+                          icon={{
+                            type: TypesIcon.DIRECTION,
+                            viewBox: '0 0 23.4 23.4',
+                            width: px(23.4),
+                            height: px(23.4),
+                            fill: '#0A84FE',
+                          }}
+                        />
+                        <CircleButton
+                          onClick={handleFavourites}
+                          icon={{
+                            type: TypesIcon.STAR,
+                            viewBox: '0 0 27.5 26.233',
+                            width: px(27.5),
+                            height: px(26.233),
+                            fill: favouritesCards?.some(item => item?.eventId === object?.id)
+                              ? 'white'
+                              : '#0a84fe',
+                          }}
+                          className={`${
+                            favouritesCards?.some(item => item?.eventId === object?.id)
+                              ? '!bg-[#39CA1C]'
+                              : ''
+                          }`}
+                        />
                       </div>
                     </div>
                   ),

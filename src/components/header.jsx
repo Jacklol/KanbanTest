@@ -1,41 +1,59 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { LogoIcon } from '../new-architecture/icons';
+import { Modal } from '../new-architecture/shared';
 import {
   authActiveIdSelector,
+  authActiveType,
   authSelector,
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
+import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
 import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
-import { profileSelector } from '../selectors/profile';
+import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { DraggableModal } from './draggable-modal';
+import { ImgLogoHeader } from './header-component/img-logo-header';
 import { Icon } from './Icon';
 import { Search } from './search';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
 
   const auth = useSelector(authSelector);
-  const profile = useSelector(profileSelector);
+  // const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
-  const logo = useSelector(logoObjectSelector);
+  const activeType = useSelector(authActiveType);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
   const name = useSelector(nameObjectSelector);
+  const id = useSelector(authActiveIdSelector);
+  const eventSelectorData = useSelector(eventSelector);
+  const profile = useSelector(
+    activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
+  );
+  const competition = useSelector(competitionSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
-const golfButtonNavigate = 
-  activeId === 100_000_000 || activeId === undefined ? '/' : `/object/${activeId}`
+  const golfButtonNavigate =
+    activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
+      ? '/'
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -70,10 +88,21 @@ const golfButtonNavigate =
 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
-      dispatch(getEvent({ id: activeId }));
+      dispatch(
+        activeType === 'object'
+          ? getEvent({ id: activeId })
+          : getCompetitionCabinet({ id: activeId }),
+      );
     }
   }, [activeId]);
 
+  useEffect(() => {
+    if (activeType === 'competition') {
+      dispatch(getCompetitionCabinet({ id }));
+    }
+  }, [id, activeType]);
+
+  // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (auth) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
@@ -91,8 +120,12 @@ const golfButtonNavigate =
     }
   }, [profile, onMessage, onError]);
 
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
+
   return (
-    <header className="header">
+    <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
       <nav className="header__navbar navbar">
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           <li
@@ -113,17 +146,17 @@ const golfButtonNavigate =
 
           {!auth && (
             <Link className="text-black" to="/">
-              <p className="navbar__item-text whitespace-nowrap">бронируй и играй</p>
+              <p className="navbar__item-text whitespace-nowrap">booking.fishing</p>
             </Link>
           )}
           {auth && (
             <li className="navbar__item navbar-item">
               <Link className="navbar-item__link" to={golfButtonNavigate}>
-                <Icon
-                  type={TypesIcon.GOLF}
-                  width={px(25.213)}
-                  height={px(30.251)}
-                  viewBox="0 0 25.213 30.251"
+                <LogoIcon
+                  style={{
+                    width: px(35.7),
+                    height: px(40),
+                  }}
                 />
               </Link>
             </li>
@@ -190,12 +223,19 @@ const golfButtonNavigate =
               className="navbar-item__link"
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
-              {auth && (activeId && activeId !== 100_000_000 ? logo : profile?.id) ? (
+              {auth &&
+              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                ? logo
+                : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
-                  {(activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url) ? (
+                  {(
+                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                      ? logo
+                      : profile?.profileImage?.url
+                  ) ? (
                     <img
                       alt="avatar"
                       style={{
@@ -204,7 +244,9 @@ const golfButtonNavigate =
                         borderRadius: px(40),
                       }}
                       src={`${process.env.REACT_APP_STATIC_URL}${
-                        activeId && activeId !== 100_000_000 ? logo : profile?.profileImage?.url
+                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                          ? logo
+                          : profile?.profileImage?.url
                       }`}
                     />
                   ) : (
@@ -212,33 +254,36 @@ const golfButtonNavigate =
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                <>
+                  {auth ? (
+                    <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
+                  ) : (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
+                </>
               )}
             </Link>
           </li>
         </ul>
       </nav>
-
-      <DraggableModal
+      <Modal
         show={showSearch}
         onClose={() => {
           setShowSearch(false);
         }}
       >
         <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
-      </DraggableModal>
+      </Modal>
       {showFilter}
     </header>
   );

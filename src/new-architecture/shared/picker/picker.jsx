@@ -1,5 +1,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 import React, { useEffect, useState } from 'react';
+import { useLayoutEffect } from 'react';
 import PickerComponent from 'react-mobile-picker';
 
 import { getData } from '../../../constants/Component';
@@ -7,7 +8,6 @@ import { saveEmptyFile } from '../../../constants/Function';
 import { numberPx, px } from '../../utils';
 import { Button } from '../button';
 import { Modal } from '../modal';
-import { useLayoutEffect } from 'react';
 
 export const Picker = ({
   value: defaultValue,
@@ -22,6 +22,8 @@ export const Picker = ({
   changeDocumentType,
   onClose,
   type,
+  group,
+  dontSetDefaultValue,
   ...rest
 }) => {
   const modifierData = type === 'date' ? getData(defaultValue) : data;
@@ -32,10 +34,17 @@ export const Picker = ({
   // TODO: value doesnt go into columns
 
   useLayoutEffect(() => {
-    setValue(defaultValue);
+    if (!dontSetDefaultValue) {
+      setValue(defaultValue);
+    }
   }, [defaultValue]);
 
-  const handleClick = () => {
+  useEffect(() => {
+    if (onChange && group) onChange(value);
+  }, [value]);
+
+  const handleClick = async () => {
+    if (onChange) await onChange(value);
     if (type === 'datePeriod') {
       if (id === 1) saveEmptyFile(fileType);
       onClick(value, true);
@@ -69,7 +78,6 @@ export const Picker = ({
           value={value}
           onChange={v => {
             setValue(v);
-            if (onChange) onChange(v);
           }}
         >
           {Object?.keys(modifierData)?.map((name, index) => (

@@ -3,8 +3,9 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Checkbox } from '../../../components';
+import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
-import { CircleButton, Dropdown, Icon, Modal } from '../../shared';
+import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../shared';
 import { px } from '../../utils';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
@@ -25,8 +26,6 @@ export const OffersEditPage = () => {
   const [showFishingMenuModal, setShowFishingMenuModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showPriceMenuModal, setShowPriceMenuModal] = useState(false);
-  const prevScrollTop = useRef(0);
-  const [scrollActive, setScrollActive] = useState(true);
 
   const {
     data: { locations, selectedLocationId },
@@ -47,20 +46,6 @@ export const OffersEditPage = () => {
   }, [JSON.stringify(locations), selectedLocationId]);
 
   const { type: locationCategory } = selectedLocation || {};
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop } = document.documentElement;
-      if (scrollTop > prevScrollTop.current + 3) {
-        setScrollActive(false);
-      } else if (scrollTop < prevScrollTop.current - 1) {
-        setScrollActive(true);
-      }
-      prevScrollTop.current = scrollTop;
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <div className="global-container">
@@ -97,7 +82,7 @@ export const OffersEditPage = () => {
                 style={{
                   width: px(290),
                   marginBottom: px(10),
-                  paddingTop: px(9)
+                  paddingTop: px(9),
                 }}
               >
                 <Dropdown
@@ -388,11 +373,7 @@ export const OffersEditPage = () => {
             </div>
           </>
         )}
-        <div
-          className={`bottom_overlay-buttons ${
-            scrollActive ? 'scroll-active' : 'scroll-no-active'
-          }`}
-        >
+        <ScrollButtonsContainer>
           <CircleButton
             icon={{
               type: TypesIcon.ADDPLUS,
@@ -433,7 +414,7 @@ export const OffersEditPage = () => {
             }}
             onClick={() => setShowPriceMenuModal(true)}
           />
-        </div>
+        </ScrollButtonsContainer>
         {/* <div
           className="fixed flex w-full max-w-[768px] flex-row items-center justify-center"
           style={{

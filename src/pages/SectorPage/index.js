@@ -2,30 +2,23 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getSectors } from '../../actions/sector/thunks';
-import { RoundedButton, SectorModal, SortModal } from '../../components';
+import { SectorModal, SortModal } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
-import { Icon } from '../../components/Icon';
 import { Modal } from '../../components/portals';
 import { sortValues } from '../../constants/Component/sector';
 import { sectorModal } from '../../constants/Component/sector-modal/index';
 import { px } from '../../constants/Px';
-import { sectorsSelector } from '../../selectors/sector';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const SectorPage = () => {
   const dispatch = useDispatch();
-  // it is data for SectorModal
-  const sectors = useSelector(sectorsSelector);
-
   const [show, setShow] = useState(true);
   const [showSort, setShowSort] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
 
   const handleClose = () => {
     show(false);
-  };
-  const handleCloseSort = () => {
-    setShowSort(false);
   };
   const [selectedOption, setSelectedOption] = useState('default');
 
@@ -55,46 +48,41 @@ export const SectorPage = () => {
               data={sectorModal}
               handleComponentClick={handleComponentClick}
             />
-            <div className="bottom_overlay-buttons">
-              <div
-                style={{
-                  gap: px(10),
+            <ScrollButtonsContainer>
+              <CircleButton
+                icon={{
+                  type: TypesIcon.ADDPLUS,
+                  viewBox: '0 0 27 27',
+                  width: px(27),
+                  height: px(27),
                 }}
-                className="flex"
-              >
-                <RoundedButton bgShadow>
-                  <Icon
-                    type={TypesIcon.ADDPLUS}
-                    viewBox="0 0 27 27"
-                    width={px(27)}
-                    height={px(27)}
-                  />
-                </RoundedButton>
-                {sectorModal.length > 0 && (
-                  <RoundedButton bgShadow>
-                    <Icon
-                      onClick={() => {
-                        setShow(false);
-                        setShowSort(true);
-                      }}
-                      type={TypesIcon.FILTER}
-                      viewBox="0 0 25 24"
-                      width={px(25)}
-                      height={px(24)}
-                    />
-                  </RoundedButton>
-                )}
-              </div>
-            </div>
+              />
+              {sectorModal.length > 0 && (
+                <CircleButton
+                  onClick={() => {
+                    setShow(false);
+                    setShowSort(true);
+                  }}
+                  icon={{
+                    type: TypesIcon.FILTER,
+                    viewBox: '0 0 25 24',
+                    width: px(25),
+                    height: px(24),
+                    fill: '#0A84FE',
+                  }}
+                  className="text-[#0A84FE]"
+                />
+              )}
+            </ScrollButtonsContainer>
           </Modal>
-          <DraggableModal show={showSort} onClose={handleCloseSort}>
+          <Modal isOpen={show} onClose={() => setShowSort(false)}>
             <SortModal
               title="Сортировка"
               data={sortValues}
               selectedOption={selectedOption}
               handleOptionChange={handleOptionChange}
             />
-          </DraggableModal>
+          </Modal>
         </div>
       </main>
     </div>

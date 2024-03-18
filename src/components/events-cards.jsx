@@ -2,41 +2,55 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { getCompetitions } from '../actions/competition';
 import { getEvent, locationEvent } from '../actions/event';
 import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
+import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
 import { Card } from './card';
 
-export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
+export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    // eslint-disable-next-line sonarjs/no-duplicate-string
+    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
   ];
-  const navigate = useNavigate();
+  /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
-  const cards = useSelector(cardsSelector);
-  console.log(cards);
+  // const cards = useSelector(cardsSelector);
+  const competitionCabinets = useSelector(listOfCompetitionsSelector);
+
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    dispatch(locationEvent({ skip: 0 }));
+    if (competitions) dispatch(getCompetitions());
+    else dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(
     () =>
-      cards
-        ?.filter(card => !card.deletedAt)
-        ?.map((eventCard, index) => {
-          if (index === 2) return [eventCard, advertCards[0]];
-          if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
-          return eventCard;
-        })
-        .flat(),
-    [cards],
+      competitions
+        ? competitionCabinets
+            ?.filter(card => !card.deletedAt)
+            ?.map((eventCard, index) => {
+              if (index === 2) return [eventCard, advertCards[0]];
+              if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
+              return eventCard;
+            })
+            .flat()
+        : cards
+            ?.filter(card => !card.deletedAt)
+            ?.map((eventCard, index) => {
+              if (index === 2) return [eventCard, advertCards[0]];
+              if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
+              return eventCard;
+            })
+            .flat(),
+    [cards, competitionCabinets],
   );
 
   useEffect(() => {
@@ -64,10 +78,9 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   item={item}
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -86,18 +99,25 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 }}
               >
                 <Card
+                  competitions={competitions}
                   item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
                           item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
+                  competitionImage={
+                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : item?.image
                   }
@@ -131,10 +151,9 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                   item={item}
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -153,18 +172,25 @@ export const EventsCards = ({ showAllEventsCards, setShowAllEventsCards }) => {
                 key={item?.id || key}
               >
                 <Card
+                  competitions={competitions}
                   item={item}
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
                           item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        }`
+                      : item?.image
+                  }
+                  competitionImage={
+                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : item?.image
                   }

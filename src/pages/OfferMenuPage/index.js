@@ -13,17 +13,15 @@ import {
   DropdownList,
   FishingMenu,
   LocationCreator,
-  RoundedButton,
   SectorModal,
   SortModal,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { Modal, useModal } from '../../components/portals';
-import { StateContext } from '../../components/state-provider';
 import { sortValues } from '../../constants/Component/sector';
 import { px } from '../../constants/Px';
-import { allowGroupSelector } from '../../selectors/allow-group';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { authSelector } from '../../selectors/auth';
 import { locationsSelector } from '../../selectors/location';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -304,9 +302,6 @@ export const OfferMenuPage = () => {
   const [showSort, setShowSort] = useState(false);
   const [selectedOption, setSelectedOption] = useState('default');
   const handleOptionChange = event => setSelectedOption(event.target.value);
-  const handleCloseSort = () => {
-    setShowSort(false);
-  };
   // useEffects for add images and schemas to array for request and array for temporary view
   useEffect(() => {
     if (imgUrl) setImgArr([...imgArr, imgUrl]);
@@ -454,73 +449,46 @@ export const OfferMenuPage = () => {
             }}
           />
         </div>
-
-        <RoundedButton
-          bgShadow
-          className="absolute"
-          style={{ top: px(297), left: px(55), zIndex: 6 }}
-        >
-          <Icon
-            onClick={() => {
-              // ssetShowCreateLocation(true);
-              openLocation();
-            }}
-            type={TypesIcon.ADDPLUS}
-            viewBox="0 0 26.95 26.95"
-            width={px(26.95)}
-            height={px(26.95)}
-            fill="#0A84FE"
-          />
-        </RoundedButton>
-
-        <RoundedButton
-          bgShadow
-          disabled={!locations || locations.lenght === 0} // chech condition
-          className="absolute"
-          style={{ top: px(346), left: px(102), zIndex: 6, backgroundColor: '#39CA1C' }}
-        >
-          <Icon
-            onClick={() => {}}
-            type={TypesIcon.PENSIL}
-            viewBox="0 0 18.51 23.873"
-            width={px(18.51)}
-            height={px(23.873)}
-            fill="#FFFFFF"
-          />
-        </RoundedButton>
-        <RoundedButton
-          bgShadow
-          className="absolute"
-          disabled={!locations || locations.lenght === 0} // chech condition
-          style={{ top: px(346), left: px(169), zIndex: 6 }}
-        >
-          <Icon
-            onClick={() => {
-              // временно
-              if (locations && locations?.lenght !== 0) openAccess(); // chech condition
-            }}
-            type={TypesIcon.ACCESS}
-            viewBox="0 0 24.703 26.238"
-            width={px(24.703)}
-            height={px(26.238)}
-            fill="#0A84FE"
-          />
-        </RoundedButton>
-        <RoundedButton
-          bgShadow
-          disabled={!locations || locations.lenght === 0} // chech condition
-          className="absolute"
-          style={{ top: px(297), left: px(216), zIndex: 6 }}
-        >
-          <Icon
-            onClick={() => {}}
-            type={TypesIcon.PRICE}
-            viewBox="0 0 23.355 26.228"
-            width={px(23.355)}
-            height={px(26.228)}
-            fill="#0A84FE"
-          />
-        </RoundedButton>
+        <CircleButton
+          onClick={() => {
+            openLocation();
+          }}
+          icon={{
+            type: TypesIcon.ADDPLUS,
+            viewBox: '0 0 26.95 26.95',
+            width: px(26.95),
+            height: px(26.95),
+          }}
+        />
+        <CircleButton
+          disabled={!locations || locations.length === 0}
+          icon={{
+            type: TypesIcon.PENSIL,
+            viewBox: '0 0 18.51 23.873',
+            width: px(18.51),
+            height: px(23.873),
+          }}
+        />
+        <CircleButton
+          disabled={!locations || locations.length === 0}
+          icon={{
+            type: TypesIcon.PENSIL,
+            viewBox: '0 0 24.703 26.238',
+            width: px(24.703),
+            height: px(26.238),
+            fill: '#0A84FE',
+          }}
+        />
+        <CircleButton
+          disabled={!locations || locations.length === 0}
+          icon={{
+            type: TypesIcon.PRICE,
+            viewBox: '0 0 23.355 26.228',
+            width: px(23.355),
+            height: px(26.228),
+            fill: '#0A84FE',
+          }}
+        />
       </section>
 
       <Modal isOpen={location} onClose={closeLocation}>
@@ -930,62 +898,54 @@ export const OfferMenuPage = () => {
             }}
           />
 
-          <div className="bottom_overlay-buttons">
-            <div
-              style={{
-                gap: px(10),
+          <ScrollButtonsContainer>
+            <CircleButton
+              onClick={handleSelectedAll}
+              icon={{
+                type: TypesIcon.GROUP,
+                viewBox: '0 0 30.783 30.783',
+                width: px(30.783),
+                height: px(30.783),
               }}
-              className="flex"
-            >
-              <RoundedButton bgShadow onClick={handleSelectedAll}>
-                <Icon
-                  type={TypesIcon.GROUP}
-                  viewBox="0 0 30.783 30.783"
-                  width={px(30.783)}
-                  height={px(30.783)}
-                />
-              </RoundedButton>
-              {hideIfInAGroup ? (
-                <RoundedButton bgShadow>
-                  <Icon
-                    onClick={() => {
-                      // setShow(false);
-                      setHideIfInAGroup(false);
-                      setShowSort(true);
-                    }}
-                    type={TypesIcon.REMOVEALPHABET}
-                    viewBox="0 0 26 41"
-                    width={px(26)}
-                    height={px(41)}
-                  />
-                </RoundedButton>
-              ) : (
-                <RoundedButton bgShadow>
-                  <Icon
-                    onClick={() => {
-                      // setShow(false);
-                      setHideIfInAGroup(true);
-                      setShowSort(true);
-                    }}
-                    type={TypesIcon.ALPHABET}
-                    viewBox="0 0 8.939 40.957"
-                    width={px(8.939)}
-                    height={px(40.957)}
-                  />
-                </RoundedButton>
-              )}
-            </div>
-          </div>
+            />
+            {hideIfInAGroup ? (
+              <CircleButton
+                onClick={() => {
+                  setHideIfInAGroup(false);
+                  setShowSort(true);
+                }}
+                icon={{
+                  type: TypesIcon.REMOVEALPHABET,
+                  viewBox: '0 0 26 41',
+                  width: px(26),
+                  height: px(41),
+                }}
+              />
+            ) : (
+              <CircleButton
+                onClick={() => {
+                  setHideIfInAGroup(true);
+                  setShowSort(true);
+                }}
+                icon={{
+                  type: TypesIcon.ALPHABET,
+                  viewBox: '0 0 8.939 40.957',
+                  width: px(8.939),
+                  height: px(40.957),
+                }}
+              />
+            )}
+          </ScrollButtonsContainer>
         </div>
       </Modal>
-      <DraggableModal show={showSort} onClose={handleCloseSort}>
+      <Modal isOpen={showSort} onClose={() => setShowSort(false)}>
         <SortModal
           title="Сортировка"
           data={sortValues}
           selectedOption={selectedOption}
           handleOptionChange={handleOptionChange}
         />
-      </DraggableModal>
+      </Modal>
     </>
   );
 };

@@ -9,8 +9,10 @@ import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
-import { BackButton, CardInformation, CircleButton } from '../../..';
+import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
+import { CardInformation } from '../../../card-information';
+import { CircleButton } from '../../../circle-button';
 
 export const ClubCardViewModal = ({
   data,
@@ -30,7 +32,6 @@ export const ClubCardViewModal = ({
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-  console.log(data);
   const onClickButtonDelete = async cardId => {
     try {
       setDisabledButtonDelete(true);
@@ -89,9 +90,6 @@ export const ClubCardViewModal = ({
     };
     fetchEvent();
   }, [clubCardData?.eventId]);
-  useEffect(() => {
-    console.log('eventeventevent', event);
-  }, [event]);
   return (
     <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">

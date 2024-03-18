@@ -6,7 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
 import { cancelDelete, getEvents } from '../../actions/event';
-import { getProfile } from '../../actions/profile';
+import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
@@ -16,6 +16,7 @@ import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -62,12 +63,27 @@ export const SelectProfile = () => {
         // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
+        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' }
         // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
+        ?.concat(
+          profile?.administered
+            ?.filter(item => item.status === 'ACTIVE')
+            ?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
+        )
+        ?.concat(
+          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === 'ACTIVE')
+            ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
+            ?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
+        )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
+        ?.concat(
+          profile?.competitionAdmim
+            ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
+            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
+        )
     : [];
 
   const onClickButtonSubmit = async () => {
@@ -80,19 +96,23 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
     navigate(
-      active === 100_000_000
+      active === 100_000_000 || cabinetType === 'administeredProfile'
         ? '/profile'
-        : cabinetType === 'object'
+        : cabinetType === 'object' || cabinetType === 'administeredObject'
           ? `/user-object`
           : `/user-competition`,
     );
   };
 
   useEffect(() => {
-    if (!profile?.id) {
+    if (profile?.id) {
+      // TODO
+      dispatch(getProfileById({ id: activeId }));
+    } else {
       dispatch(getProfile());
     }
   }, [profile?.id]);
@@ -103,8 +123,6 @@ export const SelectProfile = () => {
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
-
-  console.log(competitions);
 
   return (
     <div className="global-container ">

@@ -12,6 +12,7 @@ import { StateContext } from '../../components/state-provider';
 import { UserProfilePageMenuOptions, UserProfilePageOptions } from '../../constants/Component';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { Modal } from '../../new-architecture/shared';
 import { profileSelector } from '../../selectors/profile';
 
 export const UserProfile = () => {
@@ -80,11 +81,9 @@ export const UserProfile = () => {
   return (
     <div>
       {!show && <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={0} />
-        </DraggableModal>
-      </div>
+      <Modal isOpen={show} onClose={handleClose}>
+        <StyledAvatar index={0} />
+      </Modal>
       <main>
         <div
           onClick={handleShow}
@@ -230,7 +229,7 @@ export const UserProfile = () => {
 
           <section className="home__ad home__ad--2">
             <div className="container">
-              <Link to="https://https://yudginstudio.by" target="_blank">
+              <Link to="https://booking.fishing" target="_blank">
                 <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
               </Link>
             </div>

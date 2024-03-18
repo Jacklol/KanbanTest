@@ -1,19 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { createCard } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import {
-  Button,
-  HeaderColorBack,
-  ObjectDescriptionTextarea,
-  SelectPhotoForCard,
-} from '../../components';
+import { Button, ObjectDescriptionTextarea, SelectPhotoForCard } from '../../components';
 import { AddLoyalCard } from '../../components/add-loyal-card';
 import { addYearsToDate, createObjectDram, removePercent } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { CardInformation, Picker } from '../../new-architecture/shared';
+import { BackButton, CardInformation, Picker } from '../../new-architecture/shared';
 import { PickerInput } from '../../new-architecture/shared/picker-input/picker-input';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
@@ -22,7 +17,6 @@ import { authActiveIdSelector } from '../../selectors/auth';
 export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { state } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
@@ -54,9 +48,6 @@ export const AddLoyalCardPage = () => {
   const handleOptionChange = event => {
     setSelectedOption(event.target.value);
   };
-  const handleNavigateBack = () => {
-    navigate('/card-types');
-  };
 
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
@@ -73,7 +64,6 @@ export const AddLoyalCardPage = () => {
     });
   };
 
-  console.log(event);
   useEffect(() => {
     const fetchEvent = async () => {
       try {
@@ -81,7 +71,6 @@ export const AddLoyalCardPage = () => {
         if (eventData?.data) {
           setEvent(eventData.data);
         }
-        console.log('eventData', eventData);
       } catch (error) {
         console.error('Error fetching event:', error);
       }
@@ -130,12 +119,10 @@ export const AddLoyalCardPage = () => {
       setDisabledButtonCreate(false);
     }
   };
-  useEffect(() => {
-    console.log('values', values);
-  }, [values]);
+
   return (
     <div className="global-container ">
-      <HeaderColorBack onClick={handleNavigateBack} />
+      <BackButton onClick={() => navigate('/card-types')} />
       <main
         style={{
           paddingBottom: px(80),
@@ -268,6 +255,7 @@ export const AddLoyalCardPage = () => {
             value={values?.kind}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -279,6 +267,7 @@ export const AddLoyalCardPage = () => {
             value={values?.type}
             button
             isLine
+            dontSetDefaultValue
           />
           <PickerInput
             singleItem
@@ -302,6 +291,7 @@ export const AddLoyalCardPage = () => {
             value={values?.cardDiscount}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -316,6 +306,7 @@ export const AddLoyalCardPage = () => {
             value={values?.activeDate}
             button
             isLine
+            dontSetDefaultValue
           />
           <div
             style={{

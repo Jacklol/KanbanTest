@@ -9,11 +9,11 @@ import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../../../../../actions/profile';
 import { Banner } from '../../../../../components/banner';
+import { Icon } from '../../../../../components/Icon';
 import { Slider } from '../../../../../components/slider';
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils/px';
-import { Icon } from '../../../icon';
 import { Modal } from '../../modal';
 import { ClubCardViewModal } from '../club-card-view-modal';
 
@@ -54,7 +54,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     }),
     [registrationCardData],
   );
-  console.log('registrationCardData', registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">

@@ -1,18 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { addLegalInformation } from '../../actions/mail/thunks';
-import { Button, CustomAlert, DatePicker, HeaderColorBack, RoundedButton } from '../../components';
+import { Button, CustomAlert } from '../../components';
 import { FileUpload } from '../../components/file-upload';
-import { Icon } from '../../components/Icon';
 import { SettingProfileInfo } from '../../components/setting-profile-info';
-import {
-  financePlaceholder,
-  financePlaceholderInfo,
-  nalog,
-  organization,
-} from '../../constants/Component';
+import { financePlaceholder, financePlaceholderInfo } from '../../constants/Component';
 import { createObjectDram } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import {
@@ -26,10 +20,9 @@ import { TypesIcon } from '../../types/TypesIcon';
 export const FinanceMainPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname, state } = useLocation();
+  const { pathname } = useLocation();
   const [id, setId] = useState();
   const [selectedFiles, setSelectedFiles] = useState([]);
-  const [showLegalForm, setShowLegalForm] = useState(false);
   const [fileUploadLimit, setFileUploadLimit] = useState(false);
   const [show, setShow] = useState(false);
   const [values, setValues] = useState({
@@ -129,6 +122,7 @@ export const FinanceMainPage = () => {
             value={values?.legalForm}
             button
             isLine
+            dontSetDefaultValue
           />
           <Picker
             singleItem
@@ -140,6 +134,7 @@ export const FinanceMainPage = () => {
             value={values?.tax}
             button
             isLine
+            dontSetDefaultValue
           />
           <form
             style={{
@@ -197,8 +192,9 @@ export const FinanceMainPage = () => {
                     viewBox: '0 0 28.451 26.164',
                     width: px(28.451),
                     height: px(26.164),
+                    className: 'text-[#0a84fe]',
+                    fill: '#0a84fe',
                   }}
-                  className="text-[#0A84FE]"
                 />
               )}
             </ScrollButtonsContainer>

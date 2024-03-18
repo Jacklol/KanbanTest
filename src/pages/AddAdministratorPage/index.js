@@ -7,14 +7,19 @@ import { Button, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
+import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
   const [nameValue, setNameValue] = useState();
   const [roomValue, setRoomValue] = useState();
   const [isValid, setIsValid] = useState(true);
-  const profile = useSelector(profileSelector)
-console.log(profile);
+  const profile = useSelector(profileSelector);
+  const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
+  console.log(activeType);
   const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
@@ -22,11 +27,17 @@ console.log(profile);
   const changeRoomHandler = async e => {
     setRoomValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const addAdministrator = async () => {
-    dispatch(addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }));
+    dispatch(
+      activeType === 'object'
+        ? addEventAdmin({ name: nameValue, adminId: +roomValue, eventId: activeId })
+        : activeType === 'competition'
+          ? addCompetitionAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
+          : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
+    );
     setNameValue('');
     setRoomValue('');
   };

@@ -3,16 +3,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
 
 import { getProfile } from '../../../../api/profile';
-import {
-  CustomAlert,
-  FooterSlider,
-  HeaderColorBack,
-  LoyalCard,
-  TruncatedText,
-} from '../../../../components';
+import { CustomAlert, FooterSlider, LoyalCard, TruncatedText } from '../../../../components';
 import { profileSelector } from '../../../../selectors/profile';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { CardInformation, CircleButton, ScrollButtonsContainer } from '../../../shared';
+import { BackButton, CardInformation, CircleButton, ScrollButtonsContainer } from '../../../shared';
 import { format2DigitDate, px } from '../../../utils';
 import { useObject } from '../../hooks';
 import { RequestClubCardModal } from '../request-club-card-modal/request-club-card-modal';
@@ -75,12 +69,11 @@ export const ClubCardsModal = ({ show, onClose }) => {
       })),
     [clubCards],
   );
-  console.log(clubCards);
   return (
     <>
       <div className="draggable-modal-container z-[101]">
         <div className="global-container">
-          <HeaderColorBack onClick={onClose} />
+          <BackButton onClick={onClose} />
           <main>
             <div style={{ paddingBottom: px(80) }} className="scrollable-container">
               <p

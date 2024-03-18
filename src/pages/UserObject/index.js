@@ -1,30 +1,23 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { addAttachment, updateAttachment } from '../../actions/attachment';
 import { getEvent } from '../../actions/event';
-import { deleteAttachment } from '../../api/attachment';
+import { addAttachment, deleteAttachment } from '../../api/attachment';
 import { getEvent as getEventApi } from '../../api/event';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
-import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { ImageLoaderModal } from '../../new-architecture/shared';
+import { mapObjectToFields } from '../../new-architecture/profile/edit/components/object-form/helpers/object.helpers';
+import { useProfile } from '../../new-architecture/profile/hooks';
+import { ImageLoaderModal, Modal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
-import { eventSelector } from '../../selectors/event';
-import {
-  eventObjectSelector,
-  galleryObjectSelector,
-  logoObjectSelector,
-} from '../../selectors/get-event';
+import { authActiveType } from '../../selectors/auth';
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -40,31 +33,25 @@ const removeAttachments = async (eventId, type) => {
 
 export const UserObjectPage = () => {
   const dispatch = useDispatch();
-  const data = useSelector(eventObjectSelector);
-  const logo = useSelector(logoObjectSelector);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
-  const event = useSelector(eventSelector);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
+  const activeType = useSelector(authActiveType);
 
-  const gallery = useSelector(galleryObjectSelector);
+  const {
+    updateFunction: updateProfileFunction,
+    data: { object },
+  } = useProfile();
 
-  console.log(
-    'gallery',
-    [...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map((image, key) => ({
-      image: { src: image?.src },
-      key,
-      label: 'Галерея',
-      crop: {
-        width: 320,
-        height: 290,
-      },
-    })),
+  const fields = useMemo(() => mapObjectToFields(object), [JSON.stringify(object)]);
+
+  const logo = useMemo(
+    () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+    [JSON.stringify(fields?.attachments)],
   );
 
   // eslint-disable-next-line unicorn/consistent-function-scoping
@@ -80,8 +67,6 @@ export const UserObjectPage = () => {
       state: { prevPath: pathname },
     });
   };
-
-  const zeroId = addLeadingZeros(id);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,18 +85,12 @@ export const UserObjectPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-    dispatch(getEvent({ id }));
-  }, [id]);
-
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
-      <div>
-        <DraggableModal show={show} onClose={handleClose}>
-          <StyledAvatar index={1} data={data} />
-        </DraggableModal>
-      </div>
+      <Modal isOpen={show} onClose={handleClose}>
+        <StyledAvatar index={1} data={object} />
+      </Modal>
       <main>
         <div
           onClick={() => setShowAvatarLoaderModal(true)}
@@ -127,7 +106,7 @@ export const UserObjectPage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
+              src={logo}
             />
           ) : (
             <Icon
@@ -141,41 +120,38 @@ export const UserObjectPage = () => {
 
           <ImageLoaderModal
             show={showAvatarLoaderModal}
+            label="Логотип"
+            crop={{
+              width: 130,
+              height: 130,
+              style: {
+                borderRadius: px(15),
+              },
+            }}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
-              const id = data?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
+              const id = object?.EventAttachment?.filter(item => item.type === 'LOGO')[0]?.id;
 
               if (id) await deleteAttachment({ id });
 
               if (avatar?.src) {
                 const formData = new FormData();
                 formData.append('file', await urlToBlob(avatar?.src));
-                formData.append('eventId', data?.id);
+                formData.append('eventId', object?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(addAttachment(formData));
+                await addAttachment(formData);
               }
 
-              if (id || avatar?.src) {
-                await dispatch(getEvent({ id: data?.id }));
-              }
+              await updateProfileFunction();
+              await dispatch(getEvent({ id: object?.id }));
 
               handleClose();
             }}
             items={[
               {
-                label: 'Логотип',
                 key: 'avatar',
-                image: logo
-                  ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${logo}`,
-                    }
-                  : undefined,
-                crop: {
-                  width: 130,
-                  height: 130,
-                  style: {
-                    borderRadius: px(15),
-                  },
+                image: {
+                  src: logo,
                 },
               },
             ]}
@@ -191,14 +167,14 @@ export const UserObjectPage = () => {
               className="line-clamp-1 overflow-x-hidden"
               style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}
             >
-              {event?.name?.length <= 15
-                ? event?.name || ''
-                : event?.name?.slice(0, 15)?.length === 15
-                  ? `${event?.name?.slice(0, 14)}...`
-                  : event?.name?.slice(0, 15)}
+              {object?.name?.length <= 15
+                ? object?.name || ''
+                : object?.name?.slice(0, 15)?.length === 15
+                  ? `${object?.name?.slice(0, 14)}...`
+                  : object?.name?.slice(0, 15)}
             </h1>
           </div>
-          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${zeroId}`}</h1>
+          <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${object?.id}`}</h1>
         </div>
 
         <div
@@ -209,91 +185,130 @@ export const UserObjectPage = () => {
             paddingBottom: px(10),
           }}
         >
-          {userObjectData?.({ setShowGalleryLoader })?.map(item => (
-            <div
-              className={`flex cursor-pointer flex-row items-center  ${
-                item.id === userObjectData?.().length
-                  ? ''
-                  : 'border-b-solid border-b-[1px] border-b-black'
-              }`}
-              style={{
-                paddingTop: `${px(19)}`,
-                paddingBottom: item.bottom,
-                height: px(70),
-              }}
-              key={item.id}
-              onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-              onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-            >
-              {item?.iconName && (
+          {userObjectData?.({ setShowGalleryLoader })
+            ?.filter(item => (activeType === 'administeredObject' ? !item.personal : item))
+            ?.map(item =>
+              item?.phoneNumber ? (
+                <a className="text-[black]" key={item.id} href={item?.link}>
+                  <div
+                    className={`'border-b-solid border-b-black' flex cursor-pointer  
+                     flex-row items-center border-b-[1px]
+                `}
+                    style={{
+                      paddingTop: `${px(19)}`,
+                      paddingBottom: item.bottom,
+                      height: px(70),
+                    }}
+                  >
+                    {item?.iconName && (
+                      <div
+                        style={{
+                          width: `${px(48)}`,
+                        }}
+                      >
+                        <Icon
+                          width={px(item.width)}
+                          height={px(item.height)}
+                          viewBox={item.viewBox}
+                          type={item.iconName}
+                        />
+                      </div>
+                    )}
+                    <h1
+                      className="font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
+                  </div>
+                </a>
+              ) : (
                 <div
+                  className={`flex cursor-pointer flex-row items-center  ${
+                    item.id === userObjectData?.().length
+                      ? ''
+                      : 'border-b-solid border-b-[1px] border-b-black'
+                  }`}
                   style={{
-                    width: `${px(48)}`,
+                    paddingTop: `${px(19)}`,
+                    paddingBottom: item.bottom,
+                    height: px(70),
                   }}
+                  key={item.id}
+                  onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                  onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
                 >
-                  <Icon
-                    width={px(item.width)}
-                    height={px(item.height)}
-                    viewBox={item.viewBox}
-                    type={item.iconName}
-                  />
+                  {item?.iconName && (
+                    <div
+                      style={{
+                        width: `${px(48)}`,
+                      }}
+                    >
+                      <Icon
+                        width={px(item.width)}
+                        height={px(item.height)}
+                        viewBox={item.viewBox}
+                        type={item.iconName}
+                      />
+                    </div>
+                  )}
+                  <h1
+                    className="font-normal "
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                    }}
+                  >
+                    {item.name}
+                  </h1>
                 </div>
-              )}
-              <h1
-                className="font-normal "
-                style={{
-                  fontSize: `${px(20)}`,
-                  lineHeight: `${px(26)}`,
-                }}
-              >
-                {item.name}
-              </h1>
-            </div>
-          ))}
+              ),
+            )}
         </div>
-
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-            (image, key) => ({
-              image: { src: image?.src },
-              key,
-              label: 'Галерея',
-              crop: {
-                width: 320,
-                height: 290,
+          label="Галерея"
+          crop={{
+            width: 320,
+            height: 290,
+          }}
+          items={[
+            ...fields?.gallery?.map?.(({ src, first }) => ({
+              image: {
+                src,
+                first,
               },
-            }),
-          )}
+            })),
+            undefined,
+          ]}
           onChange={async filesObject => {
-            console.log('filesObject', filesObject);
             const files = Object?.values?.(filesObject)
-              ?.filter(i => i)
-              ?.map((item, key) => ({
-                // ...items?.[key],
+              ?.filter(i => i && i?.src !== undefined)
+              ?.map(item => ({
                 ...item,
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
-            console.log('files', files);
-
-            await removeAttachments(data?.id, 'GALLERY');
+            await removeAttachments(object?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
-                files.map(async image => {
+                files.map(async (image, index) => {
                   const formData = new FormData();
-
-                  formData.append('file', await urlToBlob(image?.src));
-                  formData.append('eventId', data?.id);
+                  formData.append('file', await urlToBlob(image?.src, index));
+                  formData.append('eventId', object?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addAttachment(formData));
+                  await addAttachment(formData);
                 }),
               );
             }
+            await updateProfileFunction();
           }}
+          canBeFirst
         />
 
         <div

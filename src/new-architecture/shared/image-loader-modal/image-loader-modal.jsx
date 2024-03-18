@@ -2,27 +2,18 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable unicorn/no-null */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useLocation, useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../../types/TypesIcon';
+import { Icon } from '../../shared/icon';
 import { numberPx, px } from '../../utils';
 import { CircleButton } from '../circle-button';
-import { Icon } from '../icon';
-import { Modal } from '../modal';
+import { Modal } from '../modal/modal';
 import { ImageLoaderModalHeader } from './components';
 import { getCroppedImg } from './helpers/image-cropper.helper';
 import emptyImage from './images/empty.png';
-
-const defaultItemsMapper = item => ({
-  ...item,
-  cropPos: { x: 0, y: 0 },
-  zoom: 1,
-  croppedAreaPixels: undefined,
-  savedImage: item?.image,
-  image: undefined,
-});
 
 export const ImageLoaderModal = ({
   show,
@@ -32,10 +23,11 @@ export const ImageLoaderModal = ({
   canBeFirst,
   noDelete,
   onController,
+  label,
+  crop,
 }) => {
-  const [items, setItems] = useState(defaultItems?.map?.(defaultItemsMapper));
-  const [currentKey, setCurrentKey] = useState(defaultItems?.[0]?.key);
-  console.log(show);
+  const [items, setItems] = useState();
+  const [currentKey, setCurrentKey] = useState();
   const currentItem = useMemo(
     () => items?.find?.(i => i?.key === currentKey),
     [JSON.stringify(items), currentKey],
@@ -64,17 +56,21 @@ export const ImageLoaderModal = ({
     [JSON.stringify(currentItem)],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => setCurrentKey(defaultItems?.[0]?.key || 0), []);
+
+  useLayoutEffect(() => {
     setItems(
-      defaultItems?.map?.(defaultItemsMapper)?.map(item => ({
-        ...item,
-        savedImage:
-          defaultItems?.find(i => i?.key === item?.key)?.image ||
-          items?.find(i => i?.key === item?.key)?.savedImage,
-        image: items?.find?.(i => i?.key === item?.key)?.image,
+      defaultItems?.map((item, index) => ({
+        crop: item?.crop || crop || { width: 320, height: 290 },
+        label: item?.label || label || 'Фото',
+        cropPos: { x: 0, y: 0 },
+        zoom: 1,
+        croppedAreaPixels: undefined,
+        savedImage: item?.image,
+        image: undefined,
+        key: item?.key || index,
       })),
     );
-    // setCurrentKey(defaultItems?.[0]?.key);
   }, [JSON.stringify(defaultItems)]);
 
   useEffect(() => {
@@ -116,6 +112,7 @@ export const ImageLoaderModal = ({
       onClose={() => {
         if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));
         if (onClose) onClose();
+        setCurrentKey(defaultItems?.[0]?.key || 0);
       }}
       customHeader={ImageLoaderModalHeader}
       customHeaderProps={modalHeaderProps}
@@ -174,7 +171,7 @@ export const ImageLoaderModal = ({
                     }}
                     showGrid={false}
                     minZoom={(currentItem?.crop?.width || 200) / 320}
-                    maxZoom={2}
+                    maxZoom={3}
                   />
                 )}
                 <Icon
@@ -198,7 +195,9 @@ export const ImageLoaderModal = ({
                   className="flex items-center justify-center"
                   aria-hidden
                   onClick={() => {
-                    setCurrentItem({ zoom: 1.2 * currentItem.zoom });
+                    setCurrentItem({
+                      zoom: 1.2 * currentItem.zoom > 3 ? 3 : 1.2 * currentItem.zoom,
+                    });
                   }}
                 >
                   <Icon
@@ -224,7 +223,12 @@ export const ImageLoaderModal = ({
                   className="flex items-center justify-center"
                   aria-hidden
                   onClick={() => {
-                    setCurrentItem({ zoom: currentItem.zoom / 1.2 });
+                    setCurrentItem({
+                      zoom:
+                        currentItem.zoom / 1.2 < (currentItem?.crop?.width || 200) / 320
+                          ? (currentItem?.crop?.width || 200) / 320
+                          : currentItem.zoom / 1.2,
+                    });
                   }}
                 >
                   <Icon

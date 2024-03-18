@@ -1,12 +1,13 @@
+/* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
-import { SectorModal } from '../../../../../../../components';
+import { CustomAlert, SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Icon, Modal, RoundedButton } from '../../../../../../shared';
+import { CircleButton, Modal, ScrollButtonsContainer } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
@@ -20,7 +21,8 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const [selectedItems, setSelectedItems] = useState([]);
   const [selectedAll, setSelectedAll] = useState(false);
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
-
+  const [alert, setAlert] = useState(false);
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const {
     data: { locations, selectedLocationId },
     updateFunction: updateProfile,
@@ -56,6 +58,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
+          disabled={disabledButtonSubmit}
           data={
             price
               ? hideIfInAGroup
@@ -72,65 +75,99 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
-            price
-              ? await dispatch(
-                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+            setDisabledButtonSubmit(true);
+            if (price) {
+              if (
+                selectedItems.length > 1 &&
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
                 )
-              : await dispatch(
+              ) {
+                setAlert(true);
+                setDisabledButtonSubmit(false);
+              } else {
+                await dispatch(
+                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                );
+                await updateProfile();
+                setDisabledButtonSubmit(false);
+                onClose();
+              }
+            } else {
+              if (
+                selectedItems.length > 1 &&
+                (selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
+                ) ||
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'winterFromIce')?.id,
+                ))
+              ) {
+                setAlert(true);
+                setDisabledButtonSubmit(false);
+                /* onClose(); */
+              } else {
+                await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
                 );
-            await updateProfile();
-            onClose();
+                await updateProfile();
+                setDisabledButtonSubmit(false);
+                onClose();
+              }
+            }
           }}
         />
-
-        <div className="bottom_overlay-buttons">
-          <div
-            style={{
-              gap: px(10),
+        <ScrollButtonsContainer>
+          <CircleButton
+            onClick={handleSelectedAll}
+            icon={{
+              type: TypesIcon.GROUP,
+              viewBox: '0 0 30.783 30.783',
+              width: px(30.783),
+              height: px(30.783),
             }}
-            className="flex"
-          >
-            <RoundedButton bgShadow onClick={handleSelectedAll}>
-              <Icon
-                type={TypesIcon.GROUP}
-                viewBox="0 0 30.783 30.783"
-                width={px(30.783)}
-                height={px(30.783)}
-              />
-            </RoundedButton>
-            {hideIfInAGroup ? (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(false);
-                    /* setShowSort(true); */
-                  }}
-                  type={TypesIcon.REMOVEALPHABET}
-                  viewBox="0 0 26 41"
-                  width={px(26)}
-                  height={px(41)}
-                />
-              </RoundedButton>
-            ) : (
-              <RoundedButton bgShadow>
-                <Icon
-                  onClick={() => {
-                    // setShow(false);
-                    setHideIfInAGroup(true);
-                    /* setShowSort(true); */
-                  }}
-                  type={TypesIcon.ALPHABET}
-                  viewBox="0 0 8.939 40.957"
-                  width={px(8.939)}
-                  height={px(40.957)}
-                />
-              </RoundedButton>
-            )}
-          </div>
-        </div>
+          />
+          {hideIfInAGroup ? (
+            <CircleButton
+              onClick={() => {
+                setHideIfInAGroup(false);
+              }}
+              icon={{
+                type: TypesIcon.REMOVEALPHABET,
+                viewBox: '0 0 26 41',
+                width: px(26),
+                height: px(41),
+              }}
+            />
+          ) : (
+            <CircleButton
+              onClick={() => {
+                setHideIfInAGroup(true);
+              }}
+              icon={{
+                type: TypesIcon.ALPHABET,
+                viewBox: '0 0 8.939 40.957',
+                width: px(8.939),
+                height: px(40.957),
+              }}
+            />
+          )}
+        </ScrollButtonsContainer>
       </div>
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </Modal>
   );
 };

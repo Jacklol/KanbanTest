@@ -1,25 +1,18 @@
 import { addLeadingZeros } from '../../../../../../constants/Function';
 import { INITIAL_OBJECT_FIELDS } from '../constants/object.constants';
 
-const attachmentToSrc = (object, type) => {
-  const src = object?.EventAttachment?.find?.(att => att?.type === type)?.imageUrl;
-
-  return src ? `${process.env.REACT_APP_STATIC_URL}${src}` : undefined;
-};
-
 export const mapObjectToFields = object => ({
   name: object?.name ?? INITIAL_OBJECT_FIELDS?.name,
   description: object?.description ?? INITIAL_OBJECT_FIELDS?.description,
   termsAndRules: object?.EventContact?.termsAndRules ?? INITIAL_OBJECT_FIELDS?.termsAndRules,
-  attachments: {
-    logo: attachmentToSrc(object, 'LOGO') ?? INITIAL_OBJECT_FIELDS?.attachments?.logo,
-    banner: attachmentToSrc(object, 'BANNER') ?? INITIAL_OBJECT_FIELDS?.attachments?.banner,
-    game: attachmentToSrc(object, 'GAME') ?? INITIAL_OBJECT_FIELDS?.attachments?.game,
-    service: attachmentToSrc(object, 'SERVICE') ?? INITIAL_OBJECT_FIELDS?.attachments?.service,
-    postcard: attachmentToSrc(object, 'POSTCARD') ?? INITIAL_OBJECT_FIELDS?.attachments?.postcard,
-    recreation:
-      attachmentToSrc(object, 'RECREATION') ?? INITIAL_OBJECT_FIELDS?.attachments?.recreation,
-  },
+  attachments:
+    object?.EventAttachment?.filter?.(
+      att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA',
+    )?.map(({ imageUrl, type: t }, index) => ({
+      src: `${process.env.REACT_APP_STATIC_URL}${imageUrl}`,
+      first: index === 0,
+      key: t?.toLowerCase(),
+    })) ?? INITIAL_OBJECT_FIELDS?.attachments,
   gallery:
     object?.EventAttachment?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)

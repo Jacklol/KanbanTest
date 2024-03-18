@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competition/thunks';
+import { getEvent } from '../actions/event';
+import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
+import { getEventAdmins } from '../actions/event-admin/thunks';
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
 import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
+import { useProfile } from '../new-architecture/profile/hooks';
+import { CircleButton } from '../new-architecture/shared';
+import { authActiveType } from '../selectors/auth';
 import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
-import { RoundedButton } from './rounded-button';
 import { Switch } from './switch';
 
 export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) => {
@@ -18,19 +23,46 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const [control, setControl] = useState(false);
   const profileById = useSelector(profileByIdSelector);
   const [avatar, setAvatar] = useState();
+  const activeType = useSelector(authActiveType);
 
   const handleControl = () => {
-    if (admin.status === 'PENDING') setControl(!control);
+    if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
 
-  const handleLock = () => {
-    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'BLOCKED' }));
+  const handleLock = async () => {
+    await dispatch(
+      activeType === 'object' || activeType === 'administeredObject'
+        ? blockEventAdmin({
+            eventAdminId: admin?.id,
+            data: { status: 'BLOCKED', name: admin?.name },
+          })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'BLOCKED', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
+    );
+
     setControl(false);
     setToggle(false);
+    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
-  const handleUnlock = () => {
-    dispatch(blockAdmin({ profileAdminId: admin.id, status: 'PENDING' }));
+  const handleUnlock = async () => {
+    await dispatch(
+      activeType === 'object' || activeType === 'administeredObject'
+        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
+        : activeType === 'competition'
+          ? blockCompetitionAdmin({
+              eventAdminId: admin?.id,
+              data: { status: 'ACTIVE', name: admin?.name },
+            })
+          : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+    );
+    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
+    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
   };
 
   useEffect(() => {
@@ -48,25 +80,37 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           gap: px(10),
         }}
       >
-        <img
-          className="rounded-[50%]"
-          src={avatar ? `${process.env.REACT_APP_STATIC_URL}${avatar}` : avatarPlaceholder}
-          alt="user"
-          style={{
-            height: px(60),
-            width: px(60),
-          }}
-        />
+        {avatar ? (
+          <img
+            className="rounded-[50%]"
+            src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+            alt="user"
+            style={{
+              height: px(60),
+              width: px(60),
+            }}
+          />
+        ) : (
+          <div
+            style={{ height: px(60), width: px(60) }}
+            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+          >
+            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+              {admin?.admin?.name?.charAt(0)?.toUpperCase() || ''}
+            </p>
+          </div>
+        )}
+
         <div>
           <p
-            className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
+            className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
             style={{
               fontSize: px(20),
               lineHeight: px(26),
               width: px(185),
             }}
           >
-            {admin.name}
+            {admin?.admin?.name}
           </p>
           <p
             className="font-normal"
@@ -75,7 +119,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            ID: {addLeadingZeros(admin.adminId)}
+            ID: {addLeadingZeros(admin?.adminId)}
           </p>
           <p
             className="font-normal"
@@ -84,7 +128,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               lineHeight: px(20),
             }}
           >
-            Управляющий
+            {admin?.name}
           </p>
         </div>
       </div>
@@ -95,62 +139,67 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           marginBottom: px(28),
         }}
       >
-        <RoundedButton
-          bgShadow
+        <CircleButton
+          disabled
           onClick={handleControl}
-          style={{
-            height: px(60),
-            width: px(60),
-            backgroundColor: `${control && admin.status === 'PENDING' ? '#39CA1C' : 'white'}`,
+          icon={{
+            type: TypesIcon.ADMINCONTROL,
+            viewBox: '0 0 28.47 28.47',
+            width: px(28.47),
+            height: px(28.47),
+            fill:
+              control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE')
+                ? 'white'
+                : '#0a84fe',
           }}
-        >
-          <Icon
-            type={TypesIcon.ADMINCONTROL}
-            width={px(28.47)}
-            height={px(28.47)}
-            viewBox="0 0 28.47 28.47"
-            fill={`${control && admin.status === 'PENDING' ? 'white' : '#0a84fe'}`}
-          />
-        </RoundedButton>
-        {admin.status === 'PENDING' ? (
-          <RoundedButton
+          className={`${
+            control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE')
+              ? 'white'
+              : '#0a84fe'
+          }`}
+        />
+        {admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE' ? (
+          <CircleButton
             onClick={handleLock}
-            bgShadow
-            style={{
-              height: px(60),
-              width: px(60),
+            icon={{
+              type: TypesIcon.UNLOCK,
+              viewBox: '0 0 21 28',
+              width: px(21),
+              height: px(28),
             }}
-          >
-            <Icon type={TypesIcon.UNLOCK} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
-          </RoundedButton>
+          />
         ) : (
-          <RoundedButton
+          <CircleButton
             onClick={handleUnlock}
-            bgShadow
-            style={{
-              backgroundColor: '#F81902',
-              height: px(60),
-              width: px(60),
+            icon={{
+              type: TypesIcon.LOCKER,
+              viewBox: '0 0 21 28',
+              width: px(21),
+              height: px(28),
+              fill: `${
+                admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE'
+                  ? '#0a84fe'
+                  : '#ffffff'
+              }`,
             }}
-          >
-            <Icon type={TypesIcon.LOCKER} width={px(21)} height={px(28)} viewBox="0 0 21 28" />
-          </RoundedButton>
+            className="!bg-[#F81902]"
+          />
         )}
-        <RoundedButton
+        <CircleButton
           onClick={() => {
             deleteAdmin(true);
             getId(admin.id);
           }}
-          bgShadow
-          style={{
-            height: px(60),
-            width: px(60),
+          icon={{
+            type: TypesIcon.TRASH,
+            viewBox: '0 0 20.5 25.2',
+            width: px(20.5),
+            height: px(25.2),
           }}
-        >
-          <Icon type={TypesIcon.TRASH} width={px(20.5)} height={px(25.2)} viewBox="0 0 20.5 25.2" />
-        </RoundedButton>
+          className="bg-[#F81902]"
+        />
       </div>
-      {control && admin.status === 'PENDING' && (
+      {control && (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') && (
         <div>
           <p
             style={{

@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { CompetitionStack } from '../new-architecture/competition';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
@@ -20,6 +21,7 @@ import { CardsTypesProfilePage } from './CardsTypesProfilePage';
 import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
+import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
@@ -71,6 +73,7 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
+import { UserCompetitionPage } from './UserCompetition';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
@@ -119,11 +122,19 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.userObject}
         element={
           <RootRouter>
             <UserObjectPage />
+          </RootRouter>
+        }
+      /> */}
+      <Route
+        path={routes.userCompetition}
+        element={
+          <RootRouter>
+            <UserCompetitionPage />
           </RootRouter>
         }
       />
@@ -256,6 +267,14 @@ export const Router = () => (
         }
       />
       <Route
+        path={routes.chatWithSupport}
+        element={
+          <RootRouter>
+            <ChatWithSupport />
+          </RootRouter>
+        }
+      />
+      <Route
         path={routes.addCard}
         element={
           <RootRouter>
@@ -280,14 +299,14 @@ export const Router = () => (
           </RootRouter>
         }
       />
-      <Route
+      {/* <Route
         path={routes.accountControl}
         element={
           <RootRouter>
             <AccountControl />
           </RootRouter>
         }
-      />
+      /> */}
       <Route
         path={routes.blockTheAccount}
         element={
@@ -513,5 +532,6 @@ export const Router = () => (
     </Routes>
     <ProfileStack />
     <ObjectStack />
+    <CompetitionStack />
   </StateProvider>
 );

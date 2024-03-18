@@ -6,7 +6,7 @@ import { getLocations } from '../../../api/location';
 
 export const getProfile = async ({ objectId, activeType }) => {
   try {
-    if (activeType === 'object') {
+    if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
         await Promise.allSettled([getLocations({ id: objectId }), getEvent({ id: objectId })])
       )
@@ -33,7 +33,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       };
     }
 
-    if (activeType === 'competition') {
+    if (activeType === 'competition' || activeType === 'administeredCompetition') {
       const [competition] = (await Promise.allSettled([getCompetitionCabinet({ id: objectId })]))
         // eslint-disable-next-line unicorn/no-await-expression-member
         .map(item => item?.value?.data); // TODO: current object

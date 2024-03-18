@@ -13,7 +13,7 @@ import { px } from '../../constants/Px';
 export const RegistrationPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [phone, setPhone] = useState('');
   const [showAlert, setShowAlert] = useState(false);
   const [name, setName] = useState('');
@@ -116,7 +116,11 @@ export const RegistrationPage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+
+    if (search === '?rulesAndConditionsOpen=true') {
+      setRulesAndConditionsOpen(true);
+    }
+  }, [pathname, search]);
 
   useEffect(() => {
     if (showAlert) {
@@ -157,13 +161,14 @@ export const RegistrationPage = () => {
                   borderRadius: px(0),
                   margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
                 }}
-                type="text"
-                inputmode="numeric"
-                autocomplete="one-time-code"
                 placeholder="Ввести код…"
                 onChange={handleChangeCode}
                 value={code}
+                type="text"
+                name="token"
+                inputmode="numeric"
                 pattern="\d{4}"
+                autocomplete="one-time-code"
                 required
               />
             </div>

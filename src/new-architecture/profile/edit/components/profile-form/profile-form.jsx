@@ -1,45 +1,34 @@
 /* eslint-disable no-shadow */
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { deleteDeparture } from '../../../../../actions/departure';
-import { addDeparture } from '../../../../../actions/departure/thunks/add-departure';
-import { addDocument, deleteDocument } from '../../../../../actions/document';
-import { getEvent } from '../../../../../api/event';
-import { getProfile, getProfileById } from '../../../../../api/profile';
-import ad2Image from '../../../../../assets/images/ad-2.png';
-import {
-  Checkboxes,
-  Footer,
-  HeaderColorBack,
-  SettingProfileTitles,
-} from '../../../../../components';
+import { getProfileById } from '../../../../../actions/profile';
+import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
+import ad7Image from '../../../../../assets/images/ads/7.png';
+import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { DynamicImageSlider, Icon, ImageLoaderModal, InputWithMask } from '../../../../shared';
+import { BackButton, DynamicImageSlider, Icon, InputWithMask } from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { mapProfileToFields } from './helpers/profile.helpers';
 import { updateProfile } from './services/profile.service';
-import { deleteImage } from '../../../../../api/image';
 
 export const ProfileForm = ({ profile }) => {
   const [fields, setFields] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const activeType = useSelector(authActiveType);
 
   const { updateFunction: updateProfileFunction } = useProfile();
 
   const navigate = useNavigate();
 
   useLayoutEffect(() => setFields(mapProfileToFields(profile)), [profile]);
-
-  console.log('profile', profile);
-  console.log('fields', fields);
 
   const [rec1Error, setRec1Error] = useState(false);
   const [rec2Error, setRec2Error] = useState(false);
@@ -53,11 +42,11 @@ export const ProfileForm = ({ profile }) => {
 
     (async () => {
       if (rec1)
-        getProfileById({ id: rec1 })
+        getProfileByIdRequest({ id: rec1 })
           ?.then(({ data }) => setRec1Error(!data))
           ?.catch(() => setRec1Error(true));
       if (rec2)
-        getProfileById({ id: rec2 })
+        getProfileByIdRequest({ id: rec2 })
           ?.then(({ data }) => setRec2Error(!data))
           ?.catch(() => setRec2Error(true));
     })();
@@ -66,22 +55,37 @@ export const ProfileForm = ({ profile }) => {
   return (
     <>
       <div className="fixed top-0 z-10 w-full bg-[white]">
-        <HeaderColorBack
+        <BackButton
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateProfile(dispatch, fields);
+              await updateProfile(dispatch, fields, profile?.id);
               await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
               setIsLoading(false);
               navigate(`/profile`);
             }
           }}
         />
+        {/* <HeaderColorBack
+          onClick={async () => {
+            if (!isLoading) {
+              setIsLoading(true);
+              await updateProfile(dispatch, fields, profile?.id);
+              await updateProfileFunction();
+              if (activeType === 'administeredProfile')
+                await dispatch(getProfileById({ id: profile?.id }));
+              setIsLoading(false);
+              navigate(`/profile`);
+            }
+          }}
+        /> */}
       </div>
       <div
         style={{
           paddingBottom: px(80),
-          paddingTop: px(89),
+          paddingTop: px(79),
         }}
       >
         <div style={{ paddingRight: px(15), paddingLeft: px(15), marginBottom: px(18) }}>
@@ -372,38 +376,7 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               items={fields?.documents?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                // TODO: get rid of this
-                console.log('files', files);
-                setFields({ ...fields, documents: files });
-
-                const { data: profile } = await getProfile();
-
-                if (profile?.documents?.id) {
-                  await dispatch(
-                    deleteDocument({
-                      id: profile?.documents?.id,
-                      body: {
-                        imageIds: profile?.documents?.images?.map?.(i => i.id),
-                      },
-                    }),
-                  );
-                }
-
-                if (files?.length) {
-                  const formData = new FormData();
-
-                  await Promise.all(
-                    files?.map?.(async (file, index) =>
-                      formData.append('files', await urlToBlob(file?.src, index)),
-                    ),
-                  );
-
-                  await dispatch(addDocument(formData));
-                }
-
-                updateProfileFunction();
-              }}
+              onChange={files => setFields({ ...fields, documents: files })}
             />
           </div>
 
@@ -417,7 +390,7 @@ export const ProfileForm = ({ profile }) => {
               Регистрационная карта
             </p>
             <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
-              Гарантия для сложных бронирований
+              Гарантии для сложных бронирований
             </p>
           </div>
 
@@ -465,32 +438,7 @@ export const ProfileForm = ({ profile }) => {
           >
             <DynamicImageSlider
               items={fields?.departures?.map?.(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                setFields({ ...fields, departures: files });
-                const { data: profile } = await getProfile();
-
-                if (profile?.departure?.id) {
-                  if (profile?.departure?.images?.length) {
-                    await Promise.all?.(
-                      profile?.departure?.images?.map(image => deleteImage({ id: image?.id })),
-                    );
-                  }
-                }
-
-                if (files?.length) {
-                  const formData = new FormData();
-
-                  await Promise.all(
-                    files?.map?.(async (file, index) =>
-                      formData.append('files', await urlToBlob(file?.src, index)),
-                    ),
-                  );
-
-                  await dispatch(addDeparture({ data: formData, id: profile?.id }));
-                }
-
-                updateProfileFunction();
-              }}
+              onChange={files => setFields({ ...fields, departures: files })}
             />
           </div>
           <SettingProfileTitles
@@ -551,7 +499,7 @@ export const ProfileForm = ({ profile }) => {
           />
 
           <StyledInput
-            title="Спотивная команда"
+            title="Спортивная команда"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.team}
             onChange={e =>
@@ -565,7 +513,7 @@ export const ProfileForm = ({ profile }) => {
             placeholderOpacity={50}
           />
           <StyledInput
-            title="Спотивный клуб"
+            title="Спортивный клуб"
             placeholder="Название или ссылка"
             value={fields?.sportAchivments?.club}
             onChange={e =>
@@ -728,7 +676,7 @@ export const ProfileForm = ({ profile }) => {
               className="flex-column flex  justify-center "
               style={{
                 gap: px(53),
-                height:px(200)
+                height: px(200),
               }}
             >
               <Checkboxes
@@ -749,8 +697,8 @@ export const ProfileForm = ({ profile }) => {
         </div>
         <section className="home__ad home__ad--2">
           <div className="container">
-            <Link to="https://yudginstudio.by" target="_blank">
-              <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
+            <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
+              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>

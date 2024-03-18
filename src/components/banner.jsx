@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import ad1Image from '../assets/images/ad-1.png';
+import ad1Image from '../assets/images/ads/0.png';
 import { px } from '../constants/Px';
 
 export const Banner = () => (
@@ -11,7 +11,7 @@ export const Banner = () => (
       padding: `${px(10)} ${px(15)}`,
     }}
   >
-    <Link to="https://yudginstudio.by" target="_blank">
+    <Link to="https://booking.fishing" className="pointer-events-none" target="_blank">
       <img src={ad1Image} alt="home-ad-1" />
     </Link>
   </div>

@@ -2,9 +2,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { getProfileEvent } from '../../actions/event';
+import { getCompetitions, transferCompetition } from '../../actions/competition/thunks';
+import { getProfileEvent, transferEvent } from '../../actions/event';
 import { getProfile, getProfileById } from '../../actions/profile';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { Icon } from '../../components/Icon';
@@ -16,9 +16,11 @@ import {
   timeDate,
   transferTheAccountPageTimeData,
 } from '../../constants/Component';
-import { addLeadingZeros } from '../../constants/Function';
+import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { profileEventSelector } from '../../selectors/event';
+import { authActiveIdSelector } from '../../selectors/auth';
+import { competitionsSelector } from '../../selectors/competition';
+import { eventsSelector } from '../../selectors/event';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 
@@ -35,8 +37,10 @@ export const TransferPage = () => {
   const [submit, setSubmit] = useState(false);
   const profile = useSelector(profileSelector);
   const profileById = useSelector(profileByIdSelector);
-  const profileEvent = useSelector(profileEventSelector);
+  const profileEvent = useSelector(eventsSelector);
+  const competitions = useSelector(competitionsSelector);
   const [isValid, setIsValid] = useState(true);
+  const [eventId, setEventId] = useState();
 
   const date = new Date();
   const hour = date?.getHours();
@@ -53,16 +57,16 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    profileEvent?.map(elem => {
+    [...profileEvent, ...competitions]?.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
-    if (!profileEvent || !profileEvent[0]) return;
+    if ((!profileEvent || !profileEvent[0]) && (!competitions || !competitions[0])) return;
     if (isOpen) {
-      setSelectedOption(profileEvent[0]?.name);
+      setSelectedOption([...profileEvent, ...competitions][0]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -75,11 +79,22 @@ export const TransferPage = () => {
   const changeHandler = async e => {
     setValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const handleSubmit = () => {
-    /* dispatch(addAdmin({adminID: value})); */
+    if (profileEvent.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferEvent({ toId: +value, eventId, transferStartsAt: toISO8601(startDate, time) }),
+      );
+    if (competitions.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferCompetition({
+          toId: +value,
+          competitionCabinetId: eventId,
+          transferStartsAt: toISO8601(startDate, time),
+        }),
+      );
     setConfirm(false);
     setSubmit(true);
   };
@@ -98,6 +113,7 @@ export const TransferPage = () => {
   useEffect(() => {
     if (profile?.id) {
       dispatch(getProfileEvent({ id: profile?.id }));
+      // dispatch(getCompetitions());
     }
   }, [profile?.id]);
 
@@ -153,6 +169,7 @@ export const TransferPage = () => {
         }}
       >
         <div
+          aria-hidden
           className="flex flex-row items-center justify-between border-[1px] border-solid border-black border-opacity-30"
           onClick={mainSelect}
           style={{
@@ -170,7 +187,9 @@ export const TransferPage = () => {
               paddingRight: px(4),
             }}
           >
-            {isOpen && profileEvent ? profileEvent[0]?.name : selectedOption || 'Выбрать кабинет'}
+            {isOpen && (profileEvent || competitions)
+              ? [...profileEvent, ...competitions][0]?.name
+              : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
             <Icon width={px(8)} height={px(6)} viewBox="0 0 8 6" type={TypesIcon.ARROWDOWN} />
@@ -178,13 +197,17 @@ export const TransferPage = () => {
         </div>
       </div>
       {isOpen &&
-        profileEvent?.map(
+        [...profileEvent, ...competitions]?.map(
           item =>
             item?.id !== 1 && (
-              <div>
+              <div key={item?.name}>
                 <div
+                  aria-hidden
                   className=" flex flex-row items-center justify-start border-[1px] border-t-[0px] border-solid border-black border-opacity-30"
-                  onClick={() => select(item?.id)}
+                  onClick={() => {
+                    select(item?.id);
+                    setEventId(item?.id);
+                  }}
                   style={{
                     height: px(70),
                     paddingLeft: px(18),
@@ -286,6 +309,7 @@ export const TransferPage = () => {
                           {el?.subTitle}
                         </p>
                         <p
+                          aria-hidden
                           style={{
                             fontSize: px(20),
                             lineHeight: px(26),
@@ -345,19 +369,29 @@ export const TransferPage = () => {
                       gap: px(10),
                     }}
                   >
-                    <img
-                      className="rounded-[50%]"
-                      src={
-                        profile?.avatar?.url
-                          ? `${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`
-                          : avatarPlaceholder
-                      }
-                      alt="user"
-                      style={{
-                        height: px(60),
-                        width: px(60),
-                      }}
-                    />
+                    {profile?.avatar?.url ? (
+                      <img
+                        className="rounded-[50%]"
+                        src={`${process.env.REACT_APP_STATIC_URL}${profile?.avatar?.url}`}
+                        alt="user"
+                        style={{
+                          height: px(60),
+                          width: px(60),
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{ height: px(60), width: px(60) }}
+                        className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                      >
+                        <p
+                          className="font-light text-black"
+                          style={{ fontSize: px(40), lineHeight: px(43) }}
+                        >
+                          {profile?.name?.charAt(0)?.toUpperCase() || ''}
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <p
                         className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -470,22 +504,33 @@ export const TransferPage = () => {
                 gap: px(10),
               }}
             >
-              <img
-                className="rounded-[50%]"
-                src={
-                  profileById?.avatar?.url
-                    ? `${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`
-                    : avatarPlaceholder
-                }
-                alt="user"
-                style={{
-                  height: px(60),
-                  width: px(60),
-                }}
-              />
+              {profileById?.avatar?.url ? (
+                <img
+                  className="rounded-[50%]"
+                  src={`${process.env.REACT_APP_STATIC_URL}${profileById?.avatar?.url}`}
+                  alt="user"
+                  style={{
+                    height: px(60),
+                    width: px(60),
+                  }}
+                />
+              ) : (
+                <div
+                  style={{ height: px(60), width: px(60) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                >
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(40), lineHeight: px(43) }}
+                  >
+                    {profileById?.name?.charAt(0)?.toUpperCase() || ''}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <p
-                  className="... overflow-hidden text-ellipsis font-normal whitespace-nowrap"
+                  className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
                   style={{
                     fontSize: px(20),
                     lineHeight: px(26),

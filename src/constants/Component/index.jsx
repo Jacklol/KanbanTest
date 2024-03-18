@@ -39,30 +39,30 @@ export const appealsPage = [
   {
     id: 1,
     title: 'Финансовый отдел',
-    telegram: 'https://t.me/shama',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 2,
     title: 'Отдел бронирования',
-    telegram: 'https://t.me/shama_nchez',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 3,
     title: 'Отдел претензий',
-    telegram: 'https://t.me/shama_n',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
   {
     id: 4,
     title: 'Как улучшить',
-    telegram: 'https://t.me/shama_nche',
+    telegram: 'https://t.me/BookingFishing',
     viber: 'viber://chat?number=+375297347320',
-    whatsapp: 'https://wa.me/+79235678910',
+    whatsapp: 'https://wa.me/message/CTQ7CHGNK4PFJ1',
   },
 ];
 
@@ -232,6 +232,21 @@ export const blockTheAccountPageTimeData = [
     ],
   },
 ];
+
+export const monthObject = {
+  Январь: '01',
+  Февраль: '02',
+  Март: '03',
+  Апрель: '04',
+  Май: '05',
+  Июнь: '06',
+  Июль: '07',
+  Август: '08',
+  Сентябрь: '09',
+  Октябрь: '10',
+  Ноябрь: '11',
+  Декабрь: '12',
+};
 
 export const selectionsDate = {
   month: [
@@ -640,9 +655,15 @@ export const footerNetworkIcons = [
   },
 ];
 export const footerProjectXOptions = [
-  { id: 1, value: 'option1', label: 'Option 1', link: '#' },
-  { id: 2, value: 'option2', label: 'Option 2', link: '#' },
-  { id: 3, value: 'option3', label: 'Option 3', link: '#' },
+  { id: 1, value: 'option1', label: 'О Бронируйрыбалку.рф', link: '#', disabledLinks: true },
+  { id: 2, value: 'option2', label: 'Добавить Объект или Услугу', link: '/profile#registration' },
+  { id: 3, value: 'option3', label: 'Стать акционером', link: '#', disabledLinks: true },
+];
+
+export const footerChatOptions = [
+  { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
+  { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
+  { id: 3, value: 'option3', label: '8 800 505-95-42', link: 'tel:88005059542' },
 ];
 
 export const footerAdvertOptions = [
@@ -650,11 +671,13 @@ export const footerAdvertOptions = [
     value: 'Скачать MEDIA KIT',
     label: 'Скачать MEDIA KIT',
     link: '#',
+    disabledLinks: true,
   },
   {
     value: 'Разместить рекламу',
     label: 'Разместить рекламу',
     link: '#',
+    disabledLinks: true,
   },
 ];
 
@@ -739,7 +762,7 @@ export const getData = data => {
   const currentMonth = date.getMonth();
   const currentDay = date.getDate();
   const days = getDaysInMonth(data?.year, selectionsDate?.month?.indexOf(data?.month) + 1);
- 
+
   if (data?.year === `${currentYear}` && data?.month === selectionsDate?.month?.[currentMonth]) {
     return {
       month: selectionsDate?.month?.filter((item, index) => index >= currentMonth),
