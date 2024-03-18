@@ -9,10 +9,10 @@ import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Map, YMaps } from 'react-yandex-maps';
 
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
