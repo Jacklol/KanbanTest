@@ -64,9 +64,9 @@ export const HomePage = () => {
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const [isVideoHidden, setIsVideoHidden] = useState(true);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
+  const [showVideo, setShowVideo] = useState(false);
 
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
@@ -126,26 +126,6 @@ export const HomePage = () => {
     if (window.location.hash === '#video-modal') {
       setIsVideoModalOpen(true);
     }
-
-    const handleFullscreen = () => {
-      if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
-        setIsVideoHidden(true);
-      }
-    };
-
-    videoRef?.current?.addEventListener?.('fullscreenchange', handleFullscreen);
-    videoRef?.current?.addEventListener?.('mozfullscreenchange', handleFullscreen);
-    videoRef?.current?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
-    videoRef?.current?.addEventListener?.('webkitendfullscreen', handleFullscreen);
-
-    return () => {
-      videoRef?.current?.removeEventListener?.('fullscreenchange', handleFullscreen);
-      videoRef?.current?.removeEventListener?.('mozfullscreenchange', handleFullscreen);
-      videoRef?.current?.removeEventListener?.('webkitfullscreenchange', handleFullscreen);
-      videoRef?.current?.removeEventListener?.('webkitendfullscreen', handleFullscreen);
-    };
   }, []);
 
   useEffect(() => {
@@ -182,13 +162,6 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
-
-  const playVideo = () => {
-    setIsVideoHidden(false);
-    videoRef.current.webkitEnterFullscreen();
-    if (!videoRef.current.playing) videoRef.current.play();
-    setIsVideoModalOpen(false);
-  };
 
   return (
     <div className="global-container">
@@ -273,7 +246,7 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div aria-hidden onClick={() => playVideo()} className="col cursor-pointer  ">
+              <div aria-hidden onClick={() => setShowVideo(true)} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
@@ -346,11 +319,7 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link
-              to="https://booking.fishing"
-              target="_blank"
-              className="pointer-events-none"
-            >
+            <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
@@ -539,7 +508,7 @@ export const HomePage = () => {
           <button
             type="button"
             className="play-button flex items-center justify-center"
-            onClick={playVideo}
+            onClick={() => setShowVideo(true)}
             style={{
               fontSize: '4rem',
               width: px(50),
@@ -575,17 +544,38 @@ export const HomePage = () => {
           </div>
         </DraggableModal>
       )}
-      <video
-        ref={videoRef}
-        onEnded={() => videoRef?.current?.webkitExitFullScreen()}
-        id="my-video"
-        preload="auto"
-        playsinline
-        controls
-        className={`absolute ${isVideoHidden ? 'hidden' : ''}`}
-      >
-        <source src="/home-video.mp4" type="video/mp4" />
-      </video>
+      {showVideo && (
+        <video
+          ref={videoRef}
+          onEnded={() => {
+            videoRef?.current?.webkitExitFullScreen();
+            setShowVideo(false);
+          }}
+          autoPlay
+          playsInline
+          onLoadedData={e => {
+            e.target.webkitEnterFullscreen();
+            if (!e.target.playing) e.target.play();
+            setIsVideoModalOpen(false);
+
+            const handleFullscreen = () => {
+              if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
+                e.target.pause();
+                e.target.currentTime = 0;
+                setShowVideo(false);
+              }
+            };
+
+            e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+          }}
+          controls
+        >
+          <source src="/home-video.mp4" type="video/mp4" />
+        </video>
+      )}
       {openCookies && (
         <CookiesModal
           isOpen={openCookies}
