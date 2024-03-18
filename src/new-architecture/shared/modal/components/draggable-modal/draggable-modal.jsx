@@ -73,7 +73,6 @@ export const DraggableModal = ({
       }}
       transition={{ ease: 'easeInOut' }}
       className={`draggable-modal-container `}
-      style={{ zIndex: '100' }}
     >
       <div
         className="clickable absolute z-50 w-full"
