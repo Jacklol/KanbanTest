@@ -74,8 +74,7 @@ export const FishingMenu = () => {
                 setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
               }
               style={{
-                paddingTop:
-                  (locationCategory === 'SERVICE' || locationCategory === 'FISHING') && px(12),
+                paddingTop: px(12),
               }}
             />
           </div>

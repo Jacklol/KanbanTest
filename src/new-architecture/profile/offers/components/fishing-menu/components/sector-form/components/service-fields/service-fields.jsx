@@ -78,7 +78,7 @@ export const ServiceFields = ({ error }) => {
         value={services?.[0]}
         onChange={services => changeHandler(services)}
       />
-      <div className="w-full" style={{ paddingTop: px(4) }}>
+      <div className="w-full">
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
