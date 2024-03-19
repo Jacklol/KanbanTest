@@ -83,24 +83,31 @@ export const AccountControl = () => {
             : '/profile'
       }
       fixed
-      paddingTop={60}
+      paddingTop={85}
     >
-      <TruncatedText
-        data={{
-          textBefore:
-            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
-          textAfter:
-            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
-          lines: 3,
+      <div
+        style={{
+          paddingTop: px(5),
         }}
-      />
+      >
+        <TruncatedText
+          data={{
+            textBefore:
+              'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
+            textAfter:
+              'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
+            lines: 3,
+          }}
+        />
+      </div>
+
       <p
         className="font-normal text-[#0a84fe]"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
           paddingTop: px(13),
-          paddingBottom: px(33),
+          paddingBottom: px(27),
         }}
       >
         Пригласить для общего управления
@@ -108,31 +115,36 @@ export const AccountControl = () => {
       <div
         className="flex flex-row"
         style={{
-          paddingBottom: px(10),
+          paddingBottom: px(15),
           gap: px(10),
         }}
       >
-        {getImageUrl(activeType, event, competition, profile) ? (
-          <img
-            className="rounded-[50%]"
-            src={getImageUrl(activeType, event, competition, profile)}
-            alt="user"
-            style={{
-              height: px(60),
-              width: px(60),
-            }}
-          />
-        ) : (
-          <div
-            style={{ height: px(60), width: px(60) }}
-            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-          >
-            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-              {getPlasholderName(activeType, event, competition, profile)}
-            </p>
-          </div>
-        )}
-
+        <div
+          style={{
+            paddingTop: px(5),
+          }}
+        >
+          {getImageUrl(activeType, event, competition, profile) ? (
+            <img
+              className="rounded-[50%]"
+              src={getImageUrl(activeType, event, competition, profile)}
+              alt="user"
+              style={{
+                height: px(60),
+                width: px(60),
+              }}
+            />
+          ) : (
+            <div
+              style={{ height: px(60), width: px(60) }}
+              className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+            >
+              <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+                {getPlasholderName(activeType, event, competition, profile)}
+              </p>
+            </div>
+          )}
+        </div>
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -203,7 +215,13 @@ export const AccountControl = () => {
       </div>
       {showAdmins && (
         <>
-          <div className="mb-[21px] flex items-center gap-[22px]">
+          <div
+            className="flex items-center"
+            style={{
+              marginBottom: px(18),
+              gap: px(22),
+            }}
+          >
             <div>
               <Icon
                 type={TypesIcon.ADMINLIST}
@@ -225,10 +243,11 @@ export const AccountControl = () => {
                 getId={setAdminId}
                 admin={item}
                 key={item.name}
-                className={index === array.length - 1 ? 'mb-[22px]' : 'mb-[33.5px] pb-[45.5px]'}
                 style={{
                   borderBottom:
                     index === array.length - 1 ? 'none' : '1px solid rgba(0, 0, 0, 0.3)',
+                  marginBottom: index === array.length - 1 ? px(22) : px(35),
+                  paddingBottom: !(index === array.length - 1) && px(18),
                 }}
               />
             ))}
