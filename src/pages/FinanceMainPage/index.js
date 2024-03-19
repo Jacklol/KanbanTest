@@ -87,7 +87,7 @@ export const FinanceMainPage = () => {
       <div id="scroll" className="search-menu-item-filter-overflow ">
         <div
           style={{
-            padding: `${px(0)} ${px(12)} ${px(18)} ${px(15)}`,
+            padding: `${px(20)} ${px(12)} ${px(18)} ${px(15)}`,
           }}
           className="flex flex-col"
         >
@@ -158,6 +158,7 @@ export const FinanceMainPage = () => {
               bordered
               selectedFiles={selectedFiles}
               setSelectedFiles={setSelectedFiles}
+              styles={{ gap: px(29), marginTop: px(18) }}
             />
             <Button
               onClick={onClickButtonSubmit}
