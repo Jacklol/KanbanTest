@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -15,13 +16,16 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
+import { logoObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
+import { ImgLogoHeader } from './header-component/img-logo-header';
 import { Icon } from './Icon';
 import { Search } from './search';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
@@ -32,18 +36,23 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(logoObjectSelector);
-  const name = useSelector(nameObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
+  const id = useSelector(authActiveIdSelector);
+  const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+  const competition = useSelector(competitionSelector);
+
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
       ? '/'
-      : `/object/${activeId}`;
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? `/object/${activeId}`
+        : `/competition/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -86,6 +95,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [activeId]);
 
+  useEffect(() => {
+    if (activeType === 'competition') {
+      dispatch(getCompetitionCabinet({ id }));
+    }
+  }, [id, activeType]);
+
   // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (auth) {
@@ -104,8 +119,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [profile, onMessage, onError]);
 
+  useEffect(() => {
+    dispatch(getEvent({ id }));
+  }, [id]);
+
   return (
-    <header className="header">
+    <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
       <nav className="header__navbar navbar">
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           <li
@@ -204,7 +223,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+              activeType !== 'competition' &&
+              (activeId &&
+              activeId !== 100_000_000 &&
+              activeType !== 'administeredProfile' &&
+              activeType !== 'competition'
                 ? logo
                 : profile?.id) ? (
                 <div
@@ -234,19 +257,23 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
               ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
-                />
+                <>
+                  {auth ? (
+                    <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
+                  ) : (
+                    <Icon
+                      type={TypesIcon.HEADERPROFILE}
+                      width={px(40)}
+                      height={px(40)}
+                      viewBox="0 0 40 40"
+                    />
+                  )}
+                </>
               )}
             </Link>
           </li>

@@ -6,16 +6,20 @@ import { HomeAddPopup } from '../../components/home-add-popup';
 import { Icon } from '../../components/Icon';
 import { formatDate } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const HolidayPage = () => {
   const { pathname, state } = useLocation();
 
   const activeId = useSelector(authActiveIdSelector);
-
+  const activeType = useSelector(authActiveType);
   const linkToMenu =
-    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
+    activeId === 100_000_000 || activeId === undefined
+      ? '/profile'
+      : activeType === 'object'
+        ? '/user-object'
+        : '/user-competition';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -53,8 +57,7 @@ export const HolidayPage = () => {
       <div className="card__popup">
         <Icon viewBox="0 0 21 28" width={px(21)} height={px(28)} type={TypesIcon.OPENLOCK} />
         <p style={{ fontSize: px(20), lineHeight: px(26) }} className="font-normal opacity-50">
-          {`${formattedTime} ${state?.endDate?.slice(8, 10)}.${state?.endDate?.slice(5, 7)}.
-          ${state?.endDate?.slice(0, 4)}`}
+          {`${formattedTime} ${state?.endDate?.slice(8, 10)}.${state?.endDate?.slice(5, 7)}.${state?.endDate?.slice(0, 4)}`}
         </p>
       </div>
     );

@@ -51,33 +51,15 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const { type: locationCategory } = selectedLocation;
 
   useEffect(() => {
-    console.log('settingdefault sector', defaultSector, mapSectorToFields(defaultSector));
     setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
 
-  // useEffect(() => {
-  //   if (defaultSector?.locationId !== selectedLocationId) {
-  //     console.log('changed location', defaultSector?.locationId, selectedLocationId);
-  //     setCreation(true);
-  //     console.log('setting default sector fields');
-  //     setSectorFields(INITIAL_STATE?.sectorFields);
-  //     console.log('sector fields', sectorFields);
-  //   }
-  // }, [defaultSector?.locationId, selectedLocationId]);
-
   useDidMountEffect(() => {
-    console.log('changed location', defaultSector?.locationId, selectedLocationId);
     setCreation(true);
-    console.log('setting default sector fields');
     setSectorFields(INITIAL_STATE?.sectorFields);
-    console.log('sector fields', sectorFields);
   }, [selectedLocationId]);
 
   const numberArray = useMemo(() => numberStringToArray(number), [number]);
-
-  console.log('SECTOR FIELDS', sectorFields);
-
-  console.log('DEFAULT SECTOR', defaultSector);
 
   const validate = () => {
     if (!number || number === '0') {
@@ -126,8 +108,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       <div
         className="flex justify-center"
         style={{
-          marginTop: px(20),
-          marginBottom: px(20),
+          marginTop: locationCategory === 'FISHING'?px(11): px(20),
+          marginBottom: locationCategory === 'FISHING'?px(20): px(20),
         }}
       >
         <Sector sector={sectorFields} />
@@ -141,7 +123,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       {locationCategory === 'FISHING' && (
         <div
           className="flex-column flex"
-          style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
+          style={{ marginTop: px(25), gap: px(15), marginBottom: px(20) }}
         >
           <div className="flex flex-row items-center justify-between">
             <p
@@ -170,7 +152,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
           <div className="flex flex-row items-center">
             <p
               className="font-normal"
-              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(34) }}
+              style={{ fontSize: px(20), lineHeight: px(26), marginRight: px(64) }}
             >
               Номер
             </p>
@@ -181,8 +163,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
                 // setShow(true);
                 setShowNumberPicker(true);
               }}
-              className="cursor-pointer font-normal text-[#0A84FE]"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              className="cursor-pointer font-light text-[#0A84FE]"
+              style={{ fontSize: px(20), lineHeight: px(26) }}
             >
               {number || 0}
             </p>
@@ -215,11 +197,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
         </div>
       )}
       <div style={{ paddingBottom: locationCategory !== 'SERVICE' && px(20) }}>
-        {locationCategory === 'FISHING' && <FishingFields error={error} />}
-        {locationCategory === 'REST' && <RestFields error={error} />}
-        {locationCategory === 'SERVICE' && <ServiceFields error={error} />}
+        {locationCategory === 'FISHING' && <FishingFields type={locationCategory} error={error} />}
+        {locationCategory === 'REST' && <RestFields type={locationCategory} error={error} />}
+        {locationCategory === 'SERVICE' && <ServiceFields type={locationCategory} error={error} />}
       </div>
-
       {locationCategory === 'FISHING' && (
         <>
           <CreateSimilar onSubmit={similar => setSectorFields(mapSectorToFields(similar))} />

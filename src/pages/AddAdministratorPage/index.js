@@ -9,6 +9,7 @@ import { px } from '../../constants/Px';
 import { profileSelector } from '../../selectors/profile';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
+import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
@@ -26,14 +27,16 @@ export const AddAdministratorPage = () => {
   const changeRoomHandler = async e => {
     setRoomValue(e.target.value);
     const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
+    setIsValid(rezult?.payload?.status === 200);
   };
 
   const addAdministrator = async () => {
     dispatch(
       activeType === 'object'
         ? addEventAdmin({ name: nameValue, adminId: +roomValue, eventId: activeId })
-        : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
+        : activeType === 'competition'
+          ? addCompetitionAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
+          : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
     );
     setNameValue('');
     setRoomValue('');

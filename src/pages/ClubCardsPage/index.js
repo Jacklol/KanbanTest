@@ -99,9 +99,8 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId, cardHolderId]);
-  console.log('sortedCardssortedCardssortedCardssortedCardssortedCards', sortedCards);
-  console.log('sortedClubCardHolders', sortedClubCardHolders);
-  console.log('slider--------', slider);
+  }, [activeId]);
+
   return (
     <>
       <div className="global-container">

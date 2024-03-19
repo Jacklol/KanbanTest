@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
+import { CompetitionStack } from '../new-architecture/competition';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
@@ -72,6 +73,7 @@ import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
+import { UserCompetitionPage } from './UserCompetition';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
@@ -128,6 +130,14 @@ export const Router = () => (
           </RootRouter>
         }
       /> */}
+      <Route
+        path={routes.userCompetition}
+        element={
+          <RootRouter>
+            <UserCompetitionPage />
+          </RootRouter>
+        }
+      />
       <Route
         path={routes.userAccount}
         element={
@@ -522,5 +532,6 @@ export const Router = () => (
     </Routes>
     <ProfileStack />
     <ObjectStack />
+    <CompetitionStack />
   </StateProvider>
 );

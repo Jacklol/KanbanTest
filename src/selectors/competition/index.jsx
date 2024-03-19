@@ -23,3 +23,12 @@ export const competitionEventsSelector = createSelector(
   selectRoot,
   competition => competition?.competitionEvents,
 );
+export const competitionSchemasSelector = createSelector(
+  selectRoot,
+  competition => competition?.schema,
+);
+export const competitionProtocolsSelector = createSelector(
+  selectRoot,
+  competition => competition?.protocol,
+);
+export const competitionNewsSelector = createSelector(selectRoot, competition => competition?.news);

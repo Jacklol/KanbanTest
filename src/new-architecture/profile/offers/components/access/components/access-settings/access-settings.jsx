@@ -50,8 +50,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
   const [showZeroPicker, setShowZeroPicker] = useState(false);
   const [placeNum, setPlaceNum] = useState(chosenNumber || +number);
 
-  console.log(placeNum);
-
   const {
     data: { allowanceGroup },
     setData: setProfile,

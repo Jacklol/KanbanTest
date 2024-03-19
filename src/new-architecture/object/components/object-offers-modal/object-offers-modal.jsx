@@ -29,7 +29,7 @@ import {
   SpinningIcon,
 } from '../../../profile/offers/components/fishing-menu/components/sector/icons';
 import { BoatIcon } from '../../../profile/offers/components/fishing-menu/components/sector/icons/boat';
-import { Dropdown, Modal } from '../../../shared';
+import { CircleButton, Dropdown, Modal, ScrollButtonsContainer } from '../../../shared';
 import { px } from '../../../utils';
 import { useObject } from '../../hooks';
 import {
@@ -54,19 +54,18 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   const [showSortModal, setShowSortModal] = useState(false);
   const [currentSector, setCurrentSector] = useState();
   const [promotion, setPromotion] = useState(1);
-  console.log('CURRENT SECTOR', currentSector);
   const {
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-  useEffect(() => {
-    setObject({ selectedLocation: undefined });
-  }, [show]);
+
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-
+  useEffect(() => {
+    setObject({ selectedLocation: locationsSelector[0] });
+  }, [show]);
   const { sections: sectors } = selectedLocation || [];
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
@@ -74,8 +73,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
 
   useEffect(() => {
-    const promotionArr = locations?.find(item => item.id === selectedLocation?.id)?.sections?.[0]
-      ?.priceGroup?.promotions;
+    const promotionArr = locationsSelector?.find(item => item.id === selectedLocation?.id)
+      ?.sections?.[0]?.priceGroup?.promotions;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
@@ -108,7 +107,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
 
     setPromotion(promo);
-  }, [locations, selectedLocation, promotion]);
+  }, [locationsSelector, selectedLocation, promotion]);
 
   const icons = useMemo(
     () => [
@@ -590,19 +589,33 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
   const tariffCards = useMemo(
     () =>
-      (currentSector?.priceGroup?.prices || [])
-        .filter(price => price?.type !== 'HOUR')
-        .map(price => ({
+      (currentSector?.priceGroup?.prices || []).map(price => {
+        const priceArray = [];
+        if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
+        if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+        if (price.withNormValue !== '0' && price.withNormValue)
+          priceArray.push(+price.withNormValue);
+        if (price.withoutNormValue !== '0' && price.withoutNormValue)
+          priceArray.push(+price.withoutNormValue);
+        return {
           id: price?.id,
-          priceType: price?.type === 'TWHOUR' ? 'СУТКИ' : price?.type === 'DAY' ? 'ДЕНЬ' : 'НОЧЬ',
+          priceType:
+            price?.type === 'TWHOUR'
+              ? 'СУТКИ'
+              : price?.type === 'DAY'
+                ? 'ДЕНЬ'
+                : price?.type === 'NIGHT'
+                  ? 'НОЧЬ'
+                  : 'ЧАС',
           periodStart: price?.periodStart,
           periodEnd: price?.periodEnd,
-          cost: price?.cost,
+          cost: eventType === 'FISHING' ? Math.min(...priceArray) : price?.cost,
           disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
-        })),
-    [currentSector?.priceGroup?.prices],
+        };
+      }),
+    [currentSector?.priceGroup?.prices, eventType],
   );
-
+  console.log(currentSector);
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -703,9 +716,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       label,
                       value,
                     }))}
-                    value={selectedLocation?.id}
+                    value={selectedLocation?.id || locationsSelector[0]}
                     onChange={id =>
-                      setObject({ selectedLocation: locations?.find(i => i?.id === id) })
+                      setObject({
+                        selectedLocation:
+                          locationsSelector?.find(i => i?.id === id) || locationsSelector[0],
+                      })
                     }
                     light
                   />
@@ -893,7 +909,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               >
                 Фото. Видео
               </p>
-              <div style={{ height: px(290), width: '100%' }}>
+              <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                 {currentSector?.images?.length > 0 ? (
                   <Slider
                     images={currentSector?.images?.map(image => ({
@@ -904,11 +920,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     sliderInRegistrationCard
                   />
                 ) : (
-                  <img
-                    className="h-full w-full object-cover"
-                    src={`${bannerPlaceholder}`}
-                    alt="bannerPlaceholder"
-                  />
+                  // <img
+                  //   className="h-full w-full object-cover"
+                  //   src={`${bannerPlaceholder}`}
+                  //   alt="bannerPlaceholder"
+                  // />
+                  <div />
                 )}
               </div>
             </div>
@@ -924,7 +941,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   На схеме
                 </p>
-                <div style={{ height: px(290), width: '100%' }}>
+                <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                   {currentSector?.schemas?.length > 0 ? (
                     <Slider
                       images={currentSector?.schemas?.map(schema => ({
@@ -936,11 +953,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       prevModalOpen
                     />
                   ) : (
-                    <img
-                      className="h-full w-full object-cover"
-                      src={`${bannerPlaceholder}`}
-                      alt="bannerPlaceholder"
-                    />
+                    // <img
+                    //   className="h-full w-full object-cover"
+                    //   src={`${bannerPlaceholder}`}
+                    //   alt="bannerPlaceholder"
+                    // />
+                    <div />
                   )}
                 </div>
               </div>
@@ -1430,6 +1448,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ].filter(item => currentSector?.accessGroup?.discounts?.includes(item?.value))}
                   />
                 )}
+                {currentSector?.accessGroup?.booking.length > 0 && (
+                  <FieldGroupView
+                    title="Бронирование при наличии"
+                    options={{ fontLabel: 20, noHide: true }}
+                    items={[
+                      { label: 'Фото ваших выездов', value: 'tripsPhoto' },
+                      { label: 'Клубная карта', value: 'card' },
+                      { label: 'Рекомендации', value: 'recomendation' },
+                      { label: 'Спортивная команда', value: 'team' },
+                      { label: 'Спортивный клуб', value: 'club' },
+                      { label: 'Книжка спортсмена', value: 'book' },
+                    ].filter(item => currentSector?.accessGroup?.booking?.includes(item?.value))}
+                  />
+                )}
               </div>
             </div>
             {currentSector?.description && (
@@ -1448,6 +1480,17 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
               </div>
             )}
           </div>
+          <ScrollButtonsContainer>
+            <CircleButton
+              icon={{
+                type: TypesIcon.CHAIR,
+                viewBox: '0 0 24.1 26.8',
+                width: px(24.1),
+                height: px(26.8),
+              }}
+              className="!bg-[#0A84FE]"
+            />
+          </ScrollButtonsContainer>
         </div>
       </Modal>
       <SortModal

@@ -33,7 +33,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       };
     }
 
-    if (activeType === 'competition') {
+    if (activeType === 'competition' || activeType === 'administeredCompetition') {
       const [competition] = (await Promise.allSettled([getCompetitionCabinet({ id: objectId })]))
         // eslint-disable-next-line unicorn/no-await-expression-member
         .map(item => item?.value?.data); // TODO: current object

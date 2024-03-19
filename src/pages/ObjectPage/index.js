@@ -14,10 +14,10 @@ import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import DraggableModal from '@components/draggable-modal';
+import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Map, YMaps } from 'react-yandex-maps';
 
 import { getEvent } from '../../actions/event';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
@@ -108,9 +108,6 @@ export const ObjectPage = () => {
   useEffect(() => {
     dispatch(getEvent({ id }));
   }, [id]);
-  useEffect(() => {
-    console.log('EVENT:', event);
-  }, [event]);
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeLocation, setActiveLocation] = useState(0);
   const sectors = [

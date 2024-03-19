@@ -15,6 +15,7 @@ import { ReactComponent as alphabet } from './icons/alphabet.svg';
 import { ReactComponent as analytics } from './icons/analytics.svg';
 import { ReactComponent as appeals } from './icons/appeals.svg';
 import { ReactComponent as arrowDown } from './icons/arrow-down.svg';
+import { ReactComponent as arrowDownload } from './icons/arrow-download.svg';
 import { ReactComponent as arrowLeft } from './icons/arrow-left.svg';
 import { ReactComponent as whiteArrowLeft } from './icons/arrow-left-white.svg';
 import { ReactComponent as arrowRight } from './icons/arrow-right.svg';
@@ -187,6 +188,7 @@ import { ReactComponent as trash } from './icons/trash.svg';
 import { ReactComponent as unlock } from './icons/unlock.svg';
 import { ReactComponent as userPhoto } from './icons/user-photo.svg';
 import { ReactComponent as viber } from './icons/viber.svg';
+import { ReactComponent as vibersmall } from './icons/vibersmall.svg';
 import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
@@ -563,6 +565,8 @@ const sprite = {
   [TypesIcon.BLUEMINUS]: bluePMinus,
   [TypesIcon.DELETEDPROFILE]: deletedProfile,
   [TypesIcon.DIAGRAMS]: diagrams,
+  [TypesIcon.VIBERSMALL]: vibersmall,
+  [TypesIcon.ARROWDOWNLOAD]: arrowDownload,
 };
 
 export const Icon = props => {

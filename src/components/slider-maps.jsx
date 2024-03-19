@@ -6,53 +6,88 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { numberPx } from '../new-architecture/utils';
+import { amiriFont } from '../constants/Font';
+import { numberPx, px } from '../new-architecture/utils';
+import { Icon } from '../new-architecture/shared';
+import TypesIcon from '../types/TypesIcon';
 
 const Slide = ({ slide }) => {
   const [isHover, setIsHover] = useState(false);
 
   return (
-    <div
-      style={{ position: 'relative', overflow: 'hidden' }}
-      onMouseOver={() => setIsHover(true)}
-      onFocus={() => setIsHover(true)}
-      onMouseEnter={() => setIsHover(true)}
-      onMouseOut={() => setIsHover(false)}
-      onBlur={() => setIsHover(false)}
-      onMouseLeave={() => setIsHover(false)}
-    >
-      <img
-        aria-hidden
-        style={{ width: '100%' }}
-        src={slide.src}
-        className="sliderMaps__image_maps"
-        alt={`slider-${slide.title}`}
-      />
-      <p
-        aria-hidden
+    <div className="relative">
+      <div
+        className="absolute"
         style={{
-          cursor: 'pointer',
-          backgroundColor: '#313131',
-          position: 'absolute',
-          bottom: isHover ? 0 : '-100%',
+          zIndex: 10,
+          top: px(20),
+          right: px(-5),
+          width: px(59),
+          height: px(32),
+          backgroundColor: 'red',
           color: 'white',
+          fontSize: px(15),
+          lineHeight: px(32),
           textAlign: 'center',
-          fontSize: numberPx(15),
-          width: '100%',
-          transition: '0.3s',
-        }}
-        onClick={() => {
-          // eslint-disable-next-line new-cap
-          const doc = new jsPDF();
-          doc.addImage(slide.src, 'png', 15, 40, 90, 80);
-          doc.setFontSize(40);
-          doc.setTextColor(0, 0, 0);
-          doc.text(slide.title, 100, 30);
-          doc.save('doc.pdf');
         }}
       >
-        СКАЧАТЬ
-      </p>
+        <span>PDF</span>
+      </div>
+      <div
+        style={{ position: 'relative', overflow: 'hidden' }}
+        onMouseOver={() => setIsHover(true)}
+        onFocus={() => setIsHover(true)}
+        onMouseEnter={() => setIsHover(true)}
+        onMouseOut={() => setIsHover(false)}
+        onBlur={() => setIsHover(false)}
+        onMouseLeave={() => setIsHover(false)}
+      >
+        <img
+          aria-hidden
+          style={{ width: '100%' }}
+          src={slide.src}
+          className="sliderMaps__image_maps"
+          alt={`slider-${slide.title}`}
+        />
+        <p
+          aria-hidden
+          className="flex items-center justify-center"
+          style={{
+            cursor: 'pointer',
+            backgroundColor: '#313131',
+            position: 'absolute',
+            bottom: isHover ? 0 : '-100%',
+            color: 'white',
+            textAlign: 'center',
+            fontSize: numberPx(15),
+            width: '100%',
+            transition: '0.3s',
+            gap: px(13),
+          }}
+          onClick={() => {
+            // eslint-disable-next-line new-cap
+            const doc = new jsPDF();
+            doc.addFileToVFS('Amiri-Regular.ttf', amiriFont);
+            doc.addFont('Amiri-Regular.ttf', 'Amiri', 'normal');
+            doc.setFont('Amiri');
+            doc.addImage(slide.src, 'png', 35, 20, 141, 215);
+            doc.setFontSize(20);
+            doc.setTextColor(0, 0, 0);
+            doc.text(slide.title, 35, 255);
+            doc.save('doc.pdf');
+          }}
+        >
+          <span>
+            <Icon
+              type={TypesIcon.ARROWDOWNLOAD}
+              width={px(6.669)}
+              height={px(10.003)}
+              viewBox="0 0 6.669 10.003"
+            />
+          </span>
+          <span>СКАЧАТЬ</span>
+        </p>
+      </div>
     </div>
   );
 };

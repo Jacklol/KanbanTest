@@ -146,8 +146,9 @@ const OPTIONS = [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'profile',
+    link: 'tel:+74951479784',
     bottom: px(22.8),
+    phoneNumber: true,
   },
   {
     id: 14,
@@ -195,7 +196,7 @@ const OPTIONS = [
 ];
 
 const PAGE_OPTIONS = [
-  { id: 1, name: 'Игра. Отдых. Услуги' },
+  { id: 1, name: 'Рыбалка. Отдых. Услуги' },
   { id: 2, name: 'Гиды. Обучение. Туры' },
   { id: 3, name: 'Турниры. Соревнования' },
 ];
@@ -278,30 +279,30 @@ export const ProfilePage = () => {
       </Modal>
       <main>
         <div
-          aria-hidden
-          onClick={() => setShowAvatarLoaderModal(true)}
-          className="  flex cursor-pointer flex-col items-center "
+          className="  flex cursor-pointer flex-col items-center"
           style={{ paddingTop: `${px(29)}` }}
         >
-          {profile?.profileImage?.url ? (
-            <img
-              alt="avatar"
-              style={{
-                width: px(40),
-                height: px(40),
-                borderRadius: px(40),
-              }}
-              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
-            />
-          ) : (
-            <Icon
-              className="cursor-pointer"
-              width={px(40)}
-              height={px(40)}
-              viewBox="0 0 40 40"
-              type="USERPHOTO"
-            />
-          )}
+          <div aria-hidden onClick={() => setShowAvatarLoaderModal(true)}>
+            {profile?.profileImage?.url ? (
+              <img
+                alt="avatar"
+                style={{
+                  width: px(40),
+                  height: px(40),
+                  borderRadius: px(40),
+                }}
+                src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+              />
+            ) : (
+              <Icon
+                className="cursor-pointer"
+                width={px(40)}
+                height={px(40)}
+                viewBox="0 0 40 40"
+                type="USERPHOTO"
+              />
+            )}
+          </div>
           <ImageLoaderModal
             show={showAvatarLoaderModal}
             noDelete
@@ -374,53 +375,93 @@ export const ProfilePage = () => {
         >
           {OPTIONS?.filter(item =>
             activeType === 'administeredProfile' ? !item.personal : item,
-          )?.map(item => (
-            <div
-              aria-hidden
-              className={`flex cursor-pointer flex-row items-center  ${
-                item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
-              }`}
-              style={{
-                paddingTop: `${px(19)}`,
-                paddingBottom: item.bottom,
-                height: px(70),
-              }}
-              key={item.id}
-              onClick={() => navigeRoute(item?.link)}
-            >
-              {item?.iconName && (
+          )?.map(item =>
+            item?.phoneNumber ? (
+              <a key={item.id} className=" text-[black]" href={item?.link}>
                 <div
+                  aria-hidden
+                  className={`border-b-solid flex cursor-pointer flex-row  
+                    items-center border-b-[1px] border-b-black
+                  `}
                   style={{
-                    width: `${px(48)}`,
+                    paddingTop: `${px(19)}`,
+                    paddingBottom: item.bottom,
+                    height: px(70),
                   }}
                 >
-                  <Icon
-                    width={px(item.width)}
-                    height={px(item.height)}
-                    viewBox={item.viewBox}
-                    type={item.iconName}
-                  />
+                  {item?.iconName && (
+                    <div
+                      style={{
+                        width: `${px(48)}`,
+                      }}
+                    >
+                      <Icon
+                        width={px(item.width)}
+                        height={px(item.height)}
+                        viewBox={item.viewBox}
+                        type={item.iconName}
+                      />
+                    </div>
+                  )}
+                  <h1
+                    className="font-normal "
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                    }}
+                  >
+                    {item.name}
+                  </h1>
                 </div>
-              )}
-              <h1
-                className="font-normal "
+              </a>
+            ) : (
+              <div
+                aria-hidden
+                className={`flex cursor-pointer flex-row items-center  ${
+                  item.id === OPTIONS.length ? '' : 'border-b-solid border-b-[1px] border-b-black'
+                }`}
                 style={{
-                  fontSize: `${px(20)}`,
-                  lineHeight: `${px(26)}`,
+                  paddingTop: `${px(19)}`,
+                  paddingBottom: item.bottom,
+                  height: px(70),
                 }}
+                key={item.id}
+                onClick={() => navigeRoute(item?.link)}
               >
-                {item.name}
-              </h1>
-            </div>
-          ))}
+                {item?.iconName && (
+                  <div
+                    style={{
+                      width: `${px(48)}`,
+                    }}
+                  >
+                    <Icon
+                      width={px(item.width)}
+                      height={px(item.height)}
+                      viewBox={item.viewBox}
+                      type={item.iconName}
+                    />
+                  </div>
+                )}
+                <h1
+                  className="font-normal "
+                  style={{
+                    fontSize: `${px(20)}`,
+                    lineHeight: `${px(26)}`,
+                  }}
+                >
+                  {item.name}
+                </h1>
+              </div>
+            ),
+          )}
         </div>
         <Banner />
         {activeType !== 'administeredProfile' && (
           <div
-            id="registration"
-            className=" flex flex-col items-start"
+            className="relative flex flex-col items-start"
             style={{ paddingLeft: `${px(15)}`, paddingRight: `${px(15)}` }}
           >
+            <div id="registration" className="absolute" style={{ top: px(-60) }} />
             <div
               className="w-full"
               style={{
@@ -439,13 +480,13 @@ export const ProfilePage = () => {
         {activeType !== 'administeredProfile' && (
           <div
             style={{
-              paddingBottom: px(10),
+              paddingBottom: px(16),
             }}
           >
             <div
               style={{
                 paddingTop: ` ${px(10)}`,
-                marginBottom: `${px(10)}`,
+                marginBottom: `${px(20)}`,
                 paddingRight: `${px(15)}`,
                 paddingLeft: `${px(15)}`,
               }}
@@ -462,19 +503,17 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => console.log('tour')
-                          : () => console.log('competition')
-                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () =>
+                              navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
                     onKeyDown={
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => console.log('tour')
-                          : () => console.log('competition')
-                      /* ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
-                          : () => navigate(`/registration-object`, { state: { type: 'competition' } }) */
+                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          : () =>
+                              navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
                   >
                     <h1
@@ -495,13 +534,7 @@ export const ProfilePage = () => {
               </div>
             </div>
 
-            <section className="home__ad home__ad--2">
-              <div className="container">
-                <Link to="https://https://yudginstudio.by" target="_blank">
-                  <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
-                </Link>
-              </div>
-            </section>
+            <Banner />
           </div>
         )}
         <Footer />

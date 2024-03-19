@@ -69,7 +69,6 @@ export const ClubCardsModal = ({ show, onClose }) => {
       })),
     [clubCards],
   );
-  console.log(clubCards);
   return (
     <>
       <div className="draggable-modal-container z-[101]">

@@ -5,22 +5,47 @@ import { Link } from 'react-router-dom';
 
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
+import { getPlasholderName } from '../new-architecture/utils';
 import {
   authActiveIdSelector,
   authActiveType,
   authSelector,
   isBiometricSelector,
 } from '../selectors/auth';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
+import { eventSelector } from '../selectors/event';
+import { logoObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+
+const getImageUrl = (activeType, event, competition, profile) => {
+  if (activeType === 'object' || activeType === 'administeredObject') {
+    const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
+    if (logo) {
+      return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
+    }
+  }
+  if (activeType === 'competition' || activeType === 'administeredCompetition') {
+    const competitionLogo = competition?.attachments?.find(item => item.type === 'LOGO');
+    if (competitionLogo) {
+      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.imageUrl}`;
+    }
+  }
+  if (!activeType) {
+    const avatar = profile?.avatar?.url;
+    if (avatar) {
+      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
+    }
+  }
+
+  return null;
+};
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const activeType = useSelector(authActiveType);
-  /* const profile = useSelector(profileSelector); */
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
@@ -28,14 +53,12 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const [searchValue, setSearchValue] = useState('');
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
   const auth = useSelector(authSelector);
-
+  const eventSelectorData = useSelector(eventSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const competition = useSelector(competitionSelector);
 
-  /* const logo = useSelector(logoObjectSelector); */
-
-  const logo = useSelector(logoObjectSelector);
-  const name = useSelector(nameObjectSelector);
+  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
 
   const closeSearch = () => {
     setSearchValue('');
@@ -152,14 +175,6 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               className="navbar__item navbar-item"
             >
               <a href="/notifications" className="navbar-item__link notifications">
-                {/* <span
-                  style={{
-                    right: px(-15),
-                  }}
-                >
-                  {unreadNotificationsCount || 0}
-                </span> */}
-
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
@@ -215,19 +230,33 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                       className="font-light text-black"
                       style={{ fontSize: px(32), lineHeight: px(43) }}
                     >
-                      {activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-                        ? name?.charAt(0)?.toUpperCase()
-                        : profile?.name?.charAt(0)?.toUpperCase()}
+                      {profile?.name?.charAt(0)?.toUpperCase()}
                     </p>
                   )}
                 </div>
-              ) : (
-                <Icon
-                  type={TypesIcon.HEADERPROFILE}
-                  width={px(40)}
-                  height={px(40)}
-                  viewBox="0 0 40 40"
+              ) : getImageUrl(activeType, eventSelectorData, competition, profile) ? (
+                <img
+                  alt="avatar"
+                  style={{
+                    width: px(40),
+                    height: px(40),
+                    borderRadius: px(40),
+                    border: '1px solid gray',
+                  }}
+                  src={getImageUrl(activeType, eventSelectorData, competition, profile)}
                 />
+              ) : (
+                <div
+                  style={{ height: px(40), width: px(40) }}
+                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+                >
+                  <p
+                    className="font-light text-black"
+                    style={{ fontSize: px(32), lineHeight: px(43) }}
+                  >
+                    {getPlasholderName(activeType, eventSelectorData, competition, profile)}
+                  </p>
+                </div>
               )}
             </Link>
           )}

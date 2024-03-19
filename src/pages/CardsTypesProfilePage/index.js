@@ -36,7 +36,6 @@ export const CardsTypesProfilePage = () => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
-  console.log(profile);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -89,7 +88,6 @@ export const CardsTypesProfilePage = () => {
               month: '2-digit',
             })
           : '';
-        console.log('card', card);
         return {
           data: {
             bgImg: card?.card?.image?.url,
@@ -104,7 +102,6 @@ export const CardsTypesProfilePage = () => {
       }),
     [sortedCards],
   );
-  console.log('sortedCards:>', sortedCards);
   return (
     <>
       <div className="global-container">

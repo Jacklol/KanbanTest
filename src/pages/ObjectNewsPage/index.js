@@ -6,6 +6,12 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
+import {
+  createCompetitionNews,
+  deleteCompetitionNews,
+  getCompetitionCabinet,
+  updateCompetitionNews,
+} from '../../actions/competition';
 import { getEvent } from '../../actions/event';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
 import { Button, PeriodDatepicker } from '../../components';
@@ -15,15 +21,25 @@ import { px } from '../../constants/Px';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
-import { authActiveIdSelector } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { competitionNewsSelector, competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
 
 export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
-  const data = useSelector(eventObjectSelector);
-  const news = useSelector(newsObjectSelector);
+  const activeType = useSelector(authActiveType);
+  const data = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSelector
+      : eventObjectSelector,
+  );
+  const news = useSelector(
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionNewsSelector
+      : newsObjectSelector,
+  );
   const navigate = useNavigate();
 
   const id = useSelector(authActiveIdSelector);
@@ -213,8 +229,16 @@ export const ObjectNewsPage = () => {
   };
 
   const del = async () => {
-    await dispatch(deleteNews({ id: news[index]?.id }));
-    await dispatch(getEvent({ id }));
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? deleteCompetitionNews({ id: news[index]?.id })
+        : deleteNews({ id: news[index]?.id }),
+    );
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   };
 
   const handleDelete = () => {
@@ -297,7 +321,11 @@ export const ObjectNewsPage = () => {
   ];
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
   }, [id]);
 
   useEffect(() => {
@@ -488,8 +516,6 @@ export const ObjectNewsPage = () => {
     formData.append('endsAt', toISO8601(endDate, endTime));
     formData.append('eventId', id); */
     if (news && news[index]?.id && images[index].src) {
-      /* console.log('update');
-      await dispatch(updateNews({ id: news[index]?.id, data: formData })); */
       for (const [i, image] of images.entries()) {
         const formData = new FormData();
         formData.append(
@@ -530,6 +556,7 @@ export const ObjectNewsPage = () => {
         );
         formData.append('priority', i);
         formData.append('eventId', id);
+        formData.append('competitionId', id);
         formData.append(
           'startsAt',
           i === index
@@ -554,29 +581,31 @@ export const ObjectNewsPage = () => {
                   }` === image?.src,
               )?.startsAt,
         ); // ?
-        if (
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === image?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                image?.src,
-          )?.id
-        )
+        const newsId = news?.find(
+          item =>
+            item?.images[item?.images.length - 1]?.url === image?.src ||
+            `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
+              image?.src,
+        )?.id;
+        if (newsId)
           await dispatch(
-            updateNews({
-              data: formData,
-              id: news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.id,
-            }),
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? updateCompetitionNews({
+                  data: formData,
+                  id: newsId,
+                })
+              : updateNews({
+                  data: formData,
+                  id: newsId,
+                }),
           );
         else {
           formData.append('files', await urlToBlob(image.src));
-          const { payload } = await dispatch(addNews(formData));
+          const { payload } = await dispatch(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? createCompetitionNews(formData)
+              : addNews(formData),
+          );
         }
       }
     } else {
@@ -587,17 +616,39 @@ export const ObjectNewsPage = () => {
       formData.append('body', inputsData.body);
       formData.append('startsAt', toISO8601(startDate, time));
       formData.append('endsAt', toISO8601(endDate, endTime));
+      formData.append('competitionId', id);
       formData.append('eventId', id);
       formData.append('priority', index);
-      await dispatch(addNews(formData));
+      await dispatch(
+        activeType === 'competition' || activeType === 'administeredCompetition'
+          ? createCompetitionNews(formData)
+          : addNews(formData),
+      );
     }
-    dispatch(getEvent({ id }));
+    dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : getEvent({ id }),
+    );
+    navigate(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? '/user-competition'
+        : '/user-object',
+    );
   };
 
   return (
     <div className="global-container ">
       <main>
-        <BackButton onClick={() => navigate('/user-object')} />
+        <BackButton
+          onClick={() =>
+            navigate(
+              activeType === 'competition' || activeType === 'administeredCompetition'
+                ? '/user-competition'
+                : '/user-object',
+            )
+          }
+        />
         <div
           style={{
             marginTop: px(29),
@@ -638,6 +689,7 @@ export const ObjectNewsPage = () => {
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            crop={{ width: 270, height: 290 }}
           />
 
           <div

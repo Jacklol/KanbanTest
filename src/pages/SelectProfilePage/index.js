@@ -16,6 +16,7 @@ import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -53,8 +54,6 @@ export const SelectProfile = () => {
     setShowAlert(false);
   }
 
-  console.log(events);
-
   const PROFILE = events
     ? [
         { id: 100_000_000, name: profile?.name, iconName: '' },
@@ -69,15 +68,22 @@ export const SelectProfile = () => {
         // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
       ]
         ?.concat(
-          profile?.administered?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
+          profile?.administered
+            ?.filter(item => item.status === 'ACTIVE')
+            ?.map(admin => ({ ...admin.profile, type: 'administeredProfile' })),
         )
         ?.concat(
-          profile?.EventAdmin?.filter(item => !events.map(ev => ev.id).includes(item.eventId))?.map(
-            admin => ({ ...admin.event, type: 'administeredObject' }),
-          ),
+          profile?.EventAdmin?.filter?.(item => item.eventAdminStatus === 'ACTIVE')
+            ?.filter(item => !events.map(ev => ev.id).includes(item.eventId))
+            ?.map(admin => ({ ...admin.event, type: 'administeredObject' })),
         )
         ?.concat(events?.map(event => ({ ...event, type: 'object' })))
         ?.concat(competitions?.map(competition => ({ ...competition, type: 'competition' })))
+        ?.concat(
+          profile?.competitionAdmim
+            ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
+            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
+        )
     : [];
 
   const onClickButtonSubmit = async () => {
@@ -90,7 +96,8 @@ export const SelectProfile = () => {
   };
   const onClickButtonEnter = () => {
     dispatch(addActiveObjectId({ id: active }));
-    dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
+    if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
     navigate(
       active === 100_000_000 || cabinetType === 'administeredProfile'
@@ -102,7 +109,8 @@ export const SelectProfile = () => {
   };
 
   useEffect(() => {
-    if (profile?.id) { // TODO
+    if (profile?.id) {
+      // TODO
       dispatch(getProfileById({ id: activeId }));
     } else {
       dispatch(getProfile());
