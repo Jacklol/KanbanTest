@@ -20,10 +20,6 @@ export const ChangePhonePage = () => {
   const profile = useSelector(profileSelector);
 
   useEffect(() => {
-    console.log('profile:', profile);
-  }, [profile]);
-
-  useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
@@ -69,8 +65,6 @@ export const ChangePhonePage = () => {
   };
 
   const handleSendEntrance = async event => {
-    console.log('profile:', profile);
-    console.log('profile:', profile);
     event.preventDefault();
     if (!profile || !profile.id) {
       alert('ID не найден. Перезайдите в кабинет.');
@@ -123,13 +117,14 @@ export const ChangePhonePage = () => {
                 borderRadius: px(0),
                 margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
               }}
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
               placeholder="Ввести код…"
               onChange={handleChangeCode}
               value={code}
+              type="text"
+              name="token"
+              inputmode="numeric"
               pattern="\d{4}"
+              autocomplete="one-time-code"
               required
             />
           </div>

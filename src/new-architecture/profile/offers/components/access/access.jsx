@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { changeAllowGroup } from '../../../../../actions/allow-group/thunks';
@@ -16,7 +16,7 @@ import { AccessGroup } from './components/access-group';
 
 export const Access = () => {
   const dispatch = useDispatch();
-  const [type, setType] = useState('REST');
+  const [type, setType] = useState();
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -33,6 +33,11 @@ export const Access = () => {
     [locations, selectedLocationId],
   );
 
+  const selectedSectorItem = useMemo(
+    () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
+    [selectedLocation, selectedSector],
+  );
+
   const setSelectedSector = item =>
     setProfile({
       selectedSector: item,
@@ -42,6 +47,13 @@ export const Access = () => {
     await dispatch(changeAllowGroup(data, sectionId));
     updateProfile();
   };
+
+  const isSectorFree = useMemo(
+    () =>
+      selectedSectorItem?.place[0].name === 'free' ||
+      selectedSectorItem?.place[0].name === 'winterFromIce',
+    [locations, selectedLocationId, selectedSector],
+  );
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -406,20 +418,15 @@ export const Access = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} noDraggable />
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} />
       )}
 
       {selectedSector && (
         <ScrollButtonsContainer>
           <CircleButton
             onClick={() => {
-              if (
-                locations
-                  ?.find(item => item?.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.place?.free
-              ) {
-                setAlert(true);
-              } else setShowGroupPicker(true);
+              if (isSectorFree) setAlert(true);
+              else setShowGroupPicker(true);
             }}
             icon={{
               type: TypesIcon.MOVETOANOTHERGROUP,
@@ -439,9 +446,7 @@ export const Access = () => {
                     sectionIds: [selectedSector],
                   },
                 },
-                id: locations
-                  ?.find(item => item.id === selectedLocationId)
-                  ?.sections?.find(item => item?.id === selectedSector)?.sectionAllowanceGroupId,
+                id: selectedSectorItem?.sectionAllowanceGroupId,
               });
               setProfile({ selectedSector: undefined });
             }}
@@ -455,14 +460,16 @@ export const Access = () => {
         </ScrollButtonsContainer>
       )}
       <Picker
+        group
         singleItem
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
           if (
-            locations
-              ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.accessGroup.id === id)?.place.free
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
+              ?.name === 'free' ||
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
+              ?.name === 'winterFromIce'
           )
             setAlert(true);
           else {
@@ -475,9 +482,7 @@ export const Access = () => {
                   sectionIds: [selectedSector],
                 },
               },
-              id: locations
-                ?.find(item => item.id === selectedLocationId)
-                ?.sections?.find(item => item.id === selectedSector)?.sectionAllowanceGroupId,
+              id: selectedSectorItem?.sectionAllowanceGroupId,
             });
             await handleMoveSector({
               data: {
@@ -495,18 +500,15 @@ export const Access = () => {
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: locations
-            ?.filter(item => item.id === selectedLocationId)[0]
-            ?.allowanceSectionGroups.map(item => item.groupNumber)
+          groups: selectedLocation?.allowanceSectionGroups
+            .map(item => item.groupNumber)
             // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}
         onChange={({ groups }) => {
           setId(
-            locations
-              ?.filter(item => item.id === selectedLocationId)[0]
-              ?.allowanceSectionGroups?.find(item => item.groupNumber === groups)?.id,
+            selectedLocation?.allowanceSectionGroups?.find(item => item.groupNumber === groups)?.id,
           );
           setGroups(groups);
         }}

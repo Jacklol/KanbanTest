@@ -98,8 +98,8 @@ export const ClubCardsPage = () => {
     if (activeId) {
       dispatch(getCards({ eventId: activeId }));
     }
-  }, [activeId, cardHolderId]);
-  console.log('clubcardspage: cardHolderId', cardHolderId);
+  }, [activeId]);
+
   return (
     <>
       <div className="global-container">

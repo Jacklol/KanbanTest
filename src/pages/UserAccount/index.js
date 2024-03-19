@@ -4,8 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getProfile } from '../../actions/profile';
 import { Header, Menu } from '../../components';
 import { StateContext } from '../../components/state-provider';
-import { menuObjectItems, menuProfileItems } from '../../constants/Component/menu';
-import { authActiveIdSelector } from '../../selectors/auth';
+import {
+  menuCompetitionItems,
+  menuObjectItems,
+  menuProfileItems,
+} from '../../constants/Component/menu';
+import { px } from '../../constants/Px';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
 export const UserAccount = () => {
@@ -14,9 +19,14 @@ export const UserAccount = () => {
 
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
+  const activeType = useSelector(authActiveType);
 
   const data =
-    activeId === 100_000_000 || activeId === undefined ? menuProfileItems : menuObjectItems;
+    activeId === 100_000_000 || activeId === undefined
+      ? menuProfileItems
+      : activeType === 'object'
+        ? menuObjectItems
+        : menuCompetitionItems;
 
   useEffect(() => {
     if (!profile?.id) {
@@ -32,8 +42,14 @@ export const UserAccount = () => {
     <div className="global-container">
       <main>
         <div className="bg-[white]">
-          <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-          <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
+          <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
+          <div
+            style={{
+              marginTop: px(60),
+            }}
+          >
+            <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
+          </div>
         </div>
       </main>
     </div>

@@ -19,11 +19,11 @@ export const ChatWithSupport = () => {
       let messagerUrl = '';
       switch (selectedMessager) {
         case 'whatsapp': {
-          messagerUrl = 'https://web.whatsapp.com/';
+          messagerUrl = 'https://wa.me/message/CTQ7CHGNK4PFJ1';
           break;
         }
         case 'telegram': {
-          messagerUrl = 'https://web.telegram.org/';
+          messagerUrl = 'https://t.me/BookingFishing';
           break;
         }
         case 'viber': {

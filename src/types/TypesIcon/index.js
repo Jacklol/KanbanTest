@@ -192,6 +192,8 @@ export const TypesIcon = {
   FRAME: 'FRAME',
   RECORDS: 'RECORDS',
   ADDPROFILE: 'ADDPROFILE',
+  VIBERSMALL: 'VIBERSMALL',
+  ARROWDOWNLOAD: 'ARROWDOWNLOAD',
 };
 
 export default TypesIcon;

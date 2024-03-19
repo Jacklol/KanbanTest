@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/media-has-caption */
+/* eslint-disable react/no-unknown-property */
 import ad1Image from '@assets/images/ads/1.png';
 import ad2Image from '@assets/images/ads/2.png';
 import ad3Image from '@assets/images/ads/3.png';
@@ -10,10 +12,10 @@ import ad8Image from '@assets/images/ads/8.png';
 // import ad3Image from '@assets/images/ad-3.png';
 // import ad5Image from '@assets/images/ad-5.png';
 import mapBtnImg from '@assets/images/map-btn-img.png';
-import sliderImage1 from '@assets/images/slider/new1.png';
+import sliderImage1 from '@assets/images/slider/new1.jpeg';
 import sliderImage2 from '@assets/images/slider/new2.png';
-import sliderImage3 from '@assets/images/slider/new3.png';
-import sliderImage4 from '@assets/images/slider/new4.png';
+import sliderImage3 from '@assets/images/slider/new3.jpeg';
+import sliderImage4 from '@assets/images/slider/new4.jpeg';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
@@ -24,12 +26,17 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { Banner } from '../../components/banner';
+import CompetitionCards from '../../components/competition-cards';
+import { CookiesModal } from '../../components/cookies-modal';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
+import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
+import LogoIcon from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
+import { Modal } from '../../new-architecture/shared/modal';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
@@ -37,7 +44,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 export const HomePage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -56,7 +63,15 @@ export const HomePage = () => {
   const [showFilter, setShowFilter] = useState(false);
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const videoRef = useRef(null);
+  const [showVideo, setShowVideo] = useState(false);
+
+  const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
+
+  const [openCookies, setOpenCookies] = useState(false);
+  const [openPrivacy, setOpenPrivacy] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -107,7 +122,13 @@ export const HomePage = () => {
       toggleLockClass();
       setShowAdPopup(true);
     }
+
+    if (window.location.hash === '#video-modal') {
+      setIsVideoModalOpen(true);
+    }
   }, []);
+
+  /* useEffect(() => {if (hash === '#privacy') window.scrollTo(0, document.body.scrollHeight)}, []); */
 
   useEffect(() => {
     if (subscription.trim() === '') {
@@ -133,7 +154,8 @@ export const HomePage = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (hash.includes('#privacy')) window.scrollTo(0, document.body.scrollHeight);
+    else window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
@@ -143,6 +165,7 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
+
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}
@@ -170,7 +193,6 @@ export const HomePage = () => {
             setShowSearch={setShowSearch}
           />
         </div>
-
         <section>
           <div className="container">
             <h1
@@ -227,13 +249,14 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div className="col cursor-pointer  ">
+              <div aria-hidden onClick={() => setShowVideo(true)} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
-                  adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
+                  // adLink="https://www.youtube.com/watch?v=9VBDUmS5I0k"
                 />
               </div>
+
               <div className="col">
                 <ImageBlock src={ad4Image} />
               </div>
@@ -299,11 +322,50 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link to="https://https://yudginstudio.by" target="_blank">
+            <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
         </section>
+
+        {/* <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            marginBottom: px(10),
+          }}
+          className="bg-green "
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Соревнования
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <CompetitionCards
+                setShowAllEventsCards={setShowAllCompetitionsCards}
+                showAllEventsCards={showAllCompetitionsCards}
+                competitions
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section> */}
+
         <section
           style={{
             paddingTop: px(10),
@@ -347,17 +409,36 @@ export const HomePage = () => {
                 onChange={e => handleChangeEmail(e.target.value)}
                 value={subscription}
               />
+              <div className="flex flex-row">
+                <Checkbox
+                  onChange={e => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  isChecked={isChecked}
+                  style={{
+                    marginBottom: px(20),
+                  }}
+                />
+                <p
+                  className={`${isChecked && 'text-[#0A84FE]'}`}
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Принимаю условия
+                  <br />
+                  <u
+                    aria-hidden
+                    onClick={() => setOpenPrivacy(true)}
+                    className={` ${isChecked && 'text-[#0A84FE]'}`}
+                  >
+                    {`политики конфиденциальности\n`}
+                  </u>
+                  и<br />
+                  даю согласие на обработку персональных данных
+                </p>
+              </div>
 
-              <Checkbox
-                onChange={e => setIsChecked(e.target.checked)}
-                checked={isChecked}
-                isChecked={isChecked}
-                style={{
-                  marginBottom: px(20),
-                }}
-                label={`Принимаю условия<br><a href="/mobile?openPrivacy=true" class="checkbox-label-link">политики конфиденциальности</a> и<br>даю согласие на обработку персональных данных`}
-                labelDisabled
-              />
               <div
                 className="m-auto"
                 style={{
@@ -401,7 +482,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer />
+      <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
@@ -425,19 +506,94 @@ export const HomePage = () => {
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
       </ScrollButtonsContainer>
-
+      <Modal show={isVideoModalOpen} onClose={() => setIsVideoModalOpen(false)}>
+        <div className="flex h-full flex-col items-center justify-center">
+          <button
+            type="button"
+            className="play-button flex items-center justify-center"
+            onClick={() => setShowVideo(true)}
+            style={{
+              fontSize: '4rem',
+              width: px(50),
+              height: px(50),
+              borderRadius: '50%',
+              border: '1px solid #00000029',
+              boxShadow: '2px 4px 6px 0 #00000029',
+            }}
+          >
+            <div className="flex h-full w-full items-center justify-center">
+              <LogoIcon
+                style={{
+                  width: px(23),
+                  height: px(26),
+                  margin: 0,
+                  padding: 0,
+                }}
+              />
+            </div>
+          </button>
+        </div>
+      </Modal>
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <div className="home__ad-container-overflow">
             <div className="home__ad home__ad--5">
               <div className="container">
-                <Link to="https://yudginstudio.by" target="_blank">
+                <Link to="https://booking.fishing" target="_blank">
                   <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
                 </Link>
               </div>
             </div>
           </div>
         </DraggableModal>
+      )}
+      {showVideo && (
+        <video
+          ref={videoRef}
+          onEnded={() => {
+            videoRef?.current?.webkitExitFullScreen();
+            setShowVideo(false);
+          }}
+          autoPlay
+          playsInline
+          onLoadedData={e => {
+            e.target.webkitEnterFullscreen();
+            if (!e.target.playing) e.target.play();
+            setIsVideoModalOpen(false);
+
+            const handleFullscreen = () => {
+              if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
+                e.target.pause();
+                e.target.currentTime = 0;
+                setShowVideo(false);
+              }
+            };
+
+            e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+          }}
+          controls
+        >
+          <source src="/home-video.mp4" type="video/mp4" />
+        </video>
+      )}
+      {openCookies && (
+        <CookiesModal
+          isOpen={openCookies}
+          onClose={() => {
+            setOpenCookies(false);
+          }}
+        />
+      )}
+      {openPrivacy && (
+        <PrivacyPolicyModal
+          isOpen={openPrivacy}
+          onClose={() => {
+            setOpenPrivacy(false);
+          }}
+        />
       )}
     </div>
   );

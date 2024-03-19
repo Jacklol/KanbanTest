@@ -6,54 +6,92 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { px } from '../new-architecture/utils';
 
-const Slide = ({ slide }) => (
-  <div style={{ position: 'relative', zIndex: 5 }}>
-    <img src={slide.src} className="sliderNews__image" alt={`slider-${slide.title}`} />
+const Slide = ({ slide, border }) => (
+  <div
+    style={{
+      width: '100%',
+      height: px(290),
+      overflowY: 'auto',
+      overflowX: 'hidden',
+      border: border ? '2px solid red' : 'none',
+    }}
+  >
+    <div className="relative">
+      <img src={slide.src} className="sliderNews__image" alt={`slider-${slide.title}`} />
+      <div
+        className="absolute top-0 flex items-center justify-center"
+        style={{
+          height: px(290),
+          width: '100%',
+        }}
+      >
+        <p
+          className="break-words"
+          style={{
+            marginBottom: px(5),
+            fontSize: px(20),
+            lineHeight: px(26),
+            color: '#FFFFFF',
+            fontWeight: 400,
+            textAlign: 'center',
+            width: px(270),
+            paddingLeft: px(10),
+            paddingRight: px(10),
+            whiteSpace: 'pre-wrap',
+          }}
+          dangerouslySetInnerHTML={{
+            __html: slide.title.toUpperCase().replace('\n', '&#10;'),
+          }}
+        />
+      </div>
+    </div>
     <div
       style={{
-        position: 'absolute',
-        top: px(38),
-        width: '100%',
-        height: px(166),
-        paddingLeft: px(10),
-        paddingRight: px(10),
         backgroundColor: '#FFFFFF',
-        overflowY: 'auto',
-        overflowX: 'hidden',
+        minHeight: px(116),
+        paddingLeft: px(15),
+        paddingRight: px(15),
+        paddingBottom: px(20),
+        paddingTop: px(15),
       }}
     >
       <p
+        className="break-words"
         style={{
           marginBottom: px(5),
           fontSize: px(20),
           lineHeight: px(26),
           color: '#000000',
-          fontWeight: 400,
-          textAlign: 'center',
+          textAlign: 'left',
+          whiteSpace: 'pre-wrap',
         }}
-      >
-        {slide.title}
-      </p>
-      <p
+        dangerouslySetInnerHTML={{
+          __html: slide.subtitle.replace('\n', '&#10;'),
+        }}
+      />
+      {/* <p
         style={{
           marginBottom: px(5),
           fontSize: px(20),
           lineHeight: px(26),
           color: '#000000',
-          textAlign: 'center',
+          textAlign: 'left',
         }}
       >
         {slide.subtitle}
-      </p>
+      </p> */}
       <p
+        className="break-words"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
           color: '#000000',
+          whiteSpace: 'pre-wrap',
         }}
-      >
-        {slide.body}
-      </p>
+        dangerouslySetInnerHTML={{
+          __html: slide.body.replace('\n', '&#10;'),
+        }}
+      />
     </div>
   </div>
 );
@@ -103,16 +141,16 @@ export const SliderNews = ({ images, news }) => {
 
   return (
     <Swiper
-      slidesPerView={1.103}
+      slidesPerView={1.165}
       spaceBetween={10}
       centeredSlides
       className={`home_page-hero ${(screenWidthVertical || screenWidthHorizontal) && 'horizontal'}`}
       ref={sliderRef}
       onRealIndexChange={element => setActiveIndex(element.activeIndex)}
     >
-      {images?.map(img => (
+      {images?.map((img, index) => (
         <SwiperSlide key={img.title}>
-          <Slide slide={img} news={news} />
+          <Slide slide={img} news={news} border={index === activeIndex} />
         </SwiperSlide>
       ))}
     </Swiper>

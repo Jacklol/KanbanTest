@@ -74,8 +74,6 @@ export const RestFields = ({ error }) => {
     });
   }, [JSON.stringify(watersideObject)]);
 
-  console.log('SECTOR FIELDS REST', sectorFields);
-
   const changeHandler = e => {
     e === undefined
       ? setSectorFields({ watersideObject: e })
@@ -100,7 +98,7 @@ export const RestFields = ({ error }) => {
         value={watersideObject?.[0]}
         onChange={watersideObject => changeHandler(watersideObject)}
       />
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full" >
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -116,7 +114,7 @@ export const RestFields = ({ error }) => {
           style={{
             fontSize: px(20),
             lineHeight: px(26),
-            marginRight: px(34),
+            marginRight: px(64),
             color: error === 'number' ? 'red' : 'inherit',
           }}
         >
@@ -127,8 +125,8 @@ export const RestFields = ({ error }) => {
           onClick={() => {
             setShowNumberPicker(true);
           }}
-          className="cursor-pointer font-normal text-[#0A84FE]"
-          style={{ fontSize: px(15), lineHeight: px(20) }}
+          className="cursor-pointer font-light text-[#0A84FE]"
+          style={{ fontSize: px(20), lineHeight: px(26) }}
         >
           {number || 0}
         </p>
@@ -143,8 +141,6 @@ export const RestFields = ({ error }) => {
             sectorShoreLetter: alphabet?.letters,
           }}
           onChange={v => {
-            console.log('PICKER ON CHANGE', v);
-
             setSectorFields({
               ...sectorFields,
               number: [v.sectorShoreSide, v.sectorShoreNumber, v.sectorShoreLetter]
@@ -346,7 +342,12 @@ export const RestFields = ({ error }) => {
         >
           Фото. Видео
         </p>
-        <div>
+        <div
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+          }}
+        >
           <DynamicImageSlider
             items={photos}
             onChange={photos =>
@@ -366,7 +367,12 @@ export const RestFields = ({ error }) => {
         >
           Схема. Размещение на карте
         </p>
-        <div>
+        <div
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+          }}
+        >
           <DynamicImageSlider
             items={schemas}
             onChange={schemas =>
@@ -379,7 +385,6 @@ export const RestFields = ({ error }) => {
       </div>
       <div
         className="w-full"
-        style={{ paddingTop: px(20) }}
         // ref={Math.min(...scrollIndex) === 7 && imgUrl && schemaUrl ? scrollRef : null}
       >
         <p
@@ -409,9 +414,12 @@ export const RestFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between" style={{
-          paddingBottom:px(20)
-        }}>
+        <div
+          className="flex flex-row items-center justify-between"
+          style={{
+            paddingBottom: px(20),
+          }}
+        >
           <Button
             fontSize={20}
             lineHeight={26}

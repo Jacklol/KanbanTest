@@ -21,7 +21,7 @@ export const CircleButton = ({
     style={style}
     className={`${className || ''} rounded-button-container relative ${
       noShadow ? '' : '--shadow'
-    } group bg-[#ffffff] active:!bg-[#39ca1c] ${disabled ? 'opacity-30' : ''} ${
+    }  bg-[#ffffff]  ${disabled ? 'opacity-30' : 'group active:!bg-[#39ca1c]'} ${
       active ? '!bg-[#39ca1c]' : ''
     }`}
     onClick={disabled ? () => {} : onClick}

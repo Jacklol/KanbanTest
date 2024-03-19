@@ -8,6 +8,7 @@ export { Icon } from './icon';
 export { ImageLoaderModal } from './image-loader-modal';
 export { InputWithMask } from './input-with-mask';
 export { Modal } from './modal';
+export { PeriodSetter } from './period-setter';
 export { Picker } from './picker';
 export { PickerInput } from './picker-input';
 export { Popup } from './popup';

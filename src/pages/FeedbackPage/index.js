@@ -40,10 +40,12 @@ export const FeedbackPage = () => {
           fontSize: px(20),
           lineHeight: px(26),
           paddingLeft: px(18),
+          paddingRight: px(18),
           marginBottom: px(10),
         }}
         placeholder='Ваш отзыв...'
-        value={feedback}
+        value={feedback?.toString()?.charAt(0)?.toUpperCase()+
+          feedback?.toString()?.slice(1)}
         onChange={(e) => setFeedback(e.target.value)}
       />
       <Button

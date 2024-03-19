@@ -1,13 +1,16 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { CircleButton } from '../new-architecture/shared';
 import { px } from '../new-architecture/utils';
+import { authActiveType } from '../selectors/auth';
 import { TypesIcon } from '../types/TypesIcon';
 
 export const Menu = ({ activeId }) => {
   const navigate = useNavigate();
+  const activeType = useSelector(authActiveType);
 
   return (
     <>
@@ -17,7 +20,7 @@ export const Menu = ({ activeId }) => {
         style={{
           position: 'absolute',
           top: px(60),
-          minHeight: `calc(100% - ${px(60)})`,
+          minHeight: `calc(100dvh - ${px(60)})`,
           width: px(320),
           bottom: 0,
           objectFit: 'cover',
@@ -225,6 +228,7 @@ export const Menu = ({ activeId }) => {
           }
         />
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(136),
@@ -242,7 +246,15 @@ export const Menu = ({ activeId }) => {
           }}
         />
         <CircleButton
-          onClick={() => navigate(activeId ? '/profile' : '/user-object')}
+          onClick={() =>
+            navigate(
+              activeId
+                ? '/profile'
+                : activeType === 'object' || activeType === 'administeredObject'
+                  ? '/user-object'
+                  : '/user-competition',
+            )
+          }
           style={{
             position: 'absolute',
             top: px(181),
@@ -260,6 +272,7 @@ export const Menu = ({ activeId }) => {
           }}
         />
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(216),
@@ -446,6 +459,7 @@ export const Menu = ({ activeId }) => {
           />
         )}
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(481),

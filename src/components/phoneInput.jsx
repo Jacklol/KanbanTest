@@ -98,7 +98,7 @@ export const PhoneInput = ({ handleChangePhone, phone, setPhone, error, disabled
               <div
                 key={item?.id}
                 className=" flex shrink-0  cursor-pointer justify-between border-b-[2px] border-solid border-black border-opacity-30  bg-white"
-                onClick={() => setSelectedCountry(item)}
+                onClick={item?.name === 'Россия' ? () => setSelectedCountry(item) : () => {}}
                 style={{
                   height: px(70),
                   paddingTop: px(19),
