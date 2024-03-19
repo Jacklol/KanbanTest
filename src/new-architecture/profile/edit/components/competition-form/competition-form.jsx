@@ -616,9 +616,9 @@ export const CompetitionForm = ({ competition }) => {
               bluePlaceholder
             />
             <StyledInput
-              id={16}
+              id={15}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.id}
+              value={fields?.contacts?.cabinetId}
               onChange={() => {}}
               title="ID кабинета"
               textOpacity={50}
