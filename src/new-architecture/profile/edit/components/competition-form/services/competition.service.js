@@ -65,7 +65,7 @@ export const updateCompetition = async (dispatch, competition, fields) => {
         id: competition?.id,
       }),
       updateCompetitionsContacts({
-        id: competition?.id,
+        id: competition?.contacts?.id,
         contactsData: {
           country: fields?.contacts?.country,
           region: fields?.contacts?.region,

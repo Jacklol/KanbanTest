@@ -15,6 +15,7 @@ import { getEvent } from '../../../actions/event';
 import { Button } from '../../../components';
 import { authActiveIdSelector } from '../../../selectors/auth';
 import { competitionProtocolsSelector } from '../../../selectors/competition';
+import { updateCompetition } from '../../profile/edit/components/competition-form/services/competition.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../shared';
 import { capitalizeFirstLetter, px } from '../../utils';
 import { urlToBlob } from '../../utils/blob';
@@ -68,8 +69,13 @@ export const ProtocolPage = () => {
     });
   }, [JSON.stringify(images), index]);
 
-  const handleNavigateObject = () => {
-    navigate(`/profile/edit`);
+  const handleNavigateObject = async () => {
+    if (state.prevPath) {
+      navigate('/user-object');
+    } else {
+      await updateCompetition(dispatch, state?.competition, state?.fields);
+      navigate(`/profile/edit`);
+    }
   };
 
   const del = async () => {
@@ -139,10 +145,11 @@ export const ProtocolPage = () => {
     <div className="global-container ">
       <main>
         <BackButton
-          onClick={() => {
-            if (state) {
+          onClick={async () => {
+            if (state.prevPath) {
               navigate('/user-competition');
             } else {
+              await updateCompetition(dispatch, state?.competition, state?.fields);
               navigate(`/profile/edit`);
             }
           }}
