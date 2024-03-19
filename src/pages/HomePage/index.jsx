@@ -44,7 +44,7 @@ import { TypesIcon } from '../../types/TypesIcon';
 
 export const HomePage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -128,6 +128,8 @@ export const HomePage = () => {
     }
   }, []);
 
+  /* useEffect(() => {if (hash === '#privacy') window.scrollTo(0, document.body.scrollHeight)}, []); */
+
   useEffect(() => {
     if (subscription.trim() === '') {
       setIsChecked(false);
@@ -152,7 +154,8 @@ export const HomePage = () => {
   }, [profile?.id]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (hash.includes('#privacy')) window.scrollTo(0, document.body.scrollHeight);
+    else window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
