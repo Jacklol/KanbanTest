@@ -223,7 +223,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+              activeType !== 'competition' &&
+              (activeId &&
+              activeId !== 100_000_000 &&
+              activeType !== 'administeredProfile' &&
+              activeType !== 'competition'
                 ? logo
                 : profile?.id) ? (
                 <div

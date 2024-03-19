@@ -11,8 +11,9 @@ import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
+import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionLogoSelector, competitionSelector } from '../../selectors/competition';
+import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -30,7 +31,6 @@ export const AccountControl = () => {
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
   const adm = useSelector(adminsSelector);
-  const competitionLogo = useSelector(competitionLogoSelector);
 
   const admins =
     activeType === 'object'
@@ -69,41 +69,6 @@ export const AccountControl = () => {
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
-
-  const getImageUrl = () => {
-    if (activeType === 'object') {
-      const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
-      if (logo) {
-        return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
-      }
-    }
-    if (activeType === 'competition') {
-      if (competitionLogo) {
-        return `${process.env.REACT_APP_STATIC_URL}${competitionLogo}`;
-      }
-    }
-    const avatar = profile?.avatar?.url;
-    if (avatar) {
-      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
-    }
-  };
-
-  const getPlasholderName = () => {
-    if (activeType === 'object') {
-      if (event?.name) {
-        return event.name?.charAt(0)?.toUpperCase();
-      }
-    }
-    if (activeType === 'competition') {
-      if (competition?.name) {
-        return competition.name?.charAt(0)?.toUpperCase();
-      }
-    }
-    if (profile?.name) {
-      return profile.name?.charAt(0)?.toUpperCase();
-    }
-    return '';
-  };
 
   return (
     <Main
@@ -159,10 +124,10 @@ export const AccountControl = () => {
             paddingTop: px(5),
           }}
         >
-          {getImageUrl() ? (
+          {getImageUrl(activeType, event, competition, profile) ? (
             <img
               className="rounded-[50%]"
-              src={getImageUrl()}
+              src={getImageUrl(activeType, event, competition, profile)}
               alt="user"
               style={{
                 height: px(60),
@@ -175,7 +140,7 @@ export const AccountControl = () => {
               className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
             >
               <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-                {getPlasholderName()}
+                {getPlasholderName(activeType, event, competition, profile)}
               </p>
             </div>
           )}

@@ -341,8 +341,8 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/protocols`)}
-              onAdd={() => navigate(`/protocols`)}
+              onEdit={() => navigate(`/protocols`, { state: { competition, fields } })}
+              onAdd={() => navigate(`/protocols`, { state: { competition, fields } })}
               crop={{
                 width: 141,
                 height: 216,
@@ -616,9 +616,9 @@ export const CompetitionForm = ({ competition }) => {
               bluePlaceholder
             />
             <StyledInput
-              id={16}
+              id={15}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.id}
+              value={fields?.contacts?.cabinetId}
               onChange={() => {}}
               title="ID кабинета"
               textOpacity={50}
