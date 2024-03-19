@@ -615,7 +615,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
       }),
     [currentSector?.priceGroup?.prices, eventType],
   );
-  console.log(tariffCards);
+  console.log(currentSector);
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -1446,6 +1446,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       { label: 'Промокоды', value: 'promo' },
                       { label: 'Купоны', value: 'ticket' },
                     ].filter(item => currentSector?.accessGroup?.discounts?.includes(item?.value))}
+                  />
+                )}
+                {currentSector?.accessGroup?.booking.length > 0 && (
+                  <FieldGroupView
+                    title="Бронирование при наличии"
+                    options={{ fontLabel: 20, noHide: true }}
+                    items={[
+                      { label: 'Фото ваших выездов', value: 'tripsPhoto' },
+                      { label: 'Клубная карта', value: 'card' },
+                      { label: 'Рекомендации', value: 'recomendation' },
+                      { label: 'Спортивная команда', value: 'team' },
+                      { label: 'Спортивный клуб', value: 'club' },
+                      { label: 'Книжка спортсмена', value: 'book' },
+                    ].filter(item => currentSector?.accessGroup?.booking?.includes(item?.value))}
                   />
                 )}
               </div>
