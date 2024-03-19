@@ -15,12 +15,8 @@ import {
 /* import { getEvent as getEventApi } from '../../api/event'; */
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-/* import { eventSelector } from '../../selectors/event'; */
-/* import { galleryObjectSelector } from '../../selectors/get-event'; */
-import { CookiesModal } from '../../components/cookies-modal';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
-import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { userCompetitionData } from '../../constants/Component/user-competition';
 import { addLeadingZeros } from '../../constants/Function';
@@ -33,6 +29,8 @@ import {
   competitionLogoSelector,
   competitionSelector,
 } from '../../selectors/competition';
+/* import { eventSelector } from '../../selectors/event'; */
+/* import { galleryObjectSelector } from '../../selectors/get-event'; */
 
 const removeAttachments = async (eventId, type) => {
   const {
@@ -60,8 +58,6 @@ export const UserCompetitionPage = () => {
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
-  const [openCookies, setOpenCookies] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
 
   const gallery = useSelector(competitionGallerySelector); // TODO
   // eslint-disable-next-line unicorn/consistent-function-scoping
@@ -307,28 +303,12 @@ export const UserCompetitionPage = () => {
         >
           <Banner />
         </div>
-        <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
+        <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
         />
       </main>
-      {openCookies && (
-        <CookiesModal
-          isOpen={openCookies}
-          onClose={() => {
-            setOpenCookies(false);
-          }}
-        />
-      )}
-      {openPrivacy && (
-        <PrivacyPolicyModal
-          isOpen={openPrivacy}
-          onClose={() => {
-            setOpenPrivacy(false);
-          }}
-        />
-      )}
     </div>
   );
 };

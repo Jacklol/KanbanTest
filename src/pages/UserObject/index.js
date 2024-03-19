@@ -9,9 +9,7 @@ import { addAttachment, deleteAttachment } from '../../api/attachment';
 import { getEvent as getEventApi } from '../../api/event';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { CookiesModal } from '../../components/cookies-modal';
 import { Icon } from '../../components/Icon';
-import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { userObjectData } from '../../constants/Component/user-object';
 import { px } from '../../constants/Px';
@@ -43,8 +41,6 @@ export const UserObjectPage = () => {
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
-  const [openCookies, setOpenCookies] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
 
   const {
     updateFunction: updateProfileFunction,
@@ -322,28 +318,12 @@ export const UserObjectPage = () => {
         >
           <Banner />
         </div>
-        <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
+        <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
         />
       </main>
-      {openCookies && (
-        <CookiesModal
-          isOpen={openCookies}
-          onClose={() => {
-            setOpenCookies(false);
-          }}
-        />
-      )}
-      {openPrivacy && (
-        <PrivacyPolicyModal
-          isOpen={openPrivacy}
-          onClose={() => {
-            setOpenPrivacy(false);
-          }}
-        />
-      )}
     </div>
   );
 };

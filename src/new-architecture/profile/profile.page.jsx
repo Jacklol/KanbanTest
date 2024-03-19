@@ -6,10 +6,8 @@ import { getProfile, getProfileById, profileAvatar } from '../../actions/profile
 import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { CookiesModal } from '../../components/cookies-modal';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
-import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
@@ -225,8 +223,6 @@ export const ProfilePage = () => {
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
-  const [openCookies, setOpenCookies] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
 
   const navigeRoute = link => {
     navigate(`/${link}`, { state: { prevPath: pathname } });
@@ -541,28 +537,12 @@ export const ProfilePage = () => {
             <Banner />
           </div>
         )}
-        <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
+        <Footer />
         <ScrollUpToTopArrow
           scrollActive={scrollActiveBottom}
           handleScrollToTop={handleScrollToTop}
         />
       </main>
-      {openCookies && (
-        <CookiesModal
-          isOpen={openCookies}
-          onClose={() => {
-            setOpenCookies(false);
-          }}
-        />
-      )}
-      {openPrivacy && (
-        <PrivacyPolicyModal
-          isOpen={openPrivacy}
-          onClose={() => {
-            setOpenPrivacy(false);
-          }}
-        />
-      )}
     </div>
   );
 };
