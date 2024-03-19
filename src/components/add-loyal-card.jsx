@@ -1,10 +1,6 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 
-import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import qrCode from '../assets/images/qr-code.png';
-import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
 
 export const AddLoyalCard = ({
@@ -149,7 +145,7 @@ export const AddLoyalCard = ({
         <img src={qrCode} alt="qr-code" style={{ width: px(118), height: px(118) }} />
       </div>
       <p style={{ fontSize: px(15), lineHeight: px(20) }} className="font-normal">
-        {cardId ? addLeadingZeros(cardId?.toString()) : '000000000000'}
+        {cardId ? cardId?.toString() : ''}
       </p>
     </div>
   </div>

@@ -199,6 +199,7 @@ export const AddLoyalCardPage = () => {
                 ),
               },
             ]}
+            clickable
           />
           <CardInformation
             data={[
@@ -244,6 +245,7 @@ export const AddLoyalCardPage = () => {
                 },
               },
             ]}
+            clickable
           />
           <Picker
             singleItem
@@ -448,7 +450,6 @@ export const AddLoyalCardPage = () => {
               },
             ]}
             dropDown
-            cardHolder
           />
           <Button
             onClick={onClickButtonSubmit}

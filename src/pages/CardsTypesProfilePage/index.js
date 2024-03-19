@@ -200,11 +200,9 @@ export const CardsTypesProfilePage = () => {
                         value: sortedCards?.[activeIndex]?.card?.receiptConditions,
                       },
                     ]}
-                    cardHolder
                   />
                   <CardInformation
                     key={`cardInfoDropDowns-${activeIndex}`}
-                    handleComponentClick={handleComponentClick}
                     data={[
                       {
                         id: 1,
@@ -244,7 +242,6 @@ export const CardsTypesProfilePage = () => {
                       },
                     ]}
                     dropDown
-                    cardHolder
                   />
                   {sortOption?.id !== 6 && (
                     <Button
