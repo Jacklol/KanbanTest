@@ -71,4 +71,5 @@ export const routes = {
   userObject: '/user-object',
   userCompetition: '/user-competition',
   deleteCard: '/delete-card',
+  privacy: '/privacy',
 };

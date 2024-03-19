@@ -136,6 +136,7 @@ export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
         </div>
         <div className="footer__bottom-links">
           <p
+            id="privacy"
             aria-hidden
             style={{ fontSize: px(15), lineHeight: px(20) }}
             className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
