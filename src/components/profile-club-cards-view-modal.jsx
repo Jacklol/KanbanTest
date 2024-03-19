@@ -1,51 +1,54 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { SwiperSlide } from 'swiper/react';
 
 import { addLeadingZeros, formattedExpirationDate, standartDate } from '../constants/Function';
 import { px } from '../constants/Px';
 import { BackButton } from '../new-architecture/shared';
+import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { FooterSlider } from './footer-slider';
 import { LoyalCard } from './loyal-card';
 import { LoyaltyCard } from './loyalty-card';
+import { format2DigitDate } from '../new-architecture/utils';
 
 export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeCardId, setActiveCardId] = useState();
+  const [showCardTypeView, setShowCardTypeView] = useState(false);
+  const [activeCardView, setActiveCardView] = useState();
+  const [cardHolderId, setCardHolderId] = useState();
+
   console.log('data', data);
-  const profileClubCard = useMemo(
+  const cards = useMemo(
     () =>
       data?.map(item => ({
-        bgImg: item?.card?.image?.url,
-        profileName: item?.profile?.name,
-        cardName: item?.card?.name,
-        cardDiscount: item?.card?.cardDiscount,
-        openUntill: formattedExpirationDate(item.openUntill),
-        logoSrc: item?.card?.event?.EventAttachment?.filter(
-          attachment => attachment.type === 'LOGO',
-        )[0]?.imageUrl,
-        displayLogo: item?.card?.displayLogo,
-        profile: {
-          location:
-            item?.profile?.town && item?.profile?.country
-              ? `${item?.profile?.town}, ${item?.profile?.country}`
-              : item?.profile?.country
-                ? `${item?.profile?.country}`
-                : item?.profile?.town
-                  ? `${item?.profile?.town}`
-                  : '',
-          profileId: item?.profileId?.toString(),
-          profileName: item.profile?.name,
-          profileLogo: item?.profile?.avatar?.url,
-          createdAt: standartDate(item.createdAt),
-          openUntill: standartDate(item.openUntill),
-          cardNumber: item?.cardId?.toString(),
-          cardName: item.card?.name,
+        clubCardHolder: {
+          blockedUntill: item?.blockedUntill,
+          cardId: item?.cardId,
+          createdAt: item?.createdAt,
+          deletedAt: item?.deletedAt,
+          id: item?.cardId,
+          message: item?.message,
+          openUntill: item?.openUntill,
+          plasticNumber: item?.plasticNumber,
+          cardDiscount: item?.card?.cardDiscount,
+          event: item?.card?.event,
+          name: item?.card?.name,
+          image: item?.card?.image,
+          card: item?.card,
+          profile: item?.profile,
         },
+        id: item?.id,
+        profileId: item?.profileId.toString(),
+        cardDiscount: item?.card?.cardDiscount,
+        openUntill: item?.openUntill,
+        profile: item?.profile,
       })),
     [data],
   );
+  useEffect(() => {
+    console.log('cards----------', cards);
+  }, [cards]);
   return (
-    <div className="fixed top-0 z-[1001] h-full w-full max-w-[768px] bg-white">
+    <div className="fixed top-0 z-[32] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">
@@ -76,7 +79,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                 >
                   Виртуальные карты лояльности для постоянных гостей.
                 </p>
-                {profileClubCard?.length > 0 ? (
+                {cards?.length > 0 ? (
                   <>
                     <div
                       className="w-full"
@@ -94,20 +97,23 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                         }}
                         centeredSlides
                       >
-                        {profileClubCard?.map(item => (
+                        {cards?.map(item => (
                           <SwiperSlide key={item?.id} className="swiper-slide">
                             <div className="flex w-full justify-center ">
                               <LoyalCard
                                 color="#fff"
                                 data={{
-                                  bgImg: item?.bgImg,
-                                  ownerName: item?.profileName,
-                                  cardType: item?.cardName,
+                                  bgImg: item?.clubCardHolder?.image?.url,
+                                  ownerName: item?.profile?.name,
+                                  cardType: item?.clubCardHolder?.card?.name,
                                   percent: item?.cardDiscount,
-                                  openUntill: item?.openUntill,
+                                  openUntill: format2DigitDate(item?.openUntill),
                                   logo: {
-                                    logoSrc: item?.logoSrc,
-                                    showLogo: item?.displayLogo,
+                                    logoSrc:
+                                      item?.clubCardHolder?.card?.event?.EventAttachment?.find(
+                                        attachment => attachment.type === 'LOGO',
+                                      )?.imageUrl || '',
+                                    showLogo: item?.clubCardHolder?.card?.displayLogo,
                                   },
                                 }}
                               />
@@ -127,24 +133,32 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                       className="flex flex-col"
                     >
                       <LoyaltyCard
-                        key={profileClubCard?.[activeIndex]?.id}
+                        key={cards?.[activeIndex]?.id}
                         data={{
-                          location: profileClubCard?.[activeIndex]?.profile?.location,
-                          profileId: profileClubCard?.[activeIndex]?.profile?.profileId,
-                          profileName: profileClubCard?.[activeIndex]?.profile?.profileName,
-                          profileLogo: profileClubCard?.[activeIndex]?.profile?.profileLogo,
-                          createdAt: profileClubCard?.[activeIndex]?.profile?.createdAt,
-                          openUntill: profileClubCard?.[activeIndex]?.profile?.openUntill,
-                          cardNumber: profileClubCard?.[activeIndex]?.profile?.cardNumber,
-                          cardName: profileClubCard?.[activeIndex]?.profile?.cardName,
+                          location:
+                            cards?.[activeIndex]?.profile?.town ||
+                            ('' && cards?.[activeIndex]?.profile?.country) ||
+                            ''
+                              ? `${cards?.[activeIndex]?.profile?.town || ''}, ${
+                                  cards?.[activeIndex]?.profile?.country || ''
+                                }`
+                              : `${cards?.[activeIndex]?.profile?.town || ''}${
+                                  cards?.[activeIndex]?.profile?.country || ''
+                                }`,
+                          profileId: cards?.[activeIndex]?.profileId?.toString(),
+                          profileName: cards?.[activeIndex]?.profile?.name,
+                          profileLogo: cards?.[activeIndex]?.profile?.avatar?.url,
+                          createdAt: standartDate(cards?.[activeIndex].clubCardHolder?.createdAt),
+                          openUntill: standartDate(cards?.[activeIndex].clubCardHolder?.openUntill),
+                          cardNumber: cards?.[activeIndex]?.clubCardHolder?.id.toString(),
+                          cardName: cards?.[activeIndex]?.clubCardHolder?.name,
                         }}
-                        type={profileClubCard?.[activeIndex]?.profile?.cardName}
-                        onChangeCardId={() =>
-                          setActiveCardId(
-                            addLeadingZeros(profileClubCard?.[activeIndex]?.id?.toString()),
-                          )
-                        }
-                        activeCardId={activeCardId}
+                        type={cards?.[activeIndex]?.profile?.cardName}
+                        onChangeCardId={() => {
+                          setActiveCardView(cards?.[activeIndex]?.clubCardHolder);
+                          setCardHolderId(cards?.[activeIndex]);
+                          setShowCardTypeView(true);
+                        }}
                       />
                     </div>
                   </>
@@ -169,6 +183,15 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
             </div>
           </div>
         </div>
+        {showCardTypeView && (
+          <ClubCardViewModal
+            showCardTypeView={showCardTypeView}
+            setShowCardTypeView={setShowCardTypeView}
+            data={activeCardView}
+            cardHolderId={cardHolderId}
+            setCardHolderId={setCardHolderId}
+          />
+        )}
       </div>
     </div>
   );

@@ -32,7 +32,6 @@ export const ClubCardViewModal = ({
   cardHolderId,
   setCardHolderId,
 }) => {
-  console.log('cardHolderId', cardHolderId);
   useEffect(() => {
     if (showCardTypeView) {
       document.documentElement.classList.add('lock');
@@ -43,12 +42,20 @@ export const ClubCardViewModal = ({
   }, [showCardTypeView]);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [disabledButtonBlock, setDisabledButtonBlock] = useState(false);
   const [event, setEvent] = useState();
   const [toggle, setToggle] = useState(false);
+  const [time, setTime] = useState({
+    hour: event?.blockStartAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
+  });
+  const [startDate, setStartDate] = useState({
+    day: event?.blockStartAt?.slice(8, 10) || `${new Date()?.getDate()}` || '1',
+    month:
+      event?.blockStartAt?.slice(5, 7) || selectionsDate?.month[new Date()?.getMonth()] || 'Январь',
+    year: event?.blockStartAt?.slice(0, 4) || `${new Date()?.getFullYear()}` || '2023',
+  });
   const [endTime, setEndTime] = useState({
     hour: event?.blockEndsAt?.slice(11, 16) || `${new Date()?.getHours()}:00` || '1',
   });
@@ -72,7 +79,7 @@ export const ClubCardViewModal = ({
       cardIdToShow: data?.id,
       cardId: cardHolderId ? cardHolderId?.id : data?.id,
       logoUrl: cardHolderId
-        ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
+        ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO').imageUrl
         : data?.card?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
             ?.imageUrl || '',
       cardDiscount: `${cardHolderId ? data?.cardDiscount : data?.card?.cardDiscount}%` || '',
@@ -94,6 +101,9 @@ export const ClubCardViewModal = ({
     }),
     [cardHolderId, data],
   );
+  useEffect(() => {
+    console.log('clubCardData', clubCardData);
+  }, [clubCardData]);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -160,12 +170,7 @@ export const ClubCardViewModal = ({
             <div className="scrollable-container max-h-full">
               <BackButton
                 onClick={() => {
-                  if (cardHolderId) {
-                    navigate(`/club-cards`);
-                    setShowCardTypeView(false);
-                  } else {
-                    setShowCardTypeView(false);
-                  }
+                  setShowCardTypeView(false);
                 }}
               />
               <div
@@ -570,54 +575,6 @@ export const ClubCardViewModal = ({
                     />
                   )}
                   {cardHolderId && (
-                    <DatePicker
-                      singleItem={id === 1 || id === 3}
-                      title="Календарь"
-                      setShow={setShow}
-                      show={show}
-                      isDate={id === 2 || id === 4}
-                      data={
-                        id === 2 || id === 4
-                          ? {
-                              ...selectionsDate,
-                              day: selectionsDate?.day?.slice(
-                                0,
-                                1 +
-                                  getDaysInMonth(
-                                    startDate?.year,
-                                    selectionsDate?.month?.indexOf(startDate?.month) + 1,
-                                  ),
-                              ),
-                            }
-                          : timeDate
-                      }
-                      setPickerValue={
-                        id === 1
-                          ? setTime
-                          : id === 2
-                            ? setStartDate
-                            : id === 3
-                              ? setEndTime
-                              : id === 4
-                                ? setEndDate
-                                : () => {}
-                      }
-                      pickerValue={
-                        id === 1
-                          ? time
-                          : id === 2
-                            ? startDate
-                            : id === 3
-                              ? endTime
-                              : id === 4
-                                ? endDate
-                                : ''
-                      }
-                      buttonTitle="Применить"
-                      isLine
-                    />
-                  )}
-                  {cardHolderId && (
                     <Button
                       onClick={() => {
                         setShowAlertBlockCard(true);
@@ -655,6 +612,54 @@ export const ClubCardViewModal = ({
               )}
             </div>
           </div>
+          {cardHolderId && (
+            <DatePicker
+              singleItem={id === 1 || id === 3}
+              title="Календарь"
+              setShow={setShow}
+              show={show}
+              isDate={id === 2 || id === 4}
+              data={
+                id === 2 || id === 4
+                  ? {
+                      ...selectionsDate,
+                      day: selectionsDate?.day?.slice(
+                        0,
+                        1 +
+                          getDaysInMonth(
+                            startDate?.year,
+                            selectionsDate?.month?.indexOf(startDate?.month) + 1,
+                          ),
+                      ),
+                    }
+                  : timeDate
+              }
+              setPickerValue={
+                id === 1
+                  ? setTime
+                  : id === 2
+                    ? setStartDate
+                    : id === 3
+                      ? setEndTime
+                      : id === 4
+                        ? setEndDate
+                        : () => {}
+              }
+              pickerValue={
+                id === 1
+                  ? time
+                  : id === 2
+                    ? startDate
+                    : id === 3
+                      ? endTime
+                      : id === 4
+                        ? endDate
+                        : ''
+              }
+              buttonTitle="Применить"
+              isLine
+            />
+          )}
         </div>
       </div>
       {showAlertBlockCard && (

@@ -29,7 +29,6 @@ export const ClubCardsPage = () => {
   const [showSortModal, setShowSortModal] = useState(false);
   const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeCardId, setActiveCardId] = useState();
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [event, setEvent] = useState([]);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
@@ -79,7 +78,7 @@ export const ClubCardsPage = () => {
     }
     return cards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
   }, [cards, activeIndex, sortOption, cardHolderId]);
-
+  console.log('card?.event', event);
   const slider = useMemo(
     () =>
       sortedCards?.map(card => ({
@@ -88,7 +87,8 @@ export const ClubCardsPage = () => {
           cardType: card?.name,
           cardDiscount: card?.cardDiscount,
           displayLogo: card?.displayLogo,
-          logoSrc: card?.event?.image,
+          logoSrc: card?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
+            ?.imageUrl,
           openUntill: format2DigitDate(card?.openUntill),
         },
       })),
@@ -98,6 +98,7 @@ export const ClubCardsPage = () => {
     if (activeId) {
       dispatch(getCards({ eventId: activeId }));
     }
+  }, [activeId, cardHolderId]);
   }, [activeId]);
 
   return (
@@ -154,10 +155,8 @@ export const ClubCardsPage = () => {
                             percent: item?.data?.cardDiscount,
                             openUntill: item?.data?.openUntill,
                             logo: {
-                              logoSrc: event?.EventAttachment?.filter(
-                                attachment => attachment.type === 'LOGO',
-                              )[0]?.imageUrl,
-                              showLogo: item?.showLogo,
+                              logoSrc: item?.data?.logoSrc,
+                              showLogo: item?.data?.displayLogo,
                             },
                           }}
                         />
@@ -217,7 +216,6 @@ export const ClubCardsPage = () => {
                       setCardHolderId(item);
                       setShowCardTypeView(true);
                     }}
-                    activeCardId={activeCardId}
                   />
                 ))
               ) : (
