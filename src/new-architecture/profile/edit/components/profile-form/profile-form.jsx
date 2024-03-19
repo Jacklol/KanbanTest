@@ -8,6 +8,8 @@ import { getProfileById } from '../../../../../actions/profile';
 import { getProfileById as getProfileByIdRequest } from '../../../../../api/profile';
 import ad7Image from '../../../../../assets/images/ads/7.png';
 import { Checkboxes, Footer, SettingProfileTitles } from '../../../../../components';
+import { CookiesModal } from '../../../../../components/cookies-modal';
+import { PrivacyPolicyModal } from '../../../../../components/privacy-policy-modal';
 import { StyledInput } from '../../../../../components/styled-input';
 import { addLeadingZeros, getFormatDate } from '../../../../../constants/Function';
 import { authActiveType } from '../../../../../selectors/auth';
@@ -35,6 +37,9 @@ export const ProfileForm = ({ profile }) => {
 
   const [other1, setOther1] = useState('');
   const [other2, setOther2] = useState('');
+
+  const [openCookies, setOpenCookies] = useState(false);
+  const [openPrivacy, setOpenPrivacy] = useState(false);
 
   useEffect(() => {
     const rec1 = fields?.recommends?.[0];
@@ -708,9 +713,25 @@ export const ProfileForm = ({ profile }) => {
             marginBottom: px(-80),
           }}
         >
-          <Footer />
+          <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
         </div>
       </div>
+      {openCookies && (
+        <CookiesModal
+          isOpen={openCookies}
+          onClose={() => {
+            setOpenCookies(false);
+          }}
+        />
+      )}
+      {openPrivacy && (
+        <PrivacyPolicyModal
+          isOpen={openPrivacy}
+          onClose={() => {
+            setOpenPrivacy(false);
+          }}
+        />
+      )}
     </>
   );
 };
