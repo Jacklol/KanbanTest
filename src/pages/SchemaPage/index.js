@@ -208,14 +208,14 @@ export const SchemaPage = () => {
         />
         <div
           style={{
-            marginTop: px(29),
+            marginTop: px(25),
           }}
         >
           <div
             style={{
               paddingLeft: px(15),
               paddingRight: px(15),
-              paddingBottom: px(20),
+              paddingBottom: px(22),
             }}
           >
             <p
@@ -230,7 +230,7 @@ export const SchemaPage = () => {
 
             <p
               className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
             >
               {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
             </p>
@@ -256,17 +256,40 @@ export const SchemaPage = () => {
               paddingLeft: px(15),
               paddingRight: px(15),
               paddingBottom: px(10),
-              paddingTop: px(20),
+              paddingTop: px(25),
             }}
           >
+            <div
+              style={{
+                paddingBottom: px(22),
+              }}
+            >
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                Название файла
+              </p>
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+              >
+                Редактируйте по вашему усмотрению
+              </p>
+            </div>
             <Textarea
               maxLength={36}
-              placeholder="Введите текст не более 36 знаков"
+              placeholder={`Введите текст не более\n34 знаков`}
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
               style={{
                 height: px(130),
-                marginBottom: px(20),
                 paddingTop: px(4),
                 paddingLeft: px(18),
                 paddingRight: px(18),
@@ -286,7 +309,7 @@ export const SchemaPage = () => {
         >
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={40}
+            marginTop={30}
             height={60}
             borderRadius={0}
             disabled={images && (!images[index]?.src || !inputsData?.title)}
