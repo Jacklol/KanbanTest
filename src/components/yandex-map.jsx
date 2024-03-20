@@ -2,18 +2,12 @@
 /* eslint-disable unicorn/prefer-array-flat-map */
 /* eslint-disable unicorn/no-null */
 import { Map, Placemark, YMaps } from '@pbe/react-yandex-maps';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
-import defultPlacemark from '../assets/images/placemarks/default.svg';
-import defaultFavPlacemark from '../assets/images/placemarks/default-fav.svg';
-import halfPlacemark from '../assets/images/placemarks/half-sport.svg';
-import halfFavPlacemark from '../assets/images/placemarks/half-sport-fav.svg';
-import sportPlacemark from '../assets/images/placemarks/sport.svg';
-import sportFavPlacemark from '../assets/images/placemarks/sport-fav.svg';
 import { px } from '../constants/Px';
 import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
@@ -90,33 +84,18 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
     ?.map(sg => sg.promotions)
     ?.flat();
   let promo = 0;
+
+  const findMax = value => {
+    if (value && value !== '0 %' && +value.slice(0, -1) > promo) promo = value.slice(0, -1);
+  };
+
   if (promotionArr) {
     for (const pr of promotionArr) {
-      if (pr.caughtValue && pr.caughtValue !== '0 %') {
-        if (+pr.caughtValue.slice(0, -1) > promo) {
-          promo = pr.caughtValue.slice(0, -1);
-        }
-      }
-      if (pr.withNormValue && pr.withNormValue !== '0 %') {
-        if (+pr.withNormValue.slice(0, -1) > promo) {
-          promo = pr.withNormValue.slice(0, -1);
-        }
-      }
-      if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-        if (+pr.withoutNormValue.slice(0, -1) > promo) {
-          promo = pr.withoutNormValue.slice(0, -1);
-        }
-      }
-      if (pr.helpValue && pr.helpValue !== '0 %') {
-        if (+pr.helpValue.slice(0, -1) > promo) {
-          promo = pr.helpValue.slice(0, -1);
-        }
-      }
-      if (pr.cost && pr.cost !== '0 %') {
-        if (+pr.cost.slice(0, -1) > promo) {
-          promo = pr.cost.slice(0, -1);
-        }
-      }
+      findMax(pr.caughtValue);
+      findMax(pr.withNormValue);
+      findMax(pr.withoutNormValue);
+      findMax(pr.helpValue);
+      findMax(pr.cost);
     }
   }
 
@@ -147,9 +126,14 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     if (auth) dispatch(getFavourites());
   }, []);
 
+  const isFavorite = useMemo(
+    () => favouritesCards?.some(item => item?.eventId === selectedCard?.id),
+    [favouritesCards, selectedCard],
+  );
+
   const handleNavigateLogin = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.eventId === selectedCard?.id))
+      if (isFavorite)
         dispatch(
           deleteFavourites({
             id: favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id,
@@ -160,8 +144,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
       navigate('/login');
     }
   };
-
-  console.log('rerender', cards);
 
   return (
     <div className="map-container">
@@ -276,15 +258,9 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                     viewBox: '0 0 27.5 26.233',
                     width: px(27.5),
                     height: px(26.233),
-                    fill: favouritesCards?.some(item => item?.eventId === selectedCard?.id)
-                      ? 'white'
-                      : '#0a84fe',
+                    fill: isFavorite ? 'white' : '#0a84fe',
                   }}
-                  className={`${
-                    favouritesCards?.some(item => item?.eventId === selectedCard?.id)
-                      ? '!bg-[#39CA1C]'
-                      : '!bg-[#ffffff]'
-                  }`}
+                  className={`${isFavorite ? '!bg-[#39CA1C]' : '!bg-[#ffffff]'}`}
                 />
               </div>
             </div>
