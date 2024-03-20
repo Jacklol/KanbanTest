@@ -287,6 +287,7 @@ export const formattedExpirationDate = openUntillDate => {
   }
   return '00/00';
 };
+
 export const convertDateFromObject = options => {
   const opt = {
     year: 'numeric',
@@ -296,12 +297,14 @@ export const convertDateFromObject = options => {
   const { day, month, year } = options;
   const date = new Date();
   if (day && month && year) {
-    date?.setDate(Number(day));
-    date?.setMonth(Number(selectionsDate?.month?.indexOf(month)));
-    date?.setFullYear(Number(year));
+    date.setDate(Number(day));
+    date.setMonth(Number(selectionsDate?.month?.indexOf(month)));
+    date.setFullYear(Number(year));
+
     return date.toLocaleDateString('en-GB', opt)?.replace(/\//g, '.');
   }
   const nextDay = date.getDate() + 1;
-  date?.setDate(nextDay);
+  date.setDate(nextDay);
+
   return date.toLocaleDateString('en-GB', opt)?.replace(/\//g, '.');
 };
