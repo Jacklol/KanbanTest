@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { blockCompetitionCabinet } from '../../actions/competition';
 import { blockEvent } from '../../actions/event';
+import { blockGuideCabinet } from '../../actions/guide';
 import { CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { StyledInput } from '../../components/styled-input';
@@ -21,6 +22,7 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 
 export const BlockTheAccountPage = () => {
   const dispatch = useDispatch();
@@ -35,7 +37,11 @@ export const BlockTheAccountPage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const event = useSelector(
-    activeType === 'competition' ? competitionSelector : eventObjectSelector,
+    activeType === 'competition'
+      ? competitionSelector
+      : activeType === 'guide'
+        ? guideSelector
+        : eventObjectSelector,
   );
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
@@ -84,19 +90,27 @@ export const BlockTheAccountPage = () => {
         activeType === 'competition'
           ? blockCompetitionCabinet({
               data: {
-                /* eventId: activeId, */
                 blockStartsAt: date.toISOString(),
                 blockEndsAt: date.toISOString(),
                 blockMessage: '',
               },
               id: activeId,
             })
-          : blockEvent({
-              eventId: activeId,
-              blockStartsAt: event?.blockStartAt,
-              blockEndsAt: date.toISOString(),
-              blockMessage: '',
-            }),
+          : activeType === 'guide'
+            ? blockGuideCabinet({
+                data: {
+                  blockStartsAt: date.toISOString(),
+                  blockEndsAt: date.toISOString(),
+                  blockMessage: '',
+                },
+                id: activeId,
+              })
+            : blockEvent({
+                eventId: activeId,
+                blockStartsAt: event?.blockStartAt,
+                blockEndsAt: date.toISOString(),
+                blockMessage: '',
+              }),
       );
       navigate('/user-object');
     } else {
@@ -123,24 +137,46 @@ export const BlockTheAccountPage = () => {
               },
               id: activeId,
             })
-          : blockEvent({
-              eventId: activeId,
-              blockStartsAt: `${startDate?.year}-${
-                selectionsDate?.month?.indexOf(startDate?.month) > 9
-                  ? selectionsDate?.month?.indexOf(startDate?.month) + 1
-                  : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-              }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
-                time?.hour
-              }:00.000Z`,
-              blockEndsAt: `${endDate?.year}-${
-                selectionsDate?.month?.indexOf(endDate?.month) > 9
-                  ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-                  : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-              }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour
-              }:00.000Z`,
-              blockMessage: value,
-            }),
+          : activeType === 'guide'
+            ? blockGuideCabinet({
+                data: {
+                  eventId: activeId,
+                  blockStartsAt: `${startDate?.year}-${
+                    selectionsDate?.month?.indexOf(startDate?.month) > 9
+                      ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+                      : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                  }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
+                    time?.hour
+                  }:00.000Z`,
+                  blockEndsAt: `${endDate?.year}-${
+                    selectionsDate?.month?.indexOf(endDate?.month) > 9
+                      ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+                      : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                  }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
+                    endTime?.hour
+                  }:00.000Z`,
+                  blockMessage: value,
+                },
+                id: activeId,
+              })
+            : blockEvent({
+                eventId: activeId,
+                blockStartsAt: `${startDate?.year}-${
+                  selectionsDate?.month?.indexOf(startDate?.month) > 9
+                    ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+                }-${startDate?.day.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
+                  time?.hour
+                }:00.000Z`,
+                blockEndsAt: `${endDate?.year}-${
+                  selectionsDate?.month?.indexOf(endDate?.month) > 9
+                    ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+                }-${endDate?.day.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
+                  endTime?.hour
+                }:00.000Z`,
+                blockMessage: value,
+              }),
       );
       navigate('/holiday', {
         state: {
