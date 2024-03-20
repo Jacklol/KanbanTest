@@ -15,6 +15,8 @@ const optionsFormat = {
   day: '2-digit',
 };
 
+const dayInMilliseconds = 1000 * 60 * 60 * 24;
+
 export const getFormatDate = (dateString, isHours, feedback) => {
   if (dateString) {
     const date = new Date(dateString);
@@ -300,7 +302,7 @@ export const formattedExpirationDate = openUntillDate => {
 };
 
 // eslint-disable-next-line consistent-return
-export const datePlusOneDay = date => new Date(date.getTime() + 1000 * 60 * 60 * 24);
+export const datePlusOneDay = date => new Date(date.getTime() + dayInMilliseconds);
 
 export const getFormatedDate = (date, option = optionsFormat, format = 'en-GB') =>
   date.toLocaleDateString(format, option)?.replace(/\//g, '.');
