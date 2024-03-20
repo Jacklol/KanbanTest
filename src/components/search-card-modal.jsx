@@ -142,7 +142,8 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="font-normal "
           >
-            Поиск Клубной карты по номеру карты {!profileId && 'или ID кабинета владельца'}
+            Поиск Клубной карты по {profileId ? 'номеру карты' : 'номеру телефона'}{' '}
+            {!profileId && 'или ID кабинета владельца'}
           </p>
 
           {buttonTitle && (
@@ -156,8 +157,8 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   onClickButtonGetCardHolder();
                 } else {
                   onClickButtonGetProfileCardHolders();
+                  onClose();
                 }
-                onClose();
               }}
             >
               Найти

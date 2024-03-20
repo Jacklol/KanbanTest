@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SwiperSlide } from 'swiper/react';
 
-import { addLeadingZeros, formattedExpirationDate, standartDate } from '../constants/Function';
+import { standartDate } from '../constants/Function';
 import { px } from '../constants/Px';
-import { BackButton } from '../new-architecture/shared';
+import { BackButton } from '../new-architecture/shared/back-button';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
+import { format2DigitDate } from '../new-architecture/utils';
 import { FooterSlider } from './footer-slider';
 import { LoyalCard } from './loyal-card';
 import { LoyaltyCard } from './loyalty-card';
-import { format2DigitDate } from '../new-architecture/utils';
 
 export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -22,10 +22,9 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
       data?.map(item => ({
         clubCardHolder: {
           blockedUntill: item?.blockedUntill,
-          cardId: item?.cardId,
           createdAt: item?.createdAt,
           deletedAt: item?.deletedAt,
-          id: item?.cardId,
+          id: item?.id,
           message: item?.message,
           openUntill: item?.openUntill,
           plasticNumber: item?.plasticNumber,

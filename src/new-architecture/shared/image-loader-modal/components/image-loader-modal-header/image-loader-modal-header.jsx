@@ -55,7 +55,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
         dragControls?.start(e);
       }}
     >
-      {title || 'Пруд бобровый'}
+      {title || ''}
     </p>
     {isLine && <hr className="w-full text-[#000] opacity-30" />}
   </div>

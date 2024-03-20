@@ -206,7 +206,7 @@ export const ClubCardsPage = () => {
                       profileLogo: item?.profile?.avatar?.url,
                       createdAt: standartDate(item.createdAt),
                       openUntill: standartDate(item.openUntill),
-                      cardNumber: item?.cardId.toString(),
+                      cardNumber: item?.id.toString(),
                       cardName: sortedCards?.[activeIndex]?.name,
                     }}
                     type="Classic"

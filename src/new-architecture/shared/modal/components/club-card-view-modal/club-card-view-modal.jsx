@@ -73,10 +73,12 @@ export const ClubCardViewModal = ({
     setId(value);
     setShow(true);
   };
+  console.log('cardHolderId', cardHolderId);
+  console.log('data', data);
   const clubCardData = useMemo(
     () => ({
       holderId: cardHolderId && `ID: ${cardHolderId?.profileId || ''}`,
-      cardIdToShow: data?.id,
+      cardIdToShow: cardHolderId ? cardHolderId?.id : data?.id,
       cardId: cardHolderId ? cardHolderId?.id : data?.id,
       logoUrl: cardHolderId
         ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO').imageUrl
@@ -328,7 +330,7 @@ export const ClubCardViewModal = ({
                           title: { label: 'Срок действия' },
                           value: format2DigitDate(clubCardData?.openUntill),
                         },
-                        clubCardData?.cardPaymentType !== 'FREE' && {
+                        {
                           id: 4,
                           title: { label: 'Условия получения' },
                           value: clubCardData?.receiptConditions,
