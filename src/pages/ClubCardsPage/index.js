@@ -99,7 +99,6 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId, cardHolderId]);
-  }, [activeId]);
 
   return (
     <>

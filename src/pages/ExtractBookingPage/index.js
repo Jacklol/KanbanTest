@@ -49,6 +49,39 @@ export const ExtractBookingPage = () => {
     year: `${currentYear}` || '2023',
   });
 
+  const dateStart =
+    Number(date?.start?.day) < 10
+      ? `0${date?.start?.day}`
+      : `${date?.start?.day}` +
+        `.${
+          Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1 < 10
+            ? `0${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
+            : `${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
+        }.${String(date?.start?.year)}`;
+
+  const dateEnd =
+    Number(date?.end?.day) < 10
+      ? `0${date?.end?.day}`
+      : `${date?.end?.day}.${
+          Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1 < 10
+            ? `0${Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1}`
+            : Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1
+        }.${String(date?.end?.year)}`;
+
+  const dateEndPlusOneDay =
+    Number(date?.start?.day) + 1 < 10
+      ? `0${Number(date?.start?.day) + 1}`
+      : `${Number(date?.start?.day) + 1}.${
+          Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1 < 10
+            ? `0${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
+            : Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1
+        }.${String(date?.start?.year)}`;
+
+  const commonDate =
+    dateEnd === '0'
+      ? `${dateStart}` + ' ' + `${dateEndPlusOneDay}`
+      : `${dateStart}` + ' ' + `${dateEnd}`;
+
   const onClick = (value, isButton) => {
     if (id === 1) {
       setDate({ ...date, end: value });
@@ -221,17 +254,7 @@ export const ExtractBookingPage = () => {
                 {element.id === 0
                   ? time?.hour
                   : suggestionCopyPeriod?.statistic === 'Выбрать период'
-                    ? `${+date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day}.${
-                        selectionsDate?.month?.indexOf(date?.start?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.start?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.start?.month) + 1
-                      }.${String(date?.start?.year)} ${
-                        +date?.end?.day < 10 ? `0${date?.end?.day}` : date?.end?.day
-                      }.${
-                        selectionsDate?.month?.indexOf(date?.end?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.end?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.end?.month) + 1
-                      }.${String(date?.end?.year)}`
+                    ? `${commonDate}`
                     : statisticsExtractsPage?.[suggestionCopyPeriod?.statistic]}
               </p>
               <hr
