@@ -5,8 +5,11 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 import { cancelDelete, getEvents } from '../../actions/event';
+import { getGuideCabinetByProfile } from '../../actions/guide';
 import { getProfile, getProfileById } from '../../actions/profile';
+import { cancelDeleteGuideCabinet } from '../../api/guide';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
@@ -14,15 +17,16 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
+import { guidesSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
-import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
   const competitions = useSelector(competitionsSelector);
+  const guides = useSelector(guidesSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const [showFilter, setShowFilter] = useState(false);
@@ -84,6 +88,7 @@ export const SelectProfile = () => {
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
         )
+        ?.concat(guides?.map(guide => ({ ...guide, type: 'guide' })))
     : [];
 
   const onClickButtonSubmit = async () => {
@@ -98,6 +103,7 @@ export const SelectProfile = () => {
     dispatch(addActiveObjectId({ id: active }));
     if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
     if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
+    if (cabinetType === 'guide') dispatch(cancelDeleteGuideCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
     navigate(
       active === 100_000_000 || cabinetType === 'administeredProfile'
@@ -121,6 +127,7 @@ export const SelectProfile = () => {
     if (profile?.id) {
       dispatch(getEvents({ profileId: profile?.id }));
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
+      dispatch(getGuideCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
 
