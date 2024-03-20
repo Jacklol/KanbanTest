@@ -7,6 +7,7 @@ import {
   statisticsExtractsPage,
   timeDate,
 } from '../../constants/Component';
+import { convertDateFromObject } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
 export const ExtractBookingPage = () => {
@@ -48,39 +49,6 @@ export const ExtractBookingPage = () => {
     month: selectionsDate?.month[currentMonth] || 'Январь',
     year: `${currentYear}` || '2023',
   });
-
-  const dateStart =
-    Number(date?.start?.day) < 10
-      ? `0${date?.start?.day}`
-      : `${date?.start?.day}` +
-        `.${
-          Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1 < 10
-            ? `0${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
-            : `${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
-        }.${String(date?.start?.year)}`;
-
-  const dateEnd =
-    Number(date?.end?.day) < 10
-      ? `0${date?.end?.day}`
-      : `${date?.end?.day}.${
-          Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1 < 10
-            ? `0${Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1}`
-            : Number(selectionsDate?.month?.indexOf(date?.end?.month)) + 1
-        }.${String(date?.end?.year)}`;
-
-  const dateEndPlusOneDay =
-    Number(date?.start?.day) + 1 < 10
-      ? `0${Number(date?.start?.day) + 1}`
-      : `${Number(date?.start?.day) + 1}.${
-          Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1 < 10
-            ? `0${Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1}`
-            : Number(selectionsDate?.month?.indexOf(date?.start?.month)) + 1
-        }.${String(date?.start?.year)}`;
-
-  const commonDate =
-    dateEnd === '0'
-      ? `${dateStart}` + ' ' + `${dateEndPlusOneDay}`
-      : `${dateStart}` + ' ' + `${dateEnd}`;
 
   const onClick = (value, isButton) => {
     if (id === 1) {
@@ -254,7 +222,7 @@ export const ExtractBookingPage = () => {
                 {element.id === 0
                   ? time?.hour
                   : suggestionCopyPeriod?.statistic === 'Выбрать период'
-                    ? `${commonDate}`
+                    ? `${convertDateFromObject(date?.start)} ${convertDateFromObject(date?.end)}`
                     : statisticsExtractsPage?.[suggestionCopyPeriod?.statistic]}
               </p>
               <hr

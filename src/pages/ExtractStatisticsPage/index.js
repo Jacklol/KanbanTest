@@ -7,6 +7,7 @@ import {
   statisticsExtractsPage,
   timeDate,
 } from '../../constants/Component';
+import { convertDateFromObject } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
 export const ExtractStatisticsPage = () => {
@@ -203,17 +204,7 @@ export const ExtractStatisticsPage = () => {
                 {element.id === 0
                   ? time?.hour
                   : suggestionCopyPeriod?.statistic === 'Выбрать период'
-                    ? `${+date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day}.${
-                        selectionsDate?.month?.indexOf(date?.start?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.start?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.start?.month) + 1
-                      }.${String(date?.start?.year)} ${
-                        +date?.end?.day < 10 ? `0${date?.end?.day}` : date?.end?.day
-                      }.${
-                        selectionsDate?.month?.indexOf(date?.end?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.end?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.end?.month) + 1
-                      }.${String(date?.end?.year)}`
+                    ? `${convertDateFromObject(date?.start)} ${convertDateFromObject(date?.end)}`
                     : statisticsExtractsPage?.[suggestionCopyPeriod?.statistic]}
               </p>
               <hr
