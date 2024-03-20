@@ -651,14 +651,14 @@ export const ObjectNewsPage = () => {
         />
         <div
           style={{
-            marginTop: px(27),
+            marginTop: px(25),
           }}
         >
           <div
             style={{
               paddingLeft: px(15),
               paddingRight: px(15),
-              paddingBottom: px(25),
+              paddingBottom: px(20),
             }}
           >
             <p
@@ -673,7 +673,7 @@ export const ObjectNewsPage = () => {
 
             <p
               className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
             >
               {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
             </p>
