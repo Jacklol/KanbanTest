@@ -81,8 +81,8 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 selectedItems.length > 1 &&
                 selectedItems.includes(
                   locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
+                    ?.find(item => item?.id === selectedLocationId)
+                    ?.sections?.find(item => item?.place[0]?.name === 'free')?.id,
                 )
               ) {
                 setAlert(true);
@@ -100,14 +100,14 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 selectedItems.length > 1 &&
                 (selectedItems.includes(
                   locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
+                    ?.find(item => item?.id === selectedLocationId)
+                    ?.sections?.find(item => item?.place[0]?.name === 'free')?.id,
                 ) ||
-                selectedItems.includes(
-                  locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'winterFromIce')?.id,
-                ))
+                  selectedItems.includes(
+                    locations
+                      ?.find(item => item?.id === selectedLocationId)
+                      ?.sections?.find(item => item?.place[0]?.name === 'winterFromIce')?.id,
+                  ))
               ) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
