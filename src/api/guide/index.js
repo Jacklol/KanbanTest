@@ -20,5 +20,5 @@ export { transferCompetition } from './transfer-competition';
 export { updateCompetitionAttachment } from './update-competition-attachment';
 export { updateCompetitionEvent } from './update-competition-event';
 export { updateCompetitionNews } from './update-competition-news';
-export { updateCompetitionsContacts } from './update-competitions-contacts';
 export { updateGuideCabinet } from './update-guide-cabinet';
+export { updateGuidesContacts } from './update-guide-contacts';
