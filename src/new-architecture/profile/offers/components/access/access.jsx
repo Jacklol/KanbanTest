@@ -50,8 +50,8 @@ export const Access = () => {
 
   const isSectorFree = useMemo(
     () =>
-      selectedSectorItem?.place[0].name === 'free' ||
-      selectedSectorItem?.place[0].name === 'winterFromIce',
+      selectedSectorItem?.place[0]?.name === 'free' ||
+      selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
   );
 
