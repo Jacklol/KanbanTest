@@ -70,6 +70,7 @@ export const routes = {
   selection: '/selection',
   userObject: '/user-object',
   userCompetition: '/user-competition',
+  userGuide: '/user-guide',
   deleteCard: '/delete-card',
   privacy: '/privacy',
 };

@@ -13,8 +13,8 @@ export const guide = createReducer({}, builder => {
   builder.addCase(getGuideCabinet.fulfilled, (state, { payload }) => ({
     ...state,
     guide: payload?.data,
-    /* logo: payload?.data?.attachments?.find(att => att.type === 'LOGO')?.url,
-    schema:
+    logo: payload?.data?.attachments?.find(att => att.type === 'LOGO')?.url,
+    /* schema:
       payload?.data?.attachments?.filter(index => index?.type === 'SCHEMA').length > 0
         ? payload?.data?.attachments
             ?.filter(index => index?.type === 'SCHEMA')

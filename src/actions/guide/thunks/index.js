@@ -5,6 +5,10 @@ export {
 } from './add-competition-registration';
 export { BLOCK_COMPETITION_ADMIN, blockCompetitionAdmin } from './block-competition-admin';
 export { BLOCK_GUIDE_CABINET, blockGuideCabinet } from './block-guide-cabinet';
+export {
+  CANCEL_DELETE_GUIDE_CABINET,
+  cancelDeleteGuideCabinet,
+} from './cancel-delete-guide-cabinet';
 export { CREATE_COMPETITION_EVENT, createCompetitionEvent } from './create-competition-event';
 export { CREATE_COMPETITION_NEWS, createCompetitionNews } from './create-competition-news';
 export { DELETE_COMPETITION_ADMIN, deleteCompetitionAdmin } from './delete-competition-admin';

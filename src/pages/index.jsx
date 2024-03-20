@@ -74,6 +74,7 @@ import { TransferPage } from './TransferPage';
 import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserCompetitionPage } from './UserCompetition';
+import { UserGuidePage } from './UserGuide';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
@@ -135,6 +136,14 @@ export const Router = () => (
         element={
           <RootRouter>
             <UserCompetitionPage />
+          </RootRouter>
+        }
+      />
+      <Route
+        path={routes.userGuide}
+        element={
+          <RootRouter>
+            <UserGuidePage />
           </RootRouter>
         }
       />

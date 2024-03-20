@@ -7,9 +7,8 @@ import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
 import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 import { cancelDelete, getEvents } from '../../actions/event';
-import { getGuideCabinetByProfile } from '../../actions/guide';
+import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '../../actions/guide';
 import { getProfile, getProfileById } from '../../actions/profile';
-import { cancelDeleteGuideCabinet } from '../../api/guide';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
 import { Icon } from '../../components/Icon';
@@ -105,13 +104,18 @@ export const SelectProfile = () => {
     if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
     if (cabinetType === 'guide') dispatch(cancelDeleteGuideCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
-    navigate(
+    if (active === 100_000_000 || cabinetType === 'administeredProfile') navigate('/profile');
+    if (cabinetType === 'object' || cabinetType === 'administeredObject') navigate(`/user-object`);
+    if (cabinetType === 'competition' || cabinetType === 'competitionObject')
+      navigate(`/user-competition`);
+    if (cabinetType === 'guide' || cabinetType === 'administeredGuide') navigate(`/user-guide`);
+    /* navigate(
       active === 100_000_000 || cabinetType === 'administeredProfile'
         ? '/profile'
         : cabinetType === 'object' || cabinetType === 'administeredObject'
           ? `/user-object`
           : `/user-competition`,
-    );
+    ); */
   };
 
   useEffect(() => {
