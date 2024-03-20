@@ -503,7 +503,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
@@ -511,7 +511,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
