@@ -1,8 +1,19 @@
 import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 
-import { monthObject, selectionsDate, userCardMonthDate } from '../Component';
+import {
+  monthObject,
+  selectionsDate,
+  statisticsExtractsPage,
+  userCardMonthDate,
+} from '../Component';
 import { headers } from '../Component/modal-price';
+
+const optionsFormat = {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+};
 
 export const getFormatDate = (dateString, isHours, feedback) => {
   if (dateString) {
@@ -288,23 +299,34 @@ export const formattedExpirationDate = openUntillDate => {
   return '00/00';
 };
 
+// eslint-disable-next-line consistent-return
+export const datePlusOneDay = date => new Date(date.getTime() + 1000 * 60 * 60 * 24);
+
+export const getFormatedDate = (date, option = optionsFormat, format = 'en-GB') =>
+  date.toLocaleDateString(format, option)?.replace(/\//g, '.');
+
 export const convertDateFromObject = options => {
-  const opt = {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  };
   const { day, month, year } = options;
   const date = new Date();
   if (day && month && year) {
     date.setDate(Number(day));
     date.setMonth(Number(selectionsDate.month.indexOf(month)));
     date.setFullYear(Number(year));
-
-    return date.toLocaleDateString('en-GB', opt)?.replace(/\//g, '.');
   }
-  const nextDay = date.getDate() + 1;
-  date.setDate(nextDay);
 
-  return date.toLocaleDateString('en-GB', opt)?.replace(/\//g, '.');
+  return date;
+};
+
+export const getPeriodString = (dateStart, dateEnd, suggestionCopyPeriod) => {
+  if (suggestionCopyPeriod !== 'Выбрать период') {
+    return statisticsExtractsPage[suggestionCopyPeriod];
+  }
+  const startTimeDate = convertDateFromObject(dateStart);
+  const startTimeDateString = getFormatedDate(startTimeDate);
+
+  const endTimeData =
+    dateEnd?.day === '' ? datePlusOneDay(startTimeDate) : convertDateFromObject(dateEnd);
+  const endTimeDateString = getFormatedDate(endTimeData);
+
+  return `${startTimeDateString} ${endTimeDateString}`;
 };

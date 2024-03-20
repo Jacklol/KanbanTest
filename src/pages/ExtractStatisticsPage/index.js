@@ -7,7 +7,7 @@ import {
   statisticsExtractsPage,
   timeDate,
 } from '../../constants/Component';
-import { convertDateFromObject } from '../../constants/Function/index';
+import { getPeriodString } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
 export const ExtractStatisticsPage = () => {
@@ -121,6 +121,8 @@ export const ExtractStatisticsPage = () => {
     },
   ];
 
+  const periodString = getPeriodString(date?.start, date?.end, suggestionCopyPeriod?.statistic);
+
   return (
     <Main
       title={`Статистика.\nРассылка копий`}
@@ -201,11 +203,7 @@ export const ExtractStatisticsPage = () => {
                 }}
                 className="font-normal text-black"
               >
-                {element.id === 0
-                  ? time?.hour
-                  : suggestionCopyPeriod?.statistic === 'Выбрать период'
-                    ? `${convertDateFromObject(date?.start)} ${convertDateFromObject(date?.end)}`
-                    : statisticsExtractsPage?.[suggestionCopyPeriod?.statistic]}
+                {element.id === 0 ? time?.hour : periodString}
               </p>
               <hr
                 className="text-black opacity-30"
