@@ -298,7 +298,7 @@ export const convertDateFromObject = options => {
   const date = new Date();
   if (day && month && year) {
     date.setDate(Number(day));
-    date.setMonth(Number(selectionsDate?.month?.indexOf(month)));
+    date.setMonth(Number(selectionsDate.month.indexOf(month)));
     date.setFullYear(Number(year));
 
     return date.toLocaleDateString('en-GB', opt)?.replace(/\//g, '.');
