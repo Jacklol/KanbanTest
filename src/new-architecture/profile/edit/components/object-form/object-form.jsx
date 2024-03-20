@@ -23,6 +23,13 @@ import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
 import { updateProfile } from './services/object.service';
 
+const PHONE_TIMES = {
+  mainPhoneStartTime: 'mainPhoneStartTime',
+  mainPhoneEndTime: 'mainPhoneEndTime',
+  secondaryPhoneStartTime: 'secondaryPhoneStartTime',
+  secondaryPhoneEndTime: 'secondaryPhoneEndTime',
+};
+
 export const ObjectForm = ({ object }) => {
   const [fields, setFields] = useState();
   const [id, setId] = useState();
@@ -78,20 +85,38 @@ export const ObjectForm = ({ object }) => {
     setShow(true);
   };
 
-  const setMainPhoneStartTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
+  const setPhoneTime = (fieldName, value) => {
+    setFields(prevFields => ({
+      ...prevFields,
+      contacts: {
+        ...prevFields.contacts,
+        [fieldName]: value?.hour,
+      },
+    }));
+  };
 
-  const setMainPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneEndTime: value?.hour } });
-
-  const setSecondaryPhoneStartTime = value =>
-    setFields({
-      ...fields,
-      contacts: { ...fields.contacts, secondaryPhoneStartTime: value?.hour },
-    });
-
-  const setSecondaryPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
+  const setPikerValue = value => {
+    if (id === 6) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.mainPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.mainPhoneEndTime, value);
+        return;
+      }
+    }
+    if (id === 7) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
+        return;
+      }
+    }
+  };
 
   return (
     <>
@@ -101,17 +126,7 @@ export const ObjectForm = ({ object }) => {
         setShow={setShow}
         show={show}
         data={timeDate}
-        setPickerValue={
-          id === 6 && isPeriod === 'start'
-            ? setMainPhoneStartTime
-            : id === 6 && isPeriod === 'end'
-              ? setMainPhoneEndTime
-              : id === 7 && isPeriod === 'start'
-                ? setSecondaryPhoneStartTime
-                : id === 7 && isPeriod === 'end'
-                  ? setSecondaryPhoneEndTime
-                  : () => {}
-        }
+        setPickerValue={setPikerValue}
         pickerValue={{
           hour:
             id === 6 && isPeriod === 'start'

@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { px } from '../constants/Px';
-import { renderAddressLine } from '../new-architecture/utils/line-format';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { AddressLineFormat } from './line-component';
 
 export const Card = ({
   className,
@@ -106,9 +106,9 @@ export const Card = ({
             }}
             className="h-full"
           >
-            {renderAddressLine(addressTitle, 31, true)}
-            {renderAddressLine(address, 11)}
-            {renderAddressLine(street, 11)}
+            {AddressLineFormat(addressTitle, 31, true)}
+            {AddressLineFormat(address, 11)}
+            {AddressLineFormat(street, 11)}
           </div>
         </div>
       )}
