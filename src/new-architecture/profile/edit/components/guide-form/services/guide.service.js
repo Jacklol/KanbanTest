@@ -1,33 +1,34 @@
 /* import { addCompetitionAttachment } from '../../../../../../actions/competition'; */
-import { getGuideCabinet } from '../../../../../../actions/guide/thunks';
+/* import { getGuideCabinet } from '../../../../../../actions/guide/thunks'; */
 import {
   /* addCompetitionAttachment,
   deleteCompetitionAttachment,
   getCompetitionCabinet, */
+  addGuideAttachment,
+  deleteGuideAttachment,
+  getGuideCabinet,
   updateGuideCabinet,
   updateGuidesContacts,
 } from '../../../../../../api/guide';
 import { urlToBlob } from '../../../../../utils/blob';
 // TODO
-/* export const removeAttachments = async (eventId, type) => {
+export const removeAttachments = async (eventId, type) => {
   const {
     data: { attachments },
-  } = await getCompetitionCabinet({ id: eventId });
+  } = await getGuideCabinet({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
 
   if (filtered?.length) {
-    await Promise.all(filtered?.map(({ id }) => deleteCompetitionAttachment({ id })));
+    await Promise.all(filtered?.map(({ id }) => deleteGuideAttachment({ id })));
   }
-}; */
+};
 
 export const updateGuide = async (dispatch, guide, fields) => {
   try {
-    /* await Promise.all(
-      ['LOGO', 'POSTCARD', 'BANNER', 'GALLERY'].map(type =>
-        removeAttachments(competition?.id, type),
-      ),
-    ); */
+    await Promise.all(
+      ['LOGO', 'POSTCARD', 'BANNER', 'GALLERY'].map(type => removeAttachments(guide?.id, type)),
+    );
 
     /* if (fields?.gallery?.length) {
       await Promise.all(
@@ -43,19 +44,19 @@ export const updateGuide = async (dispatch, guide, fields) => {
       );
     } */
 
-    /* if (fields?.attachments?.length) {
+    if (fields?.attachments?.length) {
       await Promise.all(
         fields?.attachments.map(async image => {
           if (image?.src) {
             const formData = new FormData();
             formData.append('file', await urlToBlob(image?.src));
-            formData.append('cabinetId', competition?.id);
+            formData.append('cabinetId', guide?.id);
             formData.append('type', image?.key?.toUpperCase());
-            await addCompetitionAttachment(formData);
+            await addGuideAttachment(formData);
           }
         }),
       );
-    } */
+    }
 
     await Promise.all([
       updateGuideCabinet({
