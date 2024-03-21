@@ -73,7 +73,17 @@ export const Card = ({
             className="text-center "
           >
             {title && (
-              <p className="line-clamp-2 font-bold opacity-100">
+              <p
+                className="line-clamp-2 font-bold opacity-100"
+                style={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  display: '-webkit-box',
+                  WebkitBoxOrient: 'vertical',
+                  wordWrap: 'break-word',
+                  WebkitLineClamp: 2,
+                }}
+              >
                 {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
               </p>
             )}
@@ -106,9 +116,9 @@ export const Card = ({
             }}
             className="h-full"
           >
-            <AddressLineFormat line={addressTitle} maxLength={16} isTitle />
-            <AddressLineFormat line={address} />
-            <AddressLineFormat line={street} />
+            <AddressLineFormat line={addressTitle} maxLength={31} isTitle />
+            <AddressLineFormat line={address} maxLength={13} />
+            <AddressLineFormat line={street} maxLength={13} />
           </div>
         </div>
       )}
