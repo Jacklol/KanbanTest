@@ -40,6 +40,31 @@ import {
   SortModal,
 } from './components';
 
+const priceType = {
+  TWHOUR: 'СУТКИ',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  HOUR: 'ЧАС',
+};
+
+const countPrice = (price, eventType) => {
+  const priceArray = [];
+  if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
+  if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+  if (price.withNormValue !== '0' && price.withNormValue) priceArray.push(+price.withNormValue);
+  if (price.withoutNormValue !== '0' && price.withoutNormValue)
+    priceArray.push(+price.withoutNormValue);
+  const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
+  return {
+    id: price?.id,
+    priceType: priceType[price?.type],
+    periodStart: price?.periodStart,
+    periodEnd: price?.periodEnd,
+    cost: eventType === 'FISHING' ? fishingPrice : price?.cost,
+    disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
+  };
+};
+
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
   useEffect(() => {
     if (show) {
@@ -588,36 +613,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     [object],
   );
   const tariffCards = useMemo(
-    () =>
-      (currentSector?.priceGroup?.prices || []).map(price => {
-        const priceArray = [];
-        if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
-        if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
-        if (price.withNormValue !== '0' && price.withNormValue)
-          priceArray.push(+price.withNormValue);
-        if (price.withoutNormValue !== '0' && price.withoutNormValue)
-          priceArray.push(+price.withoutNormValue);
-        return {
-          id: price?.id,
-          priceType:
-            price?.type === 'TWHOUR'
-              ? 'СУТКИ'
-              : price?.type === 'DAY'
-                ? 'ДЕНЬ'
-                : price?.type === 'NIGHT'
-                  ? 'НОЧЬ'
-                  : 'ЧАС',
-          periodStart: price?.periodStart,
-          periodEnd: price?.periodEnd,
-          cost:
-            eventType === 'FISHING'
-              ? priceArray.length > 0
-                ? Math.min(...priceArray)
-                : '0000'
-              : price?.cost,
-          disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
-        };
-      }),
+    () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
     [currentSector?.priceGroup?.prices, eventType],
   );
   return (
