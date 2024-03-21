@@ -807,7 +807,6 @@ export const ObjectPage = () => {
           icons={icons}
           activeLocation={activeLocation}
           setActiveLocation={setActiveLocation}
-          activeTarifIndex={1}
           setShowSearch={setShowSearch}
           event={object}
         />
