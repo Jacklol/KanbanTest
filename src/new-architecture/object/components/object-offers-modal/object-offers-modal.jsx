@@ -63,6 +63,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
+  console.log('locationsSelector', locationsSelector);
   useEffect(() => {
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
@@ -107,7 +108,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
 
     setPromotion(promo);
-  }, [locationsSelector, selectedLocation, promotion]);
+  }, [locationsSelector, selectedLocation, currentSector, promotion]);
 
   const icons = useMemo(
     () => [
@@ -609,13 +610,17 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   : 'ЧАС',
           periodStart: price?.periodStart,
           periodEnd: price?.periodEnd,
-          cost: eventType === 'FISHING' ? Math.min(...priceArray) : price?.cost,
+          cost:
+            eventType === 'FISHING'
+              ? priceArray.length > 0
+                ? Math.min(...priceArray)
+                : '0000'
+              : price?.cost,
           disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
         };
       }),
     [currentSector?.priceGroup?.prices, eventType],
   );
-  console.log(currentSector);
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -1476,7 +1481,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   Описание
                 </p>
-                <p className="container text-[#ffffff]">{currentSector?.description}</p>
+                <p className="container w-full break-words text-[#ffffff]">
+                  {currentSector?.description}
+                </p>
               </div>
             )}
           </div>
