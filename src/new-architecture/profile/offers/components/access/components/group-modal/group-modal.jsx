@@ -56,6 +56,11 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
         locations
           ?.find(item => item?.id === selectedLocationId)
           ?.sections?.find(item => item?.place[0]?.name === 'free')?.id,
+      ) ||
+      selectedItems.includes(
+        locations
+          ?.find(item => item?.id === selectedLocationId)
+          ?.sections?.find(item => item?.place[0]?.name === 'winterFromIce')?.id,
       ),
     [selectedItems, locations, selectedLocationId],
   );
@@ -88,7 +93,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           onClick={async () => {
             setDisabledButtonSubmit(true);
             if (price) {
-              if (isIncludedFree) {
+              if (selectedItems.length > 1 && isIncludedFree) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
               } else {
@@ -100,15 +105,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 onClose();
               }
             } else {
-              if (
-                selectedItems.length > 1 &&
-                (isIncludedFree ||
-                  selectedItems.includes(
-                    locations
-                      ?.find(item => item?.id === selectedLocationId)
-                      ?.sections?.find(item => item?.place[0]?.name === 'winterFromIce')?.id,
-                  ))
-              ) {
+              if (selectedItems.length > 1 && isIncludedFree) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
                 /* onClose(); */
