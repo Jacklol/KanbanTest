@@ -311,7 +311,6 @@ export const ProfilePage = () => {
               try {
                 if (avatar?.src) {
                   const formData = new FormData();
-
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
                   dispatch(profileAvatar({ data: formData, id: profile?.id }));
