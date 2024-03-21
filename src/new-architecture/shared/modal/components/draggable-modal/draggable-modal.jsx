@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 import { motion, useAnimation, useDragControls } from 'framer-motion';
 import React, { useEffect, useRef } from 'react';
 
@@ -5,26 +6,25 @@ import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { px } from '../../../../utils';
 import { ModalHeader } from './modal-header';
 
-// const simulateMouseEvent = (type, elem) => {
-//   elem.dispatchEvent(
-//     new MouseEvent(type, {
-//       view: window,
-//       bubbles: true,
-//       cancelable: true,
-//     }),
-//   );
-//   return elem; // make it chainable
-// };
+const simulateMouseEvent = (type, elem) => {
+  elem.dispatchEvent(
+    new MouseEvent(type, {
+      view: window,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+  return elem;
+};
 
-const tryClick = e => {
-  const { clientX, clientY } = e;
-  const element = document.elementFromPoint(clientX, clientY);
-  element.hidden = true;
+const tryClick = ({ clientX, clientY, target }) => {
+  target.hidden = true;
   const newEl = document.elementFromPoint(clientX, clientY);
-  newEl.focus();
   setTimeout(() => {
-    element.hidden = false;
+    target.hidden = false;
   }, 100);
+
+  simulateMouseEvent('click', newEl).focus();
 };
 
 export const DraggableModal = ({
@@ -43,6 +43,20 @@ export const DraggableModal = ({
 
   useEffect(() => {
     controls.start({ y: 0 });
+
+    const element = document.querySelector('.clickable');
+
+    const onMouseUp = () => {
+      setTimeout(() => {
+        element.hidden = false;
+      }, 100);
+    };
+
+    document.addEventListener('pointerup', onMouseUp);
+
+    return () => {
+      document.removeEventListener('pointerup', onMouseUp);
+    };
   }, []);
 
   return (
@@ -77,15 +91,18 @@ export const DraggableModal = ({
       <div
         className="clickable absolute z-50 w-full"
         style={{
-          touchAction: 'auto',
           height: px(60),
         }}
         onPointerDown={e => {
           dragControls.start(e);
+          if (e.pointerType === 'touch') {
+            e.target.hidden = true;
+          }
+
           prevMousePos.current = e.clientY;
         }}
         onPointerUp={e => {
-          if (Math.abs(prevMousePos.current - e.clientY) < 10) {
+          if (Math.abs(prevMousePos.current - e.clientY) < 10 && e.pointerType === 'mouse') {
             tryClick(e);
           }
         }}
