@@ -1,9 +1,6 @@
 /* import { addCompetitionAttachment } from '../../../../../../actions/competition'; */
 /* import { getGuideCabinet } from '../../../../../../actions/guide/thunks'; */
 import {
-  /* addCompetitionAttachment,
-  deleteCompetitionAttachment,
-  getCompetitionCabinet, */
   addGuideAttachment,
   deleteGuideAttachment,
   getGuideCabinet,
@@ -30,19 +27,19 @@ export const updateGuide = async (dispatch, guide, fields) => {
       ['LOGO', 'POSTCARD', 'BANNER', 'GALLERY'].map(type => removeAttachments(guide?.id, type)),
     );
 
-    /* if (fields?.gallery?.length) {
+    if (fields?.gallery?.length) {
       await Promise.all(
         fields?.gallery?.map(async image => {
           if (image?.src) {
             const formData = new FormData();
             formData.append('file', await urlToBlob(image?.src));
-            formData.append('cabinetId', competition?.id);
+            formData.append('cabinetId', guide?.id);
             formData.append('type', 'GALLERY');
-            await addCompetitionAttachment(formData);
+            await addGuideAttachment(formData);
           }
         }),
       );
-    } */
+    }
 
     if (fields?.attachments?.length) {
       await Promise.all(
