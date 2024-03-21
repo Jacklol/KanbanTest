@@ -59,7 +59,7 @@ export const updateProfile = async (dispatch, fields, id) => {
         ),
       );
 
-      await addDocumentApi({ data: formData, id: profile?.id });
+      await addDocumentApi({ data: formData, id: id || profile?.id });
     }
 
     if (fields?.departures?.length) {
@@ -71,7 +71,7 @@ export const updateProfile = async (dispatch, fields, id) => {
         ),
       );
 
-      await addDepartureApi({ data: formData, id: profile?.id });
+      await addDepartureApi({ data: formData, id: id || profile?.id });
     }
 
     // UPDATING PASSPORT DATA
