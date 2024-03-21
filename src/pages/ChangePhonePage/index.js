@@ -20,10 +20,6 @@ export const ChangePhonePage = () => {
   const profile = useSelector(profileSelector);
 
   useEffect(() => {
-    console.log('profile:', profile);
-  }, [profile]);
-
-  useEffect(() => {
     if (!profile?.id) {
       dispatch(getProfile());
     }
@@ -34,7 +30,7 @@ export const ChangePhonePage = () => {
     const regex =
       /^((8|\+374|\+9{2}4|\+9{2}5|\+375|\+7|\+380|\+38|\+9{2}6|\+9{2}8|\+9{2}3)[ \-]?)?\(?\d{3,5}\)?(?:[ \-]?\d){5}(([ \-]?\d)?[ \-]?\d)?$/;
     setIsValidPhone(regex.test(input));
-    setPhone(e.target.value);
+    setPhone(input);
   };
 
   const handleChangeCode = event => {
@@ -54,16 +50,14 @@ export const ChangePhonePage = () => {
       const { payload } = await dispatch(
         updateProfile({
           id: profile.id,
-          phone,
+          phone: `+${phone}`,
         }),
       );
       if (payload?.data?.verificationCode) {
         alert(`Ваш код ${payload?.data?.verificationCode}`);
         setIsSendPhone(true);
-      } else if (payload?.statusCode === 409) {
-        alert('Этот номер телефона уже используется');
       } else {
-        alert('Что-то пошло не так');
+        alert('Этот номер телефона уже используется');
       }
     } catch (error) {
       console.error('Ошибка при обновлении профиля:', error);
@@ -71,8 +65,6 @@ export const ChangePhonePage = () => {
   };
 
   const handleSendEntrance = async event => {
-    console.log('profile:', profile);
-    console.log('profile:', profile);
     event.preventDefault();
     if (!profile || !profile.id) {
       alert('ID не найден. Перезайдите в кабинет.');
@@ -125,13 +117,14 @@ export const ChangePhonePage = () => {
                 borderRadius: px(0),
                 margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
               }}
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
               placeholder="Ввести код…"
               onChange={handleChangeCode}
               value={code}
+              type="text"
+              name="token"
+              inputmode="numeric"
               pattern="\d{4}"
+              autocomplete="one-time-code"
               required
             />
           </div>

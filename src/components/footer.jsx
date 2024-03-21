@@ -24,9 +24,8 @@ import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-export const Footer = () => {
+export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
   const { pathname } = useLocation();
-
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
@@ -55,7 +54,13 @@ export const Footer = () => {
           <h2>Подпишитесь на нас</h2>
           <div className="footer__follow-us-links">
             {footerNetworkIcons.map(item => (
-              <a href={item.href} target="_blank" rel="noreferrer" key={item.id}>
+              <a
+                className="pointer-events-none"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                key={item.id}
+              >
                 <Icon
                   type={item.type}
                   width={item.width}
@@ -135,8 +140,23 @@ export const Footer = () => {
           </p>
         </div>
         <div className="footer__bottom-links">
-          <Link to="/mobile?openPrivacy=true">Privacy</Link>
-          <Link href="/registration?rulesAndConditionsOpen=true">Cookies</Link>
+          <p
+            id="privacy"
+            aria-hidden
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
+            onClick={() => setOpenPrivacy(true)}
+          >
+            Privacy
+          </p>
+          <p
+            aria-hidden
+            style={{ fontSize: px(15), lineHeight: px(20) }}
+            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
+            onClick={() => setOpenCookies(true)}
+          >
+            Cookies
+          </p>
           <Link href="/terms-of-use">Terms and conditions</Link>
           <Link href="/rss-news">RSS News</Link>
           <Link href="/of-use">of Use</Link>

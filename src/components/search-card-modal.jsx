@@ -151,7 +151,14 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               marginTop={43}
               height={60}
               borderRadius={0}
-              onClick={profileId ? onClickButtonGetCardHolder : onClickButtonGetProfileCardHolders}
+              onClick={() => {
+                if (profileId) {
+                  onClickButtonGetCardHolder();
+                } else {
+                  onClickButtonGetProfileCardHolders();
+                }
+                onClose();
+              }}
             >
               Найти
             </Button>

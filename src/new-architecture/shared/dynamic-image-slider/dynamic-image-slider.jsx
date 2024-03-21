@@ -263,16 +263,19 @@ export const DynamicImageSlider = ({
         show={showLoaderModal}
         onClose={() => setShowLoaderModal(false)}
         onChange={v => {
-          const newItems = Object?.values?.(v)
-            ?.map(item => (item === undefined && isStatic ? {} : item))
-            ?.filter(i => i?.src)
-            ?.map((item, key) => ({
-              ...items?.[key],
-              ...item,
-              key: isStatic ? Object.keys(v)?.find(k => v?.[k]?.src === item?.src) : key,
-              src: item === undefined && isStatic ? undefined : item?.src,
-            }))
-            ?.sort?.((a, b) => Number(b.first) - Number(a.first));
+          const mergedItems = Object?.values?.(v)?.map?.((vitem, index) => {
+            const vkey = Object?.keys?.(v)?.[index];
+
+            return {
+              ...items?.find?.(i => i?.key === vkey),
+              src: vitem?.src,
+              first: vitem?.first,
+            };
+          });
+
+          const newItems = (
+            isStatic ? mergedItems : mergedItems?.filter(item => item?.src)
+          )?.sort?.((a, b) => Number(b.first) - Number(a.first));
 
           setItems(newItems);
           if (onChange) onChange(newItems);

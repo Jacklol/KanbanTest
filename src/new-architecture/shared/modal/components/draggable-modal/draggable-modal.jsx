@@ -5,19 +5,26 @@ import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { px } from '../../../../utils';
 import { ModalHeader } from './modal-header';
 
+// const simulateMouseEvent = (type, elem) => {
+//   elem.dispatchEvent(
+//     new MouseEvent(type, {
+//       view: window,
+//       bubbles: true,
+//       cancelable: true,
+//     }),
+//   );
+//   return elem; // make it chainable
+// };
+
 const tryClick = e => {
   const { clientX, clientY } = e;
   const element = document.elementFromPoint(clientX, clientY);
-  if (element.classList.contains('clickable')) {
-    element.hidden = true;
-    tryClick(e);
+  element.hidden = true;
+  const newEl = document.elementFromPoint(clientX, clientY);
+  newEl.focus();
+  setTimeout(() => {
     element.hidden = false;
-  } else {
-    setTimeout(() => {
-      element.click();
-      element.focus();
-    }, []);
-  }
+  }, 100);
 };
 
 export const DraggableModal = ({

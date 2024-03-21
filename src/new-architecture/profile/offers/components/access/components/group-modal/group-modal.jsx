@@ -22,6 +22,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
   const [selectedAll, setSelectedAll] = useState(false);
   const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
   const [alert, setAlert] = useState(false);
+  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
   const {
     data: { locations, selectedLocationId },
     updateFunction: updateProfile,
@@ -35,8 +36,6 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       ]);
     else setSelectedItems([...selectedItems, item]);
   };
-
-  console.log(locations);
 
   const handleSelectedAll = () => {
     if (selectedAll) {
@@ -59,6 +58,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
+          disabled={disabledButtonSubmit}
           data={
             price
               ? hideIfInAGroup
@@ -75,25 +75,49 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
+            setDisabledButtonSubmit(true);
             if (price) {
-              await dispatch(
-                createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
-              );
-            } else {
               if (
                 selectedItems.length > 1 &&
                 selectedItems.includes(
                   locations
                     ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place.free)?.id,
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
                 )
               ) {
                 setAlert(true);
+                setDisabledButtonSubmit(false);
+              } else {
+                await dispatch(
+                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
+                );
+                await updateProfile();
+                setDisabledButtonSubmit(false);
+                onClose();
+              }
+            } else {
+              if (
+                selectedItems.length > 1 &&
+                (selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
+                ) ||
+                selectedItems.includes(
+                  locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.place[0].name === 'winterFromIce')?.id,
+                ))
+              ) {
+                setAlert(true);
+                setDisabledButtonSubmit(false);
+                /* onClose(); */
               } else {
                 await dispatch(
                   createGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
                 );
                 await updateProfile();
+                setDisabledButtonSubmit(false);
                 onClose();
               }
             }

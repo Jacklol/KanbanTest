@@ -2,12 +2,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
+import { Icon } from '../../../components/Icon';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
 import { TypesIcon } from '../../../types/TypesIcon'; // TODO: To new arch
-import { CircleButton, Icon, Modal } from '../../shared';
+import { CircleButton, Modal } from '../../shared';
 import { px } from '../../utils';
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { useProfile } from '../hooks';
 import { Access, AddLocation, FishingMenu, Price } from './components';
 
@@ -127,20 +128,24 @@ export const OffersPage = () => {
             borderRadius: px(9999),
           }}
         >
-          <img
-            src={
-              object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
-                ? `${process.env.REACT_APP_STATIC_URL}${
-                    object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
-                  }`
-                : `${avatarPlaceholder}`
-            }
-            alt="map"
-            style={{
-              width: px(80),
-              height: px(80),
-            }}
-          />
+          {object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl ? (
+            <img
+              src={`${process.env.REACT_APP_STATIC_URL}${
+                object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
+              }`}
+              alt="map"
+              style={{ width: px(80), height: px(80) }}
+            />
+          ) : (
+            <div
+              style={{ height: px(80), width: px(80) }}
+              className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50 bg-white"
+            >
+              <p className="font-light text-black" style={{ fontSize: px(60), lineHeight: px(43) }}>
+                {object?.name?.charAt(0)?.toUpperCase()}
+              </p>
+            </div>
+          )}
         </div>
         <CircleButton
           className="!absolute"

@@ -11,7 +11,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
     }}
     className="relative flex flex-col justify-center"
     onPointerDown={e => {
-      dragControls.start(e);
+      dragControls?.start(e);
     }}
   >
     <div
@@ -23,13 +23,15 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
       }}
     >
       {onBack && (
-        <Icon
-          type={TypesIcon.ARROWLEFT}
-          viewBox="0 0 21 14"
-          width={px(21)}
-          height={px(14)}
-          onClick={onBack}
-        />
+        <button>
+          <Icon
+            type={TypesIcon.ARROWLEFT}
+            viewBox="0 0 21 14"
+            width={px(21)}
+            height={px(14)}
+            onClick={onBack}
+          />
+        </button>
       )}
       <div />
       {onNext && (
@@ -50,7 +52,7 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
       }}
       className="text-center font-light"
       onPointerDown={e => {
-        dragControls.start(e);
+        dragControls?.start(e);
       }}
     >
       {title || 'Пруд бобровый'}

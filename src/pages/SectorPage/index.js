@@ -8,9 +8,8 @@ import { Modal } from '../../components/portals';
 import { sortValues } from '../../constants/Component/sector';
 import { sectorModal } from '../../constants/Component/sector-modal/index';
 import { px } from '../../constants/Px';
-import { CircleButton } from '../../new-architecture/shared';
+import { CircleButton, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
-import { ScrollButtonsContainer } from '../../new-architecture/shared';
 
 export const SectorPage = () => {
   const dispatch = useDispatch();

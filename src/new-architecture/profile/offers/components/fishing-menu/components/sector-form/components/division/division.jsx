@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 
-import { Icon } from '../../../../../../../../shared';
+import { Icon } from '../../../../../../../../../components/Icon';
 import { px } from '../../../../../../../../utils';
 
 export const Division = ({
@@ -28,7 +28,7 @@ export const Division = ({
         title && icon ? 'border-b-[1px]' : ''
       } border-solid border-[rgb(0,0,0,0.3)]`}
       style={{
-        paddingTop: type === 'FISHING' ? px(18) : type === 'REST' ? px(18) : px(7),
+        paddingTop: type === 'FISHING' ? px(0) : type === 'REST' ? px(18) : px(7),
       }}
       {...props}
     >
@@ -36,10 +36,11 @@ export const Division = ({
         <div
           className="flex flex-row justify-between"
           style={{
-            paddingBottom: type === 'FISHING' ? px(24.47) : type === 'REST' ? px(22.11) : px(25.37),
+            paddingBottom: type === 'FISHING' ? px(0) : type === 'REST' ? px(22.11) : px(25.37),
+        height: px(70)
           }}
         >
-          <div className="flex flex-row">
+          <div className="flex flex-row items-center justify-center">
             <div style={{ width: px(42.67), marginRight: px(7.33) }}>
               <Icon
                 type={icon.iconType}
@@ -57,8 +58,8 @@ export const Division = ({
             </p>
           </div>
           <p
-            className="cursor-pointer font-normal text-[#0A84FE] "
-            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer' }}
+            className="cursor-pointer font-normal text-[#0A84FE] self-center"
+            style={{ fontSize: px(15), lineHeight: px(20), cursor: 'pointer'}}
             aria-hidden
             onClick={() => setOpen(!open)}
           >

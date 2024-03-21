@@ -5,16 +5,10 @@ import { useDispatch } from 'react-redux';
 
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
 // TODO: move to new arch (everything) and alias
-import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Checkbox, CustomAlert, ObjectPriceDiscountAction } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import {
-  Button,
-  CircleButton,
-  Dropdown,
-  Icon,
-  Picker,
-  ScrollButtonsContainer,
-} from '../../../../shared';
+import { Button, CircleButton, Dropdown, Picker, ScrollButtonsContainer } from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
@@ -24,11 +18,12 @@ export const Price = () => {
   const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
-  const [type, setType] = useState('FISHING');
+  const [type, setType] = useState();
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
   const [id, setId] = useState();
+  const [alert, setAlert] = useState(false);
 
   const {
     data: { locations, selectedLocationId, selectedSector },
@@ -41,12 +36,24 @@ export const Price = () => {
     [locations, selectedLocationId],
   );
 
+  const selectedSectorItem = useMemo(
+    () => selectedLocation?.sections?.find(item => item?.id === selectedSector),
+    [selectedLocation, selectedSector],
+  );
+
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
 
   const handleMoveSector = async (data, sectionId) => {
     await dispatch(changeSectionGroup(data, sectionId));
     updateProfile();
   };
+
+  const isSectorFree = useMemo(
+    () =>
+      selectedSectorItem?.place[0].name === 'free' ||
+      selectedSectorItem?.place[0].name === 'winterFromIce',
+    [locations, selectedLocationId, selectedSector],
+  );
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
@@ -358,7 +365,7 @@ export const Price = () => {
       </div>
 
       {locations &&
-        selectedLocation.sectionGroups
+        selectedLocation?.sectionGroups
           ?.slice()
           .sort((a, b) => a.id - b.id)
           .map(item => (
@@ -383,18 +390,18 @@ export const Price = () => {
       </div>
 
       {showGroupModal && (
-        <GroupModal
-          show={showGroupModal}
-          onClose={() => setShowGroupModal(false)}
-          noDraggable
-          price
-        />
+        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} price />
       )}
 
       {selectedSector && (
         <ScrollButtonsContainer>
           <CircleButton
-            onClick={() => setShowGroupPicker(true)}
+            // onClick={() => setShowGroupPicker(true)}
+            onClick={() => {
+              if (isSectorFree) {
+                setAlert(true);
+              } else setShowGroupPicker(true);
+            }}
             icon={{
               type: TypesIcon.MOVETOANOTHERGROUP,
               viewBox: '0 0 26.215 30.616',
@@ -430,51 +437,56 @@ export const Price = () => {
         </ScrollButtonsContainer>
       )}
       <Picker
+        group
         singleItem
         title="Группа"
         show={showGroupPicker}
         onClick={async () => {
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [],
+          if (
+            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
+              ?.name === 'free' ||
+            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
+              ?.name === 'winterFromIce'
+          )
+            setAlert(true);
+          else {
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [],
+                },
+                disconnect: {
+                  sectionIds: [selectedSector],
+                },
               },
-              disconnect: {
-                sectionIds: [selectedSector],
+              id: locations
+                ?.find(item => item.id === selectedLocationId)
+                ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+            });
+            await handleMoveSector({
+              data: {
+                connect: {
+                  sectionIds: [selectedSector],
+                },
+                disconnect: {
+                  sectionIds: [],
+                },
               },
-            },
-            id: locations
-              ?.find(item => item.id === selectedLocationId)
-              ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
-          });
-          await handleMoveSector({
-            data: {
-              connect: {
-                sectionIds: [selectedSector],
-              },
-              disconnect: {
-                sectionIds: [],
-              },
-            },
-            id,
-          });
-          setProfile({ selectedSector: undefined });
+              id,
+            });
+            setProfile({ selectedSector: undefined });
+          }
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: locations
-            ?.filter(item => item.id === selectedLocationId)[0]
-            ?.sectionGroups.map(item => item.groupNumber)
+          groups: selectedLocation?.sectionGroups
+            .map(item => item.groupNumber)
             // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}
         onChange={({ groups }) => {
-          setId(
-            locations
-              ?.filter(item => item.id === selectedLocationId)[0]
-              ?.sectionGroups?.find(item => item.groupNumber === groups)?.id,
-          );
+          setId(selectedLocation?.sectionGroups?.find(item => item.groupNumber === groups)?.id);
           setGroups(groups);
         }}
         value={{
@@ -483,6 +495,14 @@ export const Price = () => {
         button
         isLine
       />
+      {alert && (
+        <CustomAlert
+          onClickButtonSubmit={() => setAlert(false)}
+          title="FREE ZONE и ЛЕД не могут состоять в группах. Только индивидуально"
+          single
+          buttonRightText="Ок"
+        />
+      )}
     </div>
   );
 };

@@ -33,7 +33,6 @@ export const CardsTypesPage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
   const onClickButtonDelete = async () => {
     setDisabledButtonDelete(true);
     try {
@@ -90,7 +89,7 @@ export const CardsTypesPage = () => {
             data={{
               textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
               textAfter:
-                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является ... ',
+                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
               lines: 2,
             }}
             style={{
@@ -195,7 +194,6 @@ export const CardsTypesPage = () => {
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
               </div>
               <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>

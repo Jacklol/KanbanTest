@@ -1,22 +1,34 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { addAttachment } from '../../../../../api/attachment';
 import { DatePicker } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
-import { removeAttachments, updateProfile } from './services/object.service';
+import { updateProfile } from './services/object.service';
+
+const PHONE_TIMES = {
+  mainPhoneStartTime: 'mainPhoneStartTime',
+  mainPhoneEndTime: 'mainPhoneEndTime',
+  secondaryPhoneStartTime: 'secondaryPhoneStartTime',
+  secondaryPhoneEndTime: 'secondaryPhoneEndTime',
+};
 
 export const ObjectForm = ({ object }) => {
   const [fields, setFields] = useState();
@@ -24,6 +36,7 @@ export const ObjectForm = ({ object }) => {
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -72,23 +85,39 @@ export const ObjectForm = ({ object }) => {
     setShow(true);
   };
 
-  console.log('Object', object);
-  console.log('fields', fields);
+  const setPhoneTime = (fieldName, value) => {
+    setFields(prevFields => ({
+      ...prevFields,
+      contacts: {
+        ...prevFields.contacts,
+        [fieldName]: value?.hour,
+      },
+    }));
+  };
 
-  const setMainPhoneStartTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
-
-  const setMainPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneEndTime: value?.hour } });
-
-  const setSecondaryPhoneStartTime = value =>
-    setFields({
-      ...fields,
-      contacts: { ...fields.contacts, secondaryPhoneStartTime: value?.hour },
-    });
-
-  const setSecondaryPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
+  const setPikerValue = value => {
+    if (id === 6) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.mainPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.mainPhoneEndTime, value);
+        return;
+      }
+    }
+    if (id === 7) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
+        // eslint-disable-next-line no-useless-return
+        return;
+      }
+    }
+  };
 
   return (
     <>
@@ -98,17 +127,7 @@ export const ObjectForm = ({ object }) => {
         setShow={setShow}
         show={show}
         data={timeDate}
-        setPickerValue={
-          id === 6 && isPeriod === 'start'
-            ? setMainPhoneStartTime
-            : id === 6 && isPeriod === 'end'
-              ? setMainPhoneEndTime
-              : id === 7 && isPeriod === 'start'
-                ? setSecondaryPhoneStartTime
-                : id === 7 && isPeriod === 'end'
-                  ? setSecondaryPhoneEndTime
-                  : () => {}
-        }
+        setPickerValue={setPikerValue}
         pickerValue={{
           hour:
             id === 6 && isPeriod === 'start'
@@ -128,7 +147,7 @@ export const ObjectForm = ({ object }) => {
         onClick={async () => {
           if (!isLoading) {
             setIsLoading(true);
-            await updateProfile(object, fields);
+            await updateProfile(dispatch, object, fields);
             await updateProfileFunction();
             setIsLoading(false);
             navigate(`/user-object`);
@@ -217,7 +236,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: fields?.attachments?.logo,
+                  src: fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
                   crop: {
                     width: 130,
                     height: 130,
@@ -229,7 +248,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: fields?.attachments?.postcard,
+                  src: fields?.attachments?.find?.(att => att?.key === 'postcard')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -238,7 +257,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: fields?.attachments?.banner,
+                  src: fields?.attachments?.find?.(att => att?.key === 'banner')?.src,
                   crop: {
                     width: 320,
                     height: 183,
@@ -247,7 +266,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Игра',
                   key: 'game',
-                  src: fields?.attachments?.game,
+                  src: fields?.attachments?.find?.(att => att?.key === 'game')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -259,7 +278,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Отдых',
                   key: 'recreation',
-                  src: fields?.attachments?.recreation,
+                  src: fields?.attachments?.find?.(att => att?.key === 'recreation')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -271,7 +290,7 @@ export const ObjectForm = ({ object }) => {
                 {
                   label: 'Предложения. Услуги',
                   key: 'service',
-                  src: fields?.attachments?.service,
+                  src: fields?.attachments?.find?.(att => att?.key === 'service')?.src,
                   crop: {
                     width: 141,
                     height: 110,
@@ -281,28 +300,7 @@ export const ObjectForm = ({ object }) => {
                   },
                 },
               ]}
-              onChange={async files => {
-                await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER', 'GAME', 'RECREATION', 'SERVICE'].map(type =>
-                    removeAttachments(object?.id, type),
-                  ),
-                );
-                if (files?.length) {
-                  console.log('loading Images', files);
-                  await Promise.all(
-                    files.map(async image => {
-                      if (image?.src) {
-                        const formData = new FormData();
-                        formData.append('file', await urlToBlob(image?.src));
-                        formData.append('eventId', object?.id);
-                        formData.append('type', image?.key?.toUpperCase());
-                        await addAttachment(formData);
-                        updateProfileFunction();
-                      }
-                    }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, attachments: files })}
             />
           </div>
 
@@ -330,26 +328,7 @@ export const ObjectForm = ({ object }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                await removeAttachments(object?.id, 'GALLERY');
-
-                if (files?.length) {
-                  await Promise.all(
-                    files
-                      ?.slice?.()
-                      ?.sort?.((a, b) => Number(b.first) - Number(a.first))
-                      ?.map?.(async (image, index) => {
-                        const formData = new FormData();
-
-                        formData.append('file', await urlToBlob(image?.src, index));
-                        formData.append('eventId', object?.id);
-                        formData.append('type', 'GALLERY');
-                        await addAttachment(formData);
-                        updateProfileFunction();
-                      }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, gallery: files })}
             />
           </div>
 
@@ -413,8 +392,12 @@ export const ObjectForm = ({ object }) => {
               items={schemas?.map(schema => ({
                 src: schema.src,
               }))}
-              onEdit={() => navigate(`/schemas`)}
-              onAdd={() => navigate(`/schemas`)}
+              onEdit={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
+              onAdd={() => {
+                navigate(`/schemas`, { state: { object, fields } });
+              }}
               crop={{
                 width: 141,
                 height: 216,
@@ -450,7 +433,15 @@ export const ObjectForm = ({ object }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -719,14 +710,7 @@ export const ObjectForm = ({ object }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
@@ -738,7 +722,7 @@ export const ObjectForm = ({ object }) => {
                 fill: '#0a84fe',
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>

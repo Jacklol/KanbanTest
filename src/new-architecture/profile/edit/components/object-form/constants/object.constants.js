@@ -2,7 +2,7 @@ export const INITIAL_OBJECT_FIELDS = {
   name: '',
   description: '',
   termsAndRules: '',
-  attachments: {},
+  attachments: [],
   gallery: [],
   schemas: [],
   contacts: {

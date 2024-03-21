@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 
 // TODO: move to new arch (everything) and alias
 import { Checkbox, ObjectPriceDiscountAction } from '../../../../../components';
+import { Icon } from '../../../../../components/Icon';
 import { selectionsDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { Button, CircleButton, Dropdown, ScrollButtonsContainer } from '../../../../shared';
@@ -53,7 +54,6 @@ export const Price = () => {
   ];
 
   const [selectedGroupId, setSelectedGroupId] = useState();
-  console.log(selectedGroupId);
 
   const handleOpenGroup = id => {
     setSelectedGroupId(id);
@@ -1479,7 +1479,6 @@ export const Price = () => {
         title="Группа"
         show={showGroupPicker}
         onClick={() => {
-          console.log('groups', groups); // TODO
           const formData = new FormData();
           formData.append('groupId', '1');
           handleMoveSector(selectedSector, formData);

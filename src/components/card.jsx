@@ -1,12 +1,12 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
-import cardImage from '../assets/images/cards/1.png';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { AddressLineFormat } from './line-component';
 
 export const Card = ({
   className,
@@ -16,17 +16,23 @@ export const Card = ({
   title,
   addressTitle,
   address,
+  street,
   outlined,
   link,
   id,
+  competitionImage,
+  competitions,
   blocked,
   setShowPopup,
   ...props
 }) => {
   const navigate = useNavigate();
-  const handleClick = id => {
-    blocked === 'BLOCKED' ? navigate('/holiday', { state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt } }) : navigate(`/object/${id}`);
-  };
+  const handleClick = objectId =>
+    blocked === 'BLOCKED'
+      ? navigate('/holiday', {
+          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+        })
+      : navigate(`/object/${objectId}`);
 
   return (
     <>
@@ -37,18 +43,19 @@ export const Card = ({
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${className || ''} home-events-card`}
         >
-          {image ? (
+          {image || competitionImage ? (
             <img
-              src={`${image}`}
+              src={`${competitions ? competitionImage : image}`}
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt="card-pic"
             />
           ) : (
-            <img src={bannerPlaceholder} alt="banner-placeholder" />
+            <div />
           )}
         </Link>
       ) : (
         <div
+          aria-hidden
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${
             className || ''
@@ -59,6 +66,7 @@ export const Card = ({
             style={{
               padding: `${px(21)} ${px(8)} ${px(31)} ${px(9)}`,
               height: px(97),
+              minHeight: px(97),
               lineHeight: px(20),
               textAlign: 'center',
             }}
@@ -70,7 +78,7 @@ export const Card = ({
               </p>
             )}
           </div>
-          <div className="relative mx-auto">
+          <div className="relative mx-auto" style={{ minHeight: px(110) }}>
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (
@@ -82,14 +90,14 @@ export const Card = ({
                 type={TypesIcon.BIGLOCK}
               />
             )}
-            {image ? (
+            {image || competitionImage ? (
               <img
-                src={`${image}`}
+                src={`${competitions ? competitionImage : image}`}
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
             ) : (
-              <img src={bannerPlaceholder} alt="banner-placeholder" />
+              <div />
             )}
           </div>
           <div
@@ -98,18 +106,9 @@ export const Card = ({
             }}
             className="h-full"
           >
-            <p
-              style={{
-                paddingBottom: px(2),
-              }}
-              className="card__address-title   line-clamp-2"
-            >
-              {addressTitle?.length > 31 ? `${addressTitle.slice(0, 31)}...` : addressTitle}
-            </p>
-
-            <p className="card__address  line-clamp-2">
-              {address?.length > 35 ? `${address.slice(0, 35)}...` : address}
-            </p>
+            <AddressLineFormat line={addressTitle} isTitle />
+            <AddressLineFormat line={address} />
+            <AddressLineFormat line={street} />
           </div>
         </div>
       )}

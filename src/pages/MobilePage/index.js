@@ -9,11 +9,10 @@ import { mobilePageLinks as mobile } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
+
 export const MobilePage = () => {
   const navigate = useNavigate();
-
   const { pathname, search } = useLocation();
-
   const activeId = useSelector(authActiveIdSelector);
   const [privacyPolicyOpen, setPrivacyPolicyOpen] = useState(false);
   const navigeRoute = link => {
@@ -37,7 +36,9 @@ export const MobilePage = () => {
         light
         navigatePatch={`${
           activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-            ? '/user-object'
+            ? activeType === 'object' || activeType === 'administeredObject'
+              ? '/user-object'
+              : '/user-competition'
             : '/profile'
         }`}
       >

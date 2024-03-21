@@ -54,11 +54,17 @@ export const FaceIdPage = () => {
         }),
       );
 
+      console.log('credentialRequestOptions', credentialRequestOptions);
+
       const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
+
+      console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
+
+      console.log('credential', credential);
 
       const { payload } = await dispatch(
         loginBiometric(
@@ -75,8 +81,11 @@ export const FaceIdPage = () => {
           }),
         ),
       );
+      console.log('payload', payload);
       payload?.status === 201 && navigate('/profile');
-    } catch {}
+    } catch (error_) {
+      console.log('error', error_);
+    }
   };
 
   useEffect(() => {

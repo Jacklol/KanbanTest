@@ -4,7 +4,7 @@ import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 
-export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleComponentClick }) => {
+export const CardInformation = ({ data, onChange, clickable, dropDown, handleComponentClick }) => {
   const [openIndex, setOpenIndex] = useState();
 
   const handleClose = index => {
@@ -23,7 +23,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
             paddingBottom: px(25),
             gap: dropDown && px(10),
           }}
-          key={cardHolder ? el?.id : el?.drumId}
+          key={clickable ? el?.drumId : el?.id}
           className={`${
             dropDown
               ? 'flex flex-col items-start justify-start'
@@ -63,7 +63,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                 />
               </div>
             )}
-            {cardHolder && !dropDown && (
+            {!clickable && !dropDown && (
               <div>
                 <p
                   className="font-normal"
@@ -77,7 +77,7 @@ export const CardInformation = ({ data, onChange, cardHolder, dropDown, handleCo
                 </p>
               </div>
             )}
-            {!cardHolder && (
+            {clickable && (
               <div aria-hidden onClick={() => onChange && onChange(el?.drumId)}>
                 <p
                   aria-hidden
