@@ -8,10 +8,7 @@ export const guideLogoSelector = createSelector(selectRoot, guide => guide?.logo
   selectRoot,
   competition => competition?.gallery,
 ); */
-export const listOfCompetitionsSelector = createSelector(
-  selectRoot,
-  guide => guide?.listOfCompetitions,
-);
+export const listOfGuidesSelector = createSelector(selectRoot, guide => guide?.listOfGuides);
 
 /* export const competitionEventsSelector = createSelector(
   selectRoot,

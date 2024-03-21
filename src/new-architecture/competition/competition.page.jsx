@@ -2,7 +2,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
-import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
@@ -10,15 +9,12 @@ import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useNavigation, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
-import { getEvent } from '../../actions/event';
 /* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -26,11 +22,9 @@ import {
   competitionGallerySelector,
   competitionNewsSelector,
   competitionSchemasSelector,
-  competitionSelector,
 } from '../../selectors/competition';
-import { eventSelector } from '../../selectors/event';
 import { favouritesSelector } from '../../selectors/favourites';
-import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
+import { imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -53,7 +47,6 @@ export const CompetitionPage = () => {
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
   // const competition = useSelector(competitionSelector); // TODO
-  const images = useSelector(imagesObjectSelector); // TODO
   /* const feedback = useSelector(feedbackSelector); */ // TODO
   /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
   /* const feedbackRating = useSelector(feedbackRatingSelector); */ // TODO
@@ -67,8 +60,7 @@ export const CompetitionPage = () => {
   const gallery = useSelector(competitionGallerySelector); // TODO
   const schemas = useSelector(competitionSchemasSelector); // TODO
   const news = useSelector(competitionNewsSelector); // TODO
-  const [eventType, setEventType] = useState();
-  const toggleLockClass = () => {
+   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
 

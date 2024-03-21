@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
 import { CompetitionStack } from '../new-architecture/competition';
+import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
@@ -542,5 +543,6 @@ export const Router = () => (
     <ProfileStack />
     <ObjectStack />
     <CompetitionStack />
+    <GuideStack />
   </StateProvider>
 );

@@ -25,6 +25,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
+import { GuideCards } from '../../components';
 import { Banner } from '../../components/banner';
 import CompetitionCards from '../../components/competition-cards';
 import { CookiesModal } from '../../components/cookies-modal';
@@ -69,6 +70,7 @@ export const HomePage = () => {
   const [showVideo, setShowVideo] = useState(false);
 
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
+  const [showAllGuidesCards, setShowAllGuidesCards] = useState(false);
 
   const [openCookies, setOpenCookies] = useState(false);
   const [openPrivacy, setOpenPrivacy] = useState(false);
@@ -365,6 +367,42 @@ export const HomePage = () => {
             )}
           </div>
         </section> */}
+
+        <section
+          style={{
+            paddingTop: px(10),
+            paddingBottom: px(20),
+            marginBottom: px(10),
+          }}
+        >
+          <div className="container">
+            <h2
+              style={{
+                marginBottom: px(20),
+              }}
+              className="h1"
+            >
+              Туры. Гиды
+            </h2>
+            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <GuideCards
+                setShowAllEventsCards={setShowAllGuidesCards}
+                showAllEventsCards={showAllGuidesCards}
+              />
+            </div>
+            {!showAllCompetitionsCards && (
+              <div
+                className="m-auto cursor-pointer whitespace-nowrap"
+                style={{
+                  marginTop: px(2),
+                  width: px(156),
+                }}
+              >
+                <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
+              </div>
+            )}
+          </div>
+        </section>
 
         <section
           style={{

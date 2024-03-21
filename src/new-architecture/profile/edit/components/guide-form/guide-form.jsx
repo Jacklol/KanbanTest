@@ -227,8 +227,8 @@ export const GuideForm = ({ guide }) => {
                   key: 'postcard',
                   src: getSrc(fields, 'postcard'),
                   crop: {
-                    width: 141,
-                    height: 110,
+                    width: 135,
+                    height: 290,
                   },
                 },
                 {
