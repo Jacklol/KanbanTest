@@ -2,23 +2,9 @@ import React from 'react';
 
 import { px } from '../../constants/Px';
 
-export const AddressLineFormat = ({ line, isTitle }) => {
+export const AddressLineFormat = ({ line, maxLength, isTitle }) => {
   const lineClass = isTitle ? 'card__address-title' : 'card__address';
   const emptyLine = <p className={`${lineClass} line-clamp-2`}>&nbsp;</p>;
-
-  if (!line) {
-    return (
-      <>
-        {isTitle && (
-          <>
-            {emptyLine}
-            {emptyLine}
-          </>
-        )}
-        {!isTitle && emptyLine}
-      </>
-    );
-  }
 
   const lineStyles = isTitle
     ? {
@@ -41,9 +27,24 @@ export const AddressLineFormat = ({ line, isTitle }) => {
         WebkitLineClamp: 1,
       };
 
+  if (!line) {
+    return (
+      <>
+        {isTitle && (
+          <p style={lineStyles}>
+            {emptyLine}
+            {emptyLine}
+          </p>
+        )}
+        {!isTitle && <p style={lineStyles}>{emptyLine}</p>}
+      </>
+    );
+  }
+
   return (
     <p className={`${lineClass} line-clamp-2`} style={lineStyles}>
       {line}
+      {isTitle && line.length <= maxLength && emptyLine}
     </p>
   );
 };
