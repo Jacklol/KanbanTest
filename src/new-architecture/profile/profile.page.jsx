@@ -218,6 +218,8 @@ export const ProfilePage = () => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
 
+  console.log('PROFILE THERE', profile);
+
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
@@ -256,7 +258,7 @@ export const ProfilePage = () => {
     } else {
       dispatch(getProfile());
     }
-  }, [profile, activeId, activeType]);
+  }, [profile?.id, activeId, activeType]);
 
   useEffect(() => {
     if (showSearch) {
@@ -311,8 +313,8 @@ export const ProfilePage = () => {
                   const formData = new FormData();
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
-                  dispatch(profileAvatar({ data: formData, id: profile?.id }));
-                  dispatch(
+                  await dispatch(profileAvatar({ data: formData, id: profile?.id }));
+                  await dispatch(
                     activeType === 'administeredProfile'
                       ? getProfileById({ id: activeId })
                       : getProfile(),
