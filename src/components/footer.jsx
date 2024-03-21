@@ -74,7 +74,12 @@ export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
         <div className="footer__dropdowns">
           <FooterDropdown footerIcon label="Booking.fishing" options={footerProjectXOptions} />
           <FooterDropdown footerIcon label="Реклама" options={footerAdvertOptions} />
-          <FooterDropdown footerIcon label="Чат. Обращения" options={footerChatOptions} />
+          <FooterDropdown
+            footerIcon
+            paddingTop={18}
+            label="Чат. Обращения"
+            options={footerChatOptions}
+          />
         </div>
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">
