@@ -106,9 +106,9 @@ export const Card = ({
             }}
             className="h-full"
           >
-            {AddressLineFormat(addressTitle, 31, true)}
-            {AddressLineFormat(address, 11)}
-            {AddressLineFormat(street, 11)}
+            <AddressLineFormat line={addressTitle} isTitle />
+            <AddressLineFormat line={address} />
+            <AddressLineFormat line={street} />
           </div>
         </div>
       )}
