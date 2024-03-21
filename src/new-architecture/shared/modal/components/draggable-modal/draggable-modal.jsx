@@ -5,23 +5,23 @@ import { ClosePopupLine } from '../../../../../assets/svgs/close-popup-line';
 import { px } from '../../../../utils';
 import { ModalHeader } from './modal-header';
 
-// const simulateMouseEvent = (type, elem) => {
-//   elem.dispatchEvent(
-//     new MouseEvent(type, {
-//       view: window,
-//       bubbles: true,
-//       cancelable: true,
-//     }),
-//   );
-//   return elem; // make it chainable
-// };
+const simulateMouseEvent = (type, elem) => {
+  elem.dispatchEvent(
+    new MouseEvent(type, {
+      view: window,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+  return elem;
+};
 
 const tryClick = e => {
   const { clientX, clientY } = e;
   const element = document.elementFromPoint(clientX, clientY);
   element.hidden = true;
   const newEl = document.elementFromPoint(clientX, clientY);
-  newEl.focus();
+  simulateMouseEvent('click', newEl)?.focus?.();
   setTimeout(() => {
     element.hidden = false;
   }, 100);
