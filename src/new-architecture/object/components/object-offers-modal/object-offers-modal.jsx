@@ -63,7 +63,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-  console.log('locationsSelector', locationsSelector);
   useEffect(() => {
     setObject({ selectedLocation: locationsSelector[0] });
   }, [show]);
