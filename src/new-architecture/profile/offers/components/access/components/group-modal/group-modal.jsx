@@ -59,7 +59,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       ),
     [selectedItems, locations, selectedLocationId],
   );
-console.log(isIncludedFree);
+
   return (
     <Modal {...props}>
       <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
