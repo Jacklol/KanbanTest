@@ -113,6 +113,7 @@ export const ObjectForm = ({ object }) => {
       }
       if (isPeriod === 'end') {
         setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
+        // eslint-disable-next-line no-useless-return
         return;
       }
     }
