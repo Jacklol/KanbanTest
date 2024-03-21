@@ -69,14 +69,13 @@ export const CookiesModal = ({ onClose, isOpen }) => {
                 Настоящая Политика предоставлена в дополнение к Политике в отношении обработки и
                 защиты персональных данных в целях разъяснения типов собираемых на сайте
                 <a
-                  href="https://booking.fishing"
+                  href="/"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                   }}
                   className="cursor-pointer font-normal text-[#0A84FE]"
                 >
-                  {' '}
                   https://booking.fishing
                 </a>{' '}
                 и всех его поддоменах (далее – «Сайт») файлов cookie, целей их использования, и

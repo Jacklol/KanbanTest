@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
 import { BackButton } from '../../new-architecture/shared';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const PrivacyPage = () => {
   const navigate = useNavigate();
@@ -82,7 +82,7 @@ export const PrivacyPage = () => {
                 Политика) применяется ко всей информации, которую Оператор может получить о
                 посетителях веб-сайта{' '}
                 <a
-                  href={'https://booking.fishing'}
+                  href="/"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -106,7 +106,7 @@ export const PrivacyPage = () => {
                 программ для ЭВМ и баз данных, обеспечивающих их доступность в сети интернет по
                 сетевому адресу{' '}
                 <a
-                  href={'https://booking.fishing'}
+                  href="/"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -141,7 +141,7 @@ export const PrivacyPage = () => {
                 2.8. Персональные данные — любая информация, относящаяся прямо или косвенно к
                 определенному или определяемому Пользователю веб-сайта{' '}
                 <a
-                  href={'https://booking.fishing'}
+                  href="/"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -161,7 +161,7 @@ export const PrivacyPage = () => {
                 <br />
                 2.10. Пользователь — любой посетитель веб-сайта{' '}
                 <a
-                  href={'https://booking.fishing'}
+                  href="/"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
@@ -420,13 +420,14 @@ export const PrivacyPage = () => {
                 12.3. Актуальная версия Политики в свободном доступе расположена в сети Интернет по
                 адресу{' '}
                 <a
-                  href={'/#privacy'}
+                  href="/#privacy"
                   target="_blank"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                   }}
                   className="cursor-pointer font-normal text-[#0A84FE]"
+                  rel="noreferrer"
                 >
                   https://booking.fishing/privacy/
                 </a>

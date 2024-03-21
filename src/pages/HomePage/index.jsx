@@ -217,12 +217,11 @@ export const HomePage = () => {
             >
               Создай профиль и
               <br />
-              получи доступ к лучшим услугам
-              <br />и источникам
+              получи доступ к лучшим
+              <br /> услугам и источникам
             </h2>
           </div>
         </section>
-
         <section>
           <div className="container">
             <ImageBlock
@@ -321,7 +320,7 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
+            <Link to="/" target="_blank" className="pointer-events-none">
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
@@ -540,7 +539,7 @@ export const HomePage = () => {
           <div className="home__ad-container-overflow">
             <div className="home__ad home__ad--5">
               <div className="container">
-                <Link to="https://booking.fishing" target="_blank">
+                <Link to="/" target="_blank">
                   <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
                 </Link>
               </div>
