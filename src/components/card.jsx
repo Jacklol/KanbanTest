@@ -82,10 +82,11 @@ export const Card = ({
                   display: '-webkit-box',
                   WebkitBoxOrient: 'vertical',
                   wordWrap: 'break-word',
+                  hyphens: 'none',
                   WebkitLineClamp: 2,
                 }}
               >
-                {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
+                {title}
               </p>
             )}
           </div>
@@ -117,9 +118,15 @@ export const Card = ({
             }}
             className="h-full"
           >
-            <AddressLineFormat line={addressTitle} maxLength={31} isTitle />
-            <AddressLineFormat line={address} maxLength={13} />
-            <AddressLineFormat line={street} maxLength={13} />
+            <div style={{ height: px(35) }}>
+              <AddressLineFormat line={addressTitle} isTitle />
+            </div>
+            <div style={{ height: px(20) }}>
+              <AddressLineFormat line={address} />
+            </div>
+            <div style={{ height: px(20) }}>
+              <AddressLineFormat line={street} />
+            </div>
           </div>
         </div>
       )}
