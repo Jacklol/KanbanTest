@@ -27,6 +27,7 @@ export const Card = ({
   ...props
 }) => {
   const navigate = useNavigate();
+  console.log(item);
   const handleClick = objectId =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
