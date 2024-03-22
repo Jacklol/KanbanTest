@@ -84,7 +84,7 @@ export const Card = ({
                   WebkitLineClamp: 2,
                 }}
               >
-                {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
+                {title}
               </p>
             )}
           </div>
