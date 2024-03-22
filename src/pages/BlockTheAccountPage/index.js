@@ -22,7 +22,7 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
 
-const months = {
+export const months = {
   Jan: '01',
   Feb: '02',
   Mar: '03',
@@ -158,6 +158,7 @@ export const BlockTheAccountPage = () => {
             endTime?.hour
           }:00.000Z`,
           blockMessage: value,
+          prevPage: 'block',
         },
       });
     }
