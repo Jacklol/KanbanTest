@@ -14,7 +14,7 @@ export const guide = createReducer({}, builder => {
     ...state,
     guide: payload?.data,
     logo: payload?.data?.attachments?.find(att => att.type === 'LOGO')?.url,
-    /* schema:
+    schema:
       payload?.data?.attachments?.filter(index => index?.type === 'SCHEMA').length > 0
         ? payload?.data?.attachments
             ?.filter(index => index?.type === 'SCHEMA')
@@ -27,7 +27,7 @@ export const guide = createReducer({}, builder => {
               title: item?.title,
             }))
         : [],
-    protocol:
+    /* protocol:
       payload?.data?.attachments?.filter(index => index?.type === 'PROTOCOL').length > 0
         ? payload?.data?.attachments
             ?.filter(index => index?.type === 'PROTOCOL')

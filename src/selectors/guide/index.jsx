@@ -11,12 +11,10 @@ export const listOfGuidesSelector = createSelector(selectRoot, guide => guide?.l
   selectRoot,
   competition => competition?.competitionEvents,
 );
-export const competitionSchemasSelector = createSelector(
-  selectRoot,
-  competition => competition?.schema,
-);
+
 export const competitionProtocolsSelector = createSelector(
   selectRoot,
   competition => competition?.protocol,
 ); */
+export const guideSchemasSelector = createSelector(selectRoot, guide => guide?.schema);
 export const guideNewsSelector = createSelector(selectRoot, guide => guide?.news);

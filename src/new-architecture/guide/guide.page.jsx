@@ -17,6 +17,7 @@ import { getEvent } from '../../actions/event';
 /* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import { getGuideCabinet } from '../../actions/guide';
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
@@ -30,14 +31,13 @@ import {
 import { eventSelector } from '../../selectors/event';
 import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
-import { guideGallerySelector, guideSelector } from '../../selectors/guide';
+import { guideGallerySelector, guideNewsSelector, guideSelector } from '../../selectors/guide';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
 /* import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal'; */
 import { useGuide } from './hooks';
-import { getGuideCabinet } from '../../actions/guide';
 
 export const GuidePage = () => {
   const navigate = useNavigate();
@@ -67,7 +67,7 @@ export const GuidePage = () => {
 
   const gallery = useSelector(guideGallerySelector); // TODO
   const schemas = useSelector(competitionSchemasSelector); // TODO
-  const news = useSelector(competitionNewsSelector); // TODO
+  const news = useSelector(guideNewsSelector); // TODO
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
