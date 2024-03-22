@@ -10,21 +10,9 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 export const MobilePage = () => {
   const navigate = useNavigate();
-  const { pathname, search } = useLocation();
   const activeId = useSelector(authActiveIdSelector);
-  const navigeRoute = link => {
-    navigate(`/${link}`);
-  };
 
   const activeType = useSelector(authActiveType);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-
-    if (search === '?openPrivacy=true') {
-      setPrivacyPolicyOpen(true);
-    }
-  }, [pathname, search]);
 
   return (
     <Main
@@ -50,10 +38,8 @@ export const MobilePage = () => {
               paddingBottom: item.paddingBottom,
             }}
             key={item.id}
-            onClick={() =>
-              item?.link === './privacy' ? navigate('/privacy') : navigeRoute(item?.link)
-            }
-            onKeyDown={() => navigeRoute(item?.link)}
+            onClick={() => navigate(`/${item?.link}`)}
+            onKeyDown={() => navigate(`/${item?.link}`)}
           >
             {item?.iconName && (
               <div
