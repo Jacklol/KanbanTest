@@ -247,6 +247,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.horizontal {
-  background-color: #000;
+body.horizontal {
+  @media (max-width: 768px) {
+    background-color: #000;
+  }
 }
