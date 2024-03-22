@@ -106,7 +106,7 @@ export const SelectProfile = () => {
     dispatch(addActiveType({ activeType: cabinetType }));
     if (active === 100_000_000 || cabinetType === 'administeredProfile') navigate('/profile');
     if (cabinetType === 'object' || cabinetType === 'administeredObject') navigate(`/user-object`);
-    if (cabinetType === 'competition' || cabinetType === 'competitionObject')
+    if (cabinetType === 'competition' || cabinetType === 'administeredCompetition')
       navigate(`/user-competition`);
     if (cabinetType === 'guide' || cabinetType === 'administeredGuide') navigate(`/user-guide`);
     /* navigate(

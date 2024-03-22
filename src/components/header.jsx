@@ -51,7 +51,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
   const competition = useSelector(
-    activeType === 'competition' ? competitionSelector : guideSelector,
+    activeType === 'competition' || activeType === 'administeredCompetition' ? competitionSelector : guideSelector,
   );
   /* const guide = useSelector(guideSelector); */
 
@@ -101,9 +101,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
       dispatch(
-        activeType === 'object'
+        activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id: activeId })
-          : activeType === 'competition'
+          : activeType === 'competition' || activeType === 'administeredCompetition'
             ? getCompetitionCabinet({ id: activeId })
             : getGuideCabinet({ id: activeId }),
       );
@@ -111,10 +111,10 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [activeId]);
 
   useEffect(() => {
-    if (activeType === 'competition') {
+    if (activeType === 'competition' || activeType === 'administeredCompetition') {
       dispatch(getCompetitionCabinet({ id }));
     }
-    if (activeType === 'guide') {
+    if (activeType === 'guide' || activeType === 'administeredGuide') {
       dispatch(getGuideCabinet({ id }));
     }
   }, [id, activeType]);
@@ -241,11 +241,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              activeType !== 'competition' && // TODO
-              (activeId &&
-              activeId !== 100_000_000 &&
-              activeType !== 'administeredProfile' &&
-              activeType !== 'competition'
+              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
                 ? logo
                 : profile?.id) ? ( // TODO
                 <div

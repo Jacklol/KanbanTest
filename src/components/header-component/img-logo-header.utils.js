@@ -14,8 +14,12 @@ export const getAdditionalLogo = (activeType, eventSelectorData, competition) =>
 
     return logoAttachment?.imageUrl;
   }
-
-  if (activeType === 'competition' || activeType === 'guide') {
+  if (
+    activeType === 'competition' ||
+    activeType === 'guide' ||
+    activeType === 'administeredCompetition' ||
+    activeType === 'administeredGuide'
+  ) {
     const logoAttachment = competition?.attachments?.find(attachment => attachment.type === 'LOGO');
 
     return logoAttachment?.url;
