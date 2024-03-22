@@ -19,8 +19,10 @@ export const SliderPage = () => {
   const closePopup = () => {
     if (state?.isOpen) {
       navigate(-1, { state: { ...state, isOpen: true } });
+      document.body.classList.remove('horizontal');
     } else {
       navigate(-1);
+      document.body.classList.remove('horizontal');
     }
   };
 
@@ -65,7 +67,7 @@ export const SliderPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
-    if (screenWidthHorizontal) {
+    if (screenWidthHorizontal && closePopup) {
       document.body.classList.add('horizontal');
     }
   }, [screenWidthHorizontal]);
