@@ -1,7 +1,9 @@
 export const isObjectOrCompetitionType = activeType =>
   activeType === 'object' ||
   activeType === 'competition' ||
+  activeType === 'guide' ||
   activeType === 'administeredCompetition' ||
+  activeType === 'administeredGuide' ||
   activeType === 'administeredObject';
 
 export const getAdditionalLogo = (activeType, eventSelectorData, competition) => {
@@ -13,7 +15,7 @@ export const getAdditionalLogo = (activeType, eventSelectorData, competition) =>
     return logoAttachment?.imageUrl;
   }
 
-  if (activeType === 'competition') {
+  if (activeType === 'competition' || activeType === 'guide') {
     const logoAttachment = competition?.attachments?.find(attachment => attachment.type === 'LOGO');
 
     return logoAttachment?.url;

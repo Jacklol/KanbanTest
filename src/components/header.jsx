@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
+import { getGuideCabinet } from '../actions/guide';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import { LogoIcon } from '../new-architecture/icons';
@@ -19,6 +20,7 @@ import {
 import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
 import { logoObjectSelector } from '../selectors/get-event';
+import { guideLogoSelector, guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { ImgLogoHeader } from './header-component/img-logo-header';
@@ -36,13 +38,22 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const isCode = useSelector(isCodeSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
+  const logo = useSelector(
+    activeType === 'object'
+      ? logoObjectSelector
+      : activeType === 'competition'
+        ? competitionLogoSelector
+        : guideLogoSelector,
+  );
   const id = useSelector(authActiveIdSelector);
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
-  const competition = useSelector(competitionSelector);
+  const competition = useSelector(
+    activeType === 'competition' ? competitionSelector : guideSelector,
+  );
+  /* const guide = useSelector(guideSelector); */
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
@@ -52,7 +63,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
       ? '/'
       : activeType === 'object' || activeType === 'administeredObject'
         ? `/object/${activeId}`
-        : `/competition/${activeId}`;
+        : activeType === 'competition' || activeType === 'administeredCompetition'
+          ? `/competition/${activeId}`
+          : `/guide/${activeId}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -90,7 +103,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
       dispatch(
         activeType === 'object'
           ? getEvent({ id: activeId })
-          : getCompetitionCabinet({ id: activeId }),
+          : activeType === 'competition'
+            ? getCompetitionCabinet({ id: activeId })
+            : getGuideCabinet({ id: activeId }),
       );
     }
   }, [activeId]);
@@ -98,6 +113,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   useEffect(() => {
     if (activeType === 'competition') {
       dispatch(getCompetitionCabinet({ id }));
+    }
+    if (activeType === 'guide') {
+      dispatch(getGuideCabinet({ id }));
     }
   }, [id, activeType]);
 
@@ -223,13 +241,13 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              activeType !== 'competition' &&
+              activeType !== 'competition' && // TODO
               (activeId &&
               activeId !== 100_000_000 &&
               activeType !== 'administeredProfile' &&
               activeType !== 'competition'
                 ? logo
-                : profile?.id) ? (
+                : profile?.id) ? ( // TODO
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
