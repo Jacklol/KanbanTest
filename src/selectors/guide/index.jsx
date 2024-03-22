@@ -18,5 +18,5 @@ export const competitionSchemasSelector = createSelector(
 export const competitionProtocolsSelector = createSelector(
   selectRoot,
   competition => competition?.protocol,
-);
-export const competitionNewsSelector = createSelector(selectRoot, competition => competition?.news); */
+); */
+export const guideNewsSelector = createSelector(selectRoot, guide => guide?.news);
