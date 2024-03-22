@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 
 import { DatePicker, Main, Switch } from '../../components';
-import {
-  selectionsDate,
-  statisticDistributionPage,
-  statisticsExtractsPage,
-  timeDate,
-} from '../../constants/Component';
+import { selectionsDate, statisticDistributionPage, timeDate } from '../../constants/Component';
+import { getPeriodString } from '../../constants/Function/index';
 import { px } from '../../constants/Px';
 
 export const ExtractBookingPage = () => {
@@ -120,6 +116,8 @@ export const ExtractBookingPage = () => {
     },
   ];
 
+  const periodString = getPeriodString(date?.start, date?.end, suggestionCopyPeriod?.statistic);
+
   return (
     <Main
       // title={`Бронирование.\nРассылка копий`}
@@ -218,21 +216,7 @@ export const ExtractBookingPage = () => {
                 }}
                 className="font-normal text-black"
               >
-                {element.id === 0
-                  ? time?.hour
-                  : suggestionCopyPeriod?.statistic === 'Выбрать период'
-                    ? `${+date?.start?.day < 10 ? `0${date?.start?.day}` : date?.start?.day}.${
-                        selectionsDate?.month?.indexOf(date?.start?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.start?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.start?.month) + 1
-                      }.${String(date?.start?.year)} ${
-                        +date?.end?.day < 10 ? `0${date?.end?.day}` : date?.end?.day
-                      }.${
-                        selectionsDate?.month?.indexOf(date?.end?.month) + 1 < 10
-                          ? `0${selectionsDate?.month?.indexOf(date?.end?.month) + 1}`
-                          : selectionsDate?.month?.indexOf(date?.end?.month) + 1
-                      }.${String(date?.end?.year)}`
-                    : statisticsExtractsPage?.[suggestionCopyPeriod?.statistic]}
+                {element.id === 0 ? time?.hour : periodString}
               </p>
               <hr
                 className="text-black opacity-30"

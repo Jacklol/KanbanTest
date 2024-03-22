@@ -1,6 +1,6 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
@@ -49,6 +49,22 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
       setSelectedAll(true);
     }
   };
+
+  const isIncludedFree = useMemo(
+    () =>
+      selectedItems.includes(
+        locations
+          ?.find(item => item?.id === selectedLocationId)
+          ?.sections?.find(item => item?.place[0]?.name === 'free')?.id,
+      ) ||
+      selectedItems.includes(
+        locations
+          ?.find(item => item?.id === selectedLocationId)
+          ?.sections?.find(item => item?.place[0]?.name === 'winterFromIce')?.id,
+      ),
+    [selectedItems, locations, selectedLocationId],
+  );
+
   return (
     <Modal {...props}>
       <div className="fixed left-0 top-0 z-50 h-[100%] w-full overflow-y-auto bg-white">
@@ -77,14 +93,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           onClick={async () => {
             setDisabledButtonSubmit(true);
             if (price) {
-              if (
-                selectedItems.length > 1 &&
-                selectedItems.includes(
-                  locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
-                )
-              ) {
+              if (selectedItems.length > 1 && isIncludedFree) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
               } else {
@@ -96,19 +105,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
                 onClose();
               }
             } else {
-              if (
-                selectedItems.length > 1 &&
-                (selectedItems.includes(
-                  locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'free')?.id,
-                ) ||
-                selectedItems.includes(
-                  locations
-                    ?.find(item => item.id === selectedLocationId)
-                    ?.sections?.find(item => item.place[0].name === 'winterFromIce')?.id,
-                ))
-              ) {
+              if (selectedItems.length > 1 && isIncludedFree) {
                 setAlert(true);
                 setDisabledButtonSubmit(false);
                 /* onClose(); */

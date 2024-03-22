@@ -1,3 +1,18 @@
-<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle opacity="0.5" cx="25" cy="25" r="25" fill="#01ACEF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <g id="Сгруппировать_4201" data-name="Сгруппировать 4201" transform="translate(-2940 -458)">
+    <g id="Сгруппировать_4200" data-name="Сгруппировать 4200">
+      <circle id="Эллипс_2879" data-name="Эллипс 2879" cx="25" cy="25" r="25" transform="translate(2940 458)" fill="#01acef" opacity="0.5"/>
+    </g>
+    <g id="Сгруппировать_4178" data-name="Сгруппировать 4178" transform="translate(2717.691 -207.069)">
+      <g id="Сгруппировать_2650" data-name="Сгруппировать 2650" transform="translate(925.674 429.009) rotate(90)">
+        <g id="insignia" transform="translate(236.06 689.366) rotate(-90)">
+          <path id="Объединение_24" data-name="Объединение 24" d="M10.255,17.454,0,23.8V0H21.078V23.8Z" transform="translate(0 0)" fill="red"/>
+        </g>
+      </g>
+      <g id="Личная_информация" data-name="Личная информация" transform="translate(82.93 425.979)">
+        <text id="_20" data-name="20" transform="translate(155 252)" fill="#fff" font-size="10" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan x="0" y="0">20</tspan></text>
+        <text id="_" data-name="%" transform="translate(166 252)" fill="#fff" font-size="10" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">%</tspan></text>
+      </g>
+    </g>
+  </g>
 </svg>
