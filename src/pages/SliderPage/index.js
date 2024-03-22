@@ -66,7 +66,7 @@ export const SliderPage = () => {
   }, [pathname]);
 
   return (
-    <div className="global-container">
+    <div className={`${screenWidthHorizontal ? '' : 'global-container'}`}>
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className="home_page-hero-popup-overflow">
@@ -77,6 +77,7 @@ export const SliderPage = () => {
                   height: !screenWidthHorizontal && px(50),
                   width: !screenWidthHorizontal && px(50),
                 }}
+                aria-hidden
                 onClick={closePopup}
               >
                 <div
