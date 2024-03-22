@@ -7,8 +7,8 @@ import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../../selectors/profile';
 import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
-import { ProfileForm } from './components/profile-form';
 import { GuideForm } from './components/guide-form';
+import { ProfileForm } from './components/profile-form';
 /* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
