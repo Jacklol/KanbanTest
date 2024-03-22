@@ -22,7 +22,7 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
 
-const months = {
+export const months = {
   Jan: '01',
   Feb: '02',
   Mar: '03',
@@ -122,47 +122,31 @@ export const BlockTheAccountPage = () => {
       );
       navigate('/user-object');
     } else {
+      const requestData = {
+        eventId: activeId,
+        blockStartsAt: `${startDate?.year}-${
+          selectionsDate?.month?.indexOf(startDate?.month) > 9
+            ? selectionsDate?.month?.indexOf(startDate?.month) + 1
+            : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
+        }-${startDate?.day?.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
+          time?.hour.length < 5 ? `0${time?.hour}` : time?.hour
+        }:00.000${tzForRequest}`,
+        blockEndsAt: `${endDate?.year}-${
+          selectionsDate?.month?.indexOf(endDate?.month) > 9
+            ? selectionsDate?.month?.indexOf(endDate?.month) + 1
+            : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
+        }-${endDate?.day?.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
+          endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
+        }:00.000${tzForRequest}`,
+        blockMessage: value,
+      };
       dispatch(
         activeType === 'competition'
           ? blockCompetitionCabinet({
-              data: {
-                eventId: activeId,
-                blockStartsAt: `${startDate?.year}-${
-                  selectionsDate?.month?.indexOf(startDate?.month) > 9
-                    ? selectionsDate?.month?.indexOf(startDate?.month) + 1
-                    : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-                }-${startDate?.day?.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
-                  time?.hour
-                }:00.000${tzForRequest}`,
-                blockEndsAt: `${endDate?.year}-${
-                  selectionsDate?.month?.indexOf(endDate?.month) > 9
-                    ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-                    : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-                }-${endDate?.day?.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                  endTime?.hour
-                }:00.000${tzForRequest}`,
-                blockMessage: value,
-              },
+              data: requestData,
               id: activeId,
             })
-          : blockEvent({
-              eventId: activeId,
-              blockStartsAt: `${startDate?.year}-${
-                selectionsDate?.month?.indexOf(startDate?.month) > 9
-                  ? selectionsDate?.month?.indexOf(startDate?.month) + 1
-                  : `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
-              }-${startDate?.day?.length > 1 ? startDate?.day : `0${startDate?.day}`}T${
-                time?.hour
-              }:00.000${tzForRequest}`,
-              blockEndsAt: `${endDate?.year}-${
-                selectionsDate?.month?.indexOf(endDate?.month) > 9
-                  ? selectionsDate?.month?.indexOf(endDate?.month) + 1
-                  : `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
-              }-${endDate?.day?.length > 1 ? endDate?.day : `0${endDate?.day}`}T${
-                endTime?.hour
-              }:00.000${tzForRequest}`,
-              blockMessage: value,
-            }),
+          : blockEvent(requestData),
       );
       navigate('/holiday', {
         state: {
@@ -174,6 +158,7 @@ export const BlockTheAccountPage = () => {
             endTime?.hour
           }:00.000Z`,
           blockMessage: value,
+          prevPage: 'block',
         },
       });
     }
