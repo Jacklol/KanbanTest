@@ -65,7 +65,9 @@ export const SliderPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
-    document.body.style.backgroundColor = screenWidthHorizontal ? '#000' : '';
+    if (screenWidthHorizontal) {
+      document.body.classList.add('horizontal');
+    }
   }, [screenWidthHorizontal]);
   return (
     <div className={`${screenWidthHorizontal ? '' : 'global-container'}`}>
