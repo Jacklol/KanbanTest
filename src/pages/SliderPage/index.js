@@ -19,8 +19,10 @@ export const SliderPage = () => {
   const closePopup = () => {
     if (state?.isOpen) {
       navigate(-1, { state: { ...state, isOpen: true } });
+      document.body.classList.remove('horizontal');
     } else {
       navigate(-1);
+      document.body.classList.remove('horizontal');
     }
   };
 
@@ -64,19 +66,24 @@ export const SliderPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  useEffect(() => {
+    if (screenWidthHorizontal && closePopup) {
+      document.body.classList.add('horizontal');
+    }
+  }, [screenWidthHorizontal]);
   return (
-    <div className="global-container">
+    <div className={`${screenWidthHorizontal ? '' : 'global-container'}`}>
       <main>
         <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
           <div className="home_page-hero-popup-overflow">
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
               <div
-                className="absolute right-0 top-0 "
+                className="absolute right-0 top-0"
                 style={{
                   height: !screenWidthHorizontal && px(50),
                   width: !screenWidthHorizontal && px(50),
                 }}
+                aria-hidden
                 onClick={closePopup}
               >
                 <div

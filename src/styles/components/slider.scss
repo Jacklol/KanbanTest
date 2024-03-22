@@ -20,37 +20,39 @@
           height: 100%;
           width: 100%;
         }
+      }
     }
-   }
   }
   & .swiper-pagination-bullets {
     position: absolute;
     bottom: px(10) !important;
-    gap: px(5) ;
+    gap: px(5);
     display: flex;
     flex-direction: row;
     justify-content: center;
-    z-index: 2 ;
+    z-index: 2;
     //left: 50% ;
     //transform: translateX(-50%);
     & .swiper-pagination-bullet {
       cursor: pointer;
       //display: flex;
       margin: 0 !important;
-      width: px(6) ;
+      width: px(6);
       height: px(6);
-     border-radius: 100%;
-      background-color: #fff ;
+      border-radius: 100%;
+      background-color: #fff;
       opacity: 1;
       transition: all 0.3s;
       &-active {
         transition: all 0.3s;
-        background-color: #39ca1c ;
+        background-color: #39ca1c;
       }
     }
   }
   &-popup {
     &.horizontal {
+      max-width: 100%;
+      background-color: #000;
       & .home_page-hero-popup-overflow {
         & .search-menu-item-preferences-close {
           svg {
@@ -74,7 +76,7 @@
     }
     &-overflow {
       width: 100%;
-  
+
       overflow-y: auto;
       position: absolute;
       margin-right: px(10);
@@ -152,8 +154,6 @@
               justify-content: center;
               overflow: hidden;
               & .slider__image {
-                width: px(280);
-                height: px(253);
                 object-fit: contain;
                 @media (max-height: 526px) {
                   height: 100%;
@@ -217,7 +217,7 @@
 }
 .swiper-button-prev {
   position: absolute;
-  top: 50% ;
+  top: 50%;
   transform: translateY(-50%);
   z-index: 2;
   width: px(25);
@@ -230,12 +230,11 @@
   //transition: all 0.3s;
   height: 100%;
   -webkit-tap-highlight-color: transparent;
-
 }
 
 .swiper-button-next {
   position: absolute;
-  top: 50% ;
+  top: 50%;
   right: px(0);
   transform: translateY(-50%);
   z-index: 2;
@@ -248,4 +247,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-
+body.horizontal {
+  @media (max-width: 768px) {
+    background-color: #000;
+  }
+}
