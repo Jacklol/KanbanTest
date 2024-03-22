@@ -40,7 +40,7 @@ export const guide = createReducer({}, builder => {
               title: item?.title,
             }))
         : [],
-    news: payload?.data?.news?.slice().sort((a, b) => a.id - b.id),
+    news: payload?.data?.news?.slice().sort((a, b) => a.id - b.id), */
     gallery:
       payload?.data?.attachments?.filter(index => index?.type === 'GALLERY').length > 0
         ? payload?.data?.attachments
@@ -50,7 +50,7 @@ export const guide = createReducer({}, builder => {
               src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
               type: item?.type,
             }))
-        : [{ id: undefined, src: '', type: 'blueBg' }], */
+        : [{ id: undefined, src: '', type: 'blueBg' }],
   }));
   builder.addCase(getGuides.fulfilled, (state, { payload }) => ({
     ...state,

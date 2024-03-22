@@ -23,7 +23,6 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import {
-  competitionGallerySelector,
   competitionNewsSelector,
   competitionSchemasSelector,
   competitionSelector,
@@ -31,12 +30,14 @@ import {
 import { eventSelector } from '../../selectors/event';
 import { favouritesSelector } from '../../selectors/favourites';
 import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
+import { guideGallerySelector, guideSelector } from '../../selectors/guide';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
 /* import { GetDirectionsModal } from './components/get-directions-modal';
 import { ObjectOffersModal } from './components/object-offers-modal'; */
 import { useGuide } from './hooks';
+import { getGuideCabinet } from '../../actions/guide';
 
 export const GuidePage = () => {
   const navigate = useNavigate();
@@ -64,13 +65,15 @@ export const GuidePage = () => {
     data: { cabinet },
   } = useGuide();
 
-  const gallery = useSelector(competitionGallerySelector); // TODO
+  const gallery = useSelector(guideGallerySelector); // TODO
   const schemas = useSelector(competitionSchemasSelector); // TODO
   const news = useSelector(competitionNewsSelector); // TODO
   const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
+
+  const gd = useSelector(guideSelector);
 
   const handleFavourites = () => {
     if (auth) {
@@ -86,13 +89,6 @@ export const GuidePage = () => {
     }
   }; // TODO
 
-  const openReg = () => {
-    if (
-      cabinet?.competitionEvents?.length > 0 &&
-      cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-    )
-      navigate(`/competition/registration/${id}`);
-  }; // TODO
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -114,8 +110,14 @@ export const GuidePage = () => {
   }, []); */
 
   useEffect(() => {
-    dispatch(getCompetitionCabinet({ id }));
+    dispatch(getGuideCabinet({ id }));
   }, [id]);
+
+  const openBooking = () => {
+    navigate('/booking');
+  };
+
+  console.log('gallery', gd);
 
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('');
@@ -163,7 +165,6 @@ export const GuidePage = () => {
                     className="w-full"
                   />
                 ) : (
-                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
                   <div style={{ height: px(290), width: '100%' }} />
                 )}
               </div>
@@ -186,8 +187,7 @@ export const GuidePage = () => {
                     alt="logo"
                     className="w-full"
                   />
-                ) : // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                null}
+                ) : null}
               </div>
             </div>
             <p
@@ -199,7 +199,7 @@ export const GuidePage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && cabinet?.contacts?.district && (
+            {cabinet?.contact?.country && cabinet?.contact?.district && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -211,9 +211,9 @@ export const GuidePage = () => {
                 }}
                 /* className="flex justify-center" */
               >
-                <span>{`${cabinet?.contacts?.country} ` || ''}</span>
+                <span>{`${cabinet?.contact?.country} ` || ''}</span>
                 <span>/</span>
-                <span>{` ${cabinet?.contacts?.district}` || ''}</span>
+                <span>{` ${cabinet?.contact?.district}` || ''}</span>
               </p>
             )}
             {/*  <div
@@ -252,17 +252,8 @@ export const GuidePage = () => {
               <button
                 type="button"
                 className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-                style={{
-                  height: px(50),
-                  fontSize: px(20),
-                  borderRadius: px(100),
-                  opacity:
-                    cabinet?.competitionEvents?.length > 0 &&
-                    cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
-                      ? 1
-                      : 0.5,
-                }}
-                onClick={openReg}
+                style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
+                onClick={openBooking}
               >
                 <span
                   className="flex h-full items-center bg-[#0A84FE]"
@@ -275,7 +266,7 @@ export const GuidePage = () => {
                     viewBox="0 0 24.1 26.8"
                   />
                 </span>
-                <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
+                <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Бронировать</span>
               </button>
               <div>
                 <CircleButton
@@ -459,12 +450,12 @@ export const GuidePage = () => {
                         }}
                         className="line-clamp-3"
                       >
-                        {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
-                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region}, ` : ''
+                        {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
+                          cabinet?.contact?.region ? `${cabinet?.contact?.region}, ` : ''
                         }
-                        ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
-                        ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}
-                        ${cabinet?.contacts?.street || ''}
+                        ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
+                        ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
+                        ${cabinet?.contact?.street || ''}
                         `}
                       </p>
                       <p
@@ -519,13 +510,9 @@ export const GuidePage = () => {
                           <Map
                             style={{ height: px(290) }}
                             defaultState={{
-                              /* center: [
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
-                              ], */
                               center: [
-                                cabinet?.contacts?.coordinates?.[0],
-                                cabinet?.contacts?.coordinates?.[1],
+                                cabinet?.contact?.coordinates?.[0],
+                                cabinet?.contact?.coordinates?.[1],
                               ],
                               zoom: 8,
                             }}
@@ -545,7 +532,7 @@ export const GuidePage = () => {
                         <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                           ID кабинета: {id}
                         </p>
-                        {cabinet?.contacts?.mainPhone && (
+                        {cabinet?.contact?.mainPhone && (
                           <div>
                             <p
                               className="opacity-50"
@@ -558,18 +545,18 @@ export const GuidePage = () => {
                               <span className="inline-block" style={{ width: px(118) }}>
                                 Телефон 1
                               </span>
-                              {cabinet?.contacts?.mainPhoneStartTime &&
-                                cabinet?.contacts?.mainPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contacts?.mainPhoneStartTime} - ${cabinet?.contacts?.mainPhoneEndTime}`}</span>
+                              {cabinet?.contact?.mainPhoneStartTime &&
+                                cabinet?.contact?.mainPhoneEndTime && (
+                                  <span className="inline-block">{`${cabinet?.contact?.mainPhoneStartTime} - ${cabinet?.contact?.mainPhoneEndTime}`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contacts?.mainPhone}
+                              {cabinet?.contact?.mainPhone}
                             </p>
                           </div>
                         )}
 
-                        {cabinet?.contacts?.secondaryPhone && (
+                        {cabinet?.contact?.secondaryPhone && (
                           <div>
                             <p
                               className="opacity-50"
@@ -582,18 +569,18 @@ export const GuidePage = () => {
                               <span className="inline-block" style={{ width: px(118) }}>
                                 Телефон 2
                               </span>
-                              {cabinet?.contacts?.secondaryPhoneStartTime &&
-                                cabinet?.contacts?.secondaryPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contacts?.secondaryPhoneStartTime} - ${cabinet?.contacts?.secondaryPhoneEndTime}`}</span>
+                              {cabinet?.contact?.secondaryPhoneStartTime &&
+                                cabinet?.contact?.secondaryPhoneEndTime && (
+                                  <span className="inline-block">{`${cabinet?.contact?.secondaryPhoneStartTime} - ${cabinet?.contact?.secondaryPhoneEndTime}`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contacts?.secondaryPhone}
+                              {cabinet?.contact?.secondaryPhone}
                             </p>
                           </div>
                         )}
 
-                        {cabinet?.contacts?.email && (
+                        {cabinet?.contact?.email && (
                           <div>
                             <p
                               className="opacity-50"
@@ -606,12 +593,12 @@ export const GuidePage = () => {
                               Почта электронная
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                              {cabinet?.contacts?.email}
+                              {cabinet?.contact?.email}
                             </p>
                           </div>
                         )}
 
-                        {cabinet?.contacts?.websiteLink && (
+                        {cabinet?.contact?.websiteLink && (
                           <div>
                             <p
                               className="opacity-50"
@@ -631,12 +618,12 @@ export const GuidePage = () => {
                                 color: '#0A84FE',
                               }}
                             >
-                              {cabinet?.contacts?.websiteLink}
+                              {cabinet?.contact?.websiteLink}
                             </p>
                           </div>
                         )}
 
-                        {cabinet?.contacts?.socialPageLink && (
+                        {cabinet?.contact?.socialPageLink && (
                           <div>
                             <p
                               className="opacity-50"
@@ -656,15 +643,15 @@ export const GuidePage = () => {
                                 color: '#0A84FE',
                               }}
                             >
-                              {cabinet?.contacts?.socialPageLink}
+                              {cabinet?.contact?.socialPageLink}
                             </p>
                           </div>
                         )}
 
                         <div className="flex justify-center" style={{ gap: px(46) }}>
-                          {cabinet?.contacts?.whatsAppLink && (
+                          {cabinet?.contact?.whatsAppLink && (
                             <a
-                              href={cabinet?.contacts?.whatsAppLink}
+                              href={cabinet?.contact?.whatsAppLink}
                               target="_blank"
                               rel="noreferrer"
                             >
@@ -676,9 +663,9 @@ export const GuidePage = () => {
                               />
                             </a>
                           )}
-                          {cabinet?.contacts?.telegramLink && (
+                          {cabinet?.contact?.telegramLink && (
                             <a
-                              href={cabinet?.contacts?.telegramLink}
+                              href={cabinet?.contact?.telegramLink}
                               target="_blank"
                               rel="noreferrer"
                             >
@@ -690,8 +677,8 @@ export const GuidePage = () => {
                               />
                             </a>
                           )}
-                          {cabinet?.contacts?.viberLink && (
-                            <a href={cabinet?.contacts?.viberLink} target="_blank" rel="noreferrer">
+                          {cabinet?.contact?.viberLink && (
+                            <a href={cabinet?.contact?.viberLink} target="_blank" rel="noreferrer">
                               <Icon
                                 width={px(28.814)}
                                 height={px(31.106)}
