@@ -19,7 +19,7 @@ import sliderImage4 from '@assets/images/slider/new4.jpeg';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -151,10 +151,17 @@ export const HomePage = () => {
     }
   }, [profile?.id]);
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   useEffect(() => {
-    if (hash.includes('#privacy')) window.scrollTo(0, document.body.scrollHeight);
-    else window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash.includes('#privacy')) {
+      window.scrollTo(0, document.body.scrollHeight);
+      // eslint-disable-next-line no-restricted-globals
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+  }, [JSON.stringify(cards)]);
 
   useEffect(() => {
     if (showSearch) {

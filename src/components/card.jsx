@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { px } from '../constants/Px';
@@ -26,12 +26,12 @@ export const Card = ({
   setShowPopup,
   ...props
 }) => {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  console.log(item);
   const handleClick = objectId =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
-          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt, link: pathname },
         })
       : navigate(`/object/${objectId}`);
 
