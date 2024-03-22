@@ -64,7 +64,9 @@ export const SliderPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  useEffect(() => {
+    document.body.style.backgroundColor = screenWidthHorizontal ? '#000' : '';
+  }, [screenWidthHorizontal]);
   return (
     <div className={`${screenWidthHorizontal ? '' : 'global-container'}`}>
       <main>
@@ -72,7 +74,7 @@ export const SliderPage = () => {
           <div className="home_page-hero-popup-overflow">
             <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
               <div
-                className="absolute right-0 top-0 "
+                className="absolute right-0 top-0"
                 style={{
                   height: !screenWidthHorizontal && px(50),
                   width: !screenWidthHorizontal && px(50),
