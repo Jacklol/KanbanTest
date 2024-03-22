@@ -153,8 +153,6 @@
               justify-content: center;
               overflow: hidden;
               & .slider__image {
-                width: px(280);
-                height: px(253);
                 object-fit: contain;
                 @media (max-height: 526px) {
                   height: 100%;
