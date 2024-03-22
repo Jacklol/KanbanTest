@@ -30,11 +30,10 @@ import CompetitionCards from '../../components/competition-cards';
 import { CookiesModal } from '../../components/cookies-modal';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
-import { PrivacyPolicyModal } from '../../components/privacy-policy-modal';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import LogoIcon from '../../new-architecture/icons/logo';
+import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
 import { cardsSelector } from '../../selectors/event';
@@ -71,7 +70,6 @@ export const HomePage = () => {
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
   const [openCookies, setOpenCookies] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -213,19 +211,17 @@ export const HomePage = () => {
               style={{
                 marginTop: px(5),
                 marginLeft: px(-15),
-                marginRight: px(-15)
+                marginRight: px(-15),
               }}
               className="home_page_main-title"
             >
               Создай профиль и
               <br />
-              получи доступ к лучшим услугам
-              <br />
-              и источникам
+              получи доступ к лучшим
+              <br /> услугам и источникам
             </h2>
           </div>
         </section>
-
         <section>
           <div className="container">
             <ImageBlock
@@ -324,7 +320,7 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link to="https://booking.fishing" target="_blank" className="pointer-events-none">
+            <Link to="/" target="_blank" className="pointer-events-none">
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
@@ -429,13 +425,15 @@ export const HomePage = () => {
                 >
                   Принимаю условия
                   <br />
-                  <u
-                    aria-hidden
-                    onClick={() => setOpenPrivacy(true)}
-                    className={` ${isChecked && 'text-[#0A84FE]'}`}
-                  >
-                    {`политики конфиденциальности\n`}
-                  </u>
+                  <a href="/privacy">
+                    <u
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                      className={` ${isChecked ? 'text-[#0A84FE]' : 'text-[#000]'}`}
+                    >{`политики конфиденциальности\n`}</u>
+                  </a>
                   и<br />
                   даю согласие на обработку персональных данных
                 </p>
@@ -484,7 +482,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer setOpenCookies={setOpenCookies} setOpenPrivacy={setOpenPrivacy} />
+      <Footer setOpenCookies={setOpenCookies} />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
@@ -541,7 +539,7 @@ export const HomePage = () => {
           <div className="home__ad-container-overflow">
             <div className="home__ad home__ad--5">
               <div className="container">
-                <Link to="https://booking.fishing" target="_blank">
+                <Link to="/" target="_blank">
                   <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
                 </Link>
               </div>
@@ -586,14 +584,6 @@ export const HomePage = () => {
           isOpen={openCookies}
           onClose={() => {
             setOpenCookies(false);
-          }}
-        />
-      )}
-      {openPrivacy && (
-        <PrivacyPolicyModal
-          isOpen={openPrivacy}
-          onClose={() => {
-            setOpenPrivacy(false);
           }}
         />
       )}

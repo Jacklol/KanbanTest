@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -24,7 +24,8 @@ import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
+export const Footer = ({ setOpenCookies }) => {
+  const navigate = useNavigate();
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
@@ -145,7 +146,7 @@ export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
             aria-hidden
             style={{ fontSize: px(15), lineHeight: px(20) }}
             className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
-            onClick={() => setOpenPrivacy(true)}
+            onClick={() => navigate('/privacy')}
           >
             Privacy
           </p>

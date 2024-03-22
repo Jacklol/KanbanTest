@@ -229,7 +229,7 @@ export const UserProfile = () => {
 
           <section className="home__ad home__ad--2">
             <div className="container">
-              <Link to="https://booking.fishing" target="_blank">
+              <Link to="/" target="_blank">
                 <img src={ad2Image} className="home__ad-image" alt="home-ad-2" />
               </Link>
             </div>

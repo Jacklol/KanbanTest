@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
-import { TypesIcon } from '../../types/TypesIcon';
 import { BackButton } from '../../new-architecture/shared';
+import { TypesIcon } from '../../types/TypesIcon';
 
 export const PrivacyPage = () => {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export const PrivacyPage = () => {
   }, [pathname]);
 
   return (
-    <div className="fixed top-0 left-0 z-[102] h-full w-full max-w-[768px] bg-white">
+    <div className="h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">
@@ -80,10 +80,18 @@ export const PrivacyPage = () => {
                 <br />
                 1.2. Настоящая политика Оператора в отношении обработки персональных данных (далее —
                 Политика) применяется ко всей информации, которую Оператор может получить о
-                посетителях веб-сайта <a href={'https://booking.fishing'} style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }} className='text-[#0A84FE] font-normal cursor-pointer'>https://booking.fishing</a>.
+                посетителях веб-сайта{' '}
+                <a
+                  href="/"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="cursor-pointer font-normal text-[#0A84FE]"
+                >
+                  https://booking.fishing
+                </a>
+                .
                 <br />
                 2. Основные понятия, используемые в Политике
                 <br />
@@ -96,10 +104,18 @@ export const PrivacyPage = () => {
                 <br />
                 2.3. Веб-сайт — совокупность графических и информационных материалов, а также
                 программ для ЭВМ и баз данных, обеспечивающих их доступность в сети интернет по
-                сетевому адресу <a href={'https://booking.fishing'} style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }} className='text-[#0A84FE] font-normal cursor-pointer'>https://booking.fishing</a>.
+                сетевому адресу{' '}
+                <a
+                  href="/"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="cursor-pointer font-normal text-[#0A84FE]"
+                >
+                  https://booking.fishing
+                </a>
+                .
                 <br />
                 2.4. Информационная система персональных данных — совокупность содержащихся в базах
                 данных персональных данных и обеспечивающих их обработку информационных технологий и
@@ -123,10 +139,18 @@ export const PrivacyPage = () => {
                 (операции), совершаемые с персональными данными.
                 <br />
                 2.8. Персональные данные — любая информация, относящаяся прямо или косвенно к
-                определенному или определяемому Пользователю веб-сайта <a href={'https://booking.fishing'} style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }} className='text-[#0A84FE] font-normal cursor-pointer'>https://booking.fishing</a>.
+                определенному или определяемому Пользователю веб-сайта{' '}
+                <a
+                  href="/"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="cursor-pointer font-normal text-[#0A84FE]"
+                >
+                  https://booking.fishing
+                </a>
+                .
                 <br />
                 2.9. Персональные данные, разрешенные субъектом персональных данных для
                 распространения, — персональные данные, доступ неограниченного круга лиц к которым
@@ -135,10 +159,18 @@ export const PrivacyPage = () => {
                 порядке, предусмотренном Законом о персональных данных (далее — персональные данные,
                 разрешенные для распространения).
                 <br />
-                2.10. Пользователь — любой посетитель веб-сайта <a href={'https://booking.fishing'} style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }} className='text-[#0A84FE] font-normal cursor-pointer'>https://booking.fishing</a>.
+                2.10. Пользователь — любой посетитель веб-сайта{' '}
+                <a
+                  href="/"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="cursor-pointer font-normal text-[#0A84FE]"
+                >
+                  https://booking.fishing
+                </a>
+                .
                 <br />
                 2.11. Предоставление персональных данных — действия, направленные на раскрытие
                 персональных данных определенному лицу или определенному кругу лиц.
@@ -386,10 +418,20 @@ export const PrivacyPage = () => {
                 версией.
                 <br />
                 12.3. Актуальная версия Политики в свободном доступе расположена в сети Интернет по
-                адресу <a href={'/#privacy'} target='_blank' style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                }} className='text-[#0A84FE] font-normal cursor-pointer'>https://booking.fishing/privacy/</a>.
+                адресу{' '}
+                <a
+                  href="/#privacy"
+                  target="_blank"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="cursor-pointer font-normal text-[#0A84FE]"
+                  rel="noreferrer"
+                >
+                  https://booking.fishing/privacy/
+                </a>
+                .
               </p>
             </div>
           </main>
