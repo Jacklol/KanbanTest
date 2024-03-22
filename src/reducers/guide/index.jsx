@@ -27,19 +27,6 @@ export const guide = createReducer({}, builder => {
               title: item?.title,
             }))
         : [],
-    /* protocol:
-      payload?.data?.attachments?.filter(index => index?.type === 'PROTOCOL').length > 0
-        ? payload?.data?.attachments
-            ?.filter(index => index?.type === 'PROTOCOL')
-            .slice()
-            .sort((a, b) => a.priority - b.priority)
-            .map(item => ({
-              id: item?.id,
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
-              type: item?.type,
-              title: item?.title,
-            }))
-        : [], */
     news: payload?.data?.news?.slice().sort((a, b) => a.id - b.id),
     gallery:
       payload?.data?.attachments?.filter(index => index?.type === 'GALLERY').length > 0

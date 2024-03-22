@@ -16,7 +16,7 @@ export { getCompetitionEvent } from './get-competition-event';
 export { getGuideCabinet } from './get-guide-cabinet';
 export { getGuideCabinetByProfile } from './get-guide-cabinet-by-profile';
 export { getGuides } from './get-guides';
-export { transferCompetition } from './transfer-competition';
+export { transferGuide } from './transfer-guide';
 export { updateCompetitionEvent } from './update-competition-event';
 export { updateGuideAttachment } from './update-guide-attachment';
 export { updateGuideCabinet } from './update-guide-cabinet';

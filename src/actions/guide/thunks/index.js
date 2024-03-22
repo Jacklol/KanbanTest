@@ -23,7 +23,7 @@ export {
   getGuideCabinetByProfile,
 } from './get-guide-cabinet-by-profile';
 export { GET_GUIDES, getGuides } from './get-guides';
-export { TRANSFER_COMPETITION, transferCompetition } from './transfer-competition';
+export { TRANSFER_GUIDE, transferGuide } from './transfer-guide';
 export { UPDATE_COMPETITION_EVENT, updateCompetitionEvent } from './update-competition-event';
 export { UPDATE_GUIDE_ATTACHMENT, updateGuideAttachment } from './update-guide-attachment';
 export { UPDATE_GUIDE_NEWS, updateGuideNews } from './update-guide-news';

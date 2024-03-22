@@ -72,7 +72,6 @@ import { SortPage } from './SortPage';
 import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
-import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserCompetitionPage } from './UserCompetition';
 import { UserGuidePage } from './UserGuide';
@@ -326,14 +325,6 @@ export const Router = () => (
         }
       />
 
-      <Route
-        path={routes.translationOffice}
-        element={
-          <RootRouter>
-            <TranslationOfficePage />
-          </RootRouter>
-        }
-      />
       <Route
         path={routes.holiday}
         element={
