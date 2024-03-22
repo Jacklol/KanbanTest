@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/media-has-caption */
 /* eslint-disable react/no-unknown-property */
-import ad1Image from '@assets/images/ads/1.png';
+import ad1Image from '@assets/gifs/female_with_glasses.gif';
 import ad2Image from '@assets/images/ads/2.png';
 import ad3Image from '@assets/images/ads/3.png';
 import ad4Image from '@assets/images/ads/4.png';
