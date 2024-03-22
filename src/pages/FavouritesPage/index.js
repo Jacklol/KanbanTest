@@ -61,10 +61,10 @@ export const FavouritesPage = () => {
         </div>
       </div>
       <div
-        className="bg-green"
         style={{
           minHeight: `100dvh`,
           width: px(320),
+          backgroundColor: 'rgba(11, 131, 254, 0.3)',
         }}
       >
         <section
