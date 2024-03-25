@@ -13,10 +13,10 @@ import { CardCompetition } from './card-competition';
 export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
   ];
   /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
