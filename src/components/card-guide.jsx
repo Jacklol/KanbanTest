@@ -51,8 +51,9 @@ export const CardGuide = ({
               /* className={`card__image ${fullSize ? 'card__image--full' : ''}`} */
               alt="card-pic"
             />
-          ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-          null}
+          ) : (
+            <div style={{ height: px(304), width: px(141), backgroundColor: 'white' }} />
+          )}
         </Link>
       ) : (
         <div
@@ -90,14 +91,15 @@ export const CardGuide = ({
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
-            ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            null}
+            ) : (
+              <div style={{ height: px(304), width: px(141), backgroundColor: 'white' }} />
+            )}
           </div>
           <div
             style={{
               position: 'absolute',
               top: px(195),
-              color: 'white',
+              color: image || competitionImage ? 'white' : 'black',
               padding: `${px(3)} ${px(8)} ${px(8)} ${px(8)}`,
               height: px(102),
               lineHeight: px(20),
