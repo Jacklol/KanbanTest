@@ -17,11 +17,12 @@ export const HolidayPage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const linkToMenu =
-    activeId === 100_000_000 || activeId === undefined
+    state.link ||
+    (activeId === 100_000_000 || activeId === undefined
       ? '/profile'
-      : activeType === 'object'
+      : activeType === 'object' || activeType === 'administeredObject'
         ? '/user-object'
-        : '/user-competition';
+        : '/user-competition');
 
   useEffect(() => {
     window.scrollTo(0, 0);
