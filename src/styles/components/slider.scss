@@ -136,7 +136,6 @@
       }
       &.horizontal {
         margin-top: 0;
-        background-color: #000;
         & .search-menu-item-preferences-close {
           z-index: 121;
           & .icon {
@@ -181,7 +180,7 @@
           height: px(15);
           left: px(2.5);
           &::after {
-            content: "←";
+            content: '←';
             font-size: px(10);
             line-height: px(10);
           }
@@ -196,7 +195,7 @@
           align-items: center;
           justify-content: center;
           &::after {
-            content: "→";
+            content: '→';
             font-size: px(10);
             line-height: px(10);
           }
@@ -245,10 +244,4 @@
   color: white;
   //transition: all 0.3s;
   -webkit-tap-highlight-color: transparent;
-}
-
-body.horizontal {
-  @media (max-width: 768px) {
-    background-color: #000;
-  }
 }
