@@ -52,7 +52,7 @@ export const FavouritesPage = () => {
               aria-hidden
               className="search-menu-item-preferences-close"
               onClick={() => {
-                navigate(-1);
+                navigate('/user-account');
               }}
             >
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
