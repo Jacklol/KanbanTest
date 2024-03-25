@@ -77,24 +77,17 @@ export const GuidePage = () => {
 
   const handleFavourites = () => {
     if (auth) {
-      if (favouritesCards?.some(item => item?.competitionId === cabinet?.id))
+      if (favouritesCards?.some(item => item?.guideId === cabinet?.id))
         dispatch(
           deleteFavourites({
-            id: favouritesCards.find(item => item.competitionId === cabinet?.id)?.id,
+            id: favouritesCards.find(item => item.guideId === cabinet?.id)?.id,
           }),
         );
-      else dispatch(addFavourites({ ...cabinet, competitionCabinetId: cabinet?.id }));
+      else dispatch(addFavourites({ ...cabinet, guideId: cabinet?.id }));
     } else {
       navigate('/login');
     }
   }; // TODO
-
-  useEffect(() => {
-    if (window.location.hash === '#ad') {
-      toggleLockClass();
-      setShowAdPopup(true);
-    }
-  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -276,12 +269,12 @@ export const GuidePage = () => {
                     viewBox: '0 0 27.5 26.233',
                     width: px(27.5),
                     height: px(26.233),
-                    fill: favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                    fill: favouritesCards?.some(item => item?.guideId === cabinet?.id)
                       ? 'white'
                       : '#0a84fe',
                   }}
                   className={`${
-                    favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                    favouritesCards?.some(item => item?.guideId === cabinet?.id)
                       ? '!bg-[#39CA1C]'
                       : ''
                   }`}
@@ -491,14 +484,12 @@ export const GuidePage = () => {
                               viewBox: '0 0 27.5 26.233',
                               width: px(27.5),
                               height: px(26.233),
-                              fill: favouritesCards?.some(
-                                item => item?.competitionId === cabinet?.id,
-                              )
+                              fill: favouritesCards?.some(item => item?.guideId === cabinet?.id)
                                 ? 'white'
                                 : '#0a84fe',
                             }}
                             className={`${
-                              favouritesCards?.some(item => item?.competitionId === cabinet?.id)
+                              favouritesCards?.some(item => item?.guideId === cabinet?.id)
                                 ? '!bg-[#39CA1C]'
                                 : ''
                             }`}
