@@ -72,4 +72,5 @@ export const routes = {
   userCompetition: '/user-competition',
   deleteCard: '/delete-card',
   privacy: '/privacy',
+  cookies: '/cookies',
 };
