@@ -40,6 +40,31 @@ import {
   SortModal,
 } from './components';
 
+const priceType = {
+  TWHOUR: 'СУТКИ',
+  DAY: 'ДЕНЬ',
+  NIGHT: 'НОЧЬ',
+  HOUR: 'ЧАС',
+};
+
+const countPrice = (price, eventType) => {
+  const priceArray = [];
+  if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
+  if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+  if (price.withNormValue !== '0' && price.withNormValue) priceArray.push(+price.withNormValue);
+  if (price.withoutNormValue !== '0' && price.withoutNormValue)
+    priceArray.push(+price.withoutNormValue);
+  const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
+  return {
+    id: price?.id,
+    priceType: priceType[price?.type],
+    periodStart: price?.periodStart,
+    periodEnd: price?.periodEnd,
+    cost: eventType === 'FISHING' ? fishingPrice : price?.cost,
+    disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
+  };
+};
+
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
   useEffect(() => {
     if (show) {
@@ -58,14 +83,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     data: { locations, object, selectedLocation },
     setData: setObject,
   } = useObject();
-  useEffect(() => {
-    setObject({ selectedLocation: undefined });
-  }, [show]);
+
   const locationsSelector = useMemo(
     () => locations?.filter(location => location?.type === eventType),
     [locations, eventType],
   );
-
+  useEffect(() => {
+    setObject({ selectedLocation: locationsSelector[0] });
+  }, [show]);
   const { sections: sectors } = selectedLocation || [];
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
@@ -73,8 +98,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
 
   useEffect(() => {
-    const promotionArr = locations?.find(item => item.id === selectedLocation?.id)?.sections?.[0]
-      ?.priceGroup?.promotions;
+    const promotionArr = locationsSelector?.find(item => item.id === selectedLocation?.id)
+      ?.sections?.[0]?.priceGroup?.promotions;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
@@ -107,7 +132,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
 
     setPromotion(promo);
-  }, [locations, selectedLocation, promotion]);
+  }, [locationsSelector, selectedLocation, currentSector, promotion]);
 
   const icons = useMemo(
     () => [
@@ -588,20 +613,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     [object],
   );
   const tariffCards = useMemo(
-    () =>
-      (currentSector?.priceGroup?.prices || [])
-        .filter(price => price?.type !== 'HOUR')
-        .map(price => ({
-          id: price?.id,
-          priceType: price?.type === 'TWHOUR' ? 'СУТКИ' : price?.type === 'DAY' ? 'ДЕНЬ' : 'НОЧЬ',
-          periodStart: price?.periodStart,
-          periodEnd: price?.periodEnd,
-          cost: price?.cost,
-          disabled: !price?.periodStart || !price?.periodEnd || !price?.cost,
-        })),
-    [currentSector?.priceGroup?.prices],
+    () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
+    [currentSector?.priceGroup?.prices, eventType],
   );
-
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -702,9 +716,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       label,
                       value,
                     }))}
-                    value={selectedLocation?.id}
+                    value={selectedLocation?.id || locationsSelector[0]}
                     onChange={id =>
-                      setObject({ selectedLocation: locations?.find(i => i?.id === id) })
+                      setObject({
+                        selectedLocation:
+                          locationsSelector?.find(i => i?.id === id) || locationsSelector[0],
+                      })
                     }
                     light
                   />
@@ -1431,6 +1448,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     ].filter(item => currentSector?.accessGroup?.discounts?.includes(item?.value))}
                   />
                 )}
+                {currentSector?.accessGroup?.booking.length > 0 && (
+                  <FieldGroupView
+                    title="Бронирование при наличии"
+                    options={{ fontLabel: 20, noHide: true }}
+                    items={[
+                      { label: 'Фото ваших выездов', value: 'tripsPhoto' },
+                      { label: 'Клубная карта', value: 'card' },
+                      { label: 'Рекомендации', value: 'recomendation' },
+                      { label: 'Спортивная команда', value: 'team' },
+                      { label: 'Спортивный клуб', value: 'club' },
+                      { label: 'Книжка спортсмена', value: 'book' },
+                    ].filter(item => currentSector?.accessGroup?.booking?.includes(item?.value))}
+                  />
+                )}
               </div>
             </div>
             {currentSector?.description && (
@@ -1445,7 +1476,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 >
                   Описание
                 </p>
-                <p className="container text-[#ffffff]">{currentSector?.description}</p>
+                <p className="container w-full break-words text-[#ffffff]">
+                  {currentSector?.description}
+                </p>
               </div>
             )}
           </div>

@@ -1,20 +1,27 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { addAttachment } from '../../../../../api/attachment';
-import { addCompetitionAttachment } from '../../../../../api/competition';
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Icon, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  Icon,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
-import { urlToBlob } from '../../../../utils/blob';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapCompetitionToFields } from './helpers/competition.helpers';
-import { removeAttachments, updateCompetition } from './services/competition.service';
+import { updateCompetition } from './services/competition.service';
+
+const getSrc = (fields, key) => fields?.attachments?.find?.(att => att?.key === key)?.src;
 
 export const CompetitionForm = ({ competition }) => {
   const [fields, setFields] = useState();
@@ -22,6 +29,7 @@ export const CompetitionForm = ({ competition }) => {
   const [isPeriod, setIsPeriod] = useState('');
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -122,7 +130,7 @@ export const CompetitionForm = ({ competition }) => {
           onClick={async () => {
             if (!isLoading) {
               setIsLoading(true);
-              await updateCompetition(competition, fields);
+              await updateCompetition(dispatch, competition, fields);
               await updateProfileFunction();
               setIsLoading(false);
               navigate(`/user-competition`);
@@ -205,7 +213,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Логотип',
                   key: 'logo',
-                  src: fields?.attachments?.logo,
+                  src: getSrc(fields, 'logo'),
                   crop: {
                     width: 130,
                     height: 130,
@@ -217,7 +225,7 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Открытка',
                   key: 'postcard',
-                  src: fields?.attachments?.postcard,
+                  src: getSrc(fields, 'postcard'),
                   crop: {
                     width: 141,
                     height: 110,
@@ -226,34 +234,14 @@ export const CompetitionForm = ({ competition }) => {
                 {
                   label: 'Обложка',
                   key: 'banner',
-                  src: fields?.attachments?.banner,
+                  src: getSrc(fields, 'banner'),
                   crop: {
                     width: 320,
                     height: 183,
                   },
                 },
               ]}
-              onChange={async files => {
-                await Promise.all(
-                  ['LOGO', 'POSTCARD', 'BANNER'].map(type =>
-                    removeAttachments(competition?.id, type),
-                  ),
-                );
-                if (files?.length) {
-                  await Promise.all(
-                    files.map(async image => {
-                      if (image?.src) {
-                        const formData = new FormData();
-                        formData.append('file', await urlToBlob(image?.src));
-                        formData.append('cabinetId', competition?.id);
-                        formData.append('type', image?.key?.toUpperCase());
-                        await addCompetitionAttachment(formData);
-                        updateProfileFunction();
-                      }
-                    }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, attachments: files })}
             />
           </div>
 
@@ -282,26 +270,7 @@ export const CompetitionForm = ({ competition }) => {
           >
             <DynamicImageSlider
               items={fields?.gallery?.map(({ src, first }) => ({ src, first: !!first }))}
-              onChange={async files => {
-                await removeAttachments(competition?.id, 'GALLERY');
-
-                if (files?.length) {
-                  await Promise.all(
-                    files
-                      ?.slice?.()
-                      ?.sort?.((a, b) => Number(b.first) - Number(a.first))
-                      ?.map?.(async (image, index) => {
-                        const formData = new FormData();
-
-                        formData.append('file', await urlToBlob(image?.src, index));
-                        formData.append('cabinetId', competition?.id);
-                        formData.append('type', 'GALLERY');
-                        await addCompetitionAttachment(formData);
-                        updateProfileFunction();
-                      }),
-                  );
-                }
-              }}
+              onChange={files => setFields({ ...fields, gallery: files })}
             />
           </div>
 
@@ -332,8 +301,12 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.schemas?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/schemas`)}
-              onAdd={() => navigate(`/schemas`)}
+              onEdit={() => {
+                navigate(`/schemas`, { state: { competition, fields } });
+              }}
+              onAdd={() => {
+                navigate(`/schemas`, { state: { competition, fields } });
+              }}
               crop={{
                 width: 141,
                 height: 216,
@@ -368,8 +341,8 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/protocols`)}
-              onAdd={() => navigate(`/protocols`)}
+              onEdit={() => navigate(`/protocols`, { state: { competition, fields } })}
+              onAdd={() => navigate(`/protocols`, { state: { competition, fields } })}
               crop={{
                 width: 141,
                 height: 216,
@@ -642,27 +615,10 @@ export const CompetitionForm = ({ competition }) => {
               placeholderOpacity
               bluePlaceholder
             />
-            {/* <StyledInput
-              isBorder
+            <StyledInput
               id={15}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.secondaryWebsiteLink}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, secondaryWebsiteLink: e.target.value },
-                })
-              }
-              title="Web-страница сайта"
-              textOpacity={50}
-              placeholder="Прикрепить"
-              placeholderOpacity
-              bluePlaceholder
-            /> */}
-            <StyledInput
-              id={16}
-              country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.id}
+              value={fields?.contacts?.cabinetId}
               onChange={() => {}}
               title="ID кабинета"
               textOpacity={50}
@@ -684,14 +640,7 @@ export const CompetitionForm = ({ competition }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(competition))}
               icon={{
@@ -701,7 +650,7 @@ export const CompetitionForm = ({ competition }) => {
                 height: px(26.164),
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>

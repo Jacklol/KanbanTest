@@ -1,12 +1,10 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile, getProfileById, profileAvatar } from '../../actions/profile';
-import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
@@ -220,8 +218,10 @@ export const ProfilePage = () => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
 
+  console.log('PROFILE THERE', profile);
+
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
   const navigeRoute = link => {
@@ -258,7 +258,7 @@ export const ProfilePage = () => {
     } else {
       dispatch(getProfile());
     }
-  }, [profile?.id]);
+  }, [profile?.id, activeId, activeType]);
 
   useEffect(() => {
     if (showSearch) {
@@ -311,11 +311,14 @@ export const ProfilePage = () => {
               try {
                 if (avatar?.src) {
                   const formData = new FormData();
-
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
-                  dispatch(profileAvatar({ data: formData, id: profile?.id }));
-                  dispatch(getProfile());
+                  await dispatch(profileAvatar({ data: formData, id: profile?.id }));
+                  await dispatch(
+                    activeType === 'administeredProfile'
+                      ? getProfileById({ id: activeId })
+                      : getProfile(),
+                  );
                 }
               } catch (error) {
                 console.log(error);

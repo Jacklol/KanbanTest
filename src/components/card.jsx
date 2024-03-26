@@ -1,13 +1,14 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+import Truncate from 'react-truncate';
 
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
-import cardImage from '../assets/images/cards/1.png';
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { AddressLineFormat } from './line-component';
 
 export const Card = ({
   className,
@@ -17,6 +18,7 @@ export const Card = ({
   title,
   addressTitle,
   address,
+  street,
   outlined,
   link,
   id,
@@ -26,10 +28,18 @@ export const Card = ({
   setShowPopup,
   ...props
 }) => {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  const handleClick = id => {
-    blocked === 'BLOCKED' ? navigate('/holiday', { state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt } }) : navigate(`/object/${id}`);
-  };
+  const handleClick = objectId =>
+    blocked === 'BLOCKED'
+      ? navigate('/holiday', {
+          state: {
+            blockMessage: item?.blockMessage || '',
+            endDate: item?.blockEndsAt,
+            link: pathname,
+          },
+        })
+      : navigate(`/object/${objectId}`);
 
   return (
     <>
@@ -47,12 +57,12 @@ export const Card = ({
               alt="card-pic"
             />
           ) : (
-            // <img src={bannerPlaceholder} alt="banner-placeholder" />
             <div />
           )}
         </Link>
       ) : (
         <div
+          aria-hidden
           {...props}
           className={`card ${outlined ? 'card--outlined' : ''} ${
             className || ''
@@ -63,18 +73,24 @@ export const Card = ({
             style={{
               padding: `${px(21)} ${px(8)} ${px(31)} ${px(9)}`,
               height: px(97),
+              minHeight: px(97),
               lineHeight: px(20),
               textAlign: 'center',
             }}
             className="text-center "
           >
             {title && (
-              <p className="line-clamp-2 font-bold opacity-100">
-                {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
-              </p>
+              <>
+                <p className="line-clamp-2 font-bold opacity-100">
+                  <span className="break-all">{title.split(' ')[0]} </span>
+                  <Truncate lines={1} width={numberPx(124)}>
+                    {title.split(' ').slice(1).join(' ')}
+                  </Truncate>
+                </p>
+              </>
             )}
           </div>
-          <div className="relative mx-auto">
+          <div className="relative mx-auto" style={{ minHeight: px(110) }}>
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (
@@ -93,8 +109,7 @@ export const Card = ({
                 alt="card-pic"
               />
             ) : (
-                          // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            <div />
+              <div />
             )}
           </div>
           <div
@@ -103,18 +118,15 @@ export const Card = ({
             }}
             className="h-full"
           >
-            <p
-              style={{
-                paddingBottom: px(2),
-              }}
-              className="card__address-title   line-clamp-2"
-            >
-              {addressTitle?.length > 31 ? `${addressTitle.slice(0, 31)}...` : addressTitle}
-            </p>
-
-            <p className="card__address  line-clamp-2">
-              {address?.length > 35 ? `${address.slice(0, 35)}...` : address}
-            </p>
+            <div style={{ height: px(35) }}>
+              <AddressLineFormat line={addressTitle} isTitle />
+            </div>
+            <div style={{ height: px(20) }}>
+              <AddressLineFormat line={address} />
+            </div>
+            <div style={{ height: px(20) }}>
+              <AddressLineFormat line={street} />
+            </div>
           </div>
         </div>
       )}

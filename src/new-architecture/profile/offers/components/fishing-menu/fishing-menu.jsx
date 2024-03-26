@@ -63,6 +63,7 @@ export const FishingMenu = () => {
           <div
             style={{
               width: px(290),
+              paddingBottom: locationCategory === 'FISHING' && px(7),
             }}
           >
             <Dropdown
@@ -72,7 +73,9 @@ export const FishingMenu = () => {
               onChange={id =>
                 setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
               }
-              style={{ paddingTop: locationCategory === 'SERVICE' && px(12) }}
+              style={{
+                paddingTop: px(12),
+              }}
             />
           </div>
           {!showSectorForm && (

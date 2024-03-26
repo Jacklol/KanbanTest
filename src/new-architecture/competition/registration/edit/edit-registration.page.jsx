@@ -116,7 +116,8 @@ export const CompetitionRegistrationEditPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      {competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)}
+                      {(competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)) ||
+                        '0000'}
                     </span>
                     <span
                       style={{

@@ -98,7 +98,7 @@ export const RestFields = ({ error }) => {
         value={watersideObject?.[0]}
         onChange={watersideObject => changeHandler(watersideObject)}
       />
-      <div className="w-full" style={{ paddingTop: px(20) }}>
+      <div className="w-full" >
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -342,7 +342,12 @@ export const RestFields = ({ error }) => {
         >
           Фото. Видео
         </p>
-        <div>
+        <div
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+          }}
+        >
           <DynamicImageSlider
             items={photos}
             onChange={photos =>
@@ -362,7 +367,12 @@ export const RestFields = ({ error }) => {
         >
           Схема. Размещение на карте
         </p>
-        <div>
+        <div
+          style={{
+            marginRight: px(-15),
+            marginLeft: px(-15),
+          }}
+        >
           <DynamicImageSlider
             items={schemas}
             onChange={schemas =>
@@ -375,7 +385,6 @@ export const RestFields = ({ error }) => {
       </div>
       <div
         className="w-full"
-        style={{ paddingTop: px(20) }}
         // ref={Math.min(...scrollIndex) === 7 && imgUrl && schemaUrl ? scrollRef : null}
       >
         <p

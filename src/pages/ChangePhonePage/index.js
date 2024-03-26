@@ -117,13 +117,14 @@ export const ChangePhonePage = () => {
                 borderRadius: px(0),
                 margin: `${px(0)} ${px(0)} ${px(10)} ${px(0)}`,
               }}
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
               placeholder="Ввести код…"
               onChange={handleChangeCode}
               value={code}
+              type="text"
+              name="token"
+              inputmode="numeric"
               pattern="\d{4}"
+              autocomplete="one-time-code"
               required
             />
           </div>

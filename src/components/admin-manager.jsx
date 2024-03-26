@@ -76,31 +76,36 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
       <div
         className="flex flex-row"
         style={{
-          paddingBottom: px(10),
+          paddingBottom: px(12),
           gap: px(10),
         }}
       >
-        {avatar ? (
-          <img
-            className="rounded-[50%]"
-            src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
-            alt="user"
-            style={{
-              height: px(60),
-              width: px(60),
-            }}
-          />
-        ) : (
-          <div
-            style={{ height: px(60), width: px(60) }}
-            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-          >
-            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-              {admin?.admin?.name?.charAt(0)?.toUpperCase() || ''}
-            </p>
-          </div>
-        )}
-
+        <div
+          style={{
+            paddingTop: px(5),
+          }}
+        >
+          {avatar ? (
+            <img
+              className="rounded-[50%]"
+              src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+              alt="user"
+              style={{
+                height: px(60),
+                width: px(60),
+              }}
+            />
+          ) : (
+            <div
+              style={{ height: px(60), width: px(60) }}
+              className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+            >
+              <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+                {admin?.admin?.name?.charAt(0)?.toUpperCase() || ''}
+              </p>
+            </div>
+          )}
+        </div>
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"

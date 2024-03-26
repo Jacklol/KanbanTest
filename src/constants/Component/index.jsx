@@ -655,15 +655,15 @@ export const footerNetworkIcons = [
   },
 ];
 export const footerProjectXOptions = [
-  { id: 1, value: 'option1', label: 'О Бронируйрыбалку.рф', link: '#' },
+  { id: 1, value: 'option1', label: 'О Бронируйрыбалку.рф', link: '#', disabledLinks: true },
   { id: 2, value: 'option2', label: 'Добавить Объект или Услугу', link: '/profile#registration' },
-  { id: 3, value: 'option3', label: 'Стать акционером', link: '#' },
+  { id: 3, value: 'option3', label: 'Стать акционером', link: '#', disabledLinks: true },
 ];
 
 export const footerChatOptions = [
   { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
   { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
-  { id: 3, value: 'option3', label: 'Номер телефона - 8 800 505-95-42', link: 'tel:88005059542' },
+  { id: 3, value: 'option3', label: '8 800 333-89-53', link: 'tel:88003338953' },
 ];
 
 export const footerAdvertOptions = [
@@ -671,11 +671,13 @@ export const footerAdvertOptions = [
     value: 'Скачать MEDIA KIT',
     label: 'Скачать MEDIA KIT',
     link: '#',
+    disabledLinks: true,
   },
   {
     value: 'Разместить рекламу',
     label: 'Разместить рекламу',
     link: '#',
+    disabledLinks: true,
   },
 ];
 

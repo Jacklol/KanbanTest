@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 
 import { getCompetitions } from '../actions/competition';
 import { getEvent, locationEvent } from '../actions/event';
-import cardImage6 from '../assets/images/cards/6.png';
+import cardImage6 from '../assets/images/ad.png';
 import { px } from '../constants/Px';
 import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
@@ -13,10 +13,10 @@ import { Card } from './card';
 export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
-    { link: 'https://yudginstudio.by', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
   ];
   /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
@@ -64,8 +64,6 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
     [formattedEventsCards, showAllEventsCards],
   );
 
-  console.log('cardsToDisplay', cardsToDisplay);
-
   return (
     <>
       <div className="col w-1/2">
@@ -78,10 +76,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   item={item}
                   blocked={item.status}
                   image={item?.image}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -105,10 +102,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -153,10 +149,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   item={item}
                   image={item?.image}
                   link={item?.link}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -180,10 +175,9 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   id={item?.id}
                   title={item?.name}
                   blocked={item.status}
-                  addressTitle={
-                    item?.EventContact?.region || item?.EventContact?.district || item?.region
-                  }
-                  address={item?.EventContact?.town || item?.address}
+                  addressTitle={item?.EventContact?.district}
+                  address={item?.EventContact?.town}
+                  street={item?.EventContact?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${

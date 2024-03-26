@@ -1,4 +1,6 @@
-import ad1Image from '@assets/images/ads/1.png';
+/* eslint-disable jsx-a11y/media-has-caption */
+/* eslint-disable react/no-unknown-property */
+import ad1Image from '@assets/gifs/female_with_glasses.gif';
 import ad2Image from '@assets/images/ads/2.png';
 import ad3Image from '@assets/images/ads/3.png';
 import ad4Image from '@assets/images/ads/4.png';
@@ -10,38 +12,37 @@ import ad8Image from '@assets/images/ads/8.png';
 // import ad3Image from '@assets/images/ad-3.png';
 // import ad5Image from '@assets/images/ad-5.png';
 import mapBtnImg from '@assets/images/map-btn-img.png';
-import sliderImage1 from '@assets/images/slider/new1.png';
+import sliderImage1 from '@assets/images/slider/new1.jpeg';
 import sliderImage2 from '@assets/images/slider/new2.png';
-import sliderImage3 from '@assets/images/slider/new3.png';
-import sliderImage4 from '@assets/images/slider/new4.png';
+import sliderImage3 from '@assets/images/slider/new3.jpeg';
+import sliderImage4 from '@assets/images/slider/new4.jpeg';
 import { Button, Checkbox, Footer, Header, ImageBlock, Input, Slider } from '@components';
 import DraggableModal from '@components/draggable-modal';
 import { ScrollUpToTopArrow } from '@components/scroll-up-to-top';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { Banner } from '../../components/banner';
-import { CookiesModal } from '../../components/cookies-modal';
+import CompetitionCards from '../../components/competition-cards';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
-import LogoIcon from '../../new-architecture/icons/logo';
+import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
-import { DraggableModal as VideoModal } from '../../new-architecture/shared/modal';
+import { Modal } from '../../new-architecture/shared/modal';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
-import CompetitionCards from '../../components/competition-cards';
 
 export const HomePage = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [showSubscriptionPopup, setShowSubscriptionPopup] = useState(false);
 
   const { showSearch, setShowSearch } = useContext(StateContext);
@@ -60,10 +61,13 @@ export const HomePage = () => {
   const [showFilter, setShowFilter] = useState(false);
   const [subscription, setSubscription] = useState('');
   const [isValidEmail, setIsValidEmail] = useState(true);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
+  const videoRef = useRef(null);
+  const [showVideo, setShowVideo] = useState(false);
+
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
 
-  const [openCookies, setOpenCookies] = useState(false);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -114,7 +118,13 @@ export const HomePage = () => {
       toggleLockClass();
       setShowAdPopup(true);
     }
+
+    if (window.location.hash === '#video-modal') {
+      setIsVideoModalOpen(true);
+    }
   }, []);
+
+  /* useEffect(() => {if (hash === '#privacy') window.scrollTo(0, document.body.scrollHeight)}, []); */
 
   useEffect(() => {
     if (subscription.trim() === '') {
@@ -139,9 +149,17 @@ export const HomePage = () => {
     }
   }, [profile?.id]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, []);
+
+  useEffect(() => {
+    if (hash.includes('#privacy')) {
+      window.scrollTo(0, document.body.scrollHeight);
+      // eslint-disable-next-line no-restricted-globals
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+    }
+  }, [JSON.stringify(cards)]);
 
   useEffect(() => {
     if (showSearch) {
@@ -150,53 +168,6 @@ export const HomePage = () => {
       document.documentElement.classList.remove('lock');
     }
   }, [showSearch]);
-
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-
-  const openVideoModal = () => {
-    setIsVideoModalOpen(true);
-    navigate('#video-modal');
-  };
-
-  const closeVideoModal = () => {
-    setTimeout(() => {
-      setIsVideoModalOpen(false);
-      navigate(-1);
-    }, 200);
-  };
-
-  const playVideo = () => {
-    const video = document.querySelector('#my-video');
-    if (video) {
-      video.requestFullscreen();
-      video.addEventListener('loadedmetadata', () => {
-        video.play();
-      });
-      video.addEventListener('ended', closeVideoModal);
-    } else {
-      console.error('#my-video не найден');
-    }
-  };
-
-  const handleVideoLoad = () => {
-    const video = document.querySelector('#my-video');
-    video.style.display = 'block';
-  };
-  const handleFullscreenChange = () => {
-    const video = document.querySelector('#my-video');
-    if (document.fullscreenElement === video) {
-      /* empty */
-    } else {
-      closeVideoModal();
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-    };
-  }, []);
 
   return (
     <div className="global-container">
@@ -229,7 +200,7 @@ export const HomePage = () => {
           <div className="container">
             <h1
               style={{
-                marginTop: px(10),
+                marginTop: px(20),
               }}
               className="home_page_main-title"
             >
@@ -244,24 +215,24 @@ export const HomePage = () => {
             <h2
               style={{
                 marginTop: px(5),
+                marginLeft: px(-15),
+                marginRight: px(-15),
               }}
               className="home_page_main-title"
             >
               Создай профиль и
               <br />
               получи доступ к лучшим
-              <br />
-              услугам, источникам
+              <br /> услугам и источникам
             </h2>
           </div>
         </section>
-
         <section>
           <div className="container">
             <ImageBlock
               className="cursor-pointer"
               style={{
-                marginTop: px(25),
+                marginTop: px(20),
               }}
               src={ad1Image}
             />
@@ -281,7 +252,7 @@ export const HomePage = () => {
               }}
               className="row "
             >
-              <div onClick={openVideoModal} className="col cursor-pointer  ">
+              <div aria-hidden onClick={() => setShowVideo(true)} className="col cursor-pointer  ">
                 <ImageBlock
                   src={ad3Image}
                   video
@@ -354,7 +325,7 @@ export const HomePage = () => {
         </section>
         <section className="home__ad home__ad--2">
           <div className="container ">
-            <Link to="https://https://yudginstudio.by" target="_blank">
+            <Link to="/" target="_blank" className="pointer-events-none">
               <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
             </Link>
           </div>
@@ -365,8 +336,8 @@ export const HomePage = () => {
             paddingTop: px(10),
             paddingBottom: px(20),
             marginBottom: px(10),
+            backgroundColor: 'rgba(11, 131, 254, 0.3)',
           }}
-          className="bg-green "
         >
           <div className="container">
             <h2
@@ -441,17 +412,38 @@ export const HomePage = () => {
                 onChange={e => handleChangeEmail(e.target.value)}
                 value={subscription}
               />
+              <div className="flex flex-row">
+                <Checkbox
+                  onChange={e => setIsChecked(e.target.checked)}
+                  checked={isChecked}
+                  isChecked={isChecked}
+                  style={{
+                    marginBottom: px(20),
+                  }}
+                />
+                <p
+                  className={`${isChecked && 'text-[#0A84FE]'}`}
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                >
+                  Принимаю условия
+                  <br />
+                  <a href="/privacy">
+                    <u
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                      className={` ${isChecked ? 'text-[#0A84FE]' : 'text-[#000]'}`}
+                    >{`политики конфиденциальности\n`}</u>
+                  </a>
+                  и<br />
+                  даю согласие на обработку персональных данных
+                </p>
+              </div>
 
-              <Checkbox
-                onChange={e => setIsChecked(e.target.checked)}
-                checked={isChecked}
-                isChecked={isChecked}
-                style={{
-                  marginBottom: px(20),
-                }}
-                label={`Принимаю условия<br><a href="/mobile?openPrivacy=true" class="checkbox-label-link">политики конфиденциальности</a> и<br>даю согласие на обработку персональных данных`}
-                labelDisabled
-              />
               <div
                 className="m-auto"
                 style={{
@@ -495,7 +487,7 @@ export const HomePage = () => {
           <img src={ad8Image} className="home__ad-image" alt="home-ad-3" />
         </section>
       </main>
-      <Footer setOpenCookies={setOpenCookies} />
+      <Footer />
       <ScrollUpToTopArrow scrollActive={scrollActiveBottom} handleScrollToTop={handleScrollToTop} />
       <ScrollButtonsContainer>
         <CircleButton
@@ -519,52 +511,40 @@ export const HomePage = () => {
           <img src={mapBtnImg} alt="action-map-button" className="map-btn-img " />
         </CircleButton>
       </ScrollButtonsContainer>
-      {isVideoModalOpen || window.location.hash === '#video-modal' ? (
-        <VideoModal onClose={closeVideoModal}>
-          <div className="flex h-full flex-col items-center justify-center">
-            <button
-              type="button"
-              className="play-button flex items-center justify-center"
-              onClick={playVideo}
-              style={{
-                fontSize: '4rem',
-                width: px(50),
-                height: px(50),
-                borderRadius: '50%',
-                border: '1px solid #00000029',
-                boxShadow: '2px 4px 6px 0 #00000029',
-              }}
-            >
-              <div className="flex h-full w-full items-center justify-center">
-                <LogoIcon
-                  style={{
-                    width: px(23),
-                    height: px(26),
-                    margin: 0,
-                    padding: 0,
-                  }}
-                />
-              </div>
-            </button>
-            <video
-              id="my-video"
-              controls
-              autoPlay
-              muted
-              onLoadedMetadata={handleVideoLoad}
-              className="absolute bottom-[-10000px]"
-            >
-              <source src="/home-video.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </VideoModal>
-      ) : null}
+      <Modal show={isVideoModalOpen} onClose={() => setIsVideoModalOpen(false)}>
+        <div className="flex h-full flex-col items-center justify-center">
+          <button
+            type="button"
+            className="play-button flex items-center justify-center"
+            onClick={() => setShowVideo(true)}
+            style={{
+              fontSize: '4rem',
+              width: px(50),
+              height: px(50),
+              borderRadius: '50%',
+              border: '1px solid #00000029',
+              boxShadow: '2px 4px 6px 0 #00000029',
+            }}
+          >
+            <div className="flex h-full w-full items-center justify-center">
+              <LogoIcon
+                style={{
+                  width: px(23),
+                  height: px(26),
+                  margin: 0,
+                  padding: 0,
+                }}
+              />
+            </div>
+          </button>
+        </div>
+      </Modal>
       {showAdPopup && (
         <DraggableModal setShowAdPopup={setShowAdPopup} toggleLockClass={toggleLockClass}>
           <div className="home__ad-container-overflow">
             <div className="home__ad home__ad--5">
               <div className="container">
-                <Link to="https://yudginstudio.by" target="_blank">
+                <Link to="/" target="_blank">
                   <img src={ad5Image} className="home__ad-image" alt="home-ad-1" />
                 </Link>
               </div>
@@ -572,13 +552,37 @@ export const HomePage = () => {
           </div>
         </DraggableModal>
       )}
-      {openCookies && (
-        <CookiesModal
-          isOpen={openCookies}
-          onClose={() => {
-            setOpenCookies(false);
+      {showVideo && (
+        <video
+          ref={videoRef}
+          onEnded={() => {
+            videoRef?.current?.webkitExitFullScreen();
+            setShowVideo(false);
           }}
-        />
+          autoPlay
+          playsInline
+          onLoadedData={e => {
+            e.target.webkitEnterFullscreen();
+            if (!e.target.playing) e.target.play();
+            setIsVideoModalOpen(false);
+
+            const handleFullscreen = () => {
+              if (!document.fullscreen && !document.mozFullScreen && !document.webkitIsFullScreen) {
+                e.target.pause();
+                e.target.currentTime = 0;
+                setShowVideo(false);
+              }
+            };
+
+            e.target?.addEventListener?.('fullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('mozfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitfullscreenchange', handleFullscreen);
+            e.target?.addEventListener?.('webkitendfullscreen', handleFullscreen);
+          }}
+          controls
+        >
+          <source src="/home-video.mp4" type="video/mp4" />
+        </video>
       )}
     </div>
   );

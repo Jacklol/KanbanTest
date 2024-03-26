@@ -16,16 +16,16 @@ import {
   isBiometricSelector,
   isCodeSelector,
 } from '../selectors/auth';
-import { competitionLogoSelector } from '../selectors/competition';
+import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { logoObjectSelector } from '../selectors/get-event';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
+import { ImgLogoHeader } from './header-component/img-logo-header';
 import { Icon } from './Icon';
 import { Search } from './search';
-import { ImgLogo } from './header-component/img-logo-obj';
 
-export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }) => {
+export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, fixed }) => {
   const dispatch = useDispatch();
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
@@ -37,13 +37,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
-  const name = useSelector(nameObjectSelector);
-  const logoObj = useSelector(logoObjectSelector);
   const id = useSelector(authActiveIdSelector);
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
+  const competition = useSelector(competitionSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
@@ -96,6 +95,12 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
     }
   }, [activeId]);
 
+  useEffect(() => {
+    if (activeType === 'competition') {
+      dispatch(getCompetitionCabinet({ id }));
+    }
+  }, [id, activeType]);
+
   // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (auth) {
@@ -119,7 +124,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
   }, [id]);
 
   return (
-    <header className="header">
+    <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
       <nav className="header__navbar navbar">
         <ul className={`navbar__items ${menuToggleOpen && 'center'}`}>
           <li
@@ -218,7 +223,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+              activeType !== 'competition' &&
+              (activeId &&
+              activeId !== 100_000_000 &&
+              activeType !== 'administeredProfile' &&
+              activeType !== 'competition'
                 ? logo
                 : profile?.id) ? (
                 <div
@@ -255,7 +264,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch }
               ) : (
                 <>
                   {auth ? (
-                    <ImgLogo logoObj={logoObj} eventSelectorData={eventSelectorData} />
+                    <ImgLogoHeader {...{ activeType, logo, eventSelectorData, competition }} />
                   ) : (
                     <Icon
                       type={TypesIcon.HEADERPROFILE}

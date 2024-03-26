@@ -15,7 +15,7 @@ import { capitalizeFirstLetter, px } from '../../../../../../../../utils';
 import { useProfile } from '../../../../../../../hooks';
 import { Division } from '../division';
 
-export const FishingFields = ({ error }) => {
+export const FishingFields = ({ error, type }) => {
   const {
     data: { sectorFields },
     setData: setProfile,
@@ -34,7 +34,6 @@ export const FishingFields = ({ error }) => {
     });
 
   const {
-    type,
     place,
     sleepPlaces,
     objectDescription,
@@ -165,6 +164,7 @@ export const FishingFields = ({ error }) => {
           ]}
           value={conditions}
           onChange={conditions => setSectorFields({ conditions })}
+          paddingBottom={px(20)}
         />
       </Division>
       <Division
@@ -280,7 +280,12 @@ export const FishingFields = ({ error }) => {
           >
             Фото. Видео
           </p>
-          <div>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
             <DynamicImageSlider
               items={photos}
               onChange={photos =>
@@ -302,7 +307,12 @@ export const FishingFields = ({ error }) => {
           >
             Схема. Размещение на карте
           </p>
-          <div>
+          <div
+            style={{
+              marginRight: px(-15),
+              marginLeft: px(-15),
+            }}
+          >
             <DynamicImageSlider
               items={schemas}
               onChange={schemas =>
@@ -515,6 +525,7 @@ export const FishingFields = ({ error }) => {
           ]}
           value={fish}
           onChange={fish => setSectorFields({ fish })}
+          paddingBottom={px(20)}
         />
       </Division>
     </>

@@ -54,7 +54,7 @@ export const CheckboxField = ({
             className={`pointer-events-auto absolute z-[2] font-normal ${
               redIfZero && formattedPickerValue === '0' ? 'text-[#FA0303]' : 'text-[#0A84FE]'
             }`}
-            style={{ right: px(79), fontSize: px(20), lineHeight: px(26) }}
+            style={{ right: px(66), fontSize: px(20), lineHeight: px(26) }}
           >
             {formattedPickerValue}
           </p>

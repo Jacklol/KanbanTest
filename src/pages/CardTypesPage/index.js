@@ -33,7 +33,6 @@ export const CardsTypesPage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
   const onClickButtonDelete = async () => {
     setDisabledButtonDelete(true);
     try {
@@ -195,7 +194,6 @@ export const CardsTypesPage = () => {
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
               </div>
               <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>

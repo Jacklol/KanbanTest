@@ -34,15 +34,13 @@ export const FavouritesCards = () => {
           >
             {cards[0].event && (
               <Card
+                item={cards[0]?.event}
                 id={cards[0]?.event?.id}
                 title={cards[0]?.event?.name}
                 blocked={cards[0].event?.status}
-                addressTitle={
-                  cards[0]?.event?.EventContact?.region ||
-                  cards[0]?.event?.EventContact?.district ||
-                  cards[0]?.event?.region
-                }
-                address={cards[0]?.event?.EventContact?.town || cards[0]?.event?.address}
+                addressTitle={cards[0]?.event?.EventContact?.district}
+                address={cards[0]?.event?.EventContact?.town}
+                street={cards[0]?.event?.EventContact?.street}
                 image={
                   cards[0]?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                     ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -100,15 +98,13 @@ export const FavouritesCards = () => {
                 >
                   {item?.event && (
                     <Card
+                      item={item?.event}
                       id={item?.event?.id}
                       title={item?.event?.name}
                       blocked={item.event?.status}
-                      addressTitle={
-                        item?.event?.EventContact?.region ||
-                        item?.event?.EventContact?.district ||
-                        item?.event?.region
-                      }
-                      address={item?.event?.EventContact?.town || item?.event?.address}
+                      addressTitle={item?.event?.EventContact?.district}
+                      address={item?.event?.EventContact?.town}
+                      street={item?.event?.EventContact?.street}
                       image={
                         item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -171,15 +167,13 @@ export const FavouritesCards = () => {
                 >
                   {item?.event && (
                     <Card
+                      item={item?.event}
                       id={item?.event?.id}
                       title={item?.event?.name}
                       blocked={item.event?.status}
-                      addressTitle={
-                        item?.event?.EventContact?.region ||
-                        item?.event?.EventContact?.district ||
-                        item?.event?.region
-                      }
-                      address={item?.event?.EventContact?.town || item?.event?.address}
+                      addressTitle={item?.event?.EventContact?.district}
+                      address={item?.event?.EventContact?.town}
+                      street={item?.event?.EventContact?.street}
                       image={
                         item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           ? `${process.env?.REACT_APP_STATIC_URL}${

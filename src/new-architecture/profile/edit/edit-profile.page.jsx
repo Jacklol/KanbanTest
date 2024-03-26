@@ -1,15 +1,13 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { getProfile, getProfileById } from '../../../actions/profile';
-import { SettingProfileComponent } from '../../../components/setting-profile-component';
 import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../../selectors/profile';
 import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
 import { ProfileForm } from './components/profile-form';
-import { useLocation } from 'react-router';
-/* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
   const activeType = useSelector(authActiveType);
@@ -19,7 +17,6 @@ export const EditProfilePage = () => {
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
-  /* const event = useSelector(eventSelector); */
 
   const {
     data: { object, competition },

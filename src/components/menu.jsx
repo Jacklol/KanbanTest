@@ -20,7 +20,7 @@ export const Menu = ({ activeId }) => {
         style={{
           position: 'absolute',
           top: px(60),
-          minHeight: `calc(100% - ${px(60)})`,
+          minHeight: `calc(100dvh - ${px(60)})`,
           width: px(320),
           bottom: 0,
           objectFit: 'cover',
@@ -459,6 +459,7 @@ export const Menu = ({ activeId }) => {
           />
         )}
         <CircleButton
+          disabled
           style={{
             position: 'absolute',
             top: px(481),

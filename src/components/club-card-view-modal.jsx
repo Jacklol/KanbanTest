@@ -185,14 +185,12 @@ export const ClubCardViewModal = ({
                       title: { label: 'Срок действия' },
                       value: formattedExpirationDate(data?.openUntill),
                     },
-                    {
+                    data?.card?.cardPaymentType !== 'FREE' && {
                       id: 4,
                       title: { label: 'Условия получения' },
                       value: data?.card?.receiptConditions,
-                      disabled: data?.card?.cardPaymentType === 'FREE',
                     },
                   ]}
-                  cardHolder
                 />
                 <CardInformation
                   handleComponentClick={handleComponentClick}
@@ -243,7 +241,6 @@ export const ClubCardViewModal = ({
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
                 {!removeDeleteButton && (
                   <Button

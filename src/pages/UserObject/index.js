@@ -164,14 +164,13 @@ export const UserObjectPage = () => {
             }}
           >
             <h1
-              className="line-clamp-1 overflow-x-hidden"
-              style={{ fontSize: `${px(32)}`, lineHeight: `${px(43)}` }}
+              className="line-clamp-1 text-ellipsis break-all"
+              style={{
+                fontSize: `${px(32)}`,
+                lineHeight: `${px(43)}`,
+              }}
             >
-              {object?.name?.length <= 15
-                ? object?.name || ''
-                : object?.name?.slice(0, 15)?.length === 15
-                  ? `${object?.name?.slice(0, 14)}...`
-                  : object?.name?.slice(0, 15)}
+              {object?.name || ''}
             </h1>
           </div>
           <h1 style={{ fontSize: `${px(20)}`, lineHeight: `${px(26)}` }}>{`ID: ${object?.id}`}</h1>

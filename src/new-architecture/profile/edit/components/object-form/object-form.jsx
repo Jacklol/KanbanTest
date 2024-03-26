@@ -11,11 +11,24 @@ import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Compo
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
 import { updateProfile } from './services/object.service';
+
+const PHONE_TIMES = {
+  mainPhoneStartTime: 'mainPhoneStartTime',
+  mainPhoneEndTime: 'mainPhoneEndTime',
+  secondaryPhoneStartTime: 'secondaryPhoneStartTime',
+  secondaryPhoneEndTime: 'secondaryPhoneEndTime',
+};
 
 export const ObjectForm = ({ object }) => {
   const [fields, setFields] = useState();
@@ -72,20 +85,39 @@ export const ObjectForm = ({ object }) => {
     setShow(true);
   };
 
-  const setMainPhoneStartTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
+  const setPhoneTime = (fieldName, value) => {
+    setFields(prevFields => ({
+      ...prevFields,
+      contacts: {
+        ...prevFields.contacts,
+        [fieldName]: value?.hour,
+      },
+    }));
+  };
 
-  const setMainPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneEndTime: value?.hour } });
-
-  const setSecondaryPhoneStartTime = value =>
-    setFields({
-      ...fields,
-      contacts: { ...fields.contacts, secondaryPhoneStartTime: value?.hour },
-    });
-
-  const setSecondaryPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
+  const setPikerValue = value => {
+    if (id === 6) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.mainPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.mainPhoneEndTime, value);
+        return;
+      }
+    }
+    if (id === 7) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
+        // eslint-disable-next-line no-useless-return
+        return;
+      }
+    }
+  };
 
   return (
     <>
@@ -95,17 +127,7 @@ export const ObjectForm = ({ object }) => {
         setShow={setShow}
         show={show}
         data={timeDate}
-        setPickerValue={
-          id === 6 && isPeriod === 'start'
-            ? setMainPhoneStartTime
-            : id === 6 && isPeriod === 'end'
-              ? setMainPhoneEndTime
-              : id === 7 && isPeriod === 'start'
-                ? setSecondaryPhoneStartTime
-                : id === 7 && isPeriod === 'end'
-                  ? setSecondaryPhoneEndTime
-                  : () => {}
-        }
+        setPickerValue={setPikerValue}
         pickerValue={{
           hour:
             id === 6 && isPeriod === 'start'
@@ -411,7 +433,15 @@ export const ObjectForm = ({ object }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -680,14 +710,7 @@ export const ObjectForm = ({ object }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
@@ -699,7 +722,7 @@ export const ObjectForm = ({ object }) => {
                 fill: '#0a84fe',
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>
