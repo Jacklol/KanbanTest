@@ -197,7 +197,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
           ) : (
             <Link
               className="navbar-item__link"
-              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
+              to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
               (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'

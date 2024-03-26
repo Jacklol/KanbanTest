@@ -60,7 +60,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
 
   const handleNavigate = () => {
     const nextPath = state?.prevPath || '/user-account';
-
     navigate(nextPath, {
       state: { prevPath: pathname },
     });
