@@ -97,9 +97,6 @@ export const AccessSettingsTime = ({
     });
   };
 
-  /* const { openStart, openEnd, isOpen } = allowanceGroup || {}; */
-  console.log(end, 'start');
-
   const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
   const [startDate, setStartDate] = useState({
     year: start?.slice(0, 4) || `${currentYear}`,
@@ -141,7 +138,7 @@ export const AccessSettingsTime = ({
               endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
             }:00.085Z`,
           }),
-    [time, startDate, endTime, endDate],
+    [time, startDate, endTime, endDate, checked],
   );
 
   return (
