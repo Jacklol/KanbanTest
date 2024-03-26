@@ -56,7 +56,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     periodStart,
     periodEnd,
     payment,
-    standings,
+    standing,
     discipline,
     direction,
     fishType,
@@ -94,7 +94,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     terms: '',
     tournamentType: [],
     participantsType: [],
-    standings: [],
+    standing: [],
     discipline: [],
     direction: [],
     fishType: [],
@@ -542,8 +542,8 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             { label: 'Командный', value: 'Командный' },
             { label: 'Лично-командный', value: 'Лично-командный' },
           ]}
-          value={standings}
-          onChange={standings => setFields({ standings })}
+          value={standing}
+          onChange={standing => setFields({ standing })}
         />
       </div>
 

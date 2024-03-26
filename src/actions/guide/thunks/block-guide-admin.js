@@ -1,12 +1,12 @@
 /* eslint-disable import/no-unresolved */
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import * as profileAdminApi from '@/api/competition';
+import * as profileAdminApi from '@/api/guide';
 
 import { createRequest } from '../../../helpers/api/createRequest';
 /* import { getAdmins } from './get-admins'; */
 
-export const BLOCK_COMPETITION_ADMIN = 'competition/blockCompetitionAdmin';
+export const BLOCK_GUIDE_ADMIN = 'guide/blockGuideAdmin';
 
 /* const onSuccess = () => async (dispatch) => {
   dispatch(
@@ -14,10 +14,10 @@ export const BLOCK_COMPETITION_ADMIN = 'competition/blockCompetitionAdmin';
   );
 }; */
 
-export const blockCompetitionAdmin = createAsyncThunk(
-  BLOCK_COMPETITION_ADMIN,
+export const blockGuideAdmin = createAsyncThunk(
+  BLOCK_GUIDE_ADMIN,
   createRequest({
-    type: BLOCK_COMPETITION_ADMIN,
-    loader: data => profileAdminApi.blockCompetitionAdmin(data),
+    type: BLOCK_GUIDE_ADMIN,
+    loader: data => profileAdminApi.blockGuideAdmin(data),
   }),
 );

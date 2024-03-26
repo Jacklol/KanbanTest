@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
+import { deleteGuideAdmin, getGuideCabinet } from '../../actions/guide';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components';
@@ -15,6 +16,7 @@ import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/ava
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -30,6 +32,7 @@ export const AccountControl = () => {
   const activeType = useSelector(authActiveType);
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
   const adm = useSelector(adminsSelector);
 
   const admins =
@@ -37,7 +40,9 @@ export const AccountControl = () => {
       ? event?.EventAdmin
       : activeType === 'competition'
         ? competition?.admins
-        : adm;
+        : activeType === 'guide'
+          ? guide?.admins
+          : adm;
   const name = useSelector(nameObjectSelector);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
@@ -56,15 +61,19 @@ export const AccountControl = () => {
         ? deleteEventAdmin({ profileAdminId: adminId })
         : activeType === 'competition'
           ? deleteCompetitionAdmin({ profileAdminId: adminId })
-          : deleteAdmin({ profileAdminId: adminId }),
+          : activeType === 'guide'
+            ? deleteGuideAdmin({ profileAdminId: adminId })
+            : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   }, []);
   useEffect(() => {
     dispatch(getAdmins());

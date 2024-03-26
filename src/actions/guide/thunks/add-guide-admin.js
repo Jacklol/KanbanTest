@@ -2,10 +2,10 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { addModal } from '@/actions/modal';
-import * as eventAdminApi from '@/api/competition';
+import * as eventAdminApi from '@/api/guide';
 import { createRequest } from '@/helpers/api/createRequest';
 
-export const ADD_COMPETITION_ADMIN = 'competition/addCompetitionAdmin';
+export const ADD_GUIDE_ADMIN = 'guide/addGuideAdmin';
 
 const onFail = error => async dispatch => {
   if (error) {
@@ -37,11 +37,11 @@ const onSuccess = data => async dispatch => {
   );
 };
 
-export const addCompetitionAdmin = createAsyncThunk(
-  ADD_COMPETITION_ADMIN,
+export const addGuideAdmin = createAsyncThunk(
+  ADD_GUIDE_ADMIN,
   createRequest({
-    type: ADD_COMPETITION_ADMIN,
-    loader: data => eventAdminApi.addCompetitionAdmin(data),
+    type: ADD_GUIDE_ADMIN,
+    loader: data => eventAdminApi.addGuideAdmin(data),
     onFail,
     onSuccess: data => onSuccess(data.data.name),
   }),

@@ -1,13 +1,13 @@
-export { addCompetitionAdmin } from './add-competition-admin';
 export { addCompetitionRegistration } from './add-competition-registration';
+export { addGuideAdmin } from './add-guide-admin';
 export { addGuideAttachment } from './add-guide-attachment';
-export { blockCompetitionAdmin } from './block-competition-admin';
+export { blockGuideAdmin } from './block-guide-admin';
 export { blockGuideCabinet } from './block-guide-cabinet';
 export { cancelDeleteGuideCabinet } from './cancel-delete-guide-cabinet';
 export { createGuideCabinet } from './create-guide-cabinet';
 export { createGuideNews } from './create-guide-news';
 export { createGuideOffer } from './create-guide-offer';
-export { deleteCompetitionAdmin } from './delete-competition-admin';
+export { deleteGuideAdmin } from './delete-guide-admin';
 export { deleteGuideAttachment } from './delete-guide-attachment';
 export { deleteGuideCabinet } from './delete-guide-cabinet';
 export { deleteGuideNews } from './delete-guide-news';

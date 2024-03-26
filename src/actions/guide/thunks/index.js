@@ -3,7 +3,7 @@ export {
   addCompetitionRegistration,
 } from './add-competition-registration';
 export { ADD_GUIDE_ATTACHMENT, addGuideAttachment } from './add-guide-attachment';
-export { BLOCK_COMPETITION_ADMIN, blockCompetitionAdmin } from './block-competition-admin';
+export { BLOCK_GUIDE_ADMIN, blockGuideAdmin } from './block-guide-admin';
 export { BLOCK_GUIDE_CABINET, blockGuideCabinet } from './block-guide-cabinet';
 export {
   CANCEL_DELETE_GUIDE_CABINET,
@@ -11,7 +11,7 @@ export {
 } from './cancel-delete-guide-cabinet';
 export { CREATE_GUIDE_NEWS, createGuideNews } from './create-guide-news';
 export { CREATE_GUIDE_OFFER, createGuideOffer } from './create-guide-offer';
-export { DELETE_COMPETITION_ADMIN, deleteCompetitionAdmin } from './delete-competition-admin';
+export { DELETE_GUIDE_ADMIN, deleteGuideAdmin } from './delete-guide-admin';
 export { DELETE_GUIDE_ATTACHMENT, deleteGuideAttachment } from './delete-guide-attachment';
 export { DELETE_GUIDE_CABINET, deleteGuideCabinet } from './delete-guide-cabinet';
 export { DELETE_GUIDE_NEWS, deleteGuideNews } from './delete-guide-news';

@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';
+import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
+import { addGuideAdmin } from '../../actions/guide/thunks/add-guide-admin';
 import { getProfileById } from '../../actions/profile';
 import { addAdmin } from '../../actions/profile-admin';
 import { Button, Main } from '../../components';
 import { StyledInput } from '../../components/styled-input';
 import { px } from '../../constants/Px';
-import { profileSelector } from '../../selectors/profile';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { addEventAdmin } from '../../actions/event-admin/thunks/invite-admin';
-import { addCompetitionAdmin } from '../../actions/competition/thunks/add-competition-admin';
+import { profileSelector } from '../../selectors/profile';
 
 export const AddAdministratorPage = () => {
   const dispatch = useDispatch();
@@ -19,7 +20,7 @@ export const AddAdministratorPage = () => {
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  console.log(activeType);
+
   const changeNameHandler = e => {
     setNameValue(e.target.value);
   };
@@ -36,7 +37,9 @@ export const AddAdministratorPage = () => {
         ? addEventAdmin({ name: nameValue, adminId: +roomValue, eventId: activeId })
         : activeType === 'competition'
           ? addCompetitionAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
-          : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
+          : activeType === 'guide'
+            ? addGuideAdmin({ name: nameValue, adminId: +roomValue, cabinetId: activeId })
+            : addAdmin({ data: { name: nameValue, adminId: +roomValue }, id: profile?.id }),
     );
     setNameValue('');
     setRoomValue('');

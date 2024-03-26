@@ -5,6 +5,7 @@ import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competi
 import { getEvent } from '../actions/event';
 import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
 import { getEventAdmins } from '../actions/event-admin/thunks';
+import { blockGuideAdmin, getGuideCabinet } from '../actions/guide';
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
 import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
@@ -41,13 +42,16 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               eventAdminId: admin?.id,
               data: { status: 'BLOCKED', name: admin?.name },
             })
-          : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
+          : activeType === 'guide'
+            ? blockGuideAdmin({ eventAdminId: admin?.id, status: 'BLOCKED' })
+            : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
     );
 
     setControl(false);
     setToggle(false);
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: admin?.cabinetId }));
   };
 
   const handleUnlock = async () => {
@@ -59,10 +63,13 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
               eventAdminId: admin?.id,
               data: { status: 'ACTIVE', name: admin?.name },
             })
-          : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
+          : activeType === 'guide'
+            ? blockGuideAdmin({ eventAdminId: admin?.id, status: 'ACTIVE' })
+            : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: admin?.cabinetId }));
   };
 
   useEffect(() => {
