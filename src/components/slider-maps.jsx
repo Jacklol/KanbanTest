@@ -7,9 +7,9 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { amiriFont } from '../constants/Font';
-import { numberPx, px } from '../new-architecture/utils';
 import { Icon } from '../new-architecture/shared';
-import TypesIcon from '../types/TypesIcon';
+import { numberPx, px } from '../new-architecture/utils';
+import { TypesIcon } from '../types/TypesIcon';
 
 const Slide = ({ slide }) => {
   const [isHover, setIsHover] = useState(false);

@@ -58,9 +58,7 @@ export const ObjectPage = () => {
     data: { object },
   } = useObject();
 
-  const rating = auth
-    ? useSelector(feedbackRatingSelector)
-    : useSelector(feedbackRatingSelectorNoAuth);
+  const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
 
   const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
@@ -592,6 +590,7 @@ export const ObjectPage = () => {
                     ),
                   },
                 {
+                  // eslint-disable-next-line sonarjs/no-duplicate-string
                   title: 'Клубные карты',
                   body: (
                     <div

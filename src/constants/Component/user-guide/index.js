@@ -14,11 +14,11 @@ export const userGuideData = props => [
   {
     id: 2,
     name: 'Предложения',
-    iconName: 'HUMAN',
-    width: 24.98,
-    height: 24.98,
-    viewBox: '0 0 24.98 24.98',
-    link: `user-guide`,
+    iconName: 'HOME',
+    width: 26.596,
+    height: 29.892,
+    viewBox: '0 0 26.596 29.892',
+    link: `guide-offers/edit`,
     bottom: px(20.9),
   },
   {

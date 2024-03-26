@@ -7,6 +7,7 @@ import { GuideProvider } from './context';
 import { GuidePage } from './guide.page';
 import { getGuide } from './guide.service';
 import { useGuide } from './hooks';
+import { GuideOffersEditPage } from './offers/edit';
 /* import { ProtocolPage } from './protocol';
 import { CompetitionRegistrationPage } from './registration';
 import { CompetitionRegistrationEditPage } from './registration/edit';
@@ -17,11 +18,11 @@ const ROUTES = [
     path: '/guide/:id',
     element: GuidePage,
   },
-  /* {
-    path: '/competition/registration/edit',
-    element: CompetitionRegistrationEditPage,
-  },
   {
+    path: '/guide-offers/edit',
+    element: GuideOffersEditPage,
+  },
+  /* {
     path: '/competition/registration/:id',
     element: CompetitionRegistrationPage,
   },

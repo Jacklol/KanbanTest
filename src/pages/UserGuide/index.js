@@ -14,7 +14,7 @@ import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
-import { userCompetitionData } from '../../constants/Component/user-competition';
+import { userGuideData } from '../../constants/Component/user-guide';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { ImageLoaderModal } from '../../new-architecture/shared';
@@ -205,12 +205,12 @@ export const UserGuidePage = () => {
             paddingBottom: px(10),
           }}
         >
-          {userCompetitionData?.({ setShowGalleryLoader })
+          {userGuideData?.({ setShowGalleryLoader })
             ?.filter(item => (activeType === 'administeredCompetition' ? !item.personal : item))
             ?.map(item => (
               <div
                 className={`flex cursor-pointer flex-row items-center  ${
-                  item.id === userCompetitionData?.().length
+                  item.id === userGuideData?.().length
                     ? ''
                     : 'border-b-solid border-b-[1px] border-b-black'
                 }`}
