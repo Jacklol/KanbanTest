@@ -707,20 +707,9 @@ export const GuideOffersEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: offers[0]?.participationPayment?.replace('\n', '&#10;'),
+                            __html: offers[0]?.payment?.replace('\n', '&#10;'),
                           }}
                         />
-                        {/* <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                          }}
-                        >
-                          <pre style={{ fontFamily: 'inherit' }}>
-                            {competitions[activeIndex]?.participationPayment}
-                          </pre>
-                        </p> */}
                       </div>
                     ),
                   },
@@ -772,7 +761,7 @@ export const GuideOffersEditPage = () => {
                             whiteSpace: 'pre-wrap',
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: offers[0]?.regulations?.replace('\n', '&#10;'),
+                            __html: offers[0]?.terms?.replace('\n', '&#10;'),
                           }}
                         />
                       </div>

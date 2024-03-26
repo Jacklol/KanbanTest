@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-globals */
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -7,6 +8,7 @@ import { GuideProvider } from './context';
 import { GuidePage } from './guide.page';
 import { getGuide } from './guide.service';
 import { useGuide } from './hooks';
+import { GuideOffersPage } from './offers';
 import { GuideOffersEditPage } from './offers/edit';
 /* import { ProtocolPage } from './protocol';
 import { CompetitionRegistrationPage } from './registration';
@@ -22,18 +24,10 @@ const ROUTES = [
     path: '/guide-offers/edit',
     element: GuideOffersEditPage,
   },
-  /* {
-    path: '/competition/registration/:id',
-    element: CompetitionRegistrationPage,
-  },
   {
-    path: '/competition/registration/team',
-    element: TeamRegistrationPage,
+    path: '/guide/offers/:id',
+    element: GuideOffersPage,
   },
-  {
-    path: '/protocols',
-    element: ProtocolPage,
-  }, */
 ];
 
 const Stack = () => {
@@ -50,6 +44,7 @@ const Stack = () => {
   } = useGuide();
   const getData = () =>
     getGuide({
+      // eslint-disable-next-line unicorn/prefer-number-properties
       competitionId: isNaN(window.location.pathname.split('/')[2])
         ? activeId
         : window.location.pathname.split('/')[2],

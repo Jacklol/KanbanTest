@@ -2,7 +2,12 @@
 /* eslint-disable unicorn/no-useless-undefined */
 import { createReducer } from '@reduxjs/toolkit';
 
-import { getGuideCabinet, getGuideCabinetByProfile, getGuides } from '../../actions/guide';
+import {
+  getGuideCabinet,
+  getGuideCabinetByProfile,
+  getGuideOffer,
+  getGuides,
+} from '../../actions/guide';
 /* import { objectImageTypeSlider } from '../../constants/Component'; */
 
 export const guide = createReducer({}, builder => {
@@ -43,8 +48,8 @@ export const guide = createReducer({}, builder => {
     ...state,
     listOfGuides: payload?.data,
   }));
-  /* builder.addCase(getCompetitionEvent.fulfilled, (state, { payload }) => ({
+  builder.addCase(getGuideOffer.fulfilled, (state, { payload }) => ({
     ...state,
-    competitionEvents: payload?.data,
-  })); */
+    guideOffer: payload?.data,
+  }));
 });
