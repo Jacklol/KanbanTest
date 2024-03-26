@@ -12,10 +12,10 @@ export {
 export { CREATE_GUIDE_NEWS, createGuideNews } from './create-guide-news';
 export { CREATE_GUIDE_OFFER, createGuideOffer } from './create-guide-offer';
 export { DELETE_COMPETITION_ADMIN, deleteCompetitionAdmin } from './delete-competition-admin';
-export { DELETE_COMPETITION_EVENT, deleteCompetitionEvent } from './delete-competition-event';
 export { DELETE_GUIDE_ATTACHMENT, deleteGuideAttachment } from './delete-guide-attachment';
 export { DELETE_GUIDE_CABINET, deleteGuideCabinet } from './delete-guide-cabinet';
 export { DELETE_GUIDE_NEWS, deleteGuideNews } from './delete-guide-news';
+export { DELETE_GUIDE_OFFER, deleteGuideOffer } from './delete-guide-offer';
 export { GET_GUIDE_CABINET, getGuideCabinet } from './get-guide-cabinet';
 export {
   GET_GUIDE_CABINET_BY_PROFILE,

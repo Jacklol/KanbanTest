@@ -31,7 +31,7 @@ import { useGuide } from '../../../hooks';
 export const InformationForm = ({ information: defaultInformation, onClose }) => {
   const dispatch = useDispatch();
   const activeId = useSelector(authActiveIdSelector);
-  const [geo, setGeo] = useState(defaultInformation.geolocation);
+  const [geo, setGeo] = useState(defaultInformation?.geolocation || [{}]);
   const [cost, showCost] = useState(false);
 
   const addGeo = () => {
@@ -46,17 +46,16 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     region,
     district,
     location,
-    contributionsAmount,
-    participantsList,
-    registrationProcedure,
-    participationPayment,
-    regulations,
+    sportsAchivments,
+    prices,
+    teaching,
+    equipment,
     program,
     tournamentType,
     participantsType,
     periodStart,
     periodEnd,
-    registrationStart,
+    payment,
     standings,
     discipline,
     direction,
@@ -67,47 +66,40 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
     service,
     participantsNumber,
     pricePerHour,
+    terms,
   } = defaultInformation || {};
 
-  const [calendar, setCalendar] = useState(rules ? rules[0] : '');
-  const [common, setCommon] = useState(rules ? rules[1] : '');
-  const [registration, setRegistration] = useState(rules ? rules[2] : '');
-  const [result, setResult] = useState(rules ? rules[3] : '');
-  const [rank, setRank] = useState(rules ? rules[4] : '');
-  const [rule, setRule] = useState(rules ? rules[5] : '');
-  const [fall, setFall] = useState(rules ? rules[6] : '');
   const [start, setStart] = useState(periodStart);
   const [end, setEnd] = useState(periodEnd);
-  const [startReg, setStartReg] = useState(registrationStart);
   const [enabled, setEnabled] = useState(false);
 
   console.log(geo);
 
   const [dataForRequest, setDataForRequest] = useState({
-    placeDescription: '',
-    sponsors: '',
+    location: '',
+    organizers: '',
     participantsNumber: '',
-    prizePool: '',
-    contributionsAmount: '',
-    participantsList: '',
-    registrationProcedure: '',
-    participationPayment: '',
-    regulations: '',
+    languageKnowledge: '',
+    sportsAchivments: '',
+    prices: '',
+    teaching: '',
+    boat: '',
+    equipment: '',
     program: '',
     periodStart: '',
     periodEnd: '',
-    registrationStart: '',
+    payment: '',
     pricePerHour: 0,
-    boat: '',
     accomodation: '',
+    terms: '',
     tournamentType: [],
-    participantType: [],
+    participantsType: [],
     standings: [],
     discipline: [],
     direction: [],
     fishType: [],
     service: [],
-    rules: ['', '', '', '', '', '', ''],
+    isBookingOpen: false,
   });
 
   const setFields = field => {
@@ -139,10 +131,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   }, [start]);
 
   useEffect(() => {
-    setFields({ registrationStart: startReg });
-  }, [startReg]);
-
-  useEffect(() => {
     if (defaultInformation) {
       setDataForRequest({ ...defaultInformation });
     }
@@ -150,22 +138,23 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
 
   useEffect(() => {
     if (
-      dataForRequest.placeDescription === '' &&
-      dataForRequest.sponsors === '' &&
-      dataForRequest.perticipantsNumber === '' &&
-      dataForRequest.prizePool === '' &&
-      dataForRequest.contributionsAmount === '' &&
-      dataForRequest.participantsList === '' &&
-      dataForRequest.registrationProcedure === '' &&
-      dataForRequest.participationPayment === '' &&
-      dataForRequest.regulations === '' &&
-      dataForRequest.program === '' &&
-      JSON.stringify([calendar, common, registration, result, rank, rule, fall]) ===
-        JSON.stringify(['', '', '', '', '', '', ''])
+      dataForRequest.location === '' &&
+      dataForRequest.organizers === '' &&
+      dataForRequest.participantsNumber === '' &&
+      dataForRequest.languageKnowledge === '' &&
+      dataForRequest.accomodation === '' &&
+      dataForRequest.prices === '' &&
+      dataForRequest.sportsAchivments === '' &&
+      dataForRequest.payment === '' &&
+      dataForRequest.terms === '' &&
+      dataForRequest.boat === '' &&
+      dataForRequest.equipment === '' &&
+      dataForRequest.teaching === '' &&
+      dataForRequest.program === ''
     )
       setEnabled(false);
     else setEnabled(true);
-  }, [dataForRequest, calendar, common, registration, result, rank, rule, fall]);
+  }, [dataForRequest]);
 
   return (
     <div
@@ -247,7 +236,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         onChange={location => setFields({ location: capitalizeFirstLetter(location) })}
       />
       <div className="flex flex-col" style={{ gap: px(10) }}>
-        {geo.map((item, index) => (
+        {geo?.map((item, index) => (
           <StyledInput
             // eslint-disable-next-line react/no-array-index-key
             key={`geo-${index}`}
@@ -360,7 +349,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         }}
         value={dataForRequest.sportsAchivments}
         onChange={sportsAchivments =>
-          setFields({ sponsors: capitalizeFirstLetter(sportsAchivments) })
+          setFields({ sportsAchivments: capitalizeFirstLetter(sportsAchivments) })
         }
       />
       <div>
@@ -657,23 +646,21 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
       <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {
-            setFields({ placeDescription: '' });
-            setFields({ perticipantsNumber: '' });
-            setFields({ prizePool: '' });
-            setFields({ participationPayment: '' });
-            setFields({ regulations: '' });
-            setFields({ program: '' });
-            setFields({ registrationProcedure: '' });
-            setFields({ participantsList: '' });
-            setFields({ sponsors: '' });
-            setFields({ contributionsAmount: '' });
-            setCalendar('');
-            setCommon('');
-            setRegistration('');
-            setResult('');
-            setRank('');
-            setRule('');
-            setFall('');
+            setFields({
+              location: '',
+              participantsNumber: '',
+              languageKnowledge: '',
+              boat: '',
+              equipment: '',
+              program: '',
+              teaching: '',
+              prices: '',
+              organizers: '',
+              sportsAchivments: '',
+              payment: '',
+              terms: '',
+              accomodation: '',
+            });
           }}
           icon={{
             type: TypesIcon.ROUNDEDRETURN,

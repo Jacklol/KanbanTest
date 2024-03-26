@@ -11,7 +11,8 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
+import { deleteCompetitionEvent } from '../../../../actions/competition';
+import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
 import defPlacemark from '../../../../assets/images/placemarks/default.svg';
 import { CardInformation } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
@@ -257,10 +258,9 @@ export const GuideOffersEditPage = () => {
               </div>
 
               <div style={{ marginBottom: px(10) }}>
-                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-                {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }} className="break-words">
-                  <pre className="break-words" style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.sponsors}</pre>
-                </p> */}
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                  Организаторы
+                </p>
                 <p
                   className="break-words"
                   style={{
@@ -270,7 +270,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                   }}
                   dangerouslySetInnerHTML={{
-                    __html: offers[0]?.sponsors?.replace('\n', '<br />'),
+                    __html: offers[0]?.organizers?.replace('\n', '<br />'),
                   }}
                 />
               </div>
@@ -343,7 +343,7 @@ export const GuideOffersEditPage = () => {
                     >
                       Тип участников
                     </p>
-                    {offers[0]?.participantType?.map(item => (
+                    {offers[0]?.participantsType?.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -375,7 +375,7 @@ export const GuideOffersEditPage = () => {
                     >
                       Зачет
                     </p>
-                    {offers[0]?.standings.map(item => (
+                    {offers[0]?.standing.map(item => (
                       <div
                         key={item}
                         className="flex justify-between"
@@ -494,6 +494,39 @@ export const GuideOffersEditPage = () => {
                       </div>
                     ))}
                   </div>
+
+                  <div style={{ marginBottom: px(40) }}>
+                    <p
+                      style={{
+                        marginBottom: px(13),
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        fontWeight: 400,
+                        color: 'rgba(0, 0, 0, 0.5)',
+                      }}
+                    >
+                      Услуги
+                    </p>
+                    {offers[0]?.service?.map(item => (
+                      <div
+                        key={item}
+                        className="flex justify-between"
+                        style={{ paddingRight: px(8), marginTop: px(13) }}
+                      >
+                        <p
+                          style={{
+                            paddingTop: px(2),
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            fontWeight: 400,
+                          }}
+                        >
+                          {item}
+                        </p>
+                        <div style={{ width: px(17), height: px(17), background: '#0A84FE' }} />
+                      </div>
+                    ))}
+                  </div>
                 </>
               )}
 
@@ -510,39 +543,15 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                   }}
                   dangerouslySetInnerHTML={{
-                    __html: offers[0]?.perticipantsNumber?.replace('\n', '&#10;'),
+                    __html: offers[0]?.participantsNumber?.replace('\n', '&#10;'),
                   }}
                 />
-                {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                  <pre style={{ fontFamily: 'inherit' }}>
-                    {competitions[activeIndex]?.perticipantsNumber}
-                  </pre>
-                </p> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
-                  Старт регистрации
+                  Знание языков
                 </p>
-                <p
-                  style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400, gap: px(9) }}
-                  className="flex"
-                >
-                  <span>{offers[0]?.registrationStart?.slice(11, 16)}</span>
-                  <span>
-                    {`${offers[0]?.registrationStart?.slice(8, 10)}.${offers[0]?.periodStart?.slice(
-                      5,
-                      7,
-                    )}.${offers[0]?.periodStart?.slice(2, 4)}`}
-                  </span>
-                </p>
-              </div>
-
-              <div style={{ marginBottom: px(10) }}>
-                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Призовой фонд</p>
-                {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                  <pre style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.prizePool}</pre>
-                </p> */}
                 <p
                   className="break-words"
                   style={{
@@ -552,7 +561,111 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                   }}
                   dangerouslySetInnerHTML={{
-                    __html: offers[0]?.prizePool?.replace('\n', '&#10;'),
+                    __html: offers[0]?.languageKnowledge?.replace('\n', '&#10;'),
+                  }}
+                />
+              </div>
+
+              <div style={{ marginBottom: px(10) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                  Спортивные достижения
+                </p>
+                <p
+                  className="break-words"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    whiteSpace: 'pre-wrap',
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: offers[0]?.sportsAchivments?.replace('\n', '&#10;'),
+                  }}
+                />
+              </div>
+
+              <div>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    lineHeight: px(26),
+                    fontWeight: 400,
+                    marginBottom: px(17),
+                  }}
+                >
+                  Стоимость. Расценки
+                </p>
+                <div className="flex items-center justify-between" style={{ marginBottom: px(17) }}>
+                  <span style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+                    1 час
+                  </span>
+                  <span style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                    {offers[0]?.pricePerHour}
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ marginBottom: px(10) }}>
+                <p
+                  className="break-words"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    whiteSpace: 'pre-wrap',
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: offers[0]?.prices?.replace('\n', '&#10;'),
+                  }}
+                />
+              </div>
+
+              <div style={{ marginBottom: px(10) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Обучение</p>
+                <p
+                  className="break-words"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    whiteSpace: 'pre-wrap',
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: offers[0]?.teaching?.replace('\n', '&#10;'),
+                  }}
+                />
+              </div>
+
+              <div style={{ marginBottom: px(10) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Лодка</p>
+                <p
+                  className="break-words"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    whiteSpace: 'pre-wrap',
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: offers[0]?.boat?.replace('\n', '&#10;'),
+                  }}
+                />
+              </div>
+
+              <div style={{ marginBottom: px(10) }}>
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                  Оборудование
+                </p>
+                <p
+                  className="break-words"
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                    fontWeight: 400,
+                    whiteSpace: 'pre-wrap',
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html: offers[0]?.equipment?.replace('\n', '&#10;'),
                   }}
                 />
               </div>
@@ -561,7 +674,7 @@ export const GuideOffersEditPage = () => {
                 style={{ paddingBottom: px(26) }}
                 className="border-b-[1px] border-solid border-black border-opacity-30"
               >
-                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
+                <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Размещение</p>
                 <p
                   className="break-words"
                   style={{
@@ -571,74 +684,11 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                   }}
                   dangerouslySetInnerHTML={{
-                    __html: offers[0]?.contributionsAmount?.replace('\n', '&#10;'),
+                    __html: offers[0]?.teaching?.replace('\n', '&#10;'),
                   }}
                 />
               </div>
 
-              <CardInformation
-                dropDown
-                cardHolder
-                data={[
-                  {
-                    id: 6,
-                    title: { label: 'Список участников и резерв' },
-                    text: (
-                      <div>
-                        <p
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                          dangerouslySetInnerHTML={{
-                            __html: offers[0]?.participantsList?.replace('\n', '&#10;'),
-                          }}
-                        />
-                      </div>
-                    ),
-                  },
-                ]}
-              />
-              <CardInformation
-                dropDown
-                cardHolder
-                data={[
-                  {
-                    id: 6,
-                    title: { label: 'Порядок регистрации' },
-                    text: (
-                      <div>
-                        <p
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                          dangerouslySetInnerHTML={{
-                            __html: offers[0]?.registrationProcedure?.replace('\n', '&#10;'),
-                          }}
-                        />
-                        {/* <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                          }}
-                        >
-                          <pre style={{ fontFamily: 'inherit' }}>
-                            {competitions[activeIndex]?.registrationProcedure}
-                          </pre>
-                        </p> */}
-                      </div>
-                    ),
-                  },
-                ]}
-              />
               <CardInformation
                 dropDown
                 cardHolder
@@ -676,43 +726,7 @@ export const GuideOffersEditPage = () => {
                   },
                 ]}
               />
-              <CardInformation
-                dropDown
-                cardHolder
-                data={[
-                  {
-                    id: 6,
-                    title: { label: 'Регламент' },
-                    text: (
-                      <div>
-                        <p
-                          className="break-words"
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                          dangerouslySetInnerHTML={{
-                            __html: offers[0]?.regulations?.replace('\n', '&#10;'),
-                          }}
-                        />
-                        {/* <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                          }}
-                        >
-                          <pre style={{ fontFamily: 'inherit' }}>
-                            {competitions[activeIndex]?.regulations}
-                          </pre>
-                        </p> */}
-                      </div>
-                    ),
-                  },
-                ]}
-              />
+
               <CardInformation
                 dropDown
                 cardHolder
@@ -734,22 +748,12 @@ export const GuideOffersEditPage = () => {
                             __html: offers[0]?.program?.replace('\n', '&#10;'),
                           }}
                         />
-                        {/* <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                          }}
-                        >
-                          <pre style={{ fontFamily: 'inherit' }}>
-                            {competitions[activeIndex]?.program}
-                          </pre>
-                        </p> */}
                       </div>
                     ),
                   },
                 ]}
               />
+
               <CardInformation
                 dropDown
                 cardHolder
@@ -758,172 +762,25 @@ export const GuideOffersEditPage = () => {
                     id: 6,
                     title: { label: 'Условия и Правила' },
                     text: (
-                      <div className="flex flex-col" style={{ gap: px(10) }}>
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            1. Календарь
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[0]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            2. Основные положения
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[1]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            3. Регистрация. Взносы
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[2]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            4. Результаты
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[3]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            5. Рейтинг команд
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[4]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            6. Основные правила
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[5]}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              color: 'rgba(0, 0, 0, 0.5)',
-                            }}
-                          >
-                            7. Нарушения правил
-                          </p>
-                          <p
-                            style={{
-                              fontSize: px(15),
-                              lineHeight: px(20),
-                              fontWeight: 400,
-                              whiteSpace: 'pre-wrap',
-                            }}
-                          >
-                            {offers[0]?.rules?.[6]}
-                          </p>
-                        </div>
+                      <div>
+                        <p
+                          className="break-words"
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
+                          }}
+                          dangerouslySetInnerHTML={{
+                            __html: offers[0]?.regulations?.replace('\n', '&#10;'),
+                          }}
+                        />
                       </div>
                     ),
                   },
                 ]}
               />
+
               <div style={{ marginBottom: px(20), paddingTop: px(20) }}>
                 <Button
                   style={{ width: '100%' }}
@@ -935,9 +792,9 @@ export const GuideOffersEditPage = () => {
                   onClick={async () => {
                     // eslint-disable-next-line unicorn/prefer-ternary
                     await dispatch(
-                      updateCompetitionEvent({
+                      updateGuideOffer({
                         data: {
-                          isRegistrationOpen: !offers[0]?.isRegistrationOpen,
+                          isBookingOpen: !offers[0]?.isBookingOpen,
                         },
                         id: offers[0]?.id,
                       }),
@@ -945,7 +802,7 @@ export const GuideOffersEditPage = () => {
                     updateCompetition();
                   }}
                 >
-                  {offers[0]?.isRegistrationOpen ? 'Остановить регистрацию' : 'Запустить регистрацию'}
+                  {offers[0]?.isBookingOpen ? 'Остановить бронирование' : 'Запустить бронирование'}
                 </Button>
               </div>
               <p
@@ -959,7 +816,7 @@ export const GuideOffersEditPage = () => {
                   color: '#FA0303',
                 }}
                 onClick={async () => {
-                  await dispatch(deleteCompetitionEvent(offers[0]?.id));
+                  await dispatch(deleteGuideOffer(offers[0]?.id));
                   updateCompetition();
                 }}
               >
