@@ -88,6 +88,11 @@ export const SelectProfile = () => {
             ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
         )
         ?.concat(guides?.map(guide => ({ ...guide, type: 'guide' })))
+        ?.concat(
+          profile?.guideAdmin
+            ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
+            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredGuide' })),
+        )
     : [];
 
   const onClickButtonSubmit = async () => {
