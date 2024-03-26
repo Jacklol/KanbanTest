@@ -107,7 +107,7 @@ export const GuidePage = () => {
   }, [id]);
 
   const openBooking = () => {
-    navigate('/booking');
+    navigate(`/guide/offers/${id}`);
   };
 
   console.log('gallery', gd);

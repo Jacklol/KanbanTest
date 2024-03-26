@@ -4,11 +4,8 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { /* addCompetitionAttachment, */ getGuideCabinet } from '../../actions/guide/thunks';
-import {
-  /* deleteCompetitionAttachment, */
-  getGuideCabinet as getGuideCabinetApi,
-} from '../../api/guide';
+import { addGuideAttachment, getGuideCabinet } from '../../actions/guide/thunks';
+import { deleteGuideAttachment, getGuideCabinet as getGuideCabinetApi } from '../../api/guide';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -20,24 +17,19 @@ import { px } from '../../constants/Px';
 import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import {
-  competitionGallerySelector,
-  competitionLogoSelector,
-  competitionSelector,
-} from '../../selectors/competition';
-import { guideLogoSelector, guideSelector } from '../../selectors/guide';
+import { guideGallerySelector, guideLogoSelector, guideSelector } from '../../selectors/guide';
 
-/* const removeAttachments = async (eventId, type) => {
+const removeAttachments = async (eventId, type) => {
   const {
     data: { CompetitionAttachment: attachments },
-  } = await getCompetitionCabinetApi({ id: eventId });
+  } = await getGuideCabinetApi({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
 
   if (filtered?.length) {
-    await Promise.all(filtered?.map(({ id }) => deleteCompetitionAttachment({ id })));
+    await Promise.all(filtered?.map(({ id }) => deleteGuideAttachment({ id })));
   }
-}; */
+};
 
 export const UserGuidePage = () => {
   const dispatch = useDispatch();
@@ -54,7 +46,7 @@ export const UserGuidePage = () => {
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const gallery = useSelector(competitionGallerySelector); // TODO
+  const gallery = useSelector(guideGallerySelector); // TODO
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -135,20 +127,20 @@ export const UserGuidePage = () => {
             />
           )}
 
-          {/* <ImageLoaderModal
+          <ImageLoaderModal
             show={showAvatarLoaderModal}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
               const id = guide?.attachments?.filter(item => item.type === 'LOGO')[0]?.id;
 
-              if (id) await deleteCompetitionAttachment({ id });
+              if (id) await deleteGuideAttachment({ id });
 
               if (avatar?.src) {
                 const formData = new FormData();
                 formData.append('file', await urlToBlob(avatar?.src));
                 formData.append('cabinetId', guide?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(getGuideCabinet(formData));
+                await dispatch(addGuideAttachment(formData));
               }
 
               if (id || avatar?.src) {
@@ -175,7 +167,7 @@ export const UserGuidePage = () => {
                 },
               },
             ]}
-          /> */}
+          />
 
           <div
             className="w-full "
@@ -250,7 +242,7 @@ export const UserGuidePage = () => {
             ))}
         </div>
 
-        {/* <ImageLoaderModal
+        <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
           items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
@@ -273,7 +265,7 @@ export const UserGuidePage = () => {
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
 
-            await removeAttachments(competition?.id, 'GALLERY');
+            await removeAttachments(guide?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
@@ -283,12 +275,12 @@ export const UserGuidePage = () => {
                   formData.append('file', await urlToBlob(image?.src));
                   formData.append('cabinetId', guide?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addCompetitionAttachment(formData));
+                  dispatch(addGuideAttachment(formData));
                 }),
               );
             }
           }}
-        /> */}
+        />
 
         <div
           style={{
