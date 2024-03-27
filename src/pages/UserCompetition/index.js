@@ -4,8 +4,9 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { addCompetitionAttachment, getCompetitionCabinet } from '../../actions/competition/thunks';
+import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import {
+  addCompetitionAttachment,
   deleteCompetitionAttachment,
   getCompetitionCabinet as getCompetitionCabinetApi,
 } from '../../api/competition';
@@ -25,7 +26,7 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 const removeAttachments = async (eventId, type) => {
   const {
-    data: { CompetitionAttachment: attachments },
+    data: { attachments },
   } = await getCompetitionCabinetApi({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
@@ -160,7 +161,7 @@ export const UserCompetitionPage = () => {
                 formData.append('file', await urlToBlob(avatar?.src));
                 formData.append('cabinetId', competition?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(addCompetitionAttachment(formData));
+                await addCompetitionAttachment(formData);
               }
 
               await updateProfileFunction();
@@ -254,6 +255,7 @@ export const UserCompetitionPage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
+          label="Галерея"
           crop={{
             width: 320,
             height: 290,
@@ -285,7 +287,7 @@ export const UserCompetitionPage = () => {
                   formData.append('file', await urlToBlob(image?.src, index));
                   formData.append('cabinetId', competition?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addCompetitionAttachment(formData));
+                  await addCompetitionAttachment(formData);
                 }),
               );
             }

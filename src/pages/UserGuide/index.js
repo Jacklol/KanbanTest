@@ -4,8 +4,12 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { addGuideAttachment, getGuideCabinet } from '../../actions/guide/thunks';
-import { deleteGuideAttachment, getGuideCabinet as getGuideCabinetApi } from '../../api/guide';
+import { getGuideCabinet } from '../../actions/guide/thunks';
+import {
+  addGuideAttachment,
+  deleteGuideAttachment,
+  getGuideCabinet as getGuideCabinetApi,
+} from '../../api/guide';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -22,7 +26,7 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 const removeAttachments = async (eventId, type) => {
   const {
-    data: { GuideAttachment: attachments },
+    data: { attachments },
   } = await getGuideCabinetApi({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
@@ -101,6 +105,8 @@ export const UserGuidePage = () => {
     dispatch(getGuideCabinet({ id }));
   }, [id]);
 
+  console.log(fields?.gallery);
+
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}
@@ -157,7 +163,7 @@ export const UserGuidePage = () => {
                 formData.append('file', await urlToBlob(avatar?.src));
                 formData.append('cabinetId', guide?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(addGuideAttachment(formData));
+                await addGuideAttachment(formData);
               }
 
               await updateProfileFunction();
@@ -251,6 +257,7 @@ export const UserGuidePage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
+          label="Галерея"
           crop={{
             width: 320,
             height: 290,
@@ -279,7 +286,7 @@ export const UserGuidePage = () => {
                 files.map(async (image, index) => {
                   const formData = new FormData();
                   formData.append('file', await urlToBlob(image?.src, index));
-                  formData.append('eventId', guide?.id);
+                  formData.append('cabinetId', guide?.id);
                   formData.append('type', 'GALLERY');
                   await addGuideAttachment(formData);
                 }),
