@@ -15,11 +15,12 @@ import {
 import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
 import { logoObjectSelector } from '../selectors/get-event';
+import { guideLogoSelector, guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
-const getImageUrl = (activeType, event, competition, profile) => {
+const getImageUrl = (activeType, event, guide, competition, profile) => {
   if (activeType === 'object' || activeType === 'administeredObject') {
     const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
     if (logo) {
@@ -29,7 +30,13 @@ const getImageUrl = (activeType, event, competition, profile) => {
   if (activeType === 'competition' || activeType === 'administeredCompetition') {
     const competitionLogo = competition?.attachments?.find(item => item.type === 'LOGO');
     if (competitionLogo) {
-      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.imageUrl}`;
+      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.url}`;
+    }
+  }
+  if (activeType === 'guide' || activeType === 'administeredGuide') {
+    const guideLogo = guide?.attachments?.find(item => item.type === 'LOGO');
+    if (guideLogo) {
+      return `${process.env.REACT_APP_STATIC_URL}${guideLogo.url}`;
     }
   }
   if (!activeType) {
@@ -57,8 +64,15 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
   const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
 
-  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
+  const logo = useSelector(
+    activeType === 'object' || activeType === 'administeredObject'
+      ? logoObjectSelector
+      : activeType === 'competition' || activeType === 'administeredCompetition'
+        ? competitionLogoSelector
+        : guideLogoSelector,
+  );
 
   const closeSearch = () => {
     setSearchValue('');
@@ -234,7 +248,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     </p>
                   )}
                 </div>
-              ) : getImageUrl(activeType, eventSelectorData, competition, profile) ? (
+              ) : getImageUrl(activeType, eventSelectorData, guide, competition, profile) ? (
                 <img
                   alt="avatar"
                   style={{
@@ -243,7 +257,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     borderRadius: px(40),
                     border: '1px solid gray',
                   }}
-                  src={getImageUrl(activeType, eventSelectorData, competition, profile)}
+                  src={getImageUrl(activeType, eventSelectorData, guide, competition, profile)}
                 />
               ) : (
                 <div
@@ -254,7 +268,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     className="font-light text-black"
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {getPlasholderName(activeType, eventSelectorData, competition, profile)}
+                    {getPlasholderName(activeType, eventSelectorData, guide, competition, profile)}
                   </p>
                 </div>
               )}

@@ -51,7 +51,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
   const competition = useSelector(
-    activeType === 'competition' || activeType === 'administeredCompetition' ? competitionSelector : guideSelector,
+    activeType === 'competition' || activeType === 'administeredCompetition'
+      ? competitionSelector
+      : guideSelector,
   );
   /* const guide = useSelector(guideSelector); */
 
@@ -138,7 +140,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [profile, onMessage, onError]);
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));
   }, [id]);
 
   return (
