@@ -599,7 +599,14 @@ export const GuideOffersEditPage = () => {
                   <span style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
                     1 час
                   </span>
-                  <span style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
+                  <span
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(26),
+                      fontWeight: 400,
+                      color: offers[0]?.pricePerHour === 0 ? 'black' : '#0A84FE',
+                    }}
+                  >
                     {offers[0]?.pricePerHour}
                   </span>
                 </div>

@@ -89,7 +89,9 @@ export const AccountControl = () => {
           ? '/user-object'
           : activeType === 'competition'
             ? '/user-competition'
-            : '/profile'
+            : activeType === 'guide'
+              ? '/user-guide'
+              : '/profile'
       }
       fixed
       paddingTop={85}
@@ -133,10 +135,10 @@ export const AccountControl = () => {
             paddingTop: px(5),
           }}
         >
-          {getImageUrl(activeType, event, competition, profile) ? (
+          {getImageUrl(activeType, event, guide, competition, profile) ? (
             <img
               className="rounded-[50%]"
-              src={getImageUrl(activeType, event, competition, profile)}
+              src={getImageUrl(activeType, event, guide, competition, profile)}
               alt="user"
               style={{
                 height: px(60),
@@ -167,7 +169,9 @@ export const AccountControl = () => {
               ? event?.name
               : activeType === 'competition'
                 ? competition?.name
-                : profile?.name}
+                : activeType === 'guide'
+                  ? guide?.name
+                  : profile?.name}
           </p>
           <p
             className="font-normal"

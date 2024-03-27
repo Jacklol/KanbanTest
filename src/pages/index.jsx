@@ -132,14 +132,14 @@ export const Router = () => (
           </RootRouter>
         }
       /> */}
-      <Route
+      {/* <Route
         path={routes.userCompetition}
         element={
           <RootRouter>
             <UserCompetitionPage />
           </RootRouter>
         }
-      />
+      /> */}
       {/* <Route
         path={routes.userGuide}
         element={

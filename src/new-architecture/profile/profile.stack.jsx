@@ -2,6 +2,10 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
+import { AccountControl } from '../../pages/AccountControlPage';
+import { UserCompetitionPage } from '../../pages/UserCompetition';
+import { UserGuidePage } from '../../pages/UserGuide';
+import { UserObjectPage } from '../../pages/UserObject';
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { ClubCardsPage } from './club-cards';
 import { ProfileProvider } from './context';
@@ -10,9 +14,6 @@ import { useProfile } from './hooks';
 import { OffersEditPage, OffersPage } from './offers';
 import { ProfilePage } from './profile.page';
 import { getProfile } from './services/profile.service';
-import { UserObjectPage } from '../../pages/UserObject';
-import { AccountControl } from '../../pages/AccountControlPage';
-import { UserGuidePage } from '../../pages/UserGuide';
 
 const ROUTES = [
   {
@@ -43,6 +44,11 @@ const ROUTES = [
   {
     path: '/user-object',
     element: UserObjectPage,
+    private_: true,
+  },
+  {
+    path: '/user-competition',
+    element: UserCompetitionPage,
     private_: true,
   },
   {

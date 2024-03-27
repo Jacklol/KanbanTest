@@ -34,14 +34,12 @@ const removeAttachments = async (eventId, type) => {
 
 export const UserGuidePage = () => {
   const dispatch = useDispatch();
-  /* const logo = useSelector(guideLogoSelector); */
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
-  /* const guide = useSelector(guideSelector); */
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
@@ -58,9 +56,6 @@ export const UserGuidePage = () => {
     [JSON.stringify(fields?.attachments)],
   );
 
-  console.log(logo);
-
-  /* const gallery = useSelector(guideGallerySelector); */ // TODO
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({

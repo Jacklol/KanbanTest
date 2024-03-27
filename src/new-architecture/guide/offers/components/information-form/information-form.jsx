@@ -369,7 +369,12 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
           <span style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>1 час</span>
           <span
             aria-hidden
-            style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              fontWeight: 400,
+              color: dataForRequest.pricePerHour === 0 ? 'black' : '#0A84FE',
+            }}
             onClick={() => showCost(true)}
           >
             {dataForRequest.pricePerHour}
