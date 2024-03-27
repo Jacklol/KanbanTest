@@ -32,7 +32,7 @@ const getImageUrl = (activeType, event, competition, profile) => {
       return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.imageUrl}`;
     }
   }
-  if (!activeType) {
+  if (!activeType || activeType === 'administeredProfile') {
     const avatar = profile?.avatar?.url;
     if (avatar) {
       return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
