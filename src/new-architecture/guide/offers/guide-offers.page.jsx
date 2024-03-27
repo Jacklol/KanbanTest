@@ -718,10 +718,11 @@ export const GuideOffersPage = () => {
                   lineHeight={26}
                   height={60}
                   borderRadius={0}
-                  disabled={offers?.isBookingOpen}
+                  bgColor={offers[0]?.isBookingOpen ? '#0A84FE' : '#FF0A0A'}
+                  disabled={!offers?.isBookingOpen}
                   onClick={() => {}}
                 >
-                  Зарегистрироваться
+                  {offers[0]?.isBookingOpen ? 'Зарегистрироваться' : 'Бронирование недоступно'}
                 </Button>
               </div>
             </div>
