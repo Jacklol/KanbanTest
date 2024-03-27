@@ -88,7 +88,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
       dispatch(
-        activeType === 'object'
+        activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id: activeId })
           : getCompetitionCabinet({ id: activeId }),
       );
@@ -99,9 +99,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     if (activeType === 'competition') {
       dispatch(getCompetitionCabinet({ id }));
     }
-  }, [id, activeType]);
-
-  useEffect(() => {
     if (activeType === 'administeredProfile') {
       dispatch(getProfileById({ id }));
     }
@@ -126,7 +123,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [profile, onMessage, onError]);
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));
   }, [id]);
 
   return (

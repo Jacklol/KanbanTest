@@ -175,6 +175,9 @@ export const HomePage = () => {
   if (activeType === 'object' || activeType === 'administeredObject')
     navigate(`/object/${activeID}`);
 
+  if (activeType === 'competition' || activeType === 'administeredCompetition')
+    navigate(`/competition/${activeID}`);
+
   if (activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
