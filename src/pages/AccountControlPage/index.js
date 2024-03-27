@@ -151,7 +151,7 @@ export const AccountControl = () => {
               className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
             >
               <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-                {getPlasholderName(activeType, event, competition, profile)}
+                {getPlasholderName(activeType, event, guide, competition, profile)}
               </p>
             </div>
           )}
