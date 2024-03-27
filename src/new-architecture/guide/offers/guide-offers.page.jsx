@@ -11,16 +11,13 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
 
-import { deleteCompetitionEvent } from '../../../actions/competition';
-import { deleteGuideOffer, getGuideOffer, updateGuideOffer } from '../../../actions/guide';
+import { getGuideOffer } from '../../../actions/guide';
 import defPlacemark from '../../../assets/images/placemarks/default.svg';
 import { CardInformation } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
 import { guideOfferSelector } from '../../../selectors/guide';
-import { TypesIcon } from '../../../types/TypesIcon';
-import { BackButton, Button, CircleButton } from '../../shared';
-import { useGuide } from '../hooks';
+import { BackButton, Button } from '../../shared';
 
 export const GuideOffersPage = () => {
   const [hide, setHide] = useState(false); // expand data

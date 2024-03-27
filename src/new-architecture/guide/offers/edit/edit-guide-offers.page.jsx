@@ -11,7 +11,6 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { deleteCompetitionEvent } from '../../../../actions/competition';
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
 import defPlacemark from '../../../../assets/images/placemarks/default.svg';
 import { CardInformation } from '../../../../components';
@@ -23,8 +22,8 @@ import { useGuide } from '../../hooks';
 import { InformationForm } from '../components/information-form/information-form';
 
 export const GuideOffersEditPage = () => {
-  const [showInformationForm, setShowInformationForm] = useState(false); // form for edit
-  const [hide, setHide] = useState(false); // expand data
+  const [showInformationForm, setShowInformationForm] = useState(false);
+  const [hide, setHide] = useState(false);
   const [information, setInformation] = useState();
   const navigate = useNavigate();
   const dispatch = useDispatch();

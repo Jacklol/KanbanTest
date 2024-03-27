@@ -6,7 +6,6 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import { keyBy } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -72,8 +71,6 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
   const [start, setStart] = useState(periodStart);
   const [end, setEnd] = useState(periodEnd);
   const [enabled, setEnabled] = useState(false);
-
-  console.log(geo);
 
   const [dataForRequest, setDataForRequest] = useState({
     location: '',
