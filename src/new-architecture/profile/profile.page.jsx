@@ -43,7 +43,8 @@ const OPTIONS = [
     width: 22.97,
     height: 27.56,
     viewBox: '0 0 22.968 27.562',
-    link: 'notification',
+    // link: 'notification',
+    link: 'profile',
     bottom: px(23.2),
   },
   {
@@ -64,7 +65,8 @@ const OPTIONS = [
     width: 29.12,
     height: 23.08,
     viewBox: '0 0 29.117 23.077',
-    link: 'add-card',
+    // link: 'add-card',
+    link: 'profile',
     bottom: px(23.9),
   },
   {
