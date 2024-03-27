@@ -72,4 +72,5 @@ export const routes = {
   userGuide: '/user-guide',
   deleteCard: '/delete-card',
   privacy: '/privacy',
+  cookies: '/cookies',
 };

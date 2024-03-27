@@ -25,6 +25,7 @@ import { ChangePhonePage } from './ChangePhonePage';
 import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
 import { ConfidentialInfoPage } from './ConfigentialInfoPage';
+import { CookiesPage } from './CookiesPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { DemandPage } from './DemandPage';
 import { Distribution } from './DistributionPage';
@@ -530,6 +531,7 @@ export const Router = () => (
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />
       <Route path={routes.privacy} element={<PrivacyPage />} />
+      <Route path={routes.cookies} element={<CookiesPage />} />
     </Routes>
     <ProfileStack />
     <ObjectStack />

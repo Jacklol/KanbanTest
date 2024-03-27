@@ -1,20 +1,20 @@
+import { debounce } from 'lodash';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { StyledVideo } from '../../components';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const SliderPage = () => {
   const navigate = useNavigate();
-  const [screenWidth, setScreenWidth] = useState(window.innerWidth);
-  const [screenHeight, setScreenHeight] = useState(window.innerHeight);
-  const [screenWidthHorizontal, setScreenWidthHorizontal] = useState(false);
-  const [screenWidthVertical, setScreenWidthVertical] = useState(true);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isLandscape, setIsLandscape] = useState(false);
+  const [canPan, setCanPan] = useState(false);
+  const transformWrapperRef = useRef();
+
   const { state } = useLocation();
   const closePopup = () => {
     if (state?.isOpen) {
@@ -26,81 +26,70 @@ export const SliderPage = () => {
     }
   };
 
-  const sliderRef = useRef(null);
-
   useEffect(() => {
-    const handleResize = () => {
-      setScreenWidth(window.innerWidth);
-      setScreenHeight(window.innerHeight);
-    };
+    const handleResize = debounce(() => {
+      setIsLandscape(window.innerWidth > window.innerHeight);
+      document.body.style.backgroundColor = window.innerWidth > window.innerHeight ? 'black' : '';
+      transformWrapperRef?.current?.resetTransform?.();
+    }, 100);
+    handleResize();
+
     window.addEventListener('resize', handleResize);
-    setScreenWidth(window.innerWidth);
-    setScreenHeight(window.innerHeight);
-
-    const checkScreenConditions = () => {
-      if (screenWidth < screenHeight) {
-        setScreenWidthVertical(true);
-        setScreenWidthHorizontal(false);
-      } else if (screenHeight < screenWidth) {
-        setScreenWidthHorizontal(true);
-        setScreenWidthVertical(false);
-      }
-    };
-    checkScreenConditions();
-
-    const handleOutsideClick = e => {
-      if (sliderRef.current && !sliderRef.current.contains(e.target) && isVideoPlaying) {
-        setIsVideoPlaying(false);
-      }
-    };
-    window.addEventListener('click', handleOutsideClick);
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('click', handleOutsideClick);
+      document.body.style.backgroundColor = '';
     };
-  }, [screenWidth, screenHeight, isVideoPlaying]);
+  }, []);
 
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  useEffect(() => {
-    if (screenWidthHorizontal && closePopup) {
-      document.body.classList.add('horizontal');
-    }
-  }, [screenWidthHorizontal]);
-  return (
-    <div className={`${screenWidthHorizontal ? '' : 'global-container'}`}>
-      <main>
-        <div className={`home_page-hero-popup  ${screenWidthHorizontal && 'horizontal'}`}>
-          <div className="home_page-hero-popup-overflow">
-            <div className={` ${screenWidthHorizontal && 'home_page-hero-popup horizontal'}`}>
-              <div
-                className="absolute right-0 top-0"
-                style={{
-                  height: !screenWidthHorizontal && px(50),
-                  width: !screenWidthHorizontal && px(50),
-                }}
-                aria-hidden
-                onClick={closePopup}
-              >
-                <div
-                  className={`${
-                    screenWidthHorizontal
-                      ? 'search-menu-item-preferences-closeHorizontal'
-                      : 'search-menu-item-preferences-close'
-                  }`}
-                >
-                  <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
-                </div>
-              </div>
 
-              <div
-                className={`home_page-hero-popup-content ${screenWidthHorizontal && 'horizontal'}`}
-              >
-                {!screenWidthHorizontal && <h3>Фото. Видео</h3>}
+  return (
+    <main className={`${isLandscape ? '' : 'global-container'}`}>
+      <div className={` ${isLandscape && 'home_page-hero-popup horizontal'}`}>
+        <div
+          className="absolute right-0 top-0"
+          style={{
+            height: !isLandscape && px(50),
+            width: !isLandscape && px(50),
+          }}
+          aria-hidden
+          onClick={closePopup}
+        >
+          <div
+            className={`${
+              isLandscape
+                ? 'search-menu-item-preferences-closeHorizontal'
+                : 'search-menu-item-preferences-close'
+            }`}
+          >
+            <Icon type={TypesIcon.CROSS} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
+          </div>
+        </div>
+
+        <div className={`home_page-hero-popup-content ${isLandscape && 'horizontal'}`}>
+          {!isLandscape && <h3>Фото. Видео</h3>}
+          <TransformWrapper
+            panning={{
+              disabled: !canPan,
+              velocityDisabled: true,
+            }}
+            onTransformed={({ state: { scale } }) => setCanPan(scale !== 1)}
+            zoomAnimation={{
+              disabled: true,
+            }}
+            doubleClick={{
+              disabled: true,
+            }}
+            centerOnInit
+            ref={transformWrapperRef}
+          >
+            <TransformComponent wrapperClass="!h-full" contentClass="!h-full">
+              <div className="h-full w-[100dvw]">
                 <Swiper
                   spaceBetween={0}
                   modules={[Navigation, Pagination, Zoom]}
@@ -109,50 +98,41 @@ export const SliderPage = () => {
                     prevEl: '.popup-arrow-prev',
                     nextEl: '.popup-arrow-next',
                   }}
-                  className="home_page-hero horizontal"
-                  ref={sliderRef}
-                  zoom
+                  className="home_page-hero horizontal bg-black"
+                  noSwipingClass="swiper-no-swiping"
+                  onSlideChange={() => transformWrapperRef?.current?.resetTransform?.()}
                 >
                   {state?.images?.map((img, i) => (
-                    <SwiperSlide key={i}>
-                      <div
-                        className="swiper-zoom-container"
-                        style={{ height: screenWidthHorizontal && '100%' }}
-                      >
-                        {img.type === 'image' ? (
-                          <img src={img.src} className="slider__image" alt={`slider-${i}`} />
-                        ) : img.type === 'youtube' ? (
-                          <div
-                            className="swiper-youtube"
-                            style={{ height: screenWidthHorizontal && '100%' }}
-                          >
-                            <StyledVideo src={img.src} />
-                          </div>
-                        ) : null}
-                      </div>
+                    <SwiperSlide
+                      style={{
+                        touchAction: 'none',
+                      }}
+                      key={img?.src}
+                      className={canPan ? 'swiper-no-swiping' : ''}
+                    >
+                      <img src={img.src} className="h-full object-contain" alt={`slider-${i}`} />
                     </SwiperSlide>
                   ))}
                 </Swiper>
-                <div
-                  className="swiper-button-prev popup-arrow-prev  "
-                  style={{
-                    marginTop: px(0),
-                    top: !screenWidthHorizontal && '65%',
-                  }}
-                />
-
-                <div
-                  className="swiper-button-next popup-arrow-next "
-                  style={{
-                    marginTop: px(0),
-                    top: !screenWidthHorizontal && '65%',
-                  }}
-                />
               </div>
-            </div>
-          </div>
+            </TransformComponent>
+          </TransformWrapper>
+          <div
+            className="swiper-button-prev popup-arrow-prev  "
+            style={{
+              marginTop: px(0),
+              top: !isLandscape && '65%',
+            }}
+          />
+          <div
+            className="swiper-button-next popup-arrow-next "
+            style={{
+              marginTop: px(0),
+              top: !isLandscape && '65%',
+            }}
+          />
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 };
