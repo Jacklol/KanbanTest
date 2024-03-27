@@ -198,7 +198,7 @@ export const UserGuidePage = () => {
           }}
         >
           {userGuideData?.({ setShowGalleryLoader })
-            ?.filter(item => (activeType === 'administeredCompetition' ? !item.personal : item))
+            ?.filter(item => (activeType === 'administeredGuide' ? !item.personal : item))
             ?.map(item => (
               <div
                 className={`flex cursor-pointer flex-row items-center  ${
