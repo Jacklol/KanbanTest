@@ -48,8 +48,6 @@ export const SchemaPage = () => {
         : guideSchemasSelector,
   );
 
-  console.log(schema);
-
   const [images, setImages] = useState(
     schema?.map((item, key) => ({
       src: item?.src,

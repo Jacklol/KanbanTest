@@ -1,6 +1,6 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -14,14 +14,15 @@ import { StateContext } from '../../components/state-provider';
 import { userGuideData } from '../../constants/Component/user-guide';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { mapGuideToFields } from '../../new-architecture/profile/edit/components/guide-form/helpers/guide.helpers';
+import { useProfile } from '../../new-architecture/profile/hooks';
 import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { guideGallerySelector, guideLogoSelector, guideSelector } from '../../selectors/guide';
 
 const removeAttachments = async (eventId, type) => {
   const {
-    data: { CompetitionAttachment: attachments },
+    data: { GuideAttachment: attachments },
   } = await getGuideCabinetApi({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
@@ -33,20 +34,33 @@ const removeAttachments = async (eventId, type) => {
 
 export const UserGuidePage = () => {
   const dispatch = useDispatch();
-  /* const data = useSelector(eventObjectSelector); */
-  const logo = useSelector(guideLogoSelector);
+  /* const logo = useSelector(guideLogoSelector); */
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
   const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
-  const guide = useSelector(guideSelector);
+  /* const guide = useSelector(guideSelector); */
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const gallery = useSelector(guideGallerySelector); // TODO
+  const {
+    updateFunction: updateProfileFunction,
+    data: { guide },
+  } = useProfile();
+
+  const fields = useMemo(() => mapGuideToFields(guide), [JSON.stringify(guide)]);
+
+  const logo = useMemo(
+    () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+    [JSON.stringify(fields?.attachments)],
+  );
+
+  console.log(logo);
+
+  /* const gallery = useSelector(guideGallerySelector); */ // TODO
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -115,7 +129,7 @@ export const UserGuidePage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
+              src={logo}
             />
           ) : (
             <Icon
@@ -129,6 +143,14 @@ export const UserGuidePage = () => {
 
           <ImageLoaderModal
             show={showAvatarLoaderModal}
+            label="Логотип"
+            crop={{
+              width: 130,
+              height: 130,
+              style: {
+                borderRadius: px(15),
+              },
+            }}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
               const id = guide?.attachments?.filter(item => item.type === 'LOGO')[0]?.id;
@@ -143,27 +165,16 @@ export const UserGuidePage = () => {
                 await dispatch(addGuideAttachment(formData));
               }
 
-              if (id || avatar?.src) {
-                await dispatch(getGuideCabinet({ id: guide?.id }));
-              }
+              await updateProfileFunction();
+              await dispatch(getGuideCabinet({ id: guide?.id }));
 
               handleClose();
             }}
             items={[
               {
-                label: 'Логотип',
                 key: 'avatar',
-                image: logo
-                  ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${logo}`,
-                    }
-                  : undefined,
-                crop: {
-                  width: 130,
-                  height: 130,
-                  style: {
-                    borderRadius: px(15),
-                  },
+                image: {
+                  src: logo,
                 },
               },
             ]}
@@ -245,41 +256,43 @@ export const UserGuidePage = () => {
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-            (image, key) => ({
-              image: { src: image?.src },
-              key,
-              label: 'Галерея',
-              crop: {
-                width: 320,
-                height: 290,
+          crop={{
+            width: 320,
+            height: 290,
+          }}
+          items={[
+            ...fields?.gallery?.map?.(({ src, first }) => ({
+              image: {
+                src,
+                first,
               },
-            }),
-          )}
+            })),
+            undefined,
+          ]}
           onChange={async filesObject => {
             const files = Object?.values?.(filesObject)
-              ?.filter(i => i)
-              ?.map((item, key) => ({
+              ?.filter(i => i && i?.src !== undefined)
+              ?.map(item => ({
                 ...item,
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
             await removeAttachments(guide?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
-                files.map(async image => {
+                files.map(async (image, index) => {
                   const formData = new FormData();
-
-                  formData.append('file', await urlToBlob(image?.src));
-                  formData.append('cabinetId', guide?.id);
+                  formData.append('file', await urlToBlob(image?.src, index));
+                  formData.append('eventId', guide?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addGuideAttachment(formData));
+                  await addGuideAttachment(formData);
                 }),
               );
             }
+            await updateProfileFunction();
           }}
+          canBeFirst
         />
 
         <div
