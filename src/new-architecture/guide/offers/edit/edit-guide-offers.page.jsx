@@ -17,7 +17,7 @@ import { CardInformation } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { BackButton, Button, CircleButton } from '../../../shared';
+import { BackButton, Button, CircleButton, ScrollButtonsContainer } from '../../../shared';
 import { useGuide } from '../../hooks';
 import { InformationForm } from '../components/information-form/information-form';
 
@@ -67,15 +67,7 @@ export const GuideOffersEditPage = () => {
         )}
 
         {!showInformationForm && (
-          <div
-            className="fixed flex w-full flex-row items-center justify-center"
-            style={{
-              bottom: px(54),
-              left: 0,
-              gap: px(10),
-              zIndex: 10,
-            }}
-          >
+          <ScrollButtonsContainer>
             {offers?.length === 0 && (
               <CircleButton
                 icon={{
@@ -106,7 +98,7 @@ export const GuideOffersEditPage = () => {
                 }}
               />
             )}
-          </div>
+          </ScrollButtonsContainer>
         )}
 
         {showInformationForm && (

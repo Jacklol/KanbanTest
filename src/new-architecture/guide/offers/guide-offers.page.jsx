@@ -101,10 +101,6 @@ export const GuideOffersPage = () => {
                         iconImageHref: defPlacemark,
                         iconImageSize: [11, 11],
                       }}
-                      /* properties={{
-                          hintContent: name,
-                      }} */
-                      /* onClick={() => setSelectedCard(cards?.find(c => c?.id === id))} */
                     />
                   ))}
                 </Map>
