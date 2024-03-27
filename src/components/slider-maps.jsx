@@ -33,15 +33,7 @@ const Slide = ({ slide }) => {
       >
         <span>PDF</span>
       </div>
-      <div
-        style={{ position: 'relative', overflow: 'hidden' }}
-        onMouseOver={() => setIsHover(true)}
-        onFocus={() => setIsHover(true)}
-        onMouseEnter={() => setIsHover(true)}
-        onMouseOut={() => setIsHover(false)}
-        onBlur={() => setIsHover(false)}
-        onMouseLeave={() => setIsHover(false)}
-      >
+      <div className="group" style={{ position: 'relative', overflow: 'hidden' }}>
         <img
           aria-hidden
           style={{ width: '100%' }}
@@ -51,12 +43,11 @@ const Slide = ({ slide }) => {
         />
         <p
           aria-hidden
-          className="flex items-center justify-center"
+          className="bottom-[-100%] flex items-center justify-center group-hover:bottom-0"
           style={{
             cursor: 'pointer',
             backgroundColor: '#313131',
             position: 'absolute',
-            bottom: isHover ? 0 : '-100%',
             color: 'white',
             textAlign: 'center',
             fontSize: numberPx(15),
