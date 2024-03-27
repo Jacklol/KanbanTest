@@ -178,7 +178,7 @@ export const HomePage = () => {
   if (auth && (activeType === 'competition' || activeType === 'administeredCompetition'))
     navigate(`/competition/${activeID}`);
 
-  if (activeType === undefined || activeType === 'administeredProfile')
+  if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
         {!menuToggleOpen && <Banner />}
