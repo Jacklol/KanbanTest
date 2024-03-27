@@ -35,7 +35,7 @@ import { px } from '../../constants/Px';
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
@@ -53,7 +53,7 @@ export const HomePage = () => {
   const cards = useSelector(cardsSelector);
   const activeType = useSelector(authActiveType);
   const activeID = useSelector(authActiveIdSelector);
-  console.log(activeType);
+  const auth = useSelector(authSelector);
   const [showAdPopup, setShowAdPopup] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
@@ -172,10 +172,10 @@ export const HomePage = () => {
     }
   }, [showSearch]);
 
-  if (activeType === 'object' || activeType === 'administeredObject')
+  if (auth && (activeType === 'object' || activeType === 'administeredObject'))
     navigate(`/object/${activeID}`);
 
-  if (activeType === 'competition' || activeType === 'administeredCompetition')
+  if (auth && (activeType === 'competition' || activeType === 'administeredCompetition'))
     navigate(`/competition/${activeID}`);
 
   if (activeType === undefined || activeType === 'administeredProfile')
