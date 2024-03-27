@@ -35,11 +35,11 @@ import { px } from '../../constants/Px';
 import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
+import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { cardsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
-import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -175,7 +175,7 @@ export const HomePage = () => {
   if (activeType === 'object' || activeType === 'administeredObject')
     navigate(`/object/${activeID}`);
 
-  if (activeType === undefined)
+  if (activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
         {!menuToggleOpen && <Banner />}
