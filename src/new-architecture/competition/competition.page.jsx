@@ -328,14 +328,17 @@ export const CompetitionPage = () => {
                       )}
                       {cabinet?.description && (
                         <p
+                          className="break-words"
                           style={{
-                            marginBottom: px(27),
-                            fontSize: px(20),
-                            lineHeight: px(26),
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {cabinet?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: cabinet?.description.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),
