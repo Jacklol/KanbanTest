@@ -216,111 +216,6 @@ export const HomePage = () => {
                 }}
                 className="home_page_main-title"
               >
-                <Button onClick={() => setShowAllEventsCards(true)}>Показать все</Button>
-              </div>
-            )}
-          </div>
-        </section>
-        <section className="home__ad home__ad--2">
-          <div className="container ">
-            <Link to="/" target="_blank" className="pointer-events-none">
-              <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
-            </Link>
-          </div>
-        </section>
-
-        {/* <section
-          style={{
-            paddingTop: px(10),
-            paddingBottom: px(20),
-            marginBottom: px(10),
-            backgroundColor: 'rgba(11, 131, 254, 0.3)',
-          }}
-        >
-          <div className="container">
-            <h2
-              style={{
-                marginBottom: px(20),
-              }}
-              className="h1"
-            >
-              Соревнования
-            </h2>
-            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
-              <CompetitionCards
-                setShowAllEventsCards={setShowAllCompetitionsCards}
-                showAllEventsCards={showAllCompetitionsCards}
-                competitions
-              />
-            </div>
-            {!showAllCompetitionsCards && (
-              <div
-                className="m-auto cursor-pointer whitespace-nowrap"
-                style={{
-                  marginTop: px(2),
-                  width: px(156),
-                }}
-              >
-                <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
-              </div>
-            )}
-          </div>
-        </section> */}
-
-        <section
-          style={{
-            paddingTop: px(10),
-            paddingBottom: px(20),
-            marginBottom: px(10),
-          }}
-        >
-          <div className="container">
-            <h2
-              style={{
-                marginBottom: px(20),
-              }}
-              className="h1"
-            >
-              Туры. Гиды
-            </h2>
-            <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
-              <GuideCards
-                setShowAllEventsCards={setShowAllGuidesCards}
-                showAllEventsCards={showAllGuidesCards}
-              />
-            </div>
-            {!showAllCompetitionsCards && (
-              <div
-                className="m-auto cursor-pointer whitespace-nowrap"
-                style={{
-                  marginTop: px(2),
-                  width: px(156),
-                }}
-              >
-                <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
-              </div>
-            )}
-          </div>
-        </section>
-
-        <section
-          style={{
-            paddingTop: px(10),
-            paddingBottom: px(20),
-            backgroundColor: 'rgba(11, 131, 254, 0.3)',
-          }}
-        >
-          <div className="container ">
-            <p
-              style={{
-                marginBottom: px(10),
-                fontSize: px(20),
-                lineHeight: px(25),
-              }}
-              className="text-center font-normal"
-            >
-              <strong>
-                Подпишитесь на нашу
                 Найди идеи для
                 <br />
                 вдохновения на
@@ -489,6 +384,44 @@ export const HomePage = () => {
               )}
             </div>
           </section> */}
+
+          <section
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(20),
+              marginBottom: px(10),
+            }}
+          >
+            <div className="container">
+              <h2
+                style={{
+                  marginBottom: px(20),
+                }}
+                className="h1"
+              >
+                Туры. Гиды
+              </h2>
+              <div
+                className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}
+              >
+                <GuideCards
+                  setShowAllEventsCards={setShowAllGuidesCards}
+                  showAllEventsCards={showAllGuidesCards}
+                />
+              </div>
+              {!showAllCompetitionsCards && (
+                <div
+                  className="m-auto cursor-pointer whitespace-nowrap"
+                  style={{
+                    marginTop: px(2),
+                    width: px(156),
+                  }}
+                >
+                  <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
+                </div>
+              )}
+            </div>
+          </section>
 
           <section
             style={{
