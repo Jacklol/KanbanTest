@@ -195,7 +195,7 @@ export const CompetitionPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {cabinet?.name || ''}
             </p>
@@ -328,14 +328,18 @@ export const CompetitionPage = () => {
                       )}
                       {cabinet?.description && (
                         <p
+                          className="break-words"
                           style={{
                             marginBottom: px(27),
                             fontSize: px(20),
                             lineHeight: px(26),
+                            fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {cabinet?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: cabinet?.description.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),
