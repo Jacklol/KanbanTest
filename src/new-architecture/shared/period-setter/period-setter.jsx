@@ -99,7 +99,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
   useEffect(() => {
     onChangeStart(
       `${startDate?.year}-${getMonthBack(startDate?.month)}-${getDay(startDate?.day)}T${
-        time?.hour
+        time?.hour.length < 5 ? `0${time?.hour}` : time?.hour
       }:00.000Z`,
     );
   }, [time, startDate]);
@@ -108,7 +108,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
     if (onChangeEnd)
       onChangeEnd(
         `${endDate?.year}-${getMonthBack(endDate?.month)}-${getDay(endDate?.day)}T${
-          endTime?.hour
+          endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
         }:00.000Z`,
       );
   }, [endTime, endDate]);

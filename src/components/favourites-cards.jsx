@@ -8,7 +8,7 @@ import { authSelector } from '../selectors/auth';
 import { favouritesSelector } from '../selectors/favourites';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';
-import CardGuide from './card-guide';
+import { CardGuide } from './card-guide';
 
 export const FavouritesCards = () => {
   const dispatch = useDispatch();

@@ -14,17 +14,12 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
 /* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
-import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
+import { addFavourites, deleteFavourites } from '../../actions/favourites';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
-import {
-  competitionGallerySelector,
-  competitionNewsSelector,
-  competitionSchemasSelector,
-} from '../../selectors/competition';
+import { competitionGallerySelector, competitionNewsSelector } from '../../selectors/competition';
 import { favouritesSelector } from '../../selectors/favourites';
-import { imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -58,9 +53,8 @@ export const CompetitionPage = () => {
   } = useCompetition();
 
   const gallery = useSelector(competitionGallerySelector); // TODO
-  const schemas = useSelector(competitionSchemasSelector); // TODO
   const news = useSelector(competitionNewsSelector); // TODO
-   const toggleLockClass = () => {
+  const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
 
@@ -111,14 +105,13 @@ export const CompetitionPage = () => {
 
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('');
-  const [activeLocation, setActiveLocation] = useState(0);
+
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
     { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
     { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
-  const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
   if (cabinet && cabinet?.status === 'BLOCKED')
     navigate('/holiday', {
@@ -170,7 +163,7 @@ export const CompetitionPage = () => {
                   border: `1px solid rgba(0, 0, 0, 0.16)`,
                 }}
               >
-                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') ? (
+                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') && (
                   <img
                     src={`${process.env.REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
@@ -178,8 +171,7 @@ export const CompetitionPage = () => {
                     alt="logo"
                     className="w-full"
                   />
-                ) : // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                null}
+                )}
               </div>
             </div>
             <p
@@ -320,14 +312,17 @@ export const CompetitionPage = () => {
                       )}
                       {cabinet?.description && (
                         <p
+                          className="break-words"
                           style={{
                             marginBottom: px(27),
                             fontSize: px(20),
                             lineHeight: px(26),
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {cabinet?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: cabinet?.description?.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),

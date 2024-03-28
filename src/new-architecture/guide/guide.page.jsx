@@ -19,7 +19,7 @@ import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
 import { favouritesSelector } from '../../selectors/favourites';
-import { guideGallerySelector, guideNewsSelector, guideSelector } from '../../selectors/guide';
+import { guideGallerySelector, guideNewsSelector } from '../../selectors/guide';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -56,8 +56,6 @@ export const GuidePage = () => {
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
-
-  const gd = useSelector(guideSelector);
 
   const handleFavourites = () => {
     if (auth) {
@@ -153,7 +151,7 @@ export const GuidePage = () => {
                   border: `1px solid rgba(0, 0, 0, 0.16)`,
                 }}
               >
-                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') ? (
+                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') && (
                   <img
                     src={`${process.env.REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
@@ -161,7 +159,7 @@ export const GuidePage = () => {
                     alt="logo"
                     className="w-full"
                   />
-                ) : null}
+                )}
               </div>
             </div>
             <p
@@ -183,7 +181,6 @@ export const GuidePage = () => {
                   paddingRight: px(15),
                   textAlign: 'center',
                 }}
-                /* className="flex justify-center" */
               >
                 <span>{`${cabinet?.contact?.country} ` || ''}</span>
                 <span>/</span>
@@ -283,14 +280,17 @@ export const GuidePage = () => {
                       )}
                       {cabinet?.description && (
                         <p
+                          className="break-words"
                           style={{
                             marginBottom: px(27),
                             fontSize: px(20),
                             lineHeight: px(26),
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {cabinet?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: cabinet?.description?.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),
@@ -583,7 +583,9 @@ export const GuidePage = () => {
                               Web-страница сайта
                             </p>
                             <p
+                              className="line-clamp-1 text-ellipsis break-words"
                               style={{
+                                width: px(290),
                                 fontSize: px(20),
                                 lineHeight: px(26),
                                 fontWeight: 400,
@@ -608,7 +610,9 @@ export const GuidePage = () => {
                               Страница в соц. сети
                             </p>
                             <p
+                              className="line-clamp-1 text-ellipsis break-words"
                               style={{
+                                width: px(290),
                                 fontSize: px(20),
                                 lineHeight: px(26),
                                 fontWeight: 400,
