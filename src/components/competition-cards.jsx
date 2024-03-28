@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
 
 import { getCompetitions } from '../actions/competition';
-import { getEvent, locationEvent } from '../actions/event';
+import { locationEvent } from '../actions/event';
 import cardImage6 from '../assets/images/cards/6.png';
 import { px } from '../constants/Px';
 import { listOfCompetitionsSelector } from '../selectors/competition';
@@ -78,6 +77,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                   item={item}
                   addressTitle={item?.contacts?.district}
                   address={item?.contacts?.town}
+                  street={item?.contacts?.street}
                   title={item?.name}
                   link={item?.link}
                   fullSize
@@ -103,6 +103,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                   blocked={item.status}
                   addressTitle={item?.contacts?.district}
                   address={item?.contacts?.town}
+                  street={item?.contacts?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -149,6 +150,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                   link={item?.link}
                   addressTitle={item?.contacts?.district}
                   address={item?.contacts?.town}
+                  street={item?.contacts?.street}
                   title={item?.name}
                   blocked={item.status}
                   fullSize
@@ -174,6 +176,7 @@ export const CompetitionCards = ({ showAllEventsCards, setShowAllEventsCards, co
                   blocked={item.status}
                   addressTitle={item?.contacts?.district}
                   address={item?.contacts?.town}
+                  street={item?.contacts?.street}
                   image={
                     item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                       ? `${process.env?.REACT_APP_STATIC_URL}${

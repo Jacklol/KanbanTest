@@ -345,7 +345,7 @@ export const HomePage = () => {
             </div>
           </section>
 
-          {/* <section
+          <section
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
@@ -381,7 +381,7 @@ export const HomePage = () => {
                 </div>
               )}
             </div>
-          </section> */}
+          </section>
 
           <section
             style={{
