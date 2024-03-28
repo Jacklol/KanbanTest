@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
+import { getEvent } from '../actions/event';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import { getPlasholderName } from '../new-architecture/utils';
@@ -81,6 +82,11 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    if (activeType === 'object' || activeType === 'administeredObject')
+      dispatch(getEvent({ id: activeId }));
+  }, [activeId]);
 
   useEffect(() => {
     if (searchValue?.length >= 3) setSearchReq(searchValue);
