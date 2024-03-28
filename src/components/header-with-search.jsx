@@ -6,12 +6,7 @@ import { Link } from 'react-router-dom';
 import { getProfile } from '../actions/profile';
 import { px } from '../constants/Px';
 import { getPlasholderName } from '../new-architecture/utils';
-import {
-  authActiveIdSelector,
-  authActiveType,
-  authSelector,
-  isBiometricSelector,
-} from '../selectors/auth';
+import { authActiveIdSelector, authActiveType, authSelector } from '../selectors/auth';
 import { competitionLogoSelector, competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
 import { logoObjectSelector } from '../selectors/get-event';
@@ -54,7 +49,6 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
   const auth = useSelector(authSelector);
   const eventSelectorData = useSelector(eventSelector);
-  const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
   const competition = useSelector(competitionSelector);
 
@@ -195,10 +189,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
             </div>
           ) : (
-            <Link
-              className="navbar-item__link"
-              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
-            >
+            <Link className="navbar-item__link" to="/select-profile">
               {auth &&
               (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
                 ? logo
