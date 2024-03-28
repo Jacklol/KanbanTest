@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { loginBiometric, loginCode } from '../../actions/auth';
+import { addActiveType, clearActiveId, loginBiometric, loginCode } from '../../actions/auth';
 import { loginChallenge } from '../../api/auth';
 import { CustomAlert } from '../../components';
 import { FaceIdDot } from '../../components/face-id-dot';
@@ -140,6 +140,11 @@ export const FaceIdPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    dispatch(addActiveType({ activeType: undefined }));
+    dispatch(clearActiveId());
+  }, []);
 
   return (
     <div className="home-add-popup-container">

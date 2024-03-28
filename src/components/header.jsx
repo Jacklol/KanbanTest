@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
-import { getProfile } from '../actions/profile';
+import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
 import { LogoIcon } from '../new-architecture/icons';
 import { Modal } from '../new-architecture/shared';
@@ -87,7 +87,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
       dispatch(
-        activeType === 'object'
+        activeType === 'object' || activeType === 'administeredObject'
           ? getEvent({ id: activeId })
           : getCompetitionCabinet({ id: activeId }),
       );
@@ -97,6 +97,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   useEffect(() => {
     if (activeType === 'competition') {
       dispatch(getCompetitionCabinet({ id }));
+    }
+    if (activeType === 'administeredProfile') {
+      dispatch(getProfileById({ id }));
     }
   }, [id, activeType]);
 
@@ -119,7 +122,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [profile, onMessage, onError]);
 
   useEffect(() => {
-    dispatch(getEvent({ id }));
+    if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));
   }, [id]);
 
   return (

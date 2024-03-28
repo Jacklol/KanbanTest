@@ -11,7 +11,7 @@ export const getPlasholderName = (activeType, event, competition, profile) => {
     }
   }
 
-  if (!activeType) {
+  if (!activeType || activeType === 'administeredProfile') {
     if (profile?.name) {
       return profile.name?.charAt(0)?.toUpperCase();
     }
@@ -37,7 +37,7 @@ export const getImageUrl = (activeType, event, competition, profile) => {
     }
   }
 
-  if (!activeType) {
+  if (!activeType || activeType === 'administeredProfile') {
     const avatar = profile?.avatar?.url;
     if (avatar) {
       return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
