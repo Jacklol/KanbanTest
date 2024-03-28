@@ -6,7 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { getGuideCabinet } from '../actions/guide';
-import { getProfile } from '../actions/profile';
+import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
 import { LogoIcon } from '../new-architecture/icons';
 import { Modal } from '../new-architecture/shared';
@@ -75,7 +75,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
 
   const handleNavigate = () => {
     const nextPath = state?.prevPath || '/user-account';
-
     navigate(nextPath, {
       state: { prevPath: pathname },
     });
@@ -118,6 +117,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     }
     if (activeType === 'guide' || activeType === 'administeredGuide') {
       dispatch(getGuideCabinet({ id }));
+    }
+    if (activeType === 'administeredProfile') {
+      dispatch(getProfileById({ id }));
     }
   }, [id, activeType]);
 
