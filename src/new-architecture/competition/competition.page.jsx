@@ -191,14 +191,16 @@ export const CompetitionPage = () => {
               </div>
             </div>
             <p
+              className="break-words text-center font-normal"
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+                whiteSpace: 'pre-wrap',
               }}
-              className="text-center font-normal"
-            >
-              {cabinet?.name || ''}
-            </p>
+              dangerouslySetInnerHTML={{
+                __html: cabinet?.name.replace('\n', '&#10;'),
+              }}
+            />
             {cabinet?.contacts?.country && cabinet?.contacts?.district && (
               <p
                 style={{
@@ -330,8 +332,9 @@ export const CompetitionPage = () => {
                         <p
                           className="break-words"
                           style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
+                            marginBottom: px(27),
+                            fontSize: px(20),
+                            lineHeight: px(26),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
                           }}
