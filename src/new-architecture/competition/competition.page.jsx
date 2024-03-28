@@ -191,16 +191,14 @@ export const CompetitionPage = () => {
               </div>
             </div>
             <p
-              className="break-words text-center font-normal"
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
-                whiteSpace: 'pre-wrap',
               }}
-              dangerouslySetInnerHTML={{
-                __html: cabinet?.name.replace('\n', '&#10;'),
-              }}
-            />
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
+            >
+              {cabinet?.name || ''}
+            </p>
             {cabinet?.contacts?.country && cabinet?.contacts?.district && (
               <p
                 style={{
