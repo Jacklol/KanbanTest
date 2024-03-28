@@ -82,8 +82,9 @@ export const CardCompetition = ({
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
-            ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            null}
+            ) : (
+              <div style={{ height: px(110) }} />
+            )}
           </div>
           <div
             style={{
