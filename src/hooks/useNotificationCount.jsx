@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { authSelector } from '../selectors/auth';
 
-const useNotificationCount = (profile, trigger) => {
+const useNotificationCount = trigger => {
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const auth = useSelector(authSelector);
 
