@@ -90,7 +90,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     }
   }, [id, activeType]);
 
-  const unreadNotificationsCount = useNotificationCount(profile);
+  const unreadNotificationsCount = useNotificationCount();
 
   useEffect(() => {
     if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));
