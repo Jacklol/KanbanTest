@@ -168,12 +168,13 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                   setTrigger(!trigger);
                 }}
               >
-                {unreadNotificationsCount >= 10 ? (
-                  <span className="" style={{ left: px(10) }}>
-                    {unreadNotificationsCount}
-                  </span>
-                ) : unreadNotificationsCount > 0 ? (
-                  <span className="circle flex items-center justify-center" style={{ left: px(9) }}>
+                {unreadNotificationsCount > 0 ? (
+                  <span
+                    className={`${
+                      unreadNotificationsCount > 9 ? '' : 'circle flex items-center justify-center'
+                    }`}
+                    style={{ left: unreadNotificationsCount > 9 ? px(10) : px(9) }}
+                  >
                     {unreadNotificationsCount}
                   </span>
                 ) : (

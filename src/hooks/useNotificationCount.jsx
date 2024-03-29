@@ -4,13 +4,13 @@ import { useSelector } from 'react-redux';
 import { authSelector } from '../selectors/auth';
 
 const useNotificationCount = (profile, trigger) => {
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const auth = useSelector(authSelector);
 
   const onMessage = useCallback(event => {
     try {
-      const data = JSON.parse(event.data);
-      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
+      const data = JSON.parse(event.data).unreadCount ?? 0;
+      setUnreadNotificationsCount(prevCount => prevCount + data);
     } catch (error) {
       console.error('Error parsing event data:', error);
     }
