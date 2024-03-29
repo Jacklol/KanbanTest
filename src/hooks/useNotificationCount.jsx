@@ -36,7 +36,7 @@ const useNotificationCount = (profile, trigger) => {
         eventSource.removeEventListener('error', onError);
       };
     }
-  }, [profile, onMessage, onError]);
+  }, [onMessage, onError]);
 
   useEffect(() => setUnreadNotificationsCount(0), [trigger]);
 
