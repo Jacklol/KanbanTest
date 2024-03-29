@@ -191,12 +191,9 @@ export const FavouritesCards = () => {
                       id={item?.competition?.id}
                       title={item?.competition?.name}
                       blocked={item?.competition?.status}
-                      addressTitle={
-                        item?.competition?.contacts?.region ||
-                        item?.competition?.EventContact?.district ||
-                        item?.competition?.region
-                      }
-                      address={item?.competition?.EventContact?.town || item?.competition?.address}
+                      addressTitle={item?.competition?.contacts?.district}
+                      address={item?.competition?.contacts?.town}
+                      street={item?.competition?.contacts?.street}
                       image={
                         item?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           ? `${process.env?.REACT_APP_STATIC_URL}${

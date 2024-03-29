@@ -51,8 +51,9 @@ export const CardCompetition = ({
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt="card-pic"
             />
-          ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-          null}
+          ) : (
+            <div style={{ minHeight: px(110) }} />
+          )}
         </Link>
       ) : (
         <div
@@ -82,8 +83,9 @@ export const CardCompetition = ({
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
-            ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            null}
+            ) : (
+              <div style={{ minHeight: px(110) }} />
+            )}
           </div>
           <div
             style={{
