@@ -7,6 +7,7 @@ import { getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
+import useNotificationCount from '../hooks/useNotificationCount';
 import { LogoIcon } from '../new-architecture/icons';
 import { Modal } from '../new-architecture/shared';
 import {
@@ -45,7 +46,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const competition = useSelector(competitionSelector);
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
 
   const golfButtonNavigate =
     activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
@@ -71,19 +71,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     }
   }, [profile?.id]);
 
-  const onMessage = useCallback(event => {
-    try {
-      const data = JSON.parse(event.data);
-      setUnreadNotificationsCount(prevCount => (prevCount ?? 0) + (data.unreadCount ?? 0));
-    } catch (error) {
-      console.error('Error parsing event data:', error);
-    }
-  }, []);
-
-  const onError = useCallback(error => {
-    console.error('EventSource error:', error);
-  }, []);
-
   useEffect(() => {
     if (activeId && activeId !== 100_000_000) {
       dispatch(
@@ -103,23 +90,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
     }
   }, [id, activeType]);
 
-  // eslint-disable-next-line consistent-return
-  useEffect(() => {
-    if (auth) {
-      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
-        withCredentials: true,
-      });
-
-      eventSource.addEventListener('message', onMessage);
-      eventSource.addEventListener('error', onError);
-
-      return () => {
-        eventSource.close();
-        eventSource.removeEventListener('message', onMessage);
-        eventSource.removeEventListener('error', onError);
-      };
-    }
-  }, [profile, onMessage, onError]);
+  const unreadNotificationsCount = useNotificationCount(profile);
 
   useEffect(() => {
     if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));

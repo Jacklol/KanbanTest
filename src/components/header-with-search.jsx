@@ -5,8 +5,10 @@ import { Link } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../actions/competition';
 import { getEvent } from '../actions/event';
+import { getNotification } from '../actions/notification/thunks';
 import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
+import useNotificationCount from '../hooks/useNotificationCount';
 import { getPlasholderName } from '../new-architecture/utils';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
 import { competitionSelector } from '../selectors/competition';
@@ -47,7 +49,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   );
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  //const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
+  const [trigger, setTrigger] = useState(false);
   const eventSelectorData = useSelector(eventSelector);
   const activeId = useSelector(authActiveIdSelector);
   const competition = useSelector(competitionSelector);
@@ -98,25 +100,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     if (searchValue?.length >= 3) setSearchReq(searchValue);
   }, [searchValue]);
 
-  // useEffect(() => {
-  //   const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
-  //     withCredentials: true,
-  //   });
-
-  //   const onMessage = event => {
-  //     const data = JSON.parse(event.data);
-  //     setUnreadNotificationsCount(unreadNotificationCount => {
-  //       const nextCount = (unreadNotificationCount ?? 0) + data.unreadCount;
-  //       return nextCount || null;
-  //     });
-  //   };
-  //   eventSource.addEventListener('message', onMessage);
-
-  //   return () => {
-  //     eventSource.close();
-  //     eventSource.removeEventListener('message', onMessage);
-  //   };
-  // }, []);
+  const unreadNotificationsCount = useNotificationCount(profile, trigger);
 
   return (
     <header className="header">
@@ -176,14 +160,32 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               }}
               className="navbar__item navbar-item"
             >
-              <a href="/notifications" className="navbar-item__link notifications">
+              <Link
+                className="navbar-item__link notifications"
+                to="/notifications"
+                onClick={() => {
+                  dispatch(getNotification());
+                  setTrigger(!trigger);
+                }}
+              >
+                {unreadNotificationsCount >= 10 ? (
+                  <span className="" style={{ left: px(10) }}>
+                    {unreadNotificationsCount}
+                  </span>
+                ) : unreadNotificationsCount > 0 ? (
+                  <span className="circle flex items-center justify-center" style={{ left: px(9) }}>
+                    {unreadNotificationsCount}
+                  </span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"
                 />
-              </a>
+              </Link>
             </div>
           )}
 
