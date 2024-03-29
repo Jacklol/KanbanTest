@@ -65,7 +65,6 @@
     "react/jsx-uses-vars": "error",
     "react/jsx-no-undef": ["error", { "allowGlobals": true }],
     "react/prop-types": "off",
-    "react-hooks/exhaustive-deps": "off",
     "sort-imports": "off",
     "import/order": "off",
     "simple-import-sort/imports": "error",
