@@ -23,7 +23,7 @@ export const profile = createReducer({}, builder => {
   }));
   builder.addCase(profileAvatar.fulfilled, (state, { payload }) => ({
     ...state,
-    profile: { ...payload?.data },
+    profileById: { ...payload?.data },
   }));
   builder.addCase(clearProfile, () => ({
     profile: {},
