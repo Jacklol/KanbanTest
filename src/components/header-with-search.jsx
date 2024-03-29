@@ -100,7 +100,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     if (searchValue?.length >= 3) setSearchReq(searchValue);
   }, [searchValue]);
 
-  const unreadNotificationsCount = useNotificationCount(profile, trigger);
+  const unreadNotificationsCount = useNotificationCount(trigger);
 
   return (
     <header className="header">
