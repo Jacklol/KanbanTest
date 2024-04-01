@@ -134,7 +134,7 @@ export const BlockTheAccountPage = () => {
                 blockMessage: '',
               }),
       );
-      navigate('/user-object');
+      navigate(activeType === 'competition' ? '/user-competition' : '/user-object');
     } else {
       const requestData = {
         eventId: activeId,

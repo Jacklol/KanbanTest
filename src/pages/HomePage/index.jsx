@@ -346,7 +346,7 @@ export const HomePage = () => {
               </Link>
             </div>
           </section>
-
+          {/* competition functionality has been temporarily hidden */}
           {/* <section
             style={{
               paddingTop: px(10),
@@ -364,14 +364,14 @@ export const HomePage = () => {
               >
                 Соревнования
               </h2>
-              <div className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}>
+              <div className={`row ${showAllCompetitionsCards && 'events-cards-container'}`}>
                 <CompetitionCards
                   setShowAllEventsCards={setShowAllCompetitionsCards}
                   showAllEventsCards={showAllCompetitionsCards}
                   competitions
                 />
               </div>
-              {!showAllCompetitionsCards && (
+              {!showAllCompetitionsCards && cards?.length > 7 && (
                 <div
                   className="m-auto cursor-pointer whitespace-nowrap"
                   style={{

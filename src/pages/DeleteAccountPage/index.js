@@ -8,6 +8,7 @@ import { deleteGuideCabinet } from '../../actions/guide';
 import { Button, CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { addActiveType } from '../../actions/auth';
 
 export const DeleteAccountPage = () => {
   const dispatch = useDispatch();
@@ -37,6 +38,7 @@ export const DeleteAccountPage = () => {
       );
 
       if (payload?.status === 200) {
+        dispatch(addActiveType({ activeType: undefined }));
         navigate('/profile');
       }
 
