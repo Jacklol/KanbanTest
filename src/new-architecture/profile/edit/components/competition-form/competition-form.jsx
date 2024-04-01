@@ -348,9 +348,10 @@ export const CompetitionForm = ({ competition }) => {
                 height: 216,
               }}
             />
-            <div id="contacts" />
           </div>
-
+          <div className="relative">
+            <div id="contacts" className="absolute" style={{ top: px(-60) }} />
+          </div>
           <p
             className="whitespace-pre-wrap font-light"
             style={{ fontSize: px(32), lineHeight: px(43) }}

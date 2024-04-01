@@ -166,8 +166,10 @@ export const GuidePage = () => {
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+                paddingLeft: px(15),
+                paddingRight: px(15),
               }}
-              className="text-center font-normal"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {cabinet?.name || ''}
             </p>

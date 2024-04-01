@@ -3,8 +3,6 @@
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
-import im1 from '@assets/images/im1.png';
-import im2 from '@assets/images/im2.png';
 import clubCardsObject from '@assets/images/object-club-cards.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
@@ -17,8 +15,6 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -29,7 +25,6 @@ import {
   feedbackSelectorNoAuth,
 } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
-import { newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { CircleButton, Icon } from '../shared';
 import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
@@ -60,7 +55,6 @@ export const ObjectPage = () => {
 
   const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
 
-  const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');

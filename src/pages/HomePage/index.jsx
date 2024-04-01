@@ -390,6 +390,7 @@ export const HomePage = () => {
               paddingTop: px(10),
               paddingBottom: px(20),
               marginBottom: px(10),
+              backgroundColor: 'rgba(11, 131, 254, 0.3)',
             }}
           >
             <div className="container">

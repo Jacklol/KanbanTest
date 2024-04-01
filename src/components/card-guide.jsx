@@ -1,11 +1,11 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
+import Truncate from 'react-truncate';
 
-import cardImage from '../assets/images/cards/1.png';
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
@@ -105,14 +105,17 @@ export const CardGuide = ({
               lineHeight: px(20),
               textAlign: 'left',
             }}
-            className="text-left "
+            className="w-full text-left "
           >
             {title && (
               <p
                 className="line-clamp-2 font-bold opacity-100"
                 style={{ lineHeight: px(20), paddingBottom: px(6) }}
               >
-                {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
+                <span className="break-all">{title.split(' ')[0]} </span>
+                <Truncate lines={1} width={numberPx(124)}>
+                  {title.split(' ').slice(1).join(' ')}
+                </Truncate>
               </p>
             )}
             <p

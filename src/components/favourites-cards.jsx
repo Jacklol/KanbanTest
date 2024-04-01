@@ -87,11 +87,7 @@ export const FavouritesCards = () => {
                 id={cards[0]?.guide?.id}
                 title={cards[0]?.guide?.name}
                 blocked={cards[0].guide?.status}
-                addressTitle={
-                  cards[0]?.guide?.contact?.region ||
-                  cards[0]?.guide?.contact?.district ||
-                  cards[0]?.guide?.region
-                }
+                addressTitle={cards[0]?.guide?.contact?.district}
                 address={cards[0]?.guide?.contact?.town || cards[0]?.guide?.address}
                 image={
                   cards[0]?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
@@ -177,11 +173,7 @@ export const FavouritesCards = () => {
                       id={item?.guide?.id}
                       title={item?.guide?.name}
                       blocked={item?.guide?.status}
-                      addressTitle={
-                        item?.guide?.contact?.region ||
-                        item?.guide?.EventContact?.district ||
-                        item?.guide?.region
-                      }
+                      addressTitle={item?.guide?.district}
                       address={item?.guide?.EventContact?.town || item?.guide?.address}
                       image={
                         item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
@@ -271,7 +263,7 @@ export const FavouritesCards = () => {
                       id={item?.guide?.id}
                       title={item?.guide?.name}
                       blocked={item?.guide?.status}
-                      addressTitle={item?.guide?.contact?.region}
+                      addressTitle={item?.guide?.district}
                       address={item?.guide?.contact?.town || item?.guide?.address}
                       image={
                         item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
