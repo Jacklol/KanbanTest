@@ -635,7 +635,7 @@ export const GuidePage = () => {
 
                         <div
                           className="flex justify-center"
-                          style={{ gap: px(46), width: px(290) }}
+                          style={{ gap: px(46), width: px(290), paddingTop: px(10) }}
                         >
                           {cabinet?.contact?.whatsAppLink && (
                             <a
