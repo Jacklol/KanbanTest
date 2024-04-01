@@ -262,16 +262,6 @@ export const CompetitionPage = () => {
                 <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
               </button>
               <div>
-                {/* <CircleButton
-                  onClick={handleFavourites}
-                  icon={{
-                    type: TypesIcon.STAR,
-                    viewBox: '0 0 27.5 26.2335',
-                    width: px(27.5),
-                    heigh: px(26.233),
-                    fill: '#0A84FE',
-                  }}
-                /> */}
                 <CircleButton
                   onClick={handleFavourites}
                   icon={{

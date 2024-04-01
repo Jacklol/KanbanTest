@@ -226,8 +226,14 @@ export const GuidePage = () => {
               <button
                 type="button"
                 className="flex cursor-pointer items-center overflow-hidden border-[1px] border-[#0A84FE] bg-white font-normal text-[#0A84FE]"
-                style={{ height: px(50), fontSize: px(20), borderRadius: px(100) }}
+                style={{
+                  height: px(50),
+                  fontSize: px(20),
+                  borderRadius: px(100),
+                  opacity: cabinet?.offers?.length > 0 ? 1 : 0.5,
+                }}
                 onClick={openBooking}
+                disabled={cabinet.offers.length === 0}
               >
                 <span
                   className="flex h-full items-center bg-[#0A84FE]"
@@ -627,7 +633,10 @@ export const GuidePage = () => {
                           </div>
                         )}
 
-                        <div className="flex justify-center" style={{ gap: px(46) }}>
+                        <div
+                          className="flex justify-center"
+                          style={{ gap: px(46), width: px(290) }}
+                        >
                           {cabinet?.contact?.whatsAppLink && (
                             <a
                               href={cabinet?.contact?.whatsAppLink}
@@ -635,10 +644,10 @@ export const GuidePage = () => {
                               rel="noreferrer"
                             >
                               <Icon
-                                width={px(30)}
-                                height={px(30)}
-                                viewBox="0 0 50 50"
-                                type={TypesIcon.WHATSUP}
+                                width={px(29.865)}
+                                height={px(29.999)}
+                                viewBox="0 0 29.865 29.999"
+                                type={TypesIcon.WHATSAPP}
                               />
                             </a>
                           )}

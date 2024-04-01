@@ -194,6 +194,7 @@ export const TypesIcon = {
   ADDPROFILE: 'ADDPROFILE',
   VIBERSMALL: 'VIBERSMALL',
   ARROWDOWNLOAD: 'ARROWDOWNLOAD',
+  WHATSAPP: 'WHATSAPP',
 };
 
 export default TypesIcon;
