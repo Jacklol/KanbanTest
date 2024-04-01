@@ -13,8 +13,7 @@ import { getPlasholderName } from '../new-architecture/utils';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
 import { competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
-import { logoObjectSelector } from '../selectors/get-event';
-import { guideLogoSelector, guideSelector } from '../selectors/guide';
+import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
@@ -80,9 +79,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     if (event.key === 'Enter') {
       setSearchReq(searchValue);
     }
-    if (event.key === 'Backspace') {
-      if (searchValue.length > 0) setSearchReq(searchValue.slice(0, -1));
-    }
+    if (event.key === 'Backspace' && searchValue.length > 0) setSearchReq(searchValue.slice(0, -1));
   };
 
   const handleChangeSearch = () => {
