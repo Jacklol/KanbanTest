@@ -680,7 +680,7 @@ export const GuidePage = () => {
           onClose={() => setShowAdPopup(false)}
           title="Проложить маршрут"
           directions={directions}
-          contacts={cabinet?.contacts}
+          contacts={cabinet?.contact}
         />
       </main>
     );
