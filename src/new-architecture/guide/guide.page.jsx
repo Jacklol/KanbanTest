@@ -189,7 +189,7 @@ export const GuidePage = () => {
                 <span>{` ${cabinet?.contact?.district}` || ''}</span>
               </p>
             )}
-            {/*  <div
+            <div
               className="flex items-center justify-center font-normal text-[#39CA1C]"
               style={{
                 marginBottom: px(20),
@@ -197,27 +197,28 @@ export const GuidePage = () => {
                 lineHeight: px(26),
                 gap: px(11),
               }}
-              onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden
+              /* onClick={() => navigate('/object-feedback', { state: event?.id })}
+              aria-hidden */
             >
               <div className="flex flex-row" style={{ gap: px(4.7) }}>
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
-                    type={
+                    /* type={
                       rating >= e - 0.5
                         ? TypesIcon.LITTLEFEEDBACKSTARFILL
                         : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    }
+                    } */
+                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
                     width={px(15)}
                     height={px(16)}
                     viewBox="0 0 15 16"
                   />
                 ))}
               </div>
-              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
+              <p>0</p>
               <p>Отзывов</p>
-            </div> */}
+            </div>
             <div
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20) }}

@@ -27,7 +27,7 @@ import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { GuideCards } from '../../components';
 import { Banner } from '../../components/banner';
-import CompetitionCards from '../../components/competition-cards';
+import { CompetitionCards } from '../../components/competition-cards';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -179,6 +179,9 @@ export const HomePage = () => {
 
   if (auth && (activeType === 'competition' || activeType === 'administeredCompetition'))
     navigate(`/competition/${activeID}`);
+
+  if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
+    navigate(`/guide/${activeID}`);
 
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
