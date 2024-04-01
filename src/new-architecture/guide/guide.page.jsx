@@ -13,7 +13,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 /* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
-import { addFavourites, deleteFavourites } from '../../actions/favourites';
+import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { getGuideCabinet } from '../../actions/guide';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
@@ -75,14 +75,14 @@ export const GuidePage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* useEffect(() => {
+  useEffect(() => {
     dispatch(getFavourites());
-    if (auth) {
+    /*  if (auth) {
       dispatch(getObjectFeedback({ id }));
     } else {
       dispatch(getObjectFeedbackNoAuth({ id }));
-    }
-  }, []); */
+    } */
+  }, []);
 
   useEffect(() => {
     dispatch(getGuideCabinet({ id }));
