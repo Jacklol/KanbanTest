@@ -96,7 +96,7 @@ const OPTIONS = [
     width: 25.83,
     height: 25.83,
     viewBox: '0 0 25.827 25.827',
-    link: 'profile',
+    link: 'subscriptions',
     bottom: px(23.6),
   },
   {
