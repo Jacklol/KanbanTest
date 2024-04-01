@@ -209,7 +209,7 @@ export const GuidePage = () => {
                         ? TypesIcon.LITTLEFEEDBACKSTARFILL
                         : TypesIcon.LITTLEFEEDBACKSTARBORDER
                     } */
-                    type={TypesIcon.LITTLEFEEDBACKSTARFILL}
+                    type={TypesIcon.LITTLEFEEDBACKSTARBORDER}
                     width={px(15)}
                     height={px(16)}
                     viewBox="0 0 15 16"
