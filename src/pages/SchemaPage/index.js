@@ -97,7 +97,7 @@ export const SchemaPage = () => {
       if (activeType === 'competition' || activeType === 'administeredCompetition')
         await updateCompetition(dispatch, state?.competition, state?.fields);
       if (activeType === 'guide' || activeType === 'administeredGuide')
-        await updateGuide(dispatch, state?.competition, state?.fields);
+        await updateGuide(dispatch, state?.guide, state?.fields);
       navigate(`/profile/edit`);
     }
   };

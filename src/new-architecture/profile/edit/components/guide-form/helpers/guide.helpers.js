@@ -74,7 +74,6 @@ export const getInitialFields = object => {
     attachments: prevFields?.attachments,
     gallery: prevFields?.gallery,
     schemas: prevFields?.schemas,
-    protocols: prevFields?.protocols,
     contact: {
       ...INITIAL_GUIDE_FIELDS?.contact,
       cabinetId: addLeadingZeros(object?.id),
