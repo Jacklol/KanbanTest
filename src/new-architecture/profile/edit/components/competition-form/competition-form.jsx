@@ -187,6 +187,15 @@ export const CompetitionForm = ({ competition }) => {
             onChange={value => setFields({ ...fields, description: value })}
           />
 
+          <div className="flex flex-col" style={{ marginTop: px(25), marginBottom: px(26.26) }}>
+            <p className="font-normal" style={{ fontSize: px(20), lineHeight: px(26) }}>
+              Логотип. Открытка, …
+            </p>
+            <p className="font-normal" style={{ fontSize: px(15), lineHeight: px(20) }}>
+              Редактируйте по своему усмотрению
+            </p>
+          </div>
+
           <div
             className="flex flex-row items-center"
             style={{ gap: px(16.86), marginTop: px(33), marginBottom: px(26.26) }}
@@ -362,9 +371,8 @@ export const CompetitionForm = ({ competition }) => {
             className="whitespace-pre-wrap font-normal"
             style={{ fontSize: px(15), lineHeight: px(20) }}
           >
-            Необходимые нормативы
-            <br />
-            поведения на вашем объекте
+            Страница станет доступна миру,
+            <br />а доверие и уверенность возрастет
           </p>
           <form
             style={{
@@ -443,9 +451,9 @@ export const CompetitionForm = ({ competition }) => {
               onChange={e =>
                 setFields({ ...fields, contacts: { ...fields.contacts, street: e.target.value } })
               }
-              title="Улица,дом, корпус, ..."
+              title="Улица, дом, корпус, ..."
               textOpacity={50}
-              placeholder=""
+              placeholder="Ввод через запятую"
               placeholderOpacity
             />
             <StyledInput
