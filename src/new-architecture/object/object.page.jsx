@@ -142,7 +142,7 @@ export const ObjectPage = () => {
 
           <main>
             <div className="relative" style={{ marginBottom: px(75) }}>
-              <div style={{ height: px(250) }}>
+              <div style={{ height: px(183) }}>
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
@@ -152,14 +152,7 @@ export const ObjectPage = () => {
                     alt="heroImage"
                     className="h-full w-full object-cover"
                   />
-                ) : (
-                  // <img
-                  //   className="h-full w-full object-cover"
-                  //   src={bannerPlaceholder}
-                  //   alt="banner-placeholder"
-                  // />
-                  <div />
-                )}
+                ) : null}
               </div>
               <div
                 className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
@@ -181,10 +174,7 @@ export const ObjectPage = () => {
                     alt="heroImage"
                     className="w-full"
                   />
-                ) : (
-                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                  <div />
-                )}
+                ) : null}
               </div>
             </div>
             <div
