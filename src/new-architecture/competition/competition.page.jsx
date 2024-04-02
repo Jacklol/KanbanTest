@@ -92,11 +92,6 @@ export const CompetitionPage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
-    /*  if (auth) {
-      dispatch(getObjectFeedback({ id }));
-    } else {
-      dispatch(getObjectFeedbackNoAuth({ id }));
-    } */
   }, []);
 
   useEffect(() => {
