@@ -16,7 +16,6 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
   const [activeCardView, setActiveCardView] = useState();
   const [cardHolderId, setCardHolderId] = useState();
 
-  console.log('data', data);
   const cards = useMemo(
     () =>
       data?.map(item => ({
@@ -43,9 +42,6 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
       })),
     [data],
   );
-  useEffect(() => {
-    console.log('cards----------', cards);
-  }, [cards]);
   return (
     <div className="fixed top-0 z-[32] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">

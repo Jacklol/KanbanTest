@@ -66,7 +66,6 @@ export const ClubCardsPage = () => {
       setDisabledButtonDelete(false);
     }
   };
-  console.log('cards', cards);
   const sortedCards = useMemo(() => {
     if (sortOption.id === 5) {
       return cards && cards.length > 0 ? cards.filter(c => c.status === 'BLOCKED') : [];
