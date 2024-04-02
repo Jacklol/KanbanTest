@@ -13,19 +13,14 @@ import { StyledInput } from './styled-input';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
-  // current input values
   const [searchNumberCardValue, setSearchNumberCardValue] = useState('');
   const [searchPhoneNumberValue, setSearchPhoneNumberValue] = useState('');
   const [searchProfileIdValue, setSearchProfileIdValue] = useState('');
-  // received arrays depend on request
   const [receivedСardHolder, setReceivedCardHolder] = useState([]);
   const [receivedProfileId, setReceivedProfileId] = useState([]);
-  // open modal depend on request
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
-  useEffect(() => {
-    console.log(receivedProfileId);
-  }, [receivedProfileId]);
+
   const onClickButtonGetProfileCardHolders = async () => {
     try {
       if (searchPhoneNumberValue === '' && searchProfileIdValue === '') {
@@ -66,9 +61,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
       console.error('Error fetching card holder:', error);
     }
   };
-  useEffect(() => {
-    console.log(receivedProfileId);
-  }, [receivedProfileId]);
+
   return (
     <>
       <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
@@ -142,7 +135,9 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="font-normal "
           >
-            Поиск Клубной карты по номеру карты {!profileId && 'или ID кабинета владельца'}
+            {profileId
+              ? 'Поиск Клубной карты по номеру карты'
+              : 'Поиск Клубной карты по номеру телефона или ID кабинета владельца'}
           </p>
 
           {buttonTitle && (
@@ -156,8 +151,8 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   onClickButtonGetCardHolder();
                 } else {
                   onClickButtonGetProfileCardHolders();
+                  onClose();
                 }
-                onClose();
               }}
             >
               Найти

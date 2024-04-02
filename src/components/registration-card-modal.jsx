@@ -59,10 +59,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     }),
     [registrationCardData],
   );
-  console.log(registrationCardInformation?.images);
-  console.log('registrationCardData', registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
-  console.log();
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
       <div className="cursor-pointer" style={{ height: px(290) }}>

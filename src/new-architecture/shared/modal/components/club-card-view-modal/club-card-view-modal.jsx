@@ -40,6 +40,7 @@ export const ClubCardViewModal = ({
     }
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
@@ -69,10 +70,12 @@ export const ClubCardViewModal = ({
   const [show, setShow] = useState(false);
   const [showAlertBlockCard, setShowAlertBlockCard] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
+
   const openPicker = value => {
     setId(value);
     setShow(true);
   };
+
   const clubCardData = useMemo(
     () => ({
       holderId: cardHolderId && `ID: ${cardHolderId?.profileId || ''}`,
@@ -101,9 +104,7 @@ export const ClubCardViewModal = ({
     }),
     [cardHolderId, data],
   );
-  useEffect(() => {
-    console.log('clubCardData', clubCardData);
-  }, [clubCardData]);
+
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -111,6 +112,7 @@ export const ClubCardViewModal = ({
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
+
   const onClickButtonBlockClubCard = async holderId => {
     try {
       setDisabledButtonBlock(true);
@@ -145,6 +147,7 @@ export const ClubCardViewModal = ({
       setDisabledButtonBlock(false);
     }
   };
+
   const onClickButtonDeleteClubCard = async cardId => {
     try {
       setDisabledButtonDelete(true);
@@ -162,6 +165,7 @@ export const ClubCardViewModal = ({
     }
   };
   const [showInfo, setShowInfo] = useState(false);
+
   return (
     <>
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
@@ -328,7 +332,7 @@ export const ClubCardViewModal = ({
                           title: { label: 'Срок действия' },
                           value: format2DigitDate(clubCardData?.openUntill),
                         },
-                        clubCardData?.cardPaymentType !== 'FREE' && {
+                        {
                           id: 4,
                           title: { label: 'Условия получения' },
                           value: clubCardData?.receiptConditions,
