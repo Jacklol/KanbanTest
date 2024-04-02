@@ -123,7 +123,7 @@ export const GuidePage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <div style={{ height: px(290), width: '100%' }} />
+                  <div style={{ height: px(183), width: '100%' }} />
                 )}
               </div>
               <div

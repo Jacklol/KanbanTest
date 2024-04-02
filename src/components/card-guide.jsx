@@ -8,6 +8,7 @@ import { px } from '../constants/Px';
 import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { AddressLineFormat } from './line-component';
 
 export const CardGuide = ({
   className,
@@ -103,28 +104,30 @@ export const CardGuide = ({
             className="w-full text-left "
           >
             {title && (
-              <p
-                className="line-clamp-2 font-bold opacity-100"
-                style={{ lineHeight: px(20), paddingBottom: px(6) }}
-              >
-                <span className="break-all">{title.split(' ')[0]} </span>
-                <Truncate lines={1} width={numberPx(124)}>
-                  {title.split(' ').slice(1).join(' ')}
-                </Truncate>
-              </p>
+              <>
+                <p
+                  style={{
+                    fontSize: px(20),
+                    height: px(46),
+                    lineHeight: px(20),
+                  }}
+                  className="line-clamp-2 font-bold opacity-100"
+                >
+                  <span className="break-all">{title.split(' ')[0]} </span>
+                  <Truncate lines={1} width={numberPx(124)}>
+                    {title.split(' ').slice(1).join(' ')}
+                  </Truncate>
+                </p>
+              </>
             )}
-            <p
-              style={{
-                paddingBottom: px(2),
-              }}
-              className="card__address-title line-clamp-2"
-            >
-              {addressTitle?.length > 31 ? `${addressTitle.slice(0, 31)}...` : addressTitle}
-            </p>
-
-            <p className="card__address line-clamp-1">
-              {address?.length > 35 ? `${address.slice(0, 35)}...` : address}
-            </p>
+            <div style={{ marginTop: px(2) }}>
+              <div style={{ height: px(35) }}>
+                <AddressLineFormat line={addressTitle} isTitle />
+              </div>
+              <div style={{ height: px(20) }}>
+                <AddressLineFormat line={address} />
+              </div>
+            </div>
           </div>
         </div>
       )}

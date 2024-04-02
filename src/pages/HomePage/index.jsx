@@ -37,7 +37,9 @@ import { LogoIcon } from '../../new-architecture/icons/logo';
 import { CircleButton, Popup, ScrollButtonsContainer } from '../../new-architecture/shared';
 import { Modal } from '../../new-architecture/shared/modal';
 import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
+import { listOfCompetitionsSelector } from '../../selectors/competition';
 import { cardsSelector } from '../../selectors/event';
+import { listOfGuidesSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { subscribeSelector } from '../../selectors/subscription';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -49,7 +51,8 @@ export const HomePage = () => {
 
   const { showSearch, setShowSearch } = useContext(StateContext);
   const prevScrollTop = useRef(0);
-
+  const guideCabinets = useSelector(listOfGuidesSelector);
+  const competitionCabinets = useSelector(listOfCompetitionsSelector);
   const profile = useSelector(profileSelector);
   const cards = useSelector(cardsSelector);
   const activeType = useSelector(authActiveType);
@@ -128,8 +131,6 @@ export const HomePage = () => {
       setIsVideoModalOpen(true);
     }
   }, []);
-
-  /* useEffect(() => {if (hash === '#privacy') window.scrollTo(0, document.body.scrollHeight)}, []); */
 
   useEffect(() => {
     if (subscription.trim() === '') {
@@ -349,12 +350,10 @@ export const HomePage = () => {
               </Link>
             </div>
           </section>
-          {/* competition functionality has been temporarily hidden */}
           <section
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
-              marginBottom: px(10),
               backgroundColor: 'rgba(11, 131, 254, 0.3)',
             }}
           >
@@ -367,14 +366,18 @@ export const HomePage = () => {
               >
                 Соревнования
               </h2>
-              <div className={`row ${showAllCompetitionsCards && 'events-cards-container'}`}>
+              <div
+                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
+                  showAllCompetitionsCards && 'show-all'
+                }`}
+              >
                 <CompetitionCards
                   setShowAllEventsCards={setShowAllCompetitionsCards}
                   showAllEventsCards={showAllCompetitionsCards}
                   competitions
                 />
               </div>
-              {!showAllCompetitionsCards && cards?.length > 7 && (
+              {!showAllCompetitionsCards && competitionCabinets?.length > 7 && (
                 <div
                   className="m-auto cursor-pointer whitespace-nowrap"
                   style={{
@@ -406,14 +409,17 @@ export const HomePage = () => {
                 Туры. Гиды
               </h2>
               <div
-                className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}
+                className={`row ${guideCabinets?.length >= 7 && 'events-cards-container'} ${
+                  showAllGuidesCards && 'show-all'
+                }`}
+                style={{ minHeight: px(1300) }}
               >
                 <GuideCards
                   setShowAllEventsCards={setShowAllGuidesCards}
                   showAllEventsCards={showAllGuidesCards}
                 />
               </div>
-              {!showAllCompetitionsCards && (
+              {!showAllGuidesCards && (
                 <div
                   className="m-auto cursor-pointer whitespace-nowrap"
                   style={{
