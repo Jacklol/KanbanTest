@@ -13,14 +13,11 @@ import { StyledInput } from './styled-input';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
-  // current input values
   const [searchNumberCardValue, setSearchNumberCardValue] = useState('');
   const [searchPhoneNumberValue, setSearchPhoneNumberValue] = useState('');
   const [searchProfileIdValue, setSearchProfileIdValue] = useState('');
-  // received arrays depend on request
   const [receivedСardHolder, setReceivedCardHolder] = useState([]);
   const [receivedProfileId, setReceivedProfileId] = useState([]);
-  // open modal depend on request
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
 
