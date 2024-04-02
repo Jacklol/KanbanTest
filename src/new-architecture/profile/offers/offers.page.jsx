@@ -21,6 +21,7 @@ export const OffersPage = () => {
 
   const {
     data: { object },
+    updateFunction: updateProfile,
   } = useProfile();
 
   return (
@@ -210,11 +211,23 @@ export const OffersPage = () => {
         <FishingMenu />
       </Modal>
 
-      <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
+      <Modal
+        show={showAccessMenuModal}
+        onClose={() => {
+          updateProfile();
+          setShowAccessMenuModal(false);
+        }}
+      >
         <Access />
       </Modal>
 
-      <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
+      <Modal
+        show={showPriceMenuModal}
+        onClose={() => {
+          updateProfile();
+          setShowPriceMenuModal(false);
+        }}
+      >
         <Price />
       </Modal>
     </>

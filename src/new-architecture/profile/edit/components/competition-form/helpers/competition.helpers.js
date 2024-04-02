@@ -28,12 +28,12 @@ export const mapCompetitionToFields = object => ({
     object?.attachments
       ?.filter?.(att => att?.type === 'SCHEMA')
       ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
-    INITIAL_OBJECT_FIELDS?.schemas,
+    INITIAL_COMPETITION_FIELDS?.schemas,
   protocols:
     object?.attachments
       ?.filter?.(att => att?.type === 'PROTOCOL')
       ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
-    INITIAL_OBJECT_FIELDS?.protocols,
+    INITIAL_COMPETITION_FIELDS?.protocols,
   contacts: {
     coordinates:
       object?.contacts?.coordinates?.join?.(', ') ??

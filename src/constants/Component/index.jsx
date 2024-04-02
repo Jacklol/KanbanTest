@@ -663,7 +663,7 @@ export const footerProjectXOptions = [
 export const footerChatOptions = [
   { id: 1, value: 'option1', label: 'info@booking.fishing', link: 'mailto:info@booking.fishing' },
   { id: 2, value: 'option2', label: 'Служба поддержки', link: '/chat-with-support' },
-  { id: 3, value: 'option3', label: '8 800 505-95-42', link: 'tel:88005059542' },
+  { id: 3, value: 'option3', label: '8 800 333-89-53', link: 'tel:88003338953' },
 ];
 
 export const footerAdvertOptions = [

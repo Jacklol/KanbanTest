@@ -1,12 +1,10 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile, getProfileById, profileAvatar } from '../../actions/profile';
-import ad2Image from '../../assets/images/ad-2.png';
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
-import { DraggableModal } from '../../components/draggable-modal';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
 import { addLeadingZeros } from '../../constants/Function';
@@ -45,7 +43,8 @@ const OPTIONS = [
     width: 22.97,
     height: 27.56,
     viewBox: '0 0 22.968 27.562',
-    link: 'notification',
+    // link: 'notification',
+    link: 'profile',
     bottom: px(23.2),
   },
   {
@@ -66,7 +65,8 @@ const OPTIONS = [
     width: 29.12,
     height: 23.08,
     viewBox: '0 0 29.117 23.077',
-    link: 'add-card',
+    // link: 'add-card',
+    link: 'profile',
     bottom: px(23.9),
   },
   {
@@ -221,7 +221,7 @@ export const ProfilePage = () => {
   );
 
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
 
   const navigeRoute = link => {
@@ -246,19 +246,13 @@ export const ProfilePage = () => {
     else window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]); */
-
   useEffect(() => {
     if (activeType === 'administeredProfile') {
       dispatch(getProfileById({ id: activeId }));
     } else {
       dispatch(getProfile());
     }
-  }, [profile?.id]);
+  }, [profile?.id, activeId, activeType]);
 
   useEffect(() => {
     if (showSearch) {
@@ -311,11 +305,14 @@ export const ProfilePage = () => {
               try {
                 if (avatar?.src) {
                   const formData = new FormData();
-
                   formData.append('files', await urlToBlob(avatar?.src));
                   formData.append('files', await urlToBlob(avatar?.src));
-                  dispatch(profileAvatar({ data: formData, id: profile?.id }));
-                  dispatch(getProfile());
+                  await dispatch(profileAvatar({ data: formData, id: profile?.id }));
+                  await dispatch(
+                    activeType === 'administeredProfile'
+                      ? getProfileById({ id: activeId })
+                      : getProfile(),
+                  );
                 }
               } catch (error) {
                 console.log(error);
@@ -503,7 +500,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
@@ -511,7 +508,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }

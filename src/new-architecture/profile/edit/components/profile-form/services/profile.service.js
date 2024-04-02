@@ -5,6 +5,7 @@ import { addDocument as addDocumentApi } from '../../../../../../api/document';
 import { deleteImage } from '../../../../../../api/image';
 import {
   getProfile as getProfileApi,
+  getProfileById as getProfileIdApi,
   profilePassport as profilePassportApi,
   profileSocials as profileSocualsApi,
   updateProfile as updateProfileApi,
@@ -17,7 +18,7 @@ import { urlToBlob } from '../../../../../utils/blob';
 
 export const updateProfile = async (dispatch, fields, id) => {
   try {
-    const { data: profile } = await getProfileApi();
+    const { data: profile } = id ? await getProfileIdApi({ id }) : await getProfileApi();
 
     // REMOVING IMAGES
     if (profile?.passportDetails?.image?.id) {
@@ -82,7 +83,7 @@ export const updateProfile = async (dispatch, fields, id) => {
     passportData.append('issueDate', fields?.passportDetails?.issueDate);
     if (fields?.passportDetails?.image)
       passportData.append('file', await urlToBlob(fields?.passportDetails?.image));
-    await profilePassportApi({ data: passportData, id: id || profile?.id });
+    await profilePassportApi({ data: passportData, id: profile?.id });
 
     // UPDATING ACHIEVEMENT DATA
     const achivmentData = new FormData();
@@ -90,7 +91,7 @@ export const updateProfile = async (dispatch, fields, id) => {
     achivmentData.append('team', fields?.sportAchivments?.team);
     if (fields?.sportAchivments?.image)
       achivmentData.append('file', await urlToBlob(fields?.sportAchivments?.image));
-    await addAchievementApi({ data: achivmentData, id: id || profile?.id });
+    await addAchievementApi({ data: achivmentData, id: profile?.id });
 
     // UPDATING RECCOMENDATIONS
     if (fields?.recommends?.[0])
@@ -117,7 +118,7 @@ export const updateProfile = async (dispatch, fields, id) => {
       telegramLinkVisible: fields?.socials?.telegramLinkVisible,
       viberLink: fields?.socials?.viberLink,
       viberLinkVisible: fields?.socials?.viberLinkVisible,
-      id: id || profile?.id,
+      id: profile?.id,
     });
 
     // UPDATING PROFILE DATA
@@ -126,12 +127,12 @@ export const updateProfile = async (dispatch, fields, id) => {
       surname: fields?.surname,
       country: fields?.country,
       town: fields?.town,
-      id: id || profile?.id,
+      id: profile?.id,
     });
 
     await updateProfileApi({
       phone: fields?.phone,
-      id: id || profile?.id,
+      id: profile?.id,
     });
 
     // GETTING THE NEW PROFILE OBJECT AND PUTTING IT IN REDUX

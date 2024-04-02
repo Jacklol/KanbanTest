@@ -270,6 +270,7 @@ export const DynamicImageSlider = ({
               ...items?.find?.(i => i?.key === vkey),
               src: vitem?.src,
               first: vitem?.first,
+              key: vkey,
             };
           });
 

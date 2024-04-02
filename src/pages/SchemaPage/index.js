@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax */
 /* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import React, { useEffect, useState } from 'react';
@@ -12,9 +13,16 @@ import {
   updateCompetitionAttachment,
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
+import {
+  addGuideAttachment,
+  deleteGuideAttachment,
+  getGuideCabinet,
+  updateGuideAttachment,
+} from '../../actions/guide';
 import { Button } from '../../components';
 import { px } from '../../constants/Px';
 import { updateCompetition } from '../../new-architecture/profile/edit/components/competition-form/services/competition.service';
+import { updateGuide } from '../../new-architecture/profile/edit/components/guide-form/services/guide.service';
 import { updateProfile } from '../../new-architecture/profile/edit/components/object-form/services/object.service';
 import { BackButton, DynamicImageSlider, Textarea } from '../../new-architecture/shared';
 import { capitalizeFirstLetter } from '../../new-architecture/utils';
@@ -22,6 +30,7 @@ import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSchemasSelector } from '../../selectors/competition';
 import { schemaObjectSelector } from '../../selectors/get-event';
+import { guideSchemasSelector } from '../../selectors/guide';
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
@@ -34,28 +43,24 @@ export const SchemaPage = () => {
   const schema = useSelector(
     activeType === 'competition' || activeType === 'administeredCompetition'
       ? competitionSchemasSelector
-      : schemaObjectSelector,
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? schemaObjectSelector
+        : guideSchemasSelector,
   );
 
   const [images, setImages] = useState(
-    schema
-      /* ?.slice()
-      .sort((a, b) => a.id - b.id) */
-      ?.map((item, key) => ({
-        src: item?.src,
-        key,
-      })),
+    schema?.map((item, key) => ({
+      src: item?.src,
+      key,
+    })),
   );
 
   useEffect(() => {
     setImages(
-      schema
-        /* ?.slice()
-        .sort((a, b) => a.id - b.id) */
-        ?.map((item, key) => ({
-          src: item?.src,
-          key,
-        })),
+      schema?.map((item, key) => ({
+        src: item?.src,
+        key,
+      })),
     );
   }, [schema]);
 
@@ -78,34 +83,39 @@ export const SchemaPage = () => {
   }, [JSON.stringify(images), index]);
 
   const handleNavigateObject = async () => {
-    if (state.prevPath) {
+    if (state?.prevPath) {
       navigate(
         activeType === 'competition' || activeType === 'administeredCompetition'
           ? '/user-competition'
-          : '/user-object',
+          : activeType === 'object' || activeType === 'administeredObject'
+            ? '/user-object'
+            : '/user-guide',
       );
     } else {
       if (activeType === 'object' || activeType === 'administeredObject')
         await updateProfile(dispatch, state?.object, state?.fields);
       if (activeType === 'competition' || activeType === 'administeredCompetition')
         await updateCompetition(dispatch, state?.competition, state?.fields);
+      if (activeType === 'guide' || activeType === 'administeredGuide')
+        await updateGuide(dispatch, state?.guide, state?.fields);
       navigate(`/profile/edit`);
     }
   };
 
   const del = async () => {
-    await dispatch(
-      activeType === 'competition' || activeType === 'administeredCompetition'
-        ? deleteCompetitionAttachment({
-            id: schema?.find(item => item?.src === images[index]?.src)?.id,
-          })
-        : deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id }),
-    );
-    await dispatch(
-      activeType === 'competition' || activeType === 'administeredCompetition'
-        ? getCompetitionCabinet({ id })
-        : getEvent({ id }),
-    );
+    const removedId = { id: schema?.find(item => item?.src === images[index]?.src)?.id };
+    if (activeType === 'competition' || activeType === 'administeredCompetition') {
+      await dispatch(deleteCompetitionAttachment(removedId));
+      await dispatch(getCompetitionCabinet({ id }));
+    }
+    if (activeType === 'object' || activeType === 'administeredObject') {
+      await dispatch(deleteAttachment(removedId));
+      await dispatch(getEvent({ id }));
+    }
+    if (activeType === 'guide' || activeType === 'administeredGuide') {
+      await dispatch(deleteGuideAttachment(removedId));
+      await dispatch(getGuideCabinet({ id }));
+    }
     handleNavigateObject();
   };
 
@@ -128,30 +138,35 @@ export const SchemaPage = () => {
         formDateFile.append('eventId', id);
         formDateFile.append('cabinetId', id);
         formDateFile.append('type', 'SCHEMA');
+
+        const updatedAttachment = {
+          data: formDateFile,
+          id: schema?.find(item => item?.src === image?.src)?.id,
+        };
         if (schema?.find(item => item?.src === image?.src)?.id)
           await dispatch(
             activeType === 'competition' || activeType === 'administeredCompetition'
-              ? updateCompetitionAttachment({
-                  data: formDateFile,
-                  id: schema?.find(item => item?.src === image?.src)?.id,
-                })
-              : updateAttachment({
-                  data: formDateFile,
-                  id: schema?.find(item => item?.src === image?.src)?.id,
-                }),
+              ? updateCompetitionAttachment(updatedAttachment)
+              : activeType === 'object' || activeType === 'administeredObject'
+                ? updateAttachment(updatedAttachment)
+                : updateGuideAttachment(updatedAttachment),
           );
         else {
           const { payload } = await dispatch(
             activeType === 'competition' || activeType === 'administeredCompetition'
               ? addCompetitionAttachment(formDateFile)
-              : addAttachment(formDateFile),
+              : activeType === 'object' || activeType === 'administeredObject'
+                ? addAttachment(formDateFile)
+                : addGuideAttachment(formDateFile),
           );
         }
       }
       dispatch(
         activeType === 'competition' || activeType === 'administeredCompetition'
           ? getCompetitionCabinet({ id })
-          : getEvent({ id }),
+          : activeType === 'object' || activeType === 'administeredObject'
+            ? getEvent({ id })
+            : getGuideCabinet({ id }),
       );
       handleNavigateObject();
     } else {
@@ -165,6 +180,12 @@ export const SchemaPage = () => {
       if (activeType === 'competition' || activeType === 'administeredCompetition') {
         const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
         dispatch(getCompetitionCabinet({ id }));
+        if (payload?.status === 201) {
+          handleNavigateObject();
+        }
+      } else if (activeType === 'guide' || activeType === 'administeredGuide') {
+        const { payload } = await dispatch(addGuideAttachment(formDateFile));
+        dispatch(getGuideCabinet({ id }));
         if (payload?.status === 201) {
           handleNavigateObject();
         }
@@ -189,33 +210,17 @@ export const SchemaPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <BackButton
-          onClick={async () => {
-            if (state?.prevPath) {
-              navigate(
-                activeType === 'competition' || activeType === 'administeredCompetition'
-                  ? '/user-competition'
-                  : '/user-object',
-              );
-            } else {
-              if (activeType === 'object' || activeType === 'administeredObject')
-                await updateProfile(dispatch, state?.object, state?.fields);
-              if (activeType === 'competition' || activeType === 'administeredCompetition')
-                await updateCompetition(dispatch, state?.competition, state?.fields);
-              navigate(`/profile/edit`);
-            }
-          }}
-        />
+        <BackButton onClick={handleNavigateObject} />
         <div
           style={{
-            marginTop: px(29),
+            marginTop: px(25),
           }}
         >
           <div
             style={{
               paddingLeft: px(15),
               paddingRight: px(15),
-              paddingBottom: px(20),
+              paddingBottom: px(22),
             }}
           >
             <p
@@ -230,7 +235,7 @@ export const SchemaPage = () => {
 
             <p
               className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
             >
               {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
             </p>
@@ -241,12 +246,9 @@ export const SchemaPage = () => {
             withText
             crop={{ width: 141, height: 215 }}
             clearText={() => setInputsData({ title: '' })}
-            items={schema
-              /* ?.slice()
-              .sort((a, b) => a.id - b.id) */
-              ?.map(item => ({
-                src: `${item.src}`,
-              }))}
+            items={schema?.map(item => ({
+              src: `${item.src}`,
+            }))}
             onSwipe={setIndex}
             onChange={setImages}
           />
@@ -256,17 +258,40 @@ export const SchemaPage = () => {
               paddingLeft: px(15),
               paddingRight: px(15),
               paddingBottom: px(10),
-              paddingTop: px(20),
+              paddingTop: px(25),
             }}
           >
+            <div
+              style={{
+                paddingBottom: px(22),
+              }}
+            >
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                Название файла
+              </p>
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+              >
+                Редактируйте по вашему усмотрению
+              </p>
+            </div>
             <Textarea
               maxLength={36}
-              placeholder="Введите текст не более 36 знаков"
+              placeholder={`Введите текст не более\n34 знаков`}
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
               style={{
                 height: px(130),
-                marginBottom: px(20),
                 paddingTop: px(4),
                 paddingLeft: px(18),
                 paddingRight: px(18),
@@ -286,7 +311,7 @@ export const SchemaPage = () => {
         >
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={40}
+            marginTop={30}
             height={60}
             borderRadius={0}
             disabled={images && (!images[index]?.src || !inputsData?.title)}

@@ -23,15 +23,13 @@ export const ImageLoaderModalHeader = ({ title, isLine, dragControls, onBack, on
       }}
     >
       {onBack && (
-        <button>
-          <Icon
-            type={TypesIcon.ARROWLEFT}
-            viewBox="0 0 21 14"
-            width={px(21)}
-            height={px(14)}
-            onClick={onBack}
-          />
-        </button>
+        <Icon
+          type={TypesIcon.ARROWLEFT}
+          viewBox="0 0 21 14"
+          width={px(21)}
+          height={px(14)}
+          onClick={onBack}
+        />
       )}
       <div />
       {onNext && (

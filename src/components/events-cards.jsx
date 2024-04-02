@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 
 import { getCompetitions } from '../actions/competition';
 import { getEvent, locationEvent } from '../actions/event';
-import cardImage6 from '../assets/images/cards/6.png';
+import cardImage6 from '../assets/images/ad.png';
 import { px } from '../constants/Px';
 import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
@@ -13,10 +13,10 @@ import { Card } from './card';
 export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
     // eslint-disable-next-line sonarjs/no-duplicate-string
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
-    { link: 'https://booking.fishing', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
+    { link: '/', image: cardImage6, type: 'ad' },
   ];
   /* const navigate = useNavigate(); */
   const dispatch = useDispatch();
@@ -63,8 +63,6 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
     () => (showAllEventsCards ? formattedEventsCards : formattedEventsCards?.slice(0, 8)),
     [formattedEventsCards, showAllEventsCards],
   );
-
-  console.log('cardsToDisplay', cardsToDisplay);
 
   return (
     <>

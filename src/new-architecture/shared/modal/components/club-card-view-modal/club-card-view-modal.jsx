@@ -81,7 +81,7 @@ export const ClubCardViewModal = ({
       cardIdToShow: cardHolderId ? cardHolderId?.id : data?.id,
       cardId: cardHolderId ? cardHolderId?.id : data?.id,
       logoUrl: cardHolderId
-        ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO').imageUrl
+        ? data?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')?.imageUrl
         : data?.card?.event?.EventAttachment?.find(attachment => attachment.type === 'LOGO')
             ?.imageUrl || '',
       cardDiscount: `${cardHolderId ? data?.cardDiscount : data?.card?.cardDiscount}%` || '',
@@ -89,12 +89,12 @@ export const ClubCardViewModal = ({
       openUntill: cardHolderId ? cardHolderId?.openUntill : data?.openUntill,
       cardName: cardHolderId ? data?.name : data?.card?.name || '',
       imageUrl: cardHolderId ? data?.image?.url : data?.card?.image?.url || '',
-      receiptConditions: !cardHolderId && data?.card?.receiptConditions,
-      cardPaymentType: !cardHolderId && data?.card?.cardPaymentType,
-      generalInformation: !cardHolderId && data?.card?.generalInformation,
-      agreement: !cardHolderId && data?.card?.agreement,
-      applicationScope: !cardHolderId && data?.card?.applicationScope,
-      useTerms: !cardHolderId && data?.card?.useTerms,
+      receiptConditions: data?.card?.receiptConditions,
+      cardPaymentType: data?.card?.cardPaymentType,
+      generalInformation: data?.card?.generalInformation,
+      agreement: data?.card?.agreement,
+      applicationScope: data?.card?.applicationScope,
+      useTerms: data?.card?.useTerms,
       eventId: cardHolderId ? data?.eventId : data?.card?.eventId,
       message: cardHolderId && cardHolderId?.message,
       blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,

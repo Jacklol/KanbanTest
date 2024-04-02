@@ -133,8 +133,9 @@ export const userCompetitionData = props => [
     width: 27.27,
     height: 27.37,
     viewBox: '0 0 27.269 27.372',
-    link: 'user-competition',
+    link: 'tel:+74951479784',
     bottom: px(25),
+    phoneNumber: true,
   },
   {
     id: 14,

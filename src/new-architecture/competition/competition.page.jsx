@@ -2,7 +2,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
 /* eslint-disable import/no-unresolved */
 import map1 from '@assets/images/apples-maps.png';
-import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
@@ -10,27 +9,17 @@ import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useNavigation, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
-import { getEvent } from '../../actions/event';
 /* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
-import {
-  competitionGallerySelector,
-  competitionNewsSelector,
-  competitionSchemasSelector,
-  competitionSelector,
-} from '../../selectors/competition';
-import { eventSelector } from '../../selectors/event';
+import { competitionGallerySelector, competitionNewsSelector } from '../../selectors/competition';
 import { favouritesSelector } from '../../selectors/favourites';
-import { galleryObjectSelector, imagesObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
@@ -53,7 +42,6 @@ export const CompetitionPage = () => {
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
   // const competition = useSelector(competitionSelector); // TODO
-  const images = useSelector(imagesObjectSelector); // TODO
   /* const feedback = useSelector(feedbackSelector); */ // TODO
   /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
   /* const feedbackRating = useSelector(feedbackRatingSelector); */ // TODO
@@ -65,9 +53,7 @@ export const CompetitionPage = () => {
   } = useCompetition();
 
   const gallery = useSelector(competitionGallerySelector); // TODO
-  const schemas = useSelector(competitionSchemasSelector); // TODO
   const news = useSelector(competitionNewsSelector); // TODO
-  const [eventType, setEventType] = useState();
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -104,14 +90,9 @@ export const CompetitionPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* useEffect(() => {
+  useEffect(() => {
     dispatch(getFavourites());
-    if (auth) {
-      dispatch(getObjectFeedback({ id }));
-    } else {
-      dispatch(getObjectFeedbackNoAuth({ id }));
-    }
-  }, []); */
+  }, []);
 
   useEffect(() => {
     dispatch(getCompetitionCabinet({ id }));
@@ -119,14 +100,13 @@ export const CompetitionPage = () => {
 
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('');
-  const [activeLocation, setActiveLocation] = useState(0);
+
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
     { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
     { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
-  const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
   if (cabinet && cabinet?.status === 'BLOCKED')
     navigate('/holiday', {
@@ -163,8 +143,7 @@ export const CompetitionPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
-                  <div style={{ height: px(290), width: '100%' }} />
+                  <div style={{ height: px(183), width: '100%' }} />
                 )}
               </div>
               <div
@@ -178,7 +157,7 @@ export const CompetitionPage = () => {
                   border: `1px solid rgba(0, 0, 0, 0.16)`,
                 }}
               >
-                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') ? (
+                {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') && (
                   <img
                     src={`${process.env.REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
@@ -186,8 +165,7 @@ export const CompetitionPage = () => {
                     alt="logo"
                     className="w-full"
                   />
-                ) : // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                null}
+                )}
               </div>
             </div>
             <p
@@ -195,7 +173,7 @@ export const CompetitionPage = () => {
                 fontSize: px(20),
                 lineHeight: px(26),
               }}
-              className="text-center font-normal"
+              className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {cabinet?.name || ''}
             </p>
@@ -209,42 +187,13 @@ export const CompetitionPage = () => {
                   paddingRight: px(15),
                   textAlign: 'center',
                 }}
-                /* className="flex justify-center" */
               >
                 <span>{`${cabinet?.contacts?.country} ` || ''}</span>
                 <span>/</span>
                 <span>{` ${cabinet?.contacts?.district}` || ''}</span>
               </p>
             )}
-            {/*  <div
-              className="flex items-center justify-center font-normal text-[#39CA1C]"
-              style={{
-                marginBottom: px(20),
-                fontSize: px(20),
-                lineHeight: px(26),
-                gap: px(11),
-              }}
-              onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden
-            >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                {[1, 2, 3, 4, 5].map(e => (
-                  <Icon
-                    key={e}
-                    type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    }
-                    width={px(15)}
-                    height={px(16)}
-                    viewBox="0 0 15 16"
-                  />
-                ))}
-              </div>
-              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
-              <p>Отзывов</p>
-            </div> */}
+
             <div
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20) }}
@@ -278,16 +227,6 @@ export const CompetitionPage = () => {
                 <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
               </button>
               <div>
-                {/* <CircleButton
-                  onClick={handleFavourites}
-                  icon={{
-                    type: TypesIcon.STAR,
-                    viewBox: '0 0 27.5 26.2335',
-                    width: px(27.5),
-                    heigh: px(26.233),
-                    fill: '#0A84FE',
-                  }}
-                /> */}
                 <CircleButton
                   onClick={handleFavourites}
                   icon={{
@@ -328,14 +267,18 @@ export const CompetitionPage = () => {
                       )}
                       {cabinet?.description && (
                         <p
+                          className="break-words"
                           style={{
                             marginBottom: px(27),
                             fontSize: px(20),
                             lineHeight: px(26),
+                            fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
                           }}
-                        >
-                          {cabinet?.description}
-                        </p>
+                          dangerouslySetInnerHTML={{
+                            __html: cabinet?.description.replace('\n', '&#10;'),
+                          }}
+                        />
                       )}
                     </div>
                   ),
@@ -522,27 +465,6 @@ export const CompetitionPage = () => {
                                 : ''
                             }`}
                           />
-                          {/* <CircleButton
-                            onClick={handleFavourites}
-                            icon={{
-                              type: TypesIcon.STAR,
-                              viewBox: '0 0 27.5 26.233',
-                              width: px(27.5),
-                              height: px(26.233),
-                              fill: favouritesCards?.some(
-                                item => item?.competitionCabinetId === cabinet?.id,
-                              )
-                                ? 'white'
-                                : '#0a84fe',
-                            }}
-                            className={`${
-                              favouritesCards?.some(
-                                item => item?.competitionCabinetId === cabinet?.id,
-                              )
-                                ? '!bg-[#39CA1C]'
-                                : '!bg-white'
-                            }`}
-                          /> */}
                         </div>
                       </div>
                       <YMaps className="w-full" style={{ height: px(290) }}>
@@ -550,10 +472,6 @@ export const CompetitionPage = () => {
                           <Map
                             style={{ height: px(290) }}
                             defaultState={{
-                              /* center: [
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
-                              ], */
                               center: [
                                 cabinet?.contacts?.coordinates?.[0],
                                 cabinet?.contacts?.coordinates?.[1],
@@ -733,38 +651,6 @@ export const CompetitionPage = () => {
                           )}
                         </div>
                       </div>
-                      {/* <div
-                        className="absolute flex"
-                        style={{ left: px(105), gap: px(10), bottom: px(241) }}
-                      >
-                        <CircleButton
-                          onClick={() => setShowAdPopup(true)}
-                          icon={{
-                            type: TypesIcon.DIRECTION,
-                            viewBox: '0 0 23.4 23.4',
-                            width: px(23.4),
-                            height: px(23.4),
-                            fill: '#0A84FE',
-                          }}
-                        />
-                        <CircleButton
-                          onClick={handleFavourites}
-                          icon={{
-                            type: TypesIcon.STAR,
-                            viewBox: '0 0 27.5 26.233',
-                            width: px(27.5),
-                            height: px(26.233),
-                            fill: favouritesCards?.some(item => item?.eventId === cabinet?.id)
-                              ? 'white'
-                              : '#0a84fe',
-                          }}
-                          className={`${
-                            favouritesCards?.some(item => item?.eventId === cabinet?.id)
-                              ? '!bg-[#39CA1C]'
-                              : '!bg-white'
-                          }`}
-                        />
-                      </div> */}
                     </div>
                   ),
                 },
@@ -779,20 +665,6 @@ export const CompetitionPage = () => {
           directions={directions}
           contacts={cabinet?.contacts}
         />
-        {/* <ObjectOffersModal
-          show={offersOpen}
-          onClose={() => {
-            setOffersOpen(false);
-          }}
-          title={`${eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'}`}
-          eventType={eventType}
-          icons={icons}
-          activeLocation={activeLocation}
-          setActiveLocation={setActiveLocation}
-          activeTarifIndex={1}
-          setShowSearch={setShowSearch}
-          event={event}
-        /> */}
       </main>
     );
 };

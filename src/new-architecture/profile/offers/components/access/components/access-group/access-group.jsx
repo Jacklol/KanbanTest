@@ -36,11 +36,11 @@ export const AccessGroup = ({ data, sectors, type }) => {
   return (
     <section className="container">
       <div>
-        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(10) }}>
+        <p style={{ fontSize: px(32), lineHeight: px(32), marginBottom: px(19) }}>
           {data?.groupNumber}
         </p>
       </div>
-      <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
+      <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(25) }}>
         {sectors?.map(item => (
           <Sector
             onClick={() => {

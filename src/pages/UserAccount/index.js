@@ -6,6 +6,7 @@ import { Header, Menu } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import {
   menuCompetitionItems,
+  menuGuideItems,
   menuObjectItems,
   menuProfileItems,
 } from '../../constants/Component/menu';
@@ -24,9 +25,11 @@ export const UserAccount = () => {
   const data =
     activeId === 100_000_000 || activeId === undefined
       ? menuProfileItems
-      : activeType === 'object'
+      : activeType === 'object' || activeType === 'administeredObject'
         ? menuObjectItems
-        : menuCompetitionItems;
+        : activeType === 'competition' || activeType === 'administeredCompetition'
+          ? menuCompetitionItems
+          : menuGuideItems;
 
   useEffect(() => {
     if (!profile?.id) {

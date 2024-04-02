@@ -11,6 +11,7 @@ export const FileUpload = ({
   uploadButtonStyle,
   selectedFiles,
   setSelectedFiles,
+  styles,
 }) => {
   const inputRef = useRef(null);
 
@@ -95,8 +96,8 @@ export const FileUpload = ({
       </div>
       <div
         style={{
-          gap: px(27),
-          marginTop: px(13),
+          gap: styles?.gap || px(27),
+          marginTop: styles?.marginTop || px(13),
           marginBottom: px(20),
         }}
         className="flex flex-col"

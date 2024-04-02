@@ -5,10 +5,12 @@ import storage from 'redux-persist/lib/storage';
 import { allowGroup } from './allow-group';
 import { auth } from './auth';
 import { card } from './card';
+import { competition } from './competition';
 import { contacts } from './contacts';
 import { event, eventObject } from './event';
-import { eventReview,eventReviewNoAuth } from './event-review';
+import { eventReview, eventReviewNoAuth } from './event-review';
 import { favourites } from './favourites';
+import { guide } from './guide';
 import { image } from './image';
 import { loaders } from './loaders/index';
 import { location } from './location';
@@ -22,7 +24,6 @@ import { section } from './section';
 import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
-import { competition } from './competition';
 
 const persistConfig = {
   key: 'root', // ключ для сохранения данных в local storage
@@ -58,6 +59,7 @@ export const createRootReducer = () => {
     section,
     card,
     competition,
+    guide,
   });
 
   return (state, action) =>

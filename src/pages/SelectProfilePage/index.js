@@ -5,7 +5,9 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 import { cancelDelete, getEvents } from '../../actions/event';
+import { cancelDeleteGuideCabinet, getGuideCabinetByProfile } from '../../actions/guide';
 import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
 import { Header } from '../../components/header';
@@ -14,15 +16,15 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
+import { guidesSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
-import { TypesIcon } from '../../types/TypesIcon';
-import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   const events = useSelector(eventsSelector);
   const competitions = useSelector(competitionsSelector);
+  const guides = useSelector(guidesSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const [showFilter, setShowFilter] = useState(false);
@@ -55,18 +57,7 @@ export const SelectProfile = () => {
   }
 
   const PROFILE = events
-    ? [
-        { id: 100_000_000, name: profile?.name, iconName: '' },
-        //   { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' }
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-      ]
+    ? [{ id: 100_000_000, name: profile?.name, iconName: '' }]
         ?.concat(
           profile?.administered
             ?.filter(item => item.status === 'ACTIVE')
@@ -84,6 +75,12 @@ export const SelectProfile = () => {
             ?.filter(item => !competitions?.map(ev => ev.id).includes(item.cabinetId))
             ?.map(admin => ({ ...admin?.cabinet, type: 'administeredCompetition' })),
         )
+        ?.concat(guides?.map(guide => ({ ...guide, type: 'guide' })))
+        ?.concat(
+          profile?.guideAdmin
+            ?.filter(item => !guides?.map(ev => ev.id).includes(item.cabinetId))
+            ?.map(admin => ({ ...admin?.cabinet, type: 'administeredGuide' })),
+        )
     : [];
 
   const onClickButtonSubmit = async () => {
@@ -98,14 +95,20 @@ export const SelectProfile = () => {
     dispatch(addActiveObjectId({ id: active }));
     if (cabinetType === 'object') dispatch(cancelDelete({ id: active }));
     if (cabinetType === 'competition') dispatch(cancelDeleteCabinet({ id: active }));
+    if (cabinetType === 'guide') dispatch(cancelDeleteGuideCabinet({ id: active }));
     dispatch(addActiveType({ activeType: cabinetType }));
-    navigate(
+    if (active === 100_000_000 || cabinetType === 'administeredProfile') navigate('/profile');
+    if (cabinetType === 'object' || cabinetType === 'administeredObject') navigate(`/user-object`);
+    if (cabinetType === 'competition' || cabinetType === 'administeredCompetition')
+      navigate(`/user-competition`);
+    if (cabinetType === 'guide' || cabinetType === 'administeredGuide') navigate(`/user-guide`);
+    /* navigate(
       active === 100_000_000 || cabinetType === 'administeredProfile'
         ? '/profile'
         : cabinetType === 'object' || cabinetType === 'administeredObject'
           ? `/user-object`
           : `/user-competition`,
-    );
+    ); */
   };
 
   useEffect(() => {
@@ -121,6 +124,7 @@ export const SelectProfile = () => {
     if (profile?.id) {
       dispatch(getEvents({ profileId: profile?.id }));
       dispatch(getCompetitionCabinetByProfile({ id: profile?.id }));
+      dispatch(getGuideCabinetByProfile({ id: profile?.id }));
     }
   }, [profile?.id]);
 
@@ -191,12 +195,7 @@ export const SelectProfile = () => {
                   fontSize: px(20),
                   lineHeight: px(26),
                   fontWeight: 400,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitBoxOrient: 'vertical',
-                  wordWrap: 'break-word',
-                  WebkitLineClamp: 1,
+                  wordBreak: 'break-all',
                 }}
               >
                 {item?.name}

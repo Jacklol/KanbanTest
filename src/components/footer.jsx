@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -24,7 +24,7 @@ import { FooterDropdown } from './footer-dropdown';
 import { FooterSlider } from './footer-slider';
 import { Icon } from './Icon';
 
-export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
+export const Footer = () => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const handleScrollFooterPayments = event => {
@@ -74,7 +74,12 @@ export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
         <div className="footer__dropdowns">
           <FooterDropdown footerIcon label="Booking.fishing" options={footerProjectXOptions} />
           <FooterDropdown footerIcon label="Реклама" options={footerAdvertOptions} />
-          <FooterDropdown footerIcon label="Чат. Обращения" options={footerChatOptions} />
+          <FooterDropdown
+            footerIcon
+            paddingTop={18}
+            label="Чат. Обращения"
+            options={footerChatOptions}
+          />
         </div>
         <div className="footer__payment-methods">
           <div className="footer__payment-methods-protection">
@@ -135,23 +140,8 @@ export const Footer = ({ setOpenCookies, setOpenPrivacy }) => {
           </p>
         </div>
         <div className="footer__bottom-links">
-          <p
-            id="privacy"
-            aria-hidden
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
-            onClick={() => setOpenPrivacy(true)}
-          >
-            Privacy
-          </p>
-          <p
-            aria-hidden
-            style={{ fontSize: px(15), lineHeight: px(20) }}
-            className="cursor-pointer font-light text-[#9b9b9b] transition-all duration-300"
-            onClick={() => setOpenCookies(true)}
-          >
-            Cookies
-          </p>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/cookies">Cookies</Link>
           <Link href="/terms-of-use">Terms and conditions</Link>
           <Link href="/rss-news">RSS News</Link>
           <Link href="/of-use">of Use</Link>

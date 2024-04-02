@@ -193,6 +193,7 @@ import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
 import { ReactComponent as waterside } from './icons/waterside.svg';
+import { ReactComponent as whatsapp } from './icons/whatsapp.svg';
 import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
@@ -567,6 +568,7 @@ const sprite = {
   [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.VIBERSMALL]: vibersmall,
   [TypesIcon.ARROWDOWNLOAD]: arrowDownload,
+  [TypesIcon.WHATSAPP]: whatsapp,
 };
 
 export const Icon = props => {

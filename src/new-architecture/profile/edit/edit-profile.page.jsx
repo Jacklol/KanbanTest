@@ -1,15 +1,14 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { getProfile, getProfileById } from '../../../actions/profile';
-import { SettingProfileComponent } from '../../../components/setting-profile-component';
 import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../../selectors/profile';
 import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
+import { GuideForm } from './components/guide-form';
 import { ProfileForm } from './components/profile-form';
-import { useLocation } from 'react-router';
-/* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
   const activeType = useSelector(authActiveType);
@@ -19,10 +18,9 @@ export const EditProfilePage = () => {
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
-  /* const event = useSelector(eventSelector); */
 
   const {
-    data: { object, competition },
+    data: { object, competition, guide },
   } = useProfile();
 
   useEffect(() => {
@@ -49,6 +47,10 @@ export const EditProfilePage = () => {
           (activeType === 'competition' || activeType === 'administeredCompetition') &&
           Object?.values?.(competition)?.length ? (
           <CompetitionForm competition={competition} />
+        ) : guide &&
+          (activeType === 'guide' || activeType === 'administeredGuide') &&
+          Object?.values?.(guide)?.length ? (
+          <GuideForm guide={guide} />
         ) : (
           <ProfileForm profile={profile} />
         )}
