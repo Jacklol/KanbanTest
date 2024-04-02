@@ -62,7 +62,10 @@ export const ObjectForm = ({ object }) => {
     return () => window.removeEventListener('scroll', scrollHandler);
   }, [fields, object]);
 
-  const { updateFunction: updateProfileFunction } = useProfile();
+  const {
+    updateFunction: updateProfileFunction,
+    data: { object: profileObject },
+  } = useProfile();
 
   const navigate = useNavigate();
 
@@ -681,21 +684,16 @@ export const ObjectForm = ({ object }) => {
               bluePlaceholder
             />
             <StyledInput
-              isBorder
               id={15}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.secondaryWebsiteLink}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, secondaryWebsiteLink: e.target.value },
-                })
-              }
-              title="Web-страница сайта"
+              value={`ID: ${profileObject?.id}`}
+              onChange={() => {}}
+              title="ID кабинета"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder=""
+              bigTitle
               placeholderOpacity
-              bluePlaceholder
+              disabled
             />
             <StyledInput
               id={16}
