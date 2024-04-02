@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { addActiveObjectId, addActiveType, logout } from '../../actions/auth';
 import { getCompetitionCabinetByProfile } from '../../actions/competition';
+import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 import { cancelDelete, getEvents } from '../../actions/event';
 import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert } from '../../components';
@@ -15,8 +16,6 @@ import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { profileSelector } from '../../selectors/profile';
-import { TypesIcon } from '../../types/TypesIcon';
-import { cancelDeleteCabinet } from '../../actions/competition/thunks/cancel-delete-cabinet';
 
 export const SelectProfile = () => {
   const dispatch = useDispatch();
@@ -55,18 +54,7 @@ export const SelectProfile = () => {
   }
 
   const PROFILE = events
-    ? [
-        { id: 100_000_000, name: profile?.name, iconName: '' },
-        //   { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' },
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-        // { id: 2, name: 'Обучение игре в гольф', iconName: 'LOCK' }
-        // { id: 3, name: 'Гольф клуб Сколково', iconName: '' },
-        // { id: 4, name: 'Турнир по многоборью', iconName: 'BASKET' },
-      ]
+    ? [{ id: 100_000_000, name: profile?.name, iconName: '' }]
         ?.concat(
           profile?.administered
             ?.filter(item => item.status === 'ACTIVE')
@@ -191,12 +179,7 @@ export const SelectProfile = () => {
                   fontSize: px(20),
                   lineHeight: px(26),
                   fontWeight: 400,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitBoxOrient: 'vertical',
-                  wordWrap: 'break-word',
-                  WebkitLineClamp: 1,
+                  wordBreak: 'break-all',
                 }}
               >
                 {item?.name}
