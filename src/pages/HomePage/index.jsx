@@ -25,8 +25,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
+import { GuideCards } from '../../components';
 import { Banner } from '../../components/banner';
-import CompetitionCards from '../../components/competition-cards';
+import { CompetitionCards } from '../../components/competition-cards';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -70,6 +71,7 @@ export const HomePage = () => {
   const [showVideo, setShowVideo] = useState(false);
 
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
+  const [showAllGuidesCards, setShowAllGuidesCards] = useState(false);
 
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
@@ -177,6 +179,9 @@ export const HomePage = () => {
 
   if (auth && (activeType === 'competition' || activeType === 'administeredCompetition'))
     navigate(`/competition/${activeID}`);
+
+  if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
+    navigate(`/guide/${activeID}`);
 
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
@@ -345,7 +350,7 @@ export const HomePage = () => {
             </div>
           </section>
           {/* competition functionality has been temporarily hidden */}
-          {/* <section
+          <section
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
@@ -381,7 +386,46 @@ export const HomePage = () => {
                 </div>
               )}
             </div>
-          </section> */}
+          </section>
+
+          <section
+            style={{
+              paddingTop: px(10),
+              paddingBottom: px(20),
+              marginBottom: px(10),
+              backgroundColor: 'rgba(11, 131, 254, 0.3)',
+            }}
+          >
+            <div className="container">
+              <h2
+                style={{
+                  marginBottom: px(20),
+                }}
+                className="h1"
+              >
+                Туры. Гиды
+              </h2>
+              <div
+                className={`row events-cards-container ${showAllCompetitionsCards && 'show-all'}`}
+              >
+                <GuideCards
+                  setShowAllEventsCards={setShowAllGuidesCards}
+                  showAllEventsCards={showAllGuidesCards}
+                />
+              </div>
+              {!showAllCompetitionsCards && (
+                <div
+                  className="m-auto cursor-pointer whitespace-nowrap"
+                  style={{
+                    marginTop: px(2),
+                    width: px(156),
+                  }}
+                >
+                  <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
+                </div>
+              )}
+            </div>
+          </section>
 
           <section
             style={{

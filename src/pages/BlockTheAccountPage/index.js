@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { blockCompetitionCabinet } from '../../actions/competition';
 import { blockEvent } from '../../actions/event';
+import { blockGuideCabinet } from '../../actions/guide';
 import { CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
 import { StyledInput } from '../../components/styled-input';
@@ -21,6 +22,7 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 
 export const months = {
   Jan: '01',
@@ -53,7 +55,11 @@ export const BlockTheAccountPage = () => {
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const event = useSelector(
-    activeType === 'competition' ? competitionSelector : eventObjectSelector,
+    activeType === 'competition'
+      ? competitionSelector
+      : activeType === 'guide'
+        ? guideSelector
+        : eventObjectSelector,
   );
   const [value, setValue] = useState();
   const [show, setShow] = useState(false);
@@ -106,21 +112,35 @@ export const BlockTheAccountPage = () => {
         activeType === 'competition'
           ? blockCompetitionCabinet({
               data: {
-                /* eventId: activeId, */
                 blockStartsAt: date.toISOString(),
                 blockEndsAt: date.toISOString(),
                 blockMessage: '',
               },
               id: activeId,
             })
-          : blockEvent({
-              eventId: activeId,
-              blockStartsAt: event?.blockStartAt,
-              blockEndsAt: date.toISOString(),
-              blockMessage: '',
-            }),
+          : activeType === 'guide'
+            ? blockGuideCabinet({
+                data: {
+                  blockStartsAt: date.toISOString(),
+                  blockEndsAt: date.toISOString(),
+                  blockMessage: '',
+                },
+                id: activeId,
+              })
+            : blockEvent({
+                eventId: activeId,
+                blockStartsAt: event?.blockStartAt,
+                blockEndsAt: date.toISOString(),
+                blockMessage: '',
+              }),
       );
-      navigate(activeType === 'competition' ? '/user-competition' : '/user-object');
+      navigate(
+        activeType === 'competition'
+          ? '/user-competition'
+          : activeType === 'guide'
+            ? '/user-guide'
+            : '/user-object',
+      );
     } else {
       const requestData = {
         eventId: activeId,
@@ -146,7 +166,12 @@ export const BlockTheAccountPage = () => {
               data: requestData,
               id: activeId,
             })
-          : blockEvent(requestData),
+          : activeType === 'guide'
+            ? blockGuideCabinet({
+                data: requestData,
+                id: activeId,
+              })
+            : blockEvent(requestData),
       );
       navigate('/holiday', {
         state: {

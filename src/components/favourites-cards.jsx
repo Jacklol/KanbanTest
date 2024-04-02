@@ -8,6 +8,7 @@ import { authSelector } from '../selectors/auth';
 import { favouritesSelector } from '../selectors/favourites';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';
+import { CardGuide } from './card-guide';
 
 export const FavouritesCards = () => {
   const dispatch = useDispatch();
@@ -80,6 +81,27 @@ export const FavouritesCards = () => {
                 setShowPopup={SetShowPopup}
               />
             )}
+            {cards[0].guide && (
+              <CardGuide
+                item={cards[0]?.guide}
+                id={cards[0]?.guide?.id}
+                title={cards[0]?.guide?.name}
+                blocked={cards[0].guide?.status}
+                addressTitle={cards[0]?.guide?.contact?.district}
+                address={cards[0]?.guide?.contact?.town || cards[0]?.guide?.address}
+                image={
+                  cards[0]?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                    ? `${process.env?.REACT_APP_STATIC_URL}${
+                        cards[0]?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      }`
+                    : cards[0]?.guide?.image
+                }
+                style={{
+                  marginBottom: px(8),
+                }}
+                setShowPopup={SetShowPopup}
+              />
+            )}
           </div>
         </div>
       ) : (
@@ -135,6 +157,27 @@ export const FavouritesCards = () => {
                                 ?.url
                             }`
                           : item?.competition?.image
+                      }
+                      style={{
+                        marginBottom: px(8),
+                      }}
+                      setShowPopup={SetShowPopup}
+                    />
+                  )}
+                  {item?.guide && !item?.guide?.deletedAt && (
+                    <CardGuide
+                      item={item?.guide}
+                      id={item?.guide?.id}
+                      title={item?.guide?.name}
+                      blocked={item?.guide?.status}
+                      addressTitle={item?.guide?.district}
+                      address={item?.guide?.EventContact?.town || item?.guide?.address}
+                      image={
+                        item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          ? `${process.env?.REACT_APP_STATIC_URL}${
+                              item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                            }`
+                          : item?.guide?.image
                       }
                       style={{
                         marginBottom: px(8),
@@ -201,6 +244,27 @@ export const FavouritesCards = () => {
                                 ?.url
                             }`
                           : item?.competition?.image
+                      }
+                      style={{
+                        marginBottom: px(8),
+                      }}
+                      setShowPopup={SetShowPopup}
+                    />
+                  )}
+                  {item?.guide && !item?.guide?.deletedAt && (
+                    <CardGuide
+                      item={item?.guide}
+                      id={item?.guide?.id}
+                      title={item?.guide?.name}
+                      blocked={item?.guide?.status}
+                      addressTitle={item?.guide?.district}
+                      address={item?.guide?.contact?.town || item?.guide?.address}
+                      image={
+                        item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          ? `${process.env?.REACT_APP_STATIC_URL}${
+                              item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                            }`
+                          : item?.guide?.image
                       }
                       style={{
                         marginBottom: px(8),

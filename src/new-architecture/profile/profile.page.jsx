@@ -220,8 +220,6 @@ export const ProfilePage = () => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
 
-  console.log('PROFILE THERE', profile);
-
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
@@ -247,12 +245,6 @@ export const ProfilePage = () => {
     if (hash.includes('#')) window.location.href = '#registration';
     else window.scrollTo(0, 0);
   }, [pathname]);
-
-  /* useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]); */
 
   useEffect(() => {
     if (activeType === 'administeredProfile') {
@@ -508,7 +500,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }
@@ -516,7 +508,7 @@ export const ProfilePage = () => {
                       item.id === 1
                         ? () => navigate(`/registration-object`, { state: { type: 'object' } })
                         : item.id === 2
-                          ? () => navigate(`/registration-object`, { state: { type: 'tour' } })
+                          ? () => navigate(`/registration-object`, { state: { type: 'guide' } })
                           : () =>
                               navigate(`/registration-object`, { state: { type: 'competition' } })
                     }

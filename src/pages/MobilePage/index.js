@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { Main } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -22,7 +22,9 @@ export const MobilePage = () => {
         activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
           ? activeType === 'object' || activeType === 'administeredObject'
             ? '/user-object'
-            : '/user-competition'
+            : activeType === 'competition' || activeType === 'administeredCompetition'
+              ? '/user-competition'
+              : '/user-guide'
           : '/profile'
       }`}
     >
@@ -33,7 +35,7 @@ export const MobilePage = () => {
       >
         {mobile?.map(item => (
           <div
-            className="flex flex-row items-center   "
+            className="flex flex-row items-center"
             style={{
               paddingBottom: item.paddingBottom,
             }}

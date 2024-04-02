@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { StateProvider } from '../components';
 import { routes } from '../constants/Routes';
 import { CompetitionStack } from '../new-architecture/competition';
+import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
@@ -72,9 +73,9 @@ import { SortPage } from './SortPage';
 import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
-import { TranslationOfficePage } from './TranslationOfficePage';
 import { UserAccount } from './UserAccount';
 import { UserCompetitionPage } from './UserCompetition';
+import { UserGuidePage } from './UserGuide';
 import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
@@ -131,14 +132,22 @@ export const Router = () => (
           </RootRouter>
         }
       /> */}
-      <Route
+      {/* <Route
         path={routes.userCompetition}
         element={
           <RootRouter>
             <UserCompetitionPage />
           </RootRouter>
         }
-      />
+      /> */}
+      {/* <Route
+        path={routes.userGuide}
+        element={
+          <RootRouter>
+            <UserGuidePage />
+          </RootRouter>
+        }
+      /> */}
       <Route
         path={routes.userAccount}
         element={
@@ -317,14 +326,6 @@ export const Router = () => (
         }
       />
 
-      <Route
-        path={routes.translationOffice}
-        element={
-          <RootRouter>
-            <TranslationOfficePage />
-          </RootRouter>
-        }
-      />
       <Route
         path={routes.holiday}
         element={
@@ -535,5 +536,6 @@ export const Router = () => (
     <ProfileStack />
     <ObjectStack />
     <CompetitionStack />
+    <GuideStack />
   </StateProvider>
 );

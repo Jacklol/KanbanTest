@@ -252,7 +252,9 @@ export const Menu = ({ activeId }) => {
                 ? '/profile'
                 : activeType === 'object' || activeType === 'administeredObject'
                   ? '/user-object'
-                  : '/user-competition',
+                  : activeType === 'competition' || activeType === 'administeredCompetition'
+                    ? '/user-competition'
+                    : '/user-guide',
             )
           }
           style={{

@@ -29,7 +29,7 @@ export const CardCompetition = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  // TODO
+
   const handleClick = id =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
@@ -65,7 +65,6 @@ export const CardCompetition = ({
           aria-hidden
         >
           <div className="relative mx-auto">
-            {/* ======TODO====== */}
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (

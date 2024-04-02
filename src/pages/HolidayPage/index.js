@@ -22,7 +22,9 @@ export const HolidayPage = () => {
       ? '/profile'
       : activeType === 'object' || activeType === 'administeredObject'
         ? '/user-object'
-        : '/user-competition');
+        : activeType === 'competition' || activeType === 'administeredCompetition'
+          ? '/user-competition'
+          : '/user-guide');
 
   useEffect(() => {
     window.scrollTo(0, 0);

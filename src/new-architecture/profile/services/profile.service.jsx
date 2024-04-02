@@ -2,6 +2,7 @@
 /* eslint-disable no-restricted-syntax */
 import { getCompetitionCabinet } from '../../../api/competition';
 import { getEvent } from '../../../api/event';
+import { getGuideCabinet } from '../../../api/guide';
 import { getLocations } from '../../../api/location';
 
 export const getProfile = async ({ objectId, activeType }) => {
@@ -30,6 +31,7 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: injectedLocations,
         object,
         competition: {},
+        guide: {},
       };
     }
 
@@ -42,6 +44,20 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition,
+        guide: {},
+      };
+    }
+
+    if (activeType === 'guide' || activeType === 'administeredGuide') {
+      const [guide] = (await Promise.allSettled([getGuideCabinet({ id: objectId })]))
+        // eslint-disable-next-line unicorn/no-await-expression-member
+        .map(item => item?.value?.data); // TODO: current object
+
+      return {
+        locations: [],
+        object: {},
+        competition: {},
+        guide,
       };
     }
   } catch (error) {
@@ -51,6 +67,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       locations: [],
       object: {},
       competition: {},
+      guide: {},
     };
   }
 };

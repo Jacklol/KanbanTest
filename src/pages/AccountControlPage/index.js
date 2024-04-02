@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
+import { deleteGuideAdmin, getGuideCabinet } from '../../actions/guide';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
 import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components';
@@ -15,6 +16,7 @@ import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/ava
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -30,6 +32,7 @@ export const AccountControl = () => {
   const activeType = useSelector(authActiveType);
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
   const adm = useSelector(adminsSelector);
 
   const admins =
@@ -37,7 +40,9 @@ export const AccountControl = () => {
       ? event?.EventAdmin
       : activeType === 'competition'
         ? competition?.admins
-        : adm;
+        : activeType === 'guide'
+          ? guide?.admins
+          : adm;
   const name = useSelector(nameObjectSelector);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
@@ -56,15 +61,19 @@ export const AccountControl = () => {
         ? deleteEventAdmin({ profileAdminId: adminId })
         : activeType === 'competition'
           ? deleteCompetitionAdmin({ profileAdminId: adminId })
-          : deleteAdmin({ profileAdminId: adminId }),
+          : activeType === 'guide'
+            ? deleteGuideAdmin({ profileAdminId: adminId })
+            : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   }, []);
   useEffect(() => {
     dispatch(getAdmins());
@@ -80,7 +89,9 @@ export const AccountControl = () => {
           ? '/user-object'
           : activeType === 'competition'
             ? '/user-competition'
-            : '/profile'
+            : activeType === 'guide'
+              ? '/user-guide'
+              : '/profile'
       }
       fixed
       paddingTop={85}
@@ -124,10 +135,10 @@ export const AccountControl = () => {
             paddingTop: px(5),
           }}
         >
-          {getImageUrl(activeType, event, competition, profile) ? (
+          {getImageUrl(activeType, event, guide, competition, profile) ? (
             <img
               className="rounded-[50%]"
-              src={getImageUrl(activeType, event, competition, profile)}
+              src={getImageUrl(activeType, event, guide, competition, profile)}
               alt="user"
               style={{
                 height: px(60),
@@ -140,7 +151,7 @@ export const AccountControl = () => {
               className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
             >
               <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-                {getPlasholderName(activeType, event, competition, profile)}
+                {getPlasholderName(activeType, event, guide, competition, profile)}
               </p>
             </div>
           )}
@@ -158,7 +169,9 @@ export const AccountControl = () => {
               ? event?.name
               : activeType === 'competition'
                 ? competition?.name
-                : profile?.name}
+                : activeType === 'guide'
+                  ? guide?.name
+                  : profile?.name}
           </p>
           <p
             className="font-normal"

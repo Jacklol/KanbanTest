@@ -7,6 +7,7 @@ import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
 import { profileByIdSelector, profileSelector } from '../../../selectors/profile';
 import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
+import { GuideForm } from './components/guide-form';
 import { ProfileForm } from './components/profile-form';
 
 export const EditProfilePage = () => {
@@ -19,7 +20,7 @@ export const EditProfilePage = () => {
   );
 
   const {
-    data: { object, competition },
+    data: { object, competition, guide },
   } = useProfile();
 
   useEffect(() => {
@@ -46,6 +47,10 @@ export const EditProfilePage = () => {
           (activeType === 'competition' || activeType === 'administeredCompetition') &&
           Object?.values?.(competition)?.length ? (
           <CompetitionForm competition={competition} />
+        ) : guide &&
+          (activeType === 'guide' || activeType === 'administeredGuide') &&
+          Object?.values?.(guide)?.length ? (
+          <GuideForm guide={guide} />
         ) : (
           <ProfileForm profile={profile} />
         )}
