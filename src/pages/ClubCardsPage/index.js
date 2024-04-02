@@ -48,37 +48,29 @@ export const ClubCardsPage = () => {
     fetchEvent();
   }, [activeId, cardHolderId]);
 
-  const sortedCards = useMemo(() => {
-    if (sortOption.id === 5) {
-      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
-    }
-    if (sortOption.id === 6) {
-      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
-    }
-    if (sortOption.id === 7) {
-      return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
-    }
-    return cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : [];
-  }, [cards, sortOption, cardHolderId]);
+  const sortedCards = useMemo(
+    () => (cards ? cards.filter(card => card.deletedAt === null)?.sort(sortOption.cb) : []),
+    [cards, sortOption, cardHolderId],
+  );
   const sortedClubCardHolders = useMemo(() => {
     if (sortOption.id === 5) {
-      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
+      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
         sortOption.cb,
       );
     }
     if (sortOption.id === 6) {
-      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null).sort(
+      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null).sort(
         sortOption.cb,
       );
     }
     if (sortOption.id === 7) {
-      return cards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null)
+      return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.deletedAt !== null)
         .filter(c => new Date(c?.openUntill) < new Date())
         .sort(sortOption.cb);
     }
-    return cards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
+    return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
   }, [cards, activeIndex, sortOption, cardHolderId]);
-  console.log('card?.event', event);
+
   const slider = useMemo(
     () =>
       sortedCards?.map(card => ({
