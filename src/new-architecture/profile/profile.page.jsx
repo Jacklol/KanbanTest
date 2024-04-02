@@ -246,12 +246,6 @@ export const ProfilePage = () => {
     else window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* useEffect(() => {
-    if (!profile?.id) {
-      dispatch(getProfile());
-    }
-  }, [profile?.id]); */
-
   useEffect(() => {
     if (activeType === 'administeredProfile') {
       dispatch(getProfileById({ id: activeId }));

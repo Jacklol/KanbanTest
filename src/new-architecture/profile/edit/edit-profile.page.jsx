@@ -9,7 +9,6 @@ import { useProfile } from '../hooks';
 import { CompetitionForm, ObjectForm } from './components';
 import { GuideForm } from './components/guide-form';
 import { ProfileForm } from './components/profile-form';
-/* import { eventSelector } from '../../../selectors/event'; */
 
 export const EditProfilePage = () => {
   const activeType = useSelector(authActiveType);
