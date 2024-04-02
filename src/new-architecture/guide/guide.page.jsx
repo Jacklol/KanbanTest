@@ -11,8 +11,6 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
-/* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
-import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { getGuideCabinet } from '../../actions/guide';
 import { StateContext } from '../../components/state-provider';
@@ -23,8 +21,6 @@ import { guideGallerySelector, guideNewsSelector } from '../../selectors/guide';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
-/* import { GetDirectionsModal } from './components/get-directions-modal';
-import { ObjectOffersModal } from './components/object-offers-modal'; */
 import { useGuide } from './hooks';
 
 export const GuidePage = () => {
@@ -41,18 +37,13 @@ export const GuidePage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
-  /* const feedback = useSelector(feedbackSelector); */ // TODO
-  /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
-  /* const feedbackRating = useSelector(feedbackRatingSelector); */ // TODO
-  /* const feedbackRatingNoAuth = useSelector(feedbackRatingSelectorNoAuth); */ // TODO
 
-  /* const rating = auth ? feedbackRating : feedbackRatingNoAuth; */ // TODO
   const {
     data: { cabinet },
   } = useGuide();
 
-  const gallery = useSelector(guideGallerySelector); // TODO
-  const news = useSelector(guideNewsSelector); // TODO
+  const gallery = useSelector(guideGallerySelector);
+  const news = useSelector(guideNewsSelector);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -77,11 +68,6 @@ export const GuidePage = () => {
 
   useEffect(() => {
     dispatch(getFavourites());
-    /*  if (auth) {
-      dispatch(getObjectFeedback({ id }));
-    } else {
-      dispatch(getObjectFeedbackNoAuth({ id }));
-    } */
   }, []);
 
   useEffect(() => {
@@ -197,8 +183,6 @@ export const GuidePage = () => {
                 lineHeight: px(26),
                 gap: px(11),
               }}
-              /* onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden */
             >
               <div className="flex flex-row" style={{ gap: px(4.7) }}>
                 {[1, 2, 3, 4, 5].map(e => (

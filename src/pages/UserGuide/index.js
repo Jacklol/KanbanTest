@@ -105,8 +105,6 @@ export const UserGuidePage = () => {
     dispatch(getGuideCabinet({ id }));
   }, [id]);
 
-  console.log(fields?.gallery);
-
   return (
     <div>
       {!show && <Header setShowSearch={setShowSearch} showSearch={showSearch} />}

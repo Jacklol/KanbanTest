@@ -27,7 +27,7 @@ export const CardGuide = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  // TODO
+
   const handleClick = id =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
@@ -48,7 +48,6 @@ export const CardGuide = ({
             <img
               style={{ height: px(304), width: px(141) }}
               src={`${competitions ? competitionImage : image}`}
-              /* className={`card__image ${fullSize ? 'card__image--full' : ''}`} */
               alt="card-pic"
             />
           ) : (
@@ -65,14 +64,10 @@ export const CardGuide = ({
             position: 'relative',
             marginBottom: px(16),
           }}
-          /* className={`card ${outlined ? 'card--outlined' : ''} ${
-            className || ''
-          } home-events-card cursor-pointer`} */
           onClick={() => handleClick(id)}
           aria-hidden
         >
           <div className="relative mx-auto">
-            {/* ======TODO====== */}
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (

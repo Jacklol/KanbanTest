@@ -4,17 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { blockCompetitionAdmin, getCompetitionCabinet } from '../actions/competition/thunks';
 import { getEvent } from '../actions/event';
 import { blockEventAdmin } from '../actions/event/thunks/block-event-admin';
-import { getEventAdmins } from '../actions/event-admin/thunks';
 import { blockGuideAdmin, getGuideCabinet } from '../actions/guide';
 import { getProfileById } from '../actions/profile';
 import { blockAdmin } from '../actions/profile-admin';
-import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px';
-import { useProfile } from '../new-architecture/profile/hooks';
 import { CircleButton } from '../new-architecture/shared';
 import { authActiveType } from '../selectors/auth';
-import { profileByIdSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Switch } from './switch';
 
@@ -22,7 +18,6 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
   const dispatch = useDispatch();
   const [toggle, setToggle] = useState(false);
   const [control, setControl] = useState(false);
-  const profileById = useSelector(profileByIdSelector);
   const [avatar, setAvatar] = useState();
   const activeType = useSelector(authActiveType);
 
@@ -30,43 +25,26 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
     if (admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE') setControl(!control);
   };
 
-  const handleLock = async () => {
+  const handleLock = async status => {
     await dispatch(
       activeType === 'object' || activeType === 'administeredObject'
         ? blockEventAdmin({
             eventAdminId: admin?.id,
-            data: { status: 'BLOCKED', name: admin?.name },
+            data: { status, name: admin?.name },
           })
         : activeType === 'competition'
           ? blockCompetitionAdmin({
               eventAdminId: admin?.id,
-              data: { status: 'BLOCKED', name: admin?.name },
+              data: { status, name: admin?.name },
             })
           : activeType === 'guide'
-            ? blockGuideAdmin({ eventAdminId: admin?.id, status: 'BLOCKED' })
-            : blockAdmin({ profileAdminId: admin?.id, status: 'BLOCKED' }),
+            ? blockGuideAdmin({ eventAdminId: admin?.id, data: { status } })
+            : blockAdmin({ profileAdminId: admin?.id, status }),
     );
-
-    setControl(false);
-    setToggle(false);
-    if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
-    if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
-    if (activeType === 'guide') dispatch(getGuideCabinet({ id: admin?.cabinetId }));
-  };
-
-  const handleUnlock = async () => {
-    await dispatch(
-      activeType === 'object' || activeType === 'administeredObject'
-        ? blockEventAdmin({ eventAdminId: admin.id, data: { status: 'ACTIVE', name: admin?.name } })
-        : activeType === 'competition'
-          ? blockCompetitionAdmin({
-              eventAdminId: admin?.id,
-              data: { status: 'ACTIVE', name: admin?.name },
-            })
-          : activeType === 'guide'
-            ? blockGuideAdmin({ eventAdminId: admin?.id, status: 'ACTIVE' })
-            : blockAdmin({ profileAdminId: admin.id, status: 'ACTIVE' }),
-    );
+    if (status === 'BLOCKED') {
+      setControl(false);
+      setToggle(false);
+    }
     if (activeType === 'object') dispatch(getEvent({ id: admin?.eventId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: admin?.cabinetId }));
     if (activeType === 'guide') dispatch(getGuideCabinet({ id: admin?.cabinetId }));
@@ -172,7 +150,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
         />
         {admin.status === 'ACTIVE' || admin.eventAdminStatus === 'ACTIVE' ? (
           <CircleButton
-            onClick={handleLock}
+            onClick={() => handleLock('BLOCKED')}
             icon={{
               type: TypesIcon.UNLOCK,
               viewBox: '0 0 21 28',
@@ -182,7 +160,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           />
         ) : (
           <CircleButton
-            onClick={handleUnlock}
+            onClick={() => handleLock('ACTIVE')}
             icon={{
               type: TypesIcon.LOCKER,
               viewBox: '0 0 21 28',

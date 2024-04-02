@@ -3,7 +3,6 @@ import React, { useRef, useState } from 'react';
 import { px } from '../constants/Px';
 
 export const Tabs = ({ tabsArray, setActiveTab }) => {
-  console.log(tabsArray);
   const [tab, setTab] = useState(tabsArray[0].title);
   const ref = useRef();
   return (

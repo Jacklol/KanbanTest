@@ -83,7 +83,7 @@ export const SchemaPage = () => {
   }, [JSON.stringify(images), index]);
 
   const handleNavigateObject = async () => {
-    if (state.prevPath) {
+    if (state?.prevPath) {
       navigate(
         activeType === 'competition' || activeType === 'administeredCompetition'
           ? '/user-competition'
@@ -103,24 +103,19 @@ export const SchemaPage = () => {
   };
 
   const del = async () => {
-    await dispatch(
-      activeType === 'competition' || activeType === 'administeredCompetition'
-        ? deleteCompetitionAttachment({
-            id: schema?.find(item => item?.src === images[index]?.src)?.id,
-          })
-        : activeType === 'object' || activeType === 'administeredObject'
-          ? deleteAttachment({ id: schema?.find(item => item?.src === images[index]?.src)?.id })
-          : deleteGuideAttachment({
-              id: schema?.find(item => item?.src === images[index]?.src)?.id,
-            }),
-    );
-    await dispatch(
-      activeType === 'competition' || activeType === 'administeredCompetition'
-        ? getCompetitionCabinet({ id })
-        : activeType === 'object' || activeType === 'administeredObject'
-          ? getEvent({ id })
-          : getGuideCabinet({ id }),
-    );
+    const removedId = { id: schema?.find(item => item?.src === images[index]?.src)?.id };
+    if (activeType === 'competition' || activeType === 'administeredCompetition') {
+      await dispatch(deleteCompetitionAttachment(removedId));
+      await dispatch(getCompetitionCabinet({ id }));
+    }
+    if (activeType === 'object' || activeType === 'administeredObject') {
+      await dispatch(deleteAttachment(removedId));
+      await dispatch(getEvent({ id }));
+    }
+    if (activeType === 'guide' || activeType === 'administeredGuide') {
+      await dispatch(deleteGuideAttachment(removedId));
+      await dispatch(getGuideCabinet({ id }));
+    }
     handleNavigateObject();
   };
 
@@ -143,22 +138,18 @@ export const SchemaPage = () => {
         formDateFile.append('eventId', id);
         formDateFile.append('cabinetId', id);
         formDateFile.append('type', 'SCHEMA');
+
+        const updatedAttachment = {
+          data: formDateFile,
+          id: schema?.find(item => item?.src === image?.src)?.id,
+        };
         if (schema?.find(item => item?.src === image?.src)?.id)
           await dispatch(
             activeType === 'competition' || activeType === 'administeredCompetition'
-              ? updateCompetitionAttachment({
-                  data: formDateFile,
-                  id: schema?.find(item => item?.src === image?.src)?.id,
-                })
+              ? updateCompetitionAttachment(updatedAttachment)
               : activeType === 'object' || activeType === 'administeredObject'
-                ? updateAttachment({
-                    data: formDateFile,
-                    id: schema?.find(item => item?.src === image?.src)?.id,
-                  })
-                : updateGuideAttachment({
-                    data: formDateFile,
-                    id: schema?.find(item => item?.src === image?.src)?.id,
-                  }),
+                ? updateAttachment(updatedAttachment)
+                : updateGuideAttachment(updatedAttachment),
           );
         else {
           const { payload } = await dispatch(
@@ -219,27 +210,7 @@ export const SchemaPage = () => {
   return (
     <div className="global-container ">
       <main>
-        <BackButton
-          onClick={async () => {
-            if (state?.prevPath) {
-              navigate(
-                activeType === 'competition' || activeType === 'administeredCompetition'
-                  ? '/user-competition'
-                  : activeType === 'object' || activeType === 'administeredObject'
-                    ? '/user-object'
-                    : '/user-guide',
-              );
-            } else {
-              if (activeType === 'object' || activeType === 'administeredObject')
-                await updateProfile(dispatch, state?.object, state?.fields);
-              if (activeType === 'competition' || activeType === 'administeredCompetition')
-                await updateCompetition(dispatch, state?.competition, state?.fields);
-              if (activeType === 'guide' || activeType === 'administeredGuide')
-                await updateGuide(dispatch, state?.guide, state?.fields);
-              navigate(`/profile/edit`);
-            }
-          }}
-        />
+        <BackButton onClick={handleNavigateObject} />
         <div
           style={{
             marginTop: px(25),
@@ -275,12 +246,9 @@ export const SchemaPage = () => {
             withText
             crop={{ width: 141, height: 215 }}
             clearText={() => setInputsData({ title: '' })}
-            items={schema
-              /* ?.slice()
-              .sort((a, b) => a.id - b.id) */
-              ?.map(item => ({
-                src: `${item.src}`,
-              }))}
+            items={schema?.map(item => ({
+              src: `${item.src}`,
+            }))}
             onSwipe={setIndex}
             onChange={setImages}
           />

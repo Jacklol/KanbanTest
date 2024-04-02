@@ -1,5 +1,5 @@
 /* eslint-disable react/jsx-no-useless-fragment */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -34,10 +34,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const navigate = useNavigate();
 
   const auth = useSelector(authSelector);
-  // const profile = useSelector(profileSelector);
   const isBiometric = useSelector(isBiometricSelector);
   const isCode = useSelector(isCodeSelector);
-  const activeId = useSelector(authActiveIdSelector);
+  const id = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const logo = useSelector(
     activeType === 'object'
@@ -46,7 +45,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
         ? competitionLogoSelector
         : guideLogoSelector,
   );
-  const id = useSelector(authActiveIdSelector);
+
   const eventSelectorData = useSelector(eventSelector);
   const profile = useSelector(
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
@@ -56,18 +55,17 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
       ? competitionSelector
       : guideSelector,
   );
-  /* const guide = useSelector(guideSelector); */
 
   const [searchMenuOpen, setSearchMenuOpen] = useState(false);
 
   const golfButtonNavigate =
-    activeId === 100_000_000 || activeId === undefined || activeType === 'administeredProfile'
+    id === 100_000_000 || id === undefined || activeType === 'administeredProfile'
       ? '/'
       : activeType === 'object' || activeType === 'administeredObject'
-        ? `/object/${activeId}`
+        ? `/object/${id}`
         : activeType === 'competition' || activeType === 'administeredCompetition'
-          ? `/competition/${activeId}`
-          : `/guide/${activeId}`;
+          ? `/competition/${id}`
+          : `/guide/${id}`;
 
   const handleOpen = () => {
     setShowSearch(true);
@@ -87,18 +85,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [profile?.id]);
 
   useEffect(() => {
-    if (activeId && activeId !== 100_000_000) {
-      dispatch(
-        activeType === 'object' || activeType === 'administeredObject'
-          ? getEvent({ id: activeId })
-          : activeType === 'competition' || activeType === 'administeredCompetition'
-            ? getCompetitionCabinet({ id: activeId })
-            : getGuideCabinet({ id: activeId }),
-      );
+    if (activeType === 'object' || activeType === 'administeredObject') {
+      dispatch(getEvent({ id }));
     }
-  }, [activeId]);
-
-  useEffect(() => {
     if (activeType === 'competition' || activeType === 'administeredCompetition') {
       dispatch(getCompetitionCabinet({ id }));
     }
@@ -111,10 +100,6 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   }, [id, activeType]);
 
   const unreadNotificationsCount = useNotificationCount();
-
-  useEffect(() => {
-    if (activeType === 'object' || activeType === 'administeredObject') dispatch(getEvent({ id }));
-  }, [id]);
 
   return (
     <header className={`header ${fixed ? 'fixed' : 'sticky'}`}>
@@ -216,15 +201,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
               to={`${auth ? '/select-profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
             >
               {auth &&
-              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+              (id && id !== 100_000_000 && activeType !== 'administeredProfile'
                 ? logo
-                : profile?.id) ? ( // TODO
+                : profile?.id) ? (
                 <div
                   style={{ height: px(40), width: px(40) }}
                   className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
                 >
                   {(
-                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                    id && id !== 100_000_000 && activeType !== 'administeredProfile'
                       ? logo
                       : profile?.profileImage?.url
                   ) ? (
@@ -236,7 +221,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         borderRadius: px(40),
                       }}
                       src={`${process.env.REACT_APP_STATIC_URL}${
-                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
+                        id && id !== 100_000_000 && activeType !== 'administeredProfile'
                           ? logo
                           : profile?.profileImage?.url
                       }`}

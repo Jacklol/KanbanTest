@@ -10,10 +10,6 @@ import { getGuide } from './guide.service';
 import { useGuide } from './hooks';
 import { GuideOffersPage } from './offers';
 import { GuideOffersEditPage } from './offers/edit';
-/* import { ProtocolPage } from './protocol';
-import { CompetitionRegistrationPage } from './registration';
-import { CompetitionRegistrationEditPage } from './registration/edit';
-import { TeamRegistrationPage } from './registration/team'; */
 
 const ROUTES = [
   {
@@ -32,7 +28,6 @@ const ROUTES = [
 
 const Stack = () => {
   const auth = useSelector(authSelector);
-  /* const activeId = window.location.pathname.split('/')[2]; */
   const activeId = useSelector(authActiveIdSelector);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);

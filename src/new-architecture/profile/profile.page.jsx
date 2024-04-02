@@ -220,8 +220,6 @@ export const ProfilePage = () => {
     activeType === 'administeredProfile' ? profileByIdSelector : profileSelector,
   );
 
-  console.log('PROFILE THERE', profile);
-
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
   const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);

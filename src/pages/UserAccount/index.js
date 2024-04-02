@@ -18,12 +18,10 @@ export const UserAccount = () => {
   const { showSearch, setShowSearch } = useContext(StateContext);
   const dispatch = useDispatch();
 
-
-
   const profile = useSelector(profileSelector);
   const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
-  console.log(activeType);
+
   const data =
     activeId === 100_000_000 || activeId === undefined
       ? menuProfileItems
