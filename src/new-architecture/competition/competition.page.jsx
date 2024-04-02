@@ -104,29 +104,19 @@ export const CompetitionPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  /* useEffect(() => {
-    dispatch(getFavourites());
-    if (auth) {
-      dispatch(getObjectFeedback({ id }));
-    } else {
-      dispatch(getObjectFeedbackNoAuth({ id }));
-    }
-  }, []); */
-
   useEffect(() => {
     dispatch(getCompetitionCabinet({ id }));
   }, [id]);
 
   const [offersOpen, setOffersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('');
-  const [activeLocation, setActiveLocation] = useState(0);
+
   const directions = [
     { id: 1, imageSrc: map1, label: 'Apple Maps', link: '...' },
     { id: 2, imageSrc: map2, label: 'Яндекс Навигатор', link: '...' },
     { id: 3, imageSrc: map3, label: 'Яндекс Карты', link: '...' },
     { id: 4, imageSrc: map4, label: 'Google Maps', link: '...' },
   ];
-  const icons = ['shore', 'canopy', 'house', 'free', 'ice'];
 
   if (cabinet && cabinet?.status === 'BLOCKED')
     navigate('/holiday', {
@@ -163,8 +153,7 @@ export const CompetitionPage = () => {
                     className="w-full"
                   />
                 ) : (
-                  // <img src={bannerPlaceholder} alt="banner-placeholder" />
-                  <div style={{ height: px(290), width: '100%' }} />
+                  <div style={{ height: px(183), width: '100%' }} />
                 )}
               </div>
               <div
@@ -186,8 +175,7 @@ export const CompetitionPage = () => {
                     alt="logo"
                     className="w-full"
                   />
-                ) : // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                null}
+                ) : null}
               </div>
             </div>
             <p
@@ -209,42 +197,13 @@ export const CompetitionPage = () => {
                   paddingRight: px(15),
                   textAlign: 'center',
                 }}
-                /* className="flex justify-center" */
               >
                 <span>{`${cabinet?.contacts?.country} ` || ''}</span>
                 <span>/</span>
                 <span>{` ${cabinet?.contacts?.district}` || ''}</span>
               </p>
             )}
-            {/*  <div
-              className="flex items-center justify-center font-normal text-[#39CA1C]"
-              style={{
-                marginBottom: px(20),
-                fontSize: px(20),
-                lineHeight: px(26),
-                gap: px(11),
-              }}
-              onClick={() => navigate('/object-feedback', { state: event?.id })}
-              aria-hidden
-            >
-              <div className="flex flex-row" style={{ gap: px(4.7) }}>
-                {[1, 2, 3, 4, 5].map(e => (
-                  <Icon
-                    key={e}
-                    type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    }
-                    width={px(15)}
-                    height={px(16)}
-                    viewBox="0 0 15 16"
-                  />
-                ))}
-              </div>
-              <p>{auth ? feedback?.length : feedbackNoAuth?.length}</p>
-              <p>Отзывов</p>
-            </div> */}
+
             <div
               className="flex items-center justify-center"
               style={{ gap: px(10), marginBottom: px(20) }}
@@ -278,16 +237,6 @@ export const CompetitionPage = () => {
                 <span style={{ paddingRight: px(5), paddingLeft: px(10) }}>Участвовать</span>
               </button>
               <div>
-                {/* <CircleButton
-                  onClick={handleFavourites}
-                  icon={{
-                    type: TypesIcon.STAR,
-                    viewBox: '0 0 27.5 26.2335',
-                    width: px(27.5),
-                    heigh: px(26.233),
-                    fill: '#0A84FE',
-                  }}
-                /> */}
                 <CircleButton
                   onClick={handleFavourites}
                   icon={{
@@ -526,27 +475,6 @@ export const CompetitionPage = () => {
                                 : ''
                             }`}
                           />
-                          {/* <CircleButton
-                            onClick={handleFavourites}
-                            icon={{
-                              type: TypesIcon.STAR,
-                              viewBox: '0 0 27.5 26.233',
-                              width: px(27.5),
-                              height: px(26.233),
-                              fill: favouritesCards?.some(
-                                item => item?.competitionCabinetId === cabinet?.id,
-                              )
-                                ? 'white'
-                                : '#0a84fe',
-                            }}
-                            className={`${
-                              favouritesCards?.some(
-                                item => item?.competitionCabinetId === cabinet?.id,
-                              )
-                                ? '!bg-[#39CA1C]'
-                                : '!bg-white'
-                            }`}
-                          /> */}
                         </div>
                       </div>
                       <YMaps className="w-full" style={{ height: px(290) }}>
@@ -554,10 +482,6 @@ export const CompetitionPage = () => {
                           <Map
                             style={{ height: px(290) }}
                             defaultState={{
-                              /* center: [
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[0]?.trim?.(),
-                                event?.EventContact?.coordinates?.[0]?.split?.(',')?.[1]?.trim?.(),
-                              ], */
                               center: [
                                 cabinet?.contacts?.coordinates?.[0],
                                 cabinet?.contacts?.coordinates?.[1],
@@ -737,38 +661,6 @@ export const CompetitionPage = () => {
                           )}
                         </div>
                       </div>
-                      {/* <div
-                        className="absolute flex"
-                        style={{ left: px(105), gap: px(10), bottom: px(241) }}
-                      >
-                        <CircleButton
-                          onClick={() => setShowAdPopup(true)}
-                          icon={{
-                            type: TypesIcon.DIRECTION,
-                            viewBox: '0 0 23.4 23.4',
-                            width: px(23.4),
-                            height: px(23.4),
-                            fill: '#0A84FE',
-                          }}
-                        />
-                        <CircleButton
-                          onClick={handleFavourites}
-                          icon={{
-                            type: TypesIcon.STAR,
-                            viewBox: '0 0 27.5 26.233',
-                            width: px(27.5),
-                            height: px(26.233),
-                            fill: favouritesCards?.some(item => item?.eventId === cabinet?.id)
-                              ? 'white'
-                              : '#0a84fe',
-                          }}
-                          className={`${
-                            favouritesCards?.some(item => item?.eventId === cabinet?.id)
-                              ? '!bg-[#39CA1C]'
-                              : '!bg-white'
-                          }`}
-                        />
-                      </div> */}
                     </div>
                   ),
                 },
@@ -783,20 +675,6 @@ export const CompetitionPage = () => {
           directions={directions}
           contacts={cabinet?.contacts}
         />
-        {/* <ObjectOffersModal
-          show={offersOpen}
-          onClose={() => {
-            setOffersOpen(false);
-          }}
-          title={`${eventType === 'FISHING' ? 'Рыбалка' : eventType === 'REST' ? 'Отдых' : 'Услуги'}`}
-          eventType={eventType}
-          icons={icons}
-          activeLocation={activeLocation}
-          setActiveLocation={setActiveLocation}
-          activeTarifIndex={1}
-          setShowSearch={setShowSearch}
-          event={event}
-        /> */}
       </main>
     );
 };
