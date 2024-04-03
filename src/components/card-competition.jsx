@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 import Truncate from 'react-truncate';
 
@@ -29,11 +29,16 @@ export const CardCompetition = ({
   ...props
 }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const handleClick = id =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
-          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+          state: {
+            blockMessage: item?.blockMessage || '',
+            endDate: item?.blockEndsAt,
+            link: pathname,
+          },
         })
       : navigate(`/competition/${id}`);
   return (

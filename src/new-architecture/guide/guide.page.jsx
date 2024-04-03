@@ -363,6 +363,15 @@ export const GuidePage = () => {
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Карты, Схемы
+                        </p>
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -575,7 +584,8 @@ export const GuidePage = () => {
                             >
                               Web-страница сайта
                             </p>
-                            <p
+                            <a
+                              href={cabinet?.contact?.websiteLink}
                               className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 width: px(290),
@@ -584,9 +594,11 @@ export const GuidePage = () => {
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contact?.websiteLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 
@@ -602,7 +614,8 @@ export const GuidePage = () => {
                             >
                               Страница в соц. сети
                             </p>
-                            <p
+                            <a
+                              href={cabinet?.contact?.socialPageLink}
                               className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 width: px(290),
@@ -611,9 +624,11 @@ export const GuidePage = () => {
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contact?.socialPageLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 

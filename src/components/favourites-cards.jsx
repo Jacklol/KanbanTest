@@ -25,7 +25,10 @@ export const FavouritesCards = () => {
 
   return (
     <>
-      {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (
+      {cards
+        ?.filter(card => !card?.event?.deletedAt)
+        ?.filter(card => !card?.competition?.deletedAt)
+        ?.filter(card => !card?.guide?.deletedAt)?.length === 1 ? (
         <div className="col w-1/2">
           <div
             aria-hidden
