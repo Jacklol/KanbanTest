@@ -6,7 +6,13 @@ import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import { Button, CustomAlert, FooterSlider, SearchCardModal, TruncatedText } from '../../components';
+import {
+  Button,
+  CustomAlert,
+  FooterSlider,
+  SearchCardModal,
+  TruncatedText,
+} from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
 import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
@@ -114,28 +120,30 @@ export const CardsTypesPage = () => {
                   onRealIndexChange={elem => setActiveIndex(elem)}
                   centeredSlides
                 >
-                  {slider?.map(item => (
-                    <SwiperSlide key={item?.id} className="swiper-slide">
-                      <div className="flex w-full justify-center" style={{ width: px(142) }}>
-                        <LoyalCard
-                          color="#fff"
-                          data={{
-                            openUntill: item?.cardDate,
-                            ownerName: 'Имя владельца',
-                            cardType: item?.name,
-                            percent: item?.percent,
-                            bgImg: item?.imageUrl,
-                            logo: {
-                              logoSrc: event?.EventAttachment?.filter(
-                                attachment => attachment.type === 'LOGO',
-                              )[0]?.imageUrl,
-                              showLogo: item?.showLogo,
-                            },
-                          }}
-                        />
-                      </div>
-                    </SwiperSlide>
-                  ))}
+                  {[...slider]
+                    .sort((a, b) => a.id - b.id)
+                    .map(item => (
+                      <SwiperSlide key={item?.id} className="swiper-slide">
+                        <div className="flex w-full justify-center" style={{ width: px(142) }}>
+                          <LoyalCard
+                            color="#fff"
+                            data={{
+                              openUntill: item?.cardDate,
+                              ownerName: 'Имя владельца',
+                              cardType: item?.name,
+                              percent: item?.percent,
+                              bgImg: item?.imageUrl,
+                              logo: {
+                                logoSrc: event?.EventAttachment?.filter(
+                                  attachment => attachment.type === 'LOGO',
+                                )[0]?.imageUrl,
+                                showLogo: item?.showLogo,
+                              },
+                            }}
+                          />
+                        </div>
+                      </SwiperSlide>
+                    ))}
                 </FooterSlider>
               </div>
               <div
