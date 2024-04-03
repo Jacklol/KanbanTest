@@ -1,12 +1,9 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
 import { getNotification } from '../../actions/notification';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import user from '../../assets/images/jonnyDeph.jpg';
 import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
 import {
   NotificationTypeInvite,
@@ -18,8 +15,6 @@ import { RegistrationCardModal } from '../../components/registration-card-modal'
 import { StateContext } from '../../components/state-provider';
 import { getFormatDate, getFormatDateHours } from '../../constants/Function';
 import { px } from '../../constants/Px/index';
-import { Icon } from '../../new-architecture/shared';
-import { formatCreditCardNumber } from '../../new-architecture/utils/format-credit-card-number';
 import {
   eventDateSelector,
   eventNameSelector,
@@ -27,10 +22,8 @@ import {
   notificationSelector,
   offersSelector,
 } from '../../selectors/notification';
-import { TypesIcon } from '../../types/TypesIcon';
 
 export const NotificationsPage = () => {
-  const { state } = useLocation();
   const { showSearch, setShowSearch } = useContext(StateContext);
   // states for RegistrationCardModal
   const [registrationCardProfileId, setRegistrationCardProfileId] = useState();
@@ -162,7 +155,7 @@ export const NotificationsPage = () => {
                 Все
               </div>
             </SwiperSlide>
-            {eventName?.map((item, index) => (
+            {eventName?.map(item => (
               <SwiperSlide
                 key={item?.id}
                 style={{
@@ -347,15 +340,6 @@ export const NotificationsPage = () => {
                                         src={`${process.env.REACT_APP_STATIC_URL}${item?.notificationAvatar}`}
                                       />
                                     ) : (
-                                      // <img
-                                      //   alt="avatar"
-                                      //   style={{
-                                      //     width: px(40),
-                                      //     height: px(40),
-                                      //     borderRadius: px(40),
-                                      //   }}
-                                      //   src={avatarPlaceholder}
-                                      // />
                                       <div
                                         style={{ height: px(40), width: px(40) }}
                                         className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
@@ -419,18 +403,7 @@ export const NotificationsPage = () => {
                     )}
                   </div>
                 ))
-              : // <div>
-                //   <p
-                //     style={{
-                //       fontSize: px(20),
-                //       lineHeight: px(26),
-                //     }}
-                //     className="whitespace-pre-wrap text-center font-normal opacity-50"
-                //   >
-                //     {`По вашему запросу ничего\nне найдено`}
-                //   </p>
-                // </div>
-                null}
+              : null}
           </div>
         </div>
         <RegistrationCardModal

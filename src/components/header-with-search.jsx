@@ -5,11 +5,12 @@ import { Link } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../actions/competition';
 import { getEvent } from '../actions/event';
+import { getGuideCabinet } from '../actions/guide/thunks/get-guide-cabinet';
 import { getNotification } from '../actions/notification/thunks';
 import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
 import useNotificationCount from '../hooks/useNotificationCount';
-import { getPlasholderName } from '../new-architecture/utils';
+import { getImageUrl, getPlasholderName } from '../new-architecture/utils';
 import { authActiveIdSelector, authActiveType } from '../selectors/auth';
 import { competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
@@ -17,35 +18,6 @@ import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-
-const getImageUrl = (activeType, event, guide, competition, profile) => {
-  if (activeType === 'object' || activeType === 'administeredObject') {
-    const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
-    if (logo) {
-      return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
-    }
-  }
-  if (activeType === 'competition' || activeType === 'administeredCompetition') {
-    const competitionLogo = competition?.attachments?.find(item => item.type === 'LOGO');
-    if (competitionLogo) {
-      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.url}`;
-    }
-  }
-  if (activeType === 'guide' || activeType === 'administeredGuide') {
-    const guideLogo = guide?.attachments?.find(item => item.type === 'LOGO');
-    if (guideLogo) {
-      return `${process.env.REACT_APP_STATIC_URL}${guideLogo.url}`;
-    }
-  }
-  if (!activeType || activeType === 'administeredProfile') {
-    const avatar = profile?.avatar?.url;
-    if (avatar) {
-      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
-    }
-  }
-
-  return null;
-};
 
 export const HeaderWithSearch = ({ setSearchReq }) => {
   const dispatch = useDispatch();
@@ -100,11 +72,14 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
 
     if (activeType === 'competition' || activeType === 'administeredCompetition')
       dispatch(getCompetitionCabinet({ id: activeId }));
+
+    if (activeType === 'guide' || activeType === 'administeredGuide')
+      dispatch(getGuideCabinet({ id: activeId }));
   }, [activeId, activeType]);
 
   useEffect(() => {
     if (searchValue?.length >= 3) setSearchReq(searchValue);
-  }, [searchValue]);
+  }, [searchValue, setSearchReq]);
 
   const unreadNotificationsCount = useNotificationCount(trigger);
 
@@ -207,7 +182,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
             </div>
           ) : (
             <Link className="navbar-item__link" to="/select-profile">
-              {getImageUrl(activeType, eventSelectorData, competition, profile) ? (
+              {getImageUrl(activeType, eventSelectorData, guide, competition, profile) ? (
                 <img
                   alt="avatar"
                   style={{
