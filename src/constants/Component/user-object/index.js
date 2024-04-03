@@ -73,6 +73,7 @@ export const userObjectData = props => [
     viewBox: '0 0 27.41 19.172',
     link: 'card-types',
     bottom: px(22.9),
+    personal: true,
   },
   {
     id: 8,

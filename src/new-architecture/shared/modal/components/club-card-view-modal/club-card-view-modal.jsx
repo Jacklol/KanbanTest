@@ -152,6 +152,7 @@ export const ClubCardViewModal = ({
   };
 
   const onClickButtonDeleteClubCard = async cardId => {
+    console.log('');
     try {
       setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
@@ -171,7 +172,7 @@ export const ClubCardViewModal = ({
 
   return (
     <>
-      <div className="fixed top-0 h-full w-full max-w-[768px] bg-white" style={{ zIndex: 1000 }}>
+      <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
         <div className="scrollable-container h-full">
           <div className="global-container">
             <div className="scrollable-container max-h-full">
