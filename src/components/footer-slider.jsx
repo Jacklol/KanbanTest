@@ -20,7 +20,7 @@ export const FooterSlider = ({
   centeredSlides,
 }) => (
   <Swiper
-    className={`swiper-wrapper ${cards ? 'pagination' : ''}`}
+    className={`swiper-wrapper pagination ${cards ? 'card-swiper' : ''} className`}
     slidesPerView={slidesPerView}
     spaceBetween={gap}
     loop={loop}
