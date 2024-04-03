@@ -68,7 +68,7 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
     <>
       <div className="col w-1/2">
         {cardsToDisplay
-          ?.filter((_, index) => index % 2 !== 0)
+          ?.filter((_, index) => index % 2 === 0)
           .map((item, key) =>
             item.type === 'ad' ? (
               <div aria-hidden key={item?.id || key} onClick={e => setSelectedCard(item)}>
@@ -135,7 +135,7 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
         className="col w-1/2"
       >
         {cardsToDisplay
-          ?.filter((_, index) => index % 2 === 0)
+          ?.filter((_, index) => index % 2 !== 0)
           .map((item, key) =>
             item.type === 'ad' ? (
               <div
