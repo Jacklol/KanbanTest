@@ -101,6 +101,9 @@ export const ClubCardViewModal = ({
       blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,
       deletedAt: cardHolderId ? cardHolderId?.deletedAt : data?.card?.deletedAt,
       status: cardHolderId ? cardHolderId?.status : data?.card?.status,
+      contacts: cardHolderId
+        ? cardHolderId?.card?.event?.EventContact
+        : data?.card?.event?.EventContact,
     }),
     [cardHolderId, data],
   );
@@ -149,6 +152,7 @@ export const ClubCardViewModal = ({
   };
 
   const onClickButtonDeleteClubCard = async cardId => {
+    console.log('');
     try {
       setDisabledButtonDelete(true);
       await restoreDeleteCardHolder({ cardId });
@@ -379,13 +383,13 @@ export const ClubCardViewModal = ({
                           text: [
                             {
                               label: 'Email:',
-                              value: event?.EventContact?.email,
+                              value: clubCardData?.contacts?.email,
                             },
                             {
-                              value: event?.EventContact?.mainPhone,
+                              value: clubCardData?.contacts?.mainPhone,
                             },
                             {
-                              value: event?.EventContact?.secondaryPhone,
+                              value: clubCardData?.contacts?.secondaryPhone,
                             },
                           ],
                         },
@@ -595,7 +599,7 @@ export const ClubCardViewModal = ({
                       {clubCardData?.status === 'BLOCKED' ? 'Восстановить' : 'Заблокировать карту'}
                     </Button>
                   )}
-                  {!removeDeleteButton && !cardHolderId && clubCardData?.deletedAt !== null && (
+                  {!removeDeleteButton && !cardHolderId && !clubCardData?.deletedAt && (
                     <Button
                       onClick={() => {
                         setShowAlertDeleteCard(true);

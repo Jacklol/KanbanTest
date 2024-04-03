@@ -108,6 +108,7 @@ const OPTIONS = [
     viewBox: '0 0 27.41 19.172',
     link: 'profile/club-cards',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 10,

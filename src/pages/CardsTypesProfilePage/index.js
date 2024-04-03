@@ -102,6 +102,7 @@ export const CardsTypesProfilePage = () => {
       }),
     [sortedCards],
   );
+
   return (
     <>
       <div className="global-container">

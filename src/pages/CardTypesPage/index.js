@@ -6,7 +6,7 @@ import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import { Button, FooterSlider, SearchCardModal, TruncatedText } from '../../components';
+import { Button, CustomAlert, FooterSlider, SearchCardModal, TruncatedText } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
 import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
@@ -26,6 +26,7 @@ export const CardsTypesPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
+  const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -36,8 +37,7 @@ export const CardsTypesPage = () => {
   const onClickButtonDelete = async () => {
     setDisabledButtonDelete(true);
     try {
-      await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
-      await dispatch(getCards({ eventId: activeId }));
+      setShowAlertDeleteCard(true);
     } catch (error) {
       console.error('Error deleting card:', error);
     } finally {
@@ -68,6 +68,7 @@ export const CardsTypesPage = () => {
     };
     fetchEvent();
   }, [activeId]);
+
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/user-object')} />
@@ -285,6 +286,19 @@ export const CardsTypesPage = () => {
               />
             )}
           </ScrollButtonsContainer>
+          {showAlertDeleteCard && (
+            <CustomAlert
+              onClickButtonSubmit={async () => {
+                await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+                await dispatch(getCards({ eventId: activeId }));
+                setShowAlertDeleteCard(false);
+              }}
+              onClickButtonClose={() => setShowAlertDeleteCard(false)}
+              title="Подтвердить удаление клубной карты?"
+              buttonLeftText="Отмена"
+              buttonRightText="Да"
+            />
+          )}
         </div>
       </main>
     </div>

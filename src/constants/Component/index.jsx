@@ -540,6 +540,7 @@ export const UserProfilePageMenuOptions = [
     viewBox: '0 0 27.41 19.172',
     link: 'cards-types-profile',
     bottom: px(25),
+    personal: true,
   },
   {
     id: 10,

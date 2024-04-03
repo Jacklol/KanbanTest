@@ -50,6 +50,7 @@ export const ClubCardViewModal = ({
     }
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
+
   return (
     <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
