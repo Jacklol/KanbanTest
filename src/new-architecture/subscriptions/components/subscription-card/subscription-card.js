@@ -1,10 +1,11 @@
 import React from 'react';
 
+import { Button } from '../../../../components';
 import { px } from '../../../utils';
 import mockImage from '../../mock/lv0B4l.svg';
 
 export const SubscriptionCard = props => {
-  const { isActive, status } = props;
+  const { isActive, status, onClick } = props;
 
   const color = isActive ? '#39CA24' : '#0A84FE';
   const statusTitle = isActive ? 'Активная' : 'Подключить';
@@ -34,19 +35,17 @@ export const SubscriptionCard = props => {
           {status}
         </div>
       </div>
-      <div
-        style={{
-          marginLeft: px(15),
-          backgroundColor: color,
-          fontSize: px(20),
-          borderRadius: px(50),
-          width: px(150),
-          height: px(38),
-        }}
-        className="box-content flex items-center justify-center align-middle text-white"
+      <Button
+        onClick={onClick}
+        height={38}
+        borderRadius={20}
+        marginTop={20}
+        bgColor={color}
+        color="#ffffff"
+        style={{ marginLeft: px(15) }}
       >
         {statusTitle}
-      </div>
+      </Button>
     </div>
   );
 };

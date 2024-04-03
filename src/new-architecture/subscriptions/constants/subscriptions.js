@@ -18,19 +18,9 @@ export const subscriptionsInfoKeys = {
   subscriptionTerms: 'subscriptionTerms',
   agreements: 'agreements',
 };
-export const subscriptionTermsKeys = {
-  cooperation: 'cooperation',
-  paymentType: 'status',
-  subscriptionPeriod: 'subscriptionTerms',
-};
 
 export const staticSubscriptionsInfoKeys = [
   subscriptionsInfoKeys.name,
   subscriptionsInfoKeys.status,
   subscriptionsInfoKeys.cooperation,
-];
-
-export const dropdownsSubscriptionsInfoKeys = [
-  subscriptionsInfoKeys.subscriptionTerms,
-  subscriptionsInfoKeys.agreements,
 ];

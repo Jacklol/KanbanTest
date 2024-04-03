@@ -1,11 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 
-export const CardInformation = ({ data, onChange, clickable, dropDown, handleComponentClick }) => {
-  const [openIndex, setOpenIndex] = useState();
+export const CardInformation = ({
+  data,
+  onChange,
+  clickable,
+  dropDown,
+  handleComponentClick,
+  index,
+}) => {
+  const [openIndex, setOpenIndex] = useState(index);
+
+  useEffect(() => {
+    setOpenIndex(index);
+  }, [index]);
 
   const handleClose = index => {
     if (handleComponentClick) {

@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { px } from '../new-architecture/utils';
-
 export const Checkbox = ({
   className,
   label,
@@ -15,13 +13,16 @@ export const Checkbox = ({
   value,
   margin,
   labelDisabled,
+  scrollDisable = false,
   ...props
 }) => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!scrollDisable) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, scrollDisable]);
 
   return (
     <div className="flex items-center justify-start">

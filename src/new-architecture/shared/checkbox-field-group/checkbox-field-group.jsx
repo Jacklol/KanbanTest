@@ -17,6 +17,10 @@ export const CheckboxFieldGroup = ({
   title,
   allownce,
   error,
+  withIcon = true,
+  contentStyles,
+  containerStyles,
+  scrollDisable,
   ...props
 }) => {
   const [value, setValue] = useState();
@@ -34,7 +38,8 @@ export const CheckboxFieldGroup = ({
     <div
       style={{
         marginBottom: px(27),
-         marginTop: px(-5)
+        marginTop: px(-5),
+        ...containerStyles,
       }}
       className="search-menu-filter-block-game"
       {...props}
@@ -46,25 +51,29 @@ export const CheckboxFieldGroup = ({
           <div
             aria-hidden
             key={option.label}
-            className={`search-menu-filter-block-game-item ${checked ? 'selected' : ''}`}
-            style={{ paddingTop: px(9), paddingBottom: px(9) }}
+            className={`search-menu-filter-block-game-item ${checked ? 'selected' : ''} ${
+              option.className
+            }`}
+            style={{ paddingTop: px(9), paddingBottom: px(9), ...option.styles }}
             onClick={() => handleChange([option.value])}
           >
             <div className="search-menu-filter-block-game-content">
-              <div className="search-menu-filter-block-game-svg">
-                <Icon
-                  type={TypesIcon.GAMES}
-                  width={px(24.128)}
-                  height={px(26.848)}
-                  viewBox="0 0 24.128 26.848"
-                />
-              </div>
-              <div>
+              {withIcon ? (
+                <div className="search-menu-filter-block-game-svg">
+                  <Icon
+                    type={TypesIcon.GAMES}
+                    width={px(24.128)}
+                    height={px(26.848)}
+                    viewBox="0 0 24.128 26.848"
+                  />
+                </div>
+              ) : null}
+              <div style={{ ...contentStyles }}>
                 <h3 style={error ? { color: 'red' } : undefined}>{title}</h3>
                 <p>{option.label}</p>
               </div>
             </div>
-            <Checkbox checked={checked} />
+            <Checkbox scrollDisable={scrollDisable} checked={checked} />
           </div>
         );
       })}

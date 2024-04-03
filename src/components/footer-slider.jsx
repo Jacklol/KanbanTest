@@ -18,9 +18,11 @@ export const FooterSlider = ({
   children,
   onRealIndexChange,
   centeredSlides,
+  style,
 }) => (
   <Swiper
-    className={`swiper-wrapper pagination ${cards ? 'card-swiper' : ''} className`}
+    style={style}
+    className={`swiper-wrapper pagination ${cards ? 'card-swiper' : ''}`}
     slidesPerView={slidesPerView}
     spaceBetween={gap}
     loop={loop}

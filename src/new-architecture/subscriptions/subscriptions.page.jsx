@@ -1,8 +1,8 @@
 import 'swiper/css';
 import 'swiper/css/pagination';
 
-import React, { useMemo, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Pagination } from 'swiper/modules';
 import { SwiperSlide } from 'swiper/react';
 
@@ -12,8 +12,6 @@ import { BackButton } from '../shared';
 import { SubscriptionCard } from './components/subscription-card';
 import { SubscriptionCardInfo } from './components/subscription-card-info';
 import { subscriptionsPaymentTypes } from './constants/subscriptions';
-
-const arr = [1, 2];
 
 const mockSubscriptions = [
   {
@@ -43,23 +41,35 @@ const mockSubscriptions = [
 ];
 
 export const SubscriptionsPage = () => {
-  const navigate = useNavigate();
-  const activeIndex = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = useRef(null);
+  const { pathname } = useLocation();
+  const [isOpened, setIsOpened] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   const onRealIndexChange = index => {
-    activeIndex.current = index;
-    console.log('$$$ element', index);
+    setActiveIndex(index);
   };
 
-  const activeSubscription = useMemo(() => mockSubscriptions[activeIndex.current], []);
+  const scrollToElement = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsOpened(true);
+  };
 
-  console.log('$$$ activeSubscription', activeSubscription);
+  const activeSubscription = useMemo(() => mockSubscriptions[activeIndex], [activeIndex]);
 
   const handleSubscribe = () => {
     console.log('$$$ subscribe');
   };
+
   return (
     <div className="global-container">
-      <BackButton onClick={() => navigate('/user-object')} />
+      <BackButton onClick={() => window.history.back()} />
       <p
         style={{
           fontSize: px(32),
@@ -87,6 +97,7 @@ export const SubscriptionsPage = () => {
       />
 
       <FooterSlider
+        style={{ paddingBottom: px(30) }}
         slidesPerView="auto"
         centeredSlides
         gap={30}
@@ -96,14 +107,26 @@ export const SubscriptionsPage = () => {
         onRealIndexChange={onRealIndexChange}
         modules={[Pagination]}
       >
-        {mockSubscriptions.map(item => (
+        {mockSubscriptions.map((item, index) => (
           <SwiperSlide key={item.id} style={{ width: '80%' }}>
-            <SubscriptionCard {...item} />
+            <SubscriptionCard
+              onClick={() => {
+                scrollToElement();
+                onRealIndexChange(index);
+              }}
+              {...item}
+            />
           </SwiperSlide>
         ))}
       </FooterSlider>
-      <SubscriptionCardInfo activeIndex={activeIndex} {...activeSubscription} />
-      <div style={{ padding: `${px(0)} ${px(15)}` }}>
+      <SubscriptionCardInfo
+        setIsOpened={setIsOpened}
+        isOpened={isOpened}
+        scrollRef={scrollRef}
+        activeIndex={activeIndex}
+        {...activeSubscription}
+      />
+      <div style={{ padding: `${px(15)} ${px(15)}` }}>
         <Button
           onClick={handleSubscribe}
           className="w-full"
@@ -115,7 +138,9 @@ export const SubscriptionsPage = () => {
           color="#ffffff"
           disabled={activeSubscription.isActive}
         >
-          Оплатить
+          {activeSubscription.paymentType === subscriptionsPaymentTypes.money
+            ? 'Оплатить'
+            : 'Подтвердить'}
         </Button>
       </div>
     </div>
