@@ -47,7 +47,7 @@
   &__address {
     margin: 0;
     font-size: px(15);
-    line-height: px(15);
+    line-height: px(16);
     opacity: 1;
     font-weight: 300;
   }
@@ -66,7 +66,6 @@
   }
 }
 .events-cards-container {
-  height: px(1270);
   overflow: hidden;
   &.show-all {
     height: 100%;
