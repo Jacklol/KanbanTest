@@ -62,9 +62,14 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
     }
   };
 
+  const handleClose = () => {
+    onClose();
+    setSearchNumberCardValue('');
+  };
+
   return (
     <>
-      <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
+      <Modal title="Клубные карты" isOpen={isOpen} onClose={handleClose} isLine>
         <div
           style={{
             padding: `${px(0)} ${px(15)} ${px(49)} ${px(15)}`,

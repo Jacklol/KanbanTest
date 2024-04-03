@@ -43,7 +43,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
     [data],
   );
   return (
-    <div className="fixed top-0 z-[32] h-full w-full max-w-[768px] bg-white">
+    <div className="fixed top-0 h-full w-full max-w-[768px] bg-white" style={{ zIndex: 1000 }}>
       <div className="scrollable-container h-full">
         <div className="global-container">
           <div className="scrollable-container max-h-full">

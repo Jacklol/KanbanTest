@@ -101,6 +101,9 @@ export const ClubCardViewModal = ({
       blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,
       deletedAt: cardHolderId ? cardHolderId?.deletedAt : data?.card?.deletedAt,
       status: cardHolderId ? cardHolderId?.status : data?.card?.status,
+      contacts: cardHolderId
+        ? cardHolderId?.card?.event?.EventContact
+        : data?.card?.event?.EventContact,
     }),
     [cardHolderId, data],
   );
@@ -168,7 +171,7 @@ export const ClubCardViewModal = ({
 
   return (
     <>
-      <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
+      <div className="fixed top-0 h-full w-full max-w-[768px] bg-white" style={{ zIndex: 1000 }}>
         <div className="scrollable-container h-full">
           <div className="global-container">
             <div className="scrollable-container max-h-full">
@@ -379,13 +382,13 @@ export const ClubCardViewModal = ({
                           text: [
                             {
                               label: 'Email:',
-                              value: event?.EventContact?.email,
+                              value: clubCardData?.contacts?.email,
                             },
                             {
-                              value: event?.EventContact?.mainPhone,
+                              value: clubCardData?.contacts?.mainPhone,
                             },
                             {
-                              value: event?.EventContact?.secondaryPhone,
+                              value: clubCardData?.contacts?.secondaryPhone,
                             },
                           ],
                         },
