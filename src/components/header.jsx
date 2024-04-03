@@ -39,9 +39,9 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
   const id = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const logo = useSelector(
-    activeType === 'object'
+    activeType === 'object' || activeType === 'administeredObject'
       ? logoObjectSelector
-      : activeType === 'competition'
+      : activeType === 'competition' || activeType === 'administeredCompetition'
         ? competitionLogoSelector
         : guideLogoSelector,
   );
