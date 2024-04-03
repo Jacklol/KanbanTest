@@ -31,14 +31,12 @@
     bottom: px(-20) !important;
     gap: px(5);
     display: flex;
+    height: px(8);
     flex-direction: row;
     justify-content: center;
     z-index: 2;
-    //left: 50% ;
-    //transform: translateX(-50%);
     & .swiper-pagination-bullet {
       cursor: pointer;
-      //display: flex;
       margin: 0 !important;
       width: px(6);
       height: px(6);
