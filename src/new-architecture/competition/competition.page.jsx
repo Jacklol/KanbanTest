@@ -498,6 +498,7 @@ export const CompetitionPage = () => {
                           paddingBottom: px(80),
                           paddingTop: px(19),
                           paddingLeft: px(15),
+                          paddingRight: px(15),
                           gap: px(18),
                         }}
                       >
@@ -571,7 +572,7 @@ export const CompetitionPage = () => {
                         )}
 
                         {cabinet?.contacts?.websiteLink && (
-                          <div>
+                          <div className="w-full">
                             <p
                               className="opacity-50"
                               style={{
@@ -583,6 +584,7 @@ export const CompetitionPage = () => {
                               Web-страница сайта
                             </p>
                             <a
+                              className="line-clamp-1 text-ellipsis break-words"
                               href={cabinet?.contacts?.websiteLink}
                               style={{
                                 fontSize: px(20),
@@ -612,6 +614,7 @@ export const CompetitionPage = () => {
                             </p>
                             <a
                               href={cabinet?.contacts?.socialPageLink}
+                              className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 fontSize: px(20),
                                 lineHeight: px(26),
