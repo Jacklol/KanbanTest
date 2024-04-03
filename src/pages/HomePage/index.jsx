@@ -395,7 +395,6 @@ export const HomePage = () => {
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
-              marginBottom: px(10),
               backgroundColor: 'rgba(11, 131, 254, 0.3)',
             }}
           >
@@ -412,7 +411,6 @@ export const HomePage = () => {
                 className={`row ${guideCabinets?.length >= 7 && 'events-cards-container'} ${
                   showAllGuidesCards && 'show-all'
                 }`}
-                style={{ minHeight: px(1300) }}
               >
                 <GuideCards
                   setShowAllEventsCards={setShowAllGuidesCards}
