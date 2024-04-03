@@ -168,7 +168,7 @@ export const ClubCardViewModal = ({
     }
   };
   const [showInfo, setShowInfo] = useState(false);
-  console.log(clubCardData);
+
   return (
     <>
       <div className="fixed top-0 h-full w-full max-w-[768px] bg-white" style={{ zIndex: 1000 }}>
