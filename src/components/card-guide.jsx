@@ -119,7 +119,7 @@ export const CardGuide = ({
                   className="line-clamp-2 font-bold opacity-100"
                 >
                   <span className="break-all">{title.split(' ')[0]} </span>
-                  <Truncate lines={1} width={numberPx(124)}>
+                  <Truncate lines={2} width={numberPx(124)}>
                     {title.split(' ').slice(1).join(' ')}
                   </Truncate>
                 </p>
