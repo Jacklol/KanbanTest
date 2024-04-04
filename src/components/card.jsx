@@ -8,7 +8,7 @@ import { px } from '../constants/Px';
 import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat } from './line-component';
+import { AddressLineFormat, FixTruncate } from './line-component';
 
 export const Card = ({
   className,
@@ -82,10 +82,7 @@ export const Card = ({
             {title && (
               <>
                 <p className="line-clamp-2 font-bold opacity-100">
-                  <span className="break-all">{title.split(' ')[0]} </span>
-                  <Truncate lines={1} width={numberPx(124)}>
-                    {title.split(' ').slice(1).join(' ')}
-                  </Truncate>
+                  <FixTruncate title={title} linesQuantity={1} spanClass="break-all" />
                 </p>
               </>
             )}

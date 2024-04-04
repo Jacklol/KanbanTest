@@ -2,13 +2,11 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import Truncate from 'react-truncate';
 
 import { px } from '../constants/Px';
-import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat } from './line-component';
+import { AddressLineFormat, FixTruncate } from './line-component';
 
 export const CardGuide = ({
   className,
@@ -118,10 +116,7 @@ export const CardGuide = ({
                   }}
                   className="line-clamp-2 font-bold opacity-100"
                 >
-                  <span className="break-all">{title.split(' ')[0]} </span>
-                  <Truncate lines={2} width={numberPx(124)}>
-                    {title.split(' ').slice(1).join(' ')}
-                  </Truncate>
+                  <FixTruncate title={title} linesQuantity={2} spanClass="break-all" />
                 </p>
               </>
             )}
