@@ -408,7 +408,7 @@ export const HomePage = () => {
                 Туры. Гиды
               </h2>
               <div
-                className={`row ${guideCabinets?.length >= 7 && 'events-cards-container'} ${
+                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
                   showAllGuidesCards && 'show-all'
                 }`}
               >
@@ -417,7 +417,7 @@ export const HomePage = () => {
                   showAllEventsCards={showAllGuidesCards}
                 />
               </div>
-              {!showAllGuidesCards && (
+              {!showAllGuidesCards && guideCabinets?.length > 7 && (
                 <div
                   className="m-auto cursor-pointer whitespace-nowrap"
                   style={{
