@@ -113,7 +113,7 @@ export const CardGuide = ({
                 <p
                   style={{
                     fontSize: px(20),
-                    height: px(46),
+                    height: px(40),
                     lineHeight: px(20),
                   }}
                   className="line-clamp-2 font-bold opacity-100"
@@ -129,7 +129,7 @@ export const CardGuide = ({
               <div style={{ height: px(35) }}>
                 <AddressLineFormat line={addressTitle} isTitle />
               </div>
-              <div style={{ height: px(20) }}>
+              <div style={{ height: px(16) }}>
                 <AddressLineFormat line={address} />
               </div>
             </div>

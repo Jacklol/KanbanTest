@@ -121,10 +121,10 @@ export const CardCompetition = ({
             <div style={{ height: px(35) }}>
               <AddressLineFormat line={addressTitle} isTitle />
             </div>
-            <div style={{ height: px(20) }}>
+            <div style={{ height: px(16) }}>
               <AddressLineFormat line={address} />
             </div>
-            <div style={{ height: px(20) }}>
+            <div style={{ height: px(16) }}>
               <AddressLineFormat line={street} />
             </div>
           </div>

@@ -18,6 +18,7 @@ export const AddressLineFormat = ({ line, isTitle }) => {
     wordBreak: 'break-all',
     WebkitLineClamp: 1,
     hyphens: 'auto',
+    height: '100%',
   };
 
   return isTitle ? (
