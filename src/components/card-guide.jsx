@@ -7,6 +7,7 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({
   className,
@@ -27,6 +28,8 @@ export const CardGuide = ({
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `guide ${width} ${id}`;
 
   const handleClick = id =>
     blocked === 'BLOCKED'
@@ -116,7 +119,12 @@ export const CardGuide = ({
                   }}
                   className="line-clamp-2 font-bold opacity-100"
                 >
-                  <FixTruncate title={title} linesQuantity={2} spanClass="break-all" />
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={2}
+                    spanClass="break-all"
+                  />
                 </p>
               </>
             )}

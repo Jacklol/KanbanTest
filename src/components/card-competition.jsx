@@ -2,13 +2,12 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import Truncate from 'react-truncate';
 
 import { px } from '../constants/Px';
-import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardCompetition = ({
   className,
@@ -30,6 +29,8 @@ export const CardCompetition = ({
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `compit ${width} ${id}`;
 
   const handleClick = id =>
     blocked === 'BLOCKED'
@@ -104,7 +105,12 @@ export const CardCompetition = ({
             {title && (
               <>
                 <p className="line-clamp-3 font-bold opacity-100">
-                  <FixTruncate title={title} linesQuantity={2} spanClass="break-all" />
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={2}
+                    spanClass="break-all"
+                  />
                 </p>
               </>
             )}

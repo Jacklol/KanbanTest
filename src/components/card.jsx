@@ -2,13 +2,12 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import Truncate from 'react-truncate';
 
 import { px } from '../constants/Px';
-import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const Card = ({
   className,
@@ -29,6 +28,8 @@ export const Card = ({
   ...props
 }) => {
   const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `event ${width} ${id}`;
   const navigate = useNavigate();
   const handleClick = objectId =>
     blocked === 'BLOCKED'
@@ -82,7 +83,12 @@ export const Card = ({
             {title && (
               <>
                 <p className="line-clamp-2 font-bold opacity-100">
-                  <FixTruncate title={title} linesQuantity={1} spanClass="break-all" />
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={1}
+                    spanClass="break-all"
+                  />
                 </p>
               </>
             )}
