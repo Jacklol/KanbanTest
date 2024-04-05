@@ -606,8 +606,6 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         object?.EventContact?.district && object?.EventContact?.town ? ', ' : ''
       }${object?.EventContact?.town || ''}${
         object?.EventContact?.town && object?.EventContact?.region ? ', ' : ''
-      }${object?.EventContact?.region || ''}${
-        object?.EventContact?.region && object?.EventContact?.street ? ', ' : ''
       }${object?.EventContact?.street || ''}`,
     }),
     [object],
