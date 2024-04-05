@@ -53,7 +53,14 @@ export const FieldView = ({
     ) : (
       <p
         className=" absolute z-[2] font-normal text-[#ffffff]"
-        style={{ left: px(121), fontSize: px(20), lineHeight: px(26) }}
+        style={{
+          left: '44%',
+          minWidth: px(49),
+          display: 'flex',
+          justifyContent: 'center',
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
       >
         {pickerValue}
       </p>

@@ -427,7 +427,7 @@ export const GuidePage = () => {
                         className="line-clamp-3"
                       >
                         {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
-                          cabinet?.contact?.region ? `${cabinet?.contact?.region}, ` : ''
+                          cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
                         }
                         ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
                         ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
