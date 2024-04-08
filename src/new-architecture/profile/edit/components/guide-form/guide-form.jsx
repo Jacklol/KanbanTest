@@ -365,9 +365,17 @@ export const GuideForm = ({ guide }) => {
               id={2}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.region}
-              onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contact: {
+                    ...fields.contact,
+                    region: e.target.value,
+                    district: e.target.value === '' ? '' : fields.contact.district,
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contact?.country)}
               title="Регион"
               textOpacity={50}

@@ -459,9 +459,17 @@ export const ObjectForm = ({ object }) => {
               id={2}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.region}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    region: e.target.value,
+                    district: e.target.value === '' ? '' : fields.contacts.district,
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contacts?.country)}
               title="Регион"
               textOpacity={50}

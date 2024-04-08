@@ -159,7 +159,7 @@ export const GuidePage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contact?.country && cabinet?.contact?.district && (
+            {cabinet?.contact?.country && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -171,8 +171,12 @@ export const GuidePage = () => {
                 }}
               >
                 <span>{`${cabinet?.contact?.country} ` || ''}</span>
-                <span>/</span>
-                <span>{` ${cabinet?.contact?.district}` || ''}</span>
+                {cabinet?.contact?.district && (
+                  <>
+                    <span>/</span>
+                    <span>{` ${cabinet?.contact?.district}` || ''}</span>
+                  </>
+                )}
               </p>
             )}
             <div
