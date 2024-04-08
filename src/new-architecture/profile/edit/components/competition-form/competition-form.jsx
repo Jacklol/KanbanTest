@@ -388,7 +388,15 @@ export const CompetitionForm = ({ competition }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"

@@ -352,7 +352,15 @@ export const GuideForm = ({ guide }) => {
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.country}
               onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contact: {
+                    ...fields.contact,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
