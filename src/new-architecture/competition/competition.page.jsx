@@ -423,7 +423,7 @@ export const CompetitionPage = () => {
                         className="line-clamp-3"
                       >
                         {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
-                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region}, ` : ''
+                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region} регион, ` : ''
                         }
                         ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
                         ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}
