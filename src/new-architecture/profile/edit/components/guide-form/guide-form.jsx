@@ -352,7 +352,15 @@ export const GuideForm = ({ guide }) => {
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.country}
               onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contact: {
+                    ...fields.contact,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -365,9 +373,17 @@ export const GuideForm = ({ guide }) => {
               id={2}
               country={fields?.contact?.country || 'Россия'}
               value={fields?.contact?.region}
-              onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contact: {
+                    ...fields.contact,
+                    region: e.target.value,
+                    district: e.target.value ? fields.contacts.district : '',
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contact?.country)}
               title="Регион"
               textOpacity={50}
@@ -392,7 +408,10 @@ export const GuideForm = ({ guide }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contact?.country || !fields?.contact?.region}
+              disabled={
+                !fields?.contact?.country ||
+                (fields?.contact?.country === 'Россия' && !fields?.contact?.region)
+              }
             />
             <StyledInput
               isBorder
