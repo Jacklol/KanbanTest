@@ -2,13 +2,12 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import Truncate from 'react-truncate';
 
 import { px } from '../constants/Px';
-import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat } from './line-component';
+import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({
   className,
@@ -29,6 +28,8 @@ export const CardGuide = ({
 }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `guide ${width} ${id}`;
 
   const handleClick = id =>
     blocked === 'BLOCKED'
@@ -113,15 +114,17 @@ export const CardGuide = ({
                 <p
                   style={{
                     fontSize: px(20),
-                    height: px(46),
+                    height: px(40),
                     lineHeight: px(20),
                   }}
                   className="line-clamp-2 font-bold opacity-100"
                 >
-                  <span className="break-all">{title.split(' ')[0]} </span>
-                  <Truncate lines={1} width={numberPx(124)}>
-                    {title.split(' ').slice(1).join(' ')}
-                  </Truncate>
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={2}
+                    spanClass="break-all"
+                  />
                 </p>
               </>
             )}
@@ -129,7 +132,7 @@ export const CardGuide = ({
               <div style={{ height: px(35) }}>
                 <AddressLineFormat line={addressTitle} isTitle />
               </div>
-              <div style={{ height: px(20) }}>
+              <div style={{ height: px(16) }}>
                 <AddressLineFormat line={address} />
               </div>
             </div>

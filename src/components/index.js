@@ -43,7 +43,7 @@ export { HeroSearch } from './hero-search';
 export { ImageBlock } from './image-block';
 export { Input } from './input';
 export { InputWithDataPicker } from './input-with-dataPicker';
-export { AddressLineFormat } from './line-component';
+export { AddressLineFormat, FixTruncate } from './line-component';
 export { LocationCreator } from './location-creator';
 export { LoyalCard } from './loyal-card';
 export { Main } from './main';

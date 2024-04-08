@@ -26,12 +26,6 @@ export const TeamRegistrationPage = () => {
   const dispatch = useDispatch();
   const [isValid, setIsValid] = useState(true);
 
-  const changeIdHandler = async e => {
-    setCaptainId(e.target.value);
-    const rezult = await dispatch(getProfileById({ id: e.target.value }));
-    setIsValid(rezult.payload.status === 200);
-  };
-
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
       document.documentElement.classList.remove('lock');
@@ -46,6 +40,29 @@ export const TeamRegistrationPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const changeIdHandler = async event => {
+    const inputValue = event.target.value;
+    const regex = /^\d*$/; // only numbers
+
+    if (regex.test(inputValue)) {
+      setCaptainId(inputValue);
+      const result = await dispatch(getProfileById({ id: inputValue }));
+      setIsValid(result.payload.status === 200);
+    } else {
+      setIsValid(false);
+    }
+  };
+
+  const handlePhoneChange = event => {
+    const inputValue = event.target.value;
+    const regex = /^[\d\s()+-]*$/; // numbers, +, -, (, )
+
+    if (regex.test(inputValue) || inputValue === '') {
+      setPhone(inputValue);
+    }
+  };
+
   return (
     <div className="">
       <div className="w-full">
@@ -108,7 +125,7 @@ export const TeamRegistrationPage = () => {
               isBorder
               placeholder="Телефон капитана"
               value={phone}
-              onChange={e => setPhone(e.target.value)}
+              onChange={handlePhoneChange}
             />
           </div>
           <div className="flex items-center" style={{ gap: px(10), marginBottom: px(25) }}>
