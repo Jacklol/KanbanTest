@@ -1,6 +1,5 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import bannerPlaceholder from '../../../../assets/images/banner-placeholder.png';
 import offersBackground from '../../../../assets/images/offers-bg.png';
 import { Icon } from '../../../../components/Icon';
 import { Slider } from '../../../../components/slider';
@@ -66,6 +65,7 @@ const countPrice = (price, eventType) => {
 };
 
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
+  const topRef = useRef();
   useEffect(() => {
     if (show) {
       document.documentElement.classList.add('lock');
@@ -103,30 +103,28 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %') {
-          if (+pr.caughtValue.slice(0, -1) > promo) {
-            promo = pr.caughtValue.slice(0, -1);
-          }
+        if (pr.caughtValue && pr.caughtValue !== '0 %' && +pr.caughtValue.slice(0, -1) > promo) {
+          promo = pr.caughtValue.slice(0, -1);
         }
-        if (pr.withNormValue && pr.withNormValue !== '0 %') {
-          if (+pr.withNormValue.slice(0, -1) > promo) {
-            promo = pr.withNormValue.slice(0, -1);
-          }
+        if (
+          pr.withNormValue &&
+          pr.withNormValue !== '0 %' &&
+          +pr.withNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withNormValue.slice(0, -1);
         }
-        if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-          if (+pr.withoutNormValue.slice(0, -1) > promo) {
-            promo = pr.withoutNormValue.slice(0, -1);
-          }
+        if (
+          pr.withoutNormValue &&
+          pr.withoutNormValue !== '0 %' &&
+          +pr.withoutNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withoutNormValue.slice(0, -1);
         }
-        if (pr.helpValue && pr.helpValue !== '0 %') {
-          if (+pr.helpValue.slice(0, -1) > promo) {
-            promo = pr.helpValue.slice(0, -1);
-          }
+        if (pr.helpValue && pr.helpValue !== '0 %' && +pr.helpValue.slice(0, -1) > promo) {
+          promo = pr.helpValue.slice(0, -1);
         }
-        if (pr.cost && pr.cost !== '0 %') {
-          if (+pr.cost.slice(0, -1) > promo) {
-            promo = pr.cost.slice(0, -1);
-          }
+        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
+          promo = pr.cost.slice(0, -1);
         }
       }
     }
@@ -616,6 +614,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
     [currentSector?.priceGroup?.prices, eventType],
   );
+
+  useEffect(() => {
+    if (topRef?.current) {
+      topRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [eyeOpen]);
+
+  useEffect(() => {
+    if (show) {
+      setEyeOpen(true);
+    }
+  }, [show]);
+
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -627,6 +641,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             backgroundColor: '#000000',
           }}
         >
+          <div
+            style={{
+              width: px(1),
+              height: px(1),
+            }}
+            className="wadddd"
+            ref={topRef}
+          />
           {eyeOpen && (
             <div className="relative">
               <img
@@ -661,8 +683,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       <Icon
                         type={TypesIcon.EYEOPEN}
                         width={px(26.47)}
-                        height={px(16.87)}
-                        viewBox="0 0 26.47 16.87"
+                        height={px(17)}
+                        viewBox="0 0 26.47 19"
                       />
                     </div>
                   )}
@@ -676,8 +698,8 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       <Icon
                         type={TypesIcon.EYECLOSE}
                         width={px(26.47)}
-                        height={px(16.87)}
-                        viewBox="0 0 26.47 16.87"
+                        height={px(17)}
+                        viewBox="0 0 26.47 19"
                       />
                     </div>
                   )}
@@ -828,7 +850,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     type={TypesIcon.EYECLOSE}
                     width={px(26.47)}
                     height={px(17)}
-                    viewBox="0 0 26.47 16.87"
+                    viewBox="0 0 26.47 19"
                   />
                 </div>
               )}
@@ -843,7 +865,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     type={TypesIcon.EYEOPEN}
                     width={px(26.47)}
                     height={px(16.87)}
-                    viewBox="0 0 26.47 16.87"
+                    viewBox="0 0 26.47 19"
                   />
                 </div>
               )}
