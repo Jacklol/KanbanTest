@@ -170,13 +170,8 @@ export const GuidePage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet?.contact?.country} ` || ''}</span>
-                {cabinet?.contact?.district && (
-                  <>
-                    <span>/</span>
-                    <span>{` ${cabinet?.contact?.district}` || ''}</span>
-                  </>
-                )}
+                <span>{`${cabinet.contact.country}`}</span>
+                {cabinet.contact?.district && <span>{` / ${cabinet?.contact?.district}`}</span>}
               </p>
             )}
             <div
@@ -192,11 +187,6 @@ export const GuidePage = () => {
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
-                    /* type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    } */
                     type={TypesIcon.LITTLEFEEDBACKSTARBORDER}
                     width={px(15)}
                     height={px(16)}

@@ -180,13 +180,8 @@ export const CompetitionPage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet?.contacts?.country} ` || ''}</span>
-                {cabinet?.contacts?.district && (
-                  <>
-                    <span>/</span>
-                    <span>{` ${cabinet?.contacts?.district}` || ''}</span>
-                  </>
-                )}
+                <span>{`${cabinet.contacts.country}`}</span>
+                {cabinet.contacts?.district && <span>{` / ${cabinet?.contacts?.district}`}</span>}
               </p>
             )}
 
