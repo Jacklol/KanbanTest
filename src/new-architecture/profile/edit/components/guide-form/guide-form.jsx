@@ -408,7 +408,10 @@ export const GuideForm = ({ guide }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contact?.country || !fields?.contact?.region}
+              disabled={
+                !fields?.contact?.country ||
+                (fields?.contact?.country === 'Россия' && !fields?.contact?.region)
+              }
             />
             <StyledInput
               isBorder

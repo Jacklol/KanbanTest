@@ -444,7 +444,10 @@ export const CompetitionForm = ({ competition }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contacts?.country || !fields?.contacts?.region}
+              disabled={
+                !fields?.contacts?.country ||
+                (fields?.contacts?.country === 'Россия' && !fields?.contacts?.region)
+              }
             />
             <StyledInput
               isBorder
