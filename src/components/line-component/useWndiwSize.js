@@ -1,22 +1,22 @@
-import React from 'react';
+import throttle from 'lodash/throttle';
+import React, { useEffect } from 'react';
 
 export function useWindowSize() {
   const [windowSize, setWindowSize] = React.useState({
-    width: undefined,
-    height: undefined,
+    width: window.innerWidth,
+    height: window.innerHeight,
   });
 
-  React.useEffect(() => {
-    let timeoutId;
+  useEffect(() => {
+    const throttledHandleResize = throttle(() => {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }, 250);
 
     function handleResize() {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        setWindowSize({
-          width: window.innerWidth,
-          height: window.innerHeight,
-        });
-      }, 250);
+      throttledHandleResize();
     }
 
     window.addEventListener('resize', handleResize);
@@ -24,9 +24,9 @@ export function useWindowSize() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      clearTimeout(timeoutId);
+      throttledHandleResize.cancel();
     };
-  }, []);
+  }, [windowSize]);
 
   return { ...windowSize };
 }

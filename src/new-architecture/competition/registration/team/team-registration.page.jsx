@@ -43,7 +43,7 @@ export const TeamRegistrationPage = () => {
 
   const changeIdHandler = async event => {
     const inputValue = event.target.value;
-    const regex = /^\d*$/;
+    const regex = /^\d*$/; // only numbers
 
     if (regex.test(inputValue)) {
       setCaptainId(inputValue);
@@ -56,7 +56,7 @@ export const TeamRegistrationPage = () => {
 
   const handlePhoneChange = event => {
     const inputValue = event.target.value;
-    const regex = /^[\d\s()+-]*$/;
+    const regex = /^[\d\s()+-]*$/; // numbers, +, -, (, )
 
     if (regex.test(inputValue) || inputValue === '') {
       setPhone(inputValue);
@@ -125,7 +125,7 @@ export const TeamRegistrationPage = () => {
               isBorder
               placeholder="Телефон капитана"
               value={phone}
-              onChange={e => handlePhoneChange(e)}
+              onChange={handlePhoneChange}
             />
           </div>
           <div className="flex items-center" style={{ gap: px(10), marginBottom: px(25) }}>
