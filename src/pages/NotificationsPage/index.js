@@ -149,6 +149,7 @@ export const NotificationsPage = () => {
                   borderRadius: px(50),
                   height: px(38),
                   paddingLeft: px(15),
+                  paddingRight: px(15),
                 }}
                 className="flex cursor-pointer  items-center border-[1px] border-solid border-[#000000] border-opacity-30 font-normal"
               >
@@ -159,7 +160,7 @@ export const NotificationsPage = () => {
               <SwiperSlide
                 key={item?.id}
                 style={{
-                  width: px(153),
+                  maxWidth: px(153),
                   height: px(38),
                   color: eventId === item ? '#FFFFFF' : '#000000',
                   background: eventId === item ? '#000000' : '#FFFFFF',
