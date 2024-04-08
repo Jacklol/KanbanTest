@@ -1,15 +1,42 @@
 import React, { useRef, useState } from 'react';
 
 import { px } from '../constants/Px';
+import { numberPx } from '../new-architecture/utils';
+
+const scrollToTab = (ref, number) => {
+  setTimeout(() => {
+    const elementPosition = ref.current.getBoundingClientRect().top;
+    const scrollPosition = window.pageYOffset;
+    const distance = elementPosition - numberPx(number);
+    window.scrollTo({
+      top: scrollPosition + distance,
+      behavior: 'smooth',
+    });
+  }, 100);
+};
+
+const SCROLL_HEIGHT = 67;
 
 export const Tabs = ({ tabsArray, setActiveTab }) => {
   const [tab, setTab] = useState(tabsArray[0].title);
   const ref = useRef();
+
+  const handleTabClick = tabsItem => {
+    if (tabsItem.onClick) {
+      scrollToTab(ref, SCROLL_HEIGHT);
+      tabsItem.onClick();
+    } else {
+      scrollToTab(ref, SCROLL_HEIGHT);
+      setTab(tabsItem?.title);
+      setActiveTab(tabsItem?.title);
+    }
+  };
+
   return (
     <div>
       <div className="container relative w-full overflow-x-hidden" style={{ marginBottom: px(20) }}>
-        <div ref={ref} className="absolute" style={{ top: px(-60) }} />
         <div
+          ref={ref}
           className="scrollbar-hidden flex w-full items-center justify-start overflow-x-auto"
           style={{ gap: px(10) }}
         >
@@ -17,16 +44,7 @@ export const Tabs = ({ tabsArray, setActiveTab }) => {
             tabsItem =>
               tabsItem && (
                 <button
-                  onClick={() => {
-                    if (tabsItem.onClick) {
-                      setTimeout(() => ref.current.scrollIntoView({ behavior: 'smooth' }), 100);
-                      tabsItem.onClick();
-                    } else {
-                      setTimeout(() => ref.current.scrollIntoView({ behavior: 'smooth' }), 100);
-                      setTab(tabsItem?.title);
-                      setActiveTab(tabsItem?.title);
-                    }
-                  }}
+                  onClick={() => handleTabClick(tabsItem)}
                   key={tabsItem?.title}
                   type="button"
                   className={`${
