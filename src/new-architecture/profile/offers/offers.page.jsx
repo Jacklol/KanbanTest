@@ -189,10 +189,11 @@ export const OffersPage = () => {
           style={{ top: px(297), left: px(216), zIndex: 6 }}
           icon={{
             type: TypesIcon.PRICE,
-            viewBox: '0 0 23.355 26.228',
-            width: px(23.355),
-            height: px(26.228),
+            viewBox: '0 0 24 27',
+            width: px(24),
+            height: px(27),
             className: '[&_*]:!stroke-[#0A84FE]',
+            fill: 'white',
           }}
           onClick={() => setShowPriceMenuModal(true)}
         />
