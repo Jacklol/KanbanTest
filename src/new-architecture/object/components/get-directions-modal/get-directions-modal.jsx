@@ -5,19 +5,21 @@ import { px } from '../../../utils';
 
 export const GetDirectionsModal = ({ show, onClose, title, directions, contacts }) => (
   <Modal show={show} onClose={onClose} title={title}>
-    <div className="container">
+    <div style={{ marginBottom: px(20) }} className="relative w-full">
       <p
-        className="text-center font-normal"
         style={{
-          marginBottom: px(40),
-          paddingLeft: px(2),
-          paddingRight: px(1),
           fontSize: px(20),
           lineHeight: px(26),
+          paddingLeft: px(15),
+          paddingRight: px(15),
+          fontWeight: 400,
+          marginBottom: px(39),
+          marginTop: px(20),
         }}
+        className="line-clamp-2 text-center"
       >
         {`${contacts?.country ? `${contacts?.country}, ` : ''}${
-          contacts?.region ? `${contacts?.region}, ` : ''
+          contacts?.region ? `${contacts?.region} регион, ` : ''
         }
         ${contacts?.district ? `${contacts?.district}, ` : ''}
         ${contacts?.town ? `${contacts?.town}, ` : ''}

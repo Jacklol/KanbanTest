@@ -2,13 +2,12 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
-import Truncate from 'react-truncate';
 
 import { px } from '../constants/Px';
-import { numberPx } from '../new-architecture/utils';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat } from './line-component';
+import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const Card = ({
   className,
@@ -29,6 +28,8 @@ export const Card = ({
   ...props
 }) => {
   const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `event ${width} ${id}`;
   const navigate = useNavigate();
   const handleClick = objectId =>
     blocked === 'BLOCKED'
@@ -82,10 +83,12 @@ export const Card = ({
             {title && (
               <>
                 <p className="line-clamp-2 font-bold opacity-100">
-                  <span className="break-all">{title.split(' ')[0]} </span>
-                  <Truncate lines={1} width={numberPx(124)}>
-                    {title.split(' ').slice(1).join(' ')}
-                  </Truncate>
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={1}
+                    spanClass="break-all"
+                  />
                 </p>
               </>
             )}
@@ -121,10 +124,10 @@ export const Card = ({
             <div style={{ height: px(35) }}>
               <AddressLineFormat line={addressTitle} isTitle />
             </div>
-            <div style={{ height: px(20) }}>
+            <div style={{ height: px(16) }}>
               <AddressLineFormat line={address} />
             </div>
-            <div style={{ height: px(20) }}>
+            <div style={{ height: px(16) }}>
               <AddressLineFormat line={street} />
             </div>
           </div>

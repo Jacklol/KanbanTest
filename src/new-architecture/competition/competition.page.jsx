@@ -169,7 +169,7 @@ export const CompetitionPage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && cabinet?.contacts?.district && (
+            {cabinet?.contacts?.country && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -180,9 +180,8 @@ export const CompetitionPage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet?.contacts?.country} ` || ''}</span>
-                <span>/</span>
-                <span>{` ${cabinet?.contacts?.district}` || ''}</span>
+                <span>{`${cabinet.contacts.country}`}</span>
+                {cabinet.contacts?.district && <span>{` / ${cabinet?.contacts?.district}`}</span>}
               </p>
             )}
 
@@ -423,7 +422,7 @@ export const CompetitionPage = () => {
                         className="line-clamp-3"
                       >
                         {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
-                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region}, ` : ''
+                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region} регион, ` : ''
                         }
                         ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
                         ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}

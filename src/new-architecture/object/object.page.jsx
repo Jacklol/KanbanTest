@@ -668,7 +668,11 @@ export const ObjectPage = () => {
                       >
                         {`${
                           object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
-                        }${object?.EventContact?.region ? `${object?.EventContact?.region}, ` : ''}
+                        }${
+                          object?.EventContact?.region
+                            ? `${object?.EventContact?.region} регион, `
+                            : ''
+                        }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `

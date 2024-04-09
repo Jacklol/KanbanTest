@@ -388,7 +388,15 @@ export const CompetitionForm = ({ competition }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -401,9 +409,17 @@ export const CompetitionForm = ({ competition }) => {
               id={2}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.region}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    region: e.target.value,
+                    district: e.target.value ? fields.contacts.district : '',
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contacts?.country)}
               title="Регион"
               textOpacity={50}
@@ -428,7 +444,10 @@ export const CompetitionForm = ({ competition }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contacts?.country || !fields?.contacts?.region}
+              disabled={
+                !fields?.contacts?.country ||
+                (fields?.contacts?.country === 'Россия' && !fields?.contacts?.region)
+              }
             />
             <StyledInput
               isBorder

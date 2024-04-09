@@ -98,7 +98,7 @@ export const RestFields = ({ error }) => {
         value={watersideObject?.[0]}
         onChange={watersideObject => changeHandler(watersideObject)}
       />
-      <div className="w-full" >
+      <div className="w-full">
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -125,8 +125,8 @@ export const RestFields = ({ error }) => {
           onClick={() => {
             setShowNumberPicker(true);
           }}
-          className="cursor-pointer font-light text-[#0A84FE]"
-          style={{ fontSize: px(20), lineHeight: px(26) }}
+          className="flex cursor-pointer justify-center font-light text-[#0A84FE]"
+          style={{ minWidth: px(44), fontSize: px(20), lineHeight: px(26) }}
         >
           {number || 0}
         </p>
