@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-unresolved
-import { SwiperSlide } from 'swiper/react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getNotification } from '../../actions/notification';
-import { Banner, DateContainer, FooterSlider, HeaderWithSearch } from '../../components';
+import { Banner, DateContainer, HeaderWithSearch } from '../../components';
 import {
   NotificationTypeInvite,
   NotificationTypeInviteRequest,
@@ -131,7 +131,7 @@ export const NotificationsPage = () => {
             paddingLeft: px(15),
           }}
         >
-          <FooterSlider slidesPerView="auto" gap={10}>
+          <Swiper slidesPerView="auto" spaceBetween={10}>
             <SwiperSlide
               key={0}
               style={{
@@ -159,7 +159,8 @@ export const NotificationsPage = () => {
               <SwiperSlide
                 key={item?.id}
                 style={{
-                  width: px(153),
+                  maxWidth: px(153),
+                  width: 'auto',
                   height: px(38),
                   color: eventId === item ? '#FFFFFF' : '#000000',
                   background: eventId === item ? '#000000' : '#FFFFFF',
@@ -188,7 +189,7 @@ export const NotificationsPage = () => {
                 </div>
               </SwiperSlide>
             ))}
-          </FooterSlider>
+          </Swiper>
         </div>
         <div
           style={{
