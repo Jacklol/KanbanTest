@@ -1,6 +1,5 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import bannerPlaceholder from '../../../../assets/images/banner-placeholder.png';
 import offersBackground from '../../../../assets/images/offers-bg.png';
 import { Icon } from '../../../../components/Icon';
 import { Slider } from '../../../../components/slider';
@@ -66,6 +65,7 @@ const countPrice = (price, eventType) => {
 };
 
 export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventType }) => {
+  const topRef = useRef();
   useEffect(() => {
     if (show) {
       document.documentElement.classList.add('lock');
@@ -103,30 +103,28 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %') {
-          if (+pr.caughtValue.slice(0, -1) > promo) {
-            promo = pr.caughtValue.slice(0, -1);
-          }
+        if (pr.caughtValue && pr.caughtValue !== '0 %' && +pr.caughtValue.slice(0, -1) > promo) {
+          promo = pr.caughtValue.slice(0, -1);
         }
-        if (pr.withNormValue && pr.withNormValue !== '0 %') {
-          if (+pr.withNormValue.slice(0, -1) > promo) {
-            promo = pr.withNormValue.slice(0, -1);
-          }
+        if (
+          pr.withNormValue &&
+          pr.withNormValue !== '0 %' &&
+          +pr.withNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withNormValue.slice(0, -1);
         }
-        if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
-          if (+pr.withoutNormValue.slice(0, -1) > promo) {
-            promo = pr.withoutNormValue.slice(0, -1);
-          }
+        if (
+          pr.withoutNormValue &&
+          pr.withoutNormValue !== '0 %' &&
+          +pr.withoutNormValue.slice(0, -1) > promo
+        ) {
+          promo = pr.withoutNormValue.slice(0, -1);
         }
-        if (pr.helpValue && pr.helpValue !== '0 %') {
-          if (+pr.helpValue.slice(0, -1) > promo) {
-            promo = pr.helpValue.slice(0, -1);
-          }
+        if (pr.helpValue && pr.helpValue !== '0 %' && +pr.helpValue.slice(0, -1) > promo) {
+          promo = pr.helpValue.slice(0, -1);
         }
-        if (pr.cost && pr.cost !== '0 %') {
-          if (+pr.cost.slice(0, -1) > promo) {
-            promo = pr.cost.slice(0, -1);
-          }
+        if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
+          promo = pr.cost.slice(0, -1);
         }
       }
     }
@@ -614,6 +612,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
     [currentSector?.priceGroup?.prices, eventType],
   );
+
+  useEffect(() => {
+    if (topRef?.current) {
+      topRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [eyeOpen]);
+
+  useEffect(() => {
+    if (show) {
+      setEyeOpen(true);
+    }
+  }, [show]);
+
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -626,6 +640,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           }}
         >
           <div style={{ marginBottom: px(60) }}>
+            <div
+              style={{
+                width: px(1),
+                height: px(1),
+              }}
+              ref={topRef}
+            />
+
             {eyeOpen && (
               <div className="relative">
                 <img
@@ -794,7 +816,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       </div>
                     )}
                   </div>
-                  <ObjectOffersSectors sectors={sortedSectors} setCurrentSector={setCurrentSector} />
+                  <ObjectOffersSectors
+                    sectors={sortedSectors}
+                    setCurrentSector={setCurrentSector}
+                  />
                   <ObjectOffersIcons icons={icons} />
                   <ObjectOffersTariffCards tariffCards={tariffCards} />
                 </div>
@@ -821,7 +846,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                     aria-hidden
                     onClick={() => setEyeOpen(true)}
                     className="flex items-center justify-center text-[#0A84FE]"
-                    style={{ height: px(50), width: px(50) }}
+                    style={{ height: px(52), width: px(50) }}
                   >
                     <Icon
                       type={TypesIcon.EYECLOSE}
@@ -1004,7 +1029,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Понтон', value: 'pontoon' },
                         { label: 'Английский', value: 'english' },
                         { label: 'Дикий берег', value: 'wild' },
-                      ].filter(item => currentSector.place.find(place => place.name === item.value))}
+                      ].filter(item =>
+                        currentSector.place.find(place => place.name === item.value),
+                      )}
                     />
                   )}
                   {currentSector?.landscape?.length > 0 && (
@@ -1305,7 +1332,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       ].filter(item => currentSector?.fishType?.includes(item?.value))}
                     />
                   )}
-  
+
                   {eventType === 'REST' && currentSector?.aquazone?.length > 0 && (
                     <FieldGroupView
                       title="Аквазона"
@@ -1444,7 +1471,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Клубные Карты', value: 'club' },
                         { label: 'Промокоды', value: 'promo' },
                         { label: 'Купоны', value: 'ticket' },
-                      ].filter(item => currentSector?.accessGroup?.discounts?.includes(item?.value))}
+                      ].filter(item =>
+                        currentSector?.accessGroup?.discounts?.includes(item?.value),
+                      )}
                     />
                   )}
                   {currentSector?.accessGroup?.booking.length > 0 && (
