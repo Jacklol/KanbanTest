@@ -37,6 +37,7 @@ export const ObjectForm = ({ object }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -396,15 +397,16 @@ export const ObjectForm = ({ object }) => {
                 src: schema.src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+                navigate(`/schemas`, { state: { object, fields, schemasIndex } });
               }}
               onAdd={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+                navigate(`/schemas`, { state: { object, fields, schemasIndex: -1 } });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
           <div className="relative">

@@ -107,10 +107,12 @@ export const ProtocolPage = () => {
         formDateFile.append('cabinetId', id);
         formDateFile.append('type', 'PROTOCOL');
         if (protocol?.find(item => item?.src === image?.src)?.id)
-          await dispatch(updateCompetitionAttachment({
-                data: formDateFile,
-                id: protocol?.find(item => item?.src === image?.src)?.id,
-              }));
+          await dispatch(
+            updateCompetitionAttachment({
+              data: formDateFile,
+              id: protocol?.find(item => item?.src === image?.src)?.id,
+            }),
+          );
         else {
           const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
         }
@@ -185,7 +187,6 @@ export const ProtocolPage = () => {
           </div>
 
           <DynamicImageSlider
-            schemas
             withText
             crop={{ width: 141, height: 215 }}
             clearText={() => setInputsData({ title: '' })}
