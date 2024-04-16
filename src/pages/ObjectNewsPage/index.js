@@ -243,6 +243,34 @@ export const ObjectNewsPage = () => {
     setCurrentFields(defaultFields());
   };
 
+  const haveNotChanged = useMemo(() => {
+    const currentNews = news?.[index];
+
+    const startDateObject = new Date(
+      currentFields?.startDate?.year,
+      selectionsDate?.month?.indexOf(currentFields?.startDate?.month),
+      currentFields?.startDate?.day,
+      currentFields?.startTime?.hour?.split(':')[0],
+      0,
+    );
+
+    const endDateObject = new Date(
+      currentFields?.endDate?.year,
+      selectionsDate?.month?.indexOf(currentFields?.endDate?.month),
+      currentFields?.endDate?.day,
+      currentFields?.endTime?.hour?.split(':')[0],
+      0,
+    );
+
+    return (
+      currentFields?.title === currentNews?.title &&
+      currentFields?.subtitle === currentNews?.subtitle &&
+      currentFields?.body === currentNews?.body &&
+      startDateObject.getTime() === new Date(currentNews?.startsAt)?.getTime() &&
+      endDateObject.getTime() === new Date(currentNews?.endsAt)?.getTime()
+    );
+  }, [JSON.stringify(currentFields), JSON.stringify(news)]);
+
   useEffect(() => {
     dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
@@ -314,6 +342,37 @@ export const ObjectNewsPage = () => {
         : activeType === 'object' || activeType === 'administeredObject'
           ? '/user-object'
           : '/user-guide',
+    );
+  };
+
+  const checkForDisabled = () => {
+    const def = defaultFields();
+    const testFields = {
+      title: currentFields?.title || def.title,
+      subtitle: currentFields?.subtitle || def.subtitle,
+      body: currentFields?.body || def.body,
+      startDate: currentFields?.startDate || def.startDate,
+      endDate: currentFields?.endDate || def.endDate,
+    };
+
+    return (
+      !testFields.body ||
+      !testFields.title ||
+      !testFields.subtitle ||
+      daysBetweenDates(
+        new Date(
+          testFields?.startDate?.year,
+          selectionsDate?.month?.indexOf(testFields?.startDate?.month),
+          testFields?.startDate?.day,
+        ),
+        new Date(
+          testFields?.endDate?.year,
+          selectionsDate?.month?.indexOf(testFields?.endDate?.month),
+          testFields?.endDate?.day,
+        ),
+      ) > 30 ||
+      !images?.[index]?.src ||
+      haveNotChanged
     );
   };
 
@@ -555,24 +614,7 @@ export const ObjectNewsPage = () => {
             height={60}
             borderRadius={0}
             onClick={handleSave}
-            disabled={
-              currentFields.body === '' ||
-              currentFields.title === '' ||
-              currentFields.subtitle === '' ||
-              daysBetweenDates(
-                new Date(
-                  currentFields?.startDate?.year,
-                  selectionsDate?.month?.indexOf(currentFields?.startDate?.month),
-                  currentFields?.startDate?.day,
-                ),
-                new Date(
-                  currentFields?.endDate?.year,
-                  selectionsDate?.month?.indexOf(currentFields?.endDate?.month),
-                  currentFields?.endDate?.day,
-                ),
-              ) > 30 ||
-              !images?.[index]?.src
-            }
+            disabled={checkForDisabled()}
           >
             Опубликовать
           </Button>

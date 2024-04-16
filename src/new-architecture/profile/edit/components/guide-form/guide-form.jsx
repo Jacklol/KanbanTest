@@ -30,6 +30,7 @@ export const GuideForm = ({ guide }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -311,15 +312,16 @@ export const GuideForm = ({ guide }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { guide, fields } });
+                navigate(`/schemas`, { state: { guide, fields, schemasIndex } });
               }}
               onAdd={() => {
-                navigate(`/schemas`, { state: { guide, fields } });
+                navigate(`/schemas`, { state: { guide, fields, schemasIndex: -1 } });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
           <div className="relative">

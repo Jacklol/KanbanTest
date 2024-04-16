@@ -567,6 +567,8 @@ export const ObjectPage = () => {
                               )?.map(item => ({
                                 title: item.title,
                                 src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+                                file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                name: item?.textFileName,
                               }))}
                             />
                           )}

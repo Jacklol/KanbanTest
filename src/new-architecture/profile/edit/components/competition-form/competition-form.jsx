@@ -30,6 +30,8 @@ export const CompetitionForm = ({ competition }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [protocolsIndex, setProtocolsIndex] = useState(0);
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -311,15 +313,16 @@ export const CompetitionForm = ({ competition }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { competition, fields } });
+                navigate(`/schemas`, { state: { competition, fields, schemasIndex } });
               }}
               onAdd={() => {
-                navigate(`/schemas`, { state: { competition, fields } });
+                navigate(`/schemas`, { state: { competition, fields, schemasIndex: -1 } });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
 
@@ -350,12 +353,17 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/protocols`, { state: { competition, fields } })}
-              onAdd={() => navigate(`/protocols`, { state: { competition, fields } })}
+              onEdit={() =>
+                navigate(`/protocols`, { state: { competition, fields, protocolsIndex } })
+              }
+              onAdd={() =>
+                navigate(`/protocols`, { state: { competition, fields, protocolsIndex: -1 } })
+              }
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setProtocolsIndex}
             />
           </div>
           <div className="relative">

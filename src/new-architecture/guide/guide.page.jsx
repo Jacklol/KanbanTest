@@ -374,6 +374,8 @@ export const GuidePage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}
@@ -399,6 +401,8 @@ export const GuidePage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}

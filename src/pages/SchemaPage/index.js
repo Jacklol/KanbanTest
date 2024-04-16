@@ -28,34 +28,13 @@ import { competitionSchemasSelector } from '../../selectors/competition';
 import { schemaObjectSelector } from '../../selectors/get-event';
 import { guideSchemasSelector } from '../../selectors/guide';
 
-// const toBase64Object = file =>
-//   new Promise((res, rej) => {
-//     try {
-//       const fileReader = new FileReader();
-//       let base64;
-//       // eslint-disable-next-line unicorn/prefer-add-event-listener
-//       fileReader.onload = fileLoadedEvent => {
-//         base64 = fileLoadedEvent.target.result;
-//         res({ src: base64, name: file.name });
-//       };
-//       fileReader.readAsDataURL(file);
-//     } catch (error) {
-//       rej(error);
-//     }
-//   });
-
-// const fromBase64Object = file => {
-//   const arr = file?.src?.split(',');
-//   const mime = arr[0].match(/:(.*?);/)[1];
-//   const bstr = atob(arr.at(-1));
-//   let n = bstr.length;
-//   const u8arr = new Uint8Array(n);
-//   // eslint-disable-next-line no-plusplus
-//   while (n--) {
-//     u8arr[n] = bstr.codePointAt(n);
-//   }
-//   return new File([u8arr], file?.name, { type: mime });
-// };
+const getFileFromUrl = async (url, name, defaultType = 'image/jpeg') => {
+  const response = await fetch(url);
+  const data = await response.blob();
+  return new File([data], name, {
+    type: data.type || defaultType,
+  });
+};
 
 export const SchemaPage = () => {
   const dispatch = useDispatch();
@@ -95,16 +74,14 @@ export const SchemaPage = () => {
   };
 
   const currentTitle = useMemo(
-    () => titles?.[currentImage?.key] || '',
+    () => titles?.[currentImage?.key || 0] || '',
     [currentImage?.key, JSON.stringify(titles)],
   );
 
   const currentFile = useMemo(
-    () => files?.[currentImage?.key] || '',
+    () => files?.[currentImage?.key || 0],
     [currentImage?.key, JSON.stringify(files)],
   );
-
-  console.log('FILES', files, currentFile);
 
   useLayoutEffect(() => {
     setImages(
@@ -114,6 +91,23 @@ export const SchemaPage = () => {
       })),
     );
     setTitles(Object.fromEntries(schema?.map((item, key) => [key, item?.title || '']) || []));
+
+    (async () => {
+      const newFiles = Object.fromEntries(
+        (await Promise.all(
+          schema?.map(async (item, key) => {
+            const pdfFile = await getFileFromUrl(
+              `${process.env?.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+              item?.textFileName,
+            );
+
+            return [key, pdfFile];
+          }) || [],
+        )) || [],
+      );
+
+      setFiles(newFiles);
+    })();
   }, [schema]);
 
   useEffect(() => {
@@ -125,7 +119,7 @@ export const SchemaPage = () => {
       sliderController?.addImage &&
       sliderController?.slider?.slides?.length === state?.fields?.schemas?.length
     ) {
-      if (state?.schemasIndex === -1) {
+      if (state?.schemasIndex === -1 && images?.length > 0) {
         sliderController?.addImage();
       } else if (state?.schemasIndex !== undefined) {
         sliderController?.slider?.slideTo?.(state?.schemasIndex);
@@ -192,6 +186,7 @@ export const SchemaPage = () => {
     for (const [i, { image, title, file }] of payload.entries()) {
       const formData = new FormData();
       formData.append('file', await urlToBlob(image, i));
+      formData.append('pdf', file);
       formData.append('title', title);
       formData.append('priority', i);
       formData.append('eventId', id);

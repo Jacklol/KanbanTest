@@ -56,16 +56,15 @@ const Slide = ({ slide }) => {
             gap: px(13),
           }}
           onClick={() => {
-            // eslint-disable-next-line new-cap
-            const doc = new jsPDF();
-            doc.addFileToVFS('Amiri-Regular.ttf', amiriFont);
-            doc.addFont('Amiri-Regular.ttf', 'Amiri', 'normal');
-            doc.setFont('Amiri');
-            doc.addImage(slide.src, 'png', 35, 20, 141, 215);
-            doc.setFontSize(20);
-            doc.setTextColor(0, 0, 0);
-            doc.text(slide.title, 35, 255);
-            doc.save('doc.pdf');
+            fetch(slide?.file)
+              .then(response => response.blob())
+              .then(blob => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = slide?.name;
+                link.click();
+              })
+              .catch(console.error);
           }}
         >
           <span>
@@ -131,7 +130,7 @@ export const SliderMaps = ({ images }) => {
       spaceBetween={8}
       slidesPerView={2}
       modules={[Pagination]}
-      pagination={{ clickable: true }}
+      pagination={{ clickable: true, horizontalClass: 'pagination-maps' }}
       className={`home_page-heroadd ${
         (screenWidthVertical || screenWidthHorizontal) && 'horizontal'
       }`}
@@ -141,6 +140,18 @@ export const SliderMaps = ({ images }) => {
       {images?.map(img => (
         <SwiperSlide key={img.src}>
           <Slide slide={img} />
+          <p
+            className="line-clamp-2 break-all"
+            style={{
+              fontSize: px(15),
+              lineHeight: px(20),
+              fontWeight: 400,
+              marginTop: px(34),
+              height: px(40),
+            }}
+          >
+            {img.title}
+          </p>
         </SwiperSlide>
       ))}
     </Swiper>
