@@ -115,10 +115,10 @@ export const Propagate = ({ onSubmit }) => {
             borderRadius={0}
             color="#000"
             bgColor="#fff"
-            disabled={from === '1' && to === '100'}
+            disabled={from === '1' && to === '1'}
             onClick={() => {
               setFrom('1');
-              setTo('100');
+              setTo('1');
             }}
           >
             Очистить
