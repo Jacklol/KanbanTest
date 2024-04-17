@@ -155,7 +155,7 @@ export const ProtocolPage = () => {
     for (const [i, { image, title, file }] of payload.entries()) {
       const formData = new FormData();
       formData.append('file', await urlToBlob(image, i));
-      formData.append('pdf', file);
+      formData.append('pdf', file, encodeURIComponent(file.name));
       formData.append('title', title);
       formData.append('priority', i);
       formData.append('cabinetId', id);

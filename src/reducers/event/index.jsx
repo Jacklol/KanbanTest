@@ -59,7 +59,7 @@ export const eventObject = createReducer({}, builder => {
               src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
               type: item?.type,
               title: item?.title,
-              textFileName: item?.textFileName,
+              textFileName: decodeURIComponent(item?.textFileName),
               textFileUrl: item?.textFileUrl,
             }))
         : [],

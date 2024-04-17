@@ -30,7 +30,7 @@ export const guide = createReducer({}, builder => {
               src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
               type: item?.type,
               title: item?.title,
-              textFileName: item?.textFileName,
+              textFileName: decodeURIComponent(item?.textFileName),
               textFileUrl: item?.textFileUrl,
             }))
         : [],
