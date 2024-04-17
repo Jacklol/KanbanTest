@@ -74,7 +74,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
-          disabled={disabledButtonSubmit}
+          disabled={disabledButtonSubmit || selectedItems.length === 0}
           data={
             price
               ? hideIfInAGroup

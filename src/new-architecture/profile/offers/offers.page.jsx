@@ -187,13 +187,14 @@ export const OffersPage = () => {
         <CircleButton
           className="!absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
+          noFill
           icon={{
             type: TypesIcon.PRICE,
             viewBox: '0 0 24 27',
             width: px(24),
             height: px(27),
-            className: '[&_*]:!stroke-[#0A84FE]',
             fill: 'white',
+            stroke: '#0A84FE',
           }}
           onClick={() => setShowPriceMenuModal(true)}
         />

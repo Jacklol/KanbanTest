@@ -26,6 +26,7 @@ export const INITIAL_STATE = {
     fish: undefined,
     photos: [],
     schemas: [],
+    price: undefined,
   },
   allowanceGroup: {
     groupNumber: undefined,

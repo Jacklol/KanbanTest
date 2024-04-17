@@ -25,7 +25,9 @@ export const PriceRate = ({
   const handleChange = c => {
     setChecked(c);
     if (onChange) onChange(c);
-    refDiv.current.scrollIntoView();
+    setTimeout(() => {
+      refDiv.current.scrollIntoView();
+    }, 0);
   };
 
   const [priceValue, setPriceValue] = useState(0);

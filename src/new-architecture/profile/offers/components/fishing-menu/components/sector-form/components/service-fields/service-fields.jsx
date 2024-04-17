@@ -43,9 +43,7 @@ export const ServiceFields = ({ error }) => {
   }, [JSON.stringify(sectorFields)]);
 
   const changeHandler = e => {
-    e === undefined
-      ? setSectorFields({ services: e })
-      : setSectorFields({ services: [e] });
+    e === undefined ? setSectorFields({ services: e }) : setSectorFields({ services: [e] });
   };
 
   return (
@@ -185,7 +183,7 @@ export const ServiceFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between" >
+        <div className="flex flex-row items-center justify-between">
           <Button
             fontSize={20}
             lineHeight={26}
@@ -204,6 +202,7 @@ export const ServiceFields = ({ error }) => {
             height={60}
             borderRadius={0}
             color="#fff"
+            disabled={!objectDescription}
             onClick={
               () => {}
               // setSaveDescription({ ...saveDescription, saveFishingDescription: true })

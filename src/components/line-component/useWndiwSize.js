@@ -26,7 +26,7 @@ export function useWindowSize() {
       window.removeEventListener('resize', handleResize);
       throttledHandleResize.cancel();
     };
-  }, [windowSize]);
+  }, []);
 
   return { ...windowSize };
 }

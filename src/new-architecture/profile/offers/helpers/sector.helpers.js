@@ -50,6 +50,13 @@ export const mapSectorToFields = sector => {
       sector?.schemas?.map?.(({ url }) => ({
         src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
       })) ?? def?.schemas,
+    price:
+      sector?.priceGroup?.prices?.filter(({ cost }) => cost)?.length > 0
+        ? Math?.min?.apply?.(
+            null,
+            sector?.priceGroup?.prices?.filter(({ cost }) => cost)?.map(({ cost }) => Number(cost)),
+          )
+        : undefined,
   };
 };
 

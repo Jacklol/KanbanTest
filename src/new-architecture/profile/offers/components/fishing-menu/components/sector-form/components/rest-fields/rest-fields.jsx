@@ -438,6 +438,7 @@ export const RestFields = ({ error }) => {
             height={60}
             borderRadius={0}
             color="#fff"
+            disabled={!objectDescription}
             onClick={
               () => {}
               // setSaveDescription({ ...saveDescription, saveFishingDescription: true })

@@ -3,8 +3,9 @@ import React from 'react';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { ImgLogoHeader } from './header-component/img-logo-header';
 
-export const SearchInputResultsItem = ({ svg, title, location, eventType }) => {
+export const SearchInputResultsItem = ({ svg, title, location, object, eventType }) => {
   const mapSvg = eventType => {
     switch (eventType) {
       case 'guides_education': {
@@ -53,7 +54,9 @@ export const SearchInputResultsItem = ({ svg, title, location, eventType }) => {
   };
   return (
     <div className="search-input-results-item-container">
-      <div className="search-input-results-item-svg">{mapSvg(eventType)}</div>
+      <div className="search-input-results-item-svg">
+        <ImgLogoHeader activeType="object" eventSelectorData={object} />
+      </div>
       <div className="search-input-results-item-content">
         <h3 className="line-clamp-1">{title}</h3>
         <p className="line-clamp-1">{location}</p>

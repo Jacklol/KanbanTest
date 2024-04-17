@@ -22,6 +22,7 @@ export const SearchInputResults = ({
           svg={searchInputResult.svg}
           title={searchInputResult.name}
           location={searchInputResult.region}
+          object={searchInputResult}
           eventTypeId={searchInputResult.eventTypeId}
         />
       ))}

@@ -6,7 +6,7 @@ import { px } from '../../../../../../../../utils';
 
 export const Propagate = ({ onSubmit }) => {
   const [from, setFrom] = useState('1');
-  const [to, setTo] = useState('100');
+  const [to, setTo] = useState('1');
   const [showFromPicker, setShowFromPicker] = useState(false);
   const [showToPicker, setShowToPicker] = useState(false);
 

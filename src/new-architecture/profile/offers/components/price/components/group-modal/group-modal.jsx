@@ -57,6 +57,7 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
+          disabled={selectedItems.length === 0}
           data={
             hideIfInAGroup
               ? locations
