@@ -405,12 +405,15 @@ export const OffersEditPage = () => {
             }}
           />
           <CircleButton
+            noFill
             icon={{
               type: TypesIcon.PRICE,
-              viewBox: '0 0 23.355 26.228',
+              viewBox: '0 0 24 27',
               width: px(23.355),
               height: px(26.228),
-              className: '[&_*]:!stroke-[#0A84FE]',
+              // className: '[&_*]:!stroke-[#0A84FE]',
+              fill: 'white',
+              stroke: '#0A84FE',
             }}
             onClick={() => setShowPriceMenuModal(true)}
           />
