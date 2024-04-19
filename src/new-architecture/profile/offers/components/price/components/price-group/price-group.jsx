@@ -16,7 +16,10 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
 
   const setPriceGroup = fields =>
     setProfile({
-      priceGroup: fields,
+      priceGroup: {
+        ...priceGroup,
+        ...fields,
+      },
     });
 
   const setPromotionGroup = fields =>
@@ -37,8 +40,11 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   const [hide, setHide] = useState(false);
 
   useEffect(() => {
-    if (priceGroup[0]?.sectionGroupId !== data.id) setHide(false);
+    if (priceGroup.id !== data.id) setHide(false);
   }, [priceGroup]);
+
+  console.log('data', data);
+  console.log('PRICE_GROUP', priceGroup);
 
   return (
     <section className="container" style={{ marginBottom: px(20) }}>
@@ -78,7 +84,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
               className="font-normal"
               onClick={async () => {
                 setHide(!hide);
-                setPriceGroup(data.prices);
+                setPriceGroup(data);
                 setPromotionGroup(data.promotions);
                 setDiscountGroup(data.discounts);
                 updateProfile();
@@ -90,7 +96,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 cursor: 'pointer',
               }}
             >
-              {priceGroup[0]?.sectionGroupId === data.id && hide ? 'скрыть' : 'показать'}
+              {priceGroup.id === data.id && hide ? 'скрыть' : 'показать'}
             </button>
           </div>
         </div>
@@ -101,7 +107,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
           Выберите периоды. Установите цены и условия:
         </p>
 
-        {priceGroup[0]?.sectionGroupId === data.id && hide && (
+        {priceGroup.id === data.id && hide && (
           <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
         )}
       </div>

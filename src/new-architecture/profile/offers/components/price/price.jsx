@@ -365,6 +365,7 @@ export const Price = () => {
       </div>
 
       {locations &&
+        priceDiscountAction === 'price' &&
         selectedLocation?.prices
           ?.slice()
           .sort((a, b) => a.id - b.id)
@@ -375,6 +376,36 @@ export const Price = () => {
               key={item.id}
               data={item}
               sectors={selectedLocation.sections?.filter(it => it.sectionGroupId === item.id)}
+            />
+          ))}
+
+      {locations &&
+        priceDiscountAction === 'discount' &&
+        selectedLocation?.discounts
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <PriceGroup
+              priceDiscountAction={priceDiscountAction}
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(it => it.discountId === item.id)}
+            />
+          ))}
+
+      {locations &&
+        priceDiscountAction === 'action' &&
+        selectedLocation?.promotions
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <PriceGroup
+              priceDiscountAction={priceDiscountAction}
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(it => it.promotionId === item.id)}
             />
           ))}
       <div className="container" style={{ marginBottom: px(60) }}>
