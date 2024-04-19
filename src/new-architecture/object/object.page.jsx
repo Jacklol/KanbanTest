@@ -646,10 +646,12 @@ export const ObjectPage = () => {
                         <ScrollButtonsContainer>
                           <CircleButton
                             onClick={() => {
-                              setShowClubCards(true);
+                              // setShowClubCards(true);
                             }}
                             icon={{
                               type: TypesIcon.RUBLE,
+                              width: px(24),
+                              height: px(24),
                             }}
                             className="text-[#0A84FE]"
                           />
