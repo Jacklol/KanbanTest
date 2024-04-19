@@ -1,11 +1,8 @@
 import { request } from '@/helpers/api/request';
 
-export const blockEventAdmin = async ({eventAdminId, data}) => {
-  const response = await request({
+export const blockEventAdmin = async ({ eventAdminId, data }) =>
+  request({
     url: `event-admin/${eventAdminId}`,
     method: 'PUT',
-    data
+    data,
   });
-
-  return response;
-};

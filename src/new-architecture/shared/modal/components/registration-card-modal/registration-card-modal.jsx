@@ -11,7 +11,6 @@ import { getRegistrationCard } from '../../../../../actions/profile';
 import { Banner } from '../../../../../components/banner';
 import { Icon } from '../../../../../components/Icon';
 import { Slider } from '../../../../../components/slider';
-import { addLeadingZeros } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { px } from '../../../../utils/px';
 import { Modal } from '../../modal';
@@ -43,10 +42,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   // mapped received information
   const registrationCardInformation = useMemo(
     () => ({
-      id: `ID: ${addLeadingZeros(registrationCardData?.id) || '0000'}`,
+      id: `ID: ${registrationCardData?.id || ''}`,
       name: `${registrationCardData?.name || ''} ${registrationCardData?.surname || ''}`,
-      recommends:
-        registrationCardData?.recommends?.map(r => `ID: ${addLeadingZeros(r.recommendedId)}`) || [],
+      recommends: registrationCardData?.recommends?.map(r => `ID: ${r?.recommendedId || ''}`) || [],
       sportAchievementsTeam: registrationCardData?.sportAchivments?.team || '',
       sportAchievementsClub: registrationCardData?.sportAchivments?.club || '',
       sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',

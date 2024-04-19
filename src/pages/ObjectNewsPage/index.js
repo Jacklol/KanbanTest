@@ -1,8 +1,12 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable sonarjs/no-duplicate-string */
+/* eslint-disable no-shadow */
+/* eslint-disable no-restricted-syntax */
 /* eslint-disable no-await-in-loop */
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable unicorn/prefer-spread */
 // eslint-disable-next-line import/no-extraneous-dependencies
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -13,6 +17,12 @@ import {
   updateCompetitionNews,
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
+import {
+  createGuideNews,
+  deleteGuideNews,
+  getGuideCabinet,
+  updateGuideNews,
+} from '../../actions/guide';
 import { addNews, deleteNews, updateNews } from '../../actions/news';
 import { Button, PeriodDatepicker } from '../../components';
 import { getDaysInMonth, selectionsDate, timeDate } from '../../constants/Component';
@@ -24,35 +34,113 @@ import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionNewsSelector, competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, newsObjectSelector } from '../../selectors/get-event';
+import { guideNewsSelector, guideSelector } from '../../selectors/guide';
+
+const getMonth = month =>
+  month === '01'
+    ? 'Январь'
+    : month === '02'
+      ? 'Февраль'
+      : month === '03'
+        ? 'Март'
+        : month === '04'
+          ? 'Апрель'
+          : month === '05'
+            ? 'Май'
+            : month === '06'
+              ? 'Июнь'
+              : month === '07'
+                ? 'Июль'
+                : month === '08'
+                  ? 'Август'
+                  : month === '09'
+                    ? 'Сентябрь'
+                    : month === '10'
+                      ? 'Октябрь'
+                      : month === '11'
+                        ? 'Ноябрь'
+                        : 'Декабрь';
+
+const getNextMonth = month =>
+  month === 'Январь'
+    ? 'Февраль'
+    : month === 'Февраль'
+      ? 'Март'
+      : month === 'Март'
+        ? 'Апрель'
+        : month === 'Апрель'
+          ? 'Май'
+          : month === 'Май'
+            ? 'Июнь'
+            : month === 'Июнь'
+              ? 'Июль'
+              : month === 'Июль'
+                ? 'Август'
+                : month === 'Август'
+                  ? 'Сентябрь'
+                  : month === 'Сентябрь'
+                    ? 'Октябрь'
+                    : month === 'Октябрь'
+                      ? 'Ноябрь'
+                      : month === 'Ноябрь'
+                        ? 'Декабрь'
+                        : 'Январь';
+
+const daysBetweenDates = (date1, date2) => {
+  const diffInTime = date2.getTime() - date1.getTime();
+  return Math.round(diffInTime / (1000 * 3600 * 24));
+};
+
+const defaultFields = () => {
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  const currentMonth = currentDate.getMonth();
+  const currentDay = currentDate.getDate();
+  const currentHour = currentDate?.getHours();
+
+  return {
+    title: '',
+    subtitle: '',
+    body: '',
+    startTime: {
+      hour: `${currentHour}:00`,
+    },
+    endTime: {
+      hour: `${currentHour}:00`,
+    },
+    startDate: {
+      day: `${currentDay}` || '1',
+      month: selectionsDate?.month[currentMonth] || 'Январь',
+      year: `${currentYear}` || '2024',
+    },
+    endDate: {
+      day: `${currentDay}` || '1',
+      month: getNextMonth(selectionsDate?.month[currentMonth]) || 'Январь',
+      year:
+        `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}` ||
+        '2024',
+    },
+  };
+};
 
 export const ObjectNewsPage = () => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const [index, setIndex] = useState(0);
   const activeType = useSelector(authActiveType);
-  const data = useSelector(
-    activeType === 'competition' || activeType === 'administeredCompetition'
-      ? competitionSelector
-      : eventObjectSelector,
-  );
   const news = useSelector(
     activeType === 'competition' || activeType === 'administeredCompetition'
       ? competitionNewsSelector
-      : newsObjectSelector,
+      : activeType === 'object' || activeType === 'administeredObject'
+        ? newsObjectSelector
+        : guideNewsSelector,
   );
   const navigate = useNavigate();
 
   const id = useSelector(authActiveIdSelector);
 
-  const date = new Date();
-  const hour = date?.getHours();
-  const currentYear = date.getFullYear();
-  const currentMonth = date.getMonth();
-  const currentDay = date.getDate();
   const [showPicker, setShowPicker] = useState(false);
   const [pickerId, setPickerId] = useState(1);
-
-  const [imgArray, setImgArray] = useState(news);
 
   const [images, setImages] = useState(
     news?.map((item, key) => ({
@@ -61,270 +149,135 @@ export const ObjectNewsPage = () => {
     })),
   );
 
-  useEffect(() => {
-    setImgArray(news);
-    setImages(
-      news?.map((item, key) => ({
-        src: item.images.slice().sort((a, b) => a.id - b.id)[item.images.length - 1].url,
-        key,
-      })),
-    );
-  }, [news]);
+  const currentImage = useMemo(() => images?.[index], [index, JSON.stringify(images)]);
 
-  const getMonth = month =>
-    month === '01'
-      ? 'Январь'
-      : month === '02'
-        ? 'Февраль'
-        : month === '03'
-          ? 'Март'
-          : month === '04'
-            ? 'Апрель'
-            : month === '05'
-              ? 'Май'
-              : month === '06'
-                ? 'Июнь'
-                : month === '07'
-                  ? 'Июль'
-                  : month === '08'
-                    ? 'Август'
-                    : month === '09'
-                      ? 'Сентябрь'
-                      : month === '10'
-                        ? 'Октябрь'
-                        : month === '11'
-                          ? 'Ноябрь'
-                          : 'Декабрь';
+  console.log('CURRENT IMAGE', currentImage);
 
-  const getNextMonth = month =>
-    month === 'Январь'
-      ? 'Февраль'
-      : month === 'Февраль'
-        ? 'Март'
-        : month === 'Март'
-          ? 'Апрель'
-          : month === 'Апрель'
-            ? 'Май'
-            : month === 'Май'
-              ? 'Июнь'
-              : month === 'Июнь'
-                ? 'Июль'
-                : month === 'Июль'
-                  ? 'Август'
-                  : month === 'Август'
-                    ? 'Сентябрь'
-                    : month === 'Сентябрь'
-                      ? 'Октябрь'
-                      : month === 'Октябрь'
-                        ? 'Ноябрь'
-                        : month === 'Ноябрь'
-                          ? 'Декабрь'
-                          : 'Январь';
+  const [fieldsArray, setFieldsArray] = useState();
 
-  const [time, setTime] = useState({
-    hour: data?.startsAt ? data?.startsAt.slice(16, 21) : `${hour}:00` || '1',
-  });
+  const setCurrentFields = value => {
+    const newFieldsArray = { ...fieldsArray };
+    newFieldsArray[currentImage?.key || 0] = value;
+    setFieldsArray(newFieldsArray);
+  };
 
-  const [startDate, setStartDate] = useState({
-    day: data?.startsAt ? data?.startsAt.slice(8, 10) : `${currentDay}` || '1',
-    month: data?.startsAt
-      ? getMonth(data?.startsAt.slice(5, 7))
-      : selectionsDate?.month[currentMonth] || 'Январь',
-    year: data?.startsAt ? data?.startsAt.slice(0, 4) : `${currentYear}` || '2024',
-  });
-
-  const [endTime, setEndTime] = useState({
-    hour: data?.endsAt ? data?.endsAt.slice(16, 21) : `${hour}:00` || '1',
-  });
-
-  const [endDate, setEndDate] = useState({
-    day: data?.endsAt ? data?.endsAt.slice(8, 10) : `${currentDay}` || '1',
-    month: data?.endsAt
-      ? getMonth(data?.endsAt.slice(5, 7))
-      : getNextMonth(selectionsDate?.month[currentMonth]) || 'Январь',
-    year: data?.endsAt
-      ? data?.endsAt.slice(0, 4)
-      : `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}` ||
-        '2024',
-  });
-
-  const [inputsData, setInputsData] = useState({
-    title: (news && news[index]?.title) || '',
-    subtitle: (news && news[index]?.subtitle) || '',
-    body: (news && news[index]?.body) || '',
-  });
-
-  useEffect(
-    () =>
-      setInputsData({
-        title: (news && news[index]?.title) || '',
-        subtitle: (news && news[index]?.subtitle) || '',
-        body: (news && news[index]?.body) || '',
-      }),
-    [index, news],
+  const currentFields = useMemo(
+    () => fieldsArray?.[currentImage?.key || 0] || '',
+    [currentImage?.key, JSON.stringify(fieldsArray)],
   );
 
   useEffect(() => {
-    setInputsData({
-      title:
-        news?.find(
-          item =>
-            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
-        )?.title ||
-        news?.find(
-          item =>
-            `${process.env.REACT_APP_STATIC_URL}${
-              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
-            }` === images[index]?.src,
-        )?.title ||
-        '',
-      subtitle:
-        news?.find(
-          item =>
-            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
-        )?.subtitle ||
-        news?.find(
-          item =>
-            `${process.env.REACT_APP_STATIC_URL}${
-              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
-            }` === images[index]?.src,
-        )?.subtitle ||
-        '',
-      body:
-        news?.find(
-          item =>
-            `${item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url}` ===
-            images[index]?.src,
-        )?.body ||
-        news?.find(
-          item =>
-            `${process.env.REACT_APP_STATIC_URL}${
-              item?.images.slice().sort((a, b) => a.id - b.id)[item?.images.length - 1]?.url
-            }` === images[index]?.src,
-        )?.body ||
-        '',
-    });
-  }, [JSON.stringify(images), index]);
+    setImages(
+      news?.map((item, key) => ({
+        src: `${process.env?.REACT_APP_STATIC_URL}${
+          item.images.slice().sort((a, b) => a.id - b.id)[item.images.length - 1].url
+        }`,
+        key,
+      })),
+    );
 
-  const longTerm = () => {
-    setTime({ hour: `${hour}:00` });
-    setEndTime({ hour: `${hour}:00` });
-    setStartDate({
-      day: `${currentDay}`,
-      month: selectionsDate?.month[currentMonth],
-      year: `${currentYear}`,
-    });
-    setEndDate({
-      day: `${currentDay}`,
-      month: getNextMonth(selectionsDate?.month[currentMonth]),
-      year: `${selectionsDate?.month[currentMonth] === 'Декабрь' ? currentYear + 1 : currentYear}`,
-    });
-  };
+    setFieldsArray(
+      Object.fromEntries(
+        news?.map(({ title, subtitle, body, startsAt: isoStartDate, endsAt: isoEndDate }, key) => {
+          const startDate = new Date(isoStartDate);
+          const endDate = new Date(isoEndDate);
+
+          const startYear = startDate.getFullYear();
+          const startMonth = startDate.getMonth();
+          const startDay = startDate.getDate();
+          const startHour = startDate?.getHours();
+
+          const endYear = endDate.getFullYear();
+          const endMonth = endDate.getMonth();
+          const endDay = endDate.getDate();
+          const endHour = endDate?.getHours();
+
+          return [
+            key,
+            {
+              title,
+              subtitle,
+              body,
+              startTime: { hour: `${startHour}:00` },
+              endTime: { hour: `${endHour}:00` },
+              startDate: {
+                day: `${startDay}`,
+                month: selectionsDate?.month[startMonth],
+                year: `${startYear}`,
+              },
+              endDate: {
+                day: `${endDay}`,
+                month: selectionsDate?.month[endMonth],
+                year: `${endYear}`,
+              },
+            },
+          ];
+        }) || [],
+      ),
+    );
+  }, [JSON.stringify(news)]);
 
   const openPicker = value => {
     setPickerId(value);
     setShowPicker(true);
   };
 
-  const del = async () => {
+  const del = async defaultId => {
     await dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
-        ? deleteCompetitionNews({ id: news[index]?.id })
-        : deleteNews({ id: news[index]?.id }),
+        ? deleteCompetitionNews({ id: defaultId || news[index]?.id })
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? deleteNews({ id: defaultId || news[index]?.id })
+          : deleteGuideNews({ id: defaultId || news[index]?.id }),
     );
     await dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? getCompetitionCabinet({ id })
-        : getEvent({ id }),
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? getEvent({ id })
+          : getGuideCabinet({ id }),
     );
   };
 
-  const handleDelete = () => {
-    del();
-  };
-
   const handleClear = () => {
-    setInputsData({
-      title: '',
-      subtitle: '',
-      body: '',
-      startsAt: '',
-      endsAt: '',
-    });
-
-    setTime({
-      hour: `${hour}:00` || '1',
-    });
-
-    setStartDate({
-      day: `${currentDay}` || '1',
-      month: selectionsDate?.month[currentMonth] || 'Январь',
-      year: `${currentYear}` || '2023',
-    });
-
-    setEndTime({
-      hour: `${hour}:00` || '1',
-    });
-
-    setEndDate({
-      day: `${currentDay}` || '1',
-      month: selectionsDate?.month[currentMonth] || 'Январь',
-      year: `${currentYear}` || '2023  ',
-    });
+    setCurrentFields(defaultFields());
   };
 
-  const datePickerArray = [
-    {
-      singleItem: true,
-      title: 'Время',
-      data: timeDate,
-      pickerValue: time,
-      setPickerValue: setTime,
-      date: undefined,
-    },
-    {
-      singleItem: false,
-      title: 'Календарь. Период',
-      data: {
-        ...selectionsDate,
-        day: selectionsDate?.day?.slice(
-          0,
-          1 + getDaysInMonth(startDate?.year, getMonth(startDate?.month)),
-        ),
-      },
-      pickerValue: startDate,
-      setPickerValue: setStartDate,
-      date: undefined,
-    },
-    {
-      singleItem: true,
-      title: 'Время',
-      data: timeDate,
-      pickerValue: endTime,
-      setPickerValue: setEndTime,
-    },
-    {
-      singleItem: false,
-      title: 'Календарь. Период',
-      data: {
-        ...selectionsDate,
-        day: selectionsDate?.day?.slice(
-          0,
-          1 + getDaysInMonth(endDate?.year, getMonth(endDate?.month)),
-        ),
-      },
-      pickerValue: endDate,
-      setPickerValue: setEndDate,
-    },
-  ];
+  const haveNotChanged = useMemo(() => {
+    const currentNews = news?.[index];
+
+    const startDateObject = new Date(
+      currentFields?.startDate?.year,
+      selectionsDate?.month?.indexOf(currentFields?.startDate?.month),
+      currentFields?.startDate?.day,
+      currentFields?.startTime?.hour?.split(':')[0],
+      0,
+    );
+
+    const endDateObject = new Date(
+      currentFields?.endDate?.year,
+      selectionsDate?.month?.indexOf(currentFields?.endDate?.month),
+      currentFields?.endDate?.day,
+      currentFields?.endTime?.hour?.split(':')[0],
+      0,
+    );
+
+    return (
+      currentFields?.title === currentNews?.title &&
+      currentFields?.subtitle === currentNews?.subtitle &&
+      currentFields?.body === currentNews?.body &&
+      startDateObject.getTime() === new Date(currentNews?.startsAt)?.getTime() &&
+      endDateObject.getTime() === new Date(currentNews?.endsAt)?.getTime()
+    );
+  }, [JSON.stringify(currentFields), JSON.stringify(news)]);
 
   useEffect(() => {
     dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? getCompetitionCabinet({ id })
-        : getEvent({ id }),
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? getEvent({ id })
+          : getGuideCabinet({ id }),
     );
   }, [id]);
 
@@ -332,308 +285,94 @@ export const ObjectNewsPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-    if (index !== null && index !== undefined && imgArray) {
-      /* setInputsData({
-        title: imgArray[index]?.title,
-        subtitle: imgArray[index]?.subtitle,
-        body: imgArray[index]?.body,
-      }); */
-      /* parseISO8601WithTimezone(data?.startsAt.slice(16, 21)) */
-      setTime({
-        hour:
-          imgArray[index]?.startsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.startsAt
-            ? new Date(
-                news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )?.startsAt,
-              )
-                .toString()
-                .slice(16, 21)
-            : `${hour}:00` || '1',
-      });
-      setEndTime({
-        hour:
-          imgArray[index]?.endsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.endsAt
-            ? new Date(
-                news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )?.endsAt,
-              )
-                .toString()
-                .slice(16, 21)
-            : `${hour}:00` || '1',
-      });
-      setStartDate({
-        day:
-          imgArray[index]?.startsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.startsAt
-            ? new Date(
-                news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )?.startsAt,
-              )
-                .toString()
-                .slice(8, 10)
-            : `${currentDay}` || '1',
-        month:
-          imgArray[index]?.startsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.startsAt
-            ? getMonth(
-                news
-                  ?.find(
-                    item =>
-                      item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                      `${process.env.REACT_APP_STATIC_URL}${
-                        item?.images[item?.images.length - 1]?.url
-                      }` === images[index]?.src,
-                  )
-                  ?.startsAt.slice(5, 7),
-              )
-            : selectionsDate?.month[currentMonth] || 'Январь',
-        year:
-          imgArray[index]?.startsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.startsAt
-            ? news
-                ?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )
-                ?.startsAt.slice(0, 4)
-            : `${currentYear}` || '2024',
-      });
-      setEndDate({
-        day:
-          imgArray[index]?.endsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.endsAt
-            ? new Date(
-                news?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )?.endsAt,
-              )
-                .toString()
-                .slice(8, 10)
-            : `${currentDay}` || '1',
-        month:
-          imgArray[index]?.endsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.endsAt
-            ? getMonth(
-                news
-                  ?.find(
-                    item =>
-                      item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                      `${process.env.REACT_APP_STATIC_URL}${
-                        item?.images[item?.images.length - 1]?.url
-                      }` === images[index]?.src,
-                  )
-                  ?.endsAt.slice(5, 7),
-              )
-            : selectionsDate?.month[currentMonth] || 'Январь',
-        year:
-          imgArray[index]?.endsAt &&
-          news?.find(
-            item =>
-              item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-              `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-                images[index]?.src,
-          )?.endsAt
-            ? news
-                ?.find(
-                  item =>
-                    item?.images[item?.images.length - 1]?.url === images[index]?.src ||
-                    `${process.env.REACT_APP_STATIC_URL}${
-                      item?.images[item?.images.length - 1]?.url
-                    }` === images[index]?.src,
-                )
-                ?.endsAt.slice(0, 4)
-            : `${currentYear}` || '2024',
-      });
-    }
-  }, [index, imgArray]);
-
   const handleSave = async () => {
-    /* const formData = new FormData();
-    formData.append('title', inputsData.title);
-    formData.append('subtitle', inputsData.subtitle);
-    formData.append('body', inputsData.body);
-    formData.append('startsAt', toISO8601(startDate, time));
-    formData.append('endsAt', toISO8601(endDate, endTime));
-    formData.append('eventId', id); */
-    if (news && news[index]?.id && images[index].src) {
-      for (const [i, image] of images.entries()) {
-        const formData = new FormData();
-        formData.append(
-          'title',
-          i === index
-            ? inputsData?.title
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.title || inputsData?.title,
-        );
-        formData.append(
-          'subtitle',
-          i === index
-            ? inputsData?.subtitle
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.subtitle || inputsData?.subtitle,
-        );
-        formData.append(
-          'body',
-          i === index
-            ? inputsData?.body
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.body || inputsData?.body,
-        );
-        formData.append('priority', i);
-        formData.append('eventId', id);
-        formData.append('competitionId', id);
-        formData.append(
-          'startsAt',
-          i === index
-            ? toISO8601(startDate, time)
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.startsAt,
-        ); // ?
-        formData.append(
-          'endsAt',
-          i === index
-            ? toISO8601(endDate, endTime)
-            : news?.find(
-                item =>
-                  item?.images[item?.images.length - 1]?.url === image?.src ||
-                  `${process.env.REACT_APP_STATIC_URL}${
-                    item?.images[item?.images.length - 1]?.url
-                  }` === image?.src,
-              )?.startsAt,
-        ); // ?
-        const newsId = news?.find(
-          item =>
-            item?.images[item?.images.length - 1]?.url === image?.src ||
-            `${process.env.REACT_APP_STATIC_URL}${item?.images[item?.images.length - 1]?.url}` ===
-              image?.src,
-        )?.id;
-        if (newsId)
-          await dispatch(
-            activeType === 'competition' || activeType === 'administeredCompetition'
-              ? updateCompetitionNews({
-                  data: formData,
-                  id: newsId,
-                })
-              : updateNews({
-                  data: formData,
-                  id: newsId,
-                }),
-          );
-        else {
-          formData.append('files', await urlToBlob(image.src));
-          const { payload } = await dispatch(
-            activeType === 'competition' || activeType === 'administeredCompetition'
-              ? createCompetitionNews(formData)
-              : addNews(formData),
-          );
-        }
-      }
-    } else {
+    const payload = images
+      ?.map(({ src, key }) => ({
+        image: src,
+        fields: fieldsArray[Number(key)],
+      }))
+      .filter(({ image, fields }) => image && fields?.title && fields?.subtitle && fields?.body);
+
+    // DELETE ALL NEWS
+    await Promise.all(news?.map(s => del(s.id)));
+
+    for (const [i, { image, fields }] of payload.entries()) {
       const formData = new FormData();
-      formData.append('files', await urlToBlob(images[index].src));
-      formData.append('title', inputsData.title);
-      formData.append('subtitle', inputsData.subtitle);
-      formData.append('body', inputsData.body);
-      formData.append('startsAt', toISO8601(startDate, time));
-      formData.append('endsAt', toISO8601(endDate, endTime));
+      formData.append('files', await urlToBlob(image, i));
+      formData.append('title', fields.title);
+      formData.append('subtitle', fields.subtitle);
+      formData.append('body', fields.body);
+      formData.append(
+        'startsAt',
+        toISO8601(
+          fields?.startDate || defaultFields()?.startDate,
+          fields?.startTime || defaultFields()?.startTime,
+        ),
+      );
+      formData.append(
+        'endsAt',
+        toISO8601(
+          fields?.endDate || defaultFields()?.endDate,
+          fields?.endTime || defaultFields()?.endTime,
+        ),
+      );
       formData.append('competitionId', id);
+      formData.append('guideId', id);
       formData.append('eventId', id);
-      formData.append('priority', index);
+      formData.append('priority', i);
       await dispatch(
         activeType === 'competition' || activeType === 'administeredCompetition'
           ? createCompetitionNews(formData)
-          : addNews(formData),
+          : activeType === 'object' || activeType === 'administeredObject'
+            ? addNews(formData)
+            : createGuideNews(formData),
       );
     }
+
     dispatch(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? getCompetitionCabinet({ id })
-        : getEvent({ id }),
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? getEvent({ id })
+          : getGuideCabinet({ id }),
     );
     navigate(
       activeType === 'competition' || activeType === 'administeredCompetition'
         ? '/user-competition'
-        : '/user-object',
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? '/user-object'
+          : '/user-guide',
+    );
+  };
+
+  const checkForDisabled = () => {
+    const def = defaultFields();
+    const testFields = {
+      title: currentFields?.title || def.title,
+      subtitle: currentFields?.subtitle || def.subtitle,
+      body: currentFields?.body || def.body,
+      startDate: currentFields?.startDate || def.startDate,
+      endDate: currentFields?.endDate || def.endDate,
+    };
+
+    return (
+      !testFields.body ||
+      !testFields.title ||
+      !testFields.subtitle ||
+      daysBetweenDates(
+        new Date(
+          testFields?.startDate?.year,
+          selectionsDate?.month?.indexOf(testFields?.startDate?.month),
+          testFields?.startDate?.day,
+        ),
+        new Date(
+          testFields?.endDate?.year,
+          selectionsDate?.month?.indexOf(testFields?.endDate?.month),
+          testFields?.endDate?.day,
+        ),
+      ) > 30 ||
+      !images?.[index]?.src ||
+      haveNotChanged
     );
   };
 
@@ -645,13 +384,15 @@ export const ObjectNewsPage = () => {
             navigate(
               activeType === 'competition' || activeType === 'administeredCompetition'
                 ? '/user-competition'
-                : '/user-object',
+                : activeType === 'object' || activeType === 'administeredObject'
+                  ? '/user-object'
+                  : '/user-guide',
             )
           }
         />
         <div
           style={{
-            marginTop: px(29),
+            marginTop: px(25),
           }}
         >
           <div
@@ -673,9 +414,9 @@ export const ObjectNewsPage = () => {
 
             <p
               className="whitespace-pre-wrap  font-normal"
-              style={{ fontSize: px(15), lineHeight: px(20) }}
+              style={{ fontSize: px(15), lineHeight: px(20), paddingTop: px(5) }}
             >
-              {`Создавайте и Привлекайте.\nСамая важная часть вашего мира`}
+              {`Работа с сервисом будет возможна,\nесли Вы заполните все формы`}
             </p>
           </div>
 
@@ -697,41 +438,66 @@ export const ObjectNewsPage = () => {
               paddingLeft: px(15),
               paddingRight: px(15),
               paddingBottom: px(10),
-              paddingTop: px(20),
+              paddingTop: px(25),
             }}
           >
+            <div
+              style={{
+                paddingBottom: px(20),
+              }}
+            >
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+              >
+                Логотип. Открытка, ...
+              </p>
+              <p
+                className="font-normal"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+              >
+                Редактируйте по вашему усмотрению
+              </p>
+            </div>
+
             <Textarea
               maxLength={36}
-              placeholder="Введите текст не более 36 знаков"
+              placeholder={`Введите текст не более\n36 знаков`}
               title="1. Заголовок на обложке"
               textareaHight={px(90)}
               style={{
                 height: px(130),
-                marginBottom: px(20),
+                marginBottom: px(10),
                 paddingTop: px(4),
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
-              value={inputsData.title}
+              value={currentFields.title || defaultFields().title || ''}
               onChange={title =>
-                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
+                setCurrentFields({ ...currentFields, title: capitalizeFirstLetter(title) })
               }
             />
             <Textarea
               maxLength={40}
-              placeholder="Введите текст не более 40 знаков"
+              placeholder={`Введите текст не более\n40 знаков`}
               title="2. Подзаголовок"
               textareaHight={px(90)}
               style={{
                 height: px(130),
-                marginBottom: px(20),
+                marginBottom: px(10),
                 paddingTop: px(4),
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
-              value={inputsData.subtitle}
+              value={currentFields.subtitle || defaultFields().subtitle || ''}
               onChange={subtitle =>
-                setInputsData({ ...inputsData, subtitle: capitalizeFirstLetter(subtitle) })
+                setCurrentFields({ ...currentFields, subtitle: capitalizeFirstLetter(subtitle) })
               }
             />
             <Textarea
@@ -745,8 +511,10 @@ export const ObjectNewsPage = () => {
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
-              value={inputsData.body}
-              onChange={body => setInputsData({ ...inputsData, body: capitalizeFirstLetter(body) })}
+              value={currentFields.body || defaultFields().body || ''}
+              onChange={body =>
+                setCurrentFields({ ...currentFields, body: capitalizeFirstLetter(body) })
+              }
             />
           </div>
         </div>
@@ -764,7 +532,7 @@ export const ObjectNewsPage = () => {
             }}
             className="font-normal"
           >
-            Действие новости
+            Срок действия
           </p>
           <p
             style={{
@@ -777,11 +545,62 @@ export const ObjectNewsPage = () => {
             Активность новости не более 30 дней
           </p>
           <PeriodDatepicker
-            time={time}
-            datePickerArray={datePickerArray}
-            startDate={startDate}
-            endTime={endTime}
-            endDate={endDate}
+            time={currentFields?.startTime || defaultFields().startTime}
+            endTime={currentFields?.endTime || defaultFields().endTime}
+            startDate={currentFields?.startDate || defaultFields().startDate}
+            endDate={currentFields?.endDate || defaultFields().endDate}
+            datePickerArray={[
+              {
+                singleItem: true,
+                title: 'Время',
+                data: timeDate,
+                pickerValue: currentFields?.startTime || defaultFields().startTime,
+                setPickerValue: startTime => setCurrentFields({ ...currentFields, startTime }),
+                date: undefined,
+              },
+              {
+                singleItem: false,
+                title: 'Календарь. Период',
+                data: {
+                  ...selectionsDate,
+                  day: selectionsDate?.day?.slice(
+                    0,
+                    1 +
+                      getDaysInMonth(
+                        (currentFields?.startDate || defaultFields().startDate)?.year,
+                        getMonth((currentFields?.startDate || defaultFields().startDate)?.month),
+                      ),
+                  ),
+                },
+                pickerValue: currentFields?.startDate || defaultFields().startDate,
+                setPickerValue: startDate => setCurrentFields({ ...currentFields, startDate }),
+                date: undefined,
+              },
+              {
+                singleItem: true,
+                title: 'Время',
+                data: timeDate,
+                pickerValue: currentFields?.endTime || defaultFields().endTime,
+                setPickerValue: endTime => setCurrentFields({ ...currentFields, endTime }),
+              },
+              {
+                singleItem: false,
+                title: 'Календарь. Период',
+                data: {
+                  ...selectionsDate,
+                  day: selectionsDate?.day?.slice(
+                    0,
+                    1 +
+                      getDaysInMonth(
+                        (currentFields?.endDate || defaultFields().endDate)?.year,
+                        getMonth((currentFields?.endDate || defaultFields().endDate)?.month),
+                      ),
+                  ),
+                },
+                pickerValue: currentFields?.endDate || defaultFields().endDate,
+                setPickerValue: endDate => setCurrentFields({ ...currentFields, endDate }),
+              },
+            ]}
             openPicker={openPicker}
             gap={14}
             show={showPicker}
@@ -791,18 +610,13 @@ export const ObjectNewsPage = () => {
           />
           <Button
             className="w-full cursor-pointer border-[1px] border-solid border-[#dddddd]"
-            marginTop={40}
+            marginTop={35}
             height={60}
             borderRadius={0}
             onClick={handleSave}
-            disabled={
-              inputsData.body === '' ||
-              inputsData.title === '' ||
-              inputsData.subtitle === '' ||
-              !images[index]?.src
-            }
+            disabled={checkForDisabled()}
           >
-            Применить
+            Опубликовать
           </Button>
           <div
             style={{
@@ -818,7 +632,13 @@ export const ObjectNewsPage = () => {
               }}
               className="cursor-pointer font-normal text-[#0A84FE]"
               onClick={() => {
-                longTerm();
+                setCurrentFields({
+                  ...currentFields,
+                  startTime: defaultFields().startTime,
+                  endTime: defaultFields().endTime,
+                  startDate: defaultFields().startDate,
+                  endDate: defaultFields().endDate,
+                });
               }}
               onKeyDown={() => {}}
             >
@@ -831,10 +651,10 @@ export const ObjectNewsPage = () => {
               }}
               className="font-normal text-[#FA0303]"
               onClick={() => {
-                handleDelete();
+                del();
               }}
               onKeyDown={() => {
-                handleDelete();
+                del();
               }}
             >
               Удалить новость

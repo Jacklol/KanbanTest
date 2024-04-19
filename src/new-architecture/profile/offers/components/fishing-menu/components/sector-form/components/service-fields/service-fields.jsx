@@ -43,9 +43,7 @@ export const ServiceFields = ({ error }) => {
   }, [JSON.stringify(sectorFields)]);
 
   const changeHandler = e => {
-    e === undefined
-      ? setSectorFields({ services: e })
-      : setSectorFields({ services: [e] });
+    e === undefined ? setSectorFields({ services: e }) : setSectorFields({ services: [e] });
   };
 
   return (
@@ -78,7 +76,7 @@ export const ServiceFields = ({ error }) => {
         value={services?.[0]}
         onChange={services => changeHandler(services)}
       />
-      <div className="w-full" style={{ paddingTop: px(4) }}>
+      <div className="w-full">
         <StyledInput
           isBorder
           onChange={({ target: { value: name } }) => setSectorFields({ name })}
@@ -105,8 +103,8 @@ export const ServiceFields = ({ error }) => {
           onClick={() => {
             setShowNumberPicker(true);
           }}
-          className="cursor-pointer font-light text-[#0A84FE]"
-          style={{ fontSize: px(20), lineHeight: px(26) }}
+          className="flex cursor-pointer justify-center font-light text-[#0A84FE]"
+          style={{ minWidth: px(44), fontSize: px(20), lineHeight: px(26) }}
         >
           {number || 0}
         </p>
@@ -185,7 +183,7 @@ export const ServiceFields = ({ error }) => {
             setSectorFields({ objectDescription: capitalizeFirstLetter(objectDescription) })
           }
         />
-        <div className="flex flex-row items-center justify-between" >
+        <div className="flex flex-row items-center justify-between">
           <Button
             fontSize={20}
             lineHeight={26}
@@ -204,6 +202,7 @@ export const ServiceFields = ({ error }) => {
             height={60}
             borderRadius={0}
             color="#fff"
+            disabled={!objectDescription}
             onClick={
               () => {}
               // setSaveDescription({ ...saveDescription, saveFishingDescription: true })

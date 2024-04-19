@@ -73,6 +73,7 @@ export const userObjectData = props => [
     viewBox: '0 0 27.41 19.172',
     link: 'card-types',
     bottom: px(22.9),
+    personal: true,
   },
   {
     id: 8,
@@ -111,7 +112,7 @@ export const userObjectData = props => [
     width: 23.423,
     height: 23.423,
     viewBox: '0 0 23.423 23.423',
-    link: 'user-object',
+    link: 'profile/edit#contacts',
     bottom: px(23.8),
   },
   {

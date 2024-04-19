@@ -99,7 +99,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
   useEffect(() => {
     onChangeStart(
       `${startDate?.year}-${getMonthBack(startDate?.month)}-${getDay(startDate?.day)}T${
-        time?.hour
+        time?.hour.length < 5 ? `0${time?.hour}` : time?.hour
       }:00.000Z`,
     );
   }, [time, startDate]);
@@ -108,7 +108,7 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
     if (onChangeEnd)
       onChangeEnd(
         `${endDate?.year}-${getMonthBack(endDate?.month)}-${getDay(endDate?.day)}T${
-          endTime?.hour
+          endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
         }:00.000Z`,
       );
   }, [endTime, endDate]);
@@ -207,12 +207,14 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
                           : el?.id === 3
                             ? `${endTime?.hour}`
                             : el?.id === 2
-                              ? `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
+                              ? `${
+                                  +startDate?.day.length < 2 ? `0${startDate?.day}` : startDate?.day
+                                }.${
                                   selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
                                     ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                     : selectionsDate?.month?.indexOf(startDate?.month) + 1
                                 }.${String(startDate?.year).slice(2, 4)}`
-                              : `${+endDate?.day < 10 ? `0${endDate?.day}` : endDate?.day}.${
+                              : `${+endDate?.day.length < 2 ? `0${endDate?.day}` : endDate?.day}.${
                                   selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
                                     ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                     : selectionsDate?.month?.indexOf(endDate?.month) + 1

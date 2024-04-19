@@ -13,19 +13,14 @@ import { StyledInput } from './styled-input';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
-  // current input values
   const [searchNumberCardValue, setSearchNumberCardValue] = useState('');
   const [searchPhoneNumberValue, setSearchPhoneNumberValue] = useState('');
   const [searchProfileIdValue, setSearchProfileIdValue] = useState('');
-  // received arrays depend on request
   const [receivedСardHolder, setReceivedCardHolder] = useState([]);
   const [receivedProfileId, setReceivedProfileId] = useState([]);
-  // open modal depend on request
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
-  useEffect(() => {
-    console.log(receivedProfileId);
-  }, [receivedProfileId]);
+
   const onClickButtonGetProfileCardHolders = async () => {
     try {
       if (searchPhoneNumberValue === '' && searchProfileIdValue === '') {
@@ -66,12 +61,15 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
       console.error('Error fetching card holder:', error);
     }
   };
-  useEffect(() => {
-    console.log(receivedProfileId);
-  }, [receivedProfileId]);
+
+  const handleClose = () => {
+    onClose();
+    setSearchNumberCardValue('');
+  };
+
   return (
     <>
-      <Modal title="Клубные карты" isOpen={isOpen} onClose={onClose} isLine>
+      <Modal title="Клубные карты" isOpen={isOpen} onClose={handleClose} isLine>
         <div
           style={{
             padding: `${px(0)} ${px(15)} ${px(49)} ${px(15)}`,
@@ -142,7 +140,9 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="font-normal "
           >
-            Поиск Клубной карты по номеру карты {!profileId && 'или ID кабинета владельца'}
+            {profileId
+              ? 'Поиск Клубной карты по номеру карты'
+              : 'Поиск Клубной карты по номеру телефона или ID кабинета владельца'}
           </p>
 
           {buttonTitle && (
@@ -151,7 +151,14 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               marginTop={43}
               height={60}
               borderRadius={0}
-              onClick={profileId ? onClickButtonGetCardHolder : onClickButtonGetProfileCardHolders}
+              onClick={() => {
+                if (profileId) {
+                  onClickButtonGetCardHolder();
+                } else {
+                  onClickButtonGetProfileCardHolders();
+                  onClose();
+                }
+              }}
             >
               Найти
             </Button>

@@ -70,34 +70,28 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       return false;
     }
 
-    if (locationCategory === 'FISHING') {
-      if (!place?.length) {
-        setError('place');
-        document.querySelector?.('#place')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'FISHING' && !place?.length) {
+      setError('place');
+      document.querySelector?.('#place')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
-    if (locationCategory === 'REST') {
-      if (!watersideObject?.length) {
-        setError('watersideObject');
-        document.querySelector?.('#watersideObject')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'REST' && !watersideObject?.length) {
+      setError('watersideObject');
+      document.querySelector?.('#watersideObject')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
-    if (locationCategory === 'SERVICE') {
-      if (!services?.length) {
-        setError('services');
-        document.querySelector?.('#services')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'SERVICE' && !services?.length) {
+      setError('services');
+      document.querySelector?.('#services')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
     return true;
@@ -108,8 +102,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       <div
         className="flex justify-center"
         style={{
-          marginTop: px(20),
-          marginBottom: px(20),
+          marginTop: locationCategory === 'FISHING' ? px(11) : px(20),
+          marginBottom: locationCategory === 'FISHING' ? px(20) : px(20),
         }}
       >
         <Sector sector={sectorFields} />
@@ -123,7 +117,7 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       {locationCategory === 'FISHING' && (
         <div
           className="flex-column flex"
-          style={{ marginTop: px(25), gap: px(15), marginBottom: px(37.9) }}
+          style={{ marginTop: px(25), gap: px(15), marginBottom: px(20) }}
         >
           <div className="flex flex-row items-center justify-between">
             <p
@@ -159,12 +153,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
             <p
               aria-hidden
               onClick={() => {
-                // setDataPickerId(8);
-                // setShow(true);
                 setShowNumberPicker(true);
               }}
-              className="cursor-pointer font-light text-[#0A84FE]"
-              style={{ fontSize: px(20), lineHeight: px(26) }}
+              className="flex cursor-pointer justify-center font-light text-[#0A84FE]"
+              style={{ minWidth: px(44), fontSize: px(20), lineHeight: px(26) }}
             >
               {number || 0}
             </p>
@@ -197,11 +189,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
         </div>
       )}
       <div style={{ paddingBottom: locationCategory !== 'SERVICE' && px(20) }}>
-        {locationCategory === 'FISHING' && <FishingFields error={error} />}
-        {locationCategory === 'REST' && <RestFields error={error} />}
-        {locationCategory === 'SERVICE' && <ServiceFields error={error} />}
+        {locationCategory === 'FISHING' && <FishingFields type={locationCategory} error={error} />}
+        {locationCategory === 'REST' && <RestFields type={locationCategory} error={error} />}
+        {locationCategory === 'SERVICE' && <ServiceFields type={locationCategory} error={error} />}
       </div>
-
       {locationCategory === 'FISHING' && (
         <>
           <CreateSimilar onSubmit={similar => setSectorFields(mapSectorToFields(similar))} />

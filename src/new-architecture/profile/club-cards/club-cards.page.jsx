@@ -5,10 +5,10 @@ import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
+import { getProfile } from '../../../actions/profile';
 import { getCardHolderCards } from '../../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../../api/card-holder/delete-card-holder';
-import { getProfile } from '../../../api/profile';
-import { Button, FooterSlider, SearchCardModal } from '../../../components';
+import { Button, CustomAlert, FooterSlider, SearchCardModal } from '../../../components';
 import { LoyalCard } from '../../../components/loyal-card';
 import { TruncatedText } from '../../../components/trancated-text';
 import { formattedExpirationDate } from '../../../constants/Function';
@@ -30,6 +30,7 @@ export const ClubCardsPage = () => {
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
+  const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
   const dispatch = useDispatch();
   const profile = useSelector(profileSelector);
   useEffect(() => {
@@ -64,13 +65,16 @@ export const ClubCardsPage = () => {
       console.error('Error deleting card:', error);
     } finally {
       setDisabledButtonDelete(false);
+      setShowAlertDeleteCard(false);
     }
   };
-
   const sortedCards = useMemo(() => {
+    if (sortOption.id === 5) {
+      return cards && cards.length > 0 ? cards.filter(c => c.status === 'BLOCKED') : [];
+    }
     if (sortOption.id === 6) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.deletedAt !== null).sort(sortOption.cb)
+        ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
         : [];
     }
     if (sortOption.id === 7) {
@@ -110,6 +114,7 @@ export const ClubCardsPage = () => {
       })),
     [sortedCards],
   );
+
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/profile')} />
@@ -207,7 +212,6 @@ export const ClubCardsPage = () => {
                       value: sortedCards?.[activeIndex]?.card?.receiptConditions,
                     },
                   ]}
-                  cardHolder
                 />
                 <CardInformation
                   key={`cardInfoDropDowns-${activeIndex}`}
@@ -259,11 +263,10 @@ export const ClubCardsPage = () => {
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
                 {sortOption?.id !== 6 && (
                   <Button
-                    onClick={() => onClickButtonDelete(sortedCards[activeIndex]?.id)}
+                    onClick={() => setShowAlertDeleteCard(true)}
                     className="w-full"
                     height={60}
                     borderRadius={0}
@@ -336,7 +339,6 @@ export const ClubCardsPage = () => {
                 className="text-[#0A84FE]"
               />
             )}
-
             {sortedCards.length > 0 && (
               <CircleButton
                 onClick={() => {
@@ -366,6 +368,17 @@ export const ClubCardsPage = () => {
               />
             )}
           </ScrollButtonsContainer>
+          {showAlertDeleteCard && (
+            <CustomAlert
+              onClickButtonSubmit={async () => {
+                onClickButtonDelete(sortedCards[activeIndex]?.id);
+              }}
+              onClickButtonClose={() => setShowAlertDeleteCard(false)}
+              title="Подтвердить удаление клубной карты?"
+              buttonLeftText="Отмена"
+              buttonRightText="Да"
+            />
+          )}
         </div>
       </main>
     </div>

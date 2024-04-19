@@ -3,22 +3,19 @@
 import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
-import im1 from '@assets/images/im1.png';
-import im2 from '@assets/images/im2.png';
 import clubCardsObject from '@assets/images/object-club-cards.png';
+import statisticsImage from '@assets/images/object-statistics.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
+import { Map, YMaps } from '@pbe/react-yandex-maps';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Map, YMaps } from 'react-yandex-maps';
 
 import { getObjectFeedbackNoAuth } from '../../actions/event-review';
 import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback';
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../../assets/images/banner-placeholder.png';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
 import { authSelector } from '../../selectors/auth';
@@ -29,7 +26,6 @@ import {
   feedbackSelectorNoAuth,
 } from '../../selectors/event-review';
 import { favouritesSelector } from '../../selectors/favourites';
-import { newsObjectSelector } from '../../selectors/get-event';
 import { TypesIcon } from '../../types/TypesIcon';
 import { CircleButton, Icon } from '../shared';
 import { ScrollButtonsContainer } from '../shared/scroll-buttons-container/scroll-buttons-container';
@@ -58,11 +54,8 @@ export const ObjectPage = () => {
     data: { object },
   } = useObject();
 
-  const rating = auth
-    ? useSelector(feedbackRatingSelector)
-    : useSelector(feedbackRatingSelectorNoAuth);
+  const rating = useSelector(auth ? feedbackRatingSelector : feedbackRatingSelectorNoAuth);
 
-  const news = useSelector(newsObjectSelector);
   const [eventType, setEventType] = useState();
   const [showClubCards, setShowClubCards] = useState(false);
   const [activeTab, setActiveTab] = useState('');
@@ -142,7 +135,7 @@ export const ObjectPage = () => {
 
           <main>
             <div className="relative" style={{ marginBottom: px(75) }}>
-              <div style={{ height: px(250) }}>
+              <div style={{ height: px(183) }}>
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
@@ -152,14 +145,7 @@ export const ObjectPage = () => {
                     alt="heroImage"
                     className="h-full w-full object-cover"
                   />
-                ) : (
-                  // <img
-                  //   className="h-full w-full object-cover"
-                  //   src={bannerPlaceholder}
-                  //   alt="banner-placeholder"
-                  // />
-                  <div />
-                )}
+                ) : null}
               </div>
               <div
                 className="absolute z-10 overflow-hidden bg-white shadow-[0_4px_3px_0px_rgba(0,0,0,0.16)]"
@@ -181,10 +167,7 @@ export const ObjectPage = () => {
                     alt="heroImage"
                     className="w-full"
                   />
-                ) : (
-                  // <img src={avatarPlaceholder} alt="avatar-placeholder" />
-                  <div />
-                )}
+                ) : null}
               </div>
             </div>
             <div
@@ -479,12 +462,12 @@ export const ObjectPage = () => {
                           Галерея
                         </p>
                         <Slider
-                          images={object?.EventAttachment?.filter(
-                            item => item.type === 'GALLERY',
-                          )?.map(image => ({
-                            type: 'image',
-                            src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
-                          }))}
+                          images={object?.EventAttachment?.filter(item => item.type === 'GALLERY')
+                            ?.sort((a, b) => a.priority - b.priority)
+                            ?.map(image => ({
+                              type: 'image',
+                              src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
+                            }))}
                           setShowSearch={setShowSearch}
                           // sliderInRegistrationCard
                           sliderInObjectCard
@@ -530,7 +513,7 @@ export const ObjectPage = () => {
                   title: 'Условия и правила',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight:
@@ -570,7 +553,7 @@ export const ObjectPage = () => {
                     title: 'Карты, Схемы',
                     body: (
                       <div
-                        className="cursor-pointer"
+                        className="container cursor-pointer"
                         style={{
                           marginBottom: px(40),
                           minHeight:
@@ -582,16 +565,21 @@ export const ObjectPage = () => {
                             <SliderMaps
                               images={object?.EventAttachment?.filter(
                                 item => item.type === 'SCHEMA',
-                              )?.map(item => ({
-                                title: item.title,
-                                src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
-                              }))}
+                              )
+                                ?.sort((a, b) => a.priority - b.priority)
+                                ?.map(item => ({
+                                  title: item.title,
+                                  src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
+                                }))}
                             />
                           )}
                       </div>
                     ),
                   },
                 {
+                  // eslint-disable-next-line sonarjs/no-duplicate-string
                   title: 'Клубные карты',
                   body: (
                     <div
@@ -635,22 +623,40 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      <div
-                        className="rounded-[50%] bg-[#A1C935]"
-                        style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
-                      />
                       <p
                         className="text-center font-normal"
-                        style={{ marginBottom: px(28), fontSize: px(15), lineHeight: px(20) }}
+                        style={{
+                          marginBottom: px(-20),
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          position: 'relative',
+                        }}
                       >
                         Аналитика. Опыт. Исследования
                       </p>
+                      <img src={statisticsImage} alt="statistics" style={{ width: '100%' }} />
+
                       <p
                         className="text-center font-normal text-[#0A84FE]"
-                        style={{ fontSize: px(15), lineHeight: px(20) }}
+                        style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(30) }}
                       >
-                        Доступна в Текущих и Прошлых Бронях
+                        Доступна по Подписке
                       </p>
+                      {activeTab === 'Статистика' && (
+                        <ScrollButtonsContainer>
+                          <CircleButton
+                            onClick={() => {
+                              // setShowClubCards(true);
+                            }}
+                            icon={{
+                              type: TypesIcon.RUBLE,
+                              width: px(24),
+                              height: px(24),
+                            }}
+                            className="text-[#0A84FE]"
+                          />
+                        </ScrollButtonsContainer>
+                      )}
                     </div>
                   ),
                 },
@@ -658,7 +664,7 @@ export const ObjectPage = () => {
                   title: 'Зал славы',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="container cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Зал славы' ? `calc(100dvh - ${px(60)})` : '0',
@@ -685,7 +691,11 @@ export const ObjectPage = () => {
                       >
                         {`${
                           object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
-                        }${object?.EventContact?.region ? `${object?.EventContact?.region}, ` : ''}
+                        }${
+                          object?.EventContact?.region
+                            ? `${object?.EventContact?.region} регион, `
+                            : ''
+                        }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `
@@ -807,7 +817,6 @@ export const ObjectPage = () => {
           icons={icons}
           activeLocation={activeLocation}
           setActiveLocation={setActiveLocation}
-          activeTarifIndex={1}
           setShowSearch={setShowSearch}
           event={object}
         />

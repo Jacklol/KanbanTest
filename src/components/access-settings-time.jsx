@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-nested-template-literals */
 import React, { useEffect, useState } from 'react';
 
 import {
@@ -96,9 +97,6 @@ export const AccessSettingsTime = ({
     });
   };
 
-  /* const { openStart, openEnd, isOpen } = allowanceGroup || {}; */
-  console.log(end, 'start');
-
   const [time, setTime] = useState({ hour: start?.slice(11, 16) || `${hour}:00` });
   const [startDate, setStartDate] = useState({
     year: start?.slice(0, 4) || `${currentYear}`,
@@ -127,20 +125,20 @@ export const AccessSettingsTime = ({
         ? setAllownaceGroup({
             blockStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
               startDate.day,
-            )}T${time.hour}:00.085Z`,
+            )}T${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00.085Z`,
             blockEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
-              endTime.hour
+              endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
             }:00.085Z`,
           })
         : setAllownaceGroup({
             openStart: `${startDate.year}-${getMonthBack(startDate.month)}-${getDay(
               startDate.day,
-            )}T${time.hour}:00.085Z`,
+            )}T${time?.hour.length < 5 ? `0${time?.hour}` : time?.hour}:00.085Z`,
             openEnd: `${endDate.year}-${getMonthBack(endDate.month)}-${getDay(endDate.day)}T${
-              endTime.hour
+              endTime?.hour.length < 5 ? `0${endTime?.hour}` : endTime?.hour
             }:00.085Z`,
           }),
-    [time, startDate, endTime, endDate],
+    [time, startDate, endTime, endDate, checked],
   );
 
   return (
@@ -151,7 +149,7 @@ export const AccessSettingsTime = ({
         title="Календарь"
         setShow={setShow}
         show={show}
-        isDate={id === 2 || (id === 4 && true)}
+        isDate={id === 2 || id === 4}
         data={
           id === 2 || id === 4
             ? {

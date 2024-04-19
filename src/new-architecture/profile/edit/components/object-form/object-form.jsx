@@ -11,11 +11,24 @@ import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Compo
 import { addLeadingZeros } from '../../../../../constants/Function';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
-import { BackButton, CircleButton, DynamicImageSlider, Textarea } from '../../../../shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+  Textarea,
+} from '../../../../shared';
 import { px } from '../../../../utils';
 import { useProfile } from '../../../hooks';
 import { getInitialFields, mapObjectToFields } from './helpers/object.helpers';
 import { updateProfile } from './services/object.service';
+
+const PHONE_TIMES = {
+  mainPhoneStartTime: 'mainPhoneStartTime',
+  mainPhoneEndTime: 'mainPhoneEndTime',
+  secondaryPhoneStartTime: 'secondaryPhoneStartTime',
+  secondaryPhoneEndTime: 'secondaryPhoneEndTime',
+};
 
 export const ObjectForm = ({ object }) => {
   const [fields, setFields] = useState();
@@ -24,6 +37,7 @@ export const ObjectForm = ({ object }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -49,7 +63,10 @@ export const ObjectForm = ({ object }) => {
     return () => window.removeEventListener('scroll', scrollHandler);
   }, [fields, object]);
 
-  const { updateFunction: updateProfileFunction } = useProfile();
+  const {
+    updateFunction: updateProfileFunction,
+    data: { object: profileObject },
+  } = useProfile();
 
   const navigate = useNavigate();
 
@@ -72,20 +89,39 @@ export const ObjectForm = ({ object }) => {
     setShow(true);
   };
 
-  const setMainPhoneStartTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneStartTime: value?.hour } });
+  const setPhoneTime = (fieldName, value) => {
+    setFields(prevFields => ({
+      ...prevFields,
+      contacts: {
+        ...prevFields.contacts,
+        [fieldName]: value?.hour,
+      },
+    }));
+  };
 
-  const setMainPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, mainPhoneEndTime: value?.hour } });
-
-  const setSecondaryPhoneStartTime = value =>
-    setFields({
-      ...fields,
-      contacts: { ...fields.contacts, secondaryPhoneStartTime: value?.hour },
-    });
-
-  const setSecondaryPhoneEndTime = value =>
-    setFields({ ...fields, contacts: { ...fields.contacts, secondaryPhoneEndTime: value?.hour } });
+  const setPikerValue = value => {
+    if (id === 6) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.mainPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.mainPhoneEndTime, value);
+        return;
+      }
+    }
+    if (id === 7) {
+      if (isPeriod === 'start') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneStartTime, value);
+        return;
+      }
+      if (isPeriod === 'end') {
+        setPhoneTime(PHONE_TIMES.secondaryPhoneEndTime, value);
+        // eslint-disable-next-line no-useless-return
+        return;
+      }
+    }
+  };
 
   return (
     <>
@@ -95,17 +131,7 @@ export const ObjectForm = ({ object }) => {
         setShow={setShow}
         show={show}
         data={timeDate}
-        setPickerValue={
-          id === 6 && isPeriod === 'start'
-            ? setMainPhoneStartTime
-            : id === 6 && isPeriod === 'end'
-              ? setMainPhoneEndTime
-              : id === 7 && isPeriod === 'start'
-                ? setSecondaryPhoneStartTime
-                : id === 7 && isPeriod === 'end'
-                  ? setSecondaryPhoneEndTime
-                  : () => {}
-        }
+        setPickerValue={setPikerValue}
         pickerValue={{
           hour:
             id === 6 && isPeriod === 'start'
@@ -371,18 +397,21 @@ export const ObjectForm = ({ object }) => {
                 src: schema.src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+                navigate(`/schemas`, { state: { object, fields, schemasIndex } });
               }}
               onAdd={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+                navigate(`/schemas`, { state: { object, fields, schemasIndex: -1 } });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
-
+          <div className="relative">
+            <div id="contacts" className="absolute" style={{ top: px(-60) }} />
+          </div>
           <p
             className="whitespace-pre-wrap font-light"
             style={{ fontSize: px(32), lineHeight: px(43) }}
@@ -411,7 +440,15 @@ export const ObjectForm = ({ object }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -424,9 +461,17 @@ export const ObjectForm = ({ object }) => {
               id={2}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.region}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    region: e.target.value,
+                    district: e.target.value ? fields.contacts.district : '',
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contacts?.country)}
               title="Регион"
               textOpacity={50}
@@ -651,21 +696,16 @@ export const ObjectForm = ({ object }) => {
               bluePlaceholder
             />
             <StyledInput
-              isBorder
               id={15}
               country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.secondaryWebsiteLink}
-              onChange={e =>
-                setFields({
-                  ...fields,
-                  contacts: { ...fields.contacts, secondaryWebsiteLink: e.target.value },
-                })
-              }
-              title="Web-страница сайта"
+              value={`ID: ${profileObject?.id}`}
+              onChange={() => {}}
+              title="ID кабинета"
               textOpacity={50}
-              placeholder="Прикрепить"
+              placeholder=""
+              bigTitle
               placeholderOpacity
-              bluePlaceholder
+              disabled
             />
             <StyledInput
               id={16}
@@ -680,14 +720,7 @@ export const ObjectForm = ({ object }) => {
               disabled
             />
           </form>
-          <div
-            id="scroll"
-            style={{
-              bottom: px(-8),
-            }}
-            className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${showClearButton ? 'opacity-100' : 'opacity-0'} `}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               onClick={() => setFields(getInitialFields(object))}
               icon={{
@@ -699,7 +732,7 @@ export const ObjectForm = ({ object }) => {
                 fill: '#0a84fe',
               }}
             />
-          </div>
+          </ScrollButtonsContainer>
         </div>
       </div>
     </>

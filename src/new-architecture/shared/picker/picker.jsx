@@ -22,6 +22,7 @@ export const Picker = ({
   changeDocumentType,
   onClose,
   type,
+  group,
   dontSetDefaultValue,
   ...rest
 }) => {
@@ -38,8 +39,12 @@ export const Picker = ({
     }
   }, [defaultValue]);
 
-  const handleClick = () => {
-    if (onChange) onChange(value);
+  useEffect(() => {
+    if (onChange && group) onChange(value);
+  }, [value]);
+
+  const handleClick = async () => {
+    if (onChange) await onChange(value);
     if (type === 'datePeriod') {
       if (id === 1) saveEmptyFile(fileType);
       onClick(value, true);

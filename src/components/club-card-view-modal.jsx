@@ -50,6 +50,7 @@ export const ClubCardViewModal = ({
     }
     return () => document.documentElement.classList.remove('lock');
   }, [showCardTypeView]);
+
   return (
     <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
@@ -185,14 +186,12 @@ export const ClubCardViewModal = ({
                       title: { label: 'Срок действия' },
                       value: formattedExpirationDate(data?.openUntill),
                     },
-                    {
+                    data?.card?.cardPaymentType !== 'FREE' && {
                       id: 4,
                       title: { label: 'Условия получения' },
                       value: data?.card?.receiptConditions,
-                      disabled: data?.card?.cardPaymentType === 'FREE',
                     },
                   ]}
-                  cardHolder
                 />
                 <CardInformation
                   handleComponentClick={handleComponentClick}
@@ -243,7 +242,6 @@ export const ClubCardViewModal = ({
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
                 {!removeDeleteButton && (
                   <Button

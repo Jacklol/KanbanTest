@@ -5,17 +5,18 @@ import { useNavigate } from 'react-router';
 import { deleteCompetitionAdmin, getCompetitionCabinet } from '../../actions/competition/thunks';
 import { getEvent } from '../../actions/event';
 import { deleteEventAdmin } from '../../actions/event-admin/thunks';
+import { deleteGuideAdmin, getGuideCabinet } from '../../actions/guide';
 import { getProfile } from '../../actions/profile';
 import { deleteAdmin, getAdmins } from '../../actions/profile-admin';
-import avatarPlaceholder from '../../assets/images/avatar-placeholder.png';
 import { AdminManager, CustomAlert, Main, TruncatedText } from '../../components';
 import { Icon } from '../../components/Icon';
-import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
+import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import { competitionEventsSelector, competitionSelector } from '../../selectors/competition';
+import { competitionSelector } from '../../selectors/competition';
 import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -31,6 +32,7 @@ export const AccountControl = () => {
   const activeType = useSelector(authActiveType);
   const event = useSelector(eventObjectSelector);
   const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
   const adm = useSelector(adminsSelector);
 
   const admins =
@@ -38,7 +40,9 @@ export const AccountControl = () => {
       ? event?.EventAdmin
       : activeType === 'competition'
         ? competition?.admins
-        : adm;
+        : activeType === 'guide'
+          ? guide?.admins
+          : adm;
   const name = useSelector(nameObjectSelector);
   const linkToMenu =
     activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
@@ -57,32 +61,24 @@ export const AccountControl = () => {
         ? deleteEventAdmin({ profileAdminId: adminId })
         : activeType === 'competition'
           ? deleteCompetitionAdmin({ profileAdminId: adminId })
-          : deleteAdmin({ profileAdminId: adminId }),
+          : activeType === 'guide'
+            ? deleteGuideAdmin({ profileAdminId: adminId })
+            : deleteAdmin({ profileAdminId: adminId }),
     );
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   };
   useEffect(() => {
     dispatch(getProfile());
     if (activeType === 'object') dispatch(getEvent({ id: activeId }));
     if (activeType === 'competition') dispatch(getCompetitionCabinet({ id: activeId }));
+    if (activeType === 'guide') dispatch(getGuideCabinet({ id: activeId }));
   }, []);
   useEffect(() => {
     dispatch(getAdmins());
   }, []);
 
-  const getImageUrl = () => {
-    if (activeType === 'object') {
-      const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
-      if (logo) {
-        return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
-      }
-    }
-    const avatar = profile?.avatar?.url;
-    if (avatar) {
-      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
-    }
-  };
   return (
     <Main
       title="Управление кабинетом"
@@ -93,25 +89,36 @@ export const AccountControl = () => {
           ? '/user-object'
           : activeType === 'competition'
             ? '/user-competition'
-            : '/profile'
+            : activeType === 'guide'
+              ? '/user-guide'
+              : '/profile'
       }
+      fixed
+      paddingTop={85}
     >
-      <TruncatedText
-        data={{
-          textBefore:
-            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
-          textAfter:
-            'Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...Управляйте кабинетом, объектами и услугами вместе с друзьями или сотрудниками...',
-          lines: 3,
+      <div
+        style={{
+          paddingTop: px(5),
         }}
-      />
+      >
+        <TruncatedText
+          data={{
+            textBefore:
+              'Управляйте кабинетом, обьектами или услугами вместе с сотрудниками, родственниками или друзьями... ',
+            textAfter:
+              'Управляйте кабинетом, обьектами или услугами вместе с сотрудниками, родственниками или друзьями. Управляющий имеет все права. Администраторы не имеют доступ к важным настройкам кабинета и разделам. Доступна история посещений и функция быстрой блокировки доступа в кабинет ',
+            lines: 3,
+          }}
+        />
+      </div>
+
       <p
         className="font-normal text-[#0a84fe]"
         style={{
           fontSize: px(15),
           lineHeight: px(20),
           paddingTop: px(13),
-          paddingBottom: px(33),
+          paddingBottom: px(27),
         }}
       >
         Пригласить для общего управления
@@ -119,31 +126,36 @@ export const AccountControl = () => {
       <div
         className="flex flex-row"
         style={{
-          paddingBottom: px(10),
+          paddingBottom: px(15),
           gap: px(10),
         }}
       >
-        {getImageUrl() ? (
-          <img
-            className="rounded-[50%]"
-            src={getImageUrl()}
-            alt="user"
-            style={{
-              height: px(60),
-              width: px(60),
-            }}
-          />
-        ) : (
-          <div
-            style={{ height: px(60), width: px(60) }}
-            className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-          >
-            <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
-              {profile?.name?.charAt(0)?.toUpperCase() || ''}
-            </p>
-          </div>
-        )}
-
+        <div
+          style={{
+            paddingTop: px(5),
+          }}
+        >
+          {getImageUrl(activeType, event, guide, competition, profile) ? (
+            <img
+              className="rounded-[50%]"
+              src={getImageUrl(activeType, event, guide, competition, profile)}
+              alt="user"
+              style={{
+                height: px(60),
+                width: px(60),
+              }}
+            />
+          ) : (
+            <div
+              style={{ height: px(60), width: px(60) }}
+              className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
+            >
+              <p className="font-light text-black" style={{ fontSize: px(40), lineHeight: px(43) }}>
+                {getPlasholderName(activeType, event, guide, competition, profile)}
+              </p>
+            </div>
+          )}
+        </div>
         <div>
           <p
             className="... overflow-hidden text-ellipsis whitespace-nowrap font-normal"
@@ -157,7 +169,9 @@ export const AccountControl = () => {
               ? event?.name
               : activeType === 'competition'
                 ? competition?.name
-                : profile?.name}
+                : activeType === 'guide'
+                  ? guide?.name
+                  : profile?.name}
           </p>
           <p
             className="font-normal"
@@ -193,8 +207,7 @@ export const AccountControl = () => {
             viewBox: '0 0 39.58 25.131',
             width: px(39.58),
             height: px(25.131),
-            fill: `${showAdmins ? 'white' : 'black'}`,
-            stroke: `${showAdmins ? 'white' : 'black'}`,
+            fill: `${showAdmins ? 'white' : '#0A84FE'}`,
           }}
           style={{ backgroundColor: `${showAdmins ? '#39CA1C' : '#ffffff'}` }}
         />
@@ -207,14 +220,19 @@ export const AccountControl = () => {
             viewBox: '0 0 40 40',
             width: px(40),
             height: px(40),
-            fill: `${showAdmins ? 'white' : 'black'}`,
-            stroke: `${showAdmins ? 'white' : 'black'}`,
+            fill: `${showAdmins ? 'white' : '#0A84FE'}`,
           }}
         />
       </div>
       {showAdmins && (
         <>
-          <div className="mb-[21px] flex items-center gap-[22px]">
+          <div
+            className="flex items-center"
+            style={{
+              marginBottom: px(18),
+              gap: px(22),
+            }}
+          >
             <div>
               <Icon
                 type={TypesIcon.ADMINLIST}
@@ -236,10 +254,11 @@ export const AccountControl = () => {
                 getId={setAdminId}
                 admin={item}
                 key={item.name}
-                className={index === array.length - 1 ? 'mb-[22px]' : 'mb-[33.5px] pb-[45.5px]'}
                 style={{
                   borderBottom:
                     index === array.length - 1 ? 'none' : '1px solid rgba(0, 0, 0, 0.3)',
+                  marginBottom: index === array.length - 1 ? px(22) : px(35),
+                  paddingBottom: !(index === array.length - 1) && px(18),
                 }}
               />
             ))}

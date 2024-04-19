@@ -3,17 +3,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import { getProfile } from '../actions/profile';
+import { getCompetitionCabinet } from '../actions/competition';
+import { getEvent } from '../actions/event';
+import { getGuideCabinet } from '../actions/guide/thunks/get-guide-cabinet';
+import { getNotification } from '../actions/notification/thunks';
+import { getProfile, getProfileById } from '../actions/profile';
 import { px } from '../constants/Px';
-import {
-  authActiveIdSelector,
-  authActiveType,
-  authSelector,
-  isBiometricSelector,
-} from '../selectors/auth';
-import { competitionLogoSelector } from '../selectors/competition';
+import useNotificationCount from '../hooks/useNotificationCount';
+import { getImageUrl, getPlasholderName } from '../new-architecture/utils';
+import { authActiveIdSelector, authActiveType } from '../selectors/auth';
+import { competitionSelector } from '../selectors/competition';
 import { eventSelector } from '../selectors/event';
-import { logoObjectSelector, nameObjectSelector } from '../selectors/get-event';
+import { guideSelector } from '../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../selectors/profile';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
@@ -27,15 +28,11 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   );
   const [search, setSearch] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState();
-  const auth = useSelector(authSelector);
+  const [trigger, setTrigger] = useState(false);
   const eventSelectorData = useSelector(eventSelector);
-  const isBiometric = useSelector(isBiometricSelector);
   const activeId = useSelector(authActiveIdSelector);
-  const logoObj = useSelector(logoObjectSelector);
-
-  const logo = useSelector(activeType === 'object' ? logoObjectSelector : competitionLogoSelector);
-  const name = useSelector(nameObjectSelector);
+  const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
 
   const closeSearch = () => {
     setSearchValue('');
@@ -54,9 +51,11 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
     if (event.key === 'Enter') {
       setSearchReq(searchValue);
     }
-    if (event.key === 'Backspace') {
-      if (searchValue.length > 0) setSearchReq(searchValue.slice(0, -1));
-    }
+    if (event.key === 'Backspace' && searchValue.length > 0) setSearchReq(searchValue.slice(0, -1));
+  };
+
+  const handleChangeSearch = () => {
+    setSearch(true);
   };
 
   useEffect(() => {
@@ -66,32 +65,23 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
   }, [profile?.id]);
 
   useEffect(() => {
-    if (searchValue?.length >= 3) setSearchReq(searchValue);
-  }, [searchValue]);
+    if (activeType === 'administeredProfile') dispatch(getProfileById({ id: activeId }));
+
+    if (activeType === 'object' || activeType === 'administeredObject')
+      dispatch(getEvent({ id: activeId }));
+
+    if (activeType === 'competition' || activeType === 'administeredCompetition')
+      dispatch(getCompetitionCabinet({ id: activeId }));
+
+    if (activeType === 'guide' || activeType === 'administeredGuide')
+      dispatch(getGuideCabinet({ id: activeId }));
+  }, [activeId, activeType]);
 
   useEffect(() => {
-    const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
-      withCredentials: true,
-    });
+    if (searchValue?.length >= 3) setSearchReq(searchValue);
+  }, [searchValue, setSearchReq]);
 
-    const onMessage = event => {
-      const data = JSON.parse(event.data);
-      setUnreadNotificationsCount(unreadNotificationCount => {
-        const nextCount = (unreadNotificationCount ?? 0) + data.unreadCount;
-        return nextCount || null;
-      });
-    };
-    eventSource.addEventListener('message', onMessage);
-
-    return () => {
-      eventSource.close();
-      eventSource.removeEventListener('message', onMessage);
-    };
-  }, []);
-
-  const handleChangeSearch = () => {
-    setSearch(true);
-  };
+  const unreadNotificationsCount = useNotificationCount(trigger);
 
   return (
     <header className="header">
@@ -151,14 +141,33 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               }}
               className="navbar__item navbar-item"
             >
-              <a href="/notifications" className="navbar-item__link notifications">
+              <Link
+                className="navbar-item__link notifications"
+                to="/notifications"
+                onClick={() => {
+                  dispatch(getNotification());
+                  setTrigger(!trigger);
+                }}
+              >
+                {unreadNotificationsCount > 0 ? (
+                  <span
+                    className={`${
+                      unreadNotificationsCount > 9 ? '' : 'circle flex items-center justify-center'
+                    }`}
+                    style={{ left: unreadNotificationsCount > 9 ? px(10) : px(9) }}
+                  >
+                    {unreadNotificationsCount}
+                  </span>
+                ) : (
+                  ''
+                )}
                 <Icon
                   type={TypesIcon.HEADERBELL}
                   width={px(19.901)}
                   height={px(22.643)}
                   viewBox="0 0 19.901 22.643"
                 />
-              </a>
+              </Link>
             </div>
           )}
 
@@ -172,46 +181,8 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
               <Icon type={TypesIcon.CLOSE} viewBox="0 0 17 17" width={px(17)} height={px(17)} />
             </div>
           ) : (
-            <Link
-              className="navbar-item__link"
-              to={`${auth ? '/profile' : isCode || isBiometric ? '/face-id' : '/login'}`}
-            >
-              {auth &&
-              (activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-                ? logo
-                : profile?.id) ? (
-                <div
-                  style={{ height: px(40), width: px(40) }}
-                  className="flex items-center justify-center rounded-[50%] border-[1px] border-solid border-black border-opacity-50"
-                >
-                  {(
-                    activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-                      ? logo
-                      : profile?.profileImage?.url
-                  ) ? (
-                    <img
-                      alt="avatar"
-                      style={{
-                        width: px(40),
-                        height: px(40),
-                        borderRadius: px(40),
-                      }}
-                      src={`${process.env.REACT_APP_STATIC_URL}${
-                        activeId && activeId !== 100_000_000 && activeType !== 'administeredProfile'
-                          ? logo
-                          : profile?.profileImage?.url
-                      }`}
-                    />
-                  ) : (
-                    <p
-                      className="font-light text-black"
-                      style={{ fontSize: px(32), lineHeight: px(43) }}
-                    >
-                      {profile?.name?.charAt(0)?.toUpperCase()}
-                    </p>
-                  )}
-                </div>
-              ) : logoObj ? (
+            <Link className="navbar-item__link" to="/select-profile">
+              {getImageUrl(activeType, eventSelectorData, guide, competition, profile) ? (
                 <img
                   alt="avatar"
                   style={{
@@ -220,7 +191,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     borderRadius: px(40),
                     border: '1px solid gray',
                   }}
-                  src={`${process.env.REACT_APP_STATIC_URL}${logoObj}`}
+                  src={getImageUrl(activeType, eventSelectorData, guide, competition, profile)}
                 />
               ) : (
                 <div
@@ -231,7 +202,7 @@ export const HeaderWithSearch = ({ setSearchReq }) => {
                     className="font-light text-black"
                     style={{ fontSize: px(32), lineHeight: px(43) }}
                   >
-                    {eventSelectorData?.name?.charAt(0)?.toUpperCase()}
+                    {getPlasholderName(activeType, eventSelectorData, guide, competition, profile)}
                   </p>
                 </div>
               )}

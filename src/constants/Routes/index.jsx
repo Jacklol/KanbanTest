@@ -37,7 +37,6 @@ export const routes = {
   test: '/test',
   accountControl: '/account-control',
   blockTheAccount: '/block-account',
-  translationOffice: '/translation-office',
   holiday: '/holiday',
   clubCards: '/club-cards',
   sort: '/sort',
@@ -70,5 +69,8 @@ export const routes = {
   selection: '/selection',
   userObject: '/user-object',
   userCompetition: '/user-competition',
+  userGuide: '/user-guide',
   deleteCard: '/delete-card',
+  privacy: '/privacy',
+  cookies: '/cookies',
 };

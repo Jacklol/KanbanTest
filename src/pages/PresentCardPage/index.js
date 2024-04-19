@@ -18,7 +18,6 @@ import { PeriodBlock } from '../../components/period-block';
 import { selectionsDate } from '../../constants/Component';
 import { periodData } from '../../constants/Component/date-picker';
 import {
-  addLeadingZeros,
   addYearsToDate,
   createObjectDram,
   formatMonth,
@@ -226,6 +225,7 @@ export const PresentCardPage = () => {
             value: `${card?.cardDiscount}%`,
           },
         ]}
+        clickable
       />
       <CardInformation
         data={[
@@ -285,7 +285,7 @@ export const PresentCardPage = () => {
                 {toggle && (
                   <PeriodBlock
                     date={{
-                      day: `${date.getDate()}`,
+                      day: date.getDate() < 10 ? `0${date.getDate()}` : date.getDate(),
                       time: `${date?.getHours()}:00`,
                       month: formatMonth(selectionsDate?.month[currentMonth]),
                       year: formatYear(date.getFullYear().toString()),
@@ -330,7 +330,6 @@ export const PresentCardPage = () => {
           },
         ]}
         dropDown
-        cardHolder
       />
       <Button
         className="w-full border-[1px] border-solid border-[#dddddd]"

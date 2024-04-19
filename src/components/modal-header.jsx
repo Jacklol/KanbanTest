@@ -24,7 +24,7 @@ export const ModalHeader = ({ title, isLine, onPointerDown }) => {
           dragControls.start(event);
         }}
       >
-        {title || 'Пруд бобровый'}
+        {title || ''}
       </p>
       {isLine && <hr className="w-full text-[#000] opacity-30" />}
     </div>

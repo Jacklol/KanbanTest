@@ -1,14 +1,13 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
-import cardImage from '../assets/images/cards/1.png';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
+import { AddressLineFormat, FixTruncate } from './line-component';
+import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardCompetition = ({
   className,
@@ -18,6 +17,7 @@ export const CardCompetition = ({
   title,
   addressTitle,
   address,
+  street,
   outlined,
   link,
   id,
@@ -28,14 +28,20 @@ export const CardCompetition = ({
   ...props
 }) => {
   const navigate = useNavigate();
-  // TODO
+  const { pathname } = useLocation();
+  const { width } = useWindowSize();
+  const fixTruncateKey = `compit ${width} ${id}`;
+
   const handleClick = id =>
     blocked === 'BLOCKED'
       ? navigate('/holiday', {
-          state: { blockMessage: item?.blockMessage || '', endDate: item?.blockEndsAt },
+          state: {
+            blockMessage: item?.blockMessage || '',
+            endDate: item?.blockEndsAt,
+            link: pathname,
+          },
         })
       : navigate(`/competition/${id}`);
-  console.log(blocked);
   return (
     <>
       {link ? (
@@ -51,8 +57,9 @@ export const CardCompetition = ({
               className={`card__image ${fullSize ? 'card__image--full' : ''}`}
               alt="card-pic"
             />
-          ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-          null}
+          ) : (
+            <div style={{ minHeight: px(110) }} />
+          )}
         </Link>
       ) : (
         <div
@@ -64,7 +71,6 @@ export const CardCompetition = ({
           aria-hidden
         >
           <div className="relative mx-auto">
-            {/* ======TODO====== */}
             {blocked === 'ACTIVE' ? (
               <></>
             ) : (
@@ -82,22 +88,31 @@ export const CardCompetition = ({
                 className={`card__image ${fullSize ? 'card__image--full' : ''}`}
                 alt="card-pic"
               />
-            ) : // <img src={bannerPlaceholder} alt="banner-placeholder" />
-            null}
+            ) : (
+              <div style={{ minHeight: px(110) }} />
+            )}
           </div>
           <div
             style={{
-              padding: `${px(10)} ${px(8)} ${px(56)} ${px(9)}`,
-              height: px(122),
+              padding: `${px(21)} ${px(8)} ${px(31)} ${px(9)}`,
+              height: px(97),
+              minHeight: px(97),
               lineHeight: px(20),
               textAlign: 'center',
             }}
             className="text-center "
           >
             {title && (
-              <p className="line-clamp-2 font-bold opacity-100">
-                {title?.length > 18 ? `${title.slice(0, 16)}...` : title}
-              </p>
+              <>
+                <p className="line-clamp-3 font-bold opacity-100">
+                  <FixTruncate
+                    fixTruncateKey={fixTruncateKey}
+                    title={title}
+                    linesQuantity={2}
+                    spanClass="break-all"
+                  />
+                </p>
+              </>
             )}
           </div>
           <div
@@ -106,18 +121,15 @@ export const CardCompetition = ({
             }}
             className="h-full"
           >
-            <p
-              style={{
-                paddingBottom: px(2),
-              }}
-              className="card__address-title line-clamp-2"
-            >
-              {addressTitle?.length > 31 ? `${addressTitle.slice(0, 31)}...` : addressTitle}
-            </p>
-
-            <p className="card__address line-clamp-1">
-              {address?.length > 35 ? `${address.slice(0, 35)}...` : address}
-            </p>
+            <div style={{ height: px(35) }}>
+              <AddressLineFormat line={addressTitle} isTitle />
+            </div>
+            <div style={{ height: px(16) }}>
+              <AddressLineFormat line={address} />
+            </div>
+            <div style={{ height: px(16) }}>
+              <AddressLineFormat line={street} />
+            </div>
           </div>
         </div>
       )}

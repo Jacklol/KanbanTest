@@ -20,7 +20,6 @@ export const SettingProfileInfo = ({
   onClick,
 }) => {
   const valuesEntries = Object.entries(valuesObj);
-  console.log(valuesEntries);
   const handleInputChange = (key, value) => {
     setValues(prevInputs => ({
       ...prevInputs,
@@ -33,7 +32,7 @@ export const SettingProfileInfo = ({
   return (
     <div
       style={{
-        marginTop: px(16),
+        marginTop: px(27),
       }}
       className="flex flex-col"
     >

@@ -116,7 +116,8 @@ export const CompetitionRegistrationEditPage = () => {
                         lineHeight: px(43),
                       }}
                     >
-                      {competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)}
+                      {(competitions && competitions[activeIndex]?.periodStart?.slice(0, 4)) ||
+                        '0000'}
                     </span>
                     <span
                       style={{
@@ -328,9 +329,6 @@ export const CompetitionRegistrationEditPage = () => {
 
             <div style={{ marginBottom: px(10) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }} className="break-words">
-                <pre className="break-words" style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.sponsors}</pre>
-              </p> */}
               <p
                 className="break-words"
                 style={{

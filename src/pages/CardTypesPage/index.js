@@ -6,7 +6,13 @@ import { SwiperSlide } from 'swiper/react';
 
 import { deleteCard, getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
-import { Button, FooterSlider, SearchCardModal, TruncatedText } from '../../components';
+import {
+  Button,
+  CustomAlert,
+  FooterSlider,
+  SearchCardModal,
+  TruncatedText,
+} from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
 import { px } from '../../constants/Px';
 import { BackButton, CardInformation, CircleButton } from '../../new-architecture/shared';
@@ -26,6 +32,7 @@ export const CardsTypesPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
+  const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
   const handleComponentClick = id => {
     if (openDropdownIds.includes(id)) {
       setOpenDropdownIds(openDropdownIds.filter(item => item !== id));
@@ -33,12 +40,10 @@ export const CardsTypesPage = () => {
       setOpenDropdownIds([...openDropdownIds, id]);
     }
   };
-
   const onClickButtonDelete = async () => {
     setDisabledButtonDelete(true);
     try {
-      await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
-      await dispatch(getCards({ eventId: activeId }));
+      setShowAlertDeleteCard(true);
     } catch (error) {
       console.error('Error deleting card:', error);
     } finally {
@@ -69,6 +74,7 @@ export const CardsTypesPage = () => {
     };
     fetchEvent();
   }, [activeId]);
+
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/user-object')} />
@@ -114,28 +120,30 @@ export const CardsTypesPage = () => {
                   onRealIndexChange={elem => setActiveIndex(elem)}
                   centeredSlides
                 >
-                  {slider?.map(item => (
-                    <SwiperSlide key={item?.id} className="swiper-slide">
-                      <div className="flex w-full justify-center" style={{ width: px(142) }}>
-                        <LoyalCard
-                          color="#fff"
-                          data={{
-                            openUntill: item?.cardDate,
-                            ownerName: 'Имя владельца',
-                            cardType: item?.name,
-                            percent: item?.percent,
-                            bgImg: item?.imageUrl,
-                            logo: {
-                              logoSrc: event?.EventAttachment?.filter(
-                                attachment => attachment.type === 'LOGO',
-                              )[0]?.imageUrl,
-                              showLogo: item?.showLogo,
-                            },
-                          }}
-                        />
-                      </div>
-                    </SwiperSlide>
-                  ))}
+                  {[...slider]
+                    .sort((a, b) => a.id - b.id)
+                    .map(item => (
+                      <SwiperSlide key={item?.id} className="swiper-slide">
+                        <div className="flex w-full justify-center" style={{ width: px(142) }}>
+                          <LoyalCard
+                            color="#fff"
+                            data={{
+                              openUntill: item?.cardDate,
+                              ownerName: 'Имя владельца',
+                              cardType: item?.name,
+                              percent: item?.percent,
+                              bgImg: item?.imageUrl,
+                              logo: {
+                                logoSrc: event?.EventAttachment?.filter(
+                                  attachment => attachment.type === 'LOGO',
+                                )[0]?.imageUrl,
+                                showLogo: item?.showLogo,
+                              },
+                            }}
+                          />
+                        </div>
+                      </SwiperSlide>
+                    ))}
                 </FooterSlider>
               </div>
               <div
@@ -195,7 +203,6 @@ export const CardsTypesPage = () => {
                     },
                   ]}
                   dropDown
-                  cardHolder
                 />
               </div>
               <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
@@ -287,6 +294,19 @@ export const CardsTypesPage = () => {
               />
             )}
           </ScrollButtonsContainer>
+          {showAlertDeleteCard && (
+            <CustomAlert
+              onClickButtonSubmit={async () => {
+                await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+                await dispatch(getCards({ eventId: activeId }));
+                setShowAlertDeleteCard(false);
+              }}
+              onClickButtonClose={() => setShowAlertDeleteCard(false)}
+              title="Подтвердить удаление клубной карты?"
+              buttonLeftText="Отмена"
+              buttonRightText="Да"
+            />
+          )}
         </div>
       </main>
     </div>

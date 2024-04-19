@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { loginBiometric, loginCode } from '../../actions/auth';
+import { addActiveType, clearActiveId, loginBiometric, loginCode } from '../../actions/auth';
 import { loginChallenge } from '../../api/auth';
 import { CustomAlert } from '../../components';
 import { FaceIdDot } from '../../components/face-id-dot';
@@ -54,11 +54,17 @@ export const FaceIdPage = () => {
         }),
       );
 
+      console.log('credentialRequestOptions', credentialRequestOptions);
+
       const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
+
+      console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.get({
         publicKey: parsedOptions,
       });
+
+      console.log('credential', credential);
 
       const { payload } = await dispatch(
         loginBiometric(
@@ -75,8 +81,11 @@ export const FaceIdPage = () => {
           }),
         ),
       );
+      console.log('payload', payload);
       payload?.status === 201 && navigate('/profile');
-    } catch {}
+    } catch (error_) {
+      console.log('error', error_);
+    }
   };
 
   useEffect(() => {
@@ -131,6 +140,11 @@ export const FaceIdPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    dispatch(addActiveType({ activeType: undefined }));
+    dispatch(clearActiveId());
+  }, []);
 
   return (
     <div className="home-add-popup-container">

@@ -1,18 +1,15 @@
 /* eslint-disable no-unsafe-optional-chaining */
 /* eslint-disable no-shadow */
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-/* import { addAttachment } from '../../actions/attachment'; */
-import { addCompetitionAttachment, getCompetitionCabinet } from '../../actions/competition/thunks';
-/* import { getEvent } from '../../actions/event'; */
-/* import { deleteCompetitionAttachment } from '../../api/competition'; */
+import { getCompetitionCabinet } from '../../actions/competition/thunks';
 import {
+  addCompetitionAttachment,
   deleteCompetitionAttachment,
   getCompetitionCabinet as getCompetitionCabinetApi,
 } from '../../api/competition';
-/* import { getEvent as getEventApi } from '../../api/event'; */
 import { Footer, Header, ScrollUpToTopArrow, StyledAvatar } from '../../components';
 import { Banner } from '../../components/banner';
 import { DraggableModal } from '../../components/draggable-modal';
@@ -21,20 +18,15 @@ import { StateContext } from '../../components/state-provider';
 import { userCompetitionData } from '../../constants/Component/user-competition';
 import { addLeadingZeros } from '../../constants/Function';
 import { px } from '../../constants/Px';
+import { mapCompetitionToFields } from '../../new-architecture/profile/edit/components/competition-form/helpers/competition.helpers';
+import { useProfile } from '../../new-architecture/profile/hooks';
 import { ImageLoaderModal } from '../../new-architecture/shared';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
-import {
-  competitionGallerySelector,
-  competitionLogoSelector,
-  competitionSelector,
-} from '../../selectors/competition';
-/* import { eventSelector } from '../../selectors/event'; */
-/* import { galleryObjectSelector } from '../../selectors/get-event'; */
 
 const removeAttachments = async (eventId, type) => {
   const {
-    data: { CompetitionAttachment: attachments },
+    data: { attachments },
   } = await getCompetitionCabinetApi({ id: eventId });
 
   const filtered = attachments?.filter?.(({ type: t }) => t === type);
@@ -46,20 +38,28 @@ const removeAttachments = async (eventId, type) => {
 
 export const UserCompetitionPage = () => {
   const dispatch = useDispatch();
-  /* const data = useSelector(eventObjectSelector); */
-  const logo = useSelector(competitionLogoSelector);
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const id = useSelector(authActiveIdSelector);
   const prevScrollTop = useRef(0);
-  const competition = useSelector(competitionSelector);
   const [scrollActiveBottom, setScrollActiveBottom] = useState(false);
-  const { showSearch, setShowSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { showSearch, setShowSearch, show, handleClose } = useContext(StateContext);
   const [showAvatarLoaderModal, setShowAvatarLoaderModal] = useState(false);
   const [showGalleryLoader, setShowGalleryLoader] = useState(false);
   const activeType = useSelector(authActiveType);
 
-  const gallery = useSelector(competitionGallerySelector); // TODO
+  const {
+    updateFunction: updateProfileFunction,
+    data: { competition },
+  } = useProfile();
+
+  const fields = useMemo(() => mapCompetitionToFields(competition), [JSON.stringify(competition)]);
+
+  const logo = useMemo(
+    () => fields?.attachments?.find?.(att => att?.key === 'logo')?.src,
+    [JSON.stringify(fields?.attachments)],
+  );
+
   // eslint-disable-next-line unicorn/consistent-function-scoping
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -128,7 +128,7 @@ export const UserCompetitionPage = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${logo}`}
+              src={logo}
             />
           ) : (
             <Icon
@@ -142,6 +142,14 @@ export const UserCompetitionPage = () => {
 
           <ImageLoaderModal
             show={showAvatarLoaderModal}
+            label="Логотип"
+            crop={{
+              width: 130,
+              height: 130,
+              style: {
+                borderRadius: px(15),
+              },
+            }}
             onClose={() => setShowAvatarLoaderModal(false)}
             onChange={async ({ avatar }) => {
               const id = competition?.attachments?.filter(item => item.type === 'LOGO')[0]?.id;
@@ -153,30 +161,19 @@ export const UserCompetitionPage = () => {
                 formData.append('file', await urlToBlob(avatar?.src));
                 formData.append('cabinetId', competition?.id);
                 formData.append('type', 'LOGO');
-                await dispatch(addCompetitionAttachment(formData));
+                await addCompetitionAttachment(formData);
               }
 
-              if (id || avatar?.src) {
-                await dispatch(getCompetitionCabinet({ id: competition?.id }));
-              }
+              await updateProfileFunction();
+              await dispatch(getCompetitionCabinet({ id: competition?.id }));
 
               handleClose();
             }}
             items={[
               {
-                label: 'Логотип',
                 key: 'avatar',
-                image: logo
-                  ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${logo}`,
-                    }
-                  : undefined,
-                crop: {
-                  width: 130,
-                  height: 130,
-                  style: {
-                    borderRadius: px(15),
-                  },
+                image: {
+                  src: logo,
                 },
               },
             ]}
@@ -212,88 +209,130 @@ export const UserCompetitionPage = () => {
         >
           {userCompetitionData?.({ setShowGalleryLoader })
             ?.filter(item => (activeType === 'administeredCompetition' ? !item.personal : item))
-            ?.map(item => (
-              <div
-                className={`flex cursor-pointer flex-row items-center  ${
-                  item.id === userCompetitionData?.().length
-                    ? ''
-                    : 'border-b-solid border-b-[1px] border-b-black'
-                }`}
-                style={{
-                  paddingTop: `${px(19)}`,
-                  paddingBottom: item.bottom,
-                  height: px(70),
-                }}
-                key={item.id}
-                onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-                onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
-              >
-                {item?.iconName && (
+            ?.map(item =>
+              item?.phoneNumber ? (
+                <a className="text-[black]" key={item.id} href={item?.link}>
                   <div
+                    className={`'border-b-solid border-b-black' flex cursor-pointer  
+                     flex-row items-center border-b-[1px]
+                `}
                     style={{
-                      width: `${px(48)}`,
+                      paddingTop: `${px(19)}`,
+                      paddingBottom: item.bottom,
+                      height: px(70),
                     }}
                   >
-                    <Icon
-                      width={px(item.width)}
-                      height={px(item.height)}
-                      viewBox={item.viewBox}
-                      type={item.iconName}
-                    />
+                    {item?.iconName && (
+                      <div
+                        style={{
+                          width: `${px(48)}`,
+                        }}
+                      >
+                        <Icon
+                          width={px(item.width)}
+                          height={px(item.height)}
+                          viewBox={item.viewBox}
+                          type={item.iconName}
+                        />
+                      </div>
+                    )}
+                    <h1
+                      className="font-normal "
+                      style={{
+                        fontSize: `${px(20)}`,
+                        lineHeight: `${px(26)}`,
+                      }}
+                    >
+                      {item.name}
+                    </h1>
                   </div>
-                )}
-                <h1
-                  className="font-normal "
+                </a>
+              ) : (
+                <div
+                  className={`flex cursor-pointer flex-row items-center  ${
+                    item.id === userCompetitionData?.().length
+                      ? ''
+                      : 'border-b-solid border-b-[1px] border-b-black'
+                  }`}
                   style={{
-                    fontSize: `${px(20)}`,
-                    lineHeight: `${px(26)}`,
+                    paddingTop: `${px(19)}`,
+                    paddingBottom: item.bottom,
+                    height: px(70),
                   }}
+                  key={item.id}
+                  onClick={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
+                  onKeyDown={() => (item?.onClick ? item?.onClick?.() : navigeRoute(item?.link))}
                 >
-                  {item.name}
-                </h1>
-              </div>
-            ))}
+                  {item?.iconName && (
+                    <div
+                      style={{
+                        width: `${px(48)}`,
+                      }}
+                    >
+                      <Icon
+                        width={px(item.width)}
+                        height={px(item.height)}
+                        viewBox={item.viewBox}
+                        type={item.iconName}
+                      />
+                    </div>
+                  )}
+                  <h1
+                    className="font-normal "
+                    style={{
+                      fontSize: `${px(20)}`,
+                      lineHeight: `${px(26)}`,
+                    }}
+                  >
+                    {item.name}
+                  </h1>
+                </div>
+              ),
+            )}
         </div>
 
         <ImageLoaderModal
           show={showGalleryLoader}
           onClose={() => setShowGalleryLoader(false)}
-          items={[...(gallery?.filter?.(image => image?.src !== '') || []), undefined]?.map(
-            (image, key) => ({
-              image: { src: image?.src },
-              key,
-              label: 'Галерея',
-              crop: {
-                width: 320,
-                height: 290,
+          label="Галерея"
+          crop={{
+            width: 320,
+            height: 290,
+          }}
+          items={[
+            ...fields?.gallery?.map?.(({ src, first }) => ({
+              image: {
+                src,
+                first,
               },
-            }),
-          )}
+            })),
+            undefined,
+          ]}
           onChange={async filesObject => {
             const files = Object?.values?.(filesObject)
-              ?.filter(i => i)
-              ?.map((item, key) => ({
-                // ...items?.[key],
+              ?.filter(i => i && i?.src !== undefined)
+              ?.map(item => ({
                 ...item,
                 src: item?.src,
               }))
               ?.sort?.((a, b) => Number(b.first) - Number(a.first));
-
             await removeAttachments(competition?.id, 'GALLERY');
 
             if (files?.length) {
               await Promise.all(
-                files.map(async image => {
+                files.map(async (image, index) => {
                   const formData = new FormData();
 
-                  formData.append('file', await urlToBlob(image?.src));
+                  formData.append('file', await urlToBlob(image?.src, index));
                   formData.append('cabinetId', competition?.id);
                   formData.append('type', 'GALLERY');
-                  dispatch(addCompetitionAttachment(formData));
+                  await addCompetitionAttachment(formData);
                 }),
               );
             }
+            await updateProfileFunction();
           }}
+          canBeFirst
         />
 
         <div

@@ -1,59 +1,27 @@
 import React from 'react';
+import { useNavigate } from 'react-router';
 
-import { px } from '../constants/Px';
-import { TypesIcon } from '../types/TypesIcon';
-import { Icon } from './Icon';
+import { ImgLogoHeader } from './header-component/img-logo-header';
 
-export const SearchInputResultsItem = ({ svg, title, location, eventType }) => {
-  const mapSvg = eventType => {
-    switch (eventType) {
-      case 'guides_education': {
-        return (
-          <Icon
-            type={TypesIcon.EDUCATION}
-            width={px(25.809)}
-            height={px(25.806)}
-            viewBox="0 0 25.809 25.806"
-          />
-        );
-      }
-      case 'tour': {
-        return (
-          <Icon
-            type={TypesIcon.GOLF}
-            width={px(25.213)}
-            height={px(30.251)}
-            viewBox="0 0 25.213 30.251"
-          />
-        );
-      }
-      case 'tournaments': {
-        return (
-          <Icon
-            type={TypesIcon.TOURNAMENT}
-            width={px(24.551)}
-            height={px(22.098)}
-            viewBox="0 0 24.551 22.098"
-          />
-        );
-      }
-      default: {
-        return (
-          <div className="text-[#000000]">
-            <Icon
-              type={TypesIcon.GAMES}
-              width={px(24.128)}
-              height={px(26.848)}
-              viewBox="0 0 24.128 26.848"
-            />
-          </div>
-        );
-      }
-    }
-  };
+export const SearchInputResultsItem = ({ title, location, object, setShowSearch }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className="search-input-results-item-container">
-      <div className="search-input-results-item-svg">{mapSvg(eventType)}</div>
+    <div
+      className="search-input-results-item-container"
+      onClick={() => {
+        setShowSearch(false);
+        navigate(`/object/${object?.id}`);
+      }}
+      aria-hidden
+    >
+      <div className="search-input-results-item-svg">
+        <ImgLogoHeader
+          activeType="object"
+          eventSelectorData={object}
+          logo={object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl}
+        />
+      </div>
       <div className="search-input-results-item-content">
         <h3 className="line-clamp-1">{title}</h3>
         <p className="line-clamp-1">{location}</p>

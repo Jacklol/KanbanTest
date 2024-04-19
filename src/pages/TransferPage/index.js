@@ -21,8 +21,10 @@ import { px } from '../../constants/Px';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
+import { guidesSelector } from '../../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
+import { transferGuide } from '../../actions/guide';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();
@@ -39,6 +41,7 @@ export const TransferPage = () => {
   const profileById = useSelector(profileByIdSelector);
   const profileEvent = useSelector(eventsSelector);
   const competitions = useSelector(competitionsSelector);
+  const guides = useSelector(guidesSelector);
   const [isValid, setIsValid] = useState(true);
   const [eventId, setEventId] = useState();
 
@@ -57,16 +60,21 @@ export const TransferPage = () => {
   });
 
   function select(e) {
-    [...profileEvent, ...competitions]?.map(elem => {
+    [...profileEvent, ...competitions, ...guides]?.map(elem => {
       if (e === elem?.id) setSelectedOption(elem?.name);
     });
     setIsOpen(false);
   }
 
   function mainSelect() {
-    if ((!profileEvent || !profileEvent[0]) && (!competitions || !competitions[0])) return;
+    if (
+      (!profileEvent || !profileEvent[0]) &&
+      (!competitions || !competitions[0]) &&
+      (!guides || !guides[0])
+    )
+      return;
     if (isOpen) {
-      setSelectedOption([...profileEvent, ...competitions][0]?.name);
+      setSelectedOption([...profileEvent, ...competitions, ...guides][0]?.name);
     }
     setIsOpen(!isOpen);
   }
@@ -92,6 +100,14 @@ export const TransferPage = () => {
         transferCompetition({
           toId: +value,
           competitionCabinetId: eventId,
+          transferStartsAt: toISO8601(startDate, time),
+        }),
+      );
+    if (guides.map(item => item.name).includes(selectedOption))
+      dispatch(
+        transferGuide({
+          toId: +value,
+          guideId: eventId,
           transferStartsAt: toISO8601(startDate, time),
         }),
       );
@@ -187,8 +203,8 @@ export const TransferPage = () => {
               paddingRight: px(4),
             }}
           >
-            {isOpen && (profileEvent || competitions)
-              ? [...profileEvent, ...competitions][0]?.name
+            {isOpen && (profileEvent || competitions || guides)
+              ? [...profileEvent, ...competitions, ...guides][0]?.name
               : selectedOption || 'Выбрать кабинет'}
           </p>
           {!isOpen && (
@@ -197,7 +213,7 @@ export const TransferPage = () => {
         </div>
       </div>
       {isOpen &&
-        [...profileEvent, ...competitions]?.map(
+        [...profileEvent, ...competitions, ...guides]?.map(
           item =>
             item?.id !== 1 && (
               <div key={item?.name}>

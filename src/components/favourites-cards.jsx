@@ -8,6 +8,7 @@ import { authSelector } from '../selectors/auth';
 import { favouritesSelector } from '../selectors/favourites';
 import { Card } from './card';
 import { CardCompetition } from './card-competition';
+import { CardGuide } from './card-guide';
 
 export const FavouritesCards = () => {
   const dispatch = useDispatch();
@@ -24,7 +25,10 @@ export const FavouritesCards = () => {
 
   return (
     <>
-      {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (
+      {cards
+        ?.filter(card => !card?.event?.deletedAt)
+        ?.filter(card => !card?.competition?.deletedAt)
+        ?.filter(card => !card?.guide?.deletedAt)?.length === 1 ? (
         <div className="col w-1/2">
           <div
             aria-hidden
@@ -34,15 +38,13 @@ export const FavouritesCards = () => {
           >
             {cards[0].event && (
               <Card
+                item={cards[0]?.event}
                 id={cards[0]?.event?.id}
                 title={cards[0]?.event?.name}
                 blocked={cards[0].event?.status}
-                addressTitle={
-                  cards[0]?.event?.EventContact?.region ||
-                  cards[0]?.event?.EventContact?.district ||
-                  cards[0]?.event?.region
-                }
-                address={cards[0]?.event?.EventContact?.town || cards[0]?.event?.address}
+                addressTitle={cards[0]?.event?.EventContact?.district}
+                address={cards[0]?.event?.EventContact?.town}
+                street={cards[0]?.event?.EventContact?.street}
                 image={
                   cards[0]?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                     ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -82,6 +84,27 @@ export const FavouritesCards = () => {
                 setShowPopup={SetShowPopup}
               />
             )}
+            {cards[0].guide && (
+              <CardGuide
+                item={cards[0]?.guide}
+                id={cards[0]?.guide?.id}
+                title={cards[0]?.guide?.name}
+                blocked={cards[0].guide?.status}
+                addressTitle={cards[0]?.guide?.contact?.district}
+                address={cards[0]?.guide?.contact?.town || cards[0]?.guide?.address}
+                image={
+                  cards[0]?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                    ? `${process.env?.REACT_APP_STATIC_URL}${
+                        cards[0]?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      }`
+                    : cards[0]?.guide?.image
+                }
+                style={{
+                  marginBottom: px(8),
+                }}
+                setShowPopup={SetShowPopup}
+              />
+            )}
           </div>
         </div>
       ) : (
@@ -100,15 +123,13 @@ export const FavouritesCards = () => {
                 >
                   {item?.event && (
                     <Card
+                      item={item?.event}
                       id={item?.event?.id}
                       title={item?.event?.name}
                       blocked={item.event?.status}
-                      addressTitle={
-                        item?.event?.EventContact?.region ||
-                        item?.event?.EventContact?.district ||
-                        item?.event?.region
-                      }
-                      address={item?.event?.EventContact?.town || item?.event?.address}
+                      addressTitle={item?.event?.EventContact?.district}
+                      address={item?.event?.EventContact?.town}
+                      street={item?.event?.EventContact?.street}
                       image={
                         item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -129,12 +150,9 @@ export const FavouritesCards = () => {
                       id={item?.competition?.id}
                       title={item?.competition?.name}
                       blocked={item?.competition?.status}
-                      addressTitle={
-                        item?.competition?.contacts?.region ||
-                        item?.competition?.EventContact?.district ||
-                        item?.competition?.region
-                      }
-                      address={item?.competition?.EventContact?.town || item?.competition?.address}
+                      addressTitle={item?.competition?.contacts?.district}
+                      address={item?.competition?.contacts?.town}
+                      street={item?.competition?.contacts?.street}
                       image={
                         item?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -142,6 +160,27 @@ export const FavouritesCards = () => {
                                 ?.url
                             }`
                           : item?.competition?.image
+                      }
+                      style={{
+                        marginBottom: px(8),
+                      }}
+                      setShowPopup={SetShowPopup}
+                    />
+                  )}
+                  {item?.guide && !item?.guide?.deletedAt && (
+                    <CardGuide
+                      item={item?.guide}
+                      id={item?.guide?.id}
+                      title={item?.guide?.name}
+                      blocked={item?.guide?.status}
+                      addressTitle={item?.guide?.contact?.district}
+                      address={item?.guide?.contact?.town || item?.guide?.address}
+                      image={
+                        item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          ? `${process.env?.REACT_APP_STATIC_URL}${
+                              item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                            }`
+                          : item?.guide?.image
                       }
                       style={{
                         marginBottom: px(8),
@@ -171,15 +210,13 @@ export const FavouritesCards = () => {
                 >
                   {item?.event && (
                     <Card
+                      item={item?.event}
                       id={item?.event?.id}
                       title={item?.event?.name}
                       blocked={item.event?.status}
-                      addressTitle={
-                        item?.event?.EventContact?.region ||
-                        item?.event?.EventContact?.district ||
-                        item?.event?.region
-                      }
-                      address={item?.event?.EventContact?.town || item?.event?.address}
+                      addressTitle={item?.event?.EventContact?.district}
+                      address={item?.event?.EventContact?.town}
+                      street={item?.event?.EventContact?.street}
                       image={
                         item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -200,12 +237,9 @@ export const FavouritesCards = () => {
                       id={item?.competition?.id}
                       title={item?.competition?.name}
                       blocked={item?.competition?.status}
-                      addressTitle={
-                        item?.competition?.contacts?.region ||
-                        item?.competition?.EventContact?.district ||
-                        item?.competition?.region
-                      }
-                      address={item?.competition?.EventContact?.town || item?.competition?.address}
+                      addressTitle={item?.competition?.contacts?.district}
+                      address={item?.competition?.contacts?.town}
+                      street={item?.competition?.contacts?.street}
                       image={
                         item?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -213,6 +247,27 @@ export const FavouritesCards = () => {
                                 ?.url
                             }`
                           : item?.competition?.image
+                      }
+                      style={{
+                        marginBottom: px(8),
+                      }}
+                      setShowPopup={SetShowPopup}
+                    />
+                  )}
+                  {item?.guide && !item?.guide?.deletedAt && (
+                    <CardGuide
+                      item={item?.guide}
+                      id={item?.guide?.id}
+                      title={item?.guide?.name}
+                      blocked={item?.guide?.status}
+                      addressTitle={item?.guide?.contact?.district}
+                      address={item?.guide?.contact?.town || item?.guide?.address}
+                      image={
+                        item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          ? `${process.env?.REACT_APP_STATIC_URL}${
+                              item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                            }`
+                          : item?.guide?.image
                       }
                       style={{
                         marginBottom: px(8),

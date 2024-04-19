@@ -157,6 +157,7 @@ import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as rub } from './icons/rub.svg';
+import { ReactComponent as ruble } from './icons/ruble.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
 import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -193,6 +194,7 @@ import { ReactComponent as video } from './icons/video.svg';
 import { ReactComponent as visa } from './icons/visa.svg';
 import { ReactComponent as vk } from './icons/vkontakte.svg';
 import { ReactComponent as waterside } from './icons/waterside.svg';
+import { ReactComponent as whatsapp } from './icons/whatsapp.svg';
 import { ReactComponent as whatsup } from './icons/whatsUp.svg';
 import { ReactComponent as whiteLock } from './icons/white-lock.svg';
 import { ReactComponent as whiteSearch } from './icons/white-seach.svg';
@@ -382,6 +384,7 @@ const sprite = {
   [TypesIcon.CARDBACK]: cardBack,
   [TypesIcon.DROPDOWNTRIANGLE]: dropDownTriangle,
   [TypesIcon.RUB]: rub,
+  [TypesIcon.RUBLE]: ruble,
   [TypesIcon.INFOCURSIVE]: infoCursive,
   [TypesIcon.SETTINGSFILTER]: settingsFilter,
   [TypesIcon.DIAGRAMS]: diagrams,
@@ -567,6 +570,7 @@ const sprite = {
   [TypesIcon.DIAGRAMS]: diagrams,
   [TypesIcon.VIBERSMALL]: vibersmall,
   [TypesIcon.ARROWDOWNLOAD]: arrowDownload,
+  [TypesIcon.WHATSAPP]: whatsapp,
 };
 
 export const Icon = props => {

@@ -11,6 +11,7 @@ export const SearchInputResults = ({
   searchInputResults,
   setSearchInputOpen,
   clearSearchInput,
+  setShowSearch,
 }) => (
   <div className="search-input-results-container-overflow">
     <div
@@ -22,7 +23,9 @@ export const SearchInputResults = ({
           svg={searchInputResult.svg}
           title={searchInputResult.name}
           location={searchInputResult.region}
+          object={searchInputResult}
           eventTypeId={searchInputResult.eventTypeId}
+          setShowSearch={setShowSearch}
         />
       ))}
       {searchInputResults.length <= 0 && <SearchInputResultsNoItem />}

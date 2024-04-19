@@ -80,7 +80,7 @@ export const updateProfile = async (dispatch, object, fields) => {
         id: object?.id,
       }),
       updateContacts({
-        id: object?.id,
+        id: object?.EventContact?.id,
         contactsData: {
           country: fields?.contacts?.country,
           region: fields?.contacts?.region,

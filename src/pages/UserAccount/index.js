@@ -6,9 +6,11 @@ import { Header, Menu } from '../../components';
 import { StateContext } from '../../components/state-provider';
 import {
   menuCompetitionItems,
+  menuGuideItems,
   menuObjectItems,
   menuProfileItems,
 } from '../../constants/Component/menu';
+import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { profileSelector } from '../../selectors/profile';
 
@@ -23,9 +25,11 @@ export const UserAccount = () => {
   const data =
     activeId === 100_000_000 || activeId === undefined
       ? menuProfileItems
-      : activeType === 'object'
+      : activeType === 'object' || activeType === 'administeredObject'
         ? menuObjectItems
-        : menuCompetitionItems;
+        : activeType === 'competition' || activeType === 'administeredCompetition'
+          ? menuCompetitionItems
+          : menuGuideItems;
 
   useEffect(() => {
     if (!profile?.id) {
@@ -41,8 +45,14 @@ export const UserAccount = () => {
     <div className="global-container">
       <main>
         <div className="bg-[white]">
-          <Header profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
-          <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
+          <Header fixed profile={profile} setShowSearch={setShowSearch} showSearch={showSearch} />
+          <div
+            style={{
+              marginTop: px(60),
+            }}
+          >
+            <Menu activeId={activeId === 100_000_000 || activeId === undefined} data={data} />
+          </div>
         </div>
       </main>
     </div>

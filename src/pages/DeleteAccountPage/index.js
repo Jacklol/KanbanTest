@@ -4,9 +4,11 @@ import { useNavigate } from 'react-router';
 
 import { deleteCompetitionCabinet } from '../../actions/competition';
 import { deleteEvent } from '../../actions/event';
+import { deleteGuideCabinet } from '../../actions/guide';
 import { Button, CustomAlert, Main } from '../../components';
 import { px } from '../../constants/Px';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
+import { addActiveType } from '../../actions/auth';
 
 export const DeleteAccountPage = () => {
   const dispatch = useDispatch();
@@ -30,10 +32,13 @@ export const DeleteAccountPage = () => {
       const { payload } = await dispatch(
         activeType === 'object'
           ? deleteEvent({ id: activeId })
-          : deleteCompetitionCabinet({ id: activeId }),
+          : activeType === 'competition'
+            ? deleteCompetitionCabinet({ id: activeId })
+            : deleteGuideCabinet({ id: activeId }),
       );
 
       if (payload?.status === 200) {
+        dispatch(addActiveType({ activeType: undefined }));
         navigate('/profile');
       }
 

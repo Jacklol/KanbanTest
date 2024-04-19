@@ -52,7 +52,7 @@ export const FavouritesPage = () => {
               aria-hidden
               className="search-menu-item-preferences-close"
               onClick={() => {
-                navigate(-1);
+                navigate('/user-account');
               }}
             >
               <Icon type={TypesIcon.CLOSE} width={px(17)} height={px(17)} viewBox="0 0 17 17" />
@@ -60,37 +60,40 @@ export const FavouritesPage = () => {
           </div>
         </div>
       </div>
-      <section
+      <div
         style={{
-          position: 'relative',
-          paddingTop: px(80),
-          paddingBottom: px(20),
-          zIndex: 5,
-          minWidth: px(320),
-          /* width: '100vw', */
+          minHeight: `100dvh`,
+          width: px(320),
+          backgroundColor: 'rgba(11, 131, 254, 0.3)',
         }}
-        className={
-          cards?.filter(card => !card?.event?.deletedAt)?.length > 0
-            ? 'bg-green z-[5]'
-            : 'z-[5] bg-white'
-        }
       >
-        {cards?.filter(card => !card?.event?.deletedAt)?.length === 0 && (
+        <section
+          style={{
+            position: 'relative',
+            paddingTop: px(80),
+            paddingBottom: px(20),
+            zIndex: 5,
+            minWidth: px(320),
+            /* width: '100vw', */
+          }}
+        >
+          {cards?.filter(card => !card?.event?.deletedAt)?.length === 0 && (
+            <div className="container" style={{ width: '100%' }}>
+              <p
+                className="text-center  font-normal "
+                style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize: px(20), lineHeight: px(26) }}
+              >
+                Ничего не найдено
+              </p>
+            </div>
+          )}
           <div className="container" style={{ width: '100%' }}>
-            <p
-              className="text-center  font-normal "
-              style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize: px(20), lineHeight: px(26) }}
-            >
-              Ничего не найдено
-            </p>
+            <div className="row events-cards-container show-all">
+              <FavouritesCards />
+            </div>
           </div>
-        )}
-        <div className="container" style={{ width: '100%' }}>
-          <div className="row events-cards-container show-all">
-            <FavouritesCards />
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
       <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {

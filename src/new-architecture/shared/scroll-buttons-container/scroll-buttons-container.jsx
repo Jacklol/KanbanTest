@@ -4,7 +4,6 @@ export const ScrollButtonsContainer = ({ children }) => {
   const [scrollActive, setScrollActive] = useState(true);
   const prevScrollY = useRef(0);
   const scrollTimeoutRef = useRef(null);
-
   const handleScroll = () => {
     const currentScrollY = window.scrollY;
     setScrollActive(false);
@@ -22,8 +21,12 @@ export const ScrollButtonsContainer = ({ children }) => {
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('wheel', handleScroll);
+    window.addEventListener('touchmove', handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleScroll);
+      window.removeEventListener('touchmove', handleScroll);
     };
   }, []);
 

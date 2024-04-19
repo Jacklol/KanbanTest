@@ -16,7 +16,12 @@ import {
   timeDate,
 } from '../constants/Component';
 import { px } from '../constants/Px';
-import { BackButton, CircleButton, DynamicImageSlider } from '../new-architecture/shared';
+import {
+  BackButton,
+  CircleButton,
+  DynamicImageSlider,
+  ScrollButtonsContainer,
+} from '../new-architecture/shared';
 import { urlToBlob } from '../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../selectors/auth';
 import { galleryObjectSelector, imagesObjectSelector } from '../selectors/get-event';
@@ -514,14 +519,7 @@ export const ObjectDescriptionComponent = ({
           openPicker={openPicker}
         />
 
-        <div
-          id="scroll"
-          style={{
-            bottom: px(-8),
-          }}
-          className={` row  fixed  left-[51%] z-[1000] flex  -translate-x-1/2 -translate-y-1/2 transform items-center justify-center transition-all duration-200
-             ${isVisible ? 'opacity-100' : 'opacity-0'} `}
-        >
+        <ScrollButtonsContainer>
           <CircleButton
             onClick={handleClear}
             icon={{
@@ -533,7 +531,7 @@ export const ObjectDescriptionComponent = ({
               fill: '#0a84fe',
             }}
           />
-        </div>
+        </ScrollButtonsContainer>
       </div>
     </div>
   );
