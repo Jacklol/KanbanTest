@@ -583,7 +583,7 @@ export const ObjectPage = () => {
                   title: 'Клубные карты',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
@@ -595,7 +595,7 @@ export const ObjectPage = () => {
                         style={{ width: px(320), height: px(290) }}
                       />
                       {activeTab === 'Клубные карты' && (
-                        <ScrollButtonsContainer>
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               setShowClubCards(true);
@@ -608,7 +608,7 @@ export const ObjectPage = () => {
                             }}
                             className="text-[#0A84FE]"
                           />
-                        </ScrollButtonsContainer>
+                        </div>
                       )}
                     </div>
                   ),
@@ -617,7 +617,7 @@ export const ObjectPage = () => {
                   title: 'Статистика',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
@@ -643,7 +643,7 @@ export const ObjectPage = () => {
                         Доступна по Подписке
                       </p>
                       {activeTab === 'Статистика' && (
-                        <ScrollButtonsContainer>
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               // setShowClubCards(true);
@@ -655,7 +655,7 @@ export const ObjectPage = () => {
                             }}
                             className="text-[#0A84FE]"
                           />
-                        </ScrollButtonsContainer>
+                        </div>
                       )}
                     </div>
                   ),
