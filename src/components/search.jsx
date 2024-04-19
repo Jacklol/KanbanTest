@@ -11,7 +11,7 @@ import { SearchInput } from './search-input';
 import { SearchMenu } from './search-menu';
 import { StateContext } from './state-provider';
 
-export const Search = ({ searchMenuOpen, setSearchMenuOpen }) => {
+export const Search = ({ searchMenuOpen, setSearchMenuOpen, setShowSearch }) => {
   const { selectedPreferences, resultsListOpen, setResultsListOpen } = useContext(StateContext);
   const [searchInputOpen, setSearchInputOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -35,6 +35,7 @@ export const Search = ({ searchMenuOpen, setSearchMenuOpen }) => {
           searchValue={searchValue}
           setSearchValue={setSearchValue}
           clearSearchInput={clearSearchInput}
+          setShowSearch={setShowSearch}
         />
 
         <SearchMenu

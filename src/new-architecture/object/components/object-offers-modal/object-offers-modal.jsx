@@ -628,6 +628,15 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }
   }, [show]);
 
+  const containerRef = useRef();
+
+  useEffect(() => {
+    if (show && containerRef?.current)
+      setTimeout(() => {
+        containerRef.current.style.opacity = 1;
+      }, 300);
+  }, [show]);
+
   return (
     <>
       <Modal show={show} onClose={onClose} title={title}>
@@ -639,7 +648,10 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
             backgroundColor: '#000000',
           }}
         >
-          <div style={{ marginBottom: px(60) }}>
+          <div
+            style={{ marginBottom: px(60), opacity: 0, transition: 'opacity 0.3s' }}
+            ref={containerRef}
+          >
             <div
               style={{
                 width: px(1),

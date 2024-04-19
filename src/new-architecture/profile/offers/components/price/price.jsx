@@ -365,7 +365,7 @@ export const Price = () => {
       </div>
 
       {locations &&
-        selectedLocation?.sectionGroups
+        selectedLocation?.prices
           ?.slice()
           .sort((a, b) => a.id - b.id)
           .map(item => (
@@ -479,14 +479,14 @@ export const Price = () => {
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: selectedLocation?.sectionGroups
+          groups: selectedLocation?.prices
             .map(item => item.groupNumber)
             // eslint-disable-next-line unicorn/prefer-spread
             .slice()
             .sort(),
         }}
         onChange={({ groups }) => {
-          setId(selectedLocation?.sectionGroups?.find(item => item.groupNumber === groups)?.id);
+          setId(selectedLocation?.prices?.find(item => item.groupNumber === groups)?.id);
           setGroups(groups);
         }}
         value={{

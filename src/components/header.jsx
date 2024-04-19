@@ -68,7 +68,15 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           : `/guide/${id}`;
 
   const handleOpen = () => {
-    setShowSearch(true);
+    if (
+      activeType !== 'object' &&
+      activeType !== 'administeredObject' &&
+      activeType !== 'competition' &&
+      activeType !== 'administeredCompetition' &&
+      activeType !== 'guide' &&
+      activeType !== 'administeredGuide'
+    )
+      setShowSearch(true);
   };
 
   const handleNavigate = () => {
@@ -259,7 +267,11 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
           setShowSearch(false);
         }}
       >
-        <Search searchMenuOpen={searchMenuOpen} setSearchMenuOpen={setSearchMenuOpen} />
+        <Search
+          searchMenuOpen={searchMenuOpen}
+          setSearchMenuOpen={setSearchMenuOpen}
+          setShowSearch={setShowSearch}
+        />
       </Modal>
       {showFilter}
     </header>
