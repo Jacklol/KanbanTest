@@ -9,7 +9,7 @@ import { PriceSettings } from '../price-settings';
 
 export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   const {
-    data: { priceGroup, selectedSector },
+    data: { priceGroup, promotionGroup, discountGroup, selectedSector },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -24,12 +24,18 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
 
   const setPromotionGroup = fields =>
     setProfile({
-      promotionGroup: fields,
+      promotionGroup: {
+        ...promotionGroup,
+        ...fields,
+      },
     });
 
   const setDiscountGroup = fields =>
     setProfile({
-      discountGroup: fields,
+      discountGroup: {
+        ...discountGroup,
+        ...fields,
+      },
     });
 
   const setSelectedSector = item =>
@@ -43,8 +49,13 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
     if (priceGroup.id !== data.id) setHide(false);
   }, [priceGroup]);
 
-  console.log('data', data);
-  console.log('PRICE_GROUP', priceGroup);
+  useEffect(() => {
+    if (promotionGroup.id !== data.id) setHide(false);
+  }, [promotionGroup]);
+
+  useEffect(() => {
+    if (discountGroup.id !== data.id) setHide(false);
+  }, [discountGroup]);
 
   return (
     <section className="container" style={{ marginBottom: px(20) }}>
@@ -79,25 +90,63 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
                 : 'Акция'}
           </p>
           <div>
-            <button
-              type="button"
-              className="font-normal"
-              onClick={async () => {
-                setHide(!hide);
-                setPriceGroup(data);
-                setPromotionGroup(data.promotions);
-                setDiscountGroup(data.discounts);
-                updateProfile();
-              }}
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-                color: '#0A84FE',
-                cursor: 'pointer',
-              }}
-            >
-              {priceGroup.id === data.id && hide ? 'скрыть' : 'показать'}
-            </button>
+            {priceDiscountAction === 'price' && (
+              <button
+                type="button"
+                className="font-normal"
+                onClick={async () => {
+                  setHide(!hide);
+                  setPriceGroup(data);
+                  updateProfile();
+                }}
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: '#0A84FE',
+                  cursor: 'pointer',
+                }}
+              >
+                {priceGroup.id === data.id && hide ? 'скрыть' : 'показать'}
+              </button>
+            )}
+            {priceDiscountAction === 'action' && (
+              <button
+                type="button"
+                className="font-normal"
+                onClick={async () => {
+                  setHide(!hide);
+                  setPromotionGroup(data);
+                  updateProfile();
+                }}
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: '#0A84FE',
+                  cursor: 'pointer',
+                }}
+              >
+                {promotionGroup.id === data.id && hide ? 'скрыть' : 'показать'}
+              </button>
+            )}
+            {priceDiscountAction === 'discount' && (
+              <button
+                type="button"
+                className="font-normal"
+                onClick={async () => {
+                  setHide(!hide);
+                  setDiscountGroup(data);
+                  updateProfile();
+                }}
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  color: '#0A84FE',
+                  cursor: 'pointer',
+                }}
+              >
+                {discountGroup.id === data.id && hide ? 'скрыть' : 'показать'}
+              </button>
+            )}
           </div>
         </div>
         <p
@@ -107,7 +156,13 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
           Выберите периоды. Установите цены и условия:
         </p>
 
-        {priceGroup.id === data.id && hide && (
+        {priceDiscountAction === 'price' && priceGroup.id === data.id && hide && (
+          <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
+        )}
+        {priceDiscountAction === 'action' && promotionGroup.id === data.id && hide && (
+          <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
+        )}
+        {priceDiscountAction === 'discount' && discountGroup.id === data.id && hide && (
           <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
         )}
       </div>

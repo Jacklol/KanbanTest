@@ -4,7 +4,9 @@ import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { createGroup } from '../../../../../../../actions/allow-group/thunks';
+import { createDiscountGroup } from '../../../../../../../actions/section-discount/thunks';
 import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
+import { createPromotionGroup } from '../../../../../../../actions/section-promotion';
 import { CustomAlert, SectorModal } from '../../../../../../../components';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { CircleButton, Modal, ScrollButtonsContainer } from '../../../../../../shared';
@@ -74,35 +76,108 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
           dropdownTitle="Выберите сектор"
           selectedItems={selectedItems}
           handleNavigateBack={() => onClose()}
-          disabled={disabledButtonSubmit || selectedItems.length === 0}
+          disabled={
+            disabledButtonSubmit ||
+            selectedItems.length === 0 ||
+            (price === 'price'
+              ? locations
+                  ?.filter(item => item.id === selectedLocationId)[0]
+                  ?.sections.filter(section => selectedItems.includes(section.id))
+                  .some(section => section?.priceId)
+              : price === 'action'
+                ? locations
+                    ?.filter(item => item.id === selectedLocationId)[0]
+                    ?.sections.filter(section => selectedItems.includes(section.id))
+                    .some(section => section?.promotionId)
+                : price === 'discount'
+                  ? locations
+                      ?.filter(item => item.id === selectedLocationId)[0]
+                      ?.sections.filter(section => selectedItems.includes(section.id))
+                      .some(section => section?.discountId)
+                  : locations
+                      ?.filter(item => item.id === selectedLocationId)[0]
+                      ?.sections.filter(section => selectedItems.includes(section.id))
+                      .some(section => section?.sectionAllowanceGroupId))
+          }
           data={
-            price
+            price === 'price'
               ? hideIfInAGroup
                 ? locations
                     ?.filter(item => item.id === selectedLocationId)[0]
-                    ?.sections.filter(section => !section?.sectionGroupId)
+                    ?.sections.filter(section => !section?.priceId)
                 : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
-              : hideIfInAGroup
-                ? locations
-                    ?.filter(item => item.id === selectedLocationId)[0]
-                    ?.sections.filter(section => !section?.sectionAllowanceGroupId)
-                : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+              : price === 'action'
+                ? hideIfInAGroup
+                  ? locations
+                      ?.filter(item => item.id === selectedLocationId)[0]
+                      ?.sections.filter(section => !section?.promotionId)
+                  : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+                : price === 'discount'
+                  ? hideIfInAGroup
+                    ? locations
+                        ?.filter(item => item.id === selectedLocationId)[0]
+                        ?.sections.filter(section => !section?.discountId)
+                    : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
+                  : hideIfInAGroup
+                    ? locations
+                        ?.filter(item => item.id === selectedLocationId)[0]
+                        ?.sections.filter(section => !section?.sectionAllowanceGroupId)
+                    : locations?.filter(item => item.id === selectedLocationId)[0]?.sections
           }
           handleComponentClick={handleComponentClick}
           buttonTitle="Применить"
           onClick={async () => {
             setDisabledButtonSubmit(true);
             if (price) {
-              if (selectedItems.length > 1 && isIncludedFree) {
-                setAlert(true);
-                setDisabledButtonSubmit(false);
-              } else {
-                await dispatch(
-                  createSectionGroup({ locationId: selectedLocationId, sectionIds: selectedItems }),
-                );
-                await updateProfile();
-                setDisabledButtonSubmit(false);
-                onClose();
+              if (price === 'price') {
+                if (selectedItems.length > 1 && isIncludedFree) {
+                  setAlert(true);
+                  setDisabledButtonSubmit(false);
+                } else {
+                  await dispatch(
+                    createSectionGroup({
+                      locationId: selectedLocationId,
+                      sectionIds: selectedItems,
+                    }),
+                  );
+                  await updateProfile();
+                  setDisabledButtonSubmit(false);
+                  onClose();
+                }
+              }
+
+              if (price === 'discount') {
+                if (selectedItems.length > 1 && isIncludedFree) {
+                  setAlert(true);
+                  setDisabledButtonSubmit(false);
+                } else {
+                  await dispatch(
+                    createDiscountGroup({
+                      locationId: selectedLocationId,
+                      sectionIds: selectedItems,
+                    }),
+                  );
+                  await updateProfile();
+                  setDisabledButtonSubmit(false);
+                  onClose();
+                }
+              }
+
+              if (price === 'action') {
+                if (selectedItems.length > 1 && isIncludedFree) {
+                  setAlert(true);
+                  setDisabledButtonSubmit(false);
+                } else {
+                  await dispatch(
+                    createPromotionGroup({
+                      locationId: selectedLocationId,
+                      sectionIds: selectedItems,
+                    }),
+                  );
+                  await updateProfile();
+                  setDisabledButtonSubmit(false);
+                  onClose();
+                }
               }
             } else {
               if (selectedItems.length > 1 && isIncludedFree) {

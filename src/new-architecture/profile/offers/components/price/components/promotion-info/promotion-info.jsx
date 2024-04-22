@@ -33,12 +33,12 @@ export const PromotionInfo = ({ locationType }) => {
       },
     });
 
-  const setPromotionGroup = () =>
+  /* const setPromotionGroup = () =>
     setProfile({
       promotionGroup: promotionGroup.map(item =>
         item.id === currentPromotionGroup.id ? currentPromotionGroup : item,
       ),
-    });
+    }); */
 
   const {
     id,
@@ -138,8 +138,16 @@ export const PromotionInfo = ({ locationType }) => {
   }, []); */
 
   useEffect(() => {
+    setProfile({
+      currentPromotionGroup: {
+        ...currentPromotionGroup,
+      },
+    });
+  }, []);
+
+  /* useEffect(() => {
     setPromotionGroup();
-  }, [currentPromotionGroup]);
+  }, [currentPromotionGroup]); */
 
   return (
     <>

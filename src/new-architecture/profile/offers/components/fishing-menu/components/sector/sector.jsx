@@ -1,9 +1,8 @@
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
@@ -51,7 +50,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
-      ?.sections.find(item => item.id === id)?.priceGroup?.promotions;
+      ?.promotions?.find(item => item.sections.find(i => i.id === id))?.rates;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {

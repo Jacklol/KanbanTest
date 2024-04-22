@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { periodData } from '../../../../constants/picker-data';
 
-export const PriceInfo = ({ locationType }) => {
+export const PriceInfo = ({ locationType, priceInfo }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -35,12 +35,12 @@ export const PriceInfo = ({ locationType }) => {
     setData: setProfile,
   } = useProfile();
 
-  const setPriceGroup = () =>
+  /*  const setPriceGroup = () =>
     setProfile({
       priceGroup: priceGroup.map(item =>
         item.id === currentPriceGroup.id ? currentPriceGroup : item,
       ),
-    });
+    }); */
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -84,6 +84,7 @@ export const PriceInfo = ({ locationType }) => {
   }, []);
 
   useEffect(() => {
+    console.log('dispatch');
     if (currentPriceGroup)
       dispatch(
         updatePrice({
@@ -118,8 +119,12 @@ export const PriceInfo = ({ locationType }) => {
   }, [currentPriceGroup]);
 
   useEffect(() => {
-    setPriceGroup();
-  }, [currentPriceGroup]);
+    setProfile({
+      currentPriceGroup: {
+        ...currentPriceGroup,
+      },
+    });
+  }, []);
 
   const tariffForFirstGuest = [
     {

@@ -33,12 +33,12 @@ export const DiscountInfo = ({ locationType }) => {
       },
     });
 
-  const setDiscountGroup = () =>
+  /* const setDiscountGroup = () =>
     setProfile({
       discountGroup: discountGroup.map(item =>
         item.id === currentDiscountGroup.id ? currentDiscountGroup : item,
       ),
-    });
+    }); */
 
   const {
     id,
@@ -138,8 +138,16 @@ export const DiscountInfo = ({ locationType }) => {
   }, [currentDiscountGroup]);
 
   useEffect(() => {
+    setProfile({
+      currentDiscountGroup: {
+        ...currentDiscountGroup,
+      },
+    });
+  }, []);
+
+  /* useEffect(() => {
     setDiscountGroup();
-  }, [currentDiscountGroup]);
+  }, [currentDiscountGroup]); */
 
   return (
     <>

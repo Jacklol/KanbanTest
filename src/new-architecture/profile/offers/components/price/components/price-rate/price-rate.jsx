@@ -33,7 +33,7 @@ export const PriceRate = ({
   const [priceValue, setPriceValue] = useState(0);
 
   useLayoutEffect(() => {
-    if (locationType === 'FISHING') {
+    if (locationType === 'FISHING' && priceDiscountAction === 'price') {
       const priceArray = [];
       if (priceInfo.caughtValue !== '0' && priceInfo.caughtValue)
         priceArray.push(+priceInfo.caughtValue);
@@ -68,8 +68,8 @@ export const PriceRate = ({
           <TariffCard
             price={priceValue || '0'}
             isSunActive
-            time={priceInfo.periodStart || '00:00'}
-            endTime={priceInfo.periodEnd || '00:00'}
+            time={priceDiscountAction === 'price' ? priceInfo.periodStart || '00:00' : '00:00'}
+            endTime={priceDiscountAction === 'price' ? priceInfo.periodEnd || '00:00' : '00:00'}
             typeTime={type}
           />
         </div>
@@ -83,7 +83,9 @@ export const PriceRate = ({
         />
       </div>
 
-      {checked && priceDiscountAction === 'price' && <PriceInfo locationType={locationType} />}
+      {checked && priceDiscountAction === 'price' && (
+        <PriceInfo locationType={locationType} priceInfo={priceInfo} />
+      )}
       {checked && priceDiscountAction === 'action' && <PromotionInfo locationType={locationType} />}
       {checked && priceDiscountAction === 'discount' && (
         <DiscountInfo locationType={locationType} />
