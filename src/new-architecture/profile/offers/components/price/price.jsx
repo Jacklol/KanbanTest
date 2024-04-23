@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
@@ -59,8 +59,13 @@ export const Price = () => {
     [locations, selectedLocationId, selectedSector],
   );
 
-  /* console.log(locations
-    ?.find(item => item.id === selectedLocationId)?.sections?.find(item => item.id === selectedSector)?.priceId); */
+  useEffect(
+    () =>
+      setProfile({
+        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+      }),
+    [],
+  );
 
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>

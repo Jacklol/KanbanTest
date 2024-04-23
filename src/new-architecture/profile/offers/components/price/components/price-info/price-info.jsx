@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { periodData } from '../../../../constants/picker-data';
 
-export const PriceInfo = ({ locationType, priceInfo }) => {
+export const PriceInfo = ({ locationType, setPriceValue }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -33,6 +33,7 @@ export const PriceInfo = ({ locationType, priceInfo }) => {
   const {
     data: { priceGroup, currentPriceGroup },
     setData: setProfile,
+    updateFunction: updateProfile,
   } = useProfile();
 
   /*  const setPriceGroup = () =>
@@ -84,7 +85,6 @@ export const PriceInfo = ({ locationType, priceInfo }) => {
   }, []);
 
   useEffect(() => {
-    console.log('dispatch');
     if (currentPriceGroup)
       dispatch(
         updatePrice({
@@ -294,6 +294,19 @@ export const PriceInfo = ({ locationType, priceInfo }) => {
       setCurrentPriceGroup({ isWithoutNorm: false });
     if (helpValue === '0' || helpValue === '') setCurrentPriceGroup({ isHelp: false });
   }, [caughtValue, withNormValue, withoutNormValue, helpValue]);
+
+  useEffect(() => {
+    if (locationType === 'FISHING') {
+      const priceArray = [];
+      if (caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
+      if (helpValue !== '0' && helpValue) priceArray.push(+helpValue);
+      if (withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
+      if (withoutNormValue !== '0' && withoutNormValue) priceArray.push(+withoutNormValue);
+      if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+    } else {
+      setPriceValue(cost);
+    }
+  }, [caughtValue, withNormValue, withoutNormValue, helpValue, cost]);
 
   return (
     <>

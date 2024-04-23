@@ -160,10 +160,20 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
           <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
         )}
         {priceDiscountAction === 'action' && promotionGroup.id === data.id && hide && (
-          <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
+          <PriceSettings
+            data={data}
+            type={type}
+            priceDiscountAction={priceDiscountAction}
+            firstSector={sectors[0]}
+          />
         )}
         {priceDiscountAction === 'discount' && discountGroup.id === data.id && hide && (
-          <PriceSettings data={data} type={type} priceDiscountAction={priceDiscountAction} />
+          <PriceSettings
+            data={data}
+            type={type}
+            priceDiscountAction={priceDiscountAction}
+            firstSector={sectors[0]}
+          />
         )}
       </div>
     </section>
