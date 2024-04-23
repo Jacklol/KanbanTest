@@ -24,7 +24,9 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
       </div>
       <div className="search-input-results-item-content">
         <h3 className="line-clamp-1">{title}</h3>
-        <p className="line-clamp-1">{location}</p>
+        <p className="line-clamp-1">{`${location.district ? `${location.district}, ` : ''}${
+          location.town ? `${location.town}, ` : ''
+        }${location.street || ''}`}</p>
       </div>
     </div>
   );

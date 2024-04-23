@@ -68,8 +68,8 @@ export const PriceRate = ({
           <TariffCard
             price={priceValue || '0'}
             isSunActive
-            time={priceDiscountAction === 'price' ? priceInfo.periodStart || '00:00' : '00:00'}
-            endTime={priceDiscountAction === 'price' ? priceInfo.periodEnd || '00:00' : '00:00'}
+            time={priceDiscountAction === 'price' ? priceInfo?.periodStart || '00:00' : '00:00'}
+            endTime={priceDiscountAction === 'price' ? priceInfo?.periodEnd || '00:00' : '00:00'}
             typeTime={type}
           />
         </div>

@@ -68,20 +68,20 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
     svg.querySelector('#ellips').setAttribute('fill', '#8B00FF');
     svg.querySelector('#ellips').setAttribute('stroke', '#8B00FF');
   } else if (
-    Location?.map(loc => loc.sectionGroups)
-      .flat()
-      .map(sg => sg.prices)
-      .flat()
-      .filter(item => item.isCaught).length > 0
+    Location?.map(loc => loc.prices)
+      ?.flat()
+      ?.map(sg => sg.rates)
+      ?.flat()
+      ?.filter(item => item.isCaught).length > 0
   ) {
     svg.querySelector('#ellips').setAttribute('stroke', '#8B00FF');
     svg.querySelector('#ellips').setAttribute('stroke-width', '5');
     svg.querySelector('#circ').setAttribute('r', '22.5');
   }
 
-  const promotionArr = Location?.map(loc => loc.sectionGroups)
+  const promotionArr = Location?.map(loc => loc.promotions)
     .flat()
-    ?.map(sg => sg.promotions)
+    ?.map(sg => sg.rates)
     ?.flat();
   let promo = 0;
 

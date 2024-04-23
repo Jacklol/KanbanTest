@@ -98,8 +98,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
 
   useEffect(() => {
-    const promotionArr = locationsSelector?.find(item => item.id === selectedLocation?.id)
-      ?.sections?.[0]?.priceGroup?.promotions;
+    const promotionArr = locationsSelector?.[0]?.promotions?.find(
+      item => item.id === currentSector?.promotionId,
+    )?.rates;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
@@ -608,10 +609,26 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }),
     [object],
   );
-  const tariffCards = useMemo(
-    () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
-    [currentSector?.priceGroup?.prices, eventType],
-  );
+
+  /* const tariffCards = useMemo(
+    () => (currentSector?.prices?.rates || []).map(price => countPrice(price, eventType)),
+    [currentSector?.prices?.rates, eventType],
+  ); */
+
+  const tariffCards = useMemo(() => {
+    const returnedArray = [];
+    const enteredArray = locationsSelector?.[0]?.prices?.find(
+      item => item.id === currentSector?.priceId,
+    )?.rates;
+    if (enteredArray) {
+      returnedArray[0] = enteredArray.find(item => item.type === 'HOUR');
+      returnedArray[1] = enteredArray.find(item => item.type === 'DAY');
+      returnedArray[2] = enteredArray.find(item => item.type === 'TWHOUR');
+      returnedArray[3] = enteredArray.find(item => item.type === 'NIGHT');
+    }
+
+    return returnedArray.map(price => countPrice(price, eventType));
+  }, [currentSector, eventType]);
 
   useEffect(() => {
     if (topRef?.current) {
