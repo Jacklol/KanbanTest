@@ -91,11 +91,11 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
 
   if (promotionArr) {
     for (const pr of promotionArr) {
-      findMax(pr.caughtValue);
-      findMax(pr.withNormValue);
-      findMax(pr.withoutNormValue);
-      findMax(pr.helpValue);
-      findMax(pr.cost);
+      findMax(pr?.caughtValue);
+      findMax(pr?.withNormValue);
+      findMax(pr?.withoutNormValue);
+      findMax(pr?.helpValue);
+      findMax(pr?.cost);
     }
   }
 
