@@ -55,6 +55,8 @@ export const CompetitionRegistrationPage = () => {
     dispatch(getCompetitionEvent({ id }));
   }, []);
 
+  console.log(competitions[activeIndex]?.isRegistrationOpen);
+  console.log(competitions);
   return (
     <>
       <div className="global-container">
@@ -1019,7 +1021,12 @@ export const CompetitionRegistrationPage = () => {
           />
           <div style={{ marginTop: px(20) }}>
             <Button
-              style={{ width: '100%', marginBottom: px(60) }}
+              style={{
+                width: '100%',
+                marginBottom: px(60),
+                background:
+                  competitions && !competitions[activeIndex]?.isRegistrationOpen && '#FF0A0A',
+              }}
               fontSize={20}
               lineHeight={26}
               height={60}
@@ -1031,7 +1038,9 @@ export const CompetitionRegistrationPage = () => {
                 })
               }
             >
-              Зарегистрироваться
+              {competitions && !competitions[activeIndex]?.isRegistrationOpen
+                ? 'Регистрация завершена'
+                : 'Зарегистрироваться'}
             </Button>
           </div>
         </div>
