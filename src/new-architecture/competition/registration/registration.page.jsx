@@ -1025,7 +1025,9 @@ export const CompetitionRegistrationPage = () => {
                 width: '100%',
                 marginBottom: px(60),
                 background:
-                  competitions && !competitions[activeIndex]?.isRegistrationOpen && '#FF0A0A',
+                  competitions && !competitions[activeIndex]?.isRegistrationOpen
+                    ? '#FF0A0A'
+                    : '#0A84FE',
               }}
               fontSize={20}
               lineHeight={26}
