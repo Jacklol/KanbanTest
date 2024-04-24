@@ -579,7 +579,7 @@ export const ObjectForm = ({ object }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contacts?.country || 'Россия'}
@@ -592,7 +592,17 @@ export const ObjectForm = ({ object }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div aria-hidden onClick={() => navigate('/add-email')}>
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.email}
+                isMarginBottom
+                textOpacity={50}
+                placeholderOpacity={50}
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}
