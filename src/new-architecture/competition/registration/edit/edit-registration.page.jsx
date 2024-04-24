@@ -605,6 +605,7 @@ export const CompetitionRegistrationEditPage = () => {
                     4,
                   )}`}
                 </span>
+                <span>по МСК</span>
               </p>
             </div>
 

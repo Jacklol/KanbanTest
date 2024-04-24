@@ -583,6 +583,7 @@ export const CompetitionRegistrationPage = () => {
                   competitions && competitions[activeIndex]?.periodStart?.slice(5, 7)
                 }.${competitions && competitions[activeIndex]?.periodStart?.slice(2, 4)}`}
               </span>
+              <span>по МСК</span>
             </p>
           </div>
 
