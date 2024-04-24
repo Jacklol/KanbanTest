@@ -39,16 +39,17 @@ export const PriceRate = ({
   useLayoutEffect(() => {
     if (locationType === 'FISHING') {
       const priceArray = [];
-      if (priceInfo.caughtValue !== '0' && priceInfo.caughtValue)
+      if (priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue)
         priceArray.push(+priceInfo.caughtValue);
-      if (priceInfo.helpValue !== '0' && priceInfo.helpValue) priceArray.push(+priceInfo.helpValue);
-      if (priceInfo.withNormValue !== '0' && priceInfo.withNormValue)
+      if (priceInfo?.helpValue !== '0' && priceInfo?.helpValue)
+        priceArray.push(+priceInfo.helpValue);
+      if (priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue)
         priceArray.push(+priceInfo.withNormValue);
-      if (priceInfo.withoutNormValue !== '0' && priceInfo.withoutNormValue)
+      if (priceInfo?.withoutNormValue !== '0' && priceInfo?.withoutNormValue)
         priceArray.push(+priceInfo.withoutNormValue);
-      if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+      if (priceArray?.length > 0) setPriceValue(Math.min(...priceArray));
     } else {
-      setPriceValue(priceInfo.cost);
+      setPriceValue(priceInfo?.cost);
     }
   }, [priceInfo]);
 
@@ -185,7 +186,11 @@ export const PriceRate = ({
       </div>
 
       {checked && priceDiscountAction === 'price' && (
-        <PriceInfo locationType={locationType} priceInfo={priceInfo} setPriceValue={setPriceValue} />
+        <PriceInfo
+          locationType={locationType}
+          priceInfo={priceInfo}
+          setPriceValue={setPriceValue}
+        />
       )}
       {checked && priceDiscountAction === 'action' && (
         <PromotionInfo locationType={locationType} setPromotion={setPromotion} />

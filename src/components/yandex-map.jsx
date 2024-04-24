@@ -60,28 +60,28 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
     svg.querySelector('#fav')?.setAttribute('display', 'none');
   }
   if (
-    Location?.map(loc => loc.sections)
+    Location?.map(loc => loc?.sections)
       .flat()
-      .every(item => item.fishingType === 'sport') &&
-    Location?.map(loc => loc.sections).length > 0
+      .every(item => item?.fishingType === 'sport') &&
+    Location?.map(loc => loc?.sections).length > 0
   ) {
     svg.querySelector('#ellips').setAttribute('fill', '#8B00FF');
     svg.querySelector('#ellips').setAttribute('stroke', '#8B00FF');
   } else if (
-    Location?.map(loc => loc.prices)
+    Location?.map(loc => loc?.prices)
       ?.flat()
-      ?.map(sg => sg.rates)
+      ?.map(sg => sg?.rates)
       ?.flat()
-      ?.filter(item => item.isCaught).length > 0
+      ?.filter(item => item?.isCaught).length > 0
   ) {
     svg.querySelector('#ellips').setAttribute('stroke', '#8B00FF');
     svg.querySelector('#ellips').setAttribute('stroke-width', '5');
     svg.querySelector('#circ').setAttribute('r', '22.5');
   }
 
-  const promotionArr = Location?.map(loc => loc.promotions)
+  const promotionArr = Location?.map(loc => loc?.promotions)
     .flat()
-    ?.map(sg => sg.rates)
+    ?.map(sg => sg?.rates)
     ?.flat();
   let promo = 0;
 

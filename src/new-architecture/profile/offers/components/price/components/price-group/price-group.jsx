@@ -9,7 +9,7 @@ import { PriceSettings } from '../price-settings';
 
 export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   const {
-    data: { priceGroup, promotionGroup, discountGroup, selectedSector },
+    data: { priceGroup, promotionGroup, discountGroup, selectedSector, locations, selectedLocationId },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -57,6 +57,10 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
     if (discountGroup.id !== data.id) setHide(false);
   }, [discountGroup]);
 
+  console.log(locations);
+  console.log(selectedLocationId);
+
+
   return (
     <section className="container" style={{ marginBottom: px(20) }}>
       <div>
@@ -67,7 +71,7 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
       <div className="flex flex-wrap" style={{ gap: px(10), marginBottom: px(19) }}>
         {sectors?.map(item => (
           <Sector
-            sector={mapSectorToFields(item)}
+            sector={mapSectorToFields(item, locations, selectedLocationId)}
             onClick={() => setSelectedSector(item.id)}
             key={item?.id}
             id={item?.id}
