@@ -15,7 +15,7 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
       }}
       aria-hidden
     >
-      <div className="search-input-results-item-svg">
+      <div className="search-input-results-item-svg shrink-0">
         <ImgLogoHeader
           activeType="object"
           eventSelectorData={object}
