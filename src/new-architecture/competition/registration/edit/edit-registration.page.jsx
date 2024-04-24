@@ -14,7 +14,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../actions/competition';
 import competition from '../../../../assets/images/competition.png';
-import { CardInformation } from '../../../../components';
+import { CardInformation, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -569,7 +569,26 @@ export const CompetitionRegistrationEditPage = () => {
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Количество участников
               </p>
-              <p
+              <TruncatedText
+                data={{
+                  textBefore:
+                    competitions[activeIndex]?.perticipantsNumber &&
+                    `${competitions[activeIndex]?.perticipantsNumber
+                      ?.replace('\n', '&#10;')
+                      ?.slice(0, 90)} ...`,
+                  textAfter: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
+                  lines: 3,
+                }}
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'break-word',
+                }}
+              />
+              {/* <p
                 className="break-words"
                 style={{
                   fontSize: px(15),
@@ -580,7 +599,7 @@ export const CompetitionRegistrationEditPage = () => {
                 dangerouslySetInnerHTML={{
                   __html: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
                 }}
-              />
+              /> */}
               {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
                 <pre style={{ fontFamily: 'inherit' }}>
                   {competitions[activeIndex]?.perticipantsNumber}
@@ -610,10 +629,26 @@ export const CompetitionRegistrationEditPage = () => {
 
             <div style={{ marginBottom: px(10) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Призовой фонд</p>
-              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                <pre style={{ fontFamily: 'inherit' }}>{competitions[activeIndex]?.prizePool}</pre>
-              </p> */}
-              <p
+              <TruncatedText
+                data={{
+                  textBefore:
+                    competitions[activeIndex]?.prizePool &&
+                    `${competitions[activeIndex]?.prizePool
+                      ?.replace('\n', '&#10;')
+                      ?.slice(0, 90)} ...`,
+                  textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
+                  lines: 3,
+                }}
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'break-word',
+                }}
+              />
+              {/* <p
                 className="break-words"
                 style={{
                   fontSize: px(15),
@@ -624,7 +659,7 @@ export const CompetitionRegistrationEditPage = () => {
                 dangerouslySetInnerHTML={{
                   __html: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
                 }}
-              />
+              /> */}
             </div>
 
             <div
@@ -632,21 +667,23 @@ export const CompetitionRegistrationEditPage = () => {
               className="border-b-[1px] border-solid border-black border-opacity-30"
             >
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
-              {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                <pre style={{ fontFamily: 'inherit' }}>
-                  {competitions[activeIndex]?.contributionsAmount}
-                </pre>
-              </p> */}
-              <p
+              <TruncatedText
+                data={{
+                  textBefore:
+                    competitions[activeIndex]?.contributionsAmount &&
+                    `${competitions[activeIndex]?.contributionsAmount
+                      ?.replace('\n', '&#10;')
+                      ?.slice(0, 90)} ...`,
+                  textAfter: competitions[activeIndex]?.contributionsAmount.replace('\n', '&#10;'),
+                  lines: 3,
+                }}
                 className="break-words"
                 style={{
                   fontSize: px(15),
                   lineHeight: px(20),
                   fontWeight: 400,
                   whiteSpace: 'pre-wrap',
-                }}
-                dangerouslySetInnerHTML={{
-                  __html: competitions[activeIndex]?.contributionsAmount.replace('\n', '&#10;'),
+                  overflowWrap: 'break-word',
                 }}
               />
             </div>
