@@ -229,7 +229,27 @@ export const CompetitionRegistrationEditPage = () => {
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                 Место проведения
               </p>
-              <p
+              <TruncatedText
+                data={{
+                  textBefore:
+                    competitions[activeIndex]?.placeDescription &&
+                    `${competitions[activeIndex]?.placeDescription
+                      ?.replace('\n', '&#10;')
+                      ?.slice(0, 90)}`,
+                  textAfter: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
+                  lines: 3,
+                  textLength: 90,
+                }}
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'break-word',
+                }}
+              />
+              {/* <p
                 className="break-words"
                 style={{
                   fontSize: px(15),
@@ -240,7 +260,7 @@ export const CompetitionRegistrationEditPage = () => {
                 dangerouslySetInnerHTML={{
                   __html: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
                 }}
-              />
+              /> */}
             </div>
 
             <div style={{ marginBottom: px(10) }}>
@@ -329,7 +349,25 @@ export const CompetitionRegistrationEditPage = () => {
 
             <div style={{ marginBottom: px(10) }}>
               <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Организаторы</p>
-              <p
+              <TruncatedText
+                data={{
+                  textBefore:
+                    competitions[activeIndex]?.sponsors &&
+                    `${competitions[activeIndex]?.sponsors?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                  textAfter: competitions[activeIndex]?.sponsors.replace('\n', '&#10;'),
+                  lines: 3,
+                  textLength: 90,
+                }}
+                className="break-words"
+                style={{
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                  fontWeight: 400,
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'break-word',
+                }}
+              />
+              {/* <p
                 className="break-words"
                 style={{
                   fontSize: px(15),
@@ -340,7 +378,7 @@ export const CompetitionRegistrationEditPage = () => {
                 dangerouslySetInnerHTML={{
                   __html: competitions[activeIndex]?.sponsors.replace('\n', '<br />'),
                 }}
-              />
+              /> */}
             </div>
 
             <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -575,9 +613,10 @@ export const CompetitionRegistrationEditPage = () => {
                     competitions[activeIndex]?.perticipantsNumber &&
                     `${competitions[activeIndex]?.perticipantsNumber
                       ?.replace('\n', '&#10;')
-                      ?.slice(0, 90)} ...`,
+                      ?.slice(0, 90)}`,
                   textAfter: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
                   lines: 3,
+                  textLength: 90,
                 }}
                 className="break-words"
                 style={{
@@ -633,11 +672,10 @@ export const CompetitionRegistrationEditPage = () => {
                 data={{
                   textBefore:
                     competitions[activeIndex]?.prizePool &&
-                    `${competitions[activeIndex]?.prizePool
-                      ?.replace('\n', '&#10;')
-                      ?.slice(0, 90)} ...`,
+                    `${competitions[activeIndex]?.prizePool?.replace('\n', '&#10;')?.slice(0, 90)}`,
                   textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
                   lines: 3,
+                  textLength: 89,
                 }}
                 className="break-words"
                 style={{
@@ -673,9 +711,10 @@ export const CompetitionRegistrationEditPage = () => {
                     competitions[activeIndex]?.contributionsAmount &&
                     `${competitions[activeIndex]?.contributionsAmount
                       ?.replace('\n', '&#10;')
-                      ?.slice(0, 90)} ...`,
+                      ?.slice(0, 90)}`,
                   textAfter: competitions[activeIndex]?.contributionsAmount.replace('\n', '&#10;'),
                   lines: 3,
+                  textLength: 90,
                 }}
                 className="break-words"
                 style={{
@@ -902,16 +941,26 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           1. Календарь
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[0] &&
+                              `${competitions[activeIndex]?.rules[0]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[0].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[0]}
-                        </p>
+                        />
                       </div>
 
                       <div>
@@ -925,16 +974,26 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           2. Основные положения
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[1] &&
+                              `${competitions[activeIndex]?.rules[1]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[1].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[1]}
-                        </p>
+                        />
                       </div>
 
                       <div>
@@ -948,16 +1007,26 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           3. Регистрация. Взносы
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[2] &&
+                              `${competitions[activeIndex]?.rules[2]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[2].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[2]}
-                        </p>
+                        />
                       </div>
 
                       <div>
@@ -971,16 +1040,26 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           4. Результаты
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[3] &&
+                              `${competitions[activeIndex]?.rules[3]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[3].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[3]}
-                        </p>
+                        />
                       </div>
 
                       <div>
@@ -994,16 +1073,26 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           5. Рейтинг команд
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[4] &&
+                              `${competitions[activeIndex]?.rules[4]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[4].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[4]}
-                        </p>
+                        />
                       </div>
 
                       <div>
@@ -1017,7 +1106,27 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           6. Основные правила
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[5] &&
+                              `${competitions[activeIndex]?.rules[5]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[5].replace('\n', '&#10;'),
+                            lines: 3,
+                            textLength: 90,
+                          }}
+                          className="break-words"
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            fontWeight: 400,
+                            whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
+                          }}
+                        />
+                        {/* <p
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
@@ -1026,7 +1135,7 @@ export const CompetitionRegistrationEditPage = () => {
                           }}
                         >
                           {competitions[activeIndex]?.rules[5]}
-                        </p>
+                        </p> */}
                       </div>
 
                       <div>
@@ -1040,16 +1149,25 @@ export const CompetitionRegistrationEditPage = () => {
                         >
                           7. Нарушения правил
                         </p>
-                        <p
+                        <TruncatedText
+                          data={{
+                            textBefore:
+                              competitions[activeIndex]?.rules[6] &&
+                              `${competitions[activeIndex]?.rules[6]
+                                ?.replace('\n', '&#10;')
+                                ?.slice(0, 90)}`,
+                            textAfter: competitions[activeIndex]?.rules[6].replace('\n', '&#10;'),
+                            lines: 3,
+                          }}
+                          className="break-words"
                           style={{
                             fontSize: px(15),
                             lineHeight: px(20),
                             fontWeight: 400,
                             whiteSpace: 'pre-wrap',
+                            overflowWrap: 'break-word',
                           }}
-                        >
-                          {competitions[activeIndex]?.rules[6]}
-                        </p>
+                        />
                       </div>
                     </div>
                   ),
