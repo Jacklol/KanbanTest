@@ -9,7 +9,14 @@ import { PriceSettings } from '../price-settings';
 
 export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   const {
-    data: { priceGroup, promotionGroup, discountGroup, selectedSector, locations, selectedLocationId },
+    data: {
+      priceGroup,
+      promotionGroup,
+      discountGroup,
+      selectedSector,
+      locations,
+      selectedLocationId,
+    },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -56,10 +63,6 @@ export const PriceGroup = ({ data, sectors, type, priceDiscountAction }) => {
   useEffect(() => {
     if (discountGroup.id !== data.id) setHide(false);
   }, [discountGroup]);
-
-  console.log(locations);
-  console.log(selectedLocationId);
-
 
   return (
     <section className="container" style={{ marginBottom: px(20) }}>

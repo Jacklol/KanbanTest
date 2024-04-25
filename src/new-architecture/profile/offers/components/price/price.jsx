@@ -59,6 +59,16 @@ export const Price = () => {
     [locations, selectedLocationId, selectedSector],
   );
 
+  const disabledButton = useMemo(() => {
+    if (priceDiscountAction === 'price')
+      return selectedLocation?.sections?.every(section => section.priceId);
+    if (priceDiscountAction === 'action')
+      return selectedLocation?.sections?.every(section => section.promotionId);
+    if (priceDiscountAction === 'discount')
+      return selectedLocation?.sections?.every(section => section.discountId);
+    return null;
+  }, [selectedLocation, priceDiscountAction]);
+
   useEffect(
     () =>
       setProfile({
@@ -425,10 +435,16 @@ export const Price = () => {
           marginTop={0}
           borderRadius={0}
           height={60}
+          border={disabledButton}
+          fontSize={19}
+          bgColor={disabledButton ? 'white' : '#0A84FE'}
+          color={disabledButton ? 'black' : 'white'}
+          bgOpacityDisabled={1}
           className="w-full"
           onClick={() => setShowGroupModal(true)}
+          disabled={disabledButton}
         >
-          Создать новую группу
+          {disabledButton ? 'Нет свободных для выбора' : 'Создать новую группу'}
         </Button>
       </div>
 

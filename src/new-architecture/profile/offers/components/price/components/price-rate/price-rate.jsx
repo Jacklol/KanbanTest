@@ -1,3 +1,5 @@
+/* eslint-disable no-unsafe-optional-chaining */
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-shadow */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -35,6 +37,8 @@ export const PriceRate = ({
   };
 
   const [priceValue, setPriceValue] = useState(0);
+  const [priceStart, setPriceStart] = useState();
+  const [priceEnd, setPriceEnd] = useState();
 
   useLayoutEffect(() => {
     if (locationType === 'FISHING') {
@@ -47,17 +51,18 @@ export const PriceRate = ({
         priceArray.push(+priceInfo.withNormValue);
       if (priceInfo?.withoutNormValue !== '0' && priceInfo?.withoutNormValue)
         priceArray.push(+priceInfo.withoutNormValue);
+      if (priceInfo?.cost !== '0' && priceInfo?.cost) priceArray.push(+priceInfo.cost);
       if (priceArray?.length > 0) setPriceValue(Math.min(...priceArray));
     } else {
       setPriceValue(priceInfo?.cost);
     }
-  }, [priceInfo]);
+  }, [priceInfo, checked]);
 
   useEffect(() => {
     if (setDiscount) {
       let promo = 0;
       if (
-        discountInfo?.isCaughtValue &&
+        discountInfo?.isCaught &&
         discountInfo?.caughtValue &&
         discountInfo?.caughtValue !== '0 %'
       ) {
@@ -65,14 +70,14 @@ export const PriceRate = ({
           promo = discountInfo?.caughtValue.slice(0, -1);
         }
       }
-      if (discountInfo?.helpValue && discountInfo?.helpValue && discountInfo?.helpValue !== '0 %') {
+      if (discountInfo?.helpValue && discountInfo?.isHelp && discountInfo?.helpValue !== '0 %') {
         if (+discountInfo?.helpValue.slice(0, -1) > promo) {
           promo = discountInfo.helpValue?.slice(0, -1);
         }
       }
       if (
         discountInfo?.withoutNormValue &&
-        discountInfo?.withoutNormValue &&
+        discountInfo?.isWithoutNorm &&
         discountInfo?.withoutNormValue !== '0 %'
       ) {
         if (+discountInfo?.withoutNormValue.slice(0, -1) > promo) {
@@ -81,14 +86,14 @@ export const PriceRate = ({
       }
       if (
         discountInfo?.withNormValue &&
-        discountInfo?.withNormValue &&
+        discountInfo?.isWithNorm &&
         discountInfo?.withNormValue !== '0 %'
       ) {
         if (+discountInfo?.withNormValue.slice(0, -1) > promo) {
           promo = discountInfo?.withNormValue.slice(0, -1);
         }
       }
-      if (discountInfo?.cost && discountInfo?.cost && discountInfo?.cost !== '0 %') {
+      if (discountInfo?.cost && discountInfo?.cost !== '0 %') {
         if (+discountInfo?.cost.slice(0, -1) > promo) {
           promo = discountInfo?.cost.slice(0, -1);
         }
@@ -96,13 +101,11 @@ export const PriceRate = ({
 
       setDiscount(promo);
     }
-  }, []);
 
-  useEffect(() => {
     if (setPromotion) {
       let promo = 0;
       if (
-        promotionInfo?.isCaughtValue &&
+        promotionInfo?.isCaught &&
         promotionInfo?.caughtValue &&
         promotionInfo?.caughtValue !== '0 %'
       ) {
@@ -110,17 +113,13 @@ export const PriceRate = ({
           promo = promotionInfo?.caughtValue.slice(0, -1);
         }
       }
-      if (
-        promotionInfo?.helpValue &&
-        promotionInfo?.helpValue &&
-        promotionInfo?.helpValue !== '0 %'
-      ) {
+      if (promotionInfo?.isHelp && promotionInfo?.helpValue && promotionInfo?.helpValue !== '0 %') {
         if (+promotionInfo?.helpValue.slice(0, -1) > promo) {
           promo = promotionInfo?.helpValue.slice(0, -1);
         }
       }
       if (
-        promotionInfo?.withoutNormValue &&
+        promotionInfo?.isWithoutNorm &&
         promotionInfo?.withoutNormValue &&
         promotionInfo?.withoutNormValue !== '0 %'
       ) {
@@ -129,7 +128,7 @@ export const PriceRate = ({
         }
       }
       if (
-        promotionInfo?.withNormValue &&
+        promotionInfo?.isWithNorm &&
         promotionInfo?.withNormValue &&
         promotionInfo?.withNormValue !== '0 %'
       ) {
@@ -137,7 +136,7 @@ export const PriceRate = ({
           promo = promotionInfo?.withNormValue.slice(0, -1);
         }
       }
-      if (promotionInfo?.cost && promotionInfo?.cost && promotionInfo?.cost !== '0 %') {
+      if (promotionInfo?.cost && promotionInfo?.cost !== '0 %') {
         if (+promotionInfo?.cost.slice(0, -1) > promo) {
           promo = promotionInfo?.cost.slice(0, -1);
         }
@@ -146,6 +145,11 @@ export const PriceRate = ({
       setPromotion(promo);
     }
   }, []);
+
+  useEffect(() => {
+    setPriceStart(priceStart || priceInfo?.periodStart);
+    setPriceEnd(priceEnd || priceInfo?.periodEnd);
+  }, [checked]);
 
   return (
     <div>
@@ -167,8 +171,8 @@ export const PriceRate = ({
           <TariffCard
             price={priceValue || '0'}
             isSunActive
-            time={priceInfo?.periodStart || '00:00'}
-            endTime={priceInfo?.periodEnd || '00:00'}
+            time={priceStart || '00:00'}
+            endTime={priceEnd || '00:00'}
             typeTime={type}
             promotion={promotion}
             discount={discount}
@@ -190,6 +194,8 @@ export const PriceRate = ({
           locationType={locationType}
           priceInfo={priceInfo}
           setPriceValue={setPriceValue}
+          setPriceStart={setPriceStart}
+          setPriceEnd={setPriceEnd}
         />
       )}
       {checked && priceDiscountAction === 'action' && (

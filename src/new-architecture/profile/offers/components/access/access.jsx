@@ -43,6 +43,14 @@ export const Access = () => {
       selectedSector: item,
     });
 
+  const disabledButton = useMemo(
+    () => selectedLocation?.sections?.every(section => section.sectionAllowanceGroupId),
+
+    [selectedLocation],
+  );
+
+  console.log(disabledButton);
+
   const handleMoveSector = async (data, sectionId) => {
     await dispatch(changeAllowGroup(data, sectionId));
     updateProfile();
@@ -410,10 +418,16 @@ export const Access = () => {
           marginTop={0}
           borderRadius={0}
           height={60}
+          border={disabledButton}
+          fontSize={19}
+          bgColor={disabledButton ? 'white' : '#0A84FE'}
+          color={disabledButton ? 'black' : 'white'}
+          bgOpacityDisabled={1}
           className="w-full"
           onClick={() => setShowGroupModal(true)}
+          disabled={disabledButton}
         >
-          Создать новую группу
+          {disabledButton ? 'Нет свободных для выбора' : 'Создать новую группу'}
         </Button>
       </div>
 

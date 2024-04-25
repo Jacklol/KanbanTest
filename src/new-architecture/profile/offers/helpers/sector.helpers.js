@@ -56,7 +56,10 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         ?.prices?.find(price =>
           price?.sections?.map(section => section?.number)?.includes(sector?.number),
         )
-        ?.rates?.filter(({ cost }) => cost)?.length > 0
+        ?.rates?.filter(
+          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+        )?.length > 0
         ? Math?.min?.apply?.(
             null,
             locations
@@ -64,8 +67,55 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
               ?.prices?.find(price =>
                 price?.sections?.map(section => section?.number)?.includes(sector?.number),
               )
-              ?.rates?.filter(({ cost }) => cost)
-              ?.map(({ cost }) => Number(cost)),
+              ?.rates?.filter(
+                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+              )
+              ?.map(({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                Math?.min(
+                  ...[
+                    Number(cost),
+                    Number(caughtValue),
+                    Number(helpValue),
+                    Number(withNormValue),
+                    Number(withoutNormValue),
+                  ].filter(item => item !== 0),
+                ),
+              ),
+          )
+        : undefined,
+    discount:
+      locations
+        ?.find(loc => loc?.id === selectedLocationId)
+        ?.discounts?.find(discount =>
+          discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+        )
+        ?.rates?.filter(
+          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+        )?.length > 0
+        ? Math?.min?.apply?.(
+            null,
+            locations
+              ?.find(loc => loc?.id === selectedLocationId)
+              ?.discount?.find(discount =>
+                discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+              )
+              ?.rates?.filter(
+                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+              )
+              ?.map(({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                Math?.min(
+                  ...[
+                    Number(cost),
+                    Number(caughtValue),
+                    Number(helpValue),
+                    Number(withNormValue),
+                    Number(withoutNormValue),
+                  ].filter(item => item !== 0),
+                ),
+              ),
           )
         : undefined,
   };

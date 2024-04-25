@@ -47,8 +47,6 @@ export const Sector = ({ sector, active, onClick, id }) => {
     data: { locations, selectedLocationId },
   } = useProfile();
 
-  console.log(sector);
-
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -514,10 +512,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
       {sector?.price && (
         <p
           style={{
+            bottom: px(9),
             fontSize: px(20),
             lineHeight: px(26),
           }}
-          className={`text-center font-normal ${
+          className={`absolute w-full text-center font-normal ${
             sector?.discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'
           }`}
         >

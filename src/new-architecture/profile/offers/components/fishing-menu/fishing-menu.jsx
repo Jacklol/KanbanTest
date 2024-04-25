@@ -91,7 +91,7 @@ export const FishingMenu = () => {
                 <Sector
                   id={item?.id}
                   key={item?.id}
-                  sector={mapSectorToFields(item)}
+                  sector={mapSectorToFields(item, locations, selectedLocationId)}
                   onClick={() => {
                     setCurrentSector(item);
                     setShowSectorForm(true);
