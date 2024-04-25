@@ -55,8 +55,6 @@ export const CompetitionRegistrationPage = () => {
     dispatch(getCompetitionEvent({ id }));
   }, []);
 
-  console.log(competitions[activeIndex]?.isRegistrationOpen);
-  console.log(competitions);
   return (
     <>
       <div className="global-container">
@@ -145,10 +143,11 @@ export const CompetitionRegistrationPage = () => {
                     }}
                   >
                     {(competitions &&
-                      new Date(competitions[activeIndex]?.periodStart) > Date.now() &&
+                      new Date(competitions[activeIndex]?.periodStart) > Date.now() + 10_800_000 &&
                       Math.floor(
                         (new Date(competitions[activeIndex]?.periodStart) -
                           Date.now() -
+                          10_800_000 -
                           86_400_000 *
                             Math.floor(
                               (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
@@ -170,7 +169,8 @@ export const CompetitionRegistrationPage = () => {
                       textAlign: 'center',
                     }}
                   >
-                    {(new Date(competitions[activeIndex]?.periodStart) > Date.now() && minutes) ||
+                    {(new Date(competitions[activeIndex]?.periodStart) > Date.now() + 10_800_000 &&
+                      minutes) ||
                       '00'}
                   </span>
                 </div>

@@ -131,7 +131,12 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {days || '000'}
+                      {(Math.floor(
+                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                          86_400_000,
+                      ) > 0 &&
+                        days) ||
+                        '000'}
                     </span>
                     <span
                       style={{
@@ -145,7 +150,10 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {hours || '00'}
+                      {(new Date(competitions[activeIndex]?.periodStart) >
+                        Date.now() + 10_800_000 &&
+                        hours) ||
+                        '00'}
                     </span>
                     <span
                       style={{
@@ -159,7 +167,10 @@ export const CompetitionRegistrationEditPage = () => {
                         textAlign: 'center',
                       }}
                     >
-                      {minutes || '00'}
+                      {(new Date(competitions[activeIndex]?.periodStart) >
+                        Date.now() + 10_800_000 &&
+                        minutes) ||
+                        '00'}
                     </span>
                   </div>
                 </SwiperSlide>
