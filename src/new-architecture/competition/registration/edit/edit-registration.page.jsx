@@ -675,7 +675,7 @@ export const CompetitionRegistrationEditPage = () => {
                     `${competitions[activeIndex]?.prizePool?.replace('\n', '&#10;')?.slice(0, 90)}`,
                   textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
                   lines: 3,
-                  textLength: 89,
+                  textLength: 90,
                 }}
                 className="break-words"
                 style={{
@@ -751,17 +751,6 @@ export const CompetitionRegistrationEditPage = () => {
                           ),
                         }}
                       />
-                      {/* <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        <pre style={{ fontFamily: 'inherit' }}>
-                          {competitions[activeIndex]?.participantsList}
-                        </pre>
-                      </p> */}
                     </div>
                   ),
                 },
@@ -791,17 +780,6 @@ export const CompetitionRegistrationEditPage = () => {
                           ),
                         }}
                       />
-                      {/* <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        <pre style={{ fontFamily: 'inherit' }}>
-                          {competitions[activeIndex]?.registrationProcedure}
-                        </pre>
-                      </p> */}
                     </div>
                   ),
                 },
@@ -831,17 +809,6 @@ export const CompetitionRegistrationEditPage = () => {
                           ),
                         }}
                       />
-                      {/* <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        <pre style={{ fontFamily: 'inherit' }}>
-                          {competitions[activeIndex]?.participationPayment}
-                        </pre>
-                      </p> */}
                     </div>
                   ),
                 },
@@ -905,17 +872,6 @@ export const CompetitionRegistrationEditPage = () => {
                           __html: competitions[activeIndex]?.program.replace('\n', '&#10;'),
                         }}
                       />
-                      {/* <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        <pre style={{ fontFamily: 'inherit' }}>
-                          {competitions[activeIndex]?.program}
-                        </pre>
-                      </p> */}
                     </div>
                   ),
                 },
@@ -1158,6 +1114,7 @@ export const CompetitionRegistrationEditPage = () => {
                                 ?.slice(0, 90)}`,
                             textAfter: competitions[activeIndex]?.rules[6].replace('\n', '&#10;'),
                             lines: 3,
+                            textLength: 90,
                           }}
                           className="break-words"
                           style={{
