@@ -122,6 +122,17 @@ export const TariffCard = ({
         {price || '0000'}
       </p>
     )}
+    {!priceDiscountAction && (
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
+      >
+        {price || '0000'}
+      </p>
+    )}
   </div>
 );
 
