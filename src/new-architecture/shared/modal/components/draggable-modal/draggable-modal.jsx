@@ -40,12 +40,18 @@ export const DraggableModal = ({
   const controls = useAnimation();
   const CustomHeader = customHeader;
   const prevMousePos = useRef();
+  const id = title
+    ? `${title
+        .replaceAll(/[0-9]/g, '')
+        .split('.')[0]
+        .split('%')[0]
+        .replaceAll(/\s/g, '')}-header-modal`
+    : 'header-modal';
 
   useEffect(() => {
     controls.start({ y: 0 });
 
-    const element = document.querySelector('.clickable');
-
+    const element = document.querySelector(`#${id}`);
     const onMouseUp = () => {
       setTimeout(() => {
         element.hidden = false;
@@ -89,6 +95,7 @@ export const DraggableModal = ({
       className={`draggable-modal-container `}
     >
       <div
+        id={id}
         className="clickable absolute z-50 w-full"
         style={{
           height: px(60),
