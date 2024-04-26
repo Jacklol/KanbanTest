@@ -49,8 +49,6 @@ export const Access = () => {
     [selectedLocation],
   );
 
-  console.log(disabledButton);
-
   const handleMoveSector = async (data, sectionId) => {
     await dispatch(changeAllowGroup(data, sectionId));
     updateProfile();
@@ -61,6 +59,14 @@ export const Access = () => {
       selectedSectorItem?.place[0]?.name === 'free' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
+  );
+
+  useEffect(
+    () =>
+      setProfile({
+        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+      }),
+    [],
   );
 
   return (
