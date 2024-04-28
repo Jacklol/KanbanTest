@@ -14,9 +14,9 @@ import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';
 import { AccessGroup } from './components/access-group';
 
-export const Access = () => {
+export const Access = ({ locationCategory }) => {
   const dispatch = useDispatch();
-  const [type, setType] = useState('FISHING');
+  const [type, setType] = useState(locationCategory || 'REST');
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -64,9 +64,9 @@ export const Access = () => {
   useEffect(
     () =>
       setProfile({
-        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+        selectedLocationId: locations?.find(l => l?.type === type)?.id,
       }),
-    [],
+    [type],
   );
 
   return (

@@ -208,7 +208,11 @@ export const OffersPage = () => {
         />
       </Modal>
 
-      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+      <Modal
+        show={showFishingMenuModal}
+        onClose={() => setShowFishingMenuModal(false)}
+        additionalModal
+      >
         <FishingMenu />
       </Modal>
 

@@ -35,6 +35,7 @@ export const DraggableModal = ({
   isLine,
   customHeader,
   customHeaderProps,
+  additionalModal,
 }) => {
   const dragControls = useDragControls();
   const controls = useAnimation();
@@ -46,7 +47,9 @@ export const DraggableModal = ({
         .split('.')[0]
         .split('%')[0]
         .replaceAll(/\s/g, '')}-header-modal`
-    : 'header-modal';
+    : additionalModal
+      ? 'additional-hdr'
+      : 'header-modal';
 
   useEffect(() => {
     controls.start({ y: 0 });

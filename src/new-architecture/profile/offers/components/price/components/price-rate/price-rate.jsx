@@ -10,6 +10,8 @@ import { PriceInfo } from '../price-info';
 import { PromotionInfo } from '../promotion-info';
 
 export const PriceRate = ({
+  promotionGroup,
+  discountGroup,
   priceInfo,
   discountInfo,
   promotionInfo,

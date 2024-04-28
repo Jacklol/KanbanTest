@@ -965,10 +965,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                   {currentSector?.images?.length > 0 ? (
                     <Slider
-                      images={currentSector?.images?.map(image => ({
-                        type: 'image',
-                        src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
-                      }))}
+                      images={currentSector?.images
+                        ?.sort((a, b) => a.priority - b.priority)
+                        ?.map(image => ({
+                          type: 'image',
+                          src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                        }))}
                       setShowSearch={setShowSearch}
                       sliderInRegistrationCard
                     />
@@ -1216,7 +1218,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         {
                           label: 'Спальное место',
                           value: 'bed',
-                          pickerValue: '1',
+                          number: currentSector?.conveniences.find(
+                            convenience => convenience.name === 'bed',
+                          )?.number,
                         },
                         { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
                         { id: 9, label: 'Постельное белье', value: 'bedSheets' },

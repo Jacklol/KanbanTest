@@ -16,11 +16,11 @@ import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
 import { PriceGroup } from './components';
 
-export const Price = () => {
+export const Price = ({ locationCategory }) => {
   const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
-  const [type, setType] = useState('FISHING');
+  const [type, setType] = useState(locationCategory || 'REST');
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -72,9 +72,9 @@ export const Price = () => {
   useEffect(
     () =>
       setProfile({
-        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+        selectedLocationId: locations?.find(l => l?.type === type)?.id,
       }),
-    [],
+    [type],
   );
 
   return (

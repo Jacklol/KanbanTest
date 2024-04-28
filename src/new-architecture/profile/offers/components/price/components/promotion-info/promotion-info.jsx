@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-useless-spread */
@@ -152,22 +153,22 @@ export const PromotionInfo = ({ locationType, setPromotion }) => {
   useEffect(() => {
     if (setPromotion) {
       let promo = 0;
-      if (caughtValue && caughtValue !== '0 %') {
+      if (isCaught && caughtValue && caughtValue !== '0 %') {
         if (+caughtValue.slice(0, -1) > promo) {
           promo = caughtValue.slice(0, -1);
         }
       }
-      if (helpValue && helpValue !== '0 %') {
+      if (isHelp && helpValue && helpValue !== '0 %') {
         if (+helpValue.slice(0, -1) > promo) {
           promo = helpValue.slice(0, -1);
         }
       }
-      if (withoutNormValue && withoutNormValue !== '0 %') {
+      if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %') {
         if (+withoutNormValue.slice(0, -1) > promo) {
           promo = withoutNormValue.slice(0, -1);
         }
       }
-      if (withNormValue && withNormValue !== '0 %') {
+      if (isWithNorm && withNormValue && withNormValue !== '0 %') {
         if (+withNormValue.slice(0, -1) > promo) {
           promo = withNormValue.slice(0, -1);
         }
@@ -178,10 +179,21 @@ export const PromotionInfo = ({ locationType, setPromotion }) => {
         }
       }
 
+      console.log(promo);
+
       setPromotion(promo);
     }
-  }, [cost, helpValue, withoutNormValue, withNormValue, caughtValue]);
-
+  }, [
+    cost,
+    helpValue,
+    withoutNormValue,
+    withNormValue,
+    caughtValue,
+    isCaught,
+    isHelp,
+    isWithNorm,
+    isWithoutNorm,
+  ]);
 
   return (
     <>

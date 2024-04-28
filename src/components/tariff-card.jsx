@@ -91,7 +91,7 @@ export const TariffCard = ({
           priceColor ? `text-[${priceColor}]` : discount === 0 ? 'text-[#39CA1C]' : 'text-[#FF0A0A]'
         } font-normal`}
       >
-        {(discount && price ? Math.round((price * (100 - discount)) / 100) : price) || '0000'}
+        {(discount && price ? Math.round((price * (100 - discount)) / 100) : price) || 0}
       </p>
     )}
     {priceDiscountAction === 'action' && (
@@ -108,7 +108,7 @@ export const TariffCard = ({
               : 'text-[#FF0A0A]'
         } font-normal`}
       >
-        {(promotion && price ? Math.round((price * (100 - promotion)) / 100) : price) || '0000'}
+        {(promotion && price ? Math.round((price * (100 - promotion)) / 100) : price) || 0}
       </p>
     )}
     {priceDiscountAction === 'price' && (

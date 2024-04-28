@@ -46,7 +46,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
     });
 
   const handleChange = async time => {
-    setPriceRate(time);
+    await setPriceRate(time);
     if (priceDiscountAction === 'price')
       setCurrentPriceGroup({ ...data.rates.find(item => item.type === time) });
     if (priceDiscountAction === 'action')
@@ -70,9 +70,11 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'DAY')}
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'DAY')}
-          type="День"
+          type="ДЕНЬ"
           checked={priceRate === 'DAY'}
-          onChange={() => handleChange('DAY')}
+          onChange={async () => {
+            handleChange('DAY');
+          }}
         />
       )}
 
@@ -88,9 +90,11 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'TWHOUR')}
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'TWHOUR')}
-          type="Сутки"
+          type="СУТКИ"
           checked={priceRate === 'TWHOUR'}
-          onChange={() => handleChange('TWHOUR')}
+          onChange={async () => {
+            handleChange('TWHOUR');
+          }}
         />
       )}
 
@@ -106,7 +110,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'NIGHT')}
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'NIGHT')}
-          type="Ночь"
+          type="НОЧЬ"
           checked={priceRate === 'NIGHT'}
           onChange={() => handleChange('NIGHT')}
         />
@@ -124,7 +128,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'HOUR')}
           promotionInfo={promotionGroup?.rates?.find(item => item.type === 'HOUR')}
-          type="Час"
+          type="ЧАС"
           checked={priceRate === 'HOUR'}
           onChange={() => handleChange('HOUR')}
         />

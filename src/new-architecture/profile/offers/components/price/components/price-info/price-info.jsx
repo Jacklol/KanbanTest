@@ -298,16 +298,27 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   useEffect(() => {
     if (locationType === 'FISHING') {
       const priceArray = [];
-      if (caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
-      if (helpValue !== '0' && helpValue) priceArray.push(+helpValue);
-      if (withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
-      if (withoutNormValue !== '0' && withoutNormValue) priceArray.push(+withoutNormValue);
+      if (isCaught && caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
+      if (isHelp && helpValue !== '0' && helpValue) priceArray.push(+helpValue);
+      if (isWithNorm && withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
+      if (isWithoutNorm && withoutNormValue !== '0' && withoutNormValue)
+        priceArray.push(+withoutNormValue);
       if (cost !== '0' && cost) priceArray.push(+cost);
       if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
     } else {
       setPriceValue(cost);
     }
-  }, [caughtValue, withNormValue, withoutNormValue, helpValue, cost]);
+  }, [
+    caughtValue,
+    withNormValue,
+    withoutNormValue,
+    helpValue,
+    cost,
+    isCaught,
+    isHelp,
+    isWithNorm,
+    isWithoutNorm,
+  ]);
 
   useEffect(() => {
     setPriceStart(periodStart);
