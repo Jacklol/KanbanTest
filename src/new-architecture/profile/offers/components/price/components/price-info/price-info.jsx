@@ -116,6 +116,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
           id: currentPriceGroup.id,
         }),
       );
+    setTimeout(() => updateProfile(), 100);
   }, [currentPriceGroup]);
 
   useEffect(() => {

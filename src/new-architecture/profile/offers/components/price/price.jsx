@@ -412,7 +412,7 @@ export const Price = ({ locationCategory }) => {
               type={type}
               key={item.id}
               data={item}
-              sectors={selectedLocation.sections?.filter(it => it.discountId === item.id)}
+              sectors={selectedLocation.sections?.filter(it => it.discountId === item.id)} // sectors={item.sections}
             />
           ))}
 

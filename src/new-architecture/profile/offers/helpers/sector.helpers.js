@@ -73,16 +73,27 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                 ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
                   cost || caughtValue || helpValue || withNormValue || withoutNormValue,
               )
-              ?.map(({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
-                Math?.min(
-                  ...[
-                    Number(cost),
-                    Number(caughtValue),
-                    Number(helpValue),
-                    Number(withNormValue),
-                    Number(withoutNormValue),
-                  ].filter(item => item !== 0),
-                ),
+              ?.map(
+                ({
+                  cost,
+                  isCaught,
+                  caughtValue,
+                  isHelp,
+                  helpValue,
+                  isWithNorm,
+                  withNormValue,
+                  isWithoutNorm,
+                  withoutNormValue,
+                }) =>
+                  Math?.min(
+                    ...[
+                      Number(cost),
+                      Number(isCaught && caughtValue),
+                      Number(isHelp && helpValue),
+                      Number(isWithNorm && withNormValue),
+                      Number(isWithoutNorm && withoutNormValue),
+                    ].filter(item => item !== 0),
+                  ),
               ),
           )
         : undefined,
