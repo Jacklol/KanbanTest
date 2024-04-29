@@ -22,8 +22,9 @@ export const PromotionInfo = ({ locationType, setPromotion }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { promotionGroup, currentPromotionGroup },
+    data: { currentPromotionGroup },
     setData: setProfile,
+    updateFunction: updateProfile,
   } = useProfile();
 
   const setCurrentPromotionGroup = fields =>
@@ -179,9 +180,8 @@ export const PromotionInfo = ({ locationType, setPromotion }) => {
         }
       }
 
-      console.log(promo);
-
       setPromotion(promo);
+      setTimeout(() => updateProfile(), 100);
     }
   }, [
     cost,

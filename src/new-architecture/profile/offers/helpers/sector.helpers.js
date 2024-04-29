@@ -47,9 +47,11 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
           first: index === 0,
         })) ?? def?.photos,
     schemas:
-      sector?.schemas?.map?.(({ url }) => ({
-        src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
-      })) ?? def?.schemas,
+      sector?.schemas
+        ?.sort?.((a, b) => a.priority - b.priority)
+        ?.map?.(({ url }) => ({
+          src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+        })) ?? def?.schemas,
     price:
       locations
         ?.find(loc => loc?.id === selectedLocationId)

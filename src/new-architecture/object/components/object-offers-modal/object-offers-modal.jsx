@@ -999,10 +999,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                     {currentSector?.schemas?.length > 0 ? (
                       <Slider
-                        images={currentSector?.schemas?.map(schema => ({
-                          type: 'image',
-                          src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
-                        }))}
+                        images={currentSector?.schemas
+                          ?.sort((a, b) => a.priority - b.priority)
+                          ?.map(schema => ({
+                            type: 'image',
+                            src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
+                          }))}
                         setShowSearch={setShowSearch}
                         sliderInRegistrationCard
                         prevModalOpen

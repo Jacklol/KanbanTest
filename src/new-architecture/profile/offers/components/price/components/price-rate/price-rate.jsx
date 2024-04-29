@@ -8,6 +8,7 @@ import { px } from '../../../../../../utils';
 import { DiscountInfo } from '../discount-info';
 import { PriceInfo } from '../price-info';
 import { PromotionInfo } from '../promotion-info';
+import { useProfile } from '../../../../../hooks';
 
 export const PriceRate = ({
   promotionGroup,
@@ -25,6 +26,12 @@ export const PriceRate = ({
   const refDiv = useRef();
   const [promotion, setPromotion] = useState(0);
   const [discount, setDiscount] = useState(0);
+
+  const { updateFunction: updateProfile } = useProfile();
+
+  useEffect(() => {
+    updateProfile();
+  }, [promotion]);
 
   useLayoutEffect(() => {
     setChecked(defaultChecked);
@@ -45,13 +52,17 @@ export const PriceRate = ({
   useLayoutEffect(() => {
     if (locationType === 'FISHING') {
       const priceArray = [];
-      if (priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue)
+      if (priceInfo?.isCaught && priceInfo?.caughtValue !== '0' && priceInfo?.caughtValue)
         priceArray.push(+priceInfo.caughtValue);
-      if (priceInfo?.helpValue !== '0' && priceInfo?.helpValue)
+      if (priceInfo?.isHelp && priceInfo?.helpValue !== '0' && priceInfo?.helpValue)
         priceArray.push(+priceInfo.helpValue);
-      if (priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue)
+      if (priceInfo?.isWithNorm && priceInfo?.withNormValue !== '0' && priceInfo?.withNormValue)
         priceArray.push(+priceInfo.withNormValue);
-      if (priceInfo?.withoutNormValue !== '0' && priceInfo?.withoutNormValue)
+      if (
+        priceInfo?.isWithoutNorm &&
+        priceInfo?.withoutNormValue !== '0' &&
+        priceInfo?.withoutNormValue
+      )
         priceArray.push(+priceInfo.withoutNormValue);
       if (priceInfo?.cost !== '0' && priceInfo?.cost) priceArray.push(+priceInfo.cost);
       if (priceArray?.length > 0) setPriceValue(Math.min(...priceArray));
@@ -146,6 +157,7 @@ export const PriceRate = ({
 
       setPromotion(promo);
     }
+    setTimeout(() => updateProfile(), 100);
   }, []);
 
   useEffect(() => {

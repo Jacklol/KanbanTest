@@ -54,22 +54,22 @@ export const Sector = ({ sector, active, onClick, id }) => {
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %') {
+        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
           if (+pr.caughtValue.slice(0, -1) > promo) {
             promo = pr.caughtValue.slice(0, -1);
           }
         }
-        if (pr.withNormValue && pr.withNormValue !== '0 %') {
+        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
           if (+pr.withNormValue.slice(0, -1) > promo) {
             promo = pr.withNormValue.slice(0, -1);
           }
         }
-        if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
           if (+pr.withoutNormValue.slice(0, -1) > promo) {
             promo = pr.withoutNormValue.slice(0, -1);
           }
         }
-        if (pr.helpValue && pr.helpValue !== '0 %') {
+        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
           if (+pr.helpValue.slice(0, -1) > promo) {
             promo = pr.helpValue.slice(0, -1);
           }
@@ -83,7 +83,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
     }
 
     setPromotion(promo);
-  }, [locations, selectedLocationId, promotion]);
+  }, [JSON.stringify(locations), selectedLocationId]);
 
   const isDefault = useMemo(
     () =>
