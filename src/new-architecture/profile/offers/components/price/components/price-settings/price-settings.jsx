@@ -48,11 +48,11 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
   const handleChange = async time => {
     await setPriceRate(time);
     if (priceDiscountAction === 'price')
-      setCurrentPriceGroup({ ...data.rates.find(item => item.type === time) });
+      await setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'action')
-      setCurrentPromotionGroup({ ...data.rates.find(item => item.type === time) });
+      await setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
     if (priceDiscountAction === 'discount')
-      setCurrentDiscountGroup({ ...data.rates.find(item => item.type === time) });
+      await setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
     await updateProfile();
   };
 
@@ -65,7 +65,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           /* priceInfo={priceGroup?.rates?.find(item => item.type === 'DAY')} */
           priceInfo={
             priceDiscountAction === 'price'
-              ? priceGroup?.rates?.find(item => item.type === 'DAY')
+              ? data?.rates?.find(item => item.type === 'DAY')
               : firstSector?.priceGroup?.rates?.find(item => item.type === 'DAY')
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'DAY')}
@@ -85,7 +85,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           /* priceInfo={priceGroup?.rates?.find(item => item.type === 'TWHOUR')} */
           priceInfo={
             priceDiscountAction === 'price'
-              ? priceGroup?.rates?.find(item => item.type === 'TWHOUR')
+              ? data?.rates?.find(item => item.type === 'TWHOUR')
               : firstSector?.priceGroup?.rates?.find(item => item.type === 'TWHOUR')
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'TWHOUR')}
@@ -105,7 +105,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           /* priceInfo={priceGroup?.rates?.find(item => item.type === 'NIGHT')} */
           priceInfo={
             priceDiscountAction === 'price'
-              ? priceGroup?.rates?.find(item => item.type === 'NIGHT')
+              ? data?.rates?.find(item => item.type === 'NIGHT')
               : firstSector?.priceGroup?.rates?.find(item => item.type === 'NIGHT')
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'NIGHT')}
@@ -123,7 +123,7 @@ export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) 
           /* priceInfo={priceGroup?.rates?.find(item => item.type === 'HOUR')} */
           priceInfo={
             priceDiscountAction === 'price'
-              ? priceGroup?.rates?.find(item => item.type === 'HOUR')
+              ? data?.rates?.find(item => item.type === 'HOUR')
               : firstSector?.priceGroup?.rates?.find(item => item.type === 'HOUR')
           }
           discountInfo={discountGroup?.rates?.find(item => item.type === 'HOUR')}

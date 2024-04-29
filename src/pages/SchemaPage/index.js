@@ -142,12 +142,12 @@ export const SchemaPage = () => {
             : '/user-guide',
       );
     } else {
-      if (activeType === 'object' || activeType === 'administeredObject')
+      /* if (activeType === 'object' || activeType === 'administeredObject')
         await updateProfile(dispatch, state?.object, state?.fields);
       if (activeType === 'competition' || activeType === 'administeredCompetition')
         await updateCompetition(dispatch, state?.competition, state?.fields);
       if (activeType === 'guide' || activeType === 'administeredGuide')
-        await updateGuide(dispatch, state?.guide, state?.fields);
+        await updateGuide(dispatch, state?.guide, state?.fields); */
       navigate(`/profile/edit`);
     }
   };

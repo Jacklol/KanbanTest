@@ -216,8 +216,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <DinghyIcon
             style={{
-              width: px(50),
-              height: px(62),
+              width: px(53),
+              height: px(43),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />

@@ -28,6 +28,10 @@ export const PickerInput = ({
 
   const [value, setValue] = useState(defaultValue);
 
+  useEffect(() => {
+    setValue(defaultValue);
+  }, [defaultValue]);
+
   // TODO: value doesnt go into columns
 
   const handleClick = () => {
