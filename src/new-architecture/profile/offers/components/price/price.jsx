@@ -533,6 +533,19 @@ export const Price = ({ locationCategory }) => {
           )
             setAlert(true);
           else {
+            const from =
+              priceDiscountAction === 'price'
+                ? locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.priceId
+                : priceDiscountAction === 'action'
+                  ? locations
+                      ?.find(item => item.id === selectedLocationId)
+                      ?.sections?.find(item => item.id === selectedSector)?.promotionId
+                  : locations
+                      ?.find(item => item.id === selectedLocationId)
+                      ?.sections?.find(item => item.id === selectedSector)?.discountId;
+            if (from === id) return;
             await handleMoveSector({
               data: {
                 connect: {
@@ -542,18 +555,7 @@ export const Price = ({ locationCategory }) => {
                   sectionIds: [selectedSector],
                 },
               },
-              id:
-                priceDiscountAction === 'price'
-                  ? locations
-                      ?.find(item => item.id === selectedLocationId)
-                      ?.sections?.find(item => item.id === selectedSector)?.priceId
-                  : priceDiscountAction === 'action'
-                    ? locations
-                        ?.find(item => item.id === selectedLocationId)
-                        ?.sections?.find(item => item.id === selectedSector)?.promotionId
-                    : locations
-                        ?.find(item => item.id === selectedLocationId)
-                        ?.sections?.find(item => item.id === selectedSector)?.discountId,
+              id: from,
             });
             await handleMoveSector({
               data: {
