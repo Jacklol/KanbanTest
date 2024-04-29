@@ -519,7 +519,20 @@ export const GuidePage = () => {
                               </span>
                               {cabinet?.contact?.mainPhoneStartTime &&
                                 cabinet?.contact?.mainPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contact?.mainPhoneStartTime} - ${cabinet?.contact?.mainPhoneEndTime}`}</span>
+                                  <span className="inline-block">{`${
+                                    cabinet?.contact?.mainPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : cabinet?.contact?.mainPhoneStartTime
+                                  } ${
+                                    cabinet?.contact?.mainPhoneStartTime === 'Время.' ||
+                                    cabinet?.contact?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    cabinet?.contact?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : cabinet?.contact?.mainPhoneEndTime
+                                  }`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
@@ -543,7 +556,20 @@ export const GuidePage = () => {
                               </span>
                               {cabinet?.contact?.secondaryPhoneStartTime &&
                                 cabinet?.contact?.secondaryPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contact?.secondaryPhoneStartTime} - ${cabinet?.contact?.secondaryPhoneEndTime}`}</span>
+                                  <span className="inline-block">{`${
+                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : cabinet?.contact?.secondaryPhoneStartTime
+                                  } ${
+                                    cabinet?.contact?.secondaryPhoneStartTime === 'Время.' ||
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    cabinet?.contact?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : cabinet?.contact?.secondaryPhoneEndTime
+                                  }`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
@@ -641,10 +667,10 @@ export const GuidePage = () => {
                               rel="noreferrer"
                             >
                               <Icon
-                                width={px(29.865)}
-                                height={px(29.999)}
-                                viewBox="0 0 29.865 29.999"
-                                type={TypesIcon.WHATSAPP}
+                                width={px(50)}
+                                height={px(50)}
+                                viewBox="0 0 50 50"
+                                type={TypesIcon.WHATSUP}
                               />
                             </a>
                           )}
@@ -655,8 +681,8 @@ export const GuidePage = () => {
                               rel="noreferrer"
                             >
                               <Icon
-                                width={px(29)}
-                                height={px(29)}
+                                width={px(51)}
+                                height={px(51)}
                                 viewBox="0 0 51 51"
                                 type={TypesIcon.TELEGRAM}
                               />
@@ -665,8 +691,8 @@ export const GuidePage = () => {
                           {cabinet?.contact?.viberLink && (
                             <a href={cabinet?.contact?.viberLink} target="_blank" rel="noreferrer">
                               <Icon
-                                width={px(28.814)}
-                                height={px(31.106)}
+                                width={px(50)}
+                                height={px(54)}
                                 viewBox="0 0 28.814 31.106"
                                 type={TypesIcon.VIBERSMALL}
                               />
