@@ -1,9 +1,8 @@
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-param-reassign */
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Icon } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { INITIAL_STATE } from '../../../../../constants';
 import { useProfile } from '../../../../../hooks';
@@ -51,26 +50,26 @@ export const Sector = ({ sector, active, onClick, id }) => {
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
-      ?.sections.find(item => item.id === id)?.priceGroup?.promotions;
+      ?.promotions?.find(item => item.sections.find(i => i.id === id))?.rates;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %') {
+        if (pr.isCaught && pr.caughtValue && pr.caughtValue !== '0 %') {
           if (+pr.caughtValue.slice(0, -1) > promo) {
             promo = pr.caughtValue.slice(0, -1);
           }
         }
-        if (pr.withNormValue && pr.withNormValue !== '0 %') {
+        if (pr.isWithNorm && pr.withNormValue && pr.withNormValue !== '0 %') {
           if (+pr.withNormValue.slice(0, -1) > promo) {
             promo = pr.withNormValue.slice(0, -1);
           }
         }
-        if (pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
+        if (pr.isWithoutNorm && pr.withoutNormValue && pr.withoutNormValue !== '0 %') {
           if (+pr.withoutNormValue.slice(0, -1) > promo) {
             promo = pr.withoutNormValue.slice(0, -1);
           }
         }
-        if (pr.helpValue && pr.helpValue !== '0 %') {
+        if (pr.isHelp && pr.helpValue && pr.helpValue !== '0 %') {
           if (+pr.helpValue.slice(0, -1) > promo) {
             promo = pr.helpValue.slice(0, -1);
           }
@@ -84,7 +83,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
     }
 
     setPromotion(promo);
-  }, [locations, selectedLocationId, promotion]);
+  }, [JSON.stringify(locations), selectedLocationId]);
 
   const isDefault = useMemo(
     () =>
@@ -217,8 +216,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
         >
           <DinghyIcon
             style={{
-              width: px(50),
-              height: px(62),
+              width: px(53),
+              height: px(43),
               color: active ? '#000000' : '#FFFFFF',
             }}
           />
@@ -513,10 +512,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
       {sector?.price && (
         <p
           style={{
+            bottom: px(9),
             fontSize: px(20),
             lineHeight: px(26),
           }}
-          className={`text-center font-normal ${
+          className={`absolute w-full text-center font-normal ${
             sector?.discount ? 'text-[#FF0000]' : 'text-[#0A84FE]'
           }`}
         >

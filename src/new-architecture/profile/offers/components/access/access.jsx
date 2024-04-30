@@ -14,9 +14,9 @@ import { useProfile } from '../../../hooks';
 import { GroupModal } from './components';
 import { AccessGroup } from './components/access-group';
 
-export const Access = () => {
+export const Access = ({ locationCategory }) => {
   const dispatch = useDispatch();
-  const [type, setType] = useState('FISHING');
+  const [type, setType] = useState(locationCategory || 'REST');
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -43,6 +43,12 @@ export const Access = () => {
       selectedSector: item,
     });
 
+  const disabledButton = useMemo(
+    () => selectedLocation?.sections?.every(section => section.sectionAllowanceGroupId),
+
+    [selectedLocation],
+  );
+
   const handleMoveSector = async (data, sectionId) => {
     await dispatch(changeAllowGroup(data, sectionId));
     updateProfile();
@@ -53,6 +59,14 @@ export const Access = () => {
       selectedSectorItem?.place[0]?.name === 'free' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
+  );
+
+  useEffect(
+    () =>
+      setProfile({
+        selectedLocationId: locations?.find(l => l?.type === type)?.id,
+      }),
+    [type],
   );
 
   return (
@@ -410,10 +424,16 @@ export const Access = () => {
           marginTop={0}
           borderRadius={0}
           height={60}
+          border={disabledButton}
+          fontSize={19}
+          bgColor={disabledButton ? 'white' : '#0A84FE'}
+          color={disabledButton ? 'black' : 'white'}
+          bgOpacityDisabled={1}
           className="w-full"
           onClick={() => setShowGroupModal(true)}
+          disabled={disabledButton}
         >
-          Создать новую группу
+          {disabledButton ? 'Нет свободных для выбора' : 'Создать новую группу'}
         </Button>
       </div>
 

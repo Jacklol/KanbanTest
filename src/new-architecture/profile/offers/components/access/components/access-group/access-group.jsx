@@ -9,7 +9,7 @@ import { AccessSettings } from '../access-settings';
 
 export const AccessGroup = ({ data, sectors, type }) => {
   const {
-    data: { allowanceGroup, selectedSector },
+    data: { allowanceGroup, selectedSector, locations, selectedLocationId },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -46,7 +46,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
             onClick={() => {
               setSelectedSector(item.id);
             }}
-            sector={mapSectorToFields(item)}
+            sector={mapSectorToFields(item, locations, selectedLocationId)}
             key={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}

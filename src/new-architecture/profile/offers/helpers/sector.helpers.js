@@ -9,7 +9,7 @@ export const arrayToObject = arr =>
 
 export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'number');
 
-export const mapSectorToFields = sector => {
+export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;
 
   return {
@@ -47,14 +47,88 @@ export const mapSectorToFields = sector => {
           first: index === 0,
         })) ?? def?.photos,
     schemas:
-      sector?.schemas?.map?.(({ url }) => ({
-        src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
-      })) ?? def?.schemas,
+      sector?.schemas
+        ?.sort?.((a, b) => a.priority - b.priority)
+        ?.map?.(({ url }) => ({
+          src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+        })) ?? def?.schemas,
     price:
-      sector?.priceGroup?.prices?.filter(({ cost }) => cost)?.length > 0
+      locations
+        ?.find(loc => loc?.id === selectedLocationId)
+        ?.prices?.find(price =>
+          price?.sections?.map(section => section?.number)?.includes(sector?.number),
+        )
+        ?.rates?.filter(
+          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+        )?.length > 0
         ? Math?.min?.apply?.(
             null,
-            sector?.priceGroup?.prices?.filter(({ cost }) => cost)?.map(({ cost }) => Number(cost)),
+            locations
+              ?.find(loc => loc?.id === selectedLocationId)
+              ?.prices?.find(price =>
+                price?.sections?.map(section => section?.number)?.includes(sector?.number),
+              )
+              ?.rates?.filter(
+                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+              )
+              ?.map(
+                ({
+                  cost,
+                  isCaught,
+                  caughtValue,
+                  isHelp,
+                  helpValue,
+                  isWithNorm,
+                  withNormValue,
+                  isWithoutNorm,
+                  withoutNormValue,
+                }) =>
+                  Math?.min(
+                    ...[
+                      Number(cost),
+                      Number(isCaught && caughtValue),
+                      Number(isHelp && helpValue),
+                      Number(isWithNorm && withNormValue),
+                      Number(isWithoutNorm && withoutNormValue),
+                    ].filter(item => item !== 0),
+                  ),
+              ),
+          )
+        : undefined,
+    discount:
+      locations
+        ?.find(loc => loc?.id === selectedLocationId)
+        ?.discounts?.find(discount =>
+          discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+        )
+        ?.rates?.filter(
+          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+            cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+        )?.length > 0
+        ? Math?.min?.apply?.(
+            null,
+            locations
+              ?.find(loc => loc?.id === selectedLocationId)
+              ?.discount?.find(discount =>
+                discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+              )
+              ?.rates?.filter(
+                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                  cost || caughtValue || helpValue || withNormValue || withoutNormValue,
+              )
+              ?.map(({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                Math?.min(
+                  ...[
+                    Number(cost),
+                    Number(caughtValue),
+                    Number(helpValue),
+                    Number(withNormValue),
+                    Number(withoutNormValue),
+                  ].filter(item => item !== 0),
+                ),
+              ),
           )
         : undefined,
   };

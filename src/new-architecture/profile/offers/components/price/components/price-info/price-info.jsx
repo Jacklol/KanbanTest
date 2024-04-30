@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { periodData } from '../../../../constants/picker-data';
 
-export const PriceInfo = ({ locationType }) => {
+export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPriceEnd }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -33,14 +33,15 @@ export const PriceInfo = ({ locationType }) => {
   const {
     data: { priceGroup, currentPriceGroup },
     setData: setProfile,
+    updateFunction: updateProfile,
   } = useProfile();
 
-  const setPriceGroup = () =>
+  /*  const setPriceGroup = () =>
     setProfile({
       priceGroup: priceGroup.map(item =>
         item.id === currentPriceGroup.id ? currentPriceGroup : item,
       ),
-    });
+    }); */
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -115,11 +116,16 @@ export const PriceInfo = ({ locationType }) => {
           id: currentPriceGroup.id,
         }),
       );
+    setTimeout(() => updateProfile(), 100);
   }, [currentPriceGroup]);
 
   useEffect(() => {
-    setPriceGroup();
-  }, [currentPriceGroup]);
+    setProfile({
+      currentPriceGroup: {
+        ...currentPriceGroup,
+      },
+    });
+  }, []);
 
   const tariffForFirstGuest = [
     {
@@ -289,6 +295,36 @@ export const PriceInfo = ({ locationType }) => {
       setCurrentPriceGroup({ isWithoutNorm: false });
     if (helpValue === '0' || helpValue === '') setCurrentPriceGroup({ isHelp: false });
   }, [caughtValue, withNormValue, withoutNormValue, helpValue]);
+
+  useEffect(() => {
+    if (locationType === 'FISHING') {
+      const priceArray = [];
+      if (isCaught && caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
+      if (isHelp && helpValue !== '0' && helpValue) priceArray.push(+helpValue);
+      if (isWithNorm && withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
+      if (isWithoutNorm && withoutNormValue !== '0' && withoutNormValue)
+        priceArray.push(+withoutNormValue);
+      if (cost !== '0' && cost) priceArray.push(+cost);
+      if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+    } else {
+      setPriceValue(cost);
+    }
+  }, [
+    caughtValue,
+    withNormValue,
+    withoutNormValue,
+    helpValue,
+    cost,
+    isCaught,
+    isHelp,
+    isWithNorm,
+    isWithoutNorm,
+  ]);
+
+  useEffect(() => {
+    setPriceStart(periodStart);
+    setPriceEnd(periodEnd);
+  }, [periodStart, periodEnd]);
 
   return (
     <>

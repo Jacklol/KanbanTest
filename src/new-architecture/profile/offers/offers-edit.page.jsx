@@ -481,11 +481,16 @@ export const OffersEditPage = () => {
         </Modal>
 
         <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-          <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
+          <Access
+            activeIndex={activeIndex}
+            setActiveIndex={setActiveIndex}
+            openChoice={() => {}}
+            locationCategory={locationCategory}
+          />
         </Modal>
 
         <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
-          <Price />
+          <Price locationCategory={locationCategory} />
         </Modal>
       </main>
     </div>
