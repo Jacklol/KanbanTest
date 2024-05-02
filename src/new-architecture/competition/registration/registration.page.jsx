@@ -9,17 +9,19 @@ import 'swiper/css/pagination';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router';
+import { Link } from 'react-router-dom';
 import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { getCompetitionEvent } from '../../../actions/competition';
+import ad7Image from '../../../assets/images/ads/7.png';
+import ad9Image from '../../../assets/images/ads/9.png';
 import competition from '../../../assets/images/competition.png';
-import { CardInformation, TruncatedText } from '../../../components';
+import { Banner, CardInformation, TruncatedText } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';
 import { competitionEventsSelector } from '../../../selectors/competition';
 import { BackButton, Button } from '../../shared';
-import { useCompetition } from '../hooks';
 
 export const CompetitionRegistrationPage = () => {
   const [hide, setHide] = useState(false); // expand data
@@ -640,10 +642,7 @@ export const CompetitionRegistrationPage = () => {
             )}
           </div>
 
-          <div
-            style={{ paddingBottom: px(26) }}
-            className="border-b-[1px] border-solid border-black border-opacity-30"
-          >
+          <div style={{ paddingBottom: px(20) }}>
             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Сумма взносов</p>
             {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
               <pre style={{ fontFamily: 'inherit' }}>
@@ -673,6 +672,40 @@ export const CompetitionRegistrationPage = () => {
               />
             )}
           </div>
+        </div>
+
+        <div style={{ paddingBottom: px(20) }}>
+          <p
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              fontWeight: 400,
+              paddingLeft: px(15),
+              marginBottom: px(10),
+            }}
+          >
+            Проводится при поддержке
+          </p>
+          <div
+            className="home__ad home__ad--4"
+            style={{ paddingLeft: px(15), paddingRight: px(15) }}
+          >
+            <Link to="/" target="_blank" className="pointer-events-none">
+              <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+            </Link>
+          </div>
+          <Banner noZIndex />
+          <section className="home__ad home__ad--2">
+            <div className="container ">
+              <Link to="/" target="_blank" className="pointer-events-none">
+                <img src={ad7Image} className="home__ad-image" alt="home-ad-2" />
+              </Link>
+            </div>
+          </section>
+        </div>
+
+        <div className="container w-full">
+          <div className="border-b-[1px] border-solid border-black border-opacity-30" />
 
           <CardInformation
             dropDown
