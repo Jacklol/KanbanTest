@@ -54,9 +54,9 @@ export const sortOptions = [
     id: 5,
     title: 'Сначала Скидки',
     cb: (a, b) =>
-      Math?.min?.apply?.(
+      Math?.max?.apply?.(
         null,
-        a?.discountGroup?.rates?.map(item =>
+        b?.discountGroup?.rates?.map(item =>
           Number(
             Boolean(
               (item?.cost && item?.cost !== '0 %') ||
@@ -68,9 +68,9 @@ export const sortOptions = [
           ),
         ),
       ) -
-      Math?.min?.apply?.(
+      Math?.max?.apply?.(
         null,
-        b?.discountGroup?.rates?.map(item =>
+        a?.discountGroup?.rates?.map(item =>
           Number(
             Boolean(
               (item?.cost && item?.cost !== '0 %') ||
@@ -88,9 +88,9 @@ export const sortOptions = [
     title: 'Сначала Акции',
     value: 'blocked',
     cb: (a, b) =>
-      Math?.min?.apply?.(
+      Math?.max?.apply?.(
         null,
-        a?.promotionGroup?.rates?.map(item =>
+        b?.promotionGroup?.rates?.map(item =>
           Number(
             Boolean(
               (item?.cost && item?.cost !== '0 %') ||
@@ -102,9 +102,9 @@ export const sortOptions = [
           ),
         ),
       ) -
-      Math?.min?.apply?.(
+      Math?.max?.apply?.(
         null,
-        b?.promotionGroup?.rates?.map(item =>
+        a?.promotionGroup?.rates?.map(item =>
           Number(
             Boolean(
               (item?.cost && item?.cost !== '0 %') ||

@@ -26,8 +26,6 @@ export const FishingMenu = () => {
 
   const { sections: sectors, type: locationCategory } = selectedLocation;
 
-  console.log(sectors);
-
   const sortedSectors = useMemo(
     () => sectors?.sort(sortOption?.cb),
     [sortOption, selectedLocation],
