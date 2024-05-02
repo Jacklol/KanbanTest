@@ -9,6 +9,9 @@ import { px } from '../constants/Px';
 import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
 import { Card } from './card';
+import { CardCompetition } from './card-competition';
+import { CardGuide } from './card-guide';
+import { getGuides } from '../actions/guide';
 
 export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, competitions }) => {
   const advertCards = [
@@ -26,31 +29,23 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
   const [selectedCard, setSelectedCard] = useState({});
 
   useEffect(() => {
-    if (competitions) dispatch(getCompetitions());
-    else dispatch(locationEvent({ skip: 0 }));
+    dispatch(getGuides());
+    dispatch(getCompetitions());
+    dispatch(locationEvent({ skip: 0 }));
   }, []);
 
   const [showPopup, SetShowPopup] = useState(false);
   const formattedEventsCards = useMemo(
     () =>
-      competitions
-        ? competitionCabinets
-            ?.filter(card => !card.deletedAt)
-            ?.map((eventCard, index) => {
-              if (index === 2) return [eventCard, advertCards[0]];
-              if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
-              return eventCard;
-            })
-            .flat()
-        : cards
-            ?.filter(card => !card.deletedAt)
-            ?.map((eventCard, index) => {
-              if (index === 2) return [eventCard, advertCards[0]];
-              if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
-              return eventCard;
-            })
-            .flat(),
-    [cards, competitionCabinets],
+      cards
+        ?.filter(card => !card.deletedAt)
+        ?.map((eventCard, index) => {
+          if (index === 2) return [eventCard, advertCards[0]];
+          if ((index - 2) % 4 === 0) return [eventCard, advertCards[0]];
+          return eventCard;
+        })
+        .flat(),
+    [JSON.stringify(cards)],
   );
 
   useEffect(() => {
@@ -72,21 +67,67 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
           .map((item, key) =>
             item.type === 'ad' ? (
               <div aria-hidden key={item?.id || key} onClick={e => setSelectedCard(item)}>
-                <Card
-                  item={item}
-                  blocked={item.status}
-                  image={item?.image}
-                  addressTitle={item?.EventContact?.district}
-                  address={item?.EventContact?.town}
-                  street={item?.EventContact?.street}
-                  title={item?.name}
-                  link={item?.link}
-                  fullSize
-                  style={{
-                    marginBottom: px(8),
-                  }}
-                  setShowPopup={SetShowPopup}
-                />
+                {Array.isArray(item.Location) ? (
+                  <Card
+                    item={item}
+                    blocked={item.status}
+                    image={item?.image}
+                    addressTitle={item?.EventContact?.district}
+                    address={item?.EventContact?.town}
+                    street={item?.EventContact?.street}
+                    title={item?.name}
+                    link={item?.link}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : Array.isArray(item.competitionEvents) ? (
+                  <CardCompetition
+                    competitions
+                    blocked={item.status}
+                    image={item?.image}
+                    item={item}
+                    addressTitle={item?.contacts?.district}
+                    address={item?.contacts?.town}
+                    street={item?.contacts?.street}
+                    title={item?.name}
+                    link={item?.link}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : (
+                  <CardGuide
+                    blocked={item.status}
+                    image={
+                      item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    item={item}
+                    addressTitle={item?.contact?.district}
+                    address={item?.contact?.town}
+                    title={item?.name}
+                    link={item?.link}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                  />
+                )}
               </div>
             ) : (
               <div
@@ -96,34 +137,91 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   setSelectedCard(item);
                 }}
               >
-                <Card
-                  competitions={competitions}
-                  item={item}
-                  id={item?.id}
-                  title={item?.name}
-                  blocked={item.status}
-                  addressTitle={item?.EventContact?.district}
-                  address={item?.EventContact?.town}
-                  street={item?.EventContact?.street}
-                  image={
-                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                      ? `${process.env?.REACT_APP_STATIC_URL}${
-                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        }`
-                      : item?.image
-                  }
-                  competitionImage={
-                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${process.env?.REACT_APP_STATIC_URL}${
-                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        }`
-                      : item?.image
-                  }
-                  style={{
-                    marginBottom: px(8),
-                  }}
-                  setShowPopup={SetShowPopup}
-                />
+                {Array.isArray(item.Location) ? (
+                  <Card
+                    competitions={competitions}
+                    item={item}
+                    id={item?.id}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.EventContact?.district}
+                    address={item?.EventContact?.town}
+                    street={item?.EventContact?.street}
+                    image={
+                      item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : Array.isArray(item.competitionEvents) ? (
+                  <CardCompetition
+                    competitions
+                    id={item?.id}
+                    item={item}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.contacts?.district}
+                    address={item?.contacts?.town}
+                    street={item?.contacts?.street}
+                    image={
+                      item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : (
+                  <CardGuide
+                    id={item?.id}
+                    item={item}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.contact?.district}
+                    address={item?.contact?.town}
+                    image={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                  />
+                )}
               </div>
             ),
           )}
@@ -145,21 +243,61 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                   setSelectedCard(item);
                 }}
               >
-                <Card
-                  item={item}
-                  image={item?.image}
-                  link={item?.link}
-                  addressTitle={item?.EventContact?.district}
-                  address={item?.EventContact?.town}
-                  street={item?.EventContact?.street}
-                  title={item?.name}
-                  blocked={item.status}
-                  fullSize
-                  style={{
-                    marginBottom: px(8),
-                  }}
-                  setShowPopup={SetShowPopup}
-                />
+                {Array.isArray(item.Location) ? (
+                  <Card
+                    item={item}
+                    image={item?.image}
+                    link={item?.link}
+                    addressTitle={item?.EventContact?.district}
+                    address={item?.EventContact?.town}
+                    street={item?.EventContact?.street}
+                    title={item?.name}
+                    blocked={item.status}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : Array.isArray(item.competitionEvents) ? (
+                  <CardCompetition
+                    competitions
+                    blocked={item.status}
+                    image={item?.image}
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    item={item}
+                    addressTitle={item?.contacts?.district}
+                    address={item?.contacts?.town}
+                    street={item?.contacts?.street}
+                    title={item?.name}
+                    link={item?.link}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : (
+                  <CardGuide
+                    blocked={item.status}
+                    image={item?.image}
+                    item={item}
+                    addressTitle={item?.contact?.district}
+                    address={item?.contact?.town}
+                    title={item?.name}
+                    link={item?.link}
+                    fullSize
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                  />
+                )}
               </div>
             ) : (
               <div
@@ -169,34 +307,84 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                 }}
                 key={item?.id || key}
               >
-                <Card
-                  competitions={competitions}
-                  item={item}
-                  id={item?.id}
-                  title={item?.name}
-                  blocked={item.status}
-                  addressTitle={item?.EventContact?.district}
-                  address={item?.EventContact?.town}
-                  street={item?.EventContact?.street}
-                  image={
-                    item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                      ? `${process.env?.REACT_APP_STATIC_URL}${
-                          item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        }`
-                      : item?.image
-                  }
-                  competitionImage={
-                    item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${process.env?.REACT_APP_STATIC_URL}${
-                          item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        }`
-                      : item?.image
-                  }
-                  style={{
-                    marginBottom: px(8),
-                  }}
-                  setShowPopup={SetShowPopup}
-                />
+                {Array.isArray(item.Location) ? (
+                  <Card
+                    competitions={competitions}
+                    item={item}
+                    id={item?.id}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.EventContact?.district}
+                    address={item?.EventContact?.town}
+                    street={item?.EventContact?.street}
+                    image={
+                      item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : Array.isArray(item.competitionEvents) ? (
+                  <CardCompetition
+                    competitions
+                    id={item?.id}
+                    item={item}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.contacts?.district}
+                    address={item?.contacts?.town}
+                    street={item?.contacts?.street}
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                    setShowPopup={SetShowPopup}
+                  />
+                ) : (
+                  <CardGuide
+                    id={item?.id}
+                    item={item}
+                    title={item?.name}
+                    blocked={item.status}
+                    addressTitle={item?.contact?.district}
+                    address={item?.contact?.town}
+                    image={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    competitionImage={
+                      item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        ? `${process.env?.REACT_APP_STATIC_URL}${
+                            item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                          }`
+                        : item?.image
+                    }
+                    style={{
+                      marginBottom: px(8),
+                    }}
+                  />
+                )}
               </div>
             ),
           )}
