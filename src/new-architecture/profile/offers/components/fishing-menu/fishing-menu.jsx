@@ -20,7 +20,9 @@ export const FishingMenu = () => {
   const [sortOption, setSortOption] = useState(sortOptions[0]);
 
   const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId),
+    () =>
+      locations?.find(location => location.id === selectedLocationId) ||
+      locations?.find(location => location.type === 'REST'),
     [JSON.stringify(locations), selectedLocationId],
   );
 
