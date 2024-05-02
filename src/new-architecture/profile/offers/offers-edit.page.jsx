@@ -180,11 +180,13 @@ export const OffersEditPage = () => {
                 <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
                   <Checkbox
                     checked={locationCategory === 'FISHING'}
-                    onChange={() =>
-                      setProfile({
-                        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
-                      })
-                    }
+                    onChange={() => {
+                      if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                        setProfile({
+                          selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                        });
+                      }
+                    }}
                   />
                 </div>
               </div>

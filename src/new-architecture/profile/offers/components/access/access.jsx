@@ -164,10 +164,12 @@ export const Access = ({ locationCategory }) => {
             <Checkbox
               checked={type === 'FISHING'}
               onChange={() => {
-                if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) setType('FISHING');
-                setProfile({
-                  selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
-                });
+                if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                  setType('FISHING');
+                  setProfile({
+                    selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                  });
+                }
               }}
             />
           </div>
