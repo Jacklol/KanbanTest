@@ -214,7 +214,92 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
         >
           Старт регистрации
         </p>
-        <PeriodSetter start={startReg} onChangeStart={setStartReg} />
+        <div className="flex justify-between">
+          <PeriodSetter start={startReg} onChangeStart={setStartReg} />
+          <div style={{ marginBottom: px(19) }}>
+            <div
+              style={{
+                gap: px(14),
+              }}
+              className="flex"
+            >
+              <div className="flex flex-col">
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className="font-normal opacity-50"
+                >
+                  Часовой пояс
+                </p>
+                <div
+                  style={{
+                    gap: px(10),
+                  }}
+                  className="flex flex-row"
+                >
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        paddingBottom: px(13),
+                      }}
+                      className="font-normal  opacity-50"
+                    >
+                      Время
+                    </p>
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                      }}
+                      className="font-normal text-black"
+                      aria-hidden
+                    >
+                      МСК
+                    </p>
+                    <hr
+                      className="text-black opacity-30"
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <p
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                        height: px(33),
+                        paddingBottom: px(13),
+                      }}
+                      className="font-normal  opacity-50"
+                    />
+                    <p
+                      style={{
+                        fontSize: px(20),
+                        lineHeight: px(26),
+                        width: px(77),
+                      }}
+                      className="font-normal text-black"
+                      aria-hidden
+                    >
+                      + 0
+                    </p>
+                    <hr
+                      className="text-black opacity-30"
+                      style={{
+                        marginTop: px(5),
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <Textarea
         placeholder="Введите текст"
