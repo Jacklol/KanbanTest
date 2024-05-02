@@ -172,7 +172,7 @@ export const Price = ({ locationCategory }) => {
             <Checkbox
               checked={type === 'FISHING'}
               onChange={() => {
-                setType('FISHING');
+                if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) setType('FISHING');
                 setProfile({
                   selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
                 });
