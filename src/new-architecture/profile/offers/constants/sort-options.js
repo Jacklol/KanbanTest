@@ -21,79 +21,33 @@ export const sortOptions = [
     id: 4,
     title: 'По цене',
     cb: (a, b) =>
-      Math?.min?.apply?.(
+      Math?.min?.apply(
         null,
-        a?.priceGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Math.min(
-                ...[
-                  Number(cost),
-                  Number(isCaught && caughtValue),
-                  Number(isHelp && helpValue),
-                  Number(isWithNorm && withNormValue),
-                  Number(isWithoutNorm && withoutNormValue),
-                ].filter(item => item !== 0),
-              ),
+        a?.priceGroup?.rates?.map(props =>
+          Math.min(
+            ...[
+              Number(props?.cost),
+              Number(props?.isCaught && props?.caughtValue),
+              Number(props?.isHelp && props?.helpValue),
+              Number(props?.isWithNorm && props?.withNormValue),
+              Number(props?.isWithoutNorm && props?.withoutNormValue),
+            ]?.filter(item => item !== 0),
           ),
+        ),
       ) -
-      Math?.min?.apply?.(
+      Math?.min?.apply(
         null,
-        b?.priceGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Math.min(
-                ...[
-                  Number(cost),
-                  Number(isCaught && caughtValue),
-                  Number(isHelp && helpValue),
-                  Number(isWithNorm && withNormValue),
-                  Number(isWithoutNorm && withoutNormValue),
-                ]?.filter(item => item !== 0),
-              ),
+        b?.priceGroup?.rates?.map(props =>
+          Math.min(
+            ...[
+              Number(props?.cost),
+              Number(props?.isCaught && props?.caughtValue),
+              Number(props?.isHelp && props?.helpValue),
+              Number(props?.isWithNorm && props?.withNormValue),
+              Number(props?.isWithoutNorm && props?.withoutNormValue),
+            ]?.filter(item => item !== 0),
           ),
+        ),
       ),
   },
   {
@@ -102,77 +56,31 @@ export const sortOptions = [
     cb: (a, b) =>
       Math?.min?.apply?.(
         null,
-        a?.promotionGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Number(
-                Boolean(
-                  (cost && cost !== '0 %') ||
-                    (isCaught && caughtValue && caughtValue !== '0 %') ||
-                    (isHelp && helpValue && helpValue !== '0 %') ||
-                    (isWithNorm && withNormValue && withNormValue !== '0 %') ||
-                    (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %'),
-                ),
-              ),
+        a?.discountGroup?.rates?.map(item =>
+          Number(
+            Boolean(
+              (item?.cost && item?.cost !== '0 %') ||
+                (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
+                (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
+                (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
+            ),
           ),
+        ),
       ) -
       Math?.min?.apply?.(
         null,
-        b?.promotionGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Number(
-                Boolean(
-                  (cost && cost !== '0 %') ||
-                    (isCaught && caughtValue && caughtValue !== '0 %') ||
-                    (isHelp && helpValue && helpValue !== '0 %') ||
-                    (isWithNorm && withNormValue && withNormValue !== '0 %') ||
-                    (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %'),
-                ),
-              ),
+        b?.discountGroup?.rates?.map(item =>
+          Number(
+            Boolean(
+              (item?.cost && item?.cost !== '0 %') ||
+                (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
+                (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
+                (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
+            ),
           ),
+        ),
       ),
   },
   {
@@ -182,77 +90,31 @@ export const sortOptions = [
     cb: (a, b) =>
       Math?.min?.apply?.(
         null,
-        a?.discountGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Number(
-                Boolean(
-                  (cost && cost !== '0 %') ||
-                    (isCaught && caughtValue && caughtValue !== '0 %') ||
-                    (isHelp && helpValue && helpValue !== '0 %') ||
-                    (isWithNorm && withNormValue && withNormValue !== '0 %') ||
-                    (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %'),
-                ),
-              ),
+        a?.promotionGroup?.rates?.map(item =>
+          Number(
+            Boolean(
+              (item?.cost && item?.cost !== '0 %') ||
+                (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
+                (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
+                (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
+            ),
           ),
+        ),
       ) -
       Math?.min?.apply?.(
         null,
-        b?.discountGroup?.rates
-          ?.map(item => ({
-            cost: item.cost,
-            isCaught: item.isCaught,
-            caughtValue: item.caughtValue,
-            isHelp: item.isHelp,
-            helpValue: item.helpValue,
-            isWithNorm: item.isWithNorm,
-            withNormValue: item.withNormValue,
-            isWithoutNorm: item.isWithoutNorm,
-            withoutNormValue: item.withoutNormValue,
-          }))
-          ?.map(
-            ({
-              cost,
-              isCaught,
-              caughtValue,
-              isHelp,
-              helpValue,
-              isWithNorm,
-              withNormValue,
-              isWithoutNorm,
-              withoutNormValue,
-            }) =>
-              Number(
-                Boolean(
-                  (cost && cost !== '0 %') ||
-                    (isCaught && caughtValue && caughtValue !== '0 %') ||
-                    (isHelp && helpValue && helpValue !== '0 %') ||
-                    (isWithNorm && withNormValue && withNormValue !== '0 %') ||
-                    (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %'),
-                ),
-              ),
+        b?.promotionGroup?.rates?.map(item =>
+          Number(
+            Boolean(
+              (item?.cost && item?.cost !== '0 %') ||
+                (item?.isCaught && item?.caughtValue && item?.caughtValue !== '0 %') ||
+                (item?.isHelp && item?.helpValue && item?.helpValue !== '0 %') ||
+                (item?.isWithNorm && item?.withNormValue && item?.withNormValue !== '0 %') ||
+                (item?.isWithoutNorm && item?.withoutNormValue && item?.withoutNormValue !== '0 %'),
+            ),
           ),
+        ),
       ),
   },
 ];
