@@ -555,6 +555,7 @@ export const ObjectPage = () => {
                       <div
                         className="container cursor-pointer"
                         style={{
+                          paddingRight: px(10),
                           marginBottom: px(40),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',

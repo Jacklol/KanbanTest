@@ -15,13 +15,13 @@ const Slide = ({ slide }) => {
   const [isHover, setIsHover] = useState(false);
 
   return (
-    <div className="relative">
+    <div className="relative" style={{ width: px(146) }}>
       <div
         className="absolute"
         style={{
           zIndex: 10,
           top: px(20),
-          right: px(-5),
+          right: px(0),
           width: px(59),
           height: px(32),
           backgroundColor: 'red',
@@ -36,7 +36,7 @@ const Slide = ({ slide }) => {
       <div className="group" style={{ position: 'relative', overflow: 'hidden' }}>
         <img
           aria-hidden
-          style={{ width: '100%' }}
+          style={{ width: px(141) }}
           src={slide.src}
           className="sliderMaps__image_maps"
           alt={`slider-${slide.title}`}
@@ -51,7 +51,7 @@ const Slide = ({ slide }) => {
             color: 'white',
             textAlign: 'center',
             fontSize: numberPx(15),
-            width: '100%',
+            width: px(141),
             transition: '0.3s',
             gap: px(13),
           }}
@@ -127,7 +127,24 @@ export const SliderMaps = ({ images }) => {
 
   return (
     <Swiper
-      spaceBetween={8}
+      breakpoints={{
+        768: {
+          spaceBetween: 9,
+        },
+        720: {
+          spaceBetween: 7.5,
+        },
+        640: {
+          spaceBetween: 6,
+        },
+        480: {
+          spaceBetween: 4.5,
+        },
+        320: {
+          spaceBetween: 3,
+        },
+      }}
+      spaceBetween={3}
       slidesPerView={2}
       modules={[Pagination]}
       pagination={{ clickable: true, horizontalClass: 'pagination-maps' }}

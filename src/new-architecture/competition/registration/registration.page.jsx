@@ -143,10 +143,11 @@ export const CompetitionRegistrationPage = () => {
                     }}
                   >
                     {(competitions &&
-                      new Date(competitions[activeIndex]?.periodStart) > Date.now() &&
+                      new Date(competitions[activeIndex]?.periodStart) > Date.now() + 10_800_000 &&
                       Math.floor(
                         (new Date(competitions[activeIndex]?.periodStart) -
                           Date.now() -
+                          10_800_000 -
                           86_400_000 *
                             Math.floor(
                               (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
@@ -168,7 +169,8 @@ export const CompetitionRegistrationPage = () => {
                       textAlign: 'center',
                     }}
                   >
-                    {(new Date(competitions[activeIndex]?.periodStart) > Date.now() && minutes) ||
+                    {(new Date(competitions[activeIndex]?.periodStart) > Date.now() + 10_800_000 &&
+                      minutes) ||
                       '00'}
                   </span>
                 </div>
@@ -1092,7 +1094,14 @@ export const CompetitionRegistrationPage = () => {
           />
           <div style={{ marginTop: px(20) }}>
             <Button
-              style={{ width: '100%', marginBottom: px(60) }}
+              style={{
+                width: '100%',
+                marginBottom: px(60),
+                background:
+                  competitions && !competitions[activeIndex]?.isRegistrationOpen
+                    ? '#FF0A0A'
+                    : '#0A84FE',
+              }}
               fontSize={20}
               lineHeight={26}
               height={60}
@@ -1104,7 +1113,9 @@ export const CompetitionRegistrationPage = () => {
                 })
               }
             >
-              Зарегистрироваться
+              {competitions && !competitions[activeIndex]?.isRegistrationOpen
+                ? 'Регистрация завершена'
+                : 'Зарегистрироваться'}
             </Button>
           </div>
         </div>
