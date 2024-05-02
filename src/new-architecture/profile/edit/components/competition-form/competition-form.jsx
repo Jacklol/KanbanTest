@@ -535,7 +535,7 @@ export const CompetitionForm = ({ competition }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contacts?.country || 'Россия'}
@@ -548,7 +548,17 @@ export const CompetitionForm = ({ competition }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div aria-hidden onClick={() => navigate('/add-email')}>
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contacts?.email}
+                isMarginBottom
+                textOpacity={50}
+                placeholderOpacity={50}
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

@@ -493,7 +493,7 @@ export const GuideForm = ({ guide }) => {
               endTimePhone={{ hour: fields?.contact?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contact?.country || 'Россия'}
@@ -506,7 +506,17 @@ export const GuideForm = ({ guide }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div aria-hidden onClick={() => navigate('/add-email')}>
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contact?.email}
+                isMarginBottom
+                textOpacity={50}
+                placeholderOpacity={50}
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

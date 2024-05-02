@@ -597,7 +597,7 @@ export const ObjectForm = ({ object }) => {
               <StyledInput
                 title="Почта электронная"
                 placeholder="XXXX@XXX..."
-                value={fields?.email}
+                value={fields?.contacts?.email}
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
