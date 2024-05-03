@@ -330,6 +330,7 @@ export const ClubCardViewModal = ({
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: clubCardData?.cardDiscount,
+                          color: '#FA0202',
                         },
                         {
                           id: 3,

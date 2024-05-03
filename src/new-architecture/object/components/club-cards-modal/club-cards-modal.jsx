@@ -150,6 +150,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: `${clubCards?.[activeIndex]?.cardDiscount || 0}%`,
+                          color: '#FA0202',
                         },
                         {
                           id: 3,

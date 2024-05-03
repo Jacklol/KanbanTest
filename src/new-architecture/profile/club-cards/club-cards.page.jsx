@@ -201,6 +201,7 @@ export const ClubCardsPage = () => {
                       id: 2,
                       title: { label: 'Статус карты' },
                       value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
+                      color: '#FA0202',
                     },
                     {
                       id: 3,
