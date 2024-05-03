@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { getProfileById } from '../actions/profile';
 import { cardHolderFind, getCardHolder } from '../api/card-holder';
 import { px } from '../constants/Px';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
@@ -7,10 +9,10 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CustomAlert } from './custom-alert';
 import { Icon } from './Icon';
+import { PhoneInput } from './phoneInput';
 import { Modal } from './portals';
 import { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
 import { StyledInput } from './styled-input';
-import PhoneInput from './phoneInput';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
@@ -21,6 +23,8 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
   const [receivedProfileId, setReceivedProfileId] = useState([]);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
+  const dispatch = useDispatch();
+  const [isValid, setIsValid] = useState(true);
 
   const onClickButtonGetProfileCardHolders = async () => {
     try {
@@ -119,30 +123,49 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               }}
               value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
             /> */}
-
-            <PhoneInput
-              /* error={!isValidPhone} */
-              setPhone={setSearchPhoneNumberValue}
-              handleChangePhone={event => {
-                setSearchPhoneNumberValue(event.target.value);
-                setSearchProfileIdValue('');
-              }}
-              phone={searchPhoneNumberValue}
-              /* disabled={isCode} */
-            />
+            {profileId ? (
+              <StyledInput
+                placeholder="Номер карты"
+                onChange={e => setSearchNumberCardValue(e.target.value)}
+                value={searchNumberCardValue}
+              />
+            ) : (
+              <PhoneInput
+                setPhone={setSearchPhoneNumberValue}
+                handleChangePhone={event => {
+                  setSearchPhoneNumberValue(event.target.value);
+                  setSearchProfileIdValue('');
+                }}
+                phone={searchPhoneNumberValue}
+              />
+            )}
 
             <StyledInput
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}
               placeholder={profileId || 'ID кабинета'}
-              onChange={e => {
+              onChange={async e => {
                 if (!profileId) {
                   setSearchPhoneNumberValue('');
                   setSearchProfileIdValue(e.target.value);
+                  const rezult = await dispatch(getProfileById({ id: e.target.value }));
+                  setIsValid(rezult?.payload?.status === 200);
                 }
               }}
               value={profileId ? `ID: ${profileId}` : searchProfileIdValue}
+              error={!isValid}
             />
+
+            {/* <StyledInput
+              numberType
+              onChange={e => changeHandler(e)}
+              value={value}
+              placeholder="Введите ID кабинета ..."
+              textOpacity={50}
+              placeholderOpacity={50}
+              isSettingsProfilePage
+              error={!isValid}
+            /> */}
           </div>
           <p
             style={{
