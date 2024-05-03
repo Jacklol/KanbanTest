@@ -327,7 +327,8 @@ export const ClubCardsPage = () => {
             />
           )}
           <ScrollButtonsContainer>
-            {sortedCards.length > 1 && (
+            {((sortOption === sortOptionsCards[0] && sortedCards.length > 1) ||
+              sortOption !== sortOptionsCards[0]) && (
               <CircleButton
                 onClick={() => setShowSortModal(true)}
                 icon={{
