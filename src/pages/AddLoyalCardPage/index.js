@@ -14,6 +14,45 @@ import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 
+const CardNameInput = ({ values, handleChangeCode }) => {
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <div>
+      {focused ? (
+        <input
+          onBlur={() => setFocused(false)}
+          type="text"
+          name="my-input"
+          placeholder="Classic"
+          className="font-normal"
+          style={{
+            height: px(36),
+            width: px(180),
+            fontSize: px(20),
+            lineHeight: px(26),
+            textAlign: 'right',
+            border: 'none',
+            appearance: 'none',
+            outline: 'none',
+          }}
+          maxLength="10"
+          value={values?.name}
+          onChange={handleChangeCode}
+        />
+      ) : (
+        <p
+          aria-hidden
+          style={{ fontSize: px(20), lineHeight: px(26), opacity: 0.5 }}
+          onClick={() => setFocused(true)}
+        >
+          Название <span style={{ fontSize: px(10) }}>пример:</span> Classic
+        </p>
+      )}
+    </div>
+  );
+};
+
 export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -170,33 +209,12 @@ export const AddLoyalCardPage = () => {
             }}
           />
           <CardInformation
+            pdd
             data={[
               {
                 id: 1,
                 title: { label: 'Имя карты' },
-                value: (
-                  <div>
-                    <input
-                      type="text"
-                      name="my-input"
-                      placeholder="Classic"
-                      className="font-normal"
-                      style={{
-                        height: px(36),
-                        width: px(180),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        textAlign: 'right',
-                        border: 'none',
-                        appearance: 'none',
-                        outline: 'none',
-                      }}
-                      maxLength="10"
-                      value={values?.name}
-                      onChange={handleChangeCode}
-                    />
-                  </div>
-                ),
+                value: <CardNameInput values={values} handleChangeCode={handleChangeCode} />,
               },
             ]}
             clickable
