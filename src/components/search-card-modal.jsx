@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 import { Modal } from './portals';
 import { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
 import { StyledInput } from './styled-input';
+import PhoneInput from './phoneInput';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
@@ -26,7 +27,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
       if (searchPhoneNumberValue === '' && searchProfileIdValue === '') {
         setShowAlert(true);
       } else {
-        const formattedPhoneNumber = searchPhoneNumberValue.replaceAll('+', '');
+        const formattedPhoneNumber = searchPhoneNumberValue.replaceAll(/\D/g, '');
         const response = await cardHolderFind({
           profileId: searchProfileIdValue,
           phone: formattedPhoneNumber,
@@ -106,7 +107,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="flex flex-col"
           >
-            <StyledInput
+            {/* <StyledInput
               placeholder={profileId ? 'Номер карты' : 'Номер телефона'}
               onChange={e => {
                 if (profileId) {
@@ -117,6 +118,17 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                 }
               }}
               value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
+            /> */}
+
+            <PhoneInput
+              /* error={!isValidPhone} */
+              setPhone={setSearchPhoneNumberValue}
+              handleChangePhone={event => {
+                setSearchPhoneNumberValue(event.target.value);
+                setSearchProfileIdValue('');
+              }}
+              phone={searchPhoneNumberValue}
+              /* disabled={isCode} */
             />
 
             <StyledInput
