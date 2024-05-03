@@ -155,16 +155,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                         {
                           id: 3,
                           title: { label: 'Срок действия' },
-                          value: (() => {
-                            const openUntillDate = clubCards?.[activeIndex]?.openUntill;
-                            if (openUntillDate) {
-                              return new Date(openUntillDate).toLocaleDateString('en-US', {
-                                year: '2-digit',
-                                month: '2-digit',
-                              });
-                            }
-                            return '00/00';
-                          })(),
+                          value: `${clubCards?.[activeIndex]?.activeDate || ''}`,
                         },
                         clubCards?.[activeIndex]?.cardPaymentType !== 'FREE' && {
                           id: 4,
