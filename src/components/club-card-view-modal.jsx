@@ -229,14 +229,14 @@ export const ClubCardViewModal = ({
                         data?.card?.event?.EventContact?.secondaryPhone === '',
                       text: [
                         {
-                          label: 'Email:',
-                          value: data?.card?.event?.EventContact?.email,
-                        },
-                        {
                           value: data?.card?.event?.EventContact?.mainPhone,
                         },
                         {
                           value: data?.card?.event?.EventContact?.secondaryPhone,
+                        },
+                        {
+                          label: 'Email:',
+                          value: data?.card?.event?.EventContact?.email,
                         },
                       ],
                     },

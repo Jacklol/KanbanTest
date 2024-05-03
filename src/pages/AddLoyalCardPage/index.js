@@ -437,14 +437,14 @@ export const AddLoyalCardPage = () => {
                 title: { label: 'Обслуживание клиентов' },
                 text: [
                   {
-                    label: 'Email:',
-                    value: event?.EventContact?.email,
-                  },
-                  {
                     value: event?.EventContact?.mainPhone,
                   },
                   {
                     value: event?.EventContact?.secondaryPhone,
+                  },
+                  {
+                    label: 'Email:',
+                    value: event?.EventContact?.email,
                   },
                 ],
               },

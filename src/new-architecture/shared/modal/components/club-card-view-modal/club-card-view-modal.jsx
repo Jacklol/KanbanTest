@@ -382,14 +382,14 @@ export const ClubCardViewModal = ({
                             event?.EventContact?.secondaryPhone === '',
                           text: [
                             {
-                              label: 'Email:',
-                              value: clubCardData?.contacts?.email,
-                            },
-                            {
                               value: clubCardData?.contacts?.mainPhone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
+                            },
+                            {
+                              label: 'Email:',
+                              value: clubCardData?.contacts?.email,
                             },
                           ],
                         },

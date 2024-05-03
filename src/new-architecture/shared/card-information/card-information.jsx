@@ -117,7 +117,13 @@ export const CardInformation = ({ data, onChange, clickable, dropDown, handleCom
                                 }}
                                 className="w-full break-words font-normal"
                               >
-                                {item.label} {item.value}
+                                {item.label}{' '}
+                                <span
+                                  className="text-[#0A84FE]"
+                                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                                >
+                                  {item.value}
+                                </span>
                               </p>
                             ) : (
                               <p

@@ -242,15 +242,15 @@ export const ClubCardsPage = () => {
                       title: { label: 'Обслуживание клиентов' },
                       text: [
                         {
-                          label: 'Email:',
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
-                        },
-                        {
                           value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mainPhone,
                         },
                         {
                           value:
                             sortedCards?.[activeIndex]?.card?.event?.EventContact?.secondaryPhone,
+                        },
+                        {
+                          label: 'Email:',
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
                         },
                       ],
                       disabled:
