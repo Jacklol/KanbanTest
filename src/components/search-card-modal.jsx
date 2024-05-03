@@ -129,7 +129,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   setSearchProfileIdValue(e.target.value);
                 }
               }}
-              value={profileId || searchProfileIdValue}
+              value={profileId ? `ID: ${profileId}` : searchProfileIdValue}
             />
           </div>
           <p
