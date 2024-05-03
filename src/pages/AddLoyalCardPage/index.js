@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react/jsx-no-useless-fragment */
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -16,22 +17,22 @@ import { authActiveIdSelector } from '../../selectors/auth';
 
 const CardNameInput = ({ values, handleChangeCode }) => {
   const [focused, setFocused] = useState(false);
+  const ref = useRef();
 
   return (
     <div>
       {focused ? (
         <input
+          ref={ref}
           onBlur={() => setFocused(false)}
           type="text"
           name="my-input"
-          placeholder="Classic"
           className="font-normal"
           style={{
             height: px(36),
-            width: px(180),
+            width: px(200),
             fontSize: px(20),
             lineHeight: px(26),
-            textAlign: 'right',
             border: 'none',
             appearance: 'none',
             outline: 'none',
@@ -41,13 +42,31 @@ const CardNameInput = ({ values, handleChangeCode }) => {
           onChange={handleChangeCode}
         />
       ) : (
-        <p
-          aria-hidden
-          style={{ fontSize: px(20), lineHeight: px(26), opacity: 0.5 }}
-          onClick={() => setFocused(true)}
-        >
-          Название <span style={{ fontSize: px(10) }}>пример:</span> Classic
-        </p>
+        <>
+          {values?.name ? (
+            <p
+              aria-hidden
+              style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
+              onClick={() => {
+                setFocused(true);
+                setTimeout(() => ref?.current?.focus(), 100);
+              }}
+            >
+              {values?.name}
+            </p>
+          ) : (
+            <p
+              aria-hidden
+              style={{ fontSize: px(20), lineHeight: px(26), opacity: 0.5 }}
+              onClick={() => {
+                setFocused(true);
+                setTimeout(() => ref?.current?.focus(), 100);
+              }}
+            >
+              Название <span style={{ fontSize: px(10) }}>пример:</span> Classic
+            </p>
+          )}
+        </>
       )}
     </div>
   );
@@ -60,7 +79,7 @@ export const AddLoyalCardPage = () => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
   const [values, setValues] = useState({
-    name: 'Classic',
+    name: '',
     kind: 'Скидочная',
     type: 'С оплатой',
     receiptConditions: '0',
