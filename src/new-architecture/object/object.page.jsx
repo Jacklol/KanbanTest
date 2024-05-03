@@ -485,7 +485,8 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {object?.EventNews?.length > 0 && (
+                      {object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.length >
+                        0 && (
                         <p
                           className="container"
                           style={{
@@ -498,13 +499,15 @@ export const ObjectPage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={object?.EventNews?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.map(
+                          image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }),
+                        )}
                       />
                     </div>
                   ),
