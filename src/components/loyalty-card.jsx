@@ -24,7 +24,7 @@ export const LoyaltyCard = ({
       height: px(210),
       padding: `${px(6)} ${px(10)} ${px(8)}   ${px(10)}`,
     }}
-    className="border-[1px] border-solid border-[#DDDDDD]"
+    className="border-[1px] border-solid border-[#DDDDDD] hover:border-[#0A84FE]"
     onClick={() => onChangeCardId()}
     onKeyDown={() => onChangeCardId()}
   >
