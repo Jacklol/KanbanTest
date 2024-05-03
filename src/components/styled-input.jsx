@@ -55,7 +55,7 @@ export const StyledInput = ({
         error ? 'border-[2px] border-solid !border-[red]' : ''
       } ${
         isValidEmail
-          ? `border-solid  border-black border-opacity-30 ${
+          ? `border-solid  border-black ${center ? 'border-opacity-10' : 'border-opacity-30'} ${
               isFocus
                 ? 'border-[1px]'
                 : center || (value && !isBorder)
