@@ -122,6 +122,7 @@ export const LoyaltyCard = ({
         <p
           className="text-center font-normal"
           style={{
+            paddingTop: px(4),
             fontSize: px(15),
             lineHeight: px(20),
           }}
