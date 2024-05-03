@@ -287,6 +287,8 @@ export const ClubCardsModal = ({ show, onClose }) => {
           onClickButtonSubmit={() => setShowAlert(false)}
           title="Запрос отправлен. После обработки данных, ответ поступит в раздел «Уведомления»"
           buttonRightText="Ок"
+          single
+          paddingLeftRight={px(21)}
         />
       )}
     </>
