@@ -194,7 +194,7 @@ export const StyledInput = ({
                 }
           }
           style={{
-            lineHeight: `${center ? px(43) : px(26)}`,
+            lineHeight: `${center ? px(41) : px(26)}`,
             fontSize: `${center ? px(32) : px(20)}`,
             height: `${center ? px(43) : px(26)}`,
             textAlign: `${center && 'center'}`,
