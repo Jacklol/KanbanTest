@@ -153,6 +153,7 @@ export const CardsTypesPage = () => {
                 }}
               >
                 <CardInformation
+                  pdd
                   key={`cardInfoBlocks-${activeIndex}`}
                   data={[
                     {

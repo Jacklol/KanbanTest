@@ -4,7 +4,14 @@ import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { px } from '../../utils';
 
-export const CardInformation = ({ data, onChange, clickable, dropDown, handleComponentClick }) => {
+export const CardInformation = ({
+  data,
+  onChange,
+  clickable,
+  dropDown,
+  handleComponentClick,
+  pdd,
+}) => {
   const [openIndex, setOpenIndex] = useState();
 
   const handleClose = index => {
@@ -21,8 +28,8 @@ export const CardInformation = ({ data, onChange, clickable, dropDown, handleCom
         ?.map((el, index) => (
           <div
             style={{
-              paddingTop: px(25),
-              paddingBottom: px(25),
+              paddingTop: pdd ? px(22) : px(25),
+              paddingBottom: pdd ? px(22) : px(25),
               gap: dropDown && px(10),
             }}
             key={clickable ? el?.drumId : el?.id}
