@@ -104,7 +104,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                 <div
                   className="w-full"
                   style={{
-                    padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                    padding: `${px(16)} ${px(15)} ${px(60)} ${px(15)}`,
                   }}
                 >
                   <FooterSlider
@@ -200,7 +200,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           text: clubCards?.[activeIndex]?.useTerms,
                           disabled: clubCards?.[activeIndex]?.useTerms === '',
                         },
-                        {
+                        /* {
                           id: 5,
                           title: { label: 'Обслуживание клиентов' },
                           text: [
@@ -215,7 +215,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                               value: object?.EventContact?.secondaryPhone,
                             },
                           ],
-                        },
+                        }, */
                       ]}
                       dropDown
                     />
