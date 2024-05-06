@@ -464,7 +464,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             { id: 1, label: 'Карпфишинг', value: 'Карпфишинг' },
             { id: 2, label: 'Ловля форели', value: 'Ловля форели' },
             { id: 3, label: 'Фидер. Донка', value: 'Фидер. Донка' },
-            { id: 4, label: 'Матч', value: 'атч' },
+            { id: 4, label: 'Матч', value: 'Матч' },
             { id: 5, label: 'Поплавок', value: 'Поплавок' },
             { id: 6, label: 'Спиннинг с берега', value: 'Спиннинг с берега' },
             { id: 7, label: 'Спиннинг с лодок', value: 'Спиннинг с лодок' },
