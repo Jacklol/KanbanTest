@@ -16,6 +16,7 @@ import { StyledInput } from './styled-input';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const [notFoundAlert, setNotFoundAlert] = useState(false);
   const [searchNumberCardValue, setSearchNumberCardValue] = useState('');
   const [searchPhoneNumberValue, setSearchPhoneNumberValue] = useState('');
   const [searchProfileIdValue, setSearchProfileIdValue] = useState('');
@@ -37,11 +38,12 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
           phone: formattedPhoneNumber,
         });
 
-        if (response && response.data) {
+        if (response && response.data && response.data.length > 0) {
           setReceivedProfileId(response.data);
           setShowProfileClubCardsView(true);
+          onClose();
         } else {
-          setShowAlert(true);
+          setNotFoundAlert(true);
         }
       }
     } catch (error) {
@@ -59,7 +61,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
           setReceivedCardHolder(response.data);
           setShowCardTypeView(true);
         } else {
-          setShowAlert(true);
+          setNotFoundAlert(true);
         }
       }
     } catch (error) {
@@ -191,7 +193,6 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   onClickButtonGetCardHolder();
                 } else {
                   onClickButtonGetProfileCardHolders();
-                  onClose();
                 }
               }}
             >
@@ -204,15 +205,17 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             onClickButtonSubmit={() => {
               setShowAlert(false);
             }}
-            title={`${
-              searchNumberCardValue === ''
-                ? 'Введите номер карты'
-                : searchPhoneNumberValue === '' &&
-                    searchProfileIdValue === '' &&
-                    setSearchPhoneNumberValue === ''
-                  ? 'Введите Номер телефона или ID Кабинета'
-                  : 'Поиск не дал результатов'
-            }`}
+            title="Введите номер карты"
+            single
+            buttonRightText="Ок"
+          />
+        )}
+        {notFoundAlert && (
+          <CustomAlert
+            onClickButtonSubmit={() => {
+              setNotFoundAlert(false);
+            }}
+            title="Поиск не дал результатов"
             single
             buttonRightText="Ок"
           />
