@@ -92,7 +92,17 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                       Number(isWithNorm && withNormValue),
                       Number(isWithoutNorm && withoutNormValue),
                     ].filter(item => item !== 0),
-                  ),
+                  ) === Number.POSITIVE_INFINITY
+                    ? 0
+                    : Math?.min(
+                        ...[
+                          Number(cost),
+                          Number(isCaught && caughtValue),
+                          Number(isHelp && helpValue),
+                          Number(isWithNorm && withNormValue),
+                          Number(isWithoutNorm && withoutNormValue),
+                        ].filter(item => item !== 0),
+                      ),
               ),
           )
         : undefined,

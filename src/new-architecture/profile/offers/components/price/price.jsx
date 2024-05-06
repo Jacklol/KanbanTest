@@ -55,6 +55,8 @@ export const Price = ({ locationCategory }) => {
   const isSectorFree = useMemo(
     () =>
       selectedSectorItem?.place[0]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
   );
