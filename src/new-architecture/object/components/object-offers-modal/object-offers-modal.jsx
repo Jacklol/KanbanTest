@@ -48,11 +48,14 @@ const priceType = {
 
 const countPrice = (price, eventType) => {
   const priceArray = [];
-  if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
-  if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
-  if (price.withNormValue !== '0' && price.withNormValue) priceArray.push(+price.withNormValue);
-  if (price.withoutNormValue !== '0' && price.withoutNormValue)
+  if (price.isCaught && price.caughtValue !== '0' && price.caughtValue)
+    priceArray.push(+price.caughtValue);
+  if (price.isHelp && price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+  if (price.isWithNorm && price.withNormValue !== '0' && price.withNormValue)
+    priceArray.push(+price.withNormValue);
+  if (price.isWithoutNorm && price.withoutNormValue !== '0' && price.withoutNormValue)
     priceArray.push(+price.withoutNormValue);
+  if (price.cost !== '0' && price.cost) priceArray.push(+price.cost);
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
   return {
     id: price?.id,
@@ -104,10 +107,16 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %' && +pr.caughtValue.slice(0, -1) > promo) {
+        if (
+          pr.isCaught &&
+          pr.caughtValue &&
+          pr.caughtValue !== '0 %' &&
+          +pr.caughtValue.slice(0, -1) > promo
+        ) {
           promo = pr.caughtValue.slice(0, -1);
         }
         if (
+          pr.isWithNorm &&
           pr.withNormValue &&
           pr.withNormValue !== '0 %' &&
           +pr.withNormValue.slice(0, -1) > promo
@@ -115,13 +124,19 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           promo = pr.withNormValue.slice(0, -1);
         }
         if (
+          pr.isWithoutNorm &&
           pr.withoutNormValue &&
           pr.withoutNormValue !== '0 %' &&
           +pr.withoutNormValue.slice(0, -1) > promo
         ) {
           promo = pr.withoutNormValue.slice(0, -1);
         }
-        if (pr.helpValue && pr.helpValue !== '0 %' && +pr.helpValue.slice(0, -1) > promo) {
+        if (
+          pr.isHelp &&
+          pr.helpValue &&
+          pr.helpValue !== '0 %' &&
+          +pr.helpValue.slice(0, -1) > promo
+        ) {
           promo = pr.helpValue.slice(0, -1);
         }
         if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
