@@ -5,10 +5,10 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { Checkbox, TariffCard } from '../../../../../../../components';
 import { px } from '../../../../../../utils';
+import { useProfile } from '../../../../../hooks';
 import { DiscountInfo } from '../discount-info';
 import { PriceInfo } from '../price-info';
 import { PromotionInfo } from '../promotion-info';
-import { useProfile } from '../../../../../hooks';
 
 export const PriceRate = ({
   promotionGroup,
@@ -66,6 +66,7 @@ export const PriceRate = ({
         priceArray.push(+priceInfo.withoutNormValue);
       if (priceInfo?.cost !== '0' && priceInfo?.cost) priceArray.push(+priceInfo.cost);
       if (priceArray?.length > 0) setPriceValue(Math.min(...priceArray));
+      else setPriceValue(0);
     } else {
       setPriceValue(priceInfo?.cost);
     }
