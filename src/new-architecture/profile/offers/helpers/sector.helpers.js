@@ -145,7 +145,6 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
 
 export const mapFieldsToPayload = async (fields, location) => {
   const {
-    id,
     number,
     landscape,
     conditions,
@@ -172,7 +171,6 @@ export const mapFieldsToPayload = async (fields, location) => {
   return {
     locationId: location?.id,
     type: location?.type,
-    id,
     number,
     landscape,
     conditions,
