@@ -523,16 +523,28 @@ export const Price = ({ locationCategory }) => {
               (selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
                 'free' ||
                 selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
+                  'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
+                  'free' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
                   'winterFromIce')) ||
             (priceDiscountAction === 'action' &&
               (selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
                 ?.name === 'free' ||
                 selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
                   ?.name === 'winterFromIce')) ||
             (priceDiscountAction === 'discount' &&
               (selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]?.name ===
                 'free' ||
                 selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
                   ?.name === 'winterFromIce'))
           )
             setAlert(true);
