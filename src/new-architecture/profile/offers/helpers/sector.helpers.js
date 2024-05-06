@@ -7,13 +7,14 @@ export const arrayToObject = arr =>
       ? Object.assign(...arr.map(k => ({ [k]: true })))
       : { [arr]: true };
 
-export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'number');
+export const objectToArray = obj => Object?.keys(obj)?.filter(key => key !== 'id');
 
 export const mapSectorToFields = (sector, locations, selectedLocationId) => {
   const def = INITIAL_STATE?.sectorFields;
 
   return {
     ...def,
+    id: sector?.id,
     facilities: sector?.conveniences?.map?.(({ name }) => name) ?? def?.facilities,
     fishing: sector?.fishingType ?? def?.fishing,
     discipline: sector?.discipline ?? def?.discipline,
@@ -55,9 +56,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
     price:
       locations
         ?.find(loc => loc?.id === selectedLocationId)
-        ?.prices?.find(price =>
-          price?.sections?.map(section => section?.number)?.includes(sector?.number),
-        )
+        ?.prices?.find(price => price?.sections?.map(section => section?.id)?.includes(sector?.id))
         ?.rates?.filter(
           ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
             cost || caughtValue || helpValue || withNormValue || withoutNormValue,
@@ -67,7 +66,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
             locations
               ?.find(loc => loc?.id === selectedLocationId)
               ?.prices?.find(price =>
-                price?.sections?.map(section => section?.number)?.includes(sector?.number),
+                price?.sections?.map(section => section?.id)?.includes(sector?.id),
               )
               ?.rates?.filter(
                 ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
@@ -101,7 +100,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
       locations
         ?.find(loc => loc?.id === selectedLocationId)
         ?.discounts?.find(discount =>
-          discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+          discount?.sections?.map(section => section?.id)?.includes(sector?.id),
         )
         ?.rates?.filter(
           ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
@@ -112,7 +111,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
             locations
               ?.find(loc => loc?.id === selectedLocationId)
               ?.discount?.find(discount =>
-                discount?.sections?.map(section => section?.number)?.includes(sector?.number),
+                discount?.sections?.map(section => section?.id)?.includes(sector?.id),
               )
               ?.rates?.filter(
                 ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
@@ -136,6 +135,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
 
 export const mapFieldsToPayload = async (fields, location) => {
   const {
+    id,
     number,
     landscape,
     conditions,
@@ -162,6 +162,7 @@ export const mapFieldsToPayload = async (fields, location) => {
   return {
     locationId: location?.id,
     type: location?.type,
+    id,
     number,
     landscape,
     conditions,

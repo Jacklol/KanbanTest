@@ -57,6 +57,8 @@ export const Access = ({ locationCategory }) => {
   const isSectorFree = useMemo(
     () =>
       selectedSectorItem?.place[0]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
   );
@@ -490,7 +492,11 @@ export const Access = ({ locationCategory }) => {
           if (
             selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
               ?.name === 'free' ||
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[1]
+              ?.name === 'free' ||
             selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[0]
+              ?.name === 'winterFromIce' ||
+            selectedLocation?.sections?.find(item => item?.accessGroup?.id === id)?.place[1]
               ?.name === 'winterFromIce'
           )
             setAlert(true);
