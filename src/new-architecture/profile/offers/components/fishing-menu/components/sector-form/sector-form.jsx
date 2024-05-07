@@ -28,6 +28,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
     updateFunction: updateProfile,
   } = useProfile();
 
+  console.log(defaultSector);
+
   const setSectorFields = fields =>
     setProfile({
       sectorFields: {
@@ -55,6 +57,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   useEffect(() => {
     setSectorFields(mapSectorToFields(defaultSector));
   }, [defaultSector]);
+
+  console.log(sectorFields);
 
   useDidMountEffect(() => {
     setCreation(true);
