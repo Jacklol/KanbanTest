@@ -106,7 +106,9 @@ export const Sector = ({ sector, active, onClick, id }) => {
         border: active ? `${px(1)} solid #0A84FE` : `${px(1)} solid black`,
       }}
       className={`relative ${
-        active || isDefault || (sector?.number === '' && !sector?.place)
+        active ||
+        isDefault ||
+        (sector?.number === '' && !sector?.place && !sector?.watersideObject && !sector?.services)
           ? 'bg-[#FFFFFF]'
           : 'bg-[#212B35]'
       }`}
@@ -447,7 +449,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
-              ) : isDefault || (sector?.number === '' && !sector?.place) ? (
+              ) : isDefault ||
+                (sector?.number === '' &&
+                  !sector?.place &&
+                  !sector?.watersideObject &&
+                  !sector?.services) ? (
                 <div />
               ) : (
                 <ShoreIcon
