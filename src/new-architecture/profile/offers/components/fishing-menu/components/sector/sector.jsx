@@ -47,8 +47,6 @@ export const Sector = ({ sector, active, onClick, id }) => {
     data: { locations, selectedLocationId },
   } = useProfile();
 
-  console.log(locations?.find(location => location.id === selectedLocationId)?.name);
-
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -99,6 +97,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
+  console.log(isDefault, sector);
+
   return (
     <div
       style={{
@@ -107,7 +107,16 @@ export const Sector = ({ sector, active, onClick, id }) => {
         borderRadius: px(15),
         border: active ? `${px(1)} solid #0A84FE` : `${px(1)} solid black`,
       }}
-      className={`relative ${active || isDefault ? 'bg-[#FFFFFF]' : 'bg-[#212B35]'}`}
+      className={`relative ${
+        active ||
+        isDefault ||
+        (sector?.number === '' &&
+          (!sector?.place || sector?.place.length === 0) &&
+          !sector?.watersideObject &&
+          !sector?.services)
+          ? 'bg-[#FFFFFF]'
+          : 'bg-[#212B35]'
+      }`}
       onClick={onClick}
       onKeyDown={onClick}
     >
@@ -445,7 +454,11 @@ export const Sector = ({ sector, active, onClick, id }) => {
                     color: active ? '#000000' : '#FFFFFF',
                   }}
                 />
-              ) : isDefault ? (
+              ) : isDefault ||
+                (sector?.number === '' &&
+                  (!sector?.place || sector?.place.length === 0) &&
+                  !sector?.watersideObject &&
+                  !sector?.services) ? (
                 <div />
               ) : (
                 <ShoreIcon

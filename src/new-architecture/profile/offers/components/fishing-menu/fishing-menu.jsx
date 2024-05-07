@@ -117,8 +117,8 @@ export const FishingMenu = () => {
           }}
         >
           <CircleButton
-            onClick={() => {
-              setCurrentSector();
+            onClick={async () => {
+              await setCurrentSector();
               setShowSectorForm(true);
             }}
             icon={{
