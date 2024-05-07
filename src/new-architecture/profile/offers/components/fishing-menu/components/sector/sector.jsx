@@ -97,6 +97,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
+  console.log(isDefault, sector);
+
   return (
     <div
       style={{
@@ -108,7 +110,10 @@ export const Sector = ({ sector, active, onClick, id }) => {
       className={`relative ${
         active ||
         isDefault ||
-        (sector?.number === '' && !sector?.place && !sector?.watersideObject && !sector?.services)
+        (sector?.number === '' &&
+          (!sector?.place || sector?.place.length === 0) &&
+          !sector?.watersideObject &&
+          !sector?.services)
           ? 'bg-[#FFFFFF]'
           : 'bg-[#212B35]'
       }`}
@@ -451,7 +456,7 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 />
               ) : isDefault ||
                 (sector?.number === '' &&
-                  !sector?.place &&
+                  (!sector?.place || sector?.place.length === 0) &&
                   !sector?.watersideObject &&
                   !sector?.services) ? (
                 <div />
