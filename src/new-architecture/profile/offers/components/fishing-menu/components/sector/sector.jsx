@@ -47,6 +47,8 @@ export const Sector = ({ sector, active, onClick, id }) => {
     data: { locations, selectedLocationId },
   } = useProfile();
 
+  console.log(locations?.find(location => location.id === selectedLocationId)?.name);
+
   useEffect(() => {
     const promotionArr = locations
       ?.find(item => item.id === selectedLocationId)
@@ -494,17 +496,22 @@ export const Sector = ({ sector, active, onClick, id }) => {
                 </div>
               </div>
             )}
-            <p
-              style={{
-                fontSize: px(15),
-                lineHeight: px(20),
-              }}
-              className={`${
-                active ? 'text-[#000000]' : 'text-[#FFFFFF]'
-              } text-center font-normal opacity-50`}
-            >
-              сектор
-            </p>
+            {locations?.find(location => location.id === selectedLocationId)?.name !==
+              'Общая территория' &&
+              locations?.find(location => location.id === selectedLocationId)?.name !==
+                'Услуги' && (
+                <p
+                  style={{
+                    fontSize: px(15),
+                    lineHeight: px(20),
+                  }}
+                  className={`${
+                    active ? 'text-[#000000]' : 'text-[#FFFFFF]'
+                  } text-center font-normal opacity-50`}
+                >
+                  сектор
+                </p>
+              )}
           </div>
         </>
       )}
