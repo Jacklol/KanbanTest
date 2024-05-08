@@ -9,6 +9,7 @@ import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
+import { authActiveType } from '../../../../../selectors/auth';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
@@ -38,6 +39,7 @@ export const ObjectForm = ({ object }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -603,7 +605,12 @@ export const ObjectForm = ({ object }) => {
               placeholderOpacity
               letEmailValidation
             /> */}
-            <div aria-hidden onClick={() => navigate('/add-email')}>
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'object') navigate('/add-email');
+              }}
+            >
               <StyledInput
                 title="Почта электронная"
                 placeholder="XXXX@XXX..."
@@ -611,6 +618,7 @@ export const ObjectForm = ({ object }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
+                onChange={() => {}}
               />
             </div>
             <StyledInput

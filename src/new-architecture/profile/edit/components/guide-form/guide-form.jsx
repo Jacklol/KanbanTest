@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -31,6 +32,7 @@ export const GuideForm = ({ guide }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -507,7 +509,12 @@ export const GuideForm = ({ guide }) => {
               placeholderOpacity
               letEmailValidation
             /> */}
-            <div aria-hidden onClick={() => navigate('/add-email')}>
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'guide') navigate('/add-email');
+              }}
+            >
               <StyledInput
                 title="Почта электронная"
                 placeholder="XXXX@XXX..."
@@ -515,6 +522,7 @@ export const GuideForm = ({ guide }) => {
                 isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
+                onChange={() => {}}
               />
             </div>
             <StyledInput
