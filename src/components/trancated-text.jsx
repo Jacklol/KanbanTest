@@ -17,9 +17,12 @@ export const TruncatedText = ({ data: { textBefore, textAfter, lines, textLength
         >
           {textAfter}
           {expand && textBefore && (
-            <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
-              скрыть
-            </u>
+            <>
+              <span> </span>
+              <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
+                скрыть
+              </u>
+            </>
           )}
         </p>
       ) : (

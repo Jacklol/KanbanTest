@@ -21,7 +21,7 @@ import { Banner, CardInformation, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
-import { BackButton, Button, CircleButton } from '../../../shared';
+import { BackButton, Button, CircleButton, ScrollButtonsContainer } from '../../../shared';
 import { useCompetition } from '../../hooks';
 import { InformationForm } from '../components/information-form/information-form';
 
@@ -40,12 +40,17 @@ export const CompetitionRegistrationEditPage = () => {
 
   const days =
     competitions &&
-    Math.floor((new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000);
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 10_800_000) / 86_400_000,
+    );
 
   const hours =
     competitions &&
     Math.floor(
-      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) /
+      (new Date(competitions[activeIndex]?.periodStart) -
+        Date.now() -
+        86_400_000 * days -
+        10_800_000) /
         3_600_000,
     );
 
@@ -55,7 +60,8 @@ export const CompetitionRegistrationEditPage = () => {
       (new Date(competitions[activeIndex]?.periodStart) -
         Date.now() -
         86_400_000 * days -
-        3_600_000 * hours) /
+        3_600_000 * hours -
+        10_800_000) /
         60_000,
     );
 
@@ -183,15 +189,7 @@ export const CompetitionRegistrationEditPage = () => {
         )}
 
         {!showInformationForm && (
-          <div
-            className="fixed flex w-full flex-row items-center justify-center"
-            style={{
-              bottom: px(54),
-              left: 0,
-              gap: px(10),
-              zIndex: 10,
-            }}
-          >
+          <ScrollButtonsContainer>
             <CircleButton
               icon={{
                 type: TypesIcon.ADDPLUS,
@@ -220,7 +218,7 @@ export const CompetitionRegistrationEditPage = () => {
                 }}
               />
             )}
-          </div>
+          </ScrollButtonsContainer>
         )}
 
         {showInformationForm && (
@@ -264,18 +262,6 @@ export const CompetitionRegistrationEditPage = () => {
                     overflowWrap: 'break-word',
                   }}
                 />
-                {/* <p
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                }}
-                dangerouslySetInnerHTML={{
-                  __html: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
-                }}
-              /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -386,18 +372,6 @@ export const CompetitionRegistrationEditPage = () => {
                     overflowWrap: 'break-word',
                   }}
                 />
-                {/* <p
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                }}
-                dangerouslySetInnerHTML={{
-                  __html: competitions[activeIndex]?.sponsors.replace('\n', '<br />'),
-                }}
-              /> */}
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -646,23 +620,6 @@ export const CompetitionRegistrationEditPage = () => {
                     overflowWrap: 'break-word',
                   }}
                 />
-                {/* <p
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                }}
-                dangerouslySetInnerHTML={{
-                  __html: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
-                }}
-              /> */}
-                {/* <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
-                <pre style={{ fontFamily: 'inherit' }}>
-                  {competitions[activeIndex]?.perticipantsNumber}
-                </pre>
-              </p> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -710,18 +667,6 @@ export const CompetitionRegistrationEditPage = () => {
                     overflowWrap: 'break-word',
                   }}
                 />
-                {/* <p
-                className="break-words"
-                style={{
-                  fontSize: px(15),
-                  lineHeight: px(20),
-                  fontWeight: 400,
-                  whiteSpace: 'pre-wrap',
-                }}
-                dangerouslySetInnerHTML={{
-                  __html: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
-                }}
-              /> */}
               </div>
 
               <div style={{ paddingBottom: px(10) }}>
@@ -895,17 +840,6 @@ export const CompetitionRegistrationEditPage = () => {
                             __html: competitions[activeIndex]?.regulations.replace('\n', '&#10;'),
                           }}
                         />
-                        {/* <p
-                        style={{
-                          fontSize: px(15),
-                          lineHeight: px(20),
-                          fontWeight: 400,
-                        }}
-                      >
-                        <pre style={{ fontFamily: 'inherit' }}>
-                          {competitions[activeIndex]?.regulations}
-                        </pre>
-                      </p> */}
                       </div>
                     ),
                   },
@@ -1142,16 +1076,6 @@ export const CompetitionRegistrationEditPage = () => {
                               overflowWrap: 'break-word',
                             }}
                           />
-                          {/* <p
-                          style={{
-                            fontSize: px(15),
-                            lineHeight: px(20),
-                            fontWeight: 400,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                        >
-                          {competitions[activeIndex]?.rules[5]}
-                        </p> */}
                         </div>
 
                         <div>
