@@ -1116,7 +1116,21 @@ export const CompetitionRegistrationEditPage = () => {
                   },
                 ]}
               />
-              <div style={{ marginBottom: px(20), paddingTop: px(20) }}>
+            </div>
+
+            <div style={{ paddingBottom: px(20), marginTop: px(20) }}>
+              <div
+                className="home__ad home__ad--4"
+                style={{ paddingLeft: px(15), paddingRight: px(15) }}
+              >
+                <Link to="/" target="_blank" className="pointer-events-none">
+                  <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="container w-full">
+              <div style={{ marginBottom: px(20) }}>
                 <Button
                   style={{ width: '100%' }}
                   fontSize={20}

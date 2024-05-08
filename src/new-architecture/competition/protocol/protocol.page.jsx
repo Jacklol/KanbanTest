@@ -121,7 +121,7 @@ export const ProtocolPage = () => {
     if (state.prevPath) {
       navigate('/user-competition');
     } else {
-      await updateCompetition(dispatch, state?.competition, state?.fields);
+      /* await updateCompetition(dispatch, state?.competition, state?.fields); */
       navigate(`/profile/edit`);
     }
   };
@@ -133,7 +133,7 @@ export const ProtocolPage = () => {
       }),
     );
     await dispatch(getCompetitionCabinet({ id }));
-    handleNavigateObject();
+    /* handleNavigateObject(); */
   };
 
   const handleClear = () => {
