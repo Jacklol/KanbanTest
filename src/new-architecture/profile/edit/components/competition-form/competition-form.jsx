@@ -372,7 +372,7 @@ export const CompetitionForm = ({ competition }) => {
                   updateCompetition(dispatch, competition, prevFields);
                   updateProfileFunction();
                   navigate(`/protocols`, {
-                    state: { competition, fields: prevFields, schemasIndex },
+                    state: { competition, fields: prevFields, protocolsIndex },
                   });
                   return prevFields;
                 });
@@ -382,7 +382,7 @@ export const CompetitionForm = ({ competition }) => {
                   updateCompetition(dispatch, competition, prevFields);
                   updateProfileFunction();
                   navigate(`/protocols`, {
-                    state: { competition, fields: prevFields, schemasIndex: -1 },
+                    state: { competition, fields: prevFields, protocolsIndex: -1 },
                   });
                   return prevFields;
                 });

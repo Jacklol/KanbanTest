@@ -100,6 +100,7 @@ export const CompetitionRegistrationEditPage = () => {
               slidesPerView={1.1852}
               spaceBetween={10}
               cards
+              initialSlide={activeIndex}
               onRealIndexChange={element => setActiveIndex(element.activeIndex)}
               centeredSlides
               modules={[Pagination]}
