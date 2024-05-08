@@ -161,6 +161,7 @@ export const GuidePage = () => {
             </p>
             {cabinet?.contact?.country && (
               <p
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
                   marginBottom: px(10),
                   fontSize: px(15),
@@ -170,8 +171,9 @@ export const GuidePage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet.contact.country}`}</span>
-                {cabinet.contact?.district && <span>{` / ${cabinet?.contact?.district}`}</span>}
+                <span>{cabinet?.contact?.country || ''}</span>
+                {cabinet?.contact?.country && cabinet?.contact?.district && <span> / </span>}
+                <span>{cabinet?.contact?.district || ''}</span>
               </p>
             )}
             <div

@@ -451,7 +451,7 @@ export const CompetitionForm = ({ competition }) => {
                   contacts: {
                     ...fields.contacts,
                     region: e.target.value,
-                    district: e.target.value ? fields.contacts.district : '',
+                    district: '',
                   },
                 };
                 setFields(newFields);

@@ -395,7 +395,7 @@ export const GuideForm = ({ guide }) => {
                   contact: {
                     ...fields.contact,
                     region: e.target.value,
-                    district: e.target.value ? fields.contact.district : '',
+                    district: '',
                   },
                 };
                 setFields(newFields);

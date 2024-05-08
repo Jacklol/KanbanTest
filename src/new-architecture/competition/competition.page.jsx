@@ -171,6 +171,7 @@ export const CompetitionPage = () => {
             </p>
             {cabinet?.contacts?.country && (
               <p
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
                   marginBottom: px(10),
                   fontSize: px(15),
@@ -180,8 +181,9 @@ export const CompetitionPage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet.contacts.country}`}</span>
-                {cabinet.contacts?.district && <span>{` / ${cabinet?.contacts?.district}`}</span>}
+                <span>{cabinet?.contacts?.country || ''}</span>
+                {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
+                <span>{cabinet?.contacts?.district || ''}</span>
               </p>
             )}
 
