@@ -53,7 +53,7 @@ export const Popup = ({ onClose, data, onSubmit }) => {
           </p>
         )}
 
-        <div className="flex flex-row">
+        <div className="flex flex-row" style={{ borderTop: '1px solid #dddddd' }}>
           {data?.buttonLeftText && (
             <Button
               bgColor="#fff"
