@@ -313,10 +313,24 @@ export const CompetitionForm = ({ competition }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { competition, fields, schemasIndex } });
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { competition, fields: prevFields, schemasIndex },
+                  });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { competition, fields, schemasIndex: -1 } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { competition, fields: prevFields, schemasIndex: -1 },
+                  });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,
@@ -353,12 +367,26 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() =>
-                navigate(`/protocols`, { state: { competition, fields, protocolsIndex } })
-              }
-              onAdd={() =>
-                navigate(`/protocols`, { state: { competition, fields, protocolsIndex: -1 } })
-              }
+              onEdit={() => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/protocols`, {
+                    state: { competition, fields: prevFields, schemasIndex },
+                  });
+                  return prevFields;
+                });
+              }}
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/protocols`, {
+                    state: { competition, fields: prevFields, schemasIndex: -1 },
+                  });
+                  return prevFields;
+                });
+              }}
               crop={{
                 width: 141,
                 height: 216,

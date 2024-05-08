@@ -68,19 +68,6 @@ export const ProfileForm = ({ profile }) => {
             }
           }}
         />
-        {/* <HeaderColorBack
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(dispatch, fields, profile?.id);
-              await updateProfileFunction();
-              if (activeType === 'administeredProfile')
-                await dispatch(getProfileById({ id: profile?.id }));
-              setIsLoading(false);
-              navigate(`/profile`);
-            }
-          }}
-        /> */}
       </div>
       <div
         style={{
