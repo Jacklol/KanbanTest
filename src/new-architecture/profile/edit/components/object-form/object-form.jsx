@@ -400,7 +400,7 @@ export const ObjectForm = ({ object }) => {
                 setFields(prevFields => {
                   updateProfile(dispatch, object, prevFields);
                   updateProfileFunction();
-                  navigate(`/schemas`, { state: { object, prevFields, schemasIndex } });
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex } });
                   return prevFields;
                 });
               }}
@@ -408,7 +408,7 @@ export const ObjectForm = ({ object }) => {
                 setFields(prevFields => {
                   updateProfile(dispatch, object, prevFields);
                   updateProfileFunction();
-                  navigate(`/schemas`, { state: { object, prevFields, schemasIndex: -1 } });
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex: -1 } });
                   return prevFields;
                 });
               }}

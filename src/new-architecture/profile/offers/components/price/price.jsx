@@ -55,6 +55,8 @@ export const Price = ({ locationCategory }) => {
   const isSectorFree = useMemo(
     () =>
       selectedSectorItem?.place[0]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
   );
@@ -172,10 +174,12 @@ export const Price = ({ locationCategory }) => {
             <Checkbox
               checked={type === 'FISHING'}
               onChange={() => {
-                setType('FISHING');
-                setProfile({
-                  selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
-                });
+                if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                  setType('FISHING');
+                  setProfile({
+                    selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                  });
+                }
               }}
             />
           </div>
@@ -519,16 +523,28 @@ export const Price = ({ locationCategory }) => {
               (selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
                 'free' ||
                 selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
+                  'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
+                  'free' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
                   'winterFromIce')) ||
             (priceDiscountAction === 'action' &&
               (selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
                 ?.name === 'free' ||
                 selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
                   ?.name === 'winterFromIce')) ||
             (priceDiscountAction === 'discount' &&
               (selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]?.name ===
                 'free' ||
                 selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
                   ?.name === 'winterFromIce'))
           )
             setAlert(true);

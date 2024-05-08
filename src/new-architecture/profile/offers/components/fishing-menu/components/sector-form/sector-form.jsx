@@ -43,7 +43,9 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [error, setError] = useState();
 
   const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId),
+    () =>
+      locations?.find(location => location.id === selectedLocationId) ||
+      locations?.find(location => location.type === 'REST'),
     [JSON.stringify(locations), selectedLocationId],
   );
 

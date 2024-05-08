@@ -306,6 +306,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
         priceArray.push(+withoutNormValue);
       if (cost !== '0' && cost) priceArray.push(+cost);
       if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
+      else setPriceValue(0);
     } else {
       setPriceValue(cost);
     }

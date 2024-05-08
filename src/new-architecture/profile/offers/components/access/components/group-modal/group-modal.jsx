@@ -54,15 +54,33 @@ export const GroupModal = ({ options, price, onChange, onClose, ...props }) => {
 
   const isIncludedFree = useMemo(
     () =>
-      selectedItems.includes(
+      selectedItems.some(item =>
         locations
-          ?.find(item => item?.id === selectedLocationId)
-          ?.sections?.find(item => item?.place[0]?.name === 'free')?.id,
+          ?.find(item_ => item_?.id === selectedLocationId)
+          ?.sections?.filter(it => it?.place[0]?.name === 'free')
+          .map(f => f.id)
+          .includes(item),
       ) ||
-      selectedItems.includes(
+      selectedItems.some(item =>
         locations
-          ?.find(item => item?.id === selectedLocationId)
-          ?.sections?.find(item => item?.place[0]?.name === 'winterFromIce')?.id,
+          ?.find(item_ => item_?.id === selectedLocationId)
+          ?.sections?.filter(it => it?.place[1]?.name === 'free')
+          .map(f => f.id)
+          .includes(item),
+      ) ||
+      selectedItems.some(item =>
+        locations
+          ?.find(item_ => item_?.id === selectedLocationId)
+          ?.sections?.filter(it => it?.place[0]?.name === 'winterFromIce')
+          .map(f => f.id)
+          .includes(item),
+      ) ||
+      selectedItems.some(item =>
+        locations
+          ?.find(item_ => item_?.id === selectedLocationId)
+          ?.sections?.filter(it => it?.place[1]?.name === 'winterFromIce')
+          .map(f => f.id)
+          .includes(item),
       ),
     [selectedItems, locations, selectedLocationId],
   );
