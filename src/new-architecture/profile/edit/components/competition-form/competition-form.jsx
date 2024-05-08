@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -32,6 +33,7 @@ export const CompetitionForm = ({ competition }) => {
   const dispatch = useDispatch();
   const [protocolsIndex, setProtocolsIndex] = useState(0);
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -563,7 +565,7 @@ export const CompetitionForm = ({ competition }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contacts?.country || 'Россия'}
@@ -576,7 +578,23 @@ export const CompetitionForm = ({ competition }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'competition') navigate('/add-email');
+              }}
+            >
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contacts?.email}
+                textOpacity={50}
+                placeholderOpacity={50}
+                onChange={() => {}}
+                disabled
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

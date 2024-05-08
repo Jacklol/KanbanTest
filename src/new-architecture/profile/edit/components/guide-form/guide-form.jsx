@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -31,6 +32,7 @@ export const GuideForm = ({ guide }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -507,7 +509,7 @@ export const GuideForm = ({ guide }) => {
               endTimePhone={{ hour: fields?.contact?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contact?.country || 'Россия'}
@@ -520,7 +522,23 @@ export const GuideForm = ({ guide }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'guide') navigate('/add-email');
+              }}
+            >
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contact?.email}
+                textOpacity={50}
+                placeholderOpacity={50}
+                onChange={() => {}}
+                disabled
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

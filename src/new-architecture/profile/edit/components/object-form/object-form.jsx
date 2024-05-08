@@ -9,6 +9,7 @@ import { Icon } from '../../../../../components/Icon';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
 import { addLeadingZeros } from '../../../../../constants/Function';
+import { authActiveType } from '../../../../../selectors/auth';
 import { schemaObjectSelector } from '../../../../../selectors/get-event';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
@@ -38,6 +39,7 @@ export const ObjectForm = ({ object }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -589,7 +591,7 @@ export const ObjectForm = ({ object }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               id={8}
               country={fields?.contacts?.country || 'Россия'}
@@ -602,7 +604,23 @@ export const ObjectForm = ({ object }) => {
               placeholder="XXXX@XXX..."
               placeholderOpacity
               letEmailValidation
-            />
+            /> */}
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'object') navigate('/add-email');
+              }}
+            >
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contacts?.email}
+                textOpacity={50}
+                placeholderOpacity={50}
+                onChange={() => {}}
+                disabled
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}
