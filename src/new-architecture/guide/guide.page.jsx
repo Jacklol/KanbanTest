@@ -306,10 +306,21 @@ export const GuidePage = () => {
                           Галерея
                         </p>
                         <Slider
-                          images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                          images={cabinet?.attachments
+                            ?.filter(item => item.type === 'GALLERY')
+                            ?.sort((a, b) => a.priority - b.priority)
+                            ?.map(image => ({
+                              type: 'image',
+                              src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                            }))}
                           setShowSearch={setShowSearch}
                           sliderInRegistrationCard
                         />
+                        {/* <Slider
+                          images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                          setShowSearch={setShowSearch}
+                          sliderInRegistrationCard
+                        /> */}
                       </div>
                     ),
                   },
