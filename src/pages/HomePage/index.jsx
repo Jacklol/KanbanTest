@@ -492,7 +492,13 @@ export const HomePage = () => {
                   >
                     Принимаю условия
                     <br />
-                    <a href="/privacy">
+                    <a
+                      href="/privacy"
+                      style={{
+                        fontSize: px(15),
+                        lineHeight: px(20),
+                      }}
+                    >
                       <u
                         style={{
                           fontSize: px(15),

@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { Icon } from '../../../components/Icon';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
@@ -209,7 +208,11 @@ export const OffersPage = () => {
         />
       </Modal>
 
-      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+      <Modal
+        show={showFishingMenuModal}
+        onClose={() => setShowFishingMenuModal(false)}
+        additionalModal
+      >
         <FishingMenu />
       </Modal>
 

@@ -9,7 +9,7 @@ import { AccessSettings } from '../access-settings';
 
 export const AccessGroup = ({ data, sectors, type }) => {
   const {
-    data: { allowanceGroup, selectedSector },
+    data: { allowanceGroup, selectedSector, locations, selectedLocationId },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -46,7 +46,7 @@ export const AccessGroup = ({ data, sectors, type }) => {
             onClick={() => {
               setSelectedSector(item.id);
             }}
-            sector={mapSectorToFields(item)}
+            sector={mapSectorToFields(item, locations, selectedLocationId)}
             key={item?.id}
             sectorNumber={item?.number}
             discount={item?.discount}
@@ -95,9 +95,13 @@ export const AccessGroup = ({ data, sectors, type }) => {
         {allowanceGroup.id === data.id && hide && (
           <AccessSettings
             type={type}
-            free={sectors[0]?.place[0]?.name === 'free'}
-            chosenNumber={allowanceGroup?.placeNumber || sectors[0]?.place[0]?.number}
-            number={sectors[0]?.place[0]?.number}
+            free={sectors[0]?.place[0]?.name === 'free' || sectors[0]?.place[1]?.name === 'free'}
+            chosenNumber={
+              allowanceGroup?.placeNumber ||
+              sectors[0]?.place[0]?.number ||
+              sectors[0]?.place[1]?.number
+            }
+            number={sectors[0]?.place[0]?.number || sectors[0]?.place[1]?.number}
           />
         )}
       </div>

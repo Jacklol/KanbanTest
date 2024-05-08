@@ -89,7 +89,7 @@ export const OffersEditPage = () => {
                   key={selectedLocationId}
                   items={locations?.map(({ name: label, id: value }) => ({ label, value }))}
                   // eslint-disable-next-line unicorn/consistent-destructuring
-                  value={selectedLocationId}
+                  value={selectedLocation.id}
                   onChange={id =>
                     setProfile({ selectedLocationId: locations?.find(i => i?.id === id)?.id })
                   }
@@ -180,11 +180,13 @@ export const OffersEditPage = () => {
                 <div style={{ display: 'inline-block', paddingLeft: px(10) }}>
                   <Checkbox
                     checked={locationCategory === 'FISHING'}
-                    onChange={() =>
-                      setProfile({
-                        selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
-                      })
-                    }
+                    onChange={() => {
+                      if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                        setProfile({
+                          selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                        });
+                      }
+                    }}
                   />
                 </div>
               </div>
@@ -481,11 +483,16 @@ export const OffersEditPage = () => {
         </Modal>
 
         <Modal show={showAccessMenuModal} onClose={() => setShowAccessMenuModal(false)}>
-          <Access activeIndex={activeIndex} setActiveIndex={setActiveIndex} openChoice={() => {}} />
+          <Access
+            activeIndex={activeIndex}
+            setActiveIndex={setActiveIndex}
+            openChoice={() => {}}
+            locationCategory={locationCategory}
+          />
         </Modal>
 
         <Modal show={showPriceMenuModal} onClose={() => setShowPriceMenuModal(false)}>
-          <Price />
+          <Price locationCategory={locationCategory} />
         </Modal>
       </main>
     </div>

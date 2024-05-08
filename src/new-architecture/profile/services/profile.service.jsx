@@ -5,6 +5,7 @@ import { getEvent } from '../../../api/event';
 import { getGuideCabinet } from '../../../api/guide';
 import { getLocations } from '../../../api/location';
 
+// eslint-disable-next-line consistent-return
 export const getProfile = async ({ objectId, activeType }) => {
   try {
     if (activeType === 'object' || activeType === 'administeredObject') {
@@ -19,7 +20,9 @@ export const getProfile = async ({ objectId, activeType }) => {
           ...location,
           sections: location?.sections?.map?.(sector => ({
             ...sector,
-            priceGroup: location?.sectionGroups?.find?.(({ id }) => id === sector?.sectionGroupId),
+            priceGroup: location?.prices?.find?.(({ id }) => id === sector?.priceId),
+            promotionGroup: location?.promotions?.find?.(({ id }) => id === sector?.promotionId),
+            discountGroup: location?.discounts?.find?.(({ id }) => id === sector?.discountId),
             accessGroup: location?.allowanceSectionGroups?.find?.(
               ({ id }) => id === sector?.sectionAllowanceGroupId,
             ),

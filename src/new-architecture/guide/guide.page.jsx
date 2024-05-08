@@ -311,7 +311,7 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                news?.length > 0 && {
+                news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && {
                   title: 'Новости',
                   body: (
                     <div
@@ -321,7 +321,7 @@ export const GuidePage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {news?.length > 0 && (
+                      {news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && (
                         <p
                           className="container"
                           style={{
@@ -334,13 +334,15 @@ export const GuidePage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={news?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={news
+                          ?.filter?.(item => item.status === 'ACTIVE')
+                          ?.map(image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }))}
                       />
                     </div>
                   ),
