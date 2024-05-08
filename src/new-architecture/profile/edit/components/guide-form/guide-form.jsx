@@ -312,10 +312,24 @@ export const GuideForm = ({ guide }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { guide, fields, schemasIndex } });
+                setFields(prevFields => {
+                  updateGuide(dispatch, guide, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { guide, fields: prevFields, schemasIndex },
+                  });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { guide, fields, schemasIndex: -1 } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateGuide(dispatch, guide, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { guide, fields: prevFields, schemasIndex: -1 },
+                  });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,

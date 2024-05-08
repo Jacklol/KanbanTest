@@ -593,7 +593,7 @@ export const InformationForm = ({ information: defaultInformation, onClose }) =>
             { id: 10, label: 'Морская с пляжа', value: 'Морская с пляжа' },
             { id: 11, label: 'Морская в море', value: 'Морская в море' },
             { id: 12, label: 'На затонувших судах', value: 'На затонувших судах' },
-            { id: 13, label: 'Морская на рифах', value: 'riМорская на рифаfs' },
+            { id: 13, label: 'Морская на рифах', value: 'Морская на рифах' },
           ]}
           value={direction}
           onChange={direction => setFields({ direction })}
