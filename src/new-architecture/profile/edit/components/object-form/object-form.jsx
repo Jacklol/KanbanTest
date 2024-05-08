@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -397,10 +397,20 @@ export const ObjectForm = ({ object }) => {
                 src: schema.src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { object, fields, schemasIndex } });
+                setFields(prevFields => {
+                  updateProfile(dispatch, object, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex } });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { object, fields, schemasIndex: -1 } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateProfile(dispatch, object, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex: -1 } });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,

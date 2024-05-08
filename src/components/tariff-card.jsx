@@ -12,6 +12,9 @@ export const TariffCard = ({
   bgClassName,
   priceColor,
   disabled,
+  promotion,
+  discount,
+  priceDiscountAction,
 }) => (
   <div
     style={{
@@ -78,15 +81,58 @@ export const TariffCard = ({
     >
       стоимость от
     </p>
-    <p
-      style={{
-        fontSize: px(20),
-        lineHeight: px(26),
-      }}
-      className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
-    >
-      {price || '0000'}
-    </p>
+    {priceDiscountAction === 'discount' && (
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className={`${
+          priceColor ? `text-[${priceColor}]` : discount === 0 ? 'text-[#39CA1C]' : 'text-[#FF0A0A]'
+        } font-normal`}
+      >
+        {(discount && price ? Math.round((price * (100 - discount)) / 100) : price) || 0}
+      </p>
+    )}
+    {priceDiscountAction === 'action' && (
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className={`${
+          priceColor
+            ? `text-[${priceColor}]`
+            : promotion === 0
+              ? 'text-[#39CA1C]'
+              : 'text-[#FF0A0A]'
+        } font-normal`}
+      >
+        {(promotion && price ? Math.round((price * (100 - promotion)) / 100) : price) || 0}
+      </p>
+    )}
+    {priceDiscountAction === 'price' && (
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
+      >
+        {price || '0000'}
+      </p>
+    )}
+    {!priceDiscountAction && (
+      <p
+        style={{
+          fontSize: px(20),
+          lineHeight: px(26),
+        }}
+        className={`${priceColor ? `text-[${priceColor}]` : 'text-[#39CA1C]'} font-normal`}
+      >
+        {price || '0000'}
+      </p>
+    )}
   </div>
 );
 

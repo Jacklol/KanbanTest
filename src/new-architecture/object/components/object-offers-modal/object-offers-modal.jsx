@@ -48,11 +48,14 @@ const priceType = {
 
 const countPrice = (price, eventType) => {
   const priceArray = [];
-  if (price.caughtValue !== '0' && price.caughtValue) priceArray.push(+price.caughtValue);
-  if (price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
-  if (price.withNormValue !== '0' && price.withNormValue) priceArray.push(+price.withNormValue);
-  if (price.withoutNormValue !== '0' && price.withoutNormValue)
+  if (price.isCaught && price.caughtValue !== '0' && price.caughtValue)
+    priceArray.push(+price.caughtValue);
+  if (price.isHelp && price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+  if (price.isWithNorm && price.withNormValue !== '0' && price.withNormValue)
+    priceArray.push(+price.withNormValue);
+  if (price.isWithoutNorm && price.withoutNormValue !== '0' && price.withoutNormValue)
     priceArray.push(+price.withoutNormValue);
+  if (price.cost !== '0' && price.cost) priceArray.push(+price.cost);
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
   return {
     id: price?.id,
@@ -98,15 +101,22 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
   );
 
   useEffect(() => {
-    const promotionArr = locationsSelector?.find(item => item.id === selectedLocation?.id)
-      ?.sections?.[0]?.priceGroup?.promotions;
+    const promotionArr = locationsSelector?.[0]?.promotions?.find(
+      item => item.id === currentSector?.promotionId,
+    )?.rates;
     let promo = 0;
     if (promotionArr) {
       for (const pr of promotionArr) {
-        if (pr.caughtValue && pr.caughtValue !== '0 %' && +pr.caughtValue.slice(0, -1) > promo) {
+        if (
+          pr.isCaught &&
+          pr.caughtValue &&
+          pr.caughtValue !== '0 %' &&
+          +pr.caughtValue.slice(0, -1) > promo
+        ) {
           promo = pr.caughtValue.slice(0, -1);
         }
         if (
+          pr.isWithNorm &&
           pr.withNormValue &&
           pr.withNormValue !== '0 %' &&
           +pr.withNormValue.slice(0, -1) > promo
@@ -114,13 +124,19 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
           promo = pr.withNormValue.slice(0, -1);
         }
         if (
+          pr.isWithoutNorm &&
           pr.withoutNormValue &&
           pr.withoutNormValue !== '0 %' &&
           +pr.withoutNormValue.slice(0, -1) > promo
         ) {
           promo = pr.withoutNormValue.slice(0, -1);
         }
-        if (pr.helpValue && pr.helpValue !== '0 %' && +pr.helpValue.slice(0, -1) > promo) {
+        if (
+          pr.isHelp &&
+          pr.helpValue &&
+          pr.helpValue !== '0 %' &&
+          +pr.helpValue.slice(0, -1) > promo
+        ) {
           promo = pr.helpValue.slice(0, -1);
         }
         if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
@@ -608,10 +624,26 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
     }),
     [object],
   );
-  const tariffCards = useMemo(
-    () => (currentSector?.priceGroup?.prices || []).map(price => countPrice(price, eventType)),
-    [currentSector?.priceGroup?.prices, eventType],
-  );
+
+  /* const tariffCards = useMemo(
+    () => (currentSector?.prices?.rates || []).map(price => countPrice(price, eventType)),
+    [currentSector?.prices?.rates, eventType],
+  ); */
+
+  const tariffCards = useMemo(() => {
+    const returnedArray = [];
+    const enteredArray = locationsSelector?.[0]?.prices?.find(
+      item => item.id === currentSector?.priceId,
+    )?.rates;
+    if (enteredArray) {
+      returnedArray[0] = enteredArray.find(item => item.type === 'HOUR');
+      returnedArray[1] = enteredArray.find(item => item.type === 'DAY');
+      returnedArray[2] = enteredArray.find(item => item.type === 'TWHOUR');
+      returnedArray[3] = enteredArray.find(item => item.type === 'NIGHT');
+    }
+
+    return returnedArray.map(price => countPrice(price, eventType));
+  }, [currentSector, eventType]);
 
   useEffect(() => {
     if (topRef?.current) {
@@ -948,10 +980,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                 <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                   {currentSector?.images?.length > 0 ? (
                     <Slider
-                      images={currentSector?.images?.map(image => ({
-                        type: 'image',
-                        src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
-                      }))}
+                      images={currentSector?.images
+                        ?.sort((a, b) => a.priority - b.priority)
+                        ?.map(image => ({
+                          type: 'image',
+                          src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                        }))}
                       setShowSearch={setShowSearch}
                       sliderInRegistrationCard
                     />
@@ -980,10 +1014,12 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                   <div className="bg-white" style={{ height: px(290), width: '100%' }}>
                     {currentSector?.schemas?.length > 0 ? (
                       <Slider
-                        images={currentSector?.schemas?.map(schema => ({
-                          type: 'image',
-                          src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
-                        }))}
+                        images={currentSector?.schemas
+                          ?.sort((a, b) => a.priority - b.priority)
+                          ?.map(schema => ({
+                            type: 'image',
+                            src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
+                          }))}
                         setShowSearch={setShowSearch}
                         sliderInRegistrationCard
                         prevModalOpen
@@ -1199,7 +1235,9 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         {
                           label: 'Спальное место',
                           value: 'bed',
-                          pickerValue: '1',
+                          number: currentSector?.conveniences.find(
+                            convenience => convenience.name === 'bed',
+                          )?.number,
                         },
                         { id: 8, label: 'Мебель (минимум)', value: 'furniture' },
                         { id: 9, label: 'Постельное белье', value: 'bedSheets' },
@@ -1302,7 +1340,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Осетр', value: 'sturgeon' },
                         { label: 'Белуга', value: 'belugaSturgeon' },
                         { label: 'Линь', value: 'tench' },
-                        { label: 'Сиг', value: 'grayling' },
+                        { label: 'Сиг', value: 'sig' },
                         { label: 'Судак', value: 'zander' },
                         { label: 'Карась', value: 'crucianCarp' },
                         { label: 'Окунь', value: 'perch' },
@@ -1313,7 +1351,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         { label: 'Налим', value: 'salmon' },
                         { label: 'Язь', value: 'grayling' },
                         { label: 'Нельма', value: 'nelma' },
-                        { label: 'Плотва', value: 'roach' },
+                        { label: 'Плотва', value: 'plotva' },
                         { label: 'Муксун', value: 'muksun' },
                         { label: 'Пелядь', value: 'vendace' },
                         { label: 'Красноперка', value: 'ruffe' },

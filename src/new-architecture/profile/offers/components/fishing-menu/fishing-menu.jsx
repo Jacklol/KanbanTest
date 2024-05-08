@@ -20,7 +20,9 @@ export const FishingMenu = () => {
   const [sortOption, setSortOption] = useState(sortOptions[0]);
 
   const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId),
+    () =>
+      locations?.find(location => location.id === selectedLocationId) ||
+      locations?.find(location => location.type === 'REST'),
     [JSON.stringify(locations), selectedLocationId],
   );
 
@@ -91,7 +93,7 @@ export const FishingMenu = () => {
                 <Sector
                   id={item?.id}
                   key={item?.id}
-                  sector={mapSectorToFields(item)}
+                  sector={mapSectorToFields(item, locations, selectedLocationId)}
                   onClick={() => {
                     setCurrentSector(item);
                     setShowSectorForm(true);
@@ -115,8 +117,8 @@ export const FishingMenu = () => {
           }}
         >
           <CircleButton
-            onClick={() => {
-              setCurrentSector();
+            onClick={async () => {
+              await setCurrentSector();
               setShowSectorForm(true);
             }}
             icon={{
