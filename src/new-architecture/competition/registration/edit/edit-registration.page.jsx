@@ -142,7 +142,9 @@ export const CompetitionRegistrationEditPage = () => {
                       }}
                     >
                       {(Math.floor(
-                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                        (new Date(competitions[activeIndex]?.periodStart) -
+                          Date.now() -
+                          10_800_000) /
                           86_400_000,
                       ) > 0 &&
                         days) ||

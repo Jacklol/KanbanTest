@@ -34,12 +34,17 @@ export const CompetitionRegistrationPage = () => {
 
   const days =
     competitions &&
-    Math.floor((new Date(competitions[activeIndex]?.periodStart) - Date.now()) / 86_400_000);
+    Math.floor(
+      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 10_800_000) / 86_400_000,
+    );
 
   const hours =
     competitions &&
     Math.floor(
-      (new Date(competitions[activeIndex]?.periodStart) - Date.now() - 86_400_000 * days) /
+      (new Date(competitions[activeIndex]?.periodStart) -
+        Date.now() -
+        86_400_000 * days -
+        10_800_000) /
         3_600_000,
     );
 
@@ -49,7 +54,8 @@ export const CompetitionRegistrationPage = () => {
       (new Date(competitions[activeIndex]?.periodStart) -
         Date.now() -
         86_400_000 * days -
-        3_600_000 * hours) /
+        3_600_000 * hours -
+        10_800_000) /
         60_000,
     );
 
@@ -123,11 +129,15 @@ export const CompetitionRegistrationPage = () => {
                   >
                     {(competitions &&
                       Math.floor(
-                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                        (new Date(competitions[activeIndex]?.periodStart) -
+                          Date.now() -
+                          10_800_000) /
                           86_400_000,
                       ) > 0 &&
                       Math.floor(
-                        (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
+                        (new Date(competitions[activeIndex]?.periodStart) -
+                          Date.now() -
+                          10_800_000) /
                           86_400_000,
                       )) ||
                       '000'}
@@ -146,17 +156,7 @@ export const CompetitionRegistrationPage = () => {
                   >
                     {(competitions &&
                       new Date(competitions[activeIndex]?.periodStart) > Date.now() + 10_800_000 &&
-                      Math.floor(
-                        (new Date(competitions[activeIndex]?.periodStart) -
-                          Date.now() -
-                          10_800_000 -
-                          86_400_000 *
-                            Math.floor(
-                              (new Date(competitions[activeIndex]?.periodStart) - Date.now()) /
-                                86_400_000,
-                            )) /
-                          3_600_000,
-                      )) ||
+                      hours) ||
                       '00'}
                   </span>
                   <span
