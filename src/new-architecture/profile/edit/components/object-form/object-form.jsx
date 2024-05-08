@@ -615,7 +615,6 @@ export const ObjectForm = ({ object }) => {
                 title="Почта электронная"
                 placeholder="XXXX@XXX..."
                 value={fields?.contacts?.email}
-                isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}

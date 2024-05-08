@@ -519,7 +519,6 @@ export const GuideForm = ({ guide }) => {
                 title="Почта электронная"
                 placeholder="XXXX@XXX..."
                 value={fields?.contact?.email}
-                isMarginBottom
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
