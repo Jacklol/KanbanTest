@@ -619,6 +619,7 @@ export const ObjectForm = ({ object }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
+                disabled
               />
             </div>
             <StyledInput

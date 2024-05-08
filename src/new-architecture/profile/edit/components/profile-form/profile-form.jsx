@@ -166,14 +166,16 @@ export const ProfileForm = ({ profile }) => {
           <div
             aria-hidden
             onClick={() => {
-              setFields(prevFields => {
-                updateProfile(dispatch, prevFields, profile?.id);
-                updateProfileFunction();
-                if (activeType === 'administeredProfile')
-                  dispatch(getProfileById({ id: profile?.id }));
-                navigate(`/add-email`);
-                return prevFields;
-              });
+              if (activeType !== 'administeredProfile') {
+                setFields(prevFields => {
+                  updateProfile(dispatch, prevFields, profile?.id);
+                  updateProfileFunction();
+                  if (activeType === 'administeredProfile')
+                    dispatch(getProfileById({ id: profile?.id }));
+                  navigate(`/add-email`);
+                  return prevFields;
+                });
+              }
             }}
           >
             <StyledInput
@@ -183,6 +185,8 @@ export const ProfileForm = ({ profile }) => {
               isMarginBottom
               textOpacity={50}
               placeholderOpacity={50}
+              onChange={() => {}}
+              disabled
             />
           </div>
           <StyledInput

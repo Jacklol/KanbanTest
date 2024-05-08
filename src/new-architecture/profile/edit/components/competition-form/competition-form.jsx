@@ -565,6 +565,7 @@ export const CompetitionForm = ({ competition }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
+                disabled
               />
             </div>
             <StyledInput
