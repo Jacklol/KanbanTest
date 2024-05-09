@@ -6,15 +6,23 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { getCompetitions } from '../actions/competition';
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
+import defaultMarkComp from '../assets/images/placemarks/default.svg';
+import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg';
+import defaultMarkGuide from '../assets/images/placemarks/sport.svg';
+import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg';
 import { px } from '../constants/Px';
 import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
+import { listOfCompetitionsSelector } from '../selectors/competition';
 import { cardsSelector } from '../selectors/event';
 import { favouritesSelector } from '../selectors/favourites';
+import { listOfGuidesSelector } from '../selectors/guide';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
+import { getGuides } from '../actions/guide';
 
 const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
 <g id="aa" data-name="Сгруппировать 4195" transform="translate(-3000 -458)">
@@ -117,9 +125,12 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
 
   const dispatch = useDispatch();
   const cards = useSelector(cardsSelector);
-
+  const competitions = useSelector(listOfCompetitionsSelector);
+  const guides = useSelector(listOfGuidesSelector);
   useEffect(() => {
     dispatch(locationEvent({ skip: 0 }));
+    dispatch(getCompetitions());
+    dispatch(getGuides());
   }, []);
 
   useEffect(() => {
@@ -127,19 +138,35 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
   }, []);
 
   const isFavorite = useMemo(
-    () => favouritesCards?.some(item => item?.eventId === selectedCard?.id),
+    () =>
+      favouritesCards?.some(item => item?.eventId === selectedCard?.id) ||
+      favouritesCards?.some(item => item?.competitionId === selectedCard?.id) ||
+      favouritesCards?.some(item => item?.guideId === selectedCard?.id),
     [favouritesCards, selectedCard],
   );
+
+  console.log(favouritesCards?.find(item => item?.competitionId === selectedCard?.id));
 
   const handleNavigateLogin = () => {
     if (auth) {
       if (isFavorite)
         dispatch(
           deleteFavourites({
-            id: favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id,
+            id:
+              favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id ||
+              favouritesCards?.find(item => item?.competitionId === selectedCard?.id).id ||
+              favouritesCards?.find(item => item?.guideId === selectedCard?.id).id,
           }),
         );
-      else dispatch(addFavourites({ ...selectedCard, eventId: selectedCard?.id }));
+      else
+        dispatch(
+          addFavourites({
+            ...selectedCard,
+            eventId: selectedCard.EventContact ? selectedCard?.id : null,
+            competitionCabinetId: selectedCard.contacts ? selectedCard?.id : null,
+            guideId: selectedCard.contact ? selectedCard?.id : null,
+          }),
+        );
     } else {
       navigate('/login');
     }
@@ -203,7 +230,59 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   }}
                   onClick={() => setSelectedCard(cards?.find(c => c?.id === id))}
                 />
-              ))}
+              ))
+              ?.concat(
+                competitions
+                  ?.filter(
+                    card =>
+                      !card.deletedAt &&
+                      card?.contacts?.coordinates?.[0] &&
+                      card?.contacts?.coordinates?.[1],
+                  )
+                  ?.map(({ name, contacts, id }) => (
+                    <Placemark
+                      key={name + id}
+                      geometry={[contacts.coordinates[0], contacts.coordinates[1]]}
+                      options={{
+                        iconLayout: 'default#image',
+                        iconImageHref: favouritesCards?.find(item => item?.competitionId === id)
+                          ? defaultMarkCompFav
+                          : defaultMarkComp,
+                        iconImageSize: [50, 50],
+                      }}
+                      properties={{
+                        hintContent: name,
+                      }}
+                      onClick={() => setSelectedCard(competitions?.find(c => c?.id === id))}
+                    />
+                  )),
+              )
+              ?.concat(
+                guides
+                  ?.filter(
+                    card =>
+                      !card.deletedAt &&
+                      card?.contact?.coordinates?.[0] &&
+                      card?.contact?.coordinates?.[1],
+                  )
+                  ?.map(({ name, contact, id }) => (
+                    <Placemark
+                      key={name + id}
+                      geometry={[contact.coordinates[0], contact.coordinates[1]]}
+                      options={{
+                        iconLayout: 'default#image',
+                        iconImageHref: favouritesCards?.find(item => item?.guideId === id)
+                          ? defaultMarkGuideFav
+                          : defaultMarkGuide,
+                        iconImageSize: [50, 50],
+                      }}
+                      properties={{
+                        hintContent: name,
+                      }}
+                      onClick={() => setSelectedCard(guides?.find(c => c?.id === id))}
+                    />
+                  )),
+              )}
           </Map>
         </YMaps>
         {selectedCard && (
