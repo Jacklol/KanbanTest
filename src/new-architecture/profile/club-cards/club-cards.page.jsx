@@ -101,17 +101,20 @@ export const ClubCardsPage = () => {
   };
   const slider = useMemo(
     () =>
-      sortedCards?.map(card => ({
-        data: {
-          bgImg: card?.card?.image?.url,
-          ownerName: card?.profile?.name,
-          cardType: card?.card?.name,
-          cardDiscount: card?.card?.cardDiscount,
-          displayLogo: card?.card?.displayLogo,
-          logoSrc: card?.card?.event?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl,
-          openUntill: formattedExpirationDate(card?.card?.activeDate, card?.openUntill),
-        },
-      })),
+      sortedCards
+        ?.filter(card => card.status === 'ACTIVE')
+        ?.map(card => ({
+          data: {
+            bgImg: card?.card?.image?.url,
+            ownerName: card?.profile?.name,
+            cardType: card?.card?.name,
+            cardDiscount: card?.card?.cardDiscount,
+            displayLogo: card?.card?.displayLogo,
+            logoSrc: card?.card?.event?.EventAttachment?.find(item => item.type === 'LOGO')
+              ?.imageUrl,
+            openUntill: formattedExpirationDate(card?.card?.activeDate, card?.openUntill),
+          },
+        })),
     [sortedCards],
   );
 
@@ -212,11 +215,11 @@ export const ClubCardsPage = () => {
                         sortedCards?.[activeIndex]?.openUntill,
                       ),
                     },
-                    {
+                    /* {
                       id: 4,
                       title: { label: 'Условия получения' },
                       value: sortedCards?.[activeIndex]?.card?.receiptConditions,
-                    },
+                    }, */
                   ]}
                 />
                 <CardInformation

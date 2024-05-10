@@ -31,6 +31,8 @@ export const ClubCardViewModal = ({
   removeDeleteButton,
   cardHolderId,
   setCardHolderId,
+  email,
+  phone,
 }) => {
   useEffect(() => {
     if (showCardTypeView) {
@@ -383,14 +385,14 @@ export const ClubCardViewModal = ({
                             event?.EventContact?.secondaryPhone === '',
                           text: [
                             {
-                              value: clubCardData?.contacts?.mainPhone,
+                              value: clubCardData?.contacts?.mainPhone || phone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
                             },
                             {
                               label: 'Email:',
-                              value: clubCardData?.contacts?.email,
+                              value: clubCardData?.contacts?.email || email,
                             },
                           ],
                         },

@@ -56,6 +56,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
       sportAchievementsAthletesBook: registrationCardData?.sportAchivments?.image?.url || '',
       clubCards: registrationCardData?.ClubCardHolder || [],
       images: registrationCardData?.departure?.images || [],
+      email: registrationCardData?.email,
+      phone: registrationCardData?.phone,
     }),
     [registrationCardData],
   );
@@ -289,6 +291,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
           showCardTypeView={showCardTypeView}
           setShowCardTypeView={setShowCardTypeView}
           data={activeClubCard}
+          email={registrationCardInformation.email}
+          phone={registrationCardInformation.phone}
           removeDeleteButton
         />
       )}

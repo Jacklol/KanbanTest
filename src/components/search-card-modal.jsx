@@ -128,7 +128,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             {profileId ? (
               <StyledInput
                 placeholder="Номер карты"
-                onChange={e => setSearchNumberCardValue(e.target.value)}
+                onChange={e => setSearchNumberCardValue(e.target.value.replaceAll(/\D/g, ''))}
                 value={searchNumberCardValue}
               />
             ) : (
@@ -149,8 +149,10 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
               onChange={async e => {
                 if (!profileId) {
                   setSearchPhoneNumberValue('');
-                  setSearchProfileIdValue(e.target.value);
-                  const rezult = await dispatch(getProfileById({ id: e.target.value }));
+                  setSearchProfileIdValue(e.target.value.replaceAll(/\D/g, ''));
+                  const rezult = await dispatch(
+                    getProfileById({ id: e.target.value.replaceAll(/\D/g, '') }),
+                  );
                   setIsValid(rezult?.payload?.status === 200);
                 }
               }}
