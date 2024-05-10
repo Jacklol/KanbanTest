@@ -142,7 +142,7 @@ export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, da
                             onClick={element?.onClick}
                             onKeyDown={show}
                           >
-                            Бессросно
+                            Бессрочно
                           </div>
                           <hr
                             className="text-black opacity-30"

@@ -193,7 +193,10 @@ export const CardsTypesProfilePage = () => {
                       {
                         id: 3,
                         title: { label: 'Срок действия' },
-                        value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
+                        value: formattedExpirationDate(
+                          sortedCards?.[activeIndex]?.card?.activeDate,
+                          sortedCards?.[activeIndex]?.openUntill,
+                        ),
                       },
                       {
                         id: 4,

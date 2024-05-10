@@ -29,7 +29,7 @@ const CardNameInput = ({ values, handleChangeCode }) => {
           name="my-input"
           className="font-normal"
           style={{
-            height: px(36),
+            height: px(30),
             width: px(200),
             fontSize: px(20),
             lineHeight: px(26),

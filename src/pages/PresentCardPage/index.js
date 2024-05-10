@@ -268,6 +268,7 @@ export const PresentCardPage = () => {
               />
             ),
             disabled: state?.profileId,
+            noOpacity: true,
           },
           {
             id: 2,

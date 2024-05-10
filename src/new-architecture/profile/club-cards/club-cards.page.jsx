@@ -109,13 +109,11 @@ export const ClubCardsPage = () => {
           cardDiscount: card?.card?.cardDiscount,
           displayLogo: card?.card?.displayLogo,
           logoSrc: card?.card?.event?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl,
-          openUntill: formattedExpirationDate(card?.openUntill),
+          openUntill: formattedExpirationDate(card?.card?.activeDate, card?.openUntill),
         },
       })),
     [sortedCards],
   );
-
-  console.log(sortedCards);
 
   return (
     <div className="global-container">
@@ -166,6 +164,7 @@ export const ClubCardsPage = () => {
                     <SwiperSlide key={item?.data?.cardNumber} className="swiper-slide">
                       <div className="flex w-full justify-center">
                         <LoyalCard
+                          personal
                           color="#fff"
                           data={{
                             bgImg: item?.data?.bgImg,
@@ -208,7 +207,10 @@ export const ClubCardsPage = () => {
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
-                      value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
+                      value: formattedExpirationDate(
+                        sortedCards?.[activeIndex]?.card?.activeDate,
+                        sortedCards?.[activeIndex]?.openUntill,
+                      ),
                     },
                     {
                       id: 4,

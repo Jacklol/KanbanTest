@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-nested-template-literals */
 import React, { useState } from 'react';
 
 import { Icon } from '../../../components/Icon';
@@ -43,7 +44,7 @@ export const CardInformation = ({
               aria-hidden
               className={`flex w-full items-center justify-between ${
                 dropDown && 'cursor-pointer'
-              } ${el?.disabled && 'pointer-events-none opacity-30'}`}
+              } ${el?.disabled && `pointer-events-none ${el?.noOpacity ? '' : 'opacity-30'}`}`}
               onClick={() => handleClose(index)}
             >
               <p

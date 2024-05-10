@@ -118,7 +118,7 @@ export const ClubCardViewModal = ({
                             className="font-[400] text-white"
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
-                            {formattedExpirationDate(data?.openUntill) || ''}
+                            {formattedExpirationDate(data?.activeDate, data?.openUntill) || ''}
                           </p>
                           <p
                             className="font-[400] text-white"
@@ -184,7 +184,7 @@ export const ClubCardViewModal = ({
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
-                      value: formattedExpirationDate(data?.openUntill),
+                      value: formattedExpirationDate(data?.card?.activeDate, data?.openUntill),
                     },
                     data?.card?.cardPaymentType !== 'FREE' && {
                       id: 4,

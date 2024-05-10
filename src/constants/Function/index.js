@@ -291,7 +291,9 @@ export function standartDate(dateString) {
     .padStart(2, '0')} ${day} ${month} ${year}`;
 }
 
-export const formattedExpirationDate = openUntillDate => {
+export const formattedExpirationDate = (activeDate, openUntillDate) => {
+  console.log(activeDate);
+  if (activeDate === 'Бессрочно') return 'Бессрочно';
   if (openUntillDate) {
     return new Date(openUntillDate).toLocaleDateString('en-US', {
       year: '2-digit',
