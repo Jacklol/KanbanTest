@@ -208,6 +208,8 @@ export const PresentCardPage = () => {
     };
     fetchEvent();
   }, [activeId]);
+
+  console.log(card);
   return (
     <Main title="Вручить карту" light center>
       <p
@@ -344,6 +346,7 @@ export const PresentCardPage = () => {
                       year: formatYear(date.getFullYear().toString()),
                     }}
                     activeDate={card?.activeDate}
+                    noTerm={card?.activeDate === 'Бессрочно'}
                     show={() => {
                       if (card?.activeDate === 'Точная дата') {
                         setShowPeriodEndPicker(true);

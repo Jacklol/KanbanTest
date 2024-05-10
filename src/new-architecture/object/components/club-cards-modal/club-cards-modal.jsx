@@ -277,10 +277,10 @@ export const ClubCardsModal = ({ show, onClose }) => {
       {showAlert && (
         <CustomAlert
           onClickButtonSubmit={() => setShowAlert(false)}
-          title="Запрос отправлен. После обработки данных, ответ поступит в раздел «Уведомления»"
+          specialTitle
           buttonRightText="Ок"
           single
-          paddingLeftRight={px(21)}
+          paddingLeftRight={px(23)}
         />
       )}
     </>

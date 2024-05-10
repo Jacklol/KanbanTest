@@ -79,7 +79,7 @@ export const LoyalCard = ({
             color: bgImg ? '#fff' : '#000',
           }}
         >
-          {openUntill}
+          00/00
         </p>
       </div>
       <p

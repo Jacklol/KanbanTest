@@ -66,10 +66,12 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
         <Slider
           images={
             registrationCardInformation?.images.length > 0
-              ? registrationCardInformation?.images?.map(item => ({
-                  type: 'image',
-                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
-                }))
+              ? registrationCardInformation?.images
+                  ?.sort((a, b) => a.priority - b.priority)
+                  ?.map(item => ({
+                    type: 'image',
+                    src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                  }))
               : [
                   // {
                   //   type: 'image',

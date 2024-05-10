@@ -9,11 +9,13 @@ import { useNavigate } from 'react-router';
 import { getCompetitions } from '../actions/competition';
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
+import { getGuides } from '../actions/guide';
 import defaultMarkComp from '../assets/images/placemarks/default.svg';
 import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg';
 import defaultMarkGuide from '../assets/images/placemarks/sport.svg';
 import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg';
 import { px } from '../constants/Px';
+// eslint-disable-next-line import/no-cycle
 import { BackButton, CircleButton } from '../new-architecture/shared';
 import { authSelector } from '../selectors/auth';
 import { listOfCompetitionsSelector } from '../selectors/competition';
@@ -22,7 +24,6 @@ import { favouritesSelector } from '../selectors/favourites';
 import { listOfGuidesSelector } from '../selectors/guide';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
-import { getGuides } from '../actions/guide';
 
 const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
 <g id="aa" data-name="Сгруппировать 4195" transform="translate(-3000 -458)">
@@ -144,8 +145,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
       favouritesCards?.some(item => item?.guideId === selectedCard?.id),
     [favouritesCards, selectedCard],
   );
-
-  console.log(favouritesCards?.find(item => item?.competitionId === selectedCard?.id));
 
   const handleNavigateLogin = () => {
     if (auth) {

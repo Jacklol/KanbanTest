@@ -108,12 +108,14 @@ export const ClubCardsPage = () => {
           cardType: card?.card?.name,
           cardDiscount: card?.card?.cardDiscount,
           displayLogo: card?.card?.displayLogo,
-          logoSrc: card?.card?.event?.image,
+          logoSrc: card?.card?.event?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl,
           openUntill: formattedExpirationDate(card?.openUntill),
         },
       })),
     [sortedCards],
   );
+
+  console.log(sortedCards);
 
   return (
     <div className="global-container">
