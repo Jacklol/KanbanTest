@@ -22,6 +22,7 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
+import RegistrationCardModal from '../../../../../components/registration-card-modal';
 
 export const ClubCardViewModal = ({
   data,
@@ -72,7 +73,7 @@ export const ClubCardViewModal = ({
   const [show, setShow] = useState(false);
   const [showAlertBlockCard, setShowAlertBlockCard] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
-
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
   const openPicker = value => {
     setId(value);
     setShow(true);
@@ -174,6 +175,14 @@ export const ClubCardViewModal = ({
 
   return (
     <>
+      <RegistrationCardModal
+        isOpen={registrationCardModalOpen}
+        onClose={() => setRegistrationCardModalOpen(false)}
+        data={{
+          profileId: clubCardData.holderId.slice(4),
+          eventId: clubCardData.eventId,
+        }}
+      />
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
         <div className="scrollable-container h-full">
           <div className="global-container">
@@ -299,11 +308,16 @@ export const ClubCardViewModal = ({
                 >
                   {cardHolderId ? (
                     <CardInformation
+                      clickable
+                      border
                       data={[
                         {
                           id: 1,
                           title: { label: 'Имя владельца' },
                           value: clubCardData?.holderId,
+                          onClick: () => {
+                            setRegistrationCardModalOpen(true);
+                          },
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {

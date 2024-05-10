@@ -223,7 +223,8 @@ export const AddLoyalCardPage = () => {
                 showLogo: selectedOption === 'logo',
               },
               cardImage,
-              cardActiveDate: addYearsToDate(values?.activeDate),
+              /* cardActiveDate: addYearsToDate(values?.activeDate), */
+              cardActiveDate: '00/00',
               cardProfileName: 'Имя владельца',
             }}
           />

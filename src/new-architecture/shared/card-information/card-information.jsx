@@ -10,6 +10,7 @@ export const CardInformation = ({
   onChange,
   clickable,
   dropDown,
+  border,
   handleComponentClick,
   pdd,
 }) => {
@@ -91,11 +92,17 @@ export const CardInformation = ({
                 <div aria-hidden onClick={() => onChange && onChange(el?.drumId)}>
                   <p
                     aria-hidden
-                    className="w-full break-words font-normal"
+                    className={`w-full break-words font-normal ${
+                      el?.title?.label === 'Имя владельца' && border
+                        ? 'border-[1px] border-[#007aff] border-[solid]'
+                        : ''
+                    }`}
                     style={{
                       fontSize: px(20),
                       lineHeight: px(26),
                       color: el?.color,
+                      paddingLeft: px(5),
+                      paddingRight: px(5),
                     }}
                     onClick={el?.onClick}
                   >
