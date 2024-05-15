@@ -272,8 +272,21 @@ export const PresentCardPage = () => {
           },
           {
             id: 2,
-            title: { label: 'Вид карты. Название' },
+            title: { label: 'Имя Карты' },
             value: card?.name,
+          },
+          {
+            id: 2,
+            title: { label: 'Вид карты' },
+            value: card?.cardType
+              ? `${
+                  card?.cardType === 'CLUB'
+                    ? 'Клубная'
+                    : card?.cardType === 'DISCOUNT'
+                      ? 'Скидочная'
+                      : 'Льготная'
+                }`
+              : '',
           },
           /* {
             id: 3,
