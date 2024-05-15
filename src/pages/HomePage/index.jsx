@@ -72,6 +72,13 @@ export const HomePage = () => {
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
   const [showVideo, setShowVideo] = useState(false);
+  const [sliderImages, setSliderImages] = useState([]);
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+  const [formTitle, setFormTitle] = useState('');
+  const [formSubtitle, setFormSubtitle] = useState('');
+  const [block, setBlock] = useState([]);
+  const [isDynamic, setIsDynamic] = useState(false);
 
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
   const [showAllGuidesCards, setShowAllGuidesCards] = useState(false);
@@ -175,6 +182,27 @@ export const HomePage = () => {
     }
   }, [showSearch]);
 
+  useEffect(() => {
+    fetch(`http://localhost:1337/api/main-page?populate=deep`)
+      .then(response => response.json())
+      .then(data => {
+        setSliderImages(
+          data?.data?.attributes?.slider?.images?.data?.map(item => ({
+            type: 'image',
+            src: `http://localhost:1337${item?.attributes?.url}`,
+          })),
+        );
+        setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
+        setTitle(data?.data?.attributes?.title_subtitle?.title);
+        setSubtitle(data?.data?.attributes?.title_subtitle?.subtitle);
+        setFormTitle(data?.data?.attributes?.newslettter_form?.title);
+        setFormSubtitle(data?.data?.attributes?.newslettter_form?.subtitle);
+        setBlock(data?.data?.attributes?.blocks);
+      });
+  }, []);
+
+  console.log(isDynamic);
+
   if (auth && (activeType === 'object' || activeType === 'administeredObject'))
     navigate(`/object/${activeID}`);
 
@@ -202,15 +230,7 @@ export const HomePage = () => {
         />
         <main>
           <div className="cursor-pointer">
-            <Slider
-              images={[
-                { type: 'image', src: sliderImage1 },
-                { type: 'image', src: sliderImage2 },
-                { type: 'image', src: sliderImage3 },
-                { type: 'image', src: sliderImage4 },
-              ]}
-              setShowSearch={setShowSearch}
-            />
+            <Slider images={sliderImages} setShowSearch={setShowSearch} loop={isDynamic} />
           </div>
           <section>
             <div className="container">
@@ -220,32 +240,45 @@ export const HomePage = () => {
                 }}
                 className="home_page_main-title"
               >
-                Найди идеи для
-                <br />
-                вдохновения на
-                <br />
-                БРОНИРУЙ
-                <br />
-                РЫБАЛКУ. РФ
+                {title}
               </h1>
               <h2
                 style={{
                   marginTop: px(5),
-                  marginLeft: px(-15),
-                  marginRight: px(-15),
+                  marginLeft: 'auto',
+                  marginRight: 'auto',
+                  width: px(239),
                 }}
                 className="home_page_main-title"
               >
-                Создай профиль и
-                <br />
-                получи доступ к лучшим
-                <br /> услугам и источникам
+                {subtitle}
               </h2>
             </div>
           </section>
           <section>
-            <div className="container">
-              <ImageBlock
+            <div
+              className="container flex flex-wrap"
+              style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
+            >
+              {block
+                ?.sort((a, b) => a.priority - b.priority)
+                ?.map(item => (
+                  <ImageBlock
+                    key={item.id}
+                    className="cursor-pointer"
+                    video={item.video_link}
+                    onClick={() => {
+                      if (item.video_link === '[booking]') setShowVideo(true);
+                    }}
+                    style={{
+                      width: item.width === 'half' ? px(141) : px(290),
+                      borderRadius: item.border === 'rounded' ? px(20) : px(0),
+                    }}
+                    src={`http://localhost:1337${item?.image?.data?.attributes?.url}`}
+                    adLink={item.video_link}
+                  />
+                ))}
+              {/* <ImageBlock
                 className="cursor-pointer"
                 style={{
                   marginTop: px(20),
@@ -299,7 +332,7 @@ export const HomePage = () => {
                   marginBottom: px(10),
                 }}
                 src={ad6Image}
-              />
+              /> */}
             </div>
           </section>
           <section
@@ -447,21 +480,19 @@ export const HomePage = () => {
                 }}
                 className="text-center font-normal"
               >
-                <strong>
-                  Подпишитесь на нашу
-                  <br />
-                  рассылку
-                </strong>
+                <strong>{formTitle}</strong>
               </p>
               <p
                 className="text-center font-light"
                 style={{
                   fontSize: px(20),
                   lineHeight: px(25),
+                  marginLeft: 'auto',
+                  marginRight: 'auto',
+                  width: px(274),
                 }}
               >
-                Следите за последними новостями о компаниях и продуктах из мира рыбалки
-                <br />и получайте вознаграждения
+                {formSubtitle}
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
