@@ -183,13 +183,13 @@ export const HomePage = () => {
   }, [showSearch]);
 
   useEffect(() => {
-    fetch(`http://localhost:1337/api/main-page?populate=deep`)
+    fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
       .then(response => response.json())
       .then(data => {
         setSliderImages(
           data?.data?.attributes?.slider?.images?.data?.map(item => ({
             type: 'image',
-            src: `http://localhost:1337${item?.attributes?.url}`,
+            src: `${process.env.REACT_APP_API_ADMIN}${item?.attributes?.url}`,
           })),
         );
         setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
@@ -274,7 +274,7 @@ export const HomePage = () => {
                       width: item.width === 'half' ? px(141) : px(290),
                       borderRadius: item.border === 'rounded' ? px(20) : px(0),
                     }}
-                    src={`http://localhost:1337${item?.image?.data?.attributes?.url}`}
+                    src={`${process.env.REACT_APP_API_ADMIN}${item?.image?.data?.attributes?.url}`}
                     adLink={item.video_link}
                   />
                 ))}

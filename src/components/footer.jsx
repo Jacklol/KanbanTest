@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
@@ -27,6 +27,8 @@ import { Icon } from './Icon';
 export const Footer = () => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
+  const [copyright, setCopyright] = useState('');
+  const [links, setLinks] = useState('');
   const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
     if (delta !== 0) {
@@ -46,6 +48,25 @@ export const Footer = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_API_ADMIN}/api/footer?populate=deep`)
+      .then(response => response.json())
+      .then(data => {
+        setCopyright(data?.data?.attributes?.copyright);
+      });
+
+    fetch(`${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep`)
+      .then(response => response.json())
+      .then(d => {
+        setLinks(
+          d?.data?.map(item => ({
+            title: item?.attributes?.title,
+            link: item?.attributes?.page_link_prefix,
+          })),
+        );
+      });
+  }, []);
 
   return (
     <footer>
@@ -132,20 +153,24 @@ export const Footer = () => {
           </div>
         </div>
         <div className="footer__copyright">
-          <p>
-            <span>2024 Booking.fishing</span>
-            <span>Бронирование</span>
-            <span>рыбалки по всему миру. </span>
-            <span>© Все права защищены</span>
+          <p
+            style={{ width: px(169), marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
+          >
+            {copyright}
           </p>
         </div>
-        <div className="footer__bottom-links">
-          <Link to="/privacy">Privacy</Link>
+        <div className="footer__bottom-links w-full">
+          {links.map(link => (
+            <Link key={link.title} to={link.page_link_prefix}>
+              {link.title}
+            </Link>
+          ))}
+          {/* <Link to="/privacy">Privacy</Link>
           <Link to="/cookies">Cookies</Link>
           <Link href="/terms-of-use">Terms and conditions</Link>
           <Link href="/rss-news">RSS News</Link>
           <Link href="/of-use">of Use</Link>
-          <Link href="/rss-products">Rss Products</Link>
+          <Link href="/rss-products">Rss Products</Link> */}
         </div>
       </div>
     </footer>
