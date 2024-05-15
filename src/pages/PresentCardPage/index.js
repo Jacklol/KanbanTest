@@ -275,11 +275,11 @@ export const PresentCardPage = () => {
             title: { label: 'Вид карты. Название' },
             value: card?.name,
           },
-          {
+          /* {
             id: 3,
             title: { label: 'Статус карты' },
             value: `${card?.cardDiscount}%`,
-          },
+          }, */
         ]}
         clickable
       />
