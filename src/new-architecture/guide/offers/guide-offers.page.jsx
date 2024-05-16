@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 
 import { getGuideOffer } from '../../../actions/guide';
 import ad9Image from '../../../assets/images/ads/9.png';
-import defPlacemark from '../../../assets/images/placemarks/default.svg';
+import defPlacemark from '../../../assets/images/placemarks/half-sport.svg';
 import { CardInformation, TruncatedText } from '../../../components';
 import { blockTheAccountPageTimeData } from '../../../constants/Component';
 import { px } from '../../../constants/Px';

@@ -565,24 +565,16 @@ export const CompetitionForm = ({ competition }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            {/* <StyledInput
-              isBorder
-              id={8}
-              country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.email}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, email: e.target.value } })
-              }
-              title="Почта электронная"
-              textOpacity={50}
-              placeholder="XXXX@XXX..."
-              placeholderOpacity
-              letEmailValidation
-            /> */}
             <div
               aria-hidden
               onClick={() => {
-                if (activeType === 'competition') navigate('/add-email');
+                if (activeType === 'competition')
+                  setFields(prevFields => {
+                    updateCompetition(dispatch, competition, prevFields);
+                    updateProfileFunction();
+                    navigate('/add-email');
+                    return prevFields;
+                  });
               }}
             >
               <StyledInput
@@ -592,7 +584,6 @@ export const CompetitionForm = ({ competition }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
-                disabled
               />
             </div>
             <StyledInput

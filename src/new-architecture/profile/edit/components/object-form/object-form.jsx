@@ -608,7 +608,13 @@ export const ObjectForm = ({ object }) => {
             <div
               aria-hidden
               onClick={() => {
-                if (activeType === 'object') navigate('/add-email');
+                if (activeType === 'object')
+                  setFields(prevFields => {
+                    updateProfile(dispatch, object, prevFields);
+                    updateProfileFunction();
+                    navigate('/add-email');
+                    return prevFields;
+                  });
               }}
             >
               <StyledInput
@@ -618,7 +624,6 @@ export const ObjectForm = ({ object }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
-                disabled
               />
             </div>
             <StyledInput

@@ -509,24 +509,16 @@ export const GuideForm = ({ guide }) => {
               endTimePhone={{ hour: fields?.contact?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            {/* <StyledInput
-              isBorder
-              id={8}
-              country={fields?.contact?.country || 'Россия'}
-              value={fields?.contact?.email}
-              onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, email: e.target.value } })
-              }
-              title="Почта электронная"
-              textOpacity={50}
-              placeholder="XXXX@XXX..."
-              placeholderOpacity
-              letEmailValidation
-            /> */}
             <div
               aria-hidden
               onClick={() => {
-                if (activeType === 'guide') navigate('/add-email');
+                if (activeType === 'guide')
+                  setFields(prevFields => {
+                    updateGuide(dispatch, guide, prevFields);
+                    updateProfileFunction();
+                    navigate('/add-email');
+                    return prevFields;
+                  });
               }}
             >
               <StyledInput
@@ -536,7 +528,6 @@ export const GuideForm = ({ guide }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
-                disabled
               />
             </div>
             <StyledInput

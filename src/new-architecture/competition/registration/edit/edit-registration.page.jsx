@@ -251,10 +251,10 @@ export const CompetitionRegistrationEditPage = () => {
                       competitions[activeIndex]?.placeDescription &&
                       `${competitions[activeIndex]?.placeDescription
                         ?.replace('\n', '&#10;')
-                        ?.slice(0, 90)}`,
+                        ?.slice(0, 75)}`,
                     textAfter: competitions[activeIndex]?.placeDescription.replace('\n', '&#10;'),
                     lines: 3,
-                    textLength: 90,
+                    textLength: 75,
                   }}
                   className="break-words"
                   style={{
@@ -361,10 +361,10 @@ export const CompetitionRegistrationEditPage = () => {
                       competitions[activeIndex]?.sponsors &&
                       `${competitions[activeIndex]?.sponsors
                         ?.replace('\n', '&#10;')
-                        ?.slice(0, 90)}`,
+                        ?.slice(0, 75)}`,
                     textAfter: competitions[activeIndex]?.sponsors.replace('\n', '&#10;'),
                     lines: 3,
-                    textLength: 90,
+                    textLength: 75,
                   }}
                   className="break-words"
                   style={{
@@ -609,10 +609,10 @@ export const CompetitionRegistrationEditPage = () => {
                       competitions[activeIndex]?.perticipantsNumber &&
                       `${competitions[activeIndex]?.perticipantsNumber
                         ?.replace('\n', '&#10;')
-                        ?.slice(0, 90)}`,
+                        ?.slice(0, 75)}`,
                     textAfter: competitions[activeIndex]?.perticipantsNumber.replace('\n', '&#10;'),
                     lines: 3,
-                    textLength: 90,
+                    textLength: 75,
                   }}
                   className="break-words"
                   style={{
@@ -656,10 +656,10 @@ export const CompetitionRegistrationEditPage = () => {
                       competitions[activeIndex]?.prizePool &&
                       `${competitions[activeIndex]?.prizePool
                         ?.replace('\n', '&#10;')
-                        ?.slice(0, 90)}`,
+                        ?.slice(0, 75)}`,
                     textAfter: competitions[activeIndex]?.prizePool.replace('\n', '&#10;'),
                     lines: 3,
-                    textLength: 90,
+                    textLength: 75,
                   }}
                   className="break-words"
                   style={{
@@ -682,13 +682,13 @@ export const CompetitionRegistrationEditPage = () => {
                       competitions[activeIndex]?.contributionsAmount &&
                       `${competitions[activeIndex]?.contributionsAmount
                         ?.replace('\n', '&#10;')
-                        ?.slice(0, 90)}`,
+                        ?.slice(0, 75)}`,
                     textAfter: competitions[activeIndex]?.contributionsAmount.replace(
                       '\n',
                       '&#10;',
                     ),
                     lines: 3,
-                    textLength: 90,
+                    textLength: 75,
                   }}
                   className="break-words"
                   style={{
@@ -900,10 +900,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[0] &&
                                 `${competitions[activeIndex]?.rules[0]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[0].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -933,10 +933,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[1] &&
                                 `${competitions[activeIndex]?.rules[1]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[1].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -966,10 +966,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[2] &&
                                 `${competitions[activeIndex]?.rules[2]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[2].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -999,10 +999,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[3] &&
                                 `${competitions[activeIndex]?.rules[3]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[3].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -1032,10 +1032,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[4] &&
                                 `${competitions[activeIndex]?.rules[4]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[4].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -1065,10 +1065,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[5] &&
                                 `${competitions[activeIndex]?.rules[5]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[5].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
@@ -1098,10 +1098,10 @@ export const CompetitionRegistrationEditPage = () => {
                                 competitions[activeIndex]?.rules[6] &&
                                 `${competitions[activeIndex]?.rules[6]
                                   ?.replace('\n', '&#10;')
-                                  ?.slice(0, 90)}`,
+                                  ?.slice(0, 75)}`,
                               textAfter: competitions[activeIndex]?.rules[6].replace('\n', '&#10;'),
                               lines: 3,
-                              textLength: 90,
+                              textLength: 75,
                             }}
                             className="break-words"
                             style={{
