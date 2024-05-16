@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable unicorn/prefer-array-flat-map */
 /* eslint-disable unicorn/no-null */
@@ -24,8 +25,8 @@ import { favouritesSelector } from '../selectors/favourites';
 import { listOfGuidesSelector } from '../selectors/guide';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
-import CardCompetition from './card-competition';
-import CardGuide from './card-guide';
+import { CardCompetition } from './card-competition';
+import { CardGuide } from './card-guide';
 
 const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
 <g id="aa" data-name="Сгруппировать 4195" transform="translate(-3000 -458)">
@@ -172,8 +173,6 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
       navigate('/login');
     }
   };
-
-  console.log(selectedCard);
 
   return (
     <div className="map-container">
