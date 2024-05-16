@@ -8,6 +8,7 @@ import { getCardHolderCards } from '../../../../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
 import { CustomAlert } from '../../../../../components/custom-alert';
 import { DatePicker } from '../../../../../components/date-picker';
+import RegistrationCardModal from '../../../../../components/registration-card-modal';
 import { Switch } from '../../../../../components/switch';
 import {
   blockTheAccountPageTimeData,
@@ -22,7 +23,6 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
-import RegistrationCardModal from '../../../../../components/registration-card-modal';
 
 export const ClubCardViewModal = ({
   data,
@@ -32,8 +32,6 @@ export const ClubCardViewModal = ({
   removeDeleteButton,
   cardHolderId,
   setCardHolderId,
-  email,
-  phone,
 }) => {
   useEffect(() => {
     if (showCardTypeView) {
@@ -399,14 +397,14 @@ export const ClubCardViewModal = ({
                             event?.EventContact?.secondaryPhone === '',
                           text: [
                             {
-                              value: clubCardData?.contacts?.mainPhone || phone,
+                              value: clubCardData?.contacts?.mainPhone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
                             },
                             {
                               label: 'Email:',
-                              value: clubCardData?.contacts?.email || email,
+                              value: clubCardData?.contacts?.email,
                             },
                           ],
                         },

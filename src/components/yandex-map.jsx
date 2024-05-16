@@ -24,6 +24,8 @@ import { favouritesSelector } from '../selectors/favourites';
 import { listOfGuidesSelector } from '../selectors/guide';
 import { TypesIcon } from '../types/TypesIcon';
 import { Card } from './card';
+import CardCompetition from './card-competition';
+import CardGuide from './card-guide';
 
 const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
 <g id="aa" data-name="Сгруппировать 4195" transform="translate(-3000 -458)">
@@ -171,6 +173,8 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
     }
   };
 
+  console.log(selectedCard);
+
   return (
     <div className="map-container">
       <BackButton
@@ -285,7 +289,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           </Map>
         </YMaps>
         {selectedCard && (
-          <div className="fixed   left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 transform">
+          <div className="fixed left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 transform">
             <div>
               <CircleButton
                 onClick={() => setSelectedCard(null)}
@@ -307,27 +311,69 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   border: 'min(calc(1 * 0.3125vw), calc(1 * 2.4px)) solid white',
                 }}
               />
-              <Card
-                id={selectedCard?.id}
-                item={selectedCard}
-                title={selectedCard?.name}
-                blocked={selectedCard.status}
-                addressTitle={selectedCard?.EventContact?.district}
-                address={selectedCard?.EventContact?.town}
-                street={selectedCard?.EventContact?.street}
-                image={
-                  selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                    ? `${process.env?.REACT_APP_STATIC_URL}${
-                        selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                      }`
-                    : selectedCard?.image
-                }
-                className="w-full"
-                outlined
-              />
+              {selectedCard.EventContact && (
+                <Card
+                  id={selectedCard?.id}
+                  item={selectedCard}
+                  title={selectedCard?.name}
+                  blocked={selectedCard.status}
+                  addressTitle={selectedCard?.EventContact?.district}
+                  address={selectedCard?.EventContact?.town}
+                  street={selectedCard?.EventContact?.street}
+                  image={
+                    selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')
+                            ?.imageUrl
+                        }`
+                      : selectedCard?.image
+                  }
+                  className="w-full"
+                  outlined
+                />
+              )}
+              {selectedCard.contacts && (
+                <CardCompetition
+                  id={selectedCard?.id}
+                  item={selectedCard}
+                  title={selectedCard?.name}
+                  blocked={selectedCard.status}
+                  addressTitle={selectedCard?.contacts?.district}
+                  address={selectedCard?.contacts?.town}
+                  street={selectedCard?.contacts?.street}
+                  image={
+                    selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        }`
+                      : selectedCard?.image
+                  }
+                  className="w-full"
+                  outlined
+                />
+              )}
+              {selectedCard.contact && (
+                <CardGuide
+                  id={selectedCard?.id}
+                  item={selectedCard}
+                  title={selectedCard?.name}
+                  blocked={selectedCard.status}
+                  addressTitle={selectedCard?.contact?.district}
+                  address={selectedCard?.contact?.town}
+                  image={
+                    selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                      ? `${process.env?.REACT_APP_STATIC_URL}${
+                          selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
+                        }`
+                      : selectedCard?.image
+                  }
+                  className="w-full"
+                  outlined
+                />
+              )}
               <div
                 className="flex w-full items-center justify-center"
-                style={{ paddingTop: px(16) }}
+                style={{ marginTop: px(16) }}
               >
                 <CircleButton
                   onClick={handleNavigateLogin}
