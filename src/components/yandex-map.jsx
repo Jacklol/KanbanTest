@@ -156,17 +156,17 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
           deleteFavourites({
             id:
               favouritesCards.find(item => item?.eventId === selectedCard?.id)?.id ||
-              favouritesCards?.find(item => item?.competitionId === selectedCard?.id).id ||
-              favouritesCards?.find(item => item?.guideId === selectedCard?.id).id,
+              favouritesCards?.find(item => item?.competitionId === selectedCard?.id)?.id ||
+              favouritesCards?.find(item => item?.guideId === selectedCard?.id)?.id,
           }),
         );
       else
         dispatch(
           addFavourites({
             ...selectedCard,
-            eventId: selectedCard.EventContact ? selectedCard?.id : null,
-            competitionCabinetId: selectedCard.contacts ? selectedCard?.id : null,
-            guideId: selectedCard.contact ? selectedCard?.id : null,
+            eventId: selectedCard?.EventContact ? selectedCard?.id : null,
+            competitionCabinetId: selectedCard?.contacts ? selectedCard?.id : null,
+            guideId: selectedCard?.contact ? selectedCard?.id : null,
           }),
         );
     } else {
