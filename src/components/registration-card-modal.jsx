@@ -231,7 +231,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 </div>
                 <div className="flex flex-col">
                   <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
-                    Клубные карты11
+                    Клубные карты
                   </h4>
                   {registrationCardInformation?.clubCards?.length > 0
                     ? registrationCardInformation?.clubCards?.map(item => (

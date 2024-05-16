@@ -24,6 +24,8 @@ const CardNameInput = ({ values, handleChangeCode }) => {
       {focused ? (
         <input
           ref={ref}
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus
           onBlur={() => setFocused(false)}
           type="text"
           name="my-input"

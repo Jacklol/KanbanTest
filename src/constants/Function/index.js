@@ -292,7 +292,6 @@ export function standartDate(dateString) {
 }
 
 export const formattedExpirationDate = (activeDate, openUntillDate) => {
-  console.log(activeDate);
   if (activeDate === 'Бессрочно') return 'Бессрочно';
   if (openUntillDate) {
     return new Date(openUntillDate).toLocaleDateString('en-US', {

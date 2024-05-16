@@ -11,7 +11,9 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
       className="search-input-results-item-container"
       onClick={() => {
         setShowSearch(false);
-        navigate(`/object/${object?.id}`);
+        if (object.EventContact) navigate(`/object/${object?.id}`);
+        if (object.contacts) navigate(`/competition/${object?.id}`);
+        if (object.contact) navigate(`/guide/${object?.id}`);
       }}
       aria-hidden
     >
@@ -19,7 +21,10 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
         <ImgLogoHeader
           activeType="object"
           eventSelectorData={object}
-          logo={object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl}
+          logo={
+            object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl ||
+            object?.attachments?.find(item => item?.type === 'LOGO')?.url
+          }
         />
       </div>
       <div className="search-input-results-item-content">

@@ -624,6 +624,7 @@ export const ObjectForm = ({ object }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
+                disabled={activeType === 'administeredObject'}
               />
             </div>
             <StyledInput

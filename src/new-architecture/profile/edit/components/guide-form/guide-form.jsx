@@ -528,6 +528,7 @@ export const GuideForm = ({ guide }) => {
                 textOpacity={50}
                 placeholderOpacity={50}
                 onChange={() => {}}
+                disabled={activeType === 'administeredGuide'}
               />
             </div>
             <StyledInput
