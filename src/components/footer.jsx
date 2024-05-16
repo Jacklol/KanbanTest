@@ -28,7 +28,7 @@ export const Footer = () => {
   const { pathname } = useLocation();
   const paymentMethodsReference = useRef(null);
   const [copyright, setCopyright] = useState('');
-  const [links, setLinks] = useState('');
+  const [links, setLinks] = useState([]);
   const handleScrollFooterPayments = event => {
     const delta = event.deltaY || event.detail || event.wheelDelta;
     if (delta !== 0) {
@@ -67,6 +67,8 @@ export const Footer = () => {
         );
       });
   }, []);
+
+  console.log(links);
 
   return (
     <footer>
@@ -160,8 +162,8 @@ export const Footer = () => {
           </p>
         </div>
         <div className="footer__bottom-links w-full">
-          {links.map(link => (
-            <Link key={link.title} to={link.page_link_prefix}>
+          {links?.map(link => (
+            <Link key={link.title} to={link.link}>
               {link.title}
             </Link>
           ))}
