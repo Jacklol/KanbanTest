@@ -8,6 +8,7 @@ import { getCardHolderCards } from '../../../../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
 import { CustomAlert } from '../../../../../components/custom-alert';
 import { DatePicker } from '../../../../../components/date-picker';
+import RegistrationCardModal from '../../../../../components/registration-card-modal';
 import { Switch } from '../../../../../components/switch';
 import {
   blockTheAccountPageTimeData,
@@ -70,7 +71,7 @@ export const ClubCardViewModal = ({
   const [show, setShow] = useState(false);
   const [showAlertBlockCard, setShowAlertBlockCard] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
-
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
   const openPicker = value => {
     setId(value);
     setShow(true);
@@ -172,6 +173,14 @@ export const ClubCardViewModal = ({
 
   return (
     <>
+      <RegistrationCardModal
+        isOpen={registrationCardModalOpen}
+        onClose={() => setRegistrationCardModalOpen(false)}
+        data={{
+          profileId: clubCardData?.holderId?.slice(4),
+          eventId: clubCardData?.eventId,
+        }}
+      />
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
         <div className="scrollable-container h-full">
           <div className="global-container">
@@ -297,11 +306,16 @@ export const ClubCardViewModal = ({
                 >
                   {cardHolderId ? (
                     <CardInformation
+                      clickable
+                      border
                       data={[
                         {
                           id: 1,
                           title: { label: 'Имя владельца' },
                           value: clubCardData?.holderId,
+                          onClick: () => {
+                            setRegistrationCardModalOpen(true);
+                          },
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
@@ -330,6 +344,7 @@ export const ClubCardViewModal = ({
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: clubCardData?.cardDiscount,
+                          color: '#FA0202',
                         },
                         {
                           id: 3,
@@ -382,14 +397,14 @@ export const ClubCardViewModal = ({
                             event?.EventContact?.secondaryPhone === '',
                           text: [
                             {
-                              label: 'Email:',
-                              value: clubCardData?.contacts?.email,
-                            },
-                            {
                               value: clubCardData?.contacts?.mainPhone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
+                            },
+                            {
+                              label: 'Email:',
+                              value: clubCardData?.contacts?.email,
                             },
                           ],
                         },

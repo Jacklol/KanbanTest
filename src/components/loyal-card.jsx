@@ -7,6 +7,7 @@ import { px } from '../constants/Px';
 export const LoyalCard = ({
   bgColor,
   color,
+  personal,
   data: {
     openUntill,
     bgImg,
@@ -79,7 +80,7 @@ export const LoyalCard = ({
             color: bgImg ? '#fff' : '#000',
           }}
         >
-          {openUntill}
+          {personal ? openUntill : '00/00'}
         </p>
       </div>
       <p

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react/jsx-no-useless-fragment */
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -14,6 +15,63 @@ import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { urlToBlob } from '../../new-architecture/utils/blob';
 import { authActiveIdSelector } from '../../selectors/auth';
 
+const CardNameInput = ({ values, handleChangeCode }) => {
+  const [focused, setFocused] = useState(false);
+  const ref = useRef();
+
+  return (
+    <div>
+      {focused ? (
+        <input
+          ref={ref}
+          onBlur={() => setFocused(false)}
+          type="text"
+          name="my-input"
+          className="font-normal"
+          style={{
+            height: px(30),
+            width: px(200),
+            fontSize: px(20),
+            lineHeight: px(26),
+            border: 'none',
+            appearance: 'none',
+            outline: 'none',
+          }}
+          maxLength="10"
+          value={values?.name}
+          onChange={handleChangeCode}
+        />
+      ) : (
+        <>
+          {values?.name ? (
+            <p
+              aria-hidden
+              style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}
+              onClick={() => {
+                setFocused(true);
+                setTimeout(() => ref?.current?.focus(), 100);
+              }}
+            >
+              {values?.name}
+            </p>
+          ) : (
+            <p
+              aria-hidden
+              style={{ fontSize: px(20), lineHeight: px(26), opacity: 0.5 }}
+              onClick={() => {
+                setFocused(true);
+                setTimeout(() => ref?.current?.focus(), 100);
+              }}
+            >
+              Название <span style={{ fontSize: px(10) }}>пример:</span> Classic
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  );
+};
+
 export const AddLoyalCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -21,7 +79,7 @@ export const AddLoyalCardPage = () => {
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
   const [selectedOption, setSelectedOption] = useState('logo');
   const [values, setValues] = useState({
-    name: 'Classic',
+    name: '',
     kind: 'Скидочная',
     type: 'С оплатой',
     receiptConditions: '0',
@@ -165,38 +223,18 @@ export const AddLoyalCardPage = () => {
                 showLogo: selectedOption === 'logo',
               },
               cardImage,
-              cardActiveDate: addYearsToDate(values?.activeDate),
+              /* cardActiveDate: addYearsToDate(values?.activeDate), */
+              cardActiveDate: '00/00',
               cardProfileName: 'Имя владельца',
             }}
           />
           <CardInformation
+            pdd
             data={[
               {
                 id: 1,
                 title: { label: 'Имя карты' },
-                value: (
-                  <div>
-                    <input
-                      type="text"
-                      name="my-input"
-                      placeholder="Classic"
-                      className="font-normal"
-                      style={{
-                        height: px(36),
-                        width: px(180),
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                        textAlign: 'right',
-                        border: 'none',
-                        appearance: 'none',
-                        outline: 'none',
-                      }}
-                      maxLength="10"
-                      value={values?.name}
-                      onChange={handleChangeCode}
-                    />
-                  </div>
-                ),
+                value: <CardNameInput values={values} handleChangeCode={handleChangeCode} />,
               },
             ]}
             clickable
@@ -437,14 +475,14 @@ export const AddLoyalCardPage = () => {
                 title: { label: 'Обслуживание клиентов' },
                 text: [
                   {
-                    label: 'Email:',
-                    value: event?.EventContact?.email,
-                  },
-                  {
                     value: event?.EventContact?.mainPhone,
                   },
                   {
                     value: event?.EventContact?.secondaryPhone,
+                  },
+                  {
+                    label: 'Email:',
+                    value: event?.EventContact?.email,
                   },
                 ],
               },

@@ -101,17 +101,20 @@ export const ClubCardsPage = () => {
   };
   const slider = useMemo(
     () =>
-      sortedCards?.map(card => ({
-        data: {
-          bgImg: card?.card?.image?.url,
-          ownerName: card?.profile?.name,
-          cardType: card?.card?.name,
-          cardDiscount: card?.card?.cardDiscount,
-          displayLogo: card?.card?.displayLogo,
-          logoSrc: card?.card?.event?.image,
-          openUntill: formattedExpirationDate(card?.openUntill),
-        },
-      })),
+      sortedCards
+        ?.filter(card => card.status === 'ACTIVE')
+        ?.map(card => ({
+          data: {
+            bgImg: card?.card?.image?.url,
+            ownerName: card?.profile?.name,
+            cardType: card?.card?.name,
+            cardDiscount: card?.card?.cardDiscount,
+            displayLogo: card?.card?.displayLogo,
+            logoSrc: card?.card?.event?.EventAttachment?.find(item => item.type === 'LOGO')
+              ?.imageUrl,
+            openUntill: formattedExpirationDate(card?.card?.activeDate, card?.openUntill),
+          },
+        })),
     [sortedCards],
   );
 
@@ -134,9 +137,9 @@ export const ClubCardsPage = () => {
           </p>
           <TruncatedText
             data={{
-              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является',
+              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
               textAfter:
-                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+                'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
               lines: 2,
               textLength: false,
             }}
@@ -165,6 +168,7 @@ export const ClubCardsPage = () => {
                     <SwiperSlide key={item?.data?.cardNumber} className="swiper-slide">
                       <div className="flex w-full justify-center">
                         <LoyalCard
+                          personal
                           color="#fff"
                           data={{
                             bgImg: item?.data?.bgImg,
@@ -190,6 +194,7 @@ export const ClubCardsPage = () => {
                 }}
               >
                 <CardInformation
+                  pdd
                   key={`cardInfoBlocks-${activeIndex}`}
                   data={[
                     {
@@ -201,17 +206,21 @@ export const ClubCardsPage = () => {
                       id: 2,
                       title: { label: 'Статус карты' },
                       value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
+                      color: '#FA0202',
                     },
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
-                      value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
+                      value: formattedExpirationDate(
+                        sortedCards?.[activeIndex]?.card?.activeDate,
+                        sortedCards?.[activeIndex]?.openUntill,
+                      ),
                     },
-                    {
+                    /* {
                       id: 4,
                       title: { label: 'Условия получения' },
                       value: sortedCards?.[activeIndex]?.card?.receiptConditions,
-                    },
+                    }, */
                   ]}
                 />
                 <CardInformation
@@ -243,15 +252,15 @@ export const ClubCardsPage = () => {
                       title: { label: 'Обслуживание клиентов' },
                       text: [
                         {
-                          label: 'Email:',
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
-                        },
-                        {
                           value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mainPhone,
                         },
                         {
                           value:
                             sortedCards?.[activeIndex]?.card?.event?.EventContact?.secondaryPhone,
+                        },
+                        {
+                          label: 'Email:',
+                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
                         },
                       ],
                       disabled:
@@ -328,7 +337,8 @@ export const ClubCardsPage = () => {
             />
           )}
           <ScrollButtonsContainer>
-            {sortedCards.length > 1 && (
+            {((sortOption === sortOptionsCards[0] && sortedCards.length > 1) ||
+              sortOption !== sortOptionsCards[0]) && (
               <CircleButton
                 onClick={() => setShowSortModal(true)}
                 icon={{

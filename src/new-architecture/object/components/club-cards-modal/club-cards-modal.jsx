@@ -90,9 +90,9 @@ export const ClubCardsModal = ({ show, onClose }) => {
               </p>
               <TruncatedText
                 data={{
-                  textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является',
+                  textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
                   textAfter:
-                    'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+                    'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
                   lines: 2,
                   textLength: 90,
                 }}
@@ -105,7 +105,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                 <div
                   className="w-full"
                   style={{
-                    padding: `${px(16)} ${px(15)} ${px(0)} ${px(15)}`,
+                    padding: `${px(16)} ${px(15)} ${px(60)} ${px(15)}`,
                   }}
                 >
                   <FooterSlider
@@ -151,20 +151,12 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: `${clubCards?.[activeIndex]?.cardDiscount || 0}%`,
+                          color: '#FA0202',
                         },
                         {
                           id: 3,
                           title: { label: 'Срок действия' },
-                          value: (() => {
-                            const openUntillDate = clubCards?.[activeIndex]?.openUntill;
-                            if (openUntillDate) {
-                              return new Date(openUntillDate).toLocaleDateString('en-US', {
-                                year: '2-digit',
-                                month: '2-digit',
-                              });
-                            }
-                            return '00/00';
-                          })(),
+                          value: `${clubCards?.[activeIndex]?.activeDate || ''}`,
                         },
                         clubCards?.[activeIndex]?.cardPaymentType !== 'FREE' && {
                           id: 4,
@@ -201,7 +193,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                           text: clubCards?.[activeIndex]?.useTerms,
                           disabled: clubCards?.[activeIndex]?.useTerms === '',
                         },
-                        {
+                        /* {
                           id: 5,
                           title: { label: 'Обслуживание клиентов' },
                           text: [
@@ -216,7 +208,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                               value: object?.EventContact?.secondaryPhone,
                             },
                           ],
-                        },
+                        }, */
                       ]}
                       dropDown
                     />
@@ -286,8 +278,10 @@ export const ClubCardsModal = ({ show, onClose }) => {
       {showAlert && (
         <CustomAlert
           onClickButtonSubmit={() => setShowAlert(false)}
-          title="Запрос отправлен. После обработки данных, ответ поступит в раздел «Уведомления»"
+          specialTitle
           buttonRightText="Ок"
+          single
+          paddingLeftRight={px(23)}
         />
       )}
     </>
