@@ -572,7 +572,7 @@ export const CompetitionForm = ({ competition }) => {
                   setFields(prevFields => {
                     updateCompetition(dispatch, competition, prevFields);
                     updateProfileFunction();
-                    navigate('/add-email');
+                    setTimeout(() => navigate('/add-email'), 0);
                     return prevFields;
                   });
               }}

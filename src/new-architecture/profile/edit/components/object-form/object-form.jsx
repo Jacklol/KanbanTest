@@ -612,7 +612,7 @@ export const ObjectForm = ({ object }) => {
                   setFields(prevFields => {
                     updateProfile(dispatch, object, prevFields);
                     updateProfileFunction();
-                    navigate('/add-email');
+                    setTimeout(() => navigate('/add-email'), 0);
                     return prevFields;
                   });
               }}

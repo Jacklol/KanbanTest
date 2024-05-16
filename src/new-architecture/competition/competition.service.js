@@ -26,6 +26,6 @@ export const getCompetition = async ({ competitionId }) => {
 
   return {
     cabinet,
-    competitions,
+    competitions: competitions?.sort((a, b) => a.id - b.id),
   };
 };

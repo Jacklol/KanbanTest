@@ -516,7 +516,7 @@ export const GuideForm = ({ guide }) => {
                   setFields(prevFields => {
                     updateGuide(dispatch, guide, prevFields);
                     updateProfileFunction();
-                    navigate('/add-email');
+                    setTimeout(() => navigate('/add-email'), 0);
                     return prevFields;
                   });
               }}
