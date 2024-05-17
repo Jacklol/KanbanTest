@@ -52,6 +52,12 @@ export const Slider = ({
   const sliderReference = useRef(null);
   const emptyIndex = useSelector(emptyIndexObjectSelector);
 
+  const swiper = useRef();
+
+  useEffect(() => {
+    swiper.current.autoplay[loop ? 'start' : 'stop']();
+  }, [loop]);
+
   useEffect(() => {
     const handleResize = () => {
       setScreenWidth(window.innerWidth);
@@ -91,13 +97,14 @@ export const Slider = ({
 
   const openPopup = inx => {
     setSelectedSlideIndex(inx);
-    navigate('/slider', { state: { images, isOpen: prevModalOpen } });
+    navigate('/slider', { state: { images, isOpen: prevModalOpen, loop } });
   };
 
   return (
     <Swiper
       loop={loop}
-      autoplay={{ delay: 3000, disableOnInteraction: false }}
+      onSwiper={instance => swiper.current = instance}
+      /* autoplay={{ delay: 3000, disableOnInteraction: false }} */
       spaceBetween={0}
       modules={[Navigation, Pagination, Autoplay]}
       pagination={{ clickable: true }}

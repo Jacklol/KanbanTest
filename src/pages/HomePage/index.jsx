@@ -201,8 +201,6 @@ export const HomePage = () => {
       });
   }, []);
 
-  console.log(isDynamic);
-
   if (auth && (activeType === 'object' || activeType === 'administeredObject'))
     navigate(`/object/${activeID}`);
 
