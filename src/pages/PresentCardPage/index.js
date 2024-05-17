@@ -41,6 +41,7 @@ const CardNameInput = ({
   setDisabledButtonSubmit,
 }) => {
   const [focused, setFocused] = useState(false);
+  const [focusedAfterClick, setFocusedAfterClick] = useState(false);
   const ref = useRef();
 
   return (
@@ -60,6 +61,7 @@ const CardNameInput = ({
       onBlur={() => setFocused(false)}
       onClick={() => {
         setFocused(true);
+        setFocusedAfterClick(true);
         setTimeout(() => ref?.current?.focus(), 100);
       }}
     >
@@ -68,7 +70,7 @@ const CardNameInput = ({
         <input
           ref={ref}
           // eslint-disable-next-line jsx-a11y/no-autofocus
-          autoFocus
+          autoFocus={focusedAfterClick}
           type="text"
           name="my-input"
           className="font-normal"
