@@ -82,7 +82,8 @@ export const ClubCardsPage = () => {
         ? cards.filter(
             card =>
               card.openUntill !== null &&
-              new Date(card.openUntill && card.status !== 'INVITED') <= new Date(),
+              new Date(card.openUntill) <= new Date() &&
+              card.status !== 'INVITED',
           )
         : [];
     }
