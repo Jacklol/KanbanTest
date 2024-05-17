@@ -189,7 +189,7 @@ export const HomePage = () => {
         setSliderImages(
           data?.data?.attributes?.slider?.images?.data?.map(item => ({
             type: 'image',
-            src: `${process.env.REACT_APP_API_ADMIN}${item?.attributes?.url}`,
+            src: `${item?.attributes?.url}`,
           })),
         );
         setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
@@ -274,8 +274,8 @@ export const HomePage = () => {
                       width: item.width === 'half' ? px(141) : px(290),
                       borderRadius: item.border === 'rounded' ? px(20) : px(0),
                     }}
-                    src={`${process.env.REACT_APP_API_ADMIN}${item?.image?.data?.attributes?.url}`}
-                    adLink={item.video_link}
+                    src={`${item?.image?.data?.attributes?.url}`}
+                    adLink={item.video_link === '[booking]' || item.video_link}
                   />
                 ))}
               {/* <ImageBlock
