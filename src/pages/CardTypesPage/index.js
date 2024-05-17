@@ -289,7 +289,8 @@ export const CardsTypesPage = () => {
                 className="text-[#0A84FE]"
               />
             )}
-            {sortedCards?.[activeIndex]?.ClubCardHolders?.length > 0 && (
+            {sortedCards?.[activeIndex]?.ClubCardHolders?.filter(item => item.status === 'ACTIVE')
+              ?.length > 0 && (
               <CircleButton
                 onClick={() => navigate(`/club-cards`)}
                 icon={{

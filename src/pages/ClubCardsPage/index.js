@@ -92,6 +92,8 @@ export const ClubCardsPage = () => {
     }
   }, [activeId, cardHolderId]);
 
+  console.log(sortedClubCardHolders);
+
   return (
     <>
       <div className="global-container">
@@ -184,31 +186,33 @@ export const ClubCardsPage = () => {
               }}
               className="flex flex-col"
             >
-              {sortedClubCardHolders.length > 0 ? (
-                sortedClubCardHolders?.map(item => (
-                  <LoyaltyCard
-                    key={item?.id}
-                    data={{
-                      location:
-                        item?.profile?.town || ('' && item?.profile?.country) || ''
-                          ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
-                          : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
-                      profileId: item?.profileId?.toString(),
-                      profileName: item?.profile?.name,
-                      profileLogo: item?.profile?.avatar?.url,
-                      createdAt: standartDate(item?.createdAt),
-                      openUntill: standartDate(item?.openUntill),
-                      cardNumber: item?.id?.toString(),
-                      cardName: sortedCards?.[activeIndex]?.name,
-                    }}
-                    type="Classic"
-                    onChangeCardId={() => {
-                      setActiveCardView(sortedCards?.[activeIndex]);
-                      setCardHolderId(item);
-                      setShowCardTypeView(true);
-                    }}
-                  />
-                ))
+              {sortedClubCardHolders?.filter(item => item.status === 'ACTIVE').length > 0 ? (
+                sortedClubCardHolders
+                  ?.filter(item => item.status === 'ACTIVE')
+                  ?.map(item => (
+                    <LoyaltyCard
+                      key={item?.id}
+                      data={{
+                        location:
+                          item?.profile?.town || ('' && item?.profile?.country) || ''
+                            ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
+                            : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
+                        profileId: item?.profileId?.toString(),
+                        profileName: item?.profile?.name,
+                        profileLogo: item?.profile?.avatar?.url,
+                        createdAt: standartDate(item?.createdAt),
+                        openUntill: standartDate(item?.openUntill),
+                        cardNumber: item?.id?.toString(),
+                        cardName: sortedCards?.[activeIndex]?.name,
+                      }}
+                      type="Classic"
+                      onChangeCardId={() => {
+                        setActiveCardView(sortedCards?.[activeIndex]);
+                        setCardHolderId(item);
+                        setShowCardTypeView(true);
+                      }}
+                    />
+                  ))
               ) : (
                 <div>
                   <p
