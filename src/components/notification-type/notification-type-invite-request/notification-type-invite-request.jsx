@@ -128,25 +128,30 @@ export const NotificationTypeInviteRequest = ({
         <h4 className="font-[400]">Статус запроса:</h4>
         <p
           aria-hidden
-          className="cursor-pointer text-[#0A84FE] underline"
+          className={`${
+            item.isAccepted ? 'text-black' : 'cursor-pointer text-[#0A84FE] underline'
+          }`}
           onClick={() => {
-            dispatch(
-              acceptNotification({
-                profileId: item?.body?.holderProfileId,
-                data: {
-                  cardId: item?.body?.cardId,
+            if (!item.isAccepted) {
+              dispatch(
+                acceptNotification({
+                  profileId: item?.body?.holderProfileId,
+                  data: {
+                    cardId: item?.body?.cardId,
+                    notificationId: item.id,
+                  },
+                }),
+              );
+              navigate(`/present-card`, {
+                state: {
                   notificationId: item.id,
+                  cardId: item?.body?.cardId,
+                  profileId: item?.body?.holderProfileId,
+                  profileName: `${item?.body?.holderName || ''} ${item?.body?.holderSurname || ''}`,
+                  presentCardFrom: 'notifications',
                 },
-              }),
-            );
-            navigate(`/present-card`, {
-              state: {
-                cardId: item?.body?.cardId,
-                profileId: item?.body?.holderProfileId,
-                profileName: `${item?.body?.holderName || ''} ${item?.body?.holderSurname || ''}`,
-                presentCardFrom: 'notifications',
-              },
-            });
+              });
+            }
           }}
         >
           Принять запрос

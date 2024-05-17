@@ -278,8 +278,8 @@ export function standartDate(dateString) {
     'НОЯ',
     'ДЕК',
   ];
-
-  const date = new Date(dateString);
+  const str = `${dateString.slice(0, -5)}-03:00`;
+  const date = new Date(str);
   const hours = date.getUTCHours();
   const minutes = date.getUTCMinutes();
   const day = date.getUTCDate();

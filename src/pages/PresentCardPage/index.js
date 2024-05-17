@@ -150,6 +150,7 @@ export const PresentCardPage = () => {
         status: state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
         message: values?.comment,
         cardId: Number(state?.cardId),
+        notificationId: state.notificationId,
         openUntill: toISO8601(
           { month: values?.month, day: values?.day, year: values?.year },
           { hour: values?.endTime },
