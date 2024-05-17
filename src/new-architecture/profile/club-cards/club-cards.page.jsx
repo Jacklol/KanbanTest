@@ -74,17 +74,12 @@ export const ClubCardsPage = () => {
     }
     if (sortOption.id === 6) {
       return cards && cards.length > 0
-        ? cards.filter(c => c.deletedAt !== null && c.status !== 'INVITED').sort(sortOption.cb)
+        ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
         : [];
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards.filter(
-            card =>
-              card.openUntill !== null &&
-              new Date(card.openUntill) <= new Date() &&
-              card.status !== 'INVITED',
-          )
+        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date())
         : [];
     }
     return cards
@@ -122,6 +117,8 @@ export const ClubCardsPage = () => {
         })),
     [sortedCards],
   );
+
+  console.log(sortedCards);
 
   return (
     <div className="global-container">
@@ -205,20 +202,26 @@ export const ClubCardsPage = () => {
                     {
                       id: 1,
                       title: { label: 'Имя карты' },
-                      value: sortedCards?.[activeIndex]?.card?.name,
+                      value: sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                        ?.card?.name,
                     },
                     {
                       id: 2,
                       title: { label: 'Статус карты' },
-                      value: `${sortedCards?.[activeIndex]?.card?.cardDiscount || 0}%`,
+                      value: `${
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.cardDiscount || 0
+                      }%`,
                       color: '#FA0202',
                     },
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
                       value: formattedExpirationDate(
-                        sortedCards?.[activeIndex]?.card?.activeDate,
-                        sortedCards?.[activeIndex]?.openUntill,
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.activeDate,
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                          ?.openUntill,
                       ),
                     },
                     /* {
@@ -235,46 +238,55 @@ export const ClubCardsPage = () => {
                     {
                       id: 1,
                       title: { label: 'Общая информация' },
-                      text: sortedCards?.[activeIndex]?.card?.generalInformation,
+                      text: sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                        ?.card?.generalInformation,
                     },
                     {
                       id: 2,
                       title: { label: 'Где применяется' },
-                      text: sortedCards?.[activeIndex]?.card?.applicationScope,
+                      text: sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                        ?.card?.applicationScope,
                     },
                     {
                       id: 3,
                       title: { label: 'Соглашение' },
-                      text: sortedCards?.[activeIndex]?.card?.agreement,
+                      text: sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                        ?.card?.agreement,
                     },
                     {
                       id: 4,
                       title: { label: 'Регламент использования' },
-                      text: sortedCards?.[activeIndex]?.card?.useTerms,
+                      text: sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]
+                        ?.card?.useTerms,
                     },
                     {
                       id: 5,
                       title: { label: 'Обслуживание клиентов' },
                       text: [
                         {
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mainPhone,
+                          value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
+                            activeIndex
+                          ]?.card?.event?.EventContact?.mainPhone,
                         },
                         {
-                          value:
-                            sortedCards?.[activeIndex]?.card?.event?.EventContact?.secondaryPhone,
+                          value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
+                            activeIndex
+                          ]?.card?.event?.EventContact?.secondaryPhone,
                         },
                         {
                           label: 'Email:',
-                          value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.email,
+                          value: sortedCards?.filter(card => card.status !== 'INVITED')?.[
+                            activeIndex
+                          ]?.card?.event?.EventContact?.email,
                         },
                       ],
                       disabled:
-                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
-                          ?.email === '' &&
-                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
-                          ?.mainPhone === '' &&
-                        sortedCards?.[activeIndex]?.card?.event?.EventContact?.EventContact
-                          ?.secondaryPhone === '',
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.event?.EventContact?.EventContact?.email === '' &&
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.event?.EventContact?.EventContact?.mainPhone === '' &&
+                        sortedCards?.filter(card => card.status !== 'INVITED')?.[activeIndex]?.card
+                          ?.event?.EventContact?.EventContact?.secondaryPhone === '',
                     },
                   ]}
                   dropDown
@@ -337,7 +349,7 @@ export const ClubCardsPage = () => {
             <ClubCardViewModal
               showCardTypeView={showCardTypeView}
               setShowCardTypeView={setShowCardTypeView}
-              data={sortedCards[activeIndex]}
+              data={sortedCards?.filter(card => card.status !== 'INVITED')[activeIndex]}
               setCards={setCards}
             />
           )}
@@ -387,7 +399,9 @@ export const ClubCardsPage = () => {
           {showAlertDeleteCard && (
             <CustomAlert
               onClickButtonSubmit={async () => {
-                onClickButtonDelete(sortedCards[activeIndex]?.id);
+                onClickButtonDelete(
+                  sortedCards?.filter(card => card.status !== 'INVITED')[activeIndex]?.id,
+                );
               }}
               onClickButtonClose={() => setShowAlertDeleteCard(false)}
               title="Подтвердить удаление клубной карты?"
