@@ -84,7 +84,7 @@ export const LoyalCard = ({
         </p>
       </div>
       <p
-        className="font-light"
+        className="shrink-0 self-end font-light"
         style={{
           fontSize: px(8),
           lineHeight: px(10),

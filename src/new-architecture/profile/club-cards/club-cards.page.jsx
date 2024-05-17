@@ -74,12 +74,16 @@ export const ClubCardsPage = () => {
     }
     if (sortOption.id === 6) {
       return cards && cards.length > 0
-        ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
+        ? cards.filter(c => c.deletedAt !== null && c.status !== 'INVITED').sort(sortOption.cb)
         : [];
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date())
+        ? cards.filter(
+            card =>
+              card.openUntill !== null &&
+              new Date(card.openUntill && card.status !== 'INVITED') <= new Date(),
+          )
         : [];
     }
     return cards
