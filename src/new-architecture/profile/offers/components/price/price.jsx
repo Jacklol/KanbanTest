@@ -1,9 +1,11 @@
 /* eslint-disable no-shadow */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { changeDiscountGroup } from '../../../../../actions/section-discount/thunks';
 import { changeSectionGroup } from '../../../../../actions/section-group/thunks';
+import { changePromotionGroup } from '../../../../../actions/section-promotion';
 // TODO: move to new arch (everything) and alias
 import { Checkbox, CustomAlert, ObjectPriceDiscountAction } from '../../../../../components';
 import { Icon } from '../../../../../components/Icon';
@@ -14,11 +16,11 @@ import { useProfile } from '../../../hooks';
 import { GroupModal } from '../access/components';
 import { PriceGroup } from './components';
 
-export const Price = () => {
+export const Price = ({ locationCategory }) => {
   const dispatch = useDispatch();
   const [showGroupModal, setShowGroupModal] = useState(false);
 
-  const [type, setType] = useState();
+  const [type, setType] = useState(locationCategory || 'REST');
   const [priceDiscountAction, setPriceDiscountAction] = useState('price');
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [groups, setGroups] = useState([]);
@@ -44,15 +46,37 @@ export const Price = () => {
   const handlePriceDiscountActionChange = value => setPriceDiscountAction(value);
 
   const handleMoveSector = async (data, sectionId) => {
-    await dispatch(changeSectionGroup(data, sectionId));
+    if (priceDiscountAction === 'price') await dispatch(changeSectionGroup(data, sectionId));
+    if (priceDiscountAction === 'action') await dispatch(changePromotionGroup(data, sectionId));
+    if (priceDiscountAction === 'discount') await dispatch(changeDiscountGroup(data, sectionId));
     updateProfile();
   };
 
   const isSectorFree = useMemo(
     () =>
       selectedSectorItem?.place[0]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'free' ||
+      selectedSectorItem?.place[1]?.name === 'winterFromIce' ||
       selectedSectorItem?.place[0]?.name === 'winterFromIce',
     [locations, selectedLocationId, selectedSector],
+  );
+
+  const disabledButton = useMemo(() => {
+    if (priceDiscountAction === 'price')
+      return selectedLocation?.sections?.every(section => section.priceId);
+    if (priceDiscountAction === 'action')
+      return selectedLocation?.sections?.every(section => section.promotionId);
+    if (priceDiscountAction === 'discount')
+      return selectedLocation?.sections?.every(section => section.discountId);
+    return null;
+  }, [selectedLocation, priceDiscountAction]);
+
+  useEffect(
+    () =>
+      setProfile({
+        selectedLocationId: locations?.find(l => l?.type === type)?.id,
+      }),
+    [type],
   );
 
   return (
@@ -150,10 +174,12 @@ export const Price = () => {
             <Checkbox
               checked={type === 'FISHING'}
               onChange={() => {
-                setType('FISHING');
-                setProfile({
-                  selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
-                });
+                if (locations?.filter(l => l?.type === 'FISHING')?.length > 0) {
+                  setType('FISHING');
+                  setProfile({
+                    selectedLocationId: locations?.find(l => l?.type === 'FISHING')?.id,
+                  });
+                }
               }}
             />
           </div>
@@ -365,7 +391,8 @@ export const Price = () => {
       </div>
 
       {locations &&
-        selectedLocation?.sectionGroups
+        priceDiscountAction === 'price' &&
+        selectedLocation?.prices
           ?.slice()
           .sort((a, b) => a.id - b.id)
           .map(item => (
@@ -374,7 +401,37 @@ export const Price = () => {
               type={type}
               key={item.id}
               data={item}
-              sectors={selectedLocation.sections?.filter(it => it.sectionGroupId === item.id)}
+              sectors={selectedLocation.sections?.filter(it => it.priceId === item.id)}
+            />
+          ))}
+
+      {locations &&
+        priceDiscountAction === 'discount' &&
+        selectedLocation?.discounts
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <PriceGroup
+              priceDiscountAction={priceDiscountAction}
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(it => it.discountId === item.id)} // sectors={item.sections}
+            />
+          ))}
+
+      {locations &&
+        priceDiscountAction === 'action' &&
+        selectedLocation?.promotions
+          ?.slice()
+          .sort((a, b) => a.id - b.id)
+          .map(item => (
+            <PriceGroup
+              priceDiscountAction={priceDiscountAction}
+              type={type}
+              key={item.id}
+              data={item}
+              sectors={selectedLocation.sections?.filter(it => it.promotionId === item.id)}
             />
           ))}
       <div className="container" style={{ marginBottom: px(60) }}>
@@ -382,15 +439,25 @@ export const Price = () => {
           marginTop={0}
           borderRadius={0}
           height={60}
+          border={disabledButton}
+          fontSize={19}
+          bgColor={disabledButton ? 'white' : '#0A84FE'}
+          color={disabledButton ? 'black' : 'white'}
+          bgOpacityDisabled={1}
           className="w-full"
           onClick={() => setShowGroupModal(true)}
+          disabled={disabledButton}
         >
-          Создать новую группу
+          {disabledButton ? 'Нет свободных для выбора' : 'Создать новую группу'}
         </Button>
       </div>
 
       {showGroupModal && (
-        <GroupModal show={showGroupModal} onClose={() => setShowGroupModal(false)} price />
+        <GroupModal
+          show={showGroupModal}
+          onClose={() => setShowGroupModal(false)}
+          price={priceDiscountAction}
+        />
       )}
 
       {selectedSector && (
@@ -421,9 +488,18 @@ export const Price = () => {
                     sectionIds: [selectedSector],
                   },
                 },
-                id: locations
-                  ?.find(item => item.id === selectedLocationId)
-                  ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+                id:
+                  priceDiscountAction === 'price'
+                    ? locations
+                        ?.find(item => item.id === selectedLocationId)
+                        ?.sections?.find(item => item.id === selectedSector)?.priceId
+                    : priceDiscountAction === 'action'
+                      ? locations
+                          ?.find(item => item.id === selectedLocationId)
+                          ?.sections?.find(item => item.id === selectedSector)?.promotionId
+                      : locations
+                          ?.find(item => item.id === selectedLocationId)
+                          ?.sections?.find(item => item.id === selectedSector)?.discountId,
               });
               setProfile({ selectedSector: undefined });
             }}
@@ -443,13 +519,49 @@ export const Price = () => {
         show={showGroupPicker}
         onClick={async () => {
           if (
-            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
-              ?.name === 'free' ||
-            selectedLocation?.sections?.find(item => item?.priceGroup?.id === id)?.place[0]
-              ?.name === 'winterFromIce'
+            (priceDiscountAction === 'price' &&
+              (selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
+                'free' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[0]?.name ===
+                  'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
+                  'free' ||
+                selectedLocation?.sections?.find(item => item?.priceId === id)?.place[1]?.name ===
+                  'winterFromIce')) ||
+            (priceDiscountAction === 'action' &&
+              (selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
+                ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.promotionId === id)?.place[1]
+                  ?.name === 'winterFromIce')) ||
+            (priceDiscountAction === 'discount' &&
+              (selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]?.name ===
+                'free' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[0]
+                  ?.name === 'winterFromIce' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
+                  ?.name === 'free' ||
+                selectedLocation?.sections?.find(item => item?.discountId === id)?.place[1]
+                  ?.name === 'winterFromIce'))
           )
             setAlert(true);
           else {
+            const from =
+              priceDiscountAction === 'price'
+                ? locations
+                    ?.find(item => item.id === selectedLocationId)
+                    ?.sections?.find(item => item.id === selectedSector)?.priceId
+                : priceDiscountAction === 'action'
+                  ? locations
+                      ?.find(item => item.id === selectedLocationId)
+                      ?.sections?.find(item => item.id === selectedSector)?.promotionId
+                  : locations
+                      ?.find(item => item.id === selectedLocationId)
+                      ?.sections?.find(item => item.id === selectedSector)?.discountId;
+            if (from === id) return;
             await handleMoveSector({
               data: {
                 connect: {
@@ -459,9 +571,7 @@ export const Price = () => {
                   sectionIds: [selectedSector],
                 },
               },
-              id: locations
-                ?.find(item => item.id === selectedLocationId)
-                ?.sections?.find(item => item.id === selectedSector)?.priceGroup?.id,
+              id: from,
             });
             await handleMoveSector({
               data: {
@@ -479,14 +589,32 @@ export const Price = () => {
         }}
         onClose={() => setShowGroupPicker(false)}
         data={{
-          groups: selectedLocation?.sectionGroups
-            .map(item => item.groupNumber)
-            // eslint-disable-next-line unicorn/prefer-spread
-            .slice()
-            .sort(),
+          groups:
+            priceDiscountAction === 'price'
+              ? selectedLocation?.prices
+                  .map(item => item.groupNumber)
+                  // eslint-disable-next-line unicorn/prefer-spread
+                  .slice()
+                  .sort()
+              : priceDiscountAction === 'action'
+                ? selectedLocation?.promotions
+                    .map(item => item.groupNumber)
+                    // eslint-disable-next-line unicorn/prefer-spread
+                    .slice()
+                    .sort()
+                : selectedLocation?.discounts
+                    .map(item => item.groupNumber)
+                    // eslint-disable-next-line unicorn/prefer-spread
+                    .slice()
+                    .sort(),
         }}
         onChange={({ groups }) => {
-          setId(selectedLocation?.sectionGroups?.find(item => item.groupNumber === groups)?.id);
+          if (priceDiscountAction === 'price')
+            setId(selectedLocation?.prices?.find(item => item.groupNumber === groups)?.id);
+          if (priceDiscountAction === 'action')
+            setId(selectedLocation?.promotions?.find(item => item.groupNumber === groups)?.id);
+          if (priceDiscountAction === 'discount')
+            setId(selectedLocation?.discounts?.find(item => item.groupNumber === groups)?.id);
           setGroups(groups);
         }}
         value={{

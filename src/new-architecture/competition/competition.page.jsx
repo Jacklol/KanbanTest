@@ -12,8 +12,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { getCompetitionCabinet } from '../../actions/competition/thunks';
-/* import { getObjectFeedbackNoAuth } from '../../actions/event-review';
-import { getObjectFeedback } from '../../actions/event-review/thunks/get-object-feedback'; */
 import { addFavourites, deleteFavourites, getFavourites } from '../../actions/favourites';
 import { StateContext } from '../../components/state-provider';
 import { px } from '../../constants/Px';
@@ -23,8 +21,6 @@ import { favouritesSelector } from '../../selectors/favourites';
 import { TypesIcon } from '../../types/TypesIcon';
 import { GetDirectionsModal } from '../object/components/get-directions-modal';
 import { CircleButton, Icon } from '../shared';
-/* import { GetDirectionsModal } from './components/get-directions-modal';
-import { ObjectOffersModal } from './components/object-offers-modal'; */
 import { useCompetition } from './hooks';
 
 export const CompetitionPage = () => {
@@ -41,19 +37,13 @@ export const CompetitionPage = () => {
   const auth = useSelector(authSelector);
   const favouritesCards = useSelector(favouritesSelector);
   const dispatch = useDispatch();
-  // const competition = useSelector(competitionSelector); // TODO
-  /* const feedback = useSelector(feedbackSelector); */ // TODO
-  /* const feedbackNoAuth = useSelector(feedbackSelectorNoAuth); */ // TODO
-  /* const feedbackRating = useSelector(feedbackRatingSelector); */ // TODO
-  /* const feedbackRatingNoAuth = useSelector(feedbackRatingSelectorNoAuth); */ // TODO
 
-  /* const rating = auth ? feedbackRating : feedbackRatingNoAuth; */ // TODO
   const {
     data: { cabinet },
   } = useCompetition();
 
-  const gallery = useSelector(competitionGallerySelector); // TODO
-  const news = useSelector(competitionNewsSelector); // TODO
+  const gallery = useSelector(competitionGallerySelector);
+  const news = useSelector(competitionNewsSelector);
   const toggleLockClass = () => {
     setIsLocked(!isLocked);
   };
@@ -70,7 +60,7 @@ export const CompetitionPage = () => {
     } else {
       navigate('/login');
     }
-  }; // TODO
+  };
 
   const openReg = () => {
     if (
@@ -78,7 +68,7 @@ export const CompetitionPage = () => {
       cabinet?.competitionEvents?.some(item => item.isRegistrationOpen)
     )
       navigate(`/competition/registration/${id}`);
-  }; // TODO
+  };
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
@@ -172,12 +162,14 @@ export const CompetitionPage = () => {
               style={{
                 fontSize: px(20),
                 lineHeight: px(26),
+                paddingLeft: px(15),
+                paddingRight: px(15),
               }}
               className="... overflow-hidden text-ellipsis whitespace-nowrap text-center font-normal"
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contacts?.country && cabinet?.contacts?.district && (
+            {cabinet?.contacts?.country && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -188,9 +180,8 @@ export const CompetitionPage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet?.contacts?.country} ` || ''}</span>
-                <span>/</span>
-                <span>{` ${cabinet?.contacts?.district}` || ''}</span>
+                <span>{`${cabinet.contacts.country}`}</span>
+                {cabinet.contacts?.district && <span>{` / ${cabinet?.contacts?.district}`}</span>}
               </p>
             )}
 
@@ -312,7 +303,7 @@ export const CompetitionPage = () => {
                       </div>
                     ),
                   },
-                news?.length > 0 && {
+                news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && {
                   title: 'Новости',
                   body: (
                     <div
@@ -322,7 +313,7 @@ export const CompetitionPage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {news?.length > 0 && (
+                      {news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && (
                         <p
                           className="container"
                           style={{
@@ -335,13 +326,15 @@ export const CompetitionPage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={news?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={news
+                          ?.filter?.(item => item.status === 'ACTIVE')
+                          ?.map(image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }))}
                       />
                     </div>
                   ),
@@ -358,6 +351,15 @@ export const CompetitionPage = () => {
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Карты, Схемы
+                        </p>
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -366,6 +368,8 @@ export const CompetitionPage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}
@@ -383,6 +387,15 @@ export const CompetitionPage = () => {
                           minHeight: activeTab === 'Протоколы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Протоколы
+                        </p>
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'PROTOCOL') && (
                             <SliderMaps
@@ -391,6 +404,8 @@ export const CompetitionPage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}
@@ -413,7 +428,7 @@ export const CompetitionPage = () => {
                         className="line-clamp-3"
                       >
                         {`${cabinet?.contacts?.country ? `${cabinet?.contacts?.country}, ` : ''}${
-                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region}, ` : ''
+                          cabinet?.contacts?.region ? `${cabinet?.contacts?.region} регион, ` : ''
                         }
                         ${cabinet?.contacts?.district ? `${cabinet?.contacts?.district}, ` : ''}
                         ${cabinet?.contacts?.town ? `${cabinet?.contacts?.town}, ` : ''}
@@ -488,6 +503,7 @@ export const CompetitionPage = () => {
                           paddingBottom: px(80),
                           paddingTop: px(19),
                           paddingLeft: px(15),
+                          paddingRight: px(15),
                           gap: px(18),
                         }}
                       >
@@ -561,7 +577,7 @@ export const CompetitionPage = () => {
                         )}
 
                         {cabinet?.contacts?.websiteLink && (
-                          <div>
+                          <div className="w-full">
                             <p
                               className="opacity-50"
                               style={{
@@ -572,16 +588,20 @@ export const CompetitionPage = () => {
                             >
                               Web-страница сайта
                             </p>
-                            <p
+                            <a
+                              className="line-clamp-1 text-ellipsis break-words"
+                              href={cabinet?.contacts?.websiteLink}
                               style={{
                                 fontSize: px(20),
                                 lineHeight: px(26),
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contacts?.websiteLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 
@@ -597,16 +617,20 @@ export const CompetitionPage = () => {
                             >
                               Страница в соц. сети
                             </p>
-                            <p
+                            <a
+                              href={cabinet?.contacts?.socialPageLink}
+                              className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 fontSize: px(20),
                                 lineHeight: px(26),
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contacts?.socialPageLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 

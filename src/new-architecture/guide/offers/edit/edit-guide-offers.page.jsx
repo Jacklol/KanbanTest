@@ -807,7 +807,7 @@ export const GuideOffersEditPage = () => {
                   updateCompetition();
                 }}
               >
-                Удалить форму регистрации
+                Удалить форму предложения
               </p>
             </div>
           </>

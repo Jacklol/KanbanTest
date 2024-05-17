@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-useless-fallback-in-spread */
 /* eslint-disable sonarjs/cognitive-complexity */
@@ -6,7 +7,7 @@
 /* eslint-disable import/no-unresolved */
 import 'swiper/scss';
 
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -26,7 +27,7 @@ export const DynamicImageSlider = ({
   onSwipe,
   withText,
   clearText,
-  schemas,
+  onController,
 }) => {
   const [slider, setSlider] = useState();
   const [showLoaderModal, setShowLoaderModal] = useState(false);
@@ -44,7 +45,7 @@ export const DynamicImageSlider = ({
     );
   }, [JSON.stringify(defaultItems)]);
 
-  const handleAddImage = () => {
+  const handleAddImage = useCallback(() => {
     if (onAdd) {
       onAdd();
       return;
@@ -56,12 +57,30 @@ export const DynamicImageSlider = ({
 
     const newItems = [...items, undefined];
 
+    console.log('NEW ITEMS', newItems, imageLoaderController);
+
     setItems(newItems);
     imageLoaderController?.setCurrentKey(newItems.length - 1 || 0);
 
     setShowLoaderModal(true);
     setTimeout(() => slider?.slideTo?.(items?.length), 0);
-  };
+  }, [imageLoaderController?.setCurrentKey, JSON.stringify(items), slider?.slides?.length]);
+
+  useEffect(() => {
+    if (onController && slider)
+      onController({
+        addImage: handleAddImage,
+        slider,
+        items,
+        setCurrentKey: imageLoaderController?.setCurrentKey,
+      });
+  }, [
+    handleAddImage,
+    slider?.slides?.length,
+    onController,
+    JSON.stringify(items),
+    imageLoaderController?.setCurrentKey,
+  ]);
 
   return (
     <>
@@ -81,7 +100,7 @@ export const DynamicImageSlider = ({
       >
         {items?.length ? (
           items?.map(item => {
-            const crop = item?.crop ?? (schemas ? { width: 141, height: 215 } : defaultCrop);
+            const crop = item?.crop ?? defaultCrop;
 
             return (
               // eslint-disable-next-line react/no-array-index-key
@@ -119,6 +138,66 @@ export const DynamicImageSlider = ({
                       <div className="relative flex" style={{ gap: px(10) }}>
                         {item?.src && (
                           <>
+                            {(!isStatic || !item?.src) && (
+                              <CircleButton
+                                onClick={() => {
+                                  if (item?.onAdd) {
+                                    item.onAdd();
+                                    return;
+                                  }
+
+                                  if (onAdd) {
+                                    onAdd();
+                                    return;
+                                  }
+
+                                  if (isStatic) {
+                                    if (item?.onEdit) {
+                                      item.onEdit();
+                                      return;
+                                    }
+                                    if (onEdit) {
+                                      onEdit();
+                                      return;
+                                    }
+                                    imageLoaderController?.setCurrentKey(item?.key);
+                                    setShowLoaderModal(true);
+                                    return;
+                                  }
+                                  handleAddImage();
+                                }}
+                                icon={{
+                                  type: TypesIcon.ADDPLUS,
+                                  viewBox: '0 0 26.95 26.95',
+                                  width: px(26.95),
+                                  height: px(26.95),
+                                  fill: '#0A84FE',
+                                }}
+                              />
+                            )}
+                            {item?.src && (
+                              <CircleButton
+                                onClick={() => {
+                                  if (item?.onEdit) {
+                                    item.onEdit();
+                                    return;
+                                  }
+                                  if (onEdit) {
+                                    onEdit();
+                                    return;
+                                  }
+                                  imageLoaderController?.setCurrentKey(item?.key);
+                                  setShowLoaderModal(true);
+                                }}
+                                icon={{
+                                  type: TypesIcon.PENSIL,
+                                  viewBox: '0 0 18.51 23.873',
+                                  width: px(18.51),
+                                  height: px(23.873),
+                                  fill: '#0A84FE',
+                                }}
+                              />
+                            )}
                             <CircleButton
                               onClick={clearText}
                               icon={{
@@ -126,16 +205,6 @@ export const DynamicImageSlider = ({
                                 viewBox: '0 0 28.451 26.164',
                                 width: px(28.451),
                                 height: px(26.164),
-                                fill: '#0A84FE',
-                              }}
-                            />
-                            <CircleButton
-                              onClick={handleAddImage}
-                              icon={{
-                                type: TypesIcon.PENSIL,
-                                viewBox: '0 0 18.51 23.873',
-                                width: px(18.51),
-                                height: px(23.873),
                                 fill: '#0A84FE',
                               }}
                             />
@@ -221,22 +290,22 @@ export const DynamicImageSlider = ({
                 {withText ? (
                   <>
                     <CircleButton
+                      onClick={handleAddImage}
+                      icon={{
+                        type: TypesIcon.ADDPLUS,
+                        viewBox: '0 0 26.95 26.95',
+                        width: px(26.95),
+                        height: px(26.95),
+                        fill: '#0A84FE',
+                      }}
+                    />
+                    <CircleButton
                       onClick={clearText}
                       icon={{
                         type: TypesIcon.ROUNDEDRETURN,
                         viewBox: '0 0 28.451 26.164',
                         width: px(28.451),
                         height: px(26.164),
-                        fill: '#0A84FE',
-                      }}
-                    />
-                    <CircleButton
-                      onClick={handleAddImage}
-                      icon={{
-                        type: TypesIcon.PENSIL,
-                        viewBox: '0 0 18.51 23.873',
-                        width: px(18.51),
-                        height: px(23.873),
                         fill: '#0A84FE',
                       }}
                     />

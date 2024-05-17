@@ -25,7 +25,10 @@ export const FavouritesCards = () => {
 
   return (
     <>
-      {cards?.filter(card => !card?.event?.deletedAt)?.length === 1 ? (
+      {cards
+        ?.filter(card => !card?.event?.deletedAt)
+        ?.filter(card => !card?.competition?.deletedAt)
+        ?.filter(card => !card?.guide?.deletedAt)?.length === 1 ? (
         <div className="col w-1/2">
           <div
             aria-hidden
@@ -170,8 +173,8 @@ export const FavouritesCards = () => {
                       id={item?.guide?.id}
                       title={item?.guide?.name}
                       blocked={item?.guide?.status}
-                      addressTitle={item?.guide?.district}
-                      address={item?.guide?.EventContact?.town || item?.guide?.address}
+                      addressTitle={item?.guide?.contact?.district}
+                      address={item?.guide?.contact?.town || item?.guide?.address}
                       image={
                         item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           ? `${process.env?.REACT_APP_STATIC_URL}${
@@ -257,7 +260,7 @@ export const FavouritesCards = () => {
                       id={item?.guide?.id}
                       title={item?.guide?.name}
                       blocked={item?.guide?.status}
-                      addressTitle={item?.guide?.district}
+                      addressTitle={item?.guide?.contact?.district}
                       address={item?.guide?.contact?.town || item?.guide?.address}
                       image={
                         item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url

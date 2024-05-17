@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import avatarPlaceholder from '../../../assets/images/avatar-placeholder.png';
 import { Icon } from '../../../components/Icon';
 import { addLeadingZeros } from '../../../constants/Function';
 // TODO: this page needs a complete refactor
@@ -187,12 +186,14 @@ export const OffersPage = () => {
         <CircleButton
           className="!absolute"
           style={{ top: px(297), left: px(216), zIndex: 6 }}
+          noFill
           icon={{
             type: TypesIcon.PRICE,
-            viewBox: '0 0 23.355 26.228',
-            width: px(23.355),
-            height: px(26.228),
-            className: '[&_*]:!stroke-[#0A84FE]',
+            viewBox: '0 0 24 27',
+            width: px(24),
+            height: px(27),
+            fill: 'white',
+            stroke: '#0A84FE',
           }}
           onClick={() => setShowPriceMenuModal(true)}
         />
@@ -207,7 +208,11 @@ export const OffersPage = () => {
         />
       </Modal>
 
-      <Modal show={showFishingMenuModal} onClose={() => setShowFishingMenuModal(false)}>
+      <Modal
+        show={showFishingMenuModal}
+        onClose={() => setShowFishingMenuModal(false)}
+        additionalModal
+      >
         <FishingMenu />
       </Modal>
 

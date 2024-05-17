@@ -43,7 +43,9 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
   const [error, setError] = useState();
 
   const selectedLocation = useMemo(
-    () => locations?.find(location => location.id === selectedLocationId),
+    () =>
+      locations?.find(location => location.id === selectedLocationId) ||
+      locations?.find(location => location.type === 'REST'),
     [JSON.stringify(locations), selectedLocationId],
   );
 
@@ -70,34 +72,28 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       return false;
     }
 
-    if (locationCategory === 'FISHING') {
-      if (!place?.length) {
-        setError('place');
-        document.querySelector?.('#place')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'FISHING' && !place?.length) {
+      setError('place');
+      document.querySelector?.('#place')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
-    if (locationCategory === 'REST') {
-      if (!watersideObject?.length) {
-        setError('watersideObject');
-        document.querySelector?.('#watersideObject')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'REST' && !watersideObject?.length) {
+      setError('watersideObject');
+      document.querySelector?.('#watersideObject')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
-    if (locationCategory === 'SERVICE') {
-      if (!services?.length) {
-        setError('services');
-        document.querySelector?.('#services')?.scrollIntoView?.({
-          behavior: 'smooth',
-        });
-        return false;
-      }
+    if (locationCategory === 'SERVICE' && !services?.length) {
+      setError('services');
+      document.querySelector?.('#services')?.scrollIntoView?.({
+        behavior: 'smooth',
+      });
+      return false;
     }
 
     return true;
@@ -108,8 +104,8 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
       <div
         className="flex justify-center"
         style={{
-          marginTop: locationCategory === 'FISHING'?px(11): px(20),
-          marginBottom: locationCategory === 'FISHING'?px(20): px(20),
+          marginTop: locationCategory === 'FISHING' ? px(11) : px(20),
+          marginBottom: locationCategory === 'FISHING' ? px(20) : px(20),
         }}
       >
         <Sector sector={sectorFields} />
@@ -159,12 +155,10 @@ export const SectorForm = ({ sector: defaultSector, onClose }) => {
             <p
               aria-hidden
               onClick={() => {
-                // setDataPickerId(8);
-                // setShow(true);
                 setShowNumberPicker(true);
               }}
-              className="cursor-pointer font-light text-[#0A84FE]"
-              style={{ fontSize: px(20), lineHeight: px(26) }}
+              className="flex cursor-pointer justify-center font-light text-[#0A84FE]"
+              style={{ minWidth: px(44), fontSize: px(20), lineHeight: px(26) }}
             >
               {number || 0}
             </p>

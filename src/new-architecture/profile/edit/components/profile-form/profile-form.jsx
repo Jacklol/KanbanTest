@@ -163,7 +163,19 @@ export const ProfileForm = ({ profile }) => {
               disabled
             />
           )}
-          <div aria-hidden onClick={() => navigate('/add-email')}>
+          <div
+            aria-hidden
+            onClick={() => {
+              setFields(prevFields => {
+                updateProfile(dispatch, prevFields, profile?.id);
+                updateProfileFunction();
+                if (activeType === 'administeredProfile')
+                  dispatch(getProfileById({ id: profile?.id }));
+                navigate(`/add-email`);
+                return prevFields;
+              });
+            }}
+          >
             <StyledInput
               title="Почта электронная"
               placeholder="Введите адрес электр..."

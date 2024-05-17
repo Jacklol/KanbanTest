@@ -88,22 +88,7 @@ export const FishingMenu = ({
                 paddingBottom: px(80),
               }}
               className="flex flex-wrap"
-            >
-              {/* {sectors?.map(item => (
-                <Sector
-                  key={item?.id}
-                  sectorNumber={item?.number}
-                  discount={item?.discount}
-                  onClick={() => {
-                    handleComponentClick(item?.id);
-                    setShowFilters(true);
-                    setCurrentSector(item);
-                  }}
-                  type={item}
-                  price={item?.price}
-                />
-              ))} */}
-            </div>
+            />
           )}
 
           {showFilters && (

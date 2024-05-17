@@ -30,6 +30,8 @@ export const CompetitionForm = ({ competition }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [protocolsIndex, setProtocolsIndex] = useState(0);
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -311,15 +313,16 @@ export const CompetitionForm = ({ competition }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { competition, fields } });
+                navigate(`/schemas`, { state: { competition, fields, schemasIndex } });
               }}
               onAdd={() => {
-                navigate(`/schemas`, { state: { competition, fields } });
+                navigate(`/schemas`, { state: { competition, fields, schemasIndex: -1 } });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
 
@@ -350,12 +353,17 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() => navigate(`/protocols`, { state: { competition, fields } })}
-              onAdd={() => navigate(`/protocols`, { state: { competition, fields } })}
+              onEdit={() =>
+                navigate(`/protocols`, { state: { competition, fields, protocolsIndex } })
+              }
+              onAdd={() =>
+                navigate(`/protocols`, { state: { competition, fields, protocolsIndex: -1 } })
+              }
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setProtocolsIndex}
             />
           </div>
           <div className="relative">
@@ -388,7 +396,15 @@ export const CompetitionForm = ({ competition }) => {
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.country}
               onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, country: e.target.value } })
+                setFields({
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    country: e.target.value,
+                    region: '',
+                    district: '',
+                  },
+                })
               }
               options={['Россия', 'Беларусь', 'Казахстан']}
               title="Страна"
@@ -401,9 +417,17 @@ export const CompetitionForm = ({ competition }) => {
               id={2}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.region}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    region: e.target.value,
+                    district: e.target.value ? fields.contacts.district : '',
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contacts?.country)}
               title="Регион"
               textOpacity={50}
@@ -428,7 +452,10 @@ export const CompetitionForm = ({ competition }) => {
               textOpacity={50}
               placeholder="Выбор из списка"
               placeholderOpacity
-              disabled={!fields?.contacts?.country || !fields?.contacts?.region}
+              disabled={
+                !fields?.contacts?.country ||
+                (fields?.contacts?.country === 'Россия' && !fields?.contacts?.region)
+              }
             />
             <StyledInput
               isBorder

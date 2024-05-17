@@ -26,6 +26,7 @@ export const INITIAL_STATE = {
     fish: undefined,
     photos: [],
     schemas: [],
+    price: undefined,
   },
   allowanceGroup: {
     groupNumber: undefined,
@@ -53,7 +54,7 @@ export const INITIAL_STATE = {
     workdays: [false, false, false, false, false, false, false],
   },
   selectedSector: undefined,
-  priceGroup: [],
+  priceGroup: {},
   currentPriceGroup: {
     caughtValue: undefined,
     damagePenalty: undefined,

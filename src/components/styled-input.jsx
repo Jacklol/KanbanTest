@@ -50,6 +50,7 @@ export const StyledInput = ({
 
   return (
     <div
+      aria-hidden
       className={`${options && `relative`} flex-column flex min-w-full justify-center ${
         error ? 'border-[2px] border-solid !border-[red]' : ''
       } ${

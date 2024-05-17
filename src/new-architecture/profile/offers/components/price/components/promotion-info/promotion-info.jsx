@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable no-shadow */
 /* eslint-disable unicorn/no-useless-spread */
@@ -12,7 +13,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { PromotionPeriod } from '../promotion-period';
 
-export const PromotionInfo = ({ locationType }) => {
+export const PromotionInfo = ({ locationType, setPromotion }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -21,8 +22,9 @@ export const PromotionInfo = ({ locationType }) => {
   const dispatch = useDispatch();
 
   const {
-    data: { promotionGroup, currentPromotionGroup },
+    data: { currentPromotionGroup },
     setData: setProfile,
+    updateFunction: updateProfile,
   } = useProfile();
 
   const setCurrentPromotionGroup = fields =>
@@ -33,12 +35,12 @@ export const PromotionInfo = ({ locationType }) => {
       },
     });
 
-  const setPromotionGroup = () =>
+  /* const setPromotionGroup = () =>
     setProfile({
       promotionGroup: promotionGroup.map(item =>
         item.id === currentPromotionGroup.id ? currentPromotionGroup : item,
       ),
-    });
+    }); */
 
   const {
     id,
@@ -138,8 +140,60 @@ export const PromotionInfo = ({ locationType }) => {
   }, []); */
 
   useEffect(() => {
+    setProfile({
+      currentPromotionGroup: {
+        ...currentPromotionGroup,
+      },
+    });
+  }, []);
+
+  /* useEffect(() => {
     setPromotionGroup();
-  }, [currentPromotionGroup]);
+  }, [currentPromotionGroup]); */
+
+  useEffect(() => {
+    if (setPromotion) {
+      let promo = 0;
+      if (isCaught && caughtValue && caughtValue !== '0 %') {
+        if (+caughtValue.slice(0, -1) > promo) {
+          promo = caughtValue.slice(0, -1);
+        }
+      }
+      if (isHelp && helpValue && helpValue !== '0 %') {
+        if (+helpValue.slice(0, -1) > promo) {
+          promo = helpValue.slice(0, -1);
+        }
+      }
+      if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %') {
+        if (+withoutNormValue.slice(0, -1) > promo) {
+          promo = withoutNormValue.slice(0, -1);
+        }
+      }
+      if (isWithNorm && withNormValue && withNormValue !== '0 %') {
+        if (+withNormValue.slice(0, -1) > promo) {
+          promo = withNormValue.slice(0, -1);
+        }
+      }
+      if (cost && cost !== '0 %') {
+        if (+cost.slice(0, -1) > promo) {
+          promo = cost.slice(0, -1);
+        }
+      }
+
+      setPromotion(promo);
+      setTimeout(() => updateProfile(), 100);
+    }
+  }, [
+    cost,
+    helpValue,
+    withoutNormValue,
+    withNormValue,
+    caughtValue,
+    isCaught,
+    isHelp,
+    isWithNorm,
+    isWithoutNorm,
+  ]);
 
   return (
     <>

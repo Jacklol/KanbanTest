@@ -123,7 +123,7 @@ export const GuidePage = () => {
                     className="w-full"
                   />
                 ) : (
-                  <div style={{ height: px(290), width: '100%' }} />
+                  <div style={{ height: px(183), width: '100%' }} />
                 )}
               </div>
               <div
@@ -159,7 +159,7 @@ export const GuidePage = () => {
             >
               {cabinet?.name || ''}
             </p>
-            {cabinet?.contact?.country && cabinet?.contact?.district && (
+            {cabinet?.contact?.country && (
               <p
                 style={{
                   marginBottom: px(10),
@@ -170,9 +170,8 @@ export const GuidePage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet?.contact?.country} ` || ''}</span>
-                <span>/</span>
-                <span>{` ${cabinet?.contact?.district}` || ''}</span>
+                <span>{`${cabinet.contact.country}`}</span>
+                {cabinet.contact?.district && <span>{` / ${cabinet?.contact?.district}`}</span>}
               </p>
             )}
             <div
@@ -188,11 +187,6 @@ export const GuidePage = () => {
                 {[1, 2, 3, 4, 5].map(e => (
                   <Icon
                     key={e}
-                    /* type={
-                      rating >= e - 0.5
-                        ? TypesIcon.LITTLEFEEDBACKSTARFILL
-                        : TypesIcon.LITTLEFEEDBACKSTARBORDER
-                    } */
                     type={TypesIcon.LITTLEFEEDBACKSTARBORDER}
                     width={px(15)}
                     height={px(16)}
@@ -317,7 +311,7 @@ export const GuidePage = () => {
                       </div>
                     ),
                   },
-                news?.length > 0 && {
+                news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && {
                   title: 'Новости',
                   body: (
                     <div
@@ -327,7 +321,7 @@ export const GuidePage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {news?.length > 0 && (
+                      {news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && (
                         <p
                           className="container"
                           style={{
@@ -340,13 +334,15 @@ export const GuidePage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={news?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={news
+                          ?.filter?.(item => item.status === 'ACTIVE')
+                          ?.map(image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }))}
                       />
                     </div>
                   ),
@@ -363,6 +359,15 @@ export const GuidePage = () => {
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
+                        <p
+                          style={{
+                            marginBottom: px(9),
+                            fontSize: px(32),
+                            lineHeight: px(43),
+                          }}
+                        >
+                          Карты, Схемы
+                        </p>
                         {cabinet?.attachments &&
                           cabinet?.attachments?.some(image => image.type === 'SCHEMA') && (
                             <SliderMaps
@@ -371,6 +376,8 @@ export const GuidePage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}
@@ -396,6 +403,8 @@ export const GuidePage = () => {
                                 ?.map(item => ({
                                   title: item.title,
                                   src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
                                 }))}
                             />
                           )}
@@ -418,7 +427,7 @@ export const GuidePage = () => {
                         className="line-clamp-3"
                       >
                         {`${cabinet?.contact?.country ? `${cabinet?.contact?.country}, ` : ''}${
-                          cabinet?.contact?.region ? `${cabinet?.contact?.region}, ` : ''
+                          cabinet?.contact?.region ? `${cabinet?.contact?.region} регион, ` : ''
                         }
                         ${cabinet?.contact?.district ? `${cabinet?.contact?.district}, ` : ''}
                         ${cabinet?.contact?.town ? `${cabinet?.contact?.town}, ` : ''}
@@ -575,7 +584,8 @@ export const GuidePage = () => {
                             >
                               Web-страница сайта
                             </p>
-                            <p
+                            <a
+                              href={cabinet?.contact?.websiteLink}
                               className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 width: px(290),
@@ -584,9 +594,11 @@ export const GuidePage = () => {
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contact?.websiteLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 
@@ -602,7 +614,8 @@ export const GuidePage = () => {
                             >
                               Страница в соц. сети
                             </p>
-                            <p
+                            <a
+                              href={cabinet?.contact?.socialPageLink}
                               className="line-clamp-1 text-ellipsis break-words"
                               style={{
                                 width: px(290),
@@ -611,9 +624,11 @@ export const GuidePage = () => {
                                 fontWeight: 400,
                                 color: '#0A84FE',
                               }}
+                              target="_blank"
+                              rel="noreferrer"
                             >
                               {cabinet?.contact?.socialPageLink}
-                            </p>
+                            </a>
                           </div>
                         )}
 

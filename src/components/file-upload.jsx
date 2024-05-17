@@ -11,7 +11,9 @@ export const FileUpload = ({
   uploadButtonStyle,
   selectedFiles,
   setSelectedFiles,
+  single,
   styles,
+  accept,
 }) => {
   const inputRef = useRef(null);
 
@@ -46,54 +48,58 @@ export const FileUpload = ({
 
   return (
     <div>
-      <div
-        style={{
-          height: title ? px(60) : 'auto',
-          paddingLeft: px(18),
-          paddingRight: px(18),
-          paddingTop: title ? px(4) : px(20),
-          paddingBottom: title ? px(4) : px(10),
-          borderBottom: title ? '' : '1px solid #707070',
-        }}
-        className={`flex ${title && 'border-[1px] border-solid border-black border-opacity-30'}`}
-      >
-        <label
-          className={`${title ? '' : 'flex items-center justify-center'} w-full`}
-          htmlFor="upload-photo"
+      {!(single && selectedFiles?.length) && (
+        <div
+          style={{
+            height: title ? px(60) : 'auto',
+            paddingLeft: single ? 0 : px(18),
+            paddingRight: single ? 0 : px(18),
+            paddingTop: title ? px(4) : px(20),
+            paddingBottom: title ? px(4) : px(10),
+            borderBottom: single || title ? '' : '1px solid #707070',
+          }}
+          className={`flex ${title && 'border-[1px] border-solid border-black border-opacity-30'}`}
         >
-          {title && (
-            <p
-              style={{
-                fontSize: px(20),
-                lineHeight: px(26),
-              }}
-              className="font-normal opacity-50"
-            >
-              {title}
-            </p>
-          )}
-          <p
-            style={
-              uploadButtonStyle || {
-                fontSize: px(20),
-                lineHeight: px(26),
-              }
-            }
-            className="font-normal text-[#0A84FE]"
+          <label
+            className={`${
+              title ? '' : `flex items-center justify-${single ? 'start' : 'center'}`
+            } w-full`}
+            htmlFor="upload-photo"
           >
-            {uploadButton}
-          </p>
-          <input
-            className="leading-0 m-0 h-0 w-0  p-0 opacity-0 "
-            ref={inputRef}
-            id="upload-photo"
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleFileSelect}
-          />
-        </label>
-      </div>
+            {title && (
+              <p
+                style={{
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }}
+                className="font-normal opacity-50"
+              >
+                {title}
+              </p>
+            )}
+            <p
+              style={
+                uploadButtonStyle || {
+                  fontSize: px(20),
+                  lineHeight: px(26),
+                }
+              }
+              className="font-normal text-[#0A84FE]"
+            >
+              {uploadButton}
+            </p>
+            <input
+              className="leading-0 m-0 h-0 w-0  p-0 opacity-0 "
+              ref={inputRef}
+              id="upload-photo"
+              type="file"
+              accept={accept || 'image/*'}
+              multiple
+              onChange={handleFileSelect}
+            />
+          </label>
+        </div>
+      )}
       <div
         style={{
           gap: styles?.gap || px(27),

@@ -1,18 +1,19 @@
+/* eslint-disable no-restricted-syntax */
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { addAttachment, deleteAttachment, updateAttachment } from '../../../actions/attachment';
 import {
   addCompetitionAttachment,
   deleteCompetitionAttachment,
   getCompetitionCabinet,
-  updateCompetitionAttachment,
 } from '../../../actions/competition';
 import { getEvent } from '../../../actions/event';
 import { Button } from '../../../components';
+import { FileUpload } from '../../../components/file-upload';
 import { authActiveIdSelector } from '../../../selectors/auth';
 import { competitionProtocolsSelector } from '../../../selectors/competition';
 import { updateCompetition } from '../../profile/edit/components/competition-form/services/competition.service';
@@ -20,54 +21,101 @@ import { BackButton, DynamicImageSlider, Textarea } from '../../shared';
 import { capitalizeFirstLetter, px } from '../../utils';
 import { urlToBlob } from '../../utils/blob';
 
+const getFileFromUrl = async (url, name, defaultType = 'image/jpeg') => {
+  const response = await fetch(url);
+  const data = await response.blob();
+  return new File([data], name, {
+    type: data.type || defaultType,
+  });
+};
+
 export const ProtocolPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
+  const [sliderController, setSliderController] = useState();
+  const didStateEvent = useRef(false);
 
   const protocol = useSelector(competitionProtocolsSelector);
 
-  const [images, setImages] = useState(
-    protocol
-      /* ?.slice()
-      .sort((a, b) => a.id - b.id) */
-      ?.map((item, key) => ({
+  const [images, setImages] = useState([]);
+  const currentImage = useMemo(() => images?.[index], [index, JSON.stringify(images)]);
+
+  const [titles, setTitles] = useState({});
+  const [files, setFiles] = useState({});
+
+  const setTitle = value => {
+    const newTitles = { ...titles };
+    newTitles[currentImage?.key || 0] = value;
+    setTitles(newTitles);
+  };
+
+  const setFile = value => {
+    const newFiles = { ...files };
+    newFiles[currentImage?.key || 0] = value;
+    setFiles(newFiles);
+  };
+
+  const currentTitle = useMemo(
+    () => titles?.[currentImage?.key || 0] || '',
+    [currentImage?.key, JSON.stringify(titles)],
+  );
+
+  const currentFile = useMemo(
+    () => files?.[currentImage?.key || 0],
+    [currentImage?.key, JSON.stringify(files)],
+  );
+
+  useLayoutEffect(() => {
+    setImages(
+      protocol?.map((item, key) => ({
         src: item?.src,
         key,
       })),
-  );
-
-  useEffect(() => {
-    setImages(
-      protocol
-        /* ?.slice()
-        .sort((a, b) => a.id - b.id) */
-        ?.map((item, key) => ({
-          src: item?.src,
-          key,
-        })),
     );
+    setTitles(Object.fromEntries(protocol?.map((item, key) => [key, item?.title || '']) || []));
+
+    (async () => {
+      const newFiles = Object.fromEntries(
+        (await Promise.all(
+          protocol?.map(async (item, key) => {
+            const pdfFile = await getFileFromUrl(
+              `${process.env?.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+              item?.textFileName,
+            );
+
+            return [key, pdfFile];
+          }) || [],
+        )) || [],
+      );
+
+      setFiles(newFiles);
+    })();
   }, [protocol]);
 
-  const [inputsData, setInputsData] = useState({
-    title: protocol && (protocol[index]?.title || ''),
-  });
-
-  useEffect(
-    () =>
-      setInputsData({
-        title: protocol && (protocol[index]?.title || ''),
-      }),
-    [index, protocol],
-  );
-
   useEffect(() => {
-    setInputsData({
-      title: protocol?.find(item => item?.src === images[index]?.src)?.title || '',
-    });
-  }, [JSON.stringify(images), index]);
+    if (didStateEvent.current) return;
+
+    if (
+      state?.fields?.protocols?.length &&
+      sliderController?.setCurrentKey &&
+      sliderController?.addImage &&
+      sliderController?.slider?.slides?.length === state?.fields?.protocols?.length
+    ) {
+      if (state?.protocolsIndex === -1 && images?.length > 0) {
+        sliderController?.addImage();
+      } else if (state?.protocolsIndex !== undefined) {
+        sliderController?.slider?.slideTo?.(state?.protocolsIndex);
+      }
+      didStateEvent.current = true;
+    }
+  }, [
+    sliderController?.slider?.slides?.length,
+    sliderController?.addImage,
+    sliderController?.setCurrentKey,
+  ]);
 
   const handleNavigateObject = async () => {
     if (state.prevPath) {
@@ -78,10 +126,10 @@ export const ProtocolPage = () => {
     }
   };
 
-  const del = async () => {
+  const clearAttachement = async removeId => {
     await dispatch(
       deleteCompetitionAttachment({
-        id: protocol?.find(item => item?.src === images[index]?.src)?.id,
+        id: removeId,
       }),
     );
     await dispatch(getCompetitionCabinet({ id }));
@@ -89,48 +137,35 @@ export const ProtocolPage = () => {
   };
 
   const handleClear = () => {
-    del();
+    clearAttachement(protocol?.find(item => item?.src === images[index]?.src)?.id);
   };
 
   const handleSave = async () => {
-    if (protocol && protocol[index]?.id && images[index].src) {
-      for (const [i, image] of images.entries()) {
-        const formDateFile = new FormData();
-        formDateFile.append('file', await urlToBlob(image.src));
-        formDateFile.append(
-          'title',
-          i === index
-            ? inputsData?.title
-            : protocol?.find(item => item?.src === image?.src)?.title || inputsData?.title,
-        );
-        formDateFile.append('priority', i);
-        formDateFile.append('cabinetId', id);
-        formDateFile.append('type', 'PROTOCOL');
-        if (protocol?.find(item => item?.src === image?.src)?.id)
-          await dispatch(updateCompetitionAttachment({
-                data: formDateFile,
-                id: protocol?.find(item => item?.src === image?.src)?.id,
-              }));
-        else {
-          const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
-        }
-      }
-      dispatch(getCompetitionCabinet({ id }));
-      handleNavigateObject();
-    } else {
-      const formDateFile = new FormData();
-      formDateFile.append('file', await urlToBlob(images[index].src, index));
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('cabinetId', id);
-      formDateFile.append('type', 'PROTOCOL');
-      formDateFile.append('priority', index);
+    const payload = images
+      ?.map(({ src, key }) => ({
+        image: src,
+        title: titles[Number(key)],
+        file: files[Number(key)],
+      }))
+      .filter(({ image, title }) => image && title);
 
-      const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
-      dispatch(getCompetitionCabinet({ id }));
-      if (payload?.status === 201) {
-        handleNavigateObject();
-      }
+    // DELETE ALL ATTACHEMENTS
+    await Promise.all(protocol?.map(s => clearAttachement(s.id)));
+
+    for (const [i, { image, title, file }] of payload.entries()) {
+      const formData = new FormData();
+      formData.append('file', await urlToBlob(image, i));
+      formData.append('pdf', file, encodeURIComponent(file.name));
+      formData.append('title', title);
+      formData.append('priority', i);
+      formData.append('cabinetId', id);
+      formData.append('type', 'PROTOCOL');
+
+      await dispatch(addCompetitionAttachment(formData));
     }
+
+    await dispatch(getCompetitionCabinet({ id }));
+    handleNavigateObject();
   };
 
   useEffect(() => {
@@ -185,18 +220,15 @@ export const ProtocolPage = () => {
           </div>
 
           <DynamicImageSlider
-            schemas
             withText
             crop={{ width: 141, height: 215 }}
-            clearText={() => setInputsData({ title: '' })}
-            items={protocol
-              /* ?.slice()
-              .sort((a, b) => a.id - b.id) */
-              ?.map(item => ({
-                src: `${item.src}`,
-              }))}
+            clearText={() => setTitle('')}
+            items={protocol?.map(item => ({
+              src: `${item.src}`,
+            }))}
             onSwipe={setIndex}
             onChange={setImages}
+            onController={setSliderController}
           />
 
           <div
@@ -241,10 +273,20 @@ export const ProtocolPage = () => {
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
-              value={inputsData.title}
-              onChange={title =>
-                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
-              }
+              value={currentTitle}
+              onChange={title => setTitle(capitalizeFirstLetter(title))}
+            />
+            <FileUpload
+              uploadButton="Прикрепить PDF"
+              single
+              uploadButtonStyle={{
+                fontSize: px(15),
+                lineHeight: px(18),
+              }}
+              accept="application/pdf"
+              selectedFiles={currentFile ? [currentFile] : []}
+              setSelectedFiles={cb => setFile(cb([currentFile])[1])}
+              styles={{ marginTop: px(20) }}
             />
           </div>
         </div>
@@ -259,7 +301,7 @@ export const ProtocolPage = () => {
             marginTop={30}
             height={60}
             borderRadius={0}
-            disabled={images && (!images[index]?.src || !inputsData?.title)}
+            disabled={images && (!images[index]?.src || !currentTitle || !currentFile)}
             onClick={() => {
               handleSave();
             }}
@@ -282,7 +324,7 @@ export const ProtocolPage = () => {
               onClick={handleClear}
               onKeyDown={handleClear}
             >
-              Удалить карту
+              Удалить
             </div>
           </div>
         </div>

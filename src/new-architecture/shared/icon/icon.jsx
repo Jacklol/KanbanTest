@@ -157,6 +157,7 @@ import { ReactComponent as resize } from './icons/resize.svg';
 import { ReactComponent as reward } from './icons/reward.svg';
 import { ReactComponent as roundedReturn } from './icons/rounded-return.svg';
 import { ReactComponent as rub } from './icons/rub.svg';
+import { ReactComponent as ruble } from './icons/ruble.svg';
 import { ReactComponent as rules } from './icons/rules.svg';
 import { ReactComponent as screen } from './icons/screen.svg';
 import { ReactComponent as search } from './icons/search.svg';
@@ -383,6 +384,7 @@ const sprite = {
   [TypesIcon.CARDBACK]: cardBack,
   [TypesIcon.DROPDOWNTRIANGLE]: dropDownTriangle,
   [TypesIcon.RUB]: rub,
+  [TypesIcon.RUBLE]: ruble,
   [TypesIcon.INFOCURSIVE]: infoCursive,
   [TypesIcon.SETTINGSFILTER]: settingsFilter,
   [TypesIcon.DIAGRAMS]: diagrams,

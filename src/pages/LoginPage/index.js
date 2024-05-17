@@ -192,7 +192,7 @@ export const LoginPage = () => {
         </div>
         {isSendPhone &&
           (time > 0 ? (
-            <div className="item-center flex justify-between">
+            <div className="item-center flex justify-between" style={{ marginTop: px(89) }}>
               <p
                 style={{
                   fontSize: `${px(15)}`,

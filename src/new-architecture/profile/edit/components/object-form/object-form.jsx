@@ -1,6 +1,6 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -37,6 +37,7 @@ export const ObjectForm = ({ object }) => {
   const [show, setShow] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
+  const [schemasIndex, setSchemasIndex] = useState(0);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -396,15 +397,26 @@ export const ObjectForm = ({ object }) => {
                 src: schema.src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+                setFields(prevFields => {
+                  updateProfile(dispatch, object, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex } });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { object, fields } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateProfile(dispatch, object, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, { state: { object, fields: prevFields, schemasIndex: -1 } });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,
                 height: 216,
               }}
+              onSwipe={setSchemasIndex}
             />
           </div>
           <div className="relative">
@@ -459,9 +471,17 @@ export const ObjectForm = ({ object }) => {
               id={2}
               country={fields?.contacts?.country || 'Россия'}
               value={fields?.contacts?.region}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, region: e.target.value } })
-              }
+              onChange={e => {
+                const newFields = {
+                  ...fields,
+                  contacts: {
+                    ...fields.contacts,
+                    region: e.target.value,
+                    district: e.target.value ? fields.contacts.district : '',
+                  },
+                };
+                setFields(newFields);
+              }}
               options={optionAreaDistrictFilter(2, fields?.contacts?.country)}
               title="Регион"
               textOpacity={50}

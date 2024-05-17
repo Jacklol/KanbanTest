@@ -1,7 +1,6 @@
 import React from 'react';
-import Truncate from 'react-truncate';
 
-import { numberPx } from '../../constants/Px';
+import { FixTruncate } from './fix-truncate';
 
 export const AddressLineFormat = ({ line, isTitle }) => {
   const lineClass = `${isTitle ? 'card__address-title' : 'card__address'} line-clamp-2`;
@@ -18,14 +17,12 @@ export const AddressLineFormat = ({ line, isTitle }) => {
     wordBreak: 'break-all',
     WebkitLineClamp: 1,
     hyphens: 'auto',
+    height: '100%',
   };
 
   return isTitle ? (
     <p className="card__address-title line-clamp-2 opacity-100">
-      <span className="">{line.split(' ')[0]} </span>
-      <Truncate lines={1} width={numberPx(124)}>
-        {line.split(' ').slice(1).join(' ')}
-      </Truncate>
+      <FixTruncate title={line} linesQuantity={1} spanClass="" />
     </p>
   ) : (
     <p className={lineClass} style={commonStyles}>

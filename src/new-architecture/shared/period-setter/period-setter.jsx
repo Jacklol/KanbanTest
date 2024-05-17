@@ -207,12 +207,14 @@ export const PeriodSetter = ({ start, end, onChangeStart, onChangeEnd }) => {
                           : el?.id === 3
                             ? `${endTime?.hour}`
                             : el?.id === 2
-                              ? `${+startDate?.day < 10 ? `0${startDate?.day}` : startDate?.day}.${
+                              ? `${
+                                  +startDate?.day.length < 2 ? `0${startDate?.day}` : startDate?.day
+                                }.${
                                   selectionsDate?.month?.indexOf(startDate?.month) + 1 < 10
                                     ? `0${selectionsDate?.month?.indexOf(startDate?.month) + 1}`
                                     : selectionsDate?.month?.indexOf(startDate?.month) + 1
                                 }.${String(startDate?.year).slice(2, 4)}`
-                              : `${+endDate?.day < 10 ? `0${endDate?.day}` : endDate?.day}.${
+                              : `${+endDate?.day.length < 2 ? `0${endDate?.day}` : endDate?.day}.${
                                   selectionsDate?.month?.indexOf(endDate?.month) + 1 < 10
                                     ? `0${selectionsDate?.month?.indexOf(endDate?.month) + 1}`
                                     : selectionsDate?.month?.indexOf(endDate?.month) + 1

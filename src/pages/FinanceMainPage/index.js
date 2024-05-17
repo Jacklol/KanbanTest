@@ -178,10 +178,10 @@ export const FinanceMainPage = () => {
                   navigate('/demand', { state: { prevPath: pathname } });
                 }}
                 icon={{
-                  type: TypesIcon.INFO,
-                  viewBox: '0 0 17 50',
+                  type: TypesIcon.INFOCURSIVE,
+                  viewBox: '0 0 17 25',
                   width: px(17),
-                  height: px(50),
+                  height: px(25),
                 }}
                 className="text-[#0A84FE]"
               />

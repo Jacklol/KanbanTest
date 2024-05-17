@@ -11,20 +11,25 @@ export const SearchInputResults = ({
   searchInputResults,
   setSearchInputOpen,
   clearSearchInput,
+  setShowSearch,
 }) => (
   <div className="search-input-results-container-overflow">
     <div
       className={`search-input-results-container ${searchInputResults.length <= 0 && 'no-items'}`}
     >
-      {searchInputResults.map((searchInputResult, key) => (
-        <SearchInputResultsItem
-          key={key}
-          svg={searchInputResult.svg}
-          title={searchInputResult.name}
-          location={searchInputResult.region}
-          eventTypeId={searchInputResult.eventTypeId}
-        />
-      ))}
+      {searchInputResults
+        .filter(result => !result.deletedAt)
+        .map((searchInputResult, key) => (
+          <SearchInputResultsItem
+            key={key}
+            svg={searchInputResult.svg}
+            title={searchInputResult.name}
+            location={searchInputResult.EventContact}
+            object={searchInputResult}
+            eventTypeId={searchInputResult.eventTypeId}
+            setShowSearch={setShowSearch}
+          />
+        ))}
       {searchInputResults.length <= 0 && <SearchInputResultsNoItem />}
       <ScrollButtonsContainer>
         <CircleButton

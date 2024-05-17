@@ -4,6 +4,7 @@ import map1 from '@assets/images/apples-maps.png';
 import glory from '@assets/images/glory.png';
 import map4 from '@assets/images/google-maps.png';
 import clubCardsObject from '@assets/images/object-club-cards.png';
+import statisticsImage from '@assets/images/object-statistics.png';
 import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
@@ -461,12 +462,12 @@ export const ObjectPage = () => {
                           Галерея
                         </p>
                         <Slider
-                          images={object?.EventAttachment?.filter(
-                            item => item.type === 'GALLERY',
-                          )?.map(image => ({
-                            type: 'image',
-                            src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
-                          }))}
+                          images={object?.EventAttachment?.filter(item => item.type === 'GALLERY')
+                            ?.sort((a, b) => a.priority - b.priority)
+                            ?.map(image => ({
+                              type: 'image',
+                              src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
+                            }))}
                           setShowSearch={setShowSearch}
                           // sliderInRegistrationCard
                           sliderInObjectCard
@@ -484,7 +485,8 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {object?.EventNews?.length > 0 && (
+                      {object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.length >
+                        0 && (
                         <p
                           className="container"
                           style={{
@@ -497,13 +499,15 @@ export const ObjectPage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={object?.EventNews?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.map(
+                          image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }),
+                        )}
                       />
                     </div>
                   ),
@@ -564,10 +568,14 @@ export const ObjectPage = () => {
                             <SliderMaps
                               images={object?.EventAttachment?.filter(
                                 item => item.type === 'SCHEMA',
-                              )?.map(item => ({
-                                title: item.title,
-                                src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
-                              }))}
+                              )
+                                ?.sort((a, b) => a.priority - b.priority)
+                                ?.map(item => ({
+                                  title: item.title,
+                                  src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  name: item?.textFileName,
+                                }))}
                             />
                           )}
                       </div>
@@ -578,7 +586,7 @@ export const ObjectPage = () => {
                   title: 'Клубные карты',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
@@ -590,7 +598,7 @@ export const ObjectPage = () => {
                         style={{ width: px(320), height: px(290) }}
                       />
                       {activeTab === 'Клубные карты' && (
-                        <ScrollButtonsContainer>
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               setShowClubCards(true);
@@ -603,7 +611,7 @@ export const ObjectPage = () => {
                             }}
                             className="text-[#0A84FE]"
                           />
-                        </ScrollButtonsContainer>
+                        </div>
                       )}
                     </div>
                   ),
@@ -612,28 +620,46 @@ export const ObjectPage = () => {
                   title: 'Статистика',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      <div
-                        className="rounded-[50%] bg-[#A1C935]"
-                        style={{ margin: `0 auto ${px(20)} auto`, width: px(250), height: px(250) }}
-                      />
                       <p
                         className="text-center font-normal"
-                        style={{ marginBottom: px(28), fontSize: px(15), lineHeight: px(20) }}
+                        style={{
+                          marginBottom: px(-20),
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          position: 'relative',
+                        }}
                       >
                         Аналитика. Опыт. Исследования
                       </p>
+                      <img src={statisticsImage} alt="statistics" style={{ width: '100%' }} />
+
                       <p
                         className="text-center font-normal text-[#0A84FE]"
-                        style={{ fontSize: px(15), lineHeight: px(20) }}
+                        style={{ fontSize: px(15), lineHeight: px(20), marginTop: px(30) }}
                       >
-                        Доступна в Текущих и Прошлых Бронях
+                        Доступна по Подписке
                       </p>
+                      {activeTab === 'Статистика' && (
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
+                          <CircleButton
+                            onClick={() => {
+                              // setShowClubCards(true);
+                            }}
+                            icon={{
+                              type: TypesIcon.RUBLE,
+                              width: px(24),
+                              height: px(24),
+                            }}
+                            className="text-[#0A84FE]"
+                          />
+                        </div>
+                      )}
                     </div>
                   ),
                 },
@@ -668,7 +694,11 @@ export const ObjectPage = () => {
                       >
                         {`${
                           object?.EventContact?.country ? `${object?.EventContact?.country}, ` : ''
-                        }${object?.EventContact?.region ? `${object?.EventContact?.region}, ` : ''}
+                        }${
+                          object?.EventContact?.region
+                            ? `${object?.EventContact?.region} регион, `
+                            : ''
+                        }
                         ${
                           object?.EventContact?.district
                             ? `${object?.EventContact?.district}, `

@@ -11,6 +11,7 @@ export const CircleButton = ({
   icon,
   children,
   style,
+  noFill,
   img,
   ...props
 }) => (
@@ -30,11 +31,9 @@ export const CircleButton = ({
     {!img && (
       <Icon
         {...icon}
-        className={`${
-          icon?.className || ''
-        } group-active:[&_*]:fill-white group-active:[&_*]:stroke-white ${
-          active ? '[&_*]:!fill-white [&_*]:!stroke-white' : ''
-        }`}
+        className={`${icon?.className || ''} ${
+          noFill ? 'group-active:[&_*]:fill-[#39ca1c]' : 'group-active:[&_*]:fill-white'
+        } group-active:[&_*]:stroke-white ${active ? '[&_*]:!fill-white [&_*]:!stroke-white' : ''}`}
       />
     )}
   </button>

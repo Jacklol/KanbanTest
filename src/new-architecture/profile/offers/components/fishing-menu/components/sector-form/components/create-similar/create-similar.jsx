@@ -68,7 +68,6 @@ export const CreateSimilar = ({ onSubmit }) => {
             borderRadius={0}
             color="#000"
             bgColor="#fff"
-            disabled={!value}
             onClick={() => setValue()}
           >
             Очистить
@@ -80,6 +79,7 @@ export const CreateSimilar = ({ onSubmit }) => {
             height={60}
             borderRadius={0}
             color="#fff"
+            disabled={!value}
             onClick={() =>
               onSubmit(
                 selectedLocation?.sections?.find(

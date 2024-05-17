@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 
@@ -7,9 +7,11 @@ import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../Icon';
+import { Popup } from '../../../new-architecture/shared';
 
 export const NotificationTypeInvite = ({ item }) => {
   const dispatch = useDispatch();
+  const [showOkPopup, setShowOkPopup] = useState(false);
   const notificationMessage = useMemo(
     () => ({
       message: item?.body?.message || '',
@@ -49,11 +51,22 @@ export const NotificationTypeInvite = ({ item }) => {
           onClick={() => {
             // handleAcceptInvite(item?.additionalLink);
             dispatch(acceptAdmins({ link: item?.additionalLink.slice(1) }));
+            setShowOkPopup(true);
           }}
           style={{ display: 'inline', marginLeft: px(5) }}
         >
           Ок
         </p>
+        {showOkPopup && (
+          <Popup
+            onClose={() => setShowOkPopup(false)}
+            data={{
+              title: 'Поздравляем! Вы стали администратором кабинета.',
+              buttonLeftText: 'Ок',
+              single: true,
+            }}
+          />
+        )}
       </div>
     </div>
   );

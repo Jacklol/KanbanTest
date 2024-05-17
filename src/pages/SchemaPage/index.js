@@ -1,25 +1,21 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable no-await-in-loop */
 // eslint-disable-next-line import/no-extraneous-dependencies
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
-import { addAttachment, deleteAttachment, updateAttachment } from '../../actions/attachment';
+import { addAttachment, deleteAttachment } from '../../actions/attachment';
 import {
   addCompetitionAttachment,
   deleteCompetitionAttachment,
   getCompetitionCabinet,
-  updateCompetitionAttachment,
 } from '../../actions/competition';
 import { getEvent } from '../../actions/event';
-import {
-  addGuideAttachment,
-  deleteGuideAttachment,
-  getGuideCabinet,
-  updateGuideAttachment,
-} from '../../actions/guide';
+import { addGuideAttachment, deleteGuideAttachment, getGuideCabinet } from '../../actions/guide';
 import { Button } from '../../components';
+import { FileUpload } from '../../components/file-upload';
 import { px } from '../../constants/Px';
 import { updateCompetition } from '../../new-architecture/profile/edit/components/competition-form/services/competition.service';
 import { updateGuide } from '../../new-architecture/profile/edit/components/guide-form/services/guide.service';
@@ -32,6 +28,14 @@ import { competitionSchemasSelector } from '../../selectors/competition';
 import { schemaObjectSelector } from '../../selectors/get-event';
 import { guideSchemasSelector } from '../../selectors/guide';
 
+const getFileFromUrl = async (url, name, defaultType = 'image/jpeg') => {
+  const response = await fetch(url);
+  const data = await response.blob();
+  return new File([data], name, {
+    type: data.type || defaultType,
+  });
+};
+
 export const SchemaPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -39,6 +43,8 @@ export const SchemaPage = () => {
   const [index, setIndex] = useState(0);
   const id = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
+  const [sliderController, setSliderController] = useState();
+  const didStateEvent = useRef(false);
 
   const schema = useSelector(
     activeType === 'competition' || activeType === 'administeredCompetition'
@@ -48,39 +54,83 @@ export const SchemaPage = () => {
         : guideSchemasSelector,
   );
 
-  const [images, setImages] = useState(
-    schema?.map((item, key) => ({
-      src: item?.src,
-      key,
-    })),
+  const [images, setImages] = useState([]);
+
+  const currentImage = useMemo(() => images?.[index], [index, JSON.stringify(images)]);
+
+  const [titles, setTitles] = useState({});
+  const [files, setFiles] = useState({});
+
+  const setTitle = value => {
+    const newTitles = { ...titles };
+    newTitles[currentImage?.key || 0] = value;
+    setTitles(newTitles);
+  };
+
+  const setFile = value => {
+    const newFiles = { ...files };
+    newFiles[currentImage?.key || 0] = value;
+    setFiles(newFiles);
+  };
+
+  const currentTitle = useMemo(
+    () => titles?.[currentImage?.key || 0] || '',
+    [currentImage?.key, JSON.stringify(titles)],
   );
 
-  useEffect(() => {
+  const currentFile = useMemo(
+    () => files?.[currentImage?.key || 0],
+    [currentImage?.key, JSON.stringify(files)],
+  );
+
+  useLayoutEffect(() => {
     setImages(
       schema?.map((item, key) => ({
         src: item?.src,
         key,
       })),
     );
+    setTitles(Object.fromEntries(schema?.map((item, key) => [key, item?.title || '']) || []));
+
+    (async () => {
+      const newFiles = Object.fromEntries(
+        (await Promise.all(
+          schema?.map(async (item, key) => {
+            const pdfFile = await getFileFromUrl(
+              `${process.env?.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+              item?.textFileName,
+            );
+
+            return [key, pdfFile];
+          }) || [],
+        )) || [],
+      );
+
+      setFiles(newFiles);
+    })();
   }, [schema]);
 
-  const [inputsData, setInputsData] = useState({
-    title: schema && (schema[index]?.title || ''),
-  });
-
-  useEffect(
-    () =>
-      setInputsData({
-        title: schema && (schema[index]?.title || ''),
-      }),
-    [index, schema],
-  );
-
   useEffect(() => {
-    setInputsData({
-      title: schema?.find(item => item?.src === images[index]?.src)?.title || '',
-    });
-  }, [JSON.stringify(images), index]);
+    if (didStateEvent.current) return;
+
+    if (
+      state?.fields?.schemas?.length &&
+      sliderController?.setCurrentKey &&
+      sliderController?.addImage &&
+      sliderController?.slider?.slides?.length === state?.fields?.schemas?.length
+    ) {
+      if (state?.schemasIndex === -1 && images?.length > 0) {
+        sliderController?.addImage();
+      } else if (state?.schemasIndex !== undefined) {
+        sliderController?.slider?.slideTo?.(state?.schemasIndex);
+      }
+      didStateEvent.current = true;
+    }
+  }, [
+    sliderController?.slider?.slides?.length,
+    sliderController?.addImage,
+    sliderController?.setCurrentKey,
+  ]);
 
   const handleNavigateObject = async () => {
     if (state?.prevPath) {
@@ -92,111 +142,74 @@ export const SchemaPage = () => {
             : '/user-guide',
       );
     } else {
-      if (activeType === 'object' || activeType === 'administeredObject')
+      /* if (activeType === 'object' || activeType === 'administeredObject')
         await updateProfile(dispatch, state?.object, state?.fields);
       if (activeType === 'competition' || activeType === 'administeredCompetition')
         await updateCompetition(dispatch, state?.competition, state?.fields);
       if (activeType === 'guide' || activeType === 'administeredGuide')
-        await updateGuide(dispatch, state?.guide, state?.fields);
+        await updateGuide(dispatch, state?.guide, state?.fields); */
       navigate(`/profile/edit`);
     }
   };
 
-  const del = async () => {
-    const removedId = { id: schema?.find(item => item?.src === images[index]?.src)?.id };
+  const clearAttachement = async removedId => {
     if (activeType === 'competition' || activeType === 'administeredCompetition') {
-      await dispatch(deleteCompetitionAttachment(removedId));
+      await dispatch(deleteCompetitionAttachment({ id: removedId }));
       await dispatch(getCompetitionCabinet({ id }));
     }
     if (activeType === 'object' || activeType === 'administeredObject') {
-      await dispatch(deleteAttachment(removedId));
+      await dispatch(deleteAttachment({ id: removedId }));
       await dispatch(getEvent({ id }));
     }
     if (activeType === 'guide' || activeType === 'administeredGuide') {
-      await dispatch(deleteGuideAttachment(removedId));
+      await dispatch(deleteGuideAttachment({ id: removedId }));
       await dispatch(getGuideCabinet({ id }));
     }
-    handleNavigateObject();
   };
 
   const handleClear = () => {
-    del();
+    clearAttachement(schema?.find(item => item?.src === images[index]?.src)?.id);
   };
 
   const handleSave = async () => {
-    if (schema && schema[index]?.id && images[index].src) {
-      for (const [i, image] of images.entries()) {
-        const formDateFile = new FormData();
-        formDateFile.append('file', await urlToBlob(image.src));
-        formDateFile.append(
-          'title',
-          i === index
-            ? inputsData?.title
-            : schema?.find(item => item?.src === image?.src)?.title || inputsData?.title,
-        );
-        formDateFile.append('priority', i);
-        formDateFile.append('eventId', id);
-        formDateFile.append('cabinetId', id);
-        formDateFile.append('type', 'SCHEMA');
+    const payload = images
+      ?.map(({ src, key }) => ({
+        image: src,
+        title: titles[Number(key)],
+        file: files[Number(key)],
+      }))
+      .filter(({ image, title }) => image && title);
 
-        const updatedAttachment = {
-          data: formDateFile,
-          id: schema?.find(item => item?.src === image?.src)?.id,
-        };
-        if (schema?.find(item => item?.src === image?.src)?.id)
-          await dispatch(
-            activeType === 'competition' || activeType === 'administeredCompetition'
-              ? updateCompetitionAttachment(updatedAttachment)
-              : activeType === 'object' || activeType === 'administeredObject'
-                ? updateAttachment(updatedAttachment)
-                : updateGuideAttachment(updatedAttachment),
-          );
-        else {
-          const { payload } = await dispatch(
-            activeType === 'competition' || activeType === 'administeredCompetition'
-              ? addCompetitionAttachment(formDateFile)
-              : activeType === 'object' || activeType === 'administeredObject'
-                ? addAttachment(formDateFile)
-                : addGuideAttachment(formDateFile),
-          );
-        }
-      }
-      dispatch(
+    // DELETE ALL ATTACHEMENTS
+    await Promise.all(schema?.map(s => clearAttachement(s.id)));
+
+    for (const [i, { image, title, file }] of payload.entries()) {
+      const formData = new FormData();
+      formData.append('file', await urlToBlob(image, i));
+      formData.append('pdf', file, encodeURIComponent(file.name));
+      formData.append('title', title);
+      formData.append('priority', i);
+      formData.append('eventId', id);
+      formData.append('cabinetId', id);
+      formData.append('type', 'SCHEMA');
+
+      await dispatch(
         activeType === 'competition' || activeType === 'administeredCompetition'
-          ? getCompetitionCabinet({ id })
+          ? addCompetitionAttachment(formData)
           : activeType === 'object' || activeType === 'administeredObject'
-            ? getEvent({ id })
-            : getGuideCabinet({ id }),
+            ? addAttachment(formData)
+            : addGuideAttachment(formData),
       );
-      handleNavigateObject();
-    } else {
-      const formDateFile = new FormData();
-      formDateFile.append('file', await urlToBlob(images[index].src, index));
-      formDateFile.append('title', inputsData?.title);
-      formDateFile.append('eventId', id);
-      formDateFile.append('cabinetId', id);
-      formDateFile.append('type', 'SCHEMA');
-      formDateFile.append('priority', index);
-      if (activeType === 'competition' || activeType === 'administeredCompetition') {
-        const { payload } = await dispatch(addCompetitionAttachment(formDateFile));
-        dispatch(getCompetitionCabinet({ id }));
-        if (payload?.status === 201) {
-          handleNavigateObject();
-        }
-      } else if (activeType === 'guide' || activeType === 'administeredGuide') {
-        const { payload } = await dispatch(addGuideAttachment(formDateFile));
-        dispatch(getGuideCabinet({ id }));
-        if (payload?.status === 201) {
-          handleNavigateObject();
-        }
-      } else {
-        const { payload } = await dispatch(addAttachment(formDateFile));
-        dispatch(getEvent({ id }));
-        if (payload?.status === 201) {
-          handleNavigateObject();
-        }
-      }
     }
+
+    await dispatch(
+      activeType === 'competition' || activeType === 'administeredCompetition'
+        ? getCompetitionCabinet({ id })
+        : activeType === 'object' || activeType === 'administeredObject'
+          ? getEvent({ id })
+          : getGuideCabinet({ id }),
+    );
+    handleNavigateObject();
   };
 
   useEffect(() => {
@@ -242,15 +255,15 @@ export const SchemaPage = () => {
           </div>
 
           <DynamicImageSlider
-            schemas
             withText
             crop={{ width: 141, height: 215 }}
-            clearText={() => setInputsData({ title: '' })}
+            clearText={() => setTitle('')}
             items={schema?.map(item => ({
               src: `${item.src}`,
             }))}
             onSwipe={setIndex}
             onChange={setImages}
+            onController={setSliderController}
           />
 
           <div
@@ -296,10 +309,20 @@ export const SchemaPage = () => {
                 paddingLeft: px(18),
                 paddingRight: px(18),
               }}
-              value={inputsData.title}
-              onChange={title =>
-                setInputsData({ ...inputsData, title: capitalizeFirstLetter(title) })
-              }
+              value={currentTitle}
+              onChange={title => setTitle(capitalizeFirstLetter(title))}
+            />
+            <FileUpload
+              uploadButton="Прикрепить PDF"
+              single
+              uploadButtonStyle={{
+                fontSize: px(15),
+                lineHeight: px(18),
+              }}
+              accept="application/pdf"
+              selectedFiles={currentFile ? [currentFile] : []}
+              setSelectedFiles={cb => setFile(cb([currentFile])[1])}
+              styles={{ marginTop: px(20) }}
             />
           </div>
         </div>
@@ -311,10 +334,10 @@ export const SchemaPage = () => {
         >
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={30}
+            marginTop={0}
             height={60}
             borderRadius={0}
-            disabled={images && (!images[index]?.src || !inputsData?.title)}
+            disabled={images && (!images[index]?.src || !currentTitle || !currentFile)}
             onClick={() => {
               handleSave();
             }}
@@ -337,7 +360,7 @@ export const SchemaPage = () => {
               onClick={handleClear}
               onKeyDown={handleClear}
             >
-              Удалить карту
+              Удалить
             </div>
           </div>
         </div>
