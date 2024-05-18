@@ -277,7 +277,7 @@ export const HomePage = () => {
                     video={item.isVideoLink}
                     onClick={() => {
                       if (item.link === '[booking]') setShowVideo(true);
-                      else if (item.isVideoLink) {
+                      else if (item.isVideoLink && item.link) {
                         const url = new URL(item.link);
                         const searchParams = url.searchParams.get('v');
                         setVideoLink(searchParams);
