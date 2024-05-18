@@ -706,8 +706,8 @@ export const HomePage = () => {
         )}
         {showFrame && (
           <div
-            className="fixed z-[100] flex w-full flex-col justify-center bg-black"
-            style={{ height: '100dvh' }}
+            className="fixed z-[100] flex flex-col justify-center bg-black"
+            style={{ height: '100dvh', width: px(320) }}
           >
             <div
               style={{ top: px(19), right: px(28) }}
@@ -727,6 +727,10 @@ export const HomePage = () => {
             </div>
             <div className="">
               <iframe
+                style={{
+                  width: '100%',
+                  height: px(320),
+                }}
                 ref={frameRef}
                 title="video"
                 id="player"
