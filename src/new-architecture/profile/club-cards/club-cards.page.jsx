@@ -150,7 +150,7 @@ export const ClubCardsPage = () => {
               paddingRight: px(27),
             }}
           />
-          {sortedCards?.length > 0 ? (
+          {sortedCards?.filter(card => card.status !== 'INVITED')?.length > 0 ? (
             <>
               <div
                 className="w-full"
