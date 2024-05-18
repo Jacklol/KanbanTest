@@ -286,6 +286,7 @@ export const HomePage = () => {
                     }}
                     style={{
                       width: item.width === 'half' ? px(141) : px(290),
+                      height: px(item.height),
                       borderRadius: item.border === 'rounded' ? px(20) : px(0),
                     }}
                     src={`${item?.image?.data?.attributes?.url}`}
