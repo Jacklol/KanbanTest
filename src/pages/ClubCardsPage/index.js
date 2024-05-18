@@ -53,6 +53,11 @@ export const ClubCardsPage = () => {
     [cards, sortOption, cardHolderId],
   );
   const sortedClubCardHolders = useMemo(() => {
+    /*     if (sortOption.id === 2) {
+      return sortedCards[activeIndex]?.ClubCardHolders?.sort(
+        sortOption.cb,
+      );
+    } */
     if (sortOption.id === 5) {
       return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
         sortOption.cb,
@@ -68,7 +73,11 @@ export const ClubCardsPage = () => {
         .filter(c => new Date(c?.openUntill) < new Date())
         .sort(sortOption.cb);
     }
-    return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
+    return (
+      sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null)?.sort(
+        sortOption.cb,
+      ) ?? []
+    );
   }, [cards, activeIndex, sortOption, cardHolderId]);
 
   const slider = useMemo(
@@ -92,7 +101,7 @@ export const ClubCardsPage = () => {
     }
   }, [activeId, cardHolderId]);
 
-  console.log(sortedClubCardHolders);
+  console.log(sortedCards);
 
   return (
     <>
@@ -186,9 +195,11 @@ export const ClubCardsPage = () => {
               }}
               className="flex flex-col"
             >
-              {sortedClubCardHolders?.filter(item => item.status === 'ACTIVE').length > 0 ? (
+              {sortedClubCardHolders?.filter(
+                item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
+              ).length > 0 ? (
                 sortedClubCardHolders
-                  ?.filter(item => item.status === 'ACTIVE')
+                  ?.filter(item => item.status === 'ACTIVE' || item.status === 'BLOCKED')
                   ?.map(item => (
                     <LoyaltyCard
                       key={item?.id}

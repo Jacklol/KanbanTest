@@ -74,17 +74,17 @@ export const ClubCardsPage = () => {
     }
     if (sortOption.id === 6) {
       return cards && cards.length > 0
-        ? cards.filter(c => c.deletedAt !== null).sort(sortOption.cb)
+        ? cards.filter(c => c.deletedAt !== null && c.status !== 'BLOCKED').sort(sortOption.cb)
         : [];
     }
     if (sortOption.id === 7) {
       return cards && cards.length > 0
-        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date())
+        ? cards.filter(card => card.openUntill !== null && new Date(card.openUntill) <= new Date() && c.status !== 'BLOCKED')
         : [];
     }
     return cards
       ?.slice()
-      .filter(card => card.deletedAt === null)
+      .filter(card => card.deletedAt === null && card.status !== 'BLOCKED')
       .sort(sortOption.cb);
   }, [cards, sortOption]);
 
@@ -102,7 +102,7 @@ export const ClubCardsPage = () => {
   const slider = useMemo(
     () =>
       sortedCards
-        ?.filter(card => card.status === 'ACTIVE')
+        ?.filter(card => card.status === 'ACTIVE' || card.status === 'BLOCKED')
         ?.map(card => ({
           data: {
             bgImg: card?.card?.image?.url,

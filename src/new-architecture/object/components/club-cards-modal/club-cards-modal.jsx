@@ -85,7 +85,7 @@ export const ClubCardsModal = ({ show, onClose }) => {
                 }}
                 className="text-center font-light"
               >
-                Виды карт
+                Виды карт111
                 <br /> и привилегии
               </p>
               <TruncatedText

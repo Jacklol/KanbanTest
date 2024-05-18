@@ -16,6 +16,7 @@ import {
   selectionsDate,
   timeDate,
 } from '../../../../../constants/Component';
+import { formattedExpirationDate } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
@@ -23,7 +24,6 @@ import { BackButton } from '../../../back-button';
 import { Button } from '../../../button';
 import { CardInformation } from '../../../card-information';
 import { CircleButton } from '../../../circle-button';
-import { formattedExpirationDate } from '../../../../../constants/Function';
 
 export const ClubCardViewModal = ({
   data,
@@ -103,7 +103,7 @@ export const ClubCardViewModal = ({
       message: cardHolderId && cardHolderId?.message,
       blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,
       deletedAt: cardHolderId ? cardHolderId?.deletedAt : data?.card?.deletedAt,
-      status: cardHolderId ? cardHolderId?.status : data?.card?.status,
+      status: cardHolderId ? cardHolderId?.status : data?.status,
       contacts: cardHolderId
         ? cardHolderId?.card?.event?.EventContact
         : data?.card?.event?.EventContact,
@@ -173,7 +173,7 @@ export const ClubCardViewModal = ({
   };
   const [showInfo, setShowInfo] = useState(false);
 
-  console.log(clubCardData?.logoUrl);
+  console.log(clubCardData);
 
   return (
     <>
@@ -352,12 +352,14 @@ export const ClubCardViewModal = ({
                           id: 1,
                           title: { label: 'Имя карты' },
                           value: clubCardData?.cardName,
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: clubCardData?.cardDiscount,
                           color: '#FA0202',
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
                           id: 3,
@@ -366,6 +368,7 @@ export const ClubCardViewModal = ({
                             clubCardData?.activeDate,
                             clubCardData?.openUntill,
                           ),
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
                         /* {
                           id: 4,
