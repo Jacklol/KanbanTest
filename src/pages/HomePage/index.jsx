@@ -71,7 +71,10 @@ export const HomePage = () => {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
+  const frameRef = useRef();
+  const [videoLink, setVideoLink] = useState('');
   const [showVideo, setShowVideo] = useState(false);
+  const [showFrame, setShowFrame] = useState(false);
   const [sliderImages, setSliderImages] = useState([]);
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
@@ -183,22 +186,29 @@ export const HomePage = () => {
   }, [showSearch]);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
-      .then(response => response.json())
-      .then(data => {
-        setSliderImages(
-          data?.data?.attributes?.slider?.images?.data?.map(item => ({
-            type: 'image',
-            src: `${item?.attributes?.url}`,
-          })),
-        );
-        setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
-        setTitle(data?.data?.attributes?.title_subtitle?.title);
-        setSubtitle(data?.data?.attributes?.title_subtitle?.subtitle);
-        setFormTitle(data?.data?.attributes?.newslettter_form?.title);
-        setFormSubtitle(data?.data?.attributes?.newslettter_form?.subtitle);
-        setBlock(data?.data?.attributes?.blocks);
-      });
+    const fetchReq = async () => {
+      try {
+        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
+          .then(response => response.json())
+          .then(data => {
+            setSliderImages(
+              data?.data?.attributes?.slider?.images?.data?.map(item => ({
+                type: 'image',
+                src: `${item?.attributes?.url}`,
+              })),
+            );
+            setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
+            setTitle(data?.data?.attributes?.title_subtitle?.title);
+            setSubtitle(data?.data?.attributes?.title_subtitle?.subtitle);
+            setFormTitle(data?.data?.attributes?.newslettter_form?.title);
+            setFormSubtitle(data?.data?.attributes?.newslettter_form?.subtitle);
+            setBlock(data?.data?.attributes?.blocks);
+          });
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchReq();
   }, []);
 
   if (auth && (activeType === 'object' || activeType === 'administeredObject'))
@@ -264,16 +274,22 @@ export const HomePage = () => {
                   <ImageBlock
                     key={item.id}
                     className="cursor-pointer"
-                    video={item.video_link}
+                    video={item.isVideoLink}
                     onClick={() => {
-                      if (item.video_link === '[booking]') setShowVideo(true);
+                      if (item.link === '[booking]') setShowVideo(true);
+                      else if (item.isVideoLink) {
+                        const url = new URL(item.link);
+                        const searchParams = url.searchParams.get('v');
+                        setVideoLink(searchParams);
+                        setShowFrame(true);
+                      }
                     }}
                     style={{
                       width: item.width === 'half' ? px(141) : px(290),
                       borderRadius: item.border === 'rounded' ? px(20) : px(0),
                     }}
                     src={`${item?.image?.data?.attributes?.url}`}
-                    adLink={item.video_link === '[booking]' || item.video_link}
+                    adLink={item.isVideoLink || item.link}
                   />
                 ))}
               {/* <ImageBlock
@@ -687,6 +703,44 @@ export const HomePage = () => {
           >
             <source src="/home-video.mp4" type="video/mp4" />
           </video>
+        )}
+        {showFrame && (
+          <div
+            className="fixed z-[100] flex w-full flex-col justify-center bg-black"
+            style={{ height: '100dvh' }}
+          >
+            <div
+              style={{ top: px(19), right: px(28) }}
+              className="absolute z-[70]"
+              aria-hidden
+              onClick={() => setShowFrame(false)}
+              onKeyDown={() => setShowFrame(false)}
+            >
+              <Icon
+                type={TypesIcon.CROSS}
+                width={px(17)}
+                height={px(17)}
+                viewBox="0 0 17 17"
+                color="white"
+                fill="white"
+              />
+            </div>
+            <div className="">
+              <iframe
+                ref={frameRef}
+                title="video"
+                id="player"
+                type="text/html"
+                width="320"
+                height="320"
+                allow="autoplay"
+                playing
+                allowfullscreen
+                src={`http://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
+                frameborder="0"
+              />
+            </div>
+          </div>
         )}
       </div>
     );

@@ -50,22 +50,29 @@ export const Footer = () => {
   }, [pathname]);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_ADMIN}/api/footer?populate=deep`)
-      .then(response => response.json())
-      .then(data => {
-        setCopyright(data?.data?.attributes?.copyright);
-      });
+    const fetchReq = async () => {
+      try {
+        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/footer?populate=deep`)
+          .then(response => response.json())
+          .then(data => {
+            setCopyright(data?.data?.attributes?.copyright);
+          });
 
-    fetch(`${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep`)
-      .then(response => response.json())
-      .then(d => {
-        setLinks(
-          d?.data?.map(item => ({
-            title: item?.attributes?.title,
-            link: item?.attributes?.page_link_prefix,
-          })),
-        );
-      });
+        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep`)
+          .then(response => response.json())
+          .then(d => {
+            setLinks(
+              d?.data?.map(item => ({
+                title: item?.attributes?.title,
+                link: item?.attributes?.page_link_prefix,
+              })),
+            );
+          });
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchReq();
   }, []);
 
   console.log(links);
