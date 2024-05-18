@@ -1,11 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { io } from 'socket.io-client';
 
 import { authSelector } from '../selectors/auth';
 
 const useNotificationCount = trigger => {
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const auth = useSelector(authSelector);
+  /* const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
+    withCredentials: true,
+    extraHeaders: {
+      "X-User-Id": "774",
+    },
+  });
+  socket.on('connect', console.log('unreadCount')); */
+  /* const socket = io('https://devspx.yudgin.com/', { "X-User-Id": 774 });
+  socket.on('unreadCount', arg => {
+    console.log(arg); // world
+  }); */
 
   const onMessage = useCallback(event => {
     try {
