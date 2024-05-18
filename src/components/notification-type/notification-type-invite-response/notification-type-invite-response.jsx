@@ -22,7 +22,7 @@ export const NotificationTypeInviteResponse = ({ item }) => {
                 : 'Льготная'
           }`
         : '',
-      cardStatus: item?.body?.cardStatus ? `Статус картыяя: ${item?.body?.cardStatus}%` : '',
+      cardStatus: item?.body?.cardStatus ? `Статус карты: ${item?.body?.cardStatus}%` : '',
       cardActiveDate: item?.body?.cardActiveDate
         ? `Срок действия карты: ${format2DigitDate(item?.body?.openUntill)}`
         : '',
