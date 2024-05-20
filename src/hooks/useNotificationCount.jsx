@@ -18,7 +18,7 @@ const useNotificationCount = trigger => {
             origin: 'http://localhost:3000',
           },
           extraHeaders: {
-            'X-User-Id': profile.id,
+            'X-User-Id': profile?.id,
           },
         });
 
