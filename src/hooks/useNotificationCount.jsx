@@ -5,7 +5,7 @@ import { authSelector } from '../selectors/auth';
 
 const useNotificationCount = trigger => {
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
-  const auth = useSelector(authSelector);
+  /* const auth = useSelector(authSelector);
 
   const onMessage = useCallback(event => {
     try {
@@ -38,7 +38,7 @@ const useNotificationCount = trigger => {
     }
   }, [onMessage, onError]);
 
-  useEffect(() => setUnreadNotificationsCount(0), [trigger]);
+  useEffect(() => setUnreadNotificationsCount(0), [trigger]); */
 
   return unreadNotificationsCount;
 };

@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat, FixTruncate } from './line-component';
+import { AddressLineFormat, FixTruncate, GuideTruncate } from './line-component';
 import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({
@@ -111,21 +111,7 @@ export const CardGuide = ({
           >
             {title && (
               <>
-                <p
-                  style={{
-                    fontSize: px(20),
-                    height: px(40),
-                    lineHeight: px(20),
-                  }}
-                  className="line-clamp-2 font-bold opacity-100"
-                >
-                  <FixTruncate
-                    fixTruncateKey={fixTruncateKey}
-                    title={title}
-                    linesQuantity={2}
-                    spanClass="break-all"
-                  />
-                </p>
+                <GuideTruncate fixTruncateKey={fixTruncateKey} title={title} linesQuantity={2} />
               </>
             )}
             <div style={{ marginTop: px(2) }}>
