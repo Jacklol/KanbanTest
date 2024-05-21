@@ -12,7 +12,7 @@ const useNotificationCount = trigger => {
 
   useEffect(() => {
     const socketFunction = async () => {
-      if (auth) {
+      if (auth && profile?.id) {
         const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
           cors: {
             origin: 'http://localhost:3000',
@@ -30,13 +30,14 @@ const useNotificationCount = trigger => {
         socket?.on('unreadCount', onFooEvent);
 
         return () => {
+          socket?.disconnect();
           socket?.off('unreadCount', onFooEvent);
         };
       }
     };
 
     socketFunction();
-  }, [profile]);
+  }, [JSON.stringify(profile)]);
 
   /* const onMessage = useCallback(event => {
     try {
