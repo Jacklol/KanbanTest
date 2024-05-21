@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import { getProfileById } from '../actions/profile';
 import { cardHolderFind, getCardHolder } from '../api/card-holder';
 import { px } from '../constants/Px';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
@@ -7,12 +9,14 @@ import { TypesIcon } from '../types/TypesIcon';
 import { Button } from './button';
 import { CustomAlert } from './custom-alert';
 import { Icon } from './Icon';
+import { PhoneInput } from './phoneInput';
 import { Modal } from './portals';
 import { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
 import { StyledInput } from './styled-input';
 
 export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => {
   const [showAlert, setShowAlert] = useState(false);
+  const [notFoundAlert, setNotFoundAlert] = useState(false);
   const [searchNumberCardValue, setSearchNumberCardValue] = useState('');
   const [searchPhoneNumberValue, setSearchPhoneNumberValue] = useState('');
   const [searchProfileIdValue, setSearchProfileIdValue] = useState('');
@@ -20,23 +24,26 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
   const [receivedProfileId, setReceivedProfileId] = useState([]);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [showProfileClubCardsView, setShowProfileClubCardsView] = useState(false);
+  const dispatch = useDispatch();
+  const [isValid, setIsValid] = useState(true);
 
   const onClickButtonGetProfileCardHolders = async () => {
     try {
       if (searchPhoneNumberValue === '' && searchProfileIdValue === '') {
         setShowAlert(true);
       } else {
-        const formattedPhoneNumber = searchPhoneNumberValue.replaceAll('+', '');
+        const formattedPhoneNumber = searchPhoneNumberValue.replaceAll(/\D/g, '');
         const response = await cardHolderFind({
           profileId: searchProfileIdValue,
           phone: formattedPhoneNumber,
         });
 
-        if (response && response.data) {
+        if (response && response.data && response.data.length > 0) {
           setReceivedProfileId(response.data);
           setShowProfileClubCardsView(true);
+          onClose();
         } else {
-          setShowAlert(true);
+          setNotFoundAlert(true);
         }
       }
     } catch (error) {
@@ -54,7 +61,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
           setReceivedCardHolder(response.data);
           setShowCardTypeView(true);
         } else {
-          setShowAlert(true);
+          setNotFoundAlert(true);
         }
       }
     } catch (error) {
@@ -106,7 +113,7 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             }}
             className="flex flex-col"
           >
-            <StyledInput
+            {/* <StyledInput
               placeholder={profileId ? 'Номер карты' : 'Номер телефона'}
               onChange={e => {
                 if (profileId) {
@@ -117,20 +124,52 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                 }
               }}
               value={profileId ? searchNumberCardValue : searchPhoneNumberValue}
-            />
+            /> */}
+            {profileId ? (
+              <StyledInput
+                placeholder="Номер карты"
+                onChange={e => setSearchNumberCardValue(e.target.value.replaceAll(/\D/g, ''))}
+                value={searchNumberCardValue}
+              />
+            ) : (
+              <PhoneInput
+                setPhone={setSearchPhoneNumberValue}
+                handleChangePhone={event => {
+                  setSearchPhoneNumberValue(event.target.value);
+                  setSearchProfileIdValue('');
+                }}
+                phone={searchPhoneNumberValue}
+              />
+            )}
 
             <StyledInput
               disabled={profileId}
               textOpacity={profileId ? '#000000' : '#ffffff'}
               placeholder={profileId || 'ID кабинета'}
-              onChange={e => {
+              onChange={async e => {
                 if (!profileId) {
                   setSearchPhoneNumberValue('');
-                  setSearchProfileIdValue(e.target.value);
+                  setSearchProfileIdValue(e.target.value.replaceAll(/\D/g, ''));
+                  const rezult = await dispatch(
+                    getProfileById({ id: e.target.value.replaceAll(/\D/g, '') }),
+                  );
+                  setIsValid(rezult?.payload?.status === 200);
                 }
               }}
-              value={profileId || searchProfileIdValue}
+              value={profileId ? `ID: ${profileId}` : searchProfileIdValue}
+              error={!isValid}
             />
+
+            {/* <StyledInput
+              numberType
+              onChange={e => changeHandler(e)}
+              value={value}
+              placeholder="Введите ID кабинета ..."
+              textOpacity={50}
+              placeholderOpacity={50}
+              isSettingsProfilePage
+              error={!isValid}
+            /> */}
           </div>
           <p
             style={{
@@ -156,7 +195,6 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
                   onClickButtonGetCardHolder();
                 } else {
                   onClickButtonGetProfileCardHolders();
-                  onClose();
                 }
               }}
             >
@@ -169,15 +207,17 @@ export const SearchCardModal = ({ isOpen, onClose, buttonTitle, profileId }) => 
             onClickButtonSubmit={() => {
               setShowAlert(false);
             }}
-            title={`${
-              searchNumberCardValue === ''
-                ? 'Введите номер карты'
-                : searchPhoneNumberValue === '' &&
-                    searchProfileIdValue === '' &&
-                    setSearchPhoneNumberValue === ''
-                  ? 'Введите Номер телефона или ID Кабинета'
-                  : 'Поиск не дал результатов'
-            }`}
+            title="Введите номер карты"
+            single
+            buttonRightText="Ок"
+          />
+        )}
+        {notFoundAlert && (
+          <CustomAlert
+            onClickButtonSubmit={() => {
+              setNotFoundAlert(false);
+            }}
+            title="Поиск не дал результатов"
             single
             buttonRightText="Ок"
           />

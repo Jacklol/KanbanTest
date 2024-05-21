@@ -1,9 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { BackButton } from '../new-architecture/shared';
+import { parseMarkdown } from '../new-architecture/utils';
 import { px } from '../new-architecture/utils';
 
 export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
+  const [data, setData] = useState();
   useEffect(() => {
     if (isOpen) {
       document.documentElement.classList.add('lock');
@@ -13,6 +15,17 @@ export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
 
     return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
+
+  useEffect(() => {
+    fetch(
+      `${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
+    )
+      .then(response => response.json())
+      .then(d => {
+        setData(d?.data?.[0]?.attributes?.content);
+      });
+  }, []);
+
   return (
     <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
@@ -22,12 +35,13 @@ export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
           </div>
           <main>
             <div
-              className="bg-white"
+              className="privacy-page bg-white"
               style={{
                 padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
               }}
+              dangerouslySetInnerHTML={parseMarkdown(data)}
             >
-              <h1
+              {/* <h1
                 className="text-start font-light"
                 style={{
                   fontSize: px(32),
@@ -428,7 +442,7 @@ export const RulesAndConditionsModal = ({ onClose, isOpen }) => {
                   https://booking.fishing/privacy/
                 </a>
                 .
-              </p>
+              </p> */}
             </div>
           </main>
         </div>

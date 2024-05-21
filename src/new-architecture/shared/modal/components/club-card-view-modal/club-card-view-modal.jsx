@@ -8,6 +8,7 @@ import { getCardHolderCards } from '../../../../../api/card-holder';
 import { restoreDeleteCardHolder } from '../../../../../api/card-holder/delete-card-holder';
 import { CustomAlert } from '../../../../../components/custom-alert';
 import { DatePicker } from '../../../../../components/date-picker';
+import RegistrationCardModal from '../../../../../components/registration-card-modal';
 import { Switch } from '../../../../../components/switch';
 import {
   blockTheAccountPageTimeData,
@@ -15,6 +16,7 @@ import {
   selectionsDate,
   timeDate,
 } from '../../../../../constants/Component';
+import { formattedExpirationDate } from '../../../../../constants/Function';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import { format2DigitDate } from '../../../../utils';
 import { px } from '../../../../utils/px';
@@ -70,7 +72,7 @@ export const ClubCardViewModal = ({
   const [show, setShow] = useState(false);
   const [showAlertBlockCard, setShowAlertBlockCard] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
-
+  const [registrationCardModalOpen, setRegistrationCardModalOpen] = useState(false);
   const openPicker = value => {
     setId(value);
     setShow(true);
@@ -88,6 +90,7 @@ export const ClubCardViewModal = ({
       cardDiscount: `${cardHolderId ? data?.cardDiscount : data?.card?.cardDiscount}%` || '',
       profileName: cardHolderId ? cardHolderId?.profile?.name : data?.profile?.name || '',
       openUntill: cardHolderId ? cardHolderId?.openUntill : data?.openUntill,
+      activeDate: cardHolderId ? cardHolderId?.activeDate : data?.card?.activeDate,
       cardName: cardHolderId ? data?.name : data?.card?.name || '',
       imageUrl: cardHolderId ? data?.image?.url : data?.card?.image?.url || '',
       receiptConditions: data?.card?.receiptConditions,
@@ -100,7 +103,7 @@ export const ClubCardViewModal = ({
       message: cardHolderId && cardHolderId?.message,
       blockedUntill: cardHolderId ? cardHolderId?.blockedUntill : data?.card?.blockedUntill,
       deletedAt: cardHolderId ? cardHolderId?.deletedAt : data?.card?.deletedAt,
-      status: cardHolderId ? cardHolderId?.status : data?.card?.status,
+      status: cardHolderId ? cardHolderId?.status : data?.status,
       contacts: cardHolderId
         ? cardHolderId?.card?.event?.EventContact
         : data?.card?.event?.EventContact,
@@ -170,8 +173,18 @@ export const ClubCardViewModal = ({
   };
   const [showInfo, setShowInfo] = useState(false);
 
+  console.log(clubCardData);
+
   return (
     <>
+      <RegistrationCardModal
+        isOpen={registrationCardModalOpen}
+        onClose={() => setRegistrationCardModalOpen(false)}
+        data={{
+          profileId: clubCardData?.holderId?.slice(4),
+          eventId: clubCardData?.eventId,
+        }}
+      />
       <div className="fixed top-0 z-[102] h-full w-full max-w-[768px] bg-white">
         <div className="scrollable-container h-full">
           <div className="global-container">
@@ -234,20 +247,29 @@ export const ClubCardViewModal = ({
                           style={{ bottom: px(10), left: px(20), width: px(250) }}
                         >
                           <h3
-                            className="font-[400] uppercase text-white"
+                            className={`font-[300] uppercase ${
+                              clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                            }`}
                             style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                           >
                             {clubCardData?.profileName}
                           </h3>
                           <div className="flex w-full items-center justify-between">
                             <p
-                              className="font-[400] text-white"
+                              className={`font-[300] ${
+                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
+                              }`}
                               style={{ fontSize: px(20), lineHeight: px(26), paddingBottom: px(5) }}
                             >
-                              {format2DigitDate(clubCardData?.openUntill) || ''}
+                              {formattedExpirationDate(
+                                clubCardData?.activeDate,
+                                clubCardData?.openUntill,
+                              ) || ''}
                             </p>
                             <p
-                              className="font-[400] text-white"
+                              className={`font-[300] ${
+                                clubCardData?.logoUrl || clubCardData  ? 'text-black' : 'text-white'
+                              }`}
                               style={{ fontSize: px(20), lineHeight: px(26) }}
                             >
                               {clubCardData?.cardName}
@@ -297,11 +319,16 @@ export const ClubCardViewModal = ({
                 >
                   {cardHolderId ? (
                     <CardInformation
+                      clickable
+                      border
                       data={[
                         {
                           id: 1,
                           title: { label: 'Имя владельца' },
                           value: clubCardData?.holderId,
+                          onClick: () => {
+                            setRegistrationCardModalOpen(true);
+                          },
                           disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
@@ -325,22 +352,29 @@ export const ClubCardViewModal = ({
                           id: 1,
                           title: { label: 'Имя карты' },
                           value: clubCardData?.cardName,
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
                           id: 2,
                           title: { label: 'Статус карты' },
                           value: clubCardData?.cardDiscount,
+                          color: '#FA0202',
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
                         {
                           id: 3,
                           title: { label: 'Срок действия' },
-                          value: format2DigitDate(clubCardData?.openUntill),
+                          value: formattedExpirationDate(
+                            clubCardData?.activeDate,
+                            clubCardData?.openUntill,
+                          ),
+                          disabled: clubCardData?.status === 'BLOCKED',
                         },
-                        {
+                        /* {
                           id: 4,
                           title: { label: 'Условия получения' },
                           value: clubCardData?.receiptConditions,
-                        },
+                        }, */
                       ]}
                     />
                   )}
@@ -382,14 +416,14 @@ export const ClubCardViewModal = ({
                             event?.EventContact?.secondaryPhone === '',
                           text: [
                             {
-                              label: 'Email:',
-                              value: clubCardData?.contacts?.email,
-                            },
-                            {
                               value: clubCardData?.contacts?.mainPhone,
                             },
                             {
                               value: clubCardData?.contacts?.secondaryPhone,
+                            },
+                            {
+                              label: 'Email:',
+                              value: clubCardData?.contacts?.email,
                             },
                           ],
                         },

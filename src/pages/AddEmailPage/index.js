@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
+import { competitionEmailEnd, competitionEmailStart } from '../../actions/competition';
+import { eventEmailEnd, eventEmailStart } from '../../actions/event';
+import { guideEmailEnd, guideEmailStart } from '../../actions/guide';
 import { emailEnd, emailStart } from '../../actions/profile';
 import { Button, Input, Registration } from '../../components';
 import { regexEmail } from '../../constants/Component/index';
 import { px } from '../../constants/Px';
+import { authActiveType } from '../../selectors/auth';
+import { competitionSelector } from '../../selectors/competition';
+import { eventObjectSelector } from '../../selectors/get-event';
+import { guideSelector } from '../../selectors/guide';
 
 export const AddEmailPage = () => {
   const dispatch = useDispatch();
@@ -13,6 +20,10 @@ export const AddEmailPage = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const activeType = useSelector(authActiveType);
+  const object = useSelector(eventObjectSelector);
+  const competition = useSelector(competitionSelector);
+  const guide = useSelector(guideSelector);
 
   const handleChangeEmail = event => {
     setEmail(event);
@@ -32,10 +43,22 @@ export const AddEmailPage = () => {
     setIsLoading(true);
     try {
       if (isCode) {
-        const { payload } = await dispatch(emailEnd({ email, code }));
+        await (activeType === 'object'
+          ? dispatch(eventEmailEnd({ email, code, id: object?.EventContact?.id }))
+          : activeType === 'competition'
+            ? dispatch(competitionEmailEnd({ email, code, id: competition?.contacts?.id }))
+            : activeType === 'guide'
+              ? dispatch(guideEmailEnd({ email, code, id: guide?.contact?.id }))
+              : dispatch(emailEnd({ email, code })));
         setIsLoading(false);
       } else {
-        const { payload } = await dispatch(emailStart({ email }));
+        await (activeType === 'object'
+          ? dispatch(eventEmailStart({ email, id: object?.EventContact?.id }))
+          : activeType === 'competition'
+            ? dispatch(competitionEmailStart({ email, code, id: competition?.contacts?.id }))
+            : activeType === 'guide'
+              ? dispatch(guideEmailStart({ email, code, id: guide?.contact?.id }))
+              : dispatch(emailStart({ email })));
         setIsLoading(false);
         /*       payload?.status === 201 && setIsCode(true); */
         setIsCode(true);

@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -31,6 +32,7 @@ export const GuideForm = ({ guide }) => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -312,10 +314,24 @@ export const GuideForm = ({ guide }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { guide, fields, schemasIndex } });
+                setFields(prevFields => {
+                  updateGuide(dispatch, guide, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { guide, fields: prevFields, schemasIndex },
+                  });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { guide, fields, schemasIndex: -1 } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateGuide(dispatch, guide, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { guide, fields: prevFields, schemasIndex: -1 },
+                  });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,
@@ -381,7 +397,7 @@ export const GuideForm = ({ guide }) => {
                   contact: {
                     ...fields.contact,
                     region: e.target.value,
-                    district: e.target.value ? fields.contacts.district : '',
+                    district: '',
                   },
                 };
                 setFields(newFields);
@@ -493,20 +509,28 @@ export const GuideForm = ({ guide }) => {
               endTimePhone={{ hour: fields?.contact?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
-              isBorder
-              id={8}
-              country={fields?.contact?.country || 'Россия'}
-              value={fields?.contact?.email}
-              onChange={e =>
-                setFields({ ...fields, contact: { ...fields.contact, email: e.target.value } })
-              }
-              title="Почта электронная"
-              textOpacity={50}
-              placeholder="XXXX@XXX..."
-              placeholderOpacity
-              letEmailValidation
-            />
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'guide')
+                  setFields(prevFields => {
+                    updateGuide(dispatch, guide, prevFields);
+                    updateProfileFunction();
+                    setTimeout(() => navigate('/add-email'), 0);
+                    return prevFields;
+                  });
+              }}
+            >
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contact?.email}
+                textOpacity={50}
+                placeholderOpacity={50}
+                onChange={() => {}}
+                disabled={activeType === 'administeredGuide'}
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

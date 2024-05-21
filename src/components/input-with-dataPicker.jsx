@@ -12,7 +12,7 @@ export const InputWithDataPicker = ({ openPicker, timePhone, endTimePhone, id })
       className="font-normal text-[#0A84FE]"
       style={{ fontSize: px(20), lineHeight: px(26) }}
     >
-      {timePhone.hour === 'Время.' ? timePhone.hour : `${timePhone.hour}` + '-'}
+      {timePhone.hour === 'Время.' ? timePhone.hour : `${timePhone.hour}` + ' -'}
     </p>
     <p
       aria-hidden

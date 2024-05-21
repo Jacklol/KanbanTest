@@ -10,10 +10,12 @@ import { Map, Placemark, YMaps } from '@pbe/react-yandex-maps';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
-import defPlacemark from '../../../../assets/images/placemarks/default.svg';
-import { CardInformation } from '../../../../components';
+import ad9Image from '../../../../assets/images/ads/9.png';
+import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
+import { CardInformation, TruncatedComponent, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -115,18 +117,25 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Место проведения
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.location} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.location &&
+                      `${offers[0]?.location?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.location.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.location?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
             </div>
             <YMaps className="w-full" style={{ height: px(290) }}>
@@ -252,18 +261,25 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Организаторы
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.organizers} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.organizers &&
+                      `${offers[0]?.organizers?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.organizers.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.organizers?.replace('\n', '<br />'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -525,54 +541,75 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Количество участников
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.participantsNumber} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.participantsNumber &&
+                      `${offers[0]?.participantsNumber?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.participantsNumber.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.participantsNumber?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Знание языков
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.languageKnowledge} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.languageKnowledge &&
+                      `${offers[0]?.languageKnowledge?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.languageKnowledge.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.languageKnowledge?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Спортивные достижения
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.sportsAchivments} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.sportsAchivments &&
+                      `${offers[0]?.sportsAchivments?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.sportsAchivments.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.sportsAchivments?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div>
@@ -604,68 +641,95 @@ export const GuideOffersEditPage = () => {
               </div>
 
               <div style={{ marginBottom: px(10) }}>
-                <p
+                <TruncatedComponent text={offers[0]?.prices} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.prices &&
+                      `${offers[0]?.prices?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.prices.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.prices?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Обучение</p>
-                <p
+                <TruncatedComponent text={offers[0]?.teaching} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.teaching &&
+                      `${offers[0]?.teaching?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.teaching.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.teaching?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Лодка</p>
-                <p
+                <TruncatedComponent text={offers[0]?.boat} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.boat && `${offers[0]?.boat?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.boat.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.boat?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Оборудование
                 </p>
-                <p
+                <TruncatedComponent text={offers[0]?.equipment} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.equipment &&
+                      `${offers[0]?.equipment?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.equipment.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.equipment?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <div
@@ -673,18 +737,25 @@ export const GuideOffersEditPage = () => {
                 className="border-b-[1px] border-solid border-black border-opacity-30"
               >
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Размещение</p>
-                <p
+                <TruncatedComponent text={offers[0]?.accomodation} />
+                {/* <TruncatedText
+                  data={{
+                    textBefore:
+                      offers[0]?.accomodation &&
+                      `${offers[0]?.accomodation?.replace('\n', '&#10;')?.slice(0, 90)}`,
+                    textAfter: offers[0]?.accomodation.replace('\n', '&#10;'),
+                    lines: 3,
+                    textLength: 90,
+                  }}
                   className="break-words"
                   style={{
                     fontSize: px(15),
                     lineHeight: px(20),
                     fontWeight: 400,
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'break-word',
                   }}
-                  dangerouslySetInnerHTML={{
-                    __html: offers[0]?.teaching?.replace('\n', '&#10;'),
-                  }}
-                />
+                /> */}
               </div>
 
               <CardInformation
@@ -767,8 +838,21 @@ export const GuideOffersEditPage = () => {
                   },
                 ]}
               />
+            </div>
 
-              <div style={{ marginBottom: px(20), paddingTop: px(20) }}>
+            <div style={{ paddingBottom: px(20), marginTop: px(20) }}>
+              <div
+                className="home__ad home__ad--4"
+                style={{ paddingLeft: px(15), paddingRight: px(15) }}
+              >
+                <Link to="/" target="_blank" className="pointer-events-none">
+                  <img src={ad9Image} className="home__ad-image" alt="home-ad-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="container w-full">
+              <div style={{ marginBottom: px(20) }}>
                 <Button
                   style={{ width: '100%' }}
                   fontSize={20}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { SwiperSlide } from 'swiper/react';
 
 import { standartDate } from '../constants/Function';
@@ -6,6 +7,7 @@ import { px } from '../constants/Px';
 import { BackButton } from '../new-architecture/shared/back-button';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
 import { format2DigitDate } from '../new-architecture/utils';
+import { authActiveIdSelector } from '../selectors/auth';
 import { FooterSlider } from './footer-slider';
 import { LoyalCard } from './loyal-card';
 import { LoyaltyCard } from './loyalty-card';
@@ -15,6 +17,7 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   const [activeCardView, setActiveCardView] = useState();
   const [cardHolderId, setCardHolderId] = useState();
+  const activeId = useSelector(authActiveIdSelector);
 
   const cards = useMemo(
     () =>
@@ -42,6 +45,8 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
       })),
     [data],
   );
+
+  console.log(cards);
   return (
     <div className="fixed top-0 z-[101] h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
@@ -92,29 +97,31 @@ export const ProfileClubCardsViewModal = ({ data, setShowProfileClubCardsView })
                         }}
                         centeredSlides
                       >
-                        {cards?.map(item => (
-                          <SwiperSlide key={item?.id} className="swiper-slide">
-                            <div className="flex w-full justify-center ">
-                              <LoyalCard
-                                color="#fff"
-                                data={{
-                                  bgImg: item?.clubCardHolder?.image?.url,
-                                  ownerName: item?.profile?.name,
-                                  cardType: item?.clubCardHolder?.card?.name,
-                                  percent: item?.cardDiscount,
-                                  openUntill: format2DigitDate(item?.openUntill),
-                                  logo: {
-                                    logoSrc:
-                                      item?.clubCardHolder?.card?.event?.EventAttachment?.find(
-                                        attachment => attachment.type === 'LOGO',
-                                      )?.imageUrl || '',
-                                    showLogo: item?.clubCardHolder?.card?.displayLogo,
-                                  },
-                                }}
-                              />
-                            </div>
-                          </SwiperSlide>
-                        ))}
+                        {cards
+                          ?.filter(item => item?.clubCardHolder?.event?.id === activeId)
+                          ?.map(item => (
+                            <SwiperSlide key={item?.id} className="swiper-slide">
+                              <div className="flex w-full justify-center ">
+                                <LoyalCard
+                                  color="#fff"
+                                  data={{
+                                    bgImg: item?.clubCardHolder?.image?.url,
+                                    ownerName: item?.profile?.name,
+                                    cardType: item?.clubCardHolder?.card?.name,
+                                    percent: item?.cardDiscount,
+                                    openUntill: format2DigitDate(item?.openUntill),
+                                    logo: {
+                                      logoSrc:
+                                        item?.clubCardHolder?.card?.event?.EventAttachment?.find(
+                                          attachment => attachment.type === 'LOGO',
+                                        )?.imageUrl || '',
+                                      showLogo: item?.clubCardHolder?.card?.displayLogo,
+                                    },
+                                  }}
+                                />
+                              </div>
+                            </SwiperSlide>
+                          ))}
                       </FooterSlider>
                     </div>
                     <div

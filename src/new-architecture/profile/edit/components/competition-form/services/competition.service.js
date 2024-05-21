@@ -30,10 +30,10 @@ export const updateCompetition = async (dispatch, competition, fields) => {
 
     if (fields?.gallery?.length) {
       await Promise.all(
-        fields?.gallery?.map(async image => {
+        fields?.gallery?.map(async (image, index) => {
           if (image?.src) {
             const formData = new FormData();
-            formData.append('file', await urlToBlob(image?.src));
+            formData.append('file', await urlToBlob(image?.src, index));
             formData.append('cabinetId', competition?.id);
             formData.append('type', 'GALLERY');
             await addCompetitionAttachment(formData);

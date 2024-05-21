@@ -2,7 +2,7 @@ import { debounce } from 'lodash';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
-import { Navigation, Pagination, Zoom } from 'swiper/modules';
+import { Autoplay, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { Icon } from '../../components/Icon';
@@ -14,6 +14,7 @@ export const SliderPage = () => {
   const [isLandscape, setIsLandscape] = useState(false);
   const [canPan, setCanPan] = useState(false);
   const transformWrapperRef = useRef();
+  const [auto, setAuto] = useState(false)
 
   const { state } = useLocation();
   const closePopup = () => {
@@ -47,6 +48,16 @@ export const SliderPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const swiper = useRef();
+
+  useEffect(() => {
+    swiper?.current?.autoplay?.[auto ? 'start' : 'stop']();
+  }, [auto]);
+
+  useEffect(() => {
+    setAuto(state.loop);
+  }, []);
 
   return (
     <main className={`${isLandscape ? '' : 'global-container'}`}>
@@ -91,8 +102,10 @@ export const SliderPage = () => {
             <TransformComponent wrapperClass="!h-full" contentClass="!h-full">
               <div className="h-full w-[100dvw]">
                 <Swiper
+                  loop={state.loop}
+                  onSwiper={instance => swiper.current = instance}
                   spaceBetween={0}
-                  modules={[Navigation, Pagination, Zoom]}
+                  modules={[Navigation, Pagination, Zoom, Autoplay]}
                   pagination={{ clickable: true }}
                   navigation={{
                     prevEl: '.popup-arrow-prev',

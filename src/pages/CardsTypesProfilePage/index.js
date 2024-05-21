@@ -123,10 +123,11 @@ export const CardsTypesProfilePage = () => {
             </p>
             <TruncatedText
               data={{
-                textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
+                textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
                 textAfter:
-                  'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+                  'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
                 lines: 2,
+                textLength: false,
               }}
               style={{
                 paddingLeft: px(27),
@@ -193,7 +194,10 @@ export const CardsTypesProfilePage = () => {
                       {
                         id: 3,
                         title: { label: 'Срок действия' },
-                        value: formattedExpirationDate(sortedCards?.[activeIndex]?.openUntill),
+                        value: formattedExpirationDate(
+                          sortedCards?.[activeIndex]?.card?.activeDate,
+                          sortedCards?.[activeIndex]?.openUntill,
+                        ),
                       },
                       {
                         id: 4,
@@ -230,14 +234,14 @@ export const CardsTypesProfilePage = () => {
                         title: { label: 'Обслуживание клиентов' },
                         text: [
                           {
-                            label: 'Email:',
-                            value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
-                          },
-                          {
                             value: sortedCards?.[activeIndex]?.card?.EventContact?.mainPhone,
                           },
                           {
                             value: sortedCards?.[activeIndex]?.card?.EventContact?.secondaryPhone,
+                          },
+                          {
+                            label: 'Email:',
+                            value: sortedCards?.[activeIndex]?.card?.event?.EventContact?.mail,
                           },
                         ],
                       },

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { px } from '../constants/Px';
 
-export const TruncatedText = ({ data: { textBefore, textAfter, lines }, style }) => {
+export const TruncatedText = ({ data: { textBefore, textAfter, lines, textLength }, style }) => {
   const [expand, setExpand] = useState(false);
 
   return (
@@ -17,9 +17,12 @@ export const TruncatedText = ({ data: { textBefore, textAfter, lines }, style })
         >
           {textAfter}
           {expand && textBefore && (
-            <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
-              скрыть
-            </u>
+            <>
+              <span> </span>
+              <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
+                скрыть
+              </u>
+            </>
           )}
         </p>
       ) : (
@@ -31,10 +34,13 @@ export const TruncatedText = ({ data: { textBefore, textAfter, lines }, style })
           }}
         >
           {textBefore}
-          {!expand && textAfter && (
-            <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
-              далее
-            </u>
+          {!expand && textAfter && (textLength ? textLength < textAfter?.length : true) && (
+            <>
+              <span>... </span>
+              <u className="cursor-pointer" onClick={() => setExpand(!expand)} aria-hidden>
+                далее
+              </u>
+            </>
           )}
         </p>
       )}
