@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { BackButton } from '../../new-architecture/shared';
+import { parseMarkdown } from '../../new-architecture/utils';
 import { px } from '../../new-architecture/utils';
 
 export const CookiesPage = () => {
+  const [data, setData] = useState();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const handleClose = () => {
@@ -15,6 +17,16 @@ export const CookiesPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    fetch(
+      `${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Cookies`,
+    )
+      .then(response => response.json())
+      .then(d => {
+        setData(d?.data?.[0]?.attributes?.content);
+      });
+  }, []);
+
   return (
     <div className="global-container">
       <div className="scrollable-container max-h-full">
@@ -22,12 +34,13 @@ export const CookiesPage = () => {
       </div>
       <main>
         <div
-          className="bg-white"
+          className="privacy-page bg-white"
           style={{
             padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
           }}
+          dangerouslySetInnerHTML={parseMarkdown(data)}
         >
-          <h1
+          {/* <h1
             className="text-start font-light"
             style={{
               fontSize: px(32),
@@ -270,7 +283,7 @@ export const CookiesPage = () => {
             Пользователь использует различные устройства для просмотра и доступа к Сайту (например,
             компьютер, смартфон, планшет и т.д.), он должны убедиться, что каждый браузер на каждом
             устройстве настроен в соответствии с предпочтениями на работу с файлами cookie.
-          </p>
+          </p> */}
         </div>
       </main>
     </div>

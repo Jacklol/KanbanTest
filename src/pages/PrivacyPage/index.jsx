@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { BackButton } from '../../new-architecture/shared';
+import { parseMarkdown } from '../../new-architecture/utils';
 import { TypesIcon } from '../../types/TypesIcon';
 
 export const PrivacyPage = () => {
+  const [data, setData] = useState();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const handleClose = () => {
@@ -17,6 +19,16 @@ export const PrivacyPage = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  useEffect(() => {
+    fetch(
+      `${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
+    )
+      .then(response => response.json())
+      .then(d => {
+        setData(d?.data?.[0]?.attributes?.content);
+      });
+  }, []);
+
   return (
     <div className="h-full w-full max-w-[768px] bg-white">
       <div className="scrollable-container h-full">
@@ -26,12 +38,13 @@ export const PrivacyPage = () => {
           </div>
           <main>
             <div
-              className="bg-white"
+              className="privacy-page bg-white"
               style={{
                 padding: `${px(20)} ${px(12)} ${px(60)} ${px(15)}`,
               }}
+              dangerouslySetInnerHTML={parseMarkdown(data)}
             >
-              <h1
+              {/* <h1
                 className="text-start font-light"
                 style={{
                   fontSize: px(32),
@@ -432,7 +445,7 @@ export const PrivacyPage = () => {
                   https://booking.fishing/privacy/
                 </a>
                 .
-              </p>
+              </p> */}
             </div>
           </main>
         </div>
