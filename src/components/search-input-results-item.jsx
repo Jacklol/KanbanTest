@@ -11,20 +11,27 @@ export const SearchInputResultsItem = ({ title, location, object, setShowSearch 
       className="search-input-results-item-container"
       onClick={() => {
         setShowSearch(false);
-        navigate(`/object/${object?.id}`);
+        if (object.EventContact) navigate(`/object/${object?.id}`);
+        if (object.contacts) navigate(`/competition/${object?.id}`);
+        if (object.contact) navigate(`/guide/${object?.id}`);
       }}
       aria-hidden
     >
-      <div className="search-input-results-item-svg">
+      <div className="search-input-results-item-svg shrink-0">
         <ImgLogoHeader
           activeType="object"
           eventSelectorData={object}
-          logo={object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl}
+          logo={
+            object?.EventAttachment?.find(item => item?.type === 'LOGO')?.imageUrl ||
+            object?.attachments?.find(item => item?.type === 'LOGO')?.url
+          }
         />
       </div>
       <div className="search-input-results-item-content">
         <h3 className="line-clamp-1">{title}</h3>
-        <p className="line-clamp-1">{location}</p>
+        <p className="line-clamp-1">{`${location?.district ? `${location?.district}, ` : ''}${
+          location?.town ? `${location?.town}, ` : ''
+        }${location?.street || ''}`}</p>
       </div>
     </div>
   );

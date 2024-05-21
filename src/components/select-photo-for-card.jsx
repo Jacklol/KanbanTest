@@ -134,11 +134,7 @@ export const SelectPhotoForCard = ({ selectedOption, handleOptionChange, image, 
                   crop: { width: 290, height: 201, style: { borderRadius: px(15) } },
                 },
               ]}
-              onChange={files => {
-                if (onChange && files?.card?.src) {
-                  onChange(files?.card?.src);
-                }
-              }}
+              onChange={files => onChange(files?.card?.src)}
             />
           </div>
         </div>

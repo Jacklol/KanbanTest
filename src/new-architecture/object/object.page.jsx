@@ -193,11 +193,15 @@ export const ObjectPage = () => {
                   gap: px(5),
                   fontSize: px(15),
                   lineHeight: px(20),
+                  paddingLeft: px(15),
+                  paddingRight: px(15),
                 }}
-                className="flex justify-center"
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
               >
                 <span>{object?.EventContact?.country || ''}</span>
-                {object?.EventContact?.district && <span>/</span>}
+                {object?.EventContact?.country && object?.EventContact?.district && (
+                  <span> / </span>
+                )}
                 <span>{object?.EventContact?.district || ''}</span>
               </p>
             )}
@@ -485,7 +489,8 @@ export const ObjectPage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {object?.EventNews?.length > 0 && (
+                      {object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.length >
+                        0 && (
                         <p
                           className="container"
                           style={{
@@ -498,13 +503,15 @@ export const ObjectPage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={object?.EventNews?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={object?.EventNews?.filter?.(item => item.status === 'ACTIVE')?.map(
+                          image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }),
+                        )}
                       />
                     </div>
                   ),
@@ -555,6 +562,7 @@ export const ObjectPage = () => {
                       <div
                         className="container cursor-pointer"
                         style={{
+                          paddingRight: px(10),
                           marginBottom: px(40),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
@@ -583,7 +591,7 @@ export const ObjectPage = () => {
                   title: 'Клубные карты',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Клубные карты' ? `calc(100dvh - ${px(60)})` : '0',
@@ -595,7 +603,7 @@ export const ObjectPage = () => {
                         style={{ width: px(320), height: px(290) }}
                       />
                       {activeTab === 'Клубные карты' && (
-                        <ScrollButtonsContainer>
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               setShowClubCards(true);
@@ -608,7 +616,7 @@ export const ObjectPage = () => {
                             }}
                             className="text-[#0A84FE]"
                           />
-                        </ScrollButtonsContainer>
+                        </div>
                       )}
                     </div>
                   ),
@@ -617,7 +625,7 @@ export const ObjectPage = () => {
                   title: 'Статистика',
                   body: (
                     <div
-                      className="cursor-pointer"
+                      className="relative cursor-pointer"
                       style={{
                         marginBottom: px(20),
                         minHeight: activeTab === 'Статистика' ? `calc(100dvh - ${px(60)})` : '0',
@@ -643,7 +651,7 @@ export const ObjectPage = () => {
                         Доступна по Подписке
                       </p>
                       {activeTab === 'Статистика' && (
-                        <ScrollButtonsContainer>
+                        <div className="absolute" style={{ top: px(255), left: px(135) }}>
                           <CircleButton
                             onClick={() => {
                               // setShowClubCards(true);
@@ -655,7 +663,7 @@ export const ObjectPage = () => {
                             }}
                             className="text-[#0A84FE]"
                           />
-                        </ScrollButtonsContainer>
+                        </div>
                       )}
                     </div>
                   ),

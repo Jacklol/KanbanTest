@@ -110,7 +110,7 @@ export const SectorModal = ({
             {data?.map(item => (
               <Sector
                 key={item?.id}
-                sector={mapSectorToFields(item)}
+                sector={mapSectorToFields(item, locations, selectedLocationId)}
                 // sectorNumber={item?.sectorNumber}
                 // discount={item?.discount}
                 onClick={() => {

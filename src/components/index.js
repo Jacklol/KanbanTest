@@ -106,4 +106,5 @@ export { Tabs } from './tabs';
 export { TariffCard } from './tariff-card';
 export { TariffInfo } from './tariff-info';
 export { TruncatedText } from './trancated-text';
+export { TruncatedComponent } from './truncated-component';
 export { YandexMap } from './yandex-map';

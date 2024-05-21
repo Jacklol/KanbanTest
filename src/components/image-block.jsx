@@ -7,7 +7,12 @@ import { Icon } from './Icon';
 
 export const ImageBlock = ({ className, video, src, adLink, ...properties }) => (
   <div {...properties} className={`image-block ${className || ''}`}>
-    {!video && <img className="image-block__image" alt="block" src={src} />}
+    {!video && adLink && (
+      <Link to={adLink} target="_blank">
+        <img className="image-block__image" alt="block" src={src} />
+      </Link>
+    )}
+    {!video && !adLink && <img className="image-block__image" alt="block" src={src} />}
     {video && (
       <div className="image-block__image__video-add">
         <Link to={adLink}>

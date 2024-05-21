@@ -15,20 +15,40 @@ export const SearchInputResults = ({
 }) => (
   <div className="search-input-results-container-overflow">
     <div
-      className={`search-input-results-container ${searchInputResults.length <= 0 && 'no-items'}`}
+      className={`search-input-results-container ${
+        [
+          ...searchInputResults.events,
+          ...searchInputResults.competitions,
+          ...searchInputResults.guides,
+        ].length <= 0 && 'no-items'
+      }`}
     >
-      {searchInputResults.map((searchInputResult, key) => (
-        <SearchInputResultsItem
-          key={key}
-          svg={searchInputResult.svg}
-          title={searchInputResult.name}
-          location={searchInputResult.region}
-          object={searchInputResult}
-          eventTypeId={searchInputResult.eventTypeId}
-          setShowSearch={setShowSearch}
-        />
-      ))}
-      {searchInputResults.length <= 0 && <SearchInputResultsNoItem />}
+      {[
+        ...searchInputResults.events,
+        ...searchInputResults.competitions,
+        ...searchInputResults.guides,
+      ]
+        .filter(result => !result.deletedAt)
+        .map((searchInputResult, key) => (
+          <SearchInputResultsItem
+            key={key}
+            svg={searchInputResult.svg}
+            title={searchInputResult.name}
+            location={
+              searchInputResult.EventContact ||
+              searchInputResult.contacts ||
+              searchInputResult.contact
+            }
+            object={searchInputResult}
+            eventTypeId={searchInputResult.eventTypeId}
+            setShowSearch={setShowSearch}
+          />
+        ))}
+      {[
+        ...searchInputResults.events,
+        ...searchInputResults.competitions,
+        ...searchInputResults.guides,
+      ].length <= 0 && <SearchInputResultsNoItem />}
       <ScrollButtonsContainer>
         <CircleButton
           onClick={() => {

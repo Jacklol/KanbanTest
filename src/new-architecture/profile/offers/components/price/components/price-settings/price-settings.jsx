@@ -1,15 +1,22 @@
 /* eslint-disable no-shadow */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 // eslint-disable-next-line import/no-cycle
 import { useProfile } from '../../../../../hooks';
 import { PriceRate } from '../price-rate';
 
-export const PriceSettings = ({ data, type, priceDiscountAction }) => {
+export const PriceSettings = ({ data, type, priceDiscountAction, firstSector }) => {
   const [priceRate, setPriceRate] = useState();
 
   const {
-    data: { priceGroup, currentPriceGroup, currentPromotionGroup, currentDiscountGroup },
+    data: {
+      priceGroup,
+      promotionGroup,
+      discountGroup,
+      currentPriceGroup,
+      currentPromotionGroup,
+      currentDiscountGroup,
+    },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
@@ -39,10 +46,13 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
     });
 
   const handleChange = async time => {
-    setPriceRate(time);
-    setCurrentPriceGroup({ ...data.prices.find(item => item.type === time) });
-    setCurrentPromotionGroup({ ...data.promotions.find(item => item.type === time) });
-    setCurrentDiscountGroup({ ...data.discounts.find(item => item.type === time) });
+    await setPriceRate(time);
+    if (priceDiscountAction === 'price')
+      await setCurrentPriceGroup({ ...data?.rates?.find(item => item.type === time) });
+    if (priceDiscountAction === 'action')
+      await setCurrentPromotionGroup({ ...data?.rates?.find(item => item.type === time) });
+    if (priceDiscountAction === 'discount')
+      await setCurrentDiscountGroup({ ...data?.rates?.find(item => item.type === time) });
     await updateProfile();
   };
 
@@ -52,10 +62,19 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
         <PriceRate
           locationType={type}
           priceDiscountAction={priceDiscountAction}
-          priceInfo={priceGroup.find(item => item.type === 'DAY')}
-          type="День"
+          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'DAY')} */
+          priceInfo={
+            priceDiscountAction === 'price'
+              ? data?.rates?.find(item => item.type === 'DAY')
+              : firstSector?.priceGroup?.rates?.find(item => item.type === 'DAY')
+          }
+          discountInfo={discountGroup?.rates?.find(item => item.type === 'DAY')}
+          promotionInfo={promotionGroup?.rates?.find(item => item.type === 'DAY')}
+          type="ДЕНЬ"
           checked={priceRate === 'DAY'}
-          onChange={() => handleChange('DAY')}
+          onChange={async () => {
+            handleChange('DAY');
+          }}
         />
       )}
 
@@ -63,10 +82,19 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
         <PriceRate
           priceDiscountAction={priceDiscountAction}
           locationType={type}
-          priceInfo={priceGroup.find(item => item.type === 'TWHOUR')}
-          type="Сутки"
+          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'TWHOUR')} */
+          priceInfo={
+            priceDiscountAction === 'price'
+              ? data?.rates?.find(item => item.type === 'TWHOUR')
+              : firstSector?.priceGroup?.rates?.find(item => item.type === 'TWHOUR')
+          }
+          discountInfo={discountGroup?.rates?.find(item => item.type === 'TWHOUR')}
+          promotionInfo={promotionGroup?.rates?.find(item => item.type === 'TWHOUR')}
+          type="СУТКИ"
           checked={priceRate === 'TWHOUR'}
-          onChange={() => handleChange('TWHOUR')}
+          onChange={async () => {
+            handleChange('TWHOUR');
+          }}
         />
       )}
 
@@ -74,8 +102,15 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
         <PriceRate
           priceDiscountAction={priceDiscountAction}
           locationType={type}
-          priceInfo={priceGroup.find(item => item.type === 'NIGHT')}
-          type="Ночь"
+          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'NIGHT')} */
+          priceInfo={
+            priceDiscountAction === 'price'
+              ? data?.rates?.find(item => item.type === 'NIGHT')
+              : firstSector?.priceGroup?.rates?.find(item => item.type === 'NIGHT')
+          }
+          discountInfo={discountGroup?.rates?.find(item => item.type === 'NIGHT')}
+          promotionInfo={promotionGroup?.rates?.find(item => item.type === 'NIGHT')}
+          type="НОЧЬ"
           checked={priceRate === 'NIGHT'}
           onChange={() => handleChange('NIGHT')}
         />
@@ -85,8 +120,15 @@ export const PriceSettings = ({ data, type, priceDiscountAction }) => {
         <PriceRate
           priceDiscountAction={priceDiscountAction}
           locationType={type}
-          priceInfo={priceGroup.find(item => item.type === 'HOUR')}
-          type="Час"
+          /* priceInfo={priceGroup?.rates?.find(item => item.type === 'HOUR')} */
+          priceInfo={
+            priceDiscountAction === 'price'
+              ? data?.rates?.find(item => item.type === 'HOUR')
+              : firstSector?.priceGroup?.rates?.find(item => item.type === 'HOUR')
+          }
+          discountInfo={discountGroup?.rates?.find(item => item.type === 'HOUR')}
+          promotionInfo={promotionGroup?.rates?.find(item => item.type === 'HOUR')}
+          type="ЧАС"
           checked={priceRate === 'HOUR'}
           onChange={() => handleChange('HOUR')}
         />

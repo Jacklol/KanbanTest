@@ -12,7 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { PromotionPeriod } from '../promotion-period';
 
-export const DiscountInfo = ({ locationType }) => {
+export const DiscountInfo = ({ locationType, setPromotion }) => {
   const [showHelp, setShowHelp] = useState(false);
   const [showWithNorm, setShowWithNorm] = useState(false);
   const [showCost, setShowcost] = useState(false);
@@ -33,12 +33,12 @@ export const DiscountInfo = ({ locationType }) => {
       },
     });
 
-  const setDiscountGroup = () =>
+  /* const setDiscountGroup = () =>
     setProfile({
       discountGroup: discountGroup.map(item =>
         item.id === currentDiscountGroup.id ? currentDiscountGroup : item,
       ),
-    });
+    }); */
 
   const {
     id,
@@ -138,8 +138,55 @@ export const DiscountInfo = ({ locationType }) => {
   }, [currentDiscountGroup]);
 
   useEffect(() => {
-    setDiscountGroup();
-  }, [currentDiscountGroup]);
+    setProfile({
+      currentDiscountGroup: {
+        ...currentDiscountGroup,
+      },
+    });
+  }, []);
+
+  useEffect(() => {
+    if (setPromotion) {
+      let promo = 0;
+      if (isCaught && caughtValue && caughtValue !== '0 %') {
+        if (+caughtValue.slice(0, -1) > promo) {
+          promo = caughtValue.slice(0, -1);
+        }
+      }
+      if (isHelp && helpValue && helpValue !== '0 %') {
+        if (+helpValue.slice(0, -1) > promo) {
+          promo = helpValue.slice(0, -1);
+        }
+      }
+      if (isWithoutNorm && withoutNormValue && withoutNormValue !== '0 %') {
+        if (+withoutNormValue.slice(0, -1) > promo) {
+          promo = withoutNormValue.slice(0, -1);
+        }
+      }
+      if (isWithNorm && withNormValue && withNormValue !== '0 %') {
+        if (+withNormValue.slice(0, -1) > promo) {
+          promo = withNormValue.slice(0, -1);
+        }
+      }
+      if (cost && cost !== '0 %') {
+        if (+cost.slice(0, -1) > promo) {
+          promo = cost.slice(0, -1);
+        }
+      }
+
+      setPromotion(promo);
+    }
+  }, [
+    cost,
+    helpValue,
+    withoutNormValue,
+    withNormValue,
+    caughtValue,
+    isCaught,
+    isHelp,
+    isWithNorm,
+    isWithoutNorm,
+  ]);
 
   return (
     <>

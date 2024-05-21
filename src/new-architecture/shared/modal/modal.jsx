@@ -13,6 +13,7 @@ export const Modal = ({
   isLine,
   customHeader,
   customHeaderProps,
+  additionalModal,
 }) => {
   const modalRoot = document.querySelector('#modal');
 
@@ -26,6 +27,7 @@ export const Modal = ({
           <AnimatePresence>
             {show && (
               <DraggableModal
+                additionalModal={additionalModal}
                 onClose={onClose}
                 title={title}
                 isLine={isLine}

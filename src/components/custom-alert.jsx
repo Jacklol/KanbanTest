@@ -13,6 +13,7 @@ export const CustomAlert = ({
   single,
   height,
   paddingLeftRight,
+  specialTitle,
 }) => (
   <div
     className={`fixed bottom-0 left-0 right-0 top-0 z-[102] flex items-center justify-center `}
@@ -33,7 +34,7 @@ export const CustomAlert = ({
     >
       {title && (
         <p
-          className="self-center text-center font-[400]"
+          className="white-space self-center text-center font-[400]"
           style={{
             fontSize: px(20),
             lineHeight: px(26),
@@ -44,6 +45,34 @@ export const CustomAlert = ({
         >
           {title}
         </p>
+      )}
+      {specialTitle && (
+        <>
+          <p
+            className="white-space self-center text-center font-[400]"
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              padding: `${px(17)} ${paddingLeftRight || px(30)} ${px(0)} ${
+                paddingLeftRight || px(30)
+              }`,
+            }}
+          >
+            Запрос отправлен.
+          </p>
+          <p
+            className="white-space self-center text-center font-[400]"
+            style={{
+              fontSize: px(20),
+              lineHeight: px(26),
+              padding: `${px(0)} ${paddingLeftRight || px(30)} ${px(17)} ${
+                paddingLeftRight || px(30)
+              }`,
+            }}
+          >
+            После обработки данных, ответ поступит в раздел «Уведомления»
+          </p>
+        </>
       )}
       {children}
       <div className="flex flex-row">

@@ -108,6 +108,7 @@ export const ImageLoaderModal = ({
 
   return (
     <Modal
+      title="Фото"
       show={show}
       onClose={() => {
         if (onChange) onChange(Object.fromEntries(items.map(item => [item.key, item?.savedImage])));

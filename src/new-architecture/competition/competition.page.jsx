@@ -171,6 +171,7 @@ export const CompetitionPage = () => {
             </p>
             {cabinet?.contacts?.country && (
               <p
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
                 style={{
                   marginBottom: px(10),
                   fontSize: px(15),
@@ -180,8 +181,9 @@ export const CompetitionPage = () => {
                   textAlign: 'center',
                 }}
               >
-                <span>{`${cabinet.contacts.country}`}</span>
-                {cabinet.contacts?.district && <span>{` / ${cabinet?.contacts?.district}`}</span>}
+                <span>{cabinet?.contacts?.country || ''}</span>
+                {cabinet?.contacts?.country && cabinet?.contacts?.district && <span> / </span>}
+                <span>{cabinet?.contacts?.district || ''}</span>
               </p>
             )}
 
@@ -296,14 +298,20 @@ export const CompetitionPage = () => {
                           Галерея
                         </p>
                         <Slider
-                          images={gallery?.map(image => ({ type: 'image', src: image.src }))}
+                          images={cabinet?.attachments
+                            ?.filter(item => item.type === 'GALLERY')
+                            ?.sort((a, b) => a.priority - b.priority)
+                            ?.map(image => ({
+                              type: 'image',
+                              src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                            }))}
                           setShowSearch={setShowSearch}
                           sliderInRegistrationCard
                         />
                       </div>
                     ),
                   },
-                news?.length > 0 && {
+                news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && {
                   title: 'Новости',
                   body: (
                     <div
@@ -313,7 +321,7 @@ export const CompetitionPage = () => {
                         minHeight: activeTab === 'Новости' ? `calc(100dvh - ${px(60)})` : '0',
                       }}
                     >
-                      {news?.length > 0 && (
+                      {news?.filter?.(item => item.status === 'ACTIVE')?.length > 0 && (
                         <p
                           className="container"
                           style={{
@@ -326,13 +334,15 @@ export const CompetitionPage = () => {
                         </p>
                       )}
                       <SliderNews
-                        images={news?.map(image => ({
-                          type: 'image',
-                          title: image.title,
-                          subtitle: image.subtitle,
-                          body: image.body,
-                          src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
-                        }))}
+                        images={news
+                          ?.filter?.(item => item.status === 'ACTIVE')
+                          ?.map(image => ({
+                            type: 'image',
+                            title: image.title,
+                            subtitle: image.subtitle,
+                            body: image.body,
+                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                          }))}
                       />
                     </div>
                   ),
@@ -344,6 +354,7 @@ export const CompetitionPage = () => {
                       <div
                         className="container cursor-pointer"
                         style={{
+                          paddingRight: px(10),
                           marginBottom: px(40),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',
@@ -382,6 +393,7 @@ export const CompetitionPage = () => {
                         className="container cursor-pointer"
                         style={{
                           marginBottom: px(40),
+                          paddingRight: px(10),
                           minHeight: activeTab === 'Протоколы' ? `calc(100dvh - ${px(60)})` : '0',
                         }}
                       >
@@ -523,7 +535,20 @@ export const CompetitionPage = () => {
                               </span>
                               {cabinet?.contacts?.mainPhoneStartTime &&
                                 cabinet?.contacts?.mainPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contacts?.mainPhoneStartTime} - ${cabinet?.contacts?.mainPhoneEndTime}`}</span>
+                                  <span className="inline-block">{`${
+                                    cabinet?.contacts?.mainPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : cabinet?.contacts?.mainPhoneStartTime
+                                  } ${
+                                    cabinet?.contacts?.mainPhoneStartTime === 'Время.' ||
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    cabinet?.contacts?.mainPhoneEndTime === 'Период'
+                                      ? ''
+                                      : cabinet?.contacts?.mainPhoneEndTime
+                                  }`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
@@ -547,7 +572,20 @@ export const CompetitionPage = () => {
                               </span>
                               {cabinet?.contacts?.secondaryPhoneStartTime &&
                                 cabinet?.contacts?.secondaryPhoneEndTime && (
-                                  <span className="inline-block">{`${cabinet?.contacts?.secondaryPhoneStartTime} - ${cabinet?.contacts?.secondaryPhoneEndTime}`}</span>
+                                  <span className="inline-block">{`${
+                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Время.'
+                                      ? ''
+                                      : cabinet?.contacts?.secondaryPhoneStartTime
+                                  } ${
+                                    cabinet?.contacts?.secondaryPhoneStartTime === 'Время.' ||
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : '-'
+                                  } ${
+                                    cabinet?.contacts?.secondaryPhoneEndTime === 'Период'
+                                      ? ''
+                                      : cabinet?.contacts?.secondaryPhoneEndTime
+                                  }`}</span>
                                 )}
                             </p>
                             <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
@@ -640,8 +678,8 @@ export const CompetitionPage = () => {
                               rel="noreferrer"
                             >
                               <Icon
-                                width={px(30)}
-                                height={px(30)}
+                                width={px(50)}
+                                height={px(50)}
                                 viewBox="0 0 50 50"
                                 type={TypesIcon.WHATSUP}
                               />
@@ -654,8 +692,8 @@ export const CompetitionPage = () => {
                               rel="noreferrer"
                             >
                               <Icon
-                                width={px(29)}
-                                height={px(29)}
+                                width={px(51)}
+                                height={px(51)}
                                 viewBox="0 0 51 51"
                                 type={TypesIcon.TELEGRAM}
                               />
@@ -664,8 +702,8 @@ export const CompetitionPage = () => {
                           {cabinet?.contacts?.viberLink && (
                             <a href={cabinet?.contacts?.viberLink} target="_blank" rel="noreferrer">
                               <Icon
-                                width={px(28.814)}
-                                height={px(31.106)}
+                                width={px(50)}
+                                height={px(54)}
                                 viewBox="0 0 28.814 31.106"
                                 type={TypesIcon.VIBERSMALL}
                               />
