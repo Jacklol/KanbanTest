@@ -1,12 +1,13 @@
 /* eslint-disable no-shadow */
 import { throttle } from 'lodash';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { DatePicker } from '../../../../../components';
 import { StyledInput } from '../../../../../components/styled-input';
 import { AreaAndDistrictOptions, timeDate } from '../../../../../constants/Component';
+import { authActiveType } from '../../../../../selectors/auth';
 import { TypesIcon } from '../../../../../types/TypesIcon';
 import {
   BackButton,
@@ -32,6 +33,7 @@ export const CompetitionForm = ({ competition }) => {
   const dispatch = useDispatch();
   const [protocolsIndex, setProtocolsIndex] = useState(0);
   const [schemasIndex, setSchemasIndex] = useState(0);
+  const activeType = useSelector(authActiveType);
 
   const [showClearButton, setShowClearButton] = useState(false);
   const scrollValue = useRef(0);
@@ -313,10 +315,24 @@ export const CompetitionForm = ({ competition }) => {
                 src,
               }))}
               onEdit={() => {
-                navigate(`/schemas`, { state: { competition, fields, schemasIndex } });
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { competition, fields: prevFields, schemasIndex },
+                  });
+                  return prevFields;
+                });
               }}
-              onAdd={() => {
-                navigate(`/schemas`, { state: { competition, fields, schemasIndex: -1 } });
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/schemas`, {
+                    state: { competition, fields: prevFields, schemasIndex: -1 },
+                  });
+                  return prevFields;
+                });
               }}
               crop={{
                 width: 141,
@@ -353,12 +369,26 @@ export const CompetitionForm = ({ competition }) => {
               items={fields?.protocols?.map(src => ({
                 src,
               }))}
-              onEdit={() =>
-                navigate(`/protocols`, { state: { competition, fields, protocolsIndex } })
-              }
-              onAdd={() =>
-                navigate(`/protocols`, { state: { competition, fields, protocolsIndex: -1 } })
-              }
+              onEdit={() => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/protocols`, {
+                    state: { competition, fields: prevFields, protocolsIndex },
+                  });
+                  return prevFields;
+                });
+              }}
+              onAdd={async () => {
+                setFields(prevFields => {
+                  updateCompetition(dispatch, competition, prevFields);
+                  updateProfileFunction();
+                  navigate(`/protocols`, {
+                    state: { competition, fields: prevFields, protocolsIndex: -1 },
+                  });
+                  return prevFields;
+                });
+              }}
               crop={{
                 width: 141,
                 height: 216,
@@ -423,7 +453,7 @@ export const CompetitionForm = ({ competition }) => {
                   contacts: {
                     ...fields.contacts,
                     region: e.target.value,
-                    district: e.target.value ? fields.contacts.district : '',
+                    district: '',
                   },
                 };
                 setFields(newFields);
@@ -535,20 +565,28 @@ export const CompetitionForm = ({ competition }) => {
               endTimePhone={{ hour: fields?.contacts?.secondaryPhoneEndTime }}
               openPicker={openPicker}
             />
-            <StyledInput
-              isBorder
-              id={8}
-              country={fields?.contacts?.country || 'Россия'}
-              value={fields?.contacts?.email}
-              onChange={e =>
-                setFields({ ...fields, contacts: { ...fields.contacts, email: e.target.value } })
-              }
-              title="Почта электронная"
-              textOpacity={50}
-              placeholder="XXXX@XXX..."
-              placeholderOpacity
-              letEmailValidation
-            />
+            <div
+              aria-hidden
+              onClick={() => {
+                if (activeType === 'competition')
+                  setFields(prevFields => {
+                    updateCompetition(dispatch, competition, prevFields);
+                    updateProfileFunction();
+                    setTimeout(() => navigate('/add-email'), 0);
+                    return prevFields;
+                  });
+              }}
+            >
+              <StyledInput
+                title="Почта электронная"
+                placeholder="XXXX@XXX..."
+                value={fields?.contacts?.email}
+                textOpacity={50}
+                placeholderOpacity={50}
+                onChange={() => {}}
+                disabled={activeType === 'administeredCompetition'}
+              />
+            </div>
             <StyledInput
               isBorder
               id={9}

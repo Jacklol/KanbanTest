@@ -193,11 +193,15 @@ export const ObjectPage = () => {
                   gap: px(5),
                   fontSize: px(15),
                   lineHeight: px(20),
+                  paddingLeft: px(15),
+                  paddingRight: px(15),
                 }}
-                className="flex justify-center"
+                className="... overflow-hidden text-ellipsis whitespace-nowrap text-center"
               >
                 <span>{object?.EventContact?.country || ''}</span>
-                {object?.EventContact?.district && <span>/</span>}
+                {object?.EventContact?.country && object?.EventContact?.district && (
+                  <span> / </span>
+                )}
                 <span>{object?.EventContact?.district || ''}</span>
               </p>
             )}
@@ -558,6 +562,7 @@ export const ObjectPage = () => {
                       <div
                         className="container cursor-pointer"
                         style={{
+                          paddingRight: px(10),
                           marginBottom: px(40),
                           minHeight:
                             activeTab === 'Карты, Схемы' ? `calc(100dvh - ${px(60)})` : '0',

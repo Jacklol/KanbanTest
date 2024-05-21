@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
@@ -31,6 +31,7 @@ export const CardsTypesPage = () => {
   const [showSearchCardModal, setShowSearchCardModal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openDropdownIds, setOpenDropdownIds] = useState([]);
+  const [sortedCards, setSortedCards] = useState([]);
   const [disabledButtonDelete, setDisabledButtonDelete] = useState(false);
   const [showAlertDeleteCard, setShowAlertDeleteCard] = useState(false);
   const handleComponentClick = id => {
@@ -75,6 +76,12 @@ export const CardsTypesPage = () => {
     fetchEvent();
   }, [activeId]);
 
+  useEffect(() => {
+    if (cards) {
+      const sorted = [...cards]?.sort((a, b) => a.id - b.id);
+      setSortedCards(sorted);
+    }
+  }, [cards]);
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/user-object')} />
@@ -94,9 +101,9 @@ export const CardsTypesPage = () => {
           </p>
           <TruncatedText
             data={{
-              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Является...',
+              textBefore: 'Виртуальные карты лояльности для постоянных гостей. Электро',
               textAfter:
-                'Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является Виртуальные карты лояльности для постоянных гостей. Является',
+                'Виртуальные карты лояльности для постоянных гостей. Электронные карты, повторяющие все условия и правила ваших пластиковых  карт. Предназначены для покупок и бронирований на платформе. Универсальные. Уникальные. Быстрые и безопасные. Создавайте и пользуйтесь.',
               lines: 2,
             }}
             style={{
@@ -153,27 +160,28 @@ export const CardsTypesPage = () => {
                 }}
               >
                 <CardInformation
+                  pdd
                   key={`cardInfoBlocks-${activeIndex}`}
                   data={[
                     {
                       id: 1,
                       title: { label: 'Имя карты' },
-                      value: cards?.[activeIndex]?.name,
+                      value: sortedCards?.[activeIndex]?.name,
                     },
                     {
                       id: 2,
                       title: { label: 'Статус карты' },
-                      value: `${cards?.[activeIndex]?.cardDiscount} %`,
+                      value: `${sortedCards?.[activeIndex]?.cardDiscount} %`,
                     },
                     {
                       id: 3,
                       title: { label: 'Срок действия' },
-                      value: cards?.[activeIndex]?.activeDate,
+                      value: sortedCards?.[activeIndex]?.activeDate,
                     },
                     {
                       id: 4,
                       title: { label: 'Условия получения' },
-                      value: cards?.[activeIndex]?.receiptConditions,
+                      value: sortedCards?.[activeIndex]?.receiptConditions,
                     },
                   ]}
                 />
@@ -184,22 +192,22 @@ export const CardsTypesPage = () => {
                     {
                       id: 1,
                       title: { label: 'Общая информация' },
-                      text: cards?.[activeIndex]?.generalInformation,
+                      text: sortedCards?.[activeIndex]?.generalInformation,
                     },
                     {
                       id: 2,
                       title: { label: 'Где применяется' },
-                      text: cards?.[activeIndex]?.applicationScope,
+                      text: sortedCards?.[activeIndex]?.applicationScope,
                     },
                     {
                       id: 3,
                       title: { label: 'Соглашение' },
-                      text: cards?.[activeIndex]?.agreement,
+                      text: sortedCards?.[activeIndex]?.agreement,
                     },
                     {
                       id: 4,
                       title: { label: 'Регламент использования' },
-                      text: cards?.[activeIndex]?.useTerms,
+                      text: sortedCards?.[activeIndex]?.useTerms,
                     },
                   ]}
                   dropDown
@@ -270,7 +278,7 @@ export const CardsTypesPage = () => {
             {cards?.length > 0 && (
               <CircleButton
                 onClick={() =>
-                  navigate(`/present-card`, { state: { cardId: cards?.[activeIndex]?.id } })
+                  navigate(`/present-card`, { state: { cardId: sortedCards?.[activeIndex]?.id } })
                 }
                 icon={{
                   type: TypesIcon.SURPRISE,
@@ -281,7 +289,9 @@ export const CardsTypesPage = () => {
                 className="text-[#0A84FE]"
               />
             )}
-            {cards?.[activeIndex]?.ClubCardHolders?.length > 0 && (
+            {sortedCards?.[activeIndex]?.ClubCardHolders?.filter(
+              item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
+            )?.length > 0 && (
               <CircleButton
                 onClick={() => navigate(`/club-cards`)}
                 icon={{
@@ -297,7 +307,7 @@ export const CardsTypesPage = () => {
           {showAlertDeleteCard && (
             <CustomAlert
               onClickButtonSubmit={async () => {
-                await dispatch(deleteCard({ cardId: cards?.[activeIndex]?.id }));
+                await dispatch(deleteCard({ cardId: sortedCards?.[activeIndex]?.id }));
                 await dispatch(getCards({ eventId: activeId }));
                 setShowAlertDeleteCard(false);
               }}

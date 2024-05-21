@@ -278,8 +278,8 @@ export function standartDate(dateString) {
     'НОЯ',
     'ДЕК',
   ];
-
-  const date = new Date(dateString);
+  const str = `${dateString.slice(0, -5)}-03:00`;
+  const date = new Date(str);
   const hours = date.getUTCHours();
   const minutes = date.getUTCMinutes();
   const day = date.getUTCDate();
@@ -291,7 +291,8 @@ export function standartDate(dateString) {
     .padStart(2, '0')} ${day} ${month} ${year}`;
 }
 
-export const formattedExpirationDate = openUntillDate => {
+export const formattedExpirationDate = (activeDate, openUntillDate) => {
+  if (activeDate === 'Бессрочно') return 'Бессрочно';
   if (openUntillDate) {
     return new Date(openUntillDate).toLocaleDateString('en-US', {
       year: '2-digit',

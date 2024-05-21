@@ -107,7 +107,7 @@ export const CardGuide = ({
               lineHeight: px(20),
               textAlign: 'left',
             }}
-            className="w-full text-left "
+            className="w-full text-left"
           >
             {title && (
               <>

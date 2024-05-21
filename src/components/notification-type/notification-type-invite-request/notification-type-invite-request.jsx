@@ -1,16 +1,21 @@
 import React, { useMemo } from 'react';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../Icon';
+import { acceptNotification } from '../../../actions/card-holder/thunks';
 
 export const NotificationTypeInviteRequest = ({
   item,
   states: { setRegistrationCardProfileId, setRegistrationEventId, setRegistrationCardModalOpen },
 }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  console.log(item);
   const notificationMessage = useMemo(
     () => ({
       cardActiveDate: item?.body?.cardActiveDate
@@ -123,17 +128,31 @@ export const NotificationTypeInviteRequest = ({
         <h4 className="font-[400]">Статус запроса:</h4>
         <p
           aria-hidden
-          className="cursor-pointer text-[#0A84FE] underline"
-          onClick={() =>
-            navigate(`/present-card`, {
-              state: {
-                cardId: item?.body?.cardId,
-                profileId: item?.body?.holderProfileId,
-                profileName: `${item?.body?.holderName || ''} ${item?.body?.holderSurname || ''}`,
-                presentCardFrom: 'notifications',
-              },
-            })
-          }
+          className={`${
+            item.isAccepted ? 'text-black' : 'cursor-pointer text-[#0A84FE] underline'
+          }`}
+          onClick={() => {
+            if (!item.isAccepted) {
+              dispatch(
+                acceptNotification({
+                  profileId: item?.body?.holderProfileId,
+                  data: {
+                    cardId: item?.body?.cardId,
+                    notificationId: item.id,
+                  },
+                }),
+              );
+              navigate(`/present-card`, {
+                state: {
+                  notificationId: item.id,
+                  cardId: item?.body?.cardId,
+                  profileId: item?.body?.holderProfileId,
+                  profileName: `${item?.body?.holderName || ''} ${item?.body?.holderSurname || ''}`,
+                  presentCardFrom: 'notifications',
+                },
+              });
+            }
+          }}
         >
           Принять запрос
         </p>

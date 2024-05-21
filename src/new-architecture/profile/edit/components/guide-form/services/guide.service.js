@@ -29,10 +29,10 @@ export const updateGuide = async (dispatch, guide, fields) => {
 
     if (fields?.gallery?.length) {
       await Promise.all(
-        fields?.gallery?.map(async image => {
+        fields?.gallery?.map(async (image, index) => {
           if (image?.src) {
             const formData = new FormData();
-            formData.append('file', await urlToBlob(image?.src));
+            formData.append('file', await urlToBlob(image?.src, index));
             formData.append('cabinetId', guide?.id);
             formData.append('type', 'GALLERY');
             await addGuideAttachment(formData);
