@@ -22,12 +22,12 @@ export const GuideTruncate = ({ fixTruncateKey, title, linesQuantity, spanClass 
 
       for (const [index, word] of titleArray.entries()) {
         spanEl.innerHTML += `<span class="${
-          index === titleArray.length - 1 ? 'break-all' : ''
+          index === 0 ? 'break-all whitespace-nowrap' : ''
         }">${word}&nbsp;</span>`;
 
         if (blockWidth - spanEl.offsetWidth < 0) {
-          if (index !== 0)
-            spanEl.insertBefore(document.createElement('br'), spanEl.lastElementChild);
+          if (index === 0) spanEl.lastElementChild.classList.remove('whitespace-nowrap');
+          else spanEl.insertBefore(document.createElement('br'), spanEl.lastElementChild);
 
           spanEl.innerHTML += `<span class="break-all">${titleArray
             .slice(index + 1)
