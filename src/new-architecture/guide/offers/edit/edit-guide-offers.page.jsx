@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
 import ad9Image from '../../../../assets/images/ads/9.png';
 import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
-import { CardInformation, TruncatedText } from '../../../../components';
+import { CardInformation, TruncatedComponent, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -117,7 +117,8 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Место проведения
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.location} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.location &&
@@ -134,7 +135,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
             </div>
             <YMaps className="w-full" style={{ height: px(290) }}>
@@ -260,7 +261,8 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Организаторы
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.organizers} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.organizers &&
@@ -277,7 +279,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -539,7 +541,8 @@ export const GuideOffersEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Количество участников
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.participantsNumber} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.participantsNumber &&
@@ -556,14 +559,15 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Знание языков
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.languageKnowledge} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.languageKnowledge &&
@@ -580,14 +584,15 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Спортивные достижения
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.sportsAchivments} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.sportsAchivments &&
@@ -604,7 +609,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div>
@@ -636,7 +641,8 @@ export const GuideOffersEditPage = () => {
               </div>
 
               <div style={{ marginBottom: px(10) }}>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.prices} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.prices &&
@@ -653,12 +659,13 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Обучение</p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.teaching} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.teaching &&
@@ -675,12 +682,13 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Лодка</p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.boat} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.boat && `${offers[0]?.boat?.replace('\n', '&#10;')?.slice(0, 90)}`,
@@ -696,14 +704,15 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Оборудование
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.equipment} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.equipment &&
@@ -720,7 +729,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div
@@ -728,7 +737,8 @@ export const GuideOffersEditPage = () => {
                 className="border-b-[1px] border-solid border-black border-opacity-30"
               >
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>Размещение</p>
-                <TruncatedText
+                <TruncatedComponent text={offers[0]?.accomodation} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       offers[0]?.accomodation &&
@@ -745,7 +755,7 @@ export const GuideOffersEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <CardInformation
