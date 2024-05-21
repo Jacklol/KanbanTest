@@ -833,7 +833,9 @@ export const CompetitionRegistrationPage = () => {
                       >
                         1. Календарь
                       </p>
-                      <TruncatedComponent text={competitions[activeIndex]?.rules[0]} />
+                      {competitions && (
+                        <TruncatedComponent text={competitions[activeIndex]?.rules[0]} />
+                      )}
                       {/* {competitions && (
                         <TruncatedText
                           data={{
@@ -869,7 +871,9 @@ export const CompetitionRegistrationPage = () => {
                       >
                         2. Основные положения
                       </p>
-                      <TruncatedComponent text={competitions[activeIndex]?.rules[1]} />
+                      {competitions && (
+                        <TruncatedComponent text={competitions[activeIndex]?.rules[1]} />
+                      )}
                       {/* {competitions && (
                         <TruncatedText
                           data={{
@@ -905,7 +909,9 @@ export const CompetitionRegistrationPage = () => {
                       >
                         3. Регистрация. Взносы
                       </p>
-                      <TruncatedComponent text={competitions[activeIndex]?.rules[2]} />
+                      {competitions && (
+                        <TruncatedComponent text={competitions[activeIndex]?.rules[2]} />
+                      )}
                       {/* {competitions && (
                         <TruncatedText
                           data={{
