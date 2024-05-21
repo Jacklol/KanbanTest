@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
 import React from 'react';
 
-import { px } from '../../../utils';
+import { px } from '../../../../utils';
 
 const Period = props => {
   const { period } = props;

@@ -7,7 +7,6 @@ import { CompetitionStack } from '../new-architecture/competition';
 import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
-import { SubscriptionsStack } from '../new-architecture/subscriptions/subscriptions.stack';
 import { AboutPage } from './AboutPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
 import { AddCardPage } from './AddCardPage';
@@ -537,6 +536,5 @@ export const Router = () => (
     <ObjectStack />
     <CompetitionStack />
     <GuideStack />
-    <SubscriptionsStack />
   </StateProvider>
 );

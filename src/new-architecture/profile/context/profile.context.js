@@ -12,7 +12,7 @@ export const ProfileProvider = ({ children }) => {
     () => ({
       data,
       setData: payload => {
-        console.trace();
+        // console.trace();
 
         return setData(prevState =>
           typeof payload === 'function'

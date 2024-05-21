@@ -1,45 +1,66 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-import { CheckboxFieldGroup } from '../../../shared/checkbox-field-group';
-import SunIcon from '../../../shared/icon/icons/sun-moon.svg';
-import { px } from '../../../utils';
+import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
+import SunIcon from '../../../../shared/icon/icons/sun-moon.svg';
+import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';
 
-const items = [
-  {
-    title: '1 месяц',
-    coast: '9000',
-    period: 1,
-    profit: '0 %',
-    id: 0,
-  },
-  {
-    title: '3 месяц',
-    period: 3,
-    coast: '25650',
-    profit: '5 %',
-    id: 1,
-  },
-  {
-    title: '6 месяц',
-    period: 6,
-    coast: '48600',
-    profit: '10 %',
-    id: 2,
-  },
-  {
-    title: '12 месяц',
-    period: 12,
-    coast: '86400',
-    profit: '20 %',
-    id: 3,
-  },
-];
-
 export const SubscriptionMoneyCooperation = props => {
-  const {} = props;
-  const [activeId, setActiveId] = useState('0');
+  const { fields, setFields, subscription } = props;
+  const [activeId, setActiveId] = useState(0);
+
+  useEffect(() => {
+    setActiveId(
+      fields?.cooperation === '12 месяцев'
+        ? 3
+        : fields?.cooperation === '6 месяцев'
+          ? 2
+          : fields?.cooperation === '3 месяца'
+            ? 1
+            : 0,
+    );
+  }, [fields?.cooperation]);
+
+  const items = useMemo(
+    () => [
+      {
+        title: '1 месяц',
+        coast: subscription.status - (subscription.rates[0].persantage / 100) * subscription.status,
+        period: 1,
+        profit: `${subscription?.rates?.[0]?.persantage} %`,
+        id: 0,
+      },
+      {
+        title: '3 месяца',
+        period: 3,
+        coast:
+          subscription.status * 3 -
+          (subscription.rates[1].persantage / 100) * (subscription.status * 3),
+        profit: `${subscription?.rates?.[1]?.persantage} %`,
+        id: 1,
+      },
+      {
+        title: '6 месяцев',
+        period: 6,
+        coast:
+          subscription.status * 6 -
+          (subscription.rates[2].persantage / 100) * (subscription.status * 6),
+        profit: `${subscription?.rates?.[2]?.persantage} %`,
+        id: 2,
+      },
+      {
+        title: '12 месяцев',
+        period: 12,
+        coast:
+          subscription.status * 12 -
+          (subscription.rates[3].persantage / 100) * (subscription.status * 12),
+        profit: `${subscription?.rates?.[3]?.persantage} %`,
+        id: 3,
+      },
+    ],
+    [subscription],
+  );
 
   return (
     <div>
@@ -51,7 +72,12 @@ export const SubscriptionMoneyCooperation = props => {
         {items.map(({ title, coast, profit, id }) => (
           <div
             aria-hidden
-            onClick={() => setActiveId(id)}
+            onClick={() => {
+              setActiveId(id);
+              setFields({
+                cooperation: items[id]?.title,
+              });
+            }}
             style={{
               borderWidth: px(1),
               borderRadius: px(15),
@@ -113,6 +139,7 @@ export const SubscriptionMoneyCooperation = props => {
           withIcon={false}
           radio
           contentStyles={{ paddingLeft: '0px', paddingRight: '20px' }}
+          value={fields?.paymentMethod}
           items={[
             {
               styles: { border: 'none' },
@@ -140,7 +167,7 @@ export const SubscriptionMoneyCooperation = props => {
               value: 'Автоматически',
             },
           ]}
-          onChange={() => {}}
+          onChange={paymentMethod => setFields({ paymentMethod })}
         />
         <SubscriptionPeriod period={items[activeId].period} />
       </div>

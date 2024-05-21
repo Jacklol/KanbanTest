@@ -50,7 +50,7 @@ export const CheckboxFieldGroup = ({
         return (
           <div
             aria-hidden
-            key={option.label}
+            key={option.id ?? option.label}
             className={`search-menu-filter-block-game-item ${checked ? 'selected' : ''} ${
               option.className
             }`}

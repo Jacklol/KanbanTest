@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
-import { CheckboxFieldGroup } from '../../../shared/checkbox-field-group';
-import { px } from '../../../utils';
+import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
+import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';
 
@@ -30,11 +30,13 @@ const RadioLabel = props => {
 };
 
 const CooperationItem = props => {
-  const { onChange, radioItems, title, description, containerStyles } = props;
+  const { onChange, radioItems, title, description, containerStyles, value } = props;
 
   const items = useMemo(
     () =>
-      radioItems.map(({ value, ...radioProps }) => ({
+      // eslint-disable-next-line no-shadow
+      radioItems.map(({ value, ...radioProps }, index) => ({
+        id: index,
         label: <RadioLabel {...radioProps} />,
         value,
         styles: { border: 'none' },
@@ -49,6 +51,7 @@ const CooperationItem = props => {
         containerStyles={containerStyles}
         withIcon={false}
         radio
+        value={value}
         contentStyles={{ paddingLeft: '0px', paddingRight: '20px' }}
         items={items}
         onChange={onChange}

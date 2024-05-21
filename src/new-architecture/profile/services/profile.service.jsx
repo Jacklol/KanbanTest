@@ -1,13 +1,51 @@
+/* eslint-disable camelcase */
 /* eslint-disable security/detect-object-injection */
 /* eslint-disable no-restricted-syntax */
 import { getCompetitionCabinet } from '../../../api/competition';
 import { getEvent } from '../../../api/event';
 import { getGuideCabinet } from '../../../api/guide';
 import { getLocations } from '../../../api/location';
+import { request } from '../../../helpers/api/request';
 
 // eslint-disable-next-line consistent-return
 export const getProfile = async ({ objectId, activeType }) => {
   try {
+    const [subscriptions, ownedSubscriptions] = await Promise.all([
+      request({
+        url: `entity-subscriptions`,
+      }).then(({ data: { data } }) => data),
+      request({
+        url: `owned-subscriptions/${
+          activeType === 'object'
+            ? 'event'
+            : activeType === 'guide'
+              ? 'guide'
+              : activeType === 'competition'
+                ? 'competition'
+                : 'event'
+        }/${objectId}`,
+      }).then(({ data }) => data?.filter(s => s?.subStatus === 'ACTIVE')),
+    ]);
+
+    console.log('GOT all subs', subscriptions, ownedSubscriptions, objectId);
+
+    const mappedSubscriptions = subscriptions
+      ?.map(({ id, attributes: s }) => ({
+        ...s?.attributes,
+        entity_type: s?.entity_type,
+        type: s?.type,
+        image: s?.image?.data?.attributes?.url,
+        title: s?.title,
+        ...s?.fields?.[0],
+        agreement: s?.fields?.[0]?.agreement,
+        owned: ownedSubscriptions?.find(
+          ({ subscriptionId, cooperationType }) =>
+            subscriptionId === id || s?.entity_type === 'OBJECT',
+        ),
+        id,
+      }))
+      ?.filter(({ entity_type }) => entity_type === (activeType === 'object' ? 'OBJECT' : 'GUIDE'));
+
     if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
         await Promise.allSettled([getLocations({ id: objectId }), getEvent({ id: objectId })])
@@ -33,6 +71,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       return {
         locations: injectedLocations,
         object,
+        subscriptions: mappedSubscriptions,
         competition: {},
         guide: {},
       };
@@ -47,6 +86,7 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition,
+        subscriptions: mappedSubscriptions,
         guide: {},
       };
     }
@@ -60,6 +100,7 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition: {},
+        subscriptions: mappedSubscriptions,
         guide,
       };
     }
@@ -70,6 +111,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       locations: [],
       object: {},
       competition: {},
+      subscriptions: [],
       guide: {},
     };
   }

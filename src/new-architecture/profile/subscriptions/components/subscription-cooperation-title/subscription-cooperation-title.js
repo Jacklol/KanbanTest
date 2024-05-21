@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { px } from '../../../utils';
+import { px } from '../../../../utils';
 
 export const SubscriptionCooperationTitle = props => {
   const { title, description } = props;

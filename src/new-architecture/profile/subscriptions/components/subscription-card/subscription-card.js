@@ -1,14 +1,15 @@
+/* eslint-disable camelcase */
 import React from 'react';
 
-import { Button } from '../../../../components';
-import { px } from '../../../utils';
+import { Button } from '../../../../../components';
+import { px } from '../../../../utils';
 import mockImage from '../../mock/lv0B4l.svg';
 
 export const SubscriptionCard = props => {
-  const { isActive, status, onClick } = props;
+  const { status, onClick, owned } = props;
 
-  const color = isActive ? '#39CA24' : '#0A84FE';
-  const statusTitle = isActive ? 'Активная' : 'Подключить';
+  const color = owned ? '#39CA24' : '#0A84FE';
+  const statusTitle = owned ? 'Активная' : 'Подключить';
 
   return (
     <div
