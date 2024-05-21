@@ -34,7 +34,7 @@ export const TruncatedComponent = ({ text }) => {
         }
         clippedWords += ' ' + word;
       }
-      setClippedText(clippedWords.trim().slice(0, -8));
+      setClippedText(clippedWords.trim().slice(0, -9));
     } else {
       setClippedText(text);
     }
