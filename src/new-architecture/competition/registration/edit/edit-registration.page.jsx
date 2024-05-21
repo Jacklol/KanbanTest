@@ -17,7 +17,7 @@ import { deleteCompetitionEvent, updateCompetitionEvent } from '../../../../acti
 import ad7Image from '../../../../assets/images/ads/7.png';
 import ad9Image from '../../../../assets/images/ads/9.png';
 import competition from '../../../../assets/images/competition.png';
-import { Banner, CardInformation, TruncatedText } from '../../../../components';
+import { Banner, CardInformation, TruncatedComponent, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';
 import { TypesIcon } from '../../../../types/TypesIcon';
@@ -245,7 +245,8 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Место проведения
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={competitions[activeIndex]?.placeDescription} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       competitions[activeIndex]?.placeDescription &&
@@ -264,7 +265,7 @@ export const CompetitionRegistrationEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -355,7 +356,8 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Организаторы
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={competitions[activeIndex]?.sponsors} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       competitions[activeIndex]?.sponsors &&
@@ -374,7 +376,7 @@ export const CompetitionRegistrationEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div className="flex items-center justify-between" style={{ marginBottom: px(10) }}>
@@ -603,7 +605,8 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Количество участников
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={competitions[activeIndex]?.perticipantsNumber} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       competitions[activeIndex]?.perticipantsNumber &&
@@ -622,7 +625,7 @@ export const CompetitionRegistrationEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ marginBottom: px(10) }}>
@@ -650,7 +653,8 @@ export const CompetitionRegistrationEditPage = () => {
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Призовой фонд
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={competitions[activeIndex]?.prizePool} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       competitions[activeIndex]?.prizePool &&
@@ -669,14 +673,15 @@ export const CompetitionRegistrationEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
 
               <div style={{ paddingBottom: px(10) }}>
                 <p style={{ fontSize: px(20), lineHeight: px(26), fontWeight: 400 }}>
                   Сумма взносов
                 </p>
-                <TruncatedText
+                <TruncatedComponent text={competitions[activeIndex]?.contributionsAmount} />
+                {/* <TruncatedText
                   data={{
                     textBefore:
                       competitions[activeIndex]?.contributionsAmount &&
@@ -698,7 +703,7 @@ export const CompetitionRegistrationEditPage = () => {
                     whiteSpace: 'pre-wrap',
                     overflowWrap: 'break-word',
                   }}
-                />
+                /> */}
               </div>
             </div>
 
@@ -894,7 +899,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             1. Календарь
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[0]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[0] &&
@@ -913,7 +919,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -927,7 +933,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             2. Основные положения
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[1]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[1] &&
@@ -946,7 +953,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -960,7 +967,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             3. Регистрация. Взносы
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[2]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[2] &&
@@ -979,7 +987,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -993,7 +1001,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             4. Результаты
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[3]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[3] &&
@@ -1012,7 +1021,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -1026,7 +1035,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             5. Рейтинг команд
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[4]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[4] &&
@@ -1045,7 +1055,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -1059,7 +1069,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             6. Основные правила
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[5]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[5] &&
@@ -1078,7 +1089,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
 
                         <div>
@@ -1092,7 +1103,8 @@ export const CompetitionRegistrationEditPage = () => {
                           >
                             7. Нарушения правил
                           </p>
-                          <TruncatedText
+                          <TruncatedComponent text={competitions[activeIndex]?.rules[6]} />
+                          {/* <TruncatedText
                             data={{
                               textBefore:
                                 competitions[activeIndex]?.rules[6] &&
@@ -1111,7 +1123,7 @@ export const CompetitionRegistrationEditPage = () => {
                               whiteSpace: 'pre-wrap',
                               overflowWrap: 'break-word',
                             }}
-                          />
+                          /> */}
                         </div>
                       </div>
                     ),
