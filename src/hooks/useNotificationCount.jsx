@@ -68,7 +68,7 @@ const useNotificationCount = trigger => {
     }
   }, [onMessage, onError]); */
 
-  useEffect(() => setUnreadNotificationsCount(0), [trigger]); */
+  useEffect(() => setUnreadNotificationsCount(0), [trigger]);
 
   return unreadNotificationsCount;
 };
