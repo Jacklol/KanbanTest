@@ -12,6 +12,8 @@ export { deleteCompetitionAttachment } from './delete-competition-attachment';
 export { deleteCompetitionCabinet } from './delete-competition-cabinet';
 export { deleteCompetitionEvent } from './delete-competition-event';
 export { deleteCompetitionNews } from './delete-competition-news';
+export { competitionEmailEnd } from './email-end';
+export { competitionEmailStart } from './email-start';
 export { getCompetitionCabinet } from './get-competition-cabinet';
 export { getCompetitionCabinetByProfile } from './get-competition-cabinet-by-profile';
 export { getCompetitionEvent } from './get-competition-event';

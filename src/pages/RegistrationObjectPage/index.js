@@ -17,11 +17,13 @@ export const RegistrationObjectPage = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isValidPhone, setIsValidPhone] = useState(true);
+  const [disable, setDisable] = useState(true);
   const { state } = useLocation();
 
   const onSubmit = async event_ => {
     event_.preventDefault();
     try {
+      setDisable(true);
       if (state.type === 'object') await dispatch(addEvent({ name }));
       if (state.type === 'competition')
         await dispatch(createCompetitionCabinet({ name, description: '' }));
@@ -30,6 +32,7 @@ export const RegistrationObjectPage = () => {
       console.log('RegistrationObjectPage');
     } finally {
       setName('');
+      setDisable(false);
     }
   };
 
@@ -45,6 +48,11 @@ export const RegistrationObjectPage = () => {
       dispatch(getProfile());
     }
   }, [profile?.id]);
+
+  useEffect(() => {
+    if (name === '') setDisable(true);
+    else setDisable(false);
+  }, [name]);
 
   return (
     <Main light registration title="Регистрация" navigatePatch="/profile#registration">
@@ -66,7 +74,7 @@ export const RegistrationObjectPage = () => {
 
         <Button
           type="submit"
-          disabled={!name}
+          disabled={!name || disable}
           className="w-full border-[1px] border-solid border-[#dddddd]"
           height={60}
           borderRadius={0}

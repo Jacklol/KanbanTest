@@ -24,8 +24,7 @@ export const RequestClubCardModal = ({
     profileId: initialProfileId || '',
   });
   useEffect(() => {
-    const isDisabled =
-      !values.message || !values.plasticCardId || !values.cardId || !values.profileId;
+    const isDisabled = !values.message || !values.cardId || !values.profileId;
     setDisabledButtonSubmit(isDisabled);
   }, [values]);
 

@@ -22,6 +22,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   const dispatch = useDispatch();
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
+
+  console.log(profileId);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -59,6 +61,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     }),
     [registrationCardData],
   );
+
+  console.log(registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
@@ -66,10 +70,12 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
         <Slider
           images={
             registrationCardInformation?.images.length > 0
-              ? registrationCardInformation?.images?.map(item => ({
-                  type: 'image',
-                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
-                }))
+              ? registrationCardInformation?.images
+                  ?.sort((a, b) => a.priority - b.priority)
+                  ?.map(item => ({
+                    type: 'image',
+                    src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                  }))
               : [
                   // {
                   //   type: 'image',
@@ -120,7 +126,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
             >
               Оценка
             </h3>
-            <p style={{ fontSize: px(15), lineHeight: px(20) }}>От владельцев объектов</p>
+            <p style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}>
+              От владельцев объектов
+            </p>
             <div
               className="flex items-center justify-center font-normal text-[#39CA1C]"
               style={{
@@ -159,11 +167,16 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
               </h3>
               <div className="flex w-full flex-col " style={{ gap: px(24) }}>
                 <div className="flex flex-col">
-                  <h4 className="font-[400]">Рекомендации</h4>
+                  <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    Рекомендации
+                  </h4>
                   {registrationCardInformation?.recommends.length > 0 ? (
                     <div className="flex flex-col items-start justify-start">
                       {registrationCardInformation?.recommends?.map(recommendedId => (
-                        <p key={recommendedId} style={{ fontSize: px(15), lineHeight: px(20) }}>
+                        <p
+                          key={recommendedId}
+                          style={{ fontSize: px(15), lineHeight: px(20), fontWeight: 400 }}
+                        >
                           {recommendedId}
                         </p>
                       ))}
@@ -173,33 +186,39 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   )}
                 </div>
                 <div className="flex flex-col">
-                  <h4 className="font-[400]">Спортивная команда</h4>
+                  <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    Спортивная команда
+                  </h4>
                   {registrationCardInformation?.sportAchievementsTeam && (
                     <p
                       style={{ fontSize: px(15), lineHeight: px(20) }}
-                      className="w-full break-words"
+                      className="w-full break-words font-normal "
                     >
                       {registrationCardInformation?.sportAchievementsTeam}
                     </p>
                   )}
                 </div>
                 <div className="flex flex-col">
-                  <h4 className="font-[400]">Спортивный клуб</h4>
+                  <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    Спортивный клуб
+                  </h4>
                   {registrationCardInformation?.sportAchievementsClub && (
                     <p
                       style={{ fontSize: px(15), lineHeight: px(20) }}
-                      className="w-full break-words"
+                      className="w-full break-words font-normal "
                     >
                       {registrationCardInformation?.sportAchievementsClub}
                     </p>
                   )}
                 </div>
                 <div className="flex flex-col">
-                  <h4 className="font-[400]">Книжка спортсмена</h4>
+                  <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    Книжка спортсмена
+                  </h4>
                   {registrationCardInformation?.sportAchievementsAthletesBook ? (
                     <a
                       href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
-                      className="... truncate text-[#0A84FE]"
+                      className="... truncate font-normal text-[#0A84FE]"
                       target="_blank"
                       style={{ fontSize: px(15), lineHeight: px(20) }}
                       rel="noreferrer"
@@ -211,7 +230,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   )}
                 </div>
                 <div className="flex flex-col">
-                  <h4 className="font-[400]">Клубные карты</h4>
+                  <h4 className="font-[400]" style={{ lineHeight: px(26) }}>
+                    Клубные карты
+                  </h4>
                   {registrationCardInformation?.clubCards?.length > 0
                     ? registrationCardInformation?.clubCards?.map(item => (
                         <div
@@ -224,8 +245,8 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                             setActiveClubCard(item);
                           }}
                         >
-                          <p className="text-[#0A84FE]">{item?.id}</p>
-                          <p className="text-[#0A84FE]">{item?.card?.name}</p>
+                          <p className="font-normal text-[#0A84FE]">{item?.id}</p>
+                          <p className="font-normal text-[#0A84FE]">{item?.card?.name}</p>
                         </div>
                       ))
                     : ''}

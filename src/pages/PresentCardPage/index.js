@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
+/* eslint-disable react/jsx-no-useless-fragment */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
 import { findCard } from '../../actions/card';
 import { cardHolderAccept, cardHolderInvite } from '../../actions/card-holder/thunks';
+import { getProfileById } from '../../actions/profile';
 import { getEvent } from '../../api/event';
 import {
   AddLoyalCard,
@@ -30,6 +32,77 @@ import { capitalizeFirstLetter } from '../../new-architecture/utils';
 import { authActiveIdSelector } from '../../selectors/auth';
 import { cardSelector } from '../../selectors/card';
 
+const CardNameInput = ({
+  dispatch,
+  values,
+  invalidId,
+  setValues,
+  setInvalidId,
+  setDisabledButtonSubmit,
+}) => {
+  const [focused, setFocused] = useState(false);
+  const [focusedAfterClick, setFocusedAfterClick] = useState(false);
+  const ref = useRef();
+
+  return (
+    <div
+      className={`border-[1px] border-[solid] ${
+        invalidId
+          ? 'border-[#fa0202]'
+          : focused || values.profileId
+            ? 'border-[#0A84FE]'
+            : 'border-white'
+      }`}
+      style={{
+        paddingLeft: px(5),
+        paddingRight: px(5),
+      }}
+      aria-hidden
+      onBlur={() => setFocused(false)}
+      onClick={() => {
+        setFocused(true);
+        setFocusedAfterClick(true);
+        setTimeout(() => ref?.current?.focus(), 100);
+      }}
+    >
+      <span style={{ fontSize: px(20), lineHeight: px(36), fontWeight: 400 }}>ID</span>
+      {(focused || values.profileId) && (
+        <input
+          ref={ref}
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus={focusedAfterClick}
+          type="text"
+          name="my-input"
+          className="font-normal"
+          style={{
+            display: 'inline-block',
+            height: px(36),
+            marginLeft: px(5),
+            width: px(80),
+            fontSize: px(20),
+            lineHeight: px(26),
+            textAlign: 'left',
+            border: 'none',
+            appearance: 'none',
+            outline: 'none',
+          }}
+          maxLength="7"
+          value={values.profileId}
+          onChange={async e => {
+            setValues(prevValues => ({
+              ...prevValues,
+              profileId: `${e.target.value.replaceAll(/\D/g, '')}`,
+            }));
+            const rezult = await dispatch(getProfileById({ id: e.target.value }));
+            setInvalidId(rezult?.payload?.status !== 200);
+            setDisabledButtonSubmit(false);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
 export const PresentCardPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -49,7 +122,7 @@ export const PresentCardPage = () => {
     [card],
   );
   const [values, setValues] = useState({
-    profileId: `ID ${state?.profileId || ''}`,
+    profileId: `${state?.profileId || ''}`,
     comment: '',
     endTime: `${date?.getHours()}:00` || '1:00',
     day: `${date.getDate()}` || '1',
@@ -79,6 +152,7 @@ export const PresentCardPage = () => {
         status: state?.presentCardFrom === 'notifications' ? 'ACTIVE' : 'INVITED',
         message: values?.comment,
         cardId: Number(state?.cardId),
+        notificationId: state.notificationId,
         openUntill: toISO8601(
           { month: values?.month, day: values?.day, year: values?.year },
           { hour: values?.endTime },
@@ -88,6 +162,7 @@ export const PresentCardPage = () => {
         state?.presentCardFrom === 'notifications'
           ? state?.profileId
           : Number.parseInt(values?.profileId.replaceAll(/\D/g, ''), 10);
+
       const { payload } = await dispatch(cardHolderAccept({ profileId, data: jsonData }));
       if (
         payload?.statusCode === 200 ||
@@ -116,6 +191,8 @@ export const PresentCardPage = () => {
       setDisabledButtonSubmit(false);
     }
   };
+
+  console.log(values);
   useEffect(() => {
     if (state?.cardId) {
       dispatch(findCard({ cardId: state?.cardId }));
@@ -136,6 +213,8 @@ export const PresentCardPage = () => {
     };
     fetchEvent();
   }, [activeId]);
+
+  console.log(card);
   return (
     <Main title="Вручить карту" light center>
       <p
@@ -184,46 +263,41 @@ export const PresentCardPage = () => {
             id: 1,
             title: { label: 'Имя Владельца' },
             value: (
-              <div>
-                <input
-                  type="text"
-                  name="my-input"
-                  className={`font-normal ${invalidId ? 'text-[#fa0202]' : ''}`}
-                  style={{
-                    height: px(36),
-                    width: px(120),
-                    fontSize: px(20),
-                    lineHeight: px(26),
-                    textAlign: 'right',
-                    border: 'none',
-                    appearance: 'none',
-                    outline: 'none',
-                  }}
-                  maxLength="10"
-                  value={values.profileId}
-                  onChange={e => {
-                    setValues(prevValues => ({
-                      ...prevValues,
-                      profileId: `ID ${e.target.value.replaceAll(/\D/g, '')}`,
-                    }));
-                    setInvalidId(false);
-                    setDisabledButtonSubmit(false);
-                  }}
-                />
-              </div>
+              <CardNameInput
+                dispatch={dispatch}
+                values={values}
+                invalidId={invalidId}
+                setValues={setValues}
+                setInvalidId={setInvalidId}
+                setDisabledButtonSubmit={setDisabledButtonSubmit}
+              />
             ),
             disabled: state?.profileId,
+            noOpacity: true,
           },
           {
             id: 2,
-            title: { label: 'Вид карты. Название' },
+            title: { label: 'Имя Карты' },
             value: card?.name,
           },
           {
+            id: 2,
+            title: { label: 'Вид карты' },
+            value: card?.cardType
+              ? `${
+                  card?.cardType === 'CLUB'
+                    ? 'Клубная'
+                    : card?.cardType === 'DISCOUNT'
+                      ? 'Скидочная'
+                      : 'Льготная'
+                }`
+              : '',
+          },
+          /* {
             id: 3,
             title: { label: 'Статус карты' },
             value: `${card?.cardDiscount}%`,
-          },
+          }, */
         ]}
         clickable
       />
@@ -291,6 +365,7 @@ export const PresentCardPage = () => {
                       year: formatYear(date.getFullYear().toString()),
                     }}
                     activeDate={card?.activeDate}
+                    noTerm={card?.activeDate === 'Бессрочно'}
                     show={() => {
                       if (card?.activeDate === 'Точная дата') {
                         setShowPeriodEndPicker(true);

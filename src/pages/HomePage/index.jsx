@@ -184,6 +184,8 @@ export const HomePage = () => {
   if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
     navigate(`/guide/${activeID}`);
 
+  /* console.log([...cards, ...competitionCabinets, ...guideCabinets]); */
+
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
       <div className="global-container">
@@ -325,7 +327,21 @@ export const HomePage = () => {
                 }`}
               >
                 <EventsCards
-                  cards={cards}
+                  cards={
+                    cards &&
+                    competitionCabinets &&
+                    guideCabinets &&
+                    [...cards, ...competitionCabinets, ...guideCabinets].sort(function (a, b) {
+                      if (b.updatedAt > a.updatedAt) {
+                        return 1;
+                      }
+                      if (b.updatedAt < a.updatedAt) {
+                        return -1;
+                      }
+                      // a должно быть равным b
+                      return 0;
+                    })
+                  }
                   setShowAllEventsCards={setShowAllEventsCards}
                   showAllEventsCards={showAllEventsCards}
                 />
@@ -350,7 +366,7 @@ export const HomePage = () => {
               </Link>
             </div>
           </section>
-          <section
+          {/* <section
             style={{
               paddingTop: px(10),
               paddingBottom: px(20),
@@ -429,7 +445,7 @@ export const HomePage = () => {
                 </div>
               )}
             </div>
-          </section>
+          </section> */}
 
           <section
             style={{

@@ -107,7 +107,7 @@ export const CardGuide = ({
               lineHeight: px(20),
               textAlign: 'left',
             }}
-            className="w-full text-left "
+            className="w-full text-left"
           >
             {title && (
               <>
@@ -122,7 +122,7 @@ export const CardGuide = ({
                   <FixTruncate
                     fixTruncateKey={fixTruncateKey}
                     title={title}
-                    linesQuantity={2}
+                    linesQuantity={1}
                     spanClass="break-all"
                   />
                 </p>
