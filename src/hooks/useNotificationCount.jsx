@@ -10,7 +10,7 @@ const useNotificationCount = trigger => {
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
 
-  /* useEffect(() => {
+  useEffect(() => {
     const socketFunction = async () => {
       if (auth && profile?.id) {
         const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
@@ -37,7 +37,37 @@ const useNotificationCount = trigger => {
     };
 
     socketFunction();
-  }, [JSON.stringify(profile)]); */
+  }, [JSON.stringify(profile)]);
+
+  /* const onMessage = useCallback(event => {
+    try {
+      const data = JSON.parse(event.data).unreadCount ?? 0;
+      setUnreadNotificationsCount(prevCount => prevCount + data);
+    } catch (error) {
+      console.error('Error parsing event data:', error);
+    }
+  }, []);
+
+  const onError = useCallback(error => {
+    console.error('EventSource error:', error);
+  }, []);
+
+  useEffect(() => {
+    if (auth) {
+      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+        withCredentials: true,
+      });
+
+      eventSource.addEventListener('message', onMessage);
+      eventSource.addEventListener('error', onError);
+
+      return () => {
+        eventSource.close();
+        eventSource.removeEventListener('message', onMessage);
+        eventSource.removeEventListener('error', onError);
+      };
+    }
+  }, [onMessage, onError]); */
 
   useEffect(() => setUnreadNotificationsCount(0), [trigger]);
 
