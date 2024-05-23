@@ -5,6 +5,10 @@ import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 
+// TODO: check and remove un useble component
+// this component use from 
+// src/new-architecture/profile/offers/components/fishing-menu/components/sector/sector.jsx
+
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export const Sector = ({ type, sectorNumber, price, active, onClick, discount }) => {
   const typeData = iconSectors?.find(item => item?.type === type);
