@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
-import { AddressLineFormat, FixTruncate, GuideTruncate } from './line-component';
+import { AddressLineFormat, GuideTruncate } from './line-component';
 import { useWindowSize } from './line-component/useWndiwSize';
 
 export const CardGuide = ({

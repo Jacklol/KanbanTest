@@ -10,7 +10,6 @@ export { CardInformation } from './card-information';
 export { Checkbox } from './checkbox';
 export { Checkboxes } from './checkboxes';
 export { ClubCardViewModal } from './club-card-view-modal';
-export { CreateSimilarFilters } from './create-similar-filters';
 export { CustomAlert } from './custom-alert';
 export { DateContainer } from './date-container';
 export { DatePicker } from './date-picker';
@@ -44,7 +43,6 @@ export { PriceMenu } from './price-menu';
 export { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
 export { PropagateFilter } from './propagate-filter';
 export { RangeSlider } from './range-slider';
-
 export { Registration } from './registration';
 export { ScrollUpToTopArrow } from './scroll-up-to-top';
 export { SearchCardModal } from './search-card-modal';

@@ -60,9 +60,7 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { SchemaPage } from './SchemaPage';
-import { SectorPage } from './SectorPage';
 import { SelectProfile } from './SelectProfilePage';
-import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
 import { SortPage } from './SortPage';
@@ -181,14 +179,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <ConfidentialInfoPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.settingsProfile}
-        element={
-          <RootRouter>
-            <SettingsProfilePage />
           </RootRouter>
         }
       />
@@ -470,14 +460,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <SchemaPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.sector}
-        element={
-          <RootRouter>
-            <SectorPage />
           </RootRouter>
         }
       />
