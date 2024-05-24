@@ -271,7 +271,6 @@ export const StyledAvatar = ({ index, data }) => {
         </div>
       </div>
       <div>
-        {/* <Pagination size={styledAvatar?.length} activIndex={slideIndex} /> */}
 
         <div
           style={{

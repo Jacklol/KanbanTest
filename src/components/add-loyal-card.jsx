@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import qrCode from '../assets/images/qr-code.png';
 import { px } from '../constants/Px';

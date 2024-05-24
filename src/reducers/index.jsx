@@ -21,7 +21,6 @@ import { profile } from './profile';
 import { profileAdmin } from './profile-admin';
 import { searchedValue } from './search';
 import { section } from './section';
-import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
 
@@ -53,7 +52,6 @@ export const createRootReducer = () => {
     eventObject,
     contacts,
     news,
-    sector,
     location,
     allowGroup,
     section,
