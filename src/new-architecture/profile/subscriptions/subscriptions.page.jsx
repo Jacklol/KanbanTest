@@ -8,7 +8,6 @@ import 'swiper/css';
 // eslint-disable-next-line import/no-unresolved
 import 'swiper/css/pagination';
 
-import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
@@ -21,7 +20,8 @@ import { Button, TruncatedText } from '../../../components';
 import { px } from '../../../constants/Px';
 import { request } from '../../../helpers/api/request';
 import { authActiveIdSelector, authActiveType } from '../../../selectors/auth';
-import { BackButton, CardInformation } from '../../shared';
+import { BackButton, CardInformation, Popup } from '../../shared';
+import { parseMarkdown } from '../../utils';
 import { useProfile } from '../hooks';
 import { SubscriptionCard } from './components/subscription-card';
 import { SubscriptionMoneyCooperation } from './components/subscription-money-cooperation';
@@ -33,6 +33,8 @@ export const SubscriptionsPage = () => {
   const scrollRef = useRef(null);
   const { pathname } = useLocation();
   const [isOpened, setIsOpened] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
 
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
@@ -40,8 +42,10 @@ export const SubscriptionsPage = () => {
   console.log('ACTIVE TYPE', activeType, activeId);
 
   const {
-    data: { subscriptions },
+    data: { subscriptions, object, guide, competition },
   } = useProfile();
+
+  console.log('OBJECT', object, guide, competition);
 
   const [fieldsArray, setFieldsArray] = useState([]);
   const [initialFieldsArray, setInitialFieldsArray] = useState([]);
@@ -67,17 +71,6 @@ export const SubscriptionsPage = () => {
     [activeIndex],
   );
 
-  const setInitialFields = useCallback(
-    value =>
-      setInitialFieldsArray(prevFieldsArray => {
-        const newFieldsArray = [...prevFieldsArray];
-        newFieldsArray[activeIndex] = { ...prevFieldsArray[activeIndex], ...value };
-        return newFieldsArray;
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeIndex],
-  );
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -87,29 +80,29 @@ export const SubscriptionsPage = () => {
   const {
     title,
     type,
-    default_status,
-    premium_status,
-    individual_account_fee,
-    checking_account_fee,
+    defaultStatus,
+    premiumStatus,
+    individualAccountFee,
+    checkingAccountFee,
+    agreement,
   } = subscription || {};
 
   useEffect(() => {
     if (subscriptions) {
       const value = subscriptions?.map(s => {
         const fee =
-          s?.owned?.feeType === 'INDIVIDUAL' ? s?.individual_account_fee : s?.checking_account_fee;
+          s?.owned?.feeType === 'INDIVIDUAL' ? s?.individualAccountFee : s?.checkingAccountFee;
 
         const status =
-          s?.type === 'PERCENTAGE'
+          s?.type === 'OBJECT_SUB'
             ? `${
-                (s?.owned?.cooperationType === 'PREMIUM' ? s.premium_status : s.default_status) +
-                fee
+                (s?.owned?.cooperationType === 'PREMIUM' ? s.premiumStatus : s.defaultStatus) + fee
               }%`
             : s?.status;
 
         return {
           cooperation:
-            s?.type === 'PERCENTAGE'
+            s?.type === 'OBJECT_SUB'
               ? s?.owned?.cooperationType === 'PREMIUM'
                 ? 'Премиум'
                 : 'Классика'
@@ -121,11 +114,11 @@ export const SubscriptionsPage = () => {
                     ? '3 месяца'
                     : '1 месяц',
           paymentMethod:
-            s?.type === 'PERCENTAGE'
+            s?.type === 'OBJECT_SUB'
               ? s?.owned?.feeType === 'INDIVIDUAL'
                 ? 'Физическому лицу'
                 : 'На р/сч. организации'
-              : s?.owned?.feeType === 'AUTO'
+              : s?.owned?.paymentType === 'AUTO'
                 ? 'Автоматически'
                 : 'Самостоятельно',
           paymentVariant:
@@ -147,15 +140,15 @@ export const SubscriptionsPage = () => {
     if (!!fields?.paymentMethod && !!fields?.cooperation) {
       const fee =
         fields?.paymentMethod === 'Физическому лицу'
-          ? subscription?.individual_account_fee
-          : subscription?.checking_account_fee;
+          ? subscription?.individualAccountFee
+          : subscription?.checkingAccountFee;
 
       const status =
-        subscription?.type === 'PERCENTAGE'
+        subscription?.type === 'OBJECT_SUB'
           ? `${
               (fields?.cooperation === 'Премиум'
-                ? subscription.premium_status
-                : subscription.default_status) + fee
+                ? subscription.premiumStatus
+                : subscription.defaultStatus) + fee
             }%`
           : subscription?.status;
 
@@ -166,64 +159,68 @@ export const SubscriptionsPage = () => {
   }, [fields?.paymentMethod, fields?.cooperation, subscription]);
 
   const handleSubscribe = async () => {
-    console.log('$$$ subscribe', fields);
+    try {
+      console.log('$$$ subscribe', fields);
 
-    const payload = {
-      cooperationType:
-        fields?.cooperation === 'Классика'
-          ? 'CLASSIC'
-          : fields?.cooperation === 'Премиум'
-            ? 'PREMIUM'
-            : fields?.cooperation === '1 месяц'
-              ? 'ONE'
-              : fields?.cooperation === '3 месяца'
-                ? 'THREE'
-                : fields?.cooperation === '6 месяцев'
-                  ? 'SIX'
-                  : fields?.cooperation === '12 месяцев'
-                    ? 'TWELVE'
+      const payload = {
+        cooperationType:
+          fields?.cooperation === 'Классика'
+            ? 'CLASSIC'
+            : fields?.cooperation === 'Премиум'
+              ? 'PREMIUM'
+              : fields?.cooperation === '1 месяц'
+                ? 'ONE'
+                : fields?.cooperation === '3 месяца'
+                  ? 'THREE'
+                  : fields?.cooperation === '6 месяцев'
+                    ? 'SIX'
+                    : fields?.cooperation === '12 месяцев'
+                      ? 'TWELVE'
+                      : null,
+        feeType: fields?.paymentMethod === 'Физическому лицу' ? 'INDIVIDUAL' : 'CHECKING',
+        paymentType:
+          fields?.paymentMethod === 'Самостоятельно'
+            ? 'INDEPENDENTLY'
+            : fields?.paymentMethod === 'Автоматически'
+              ? 'AUTO'
+              : fields?.paymentVariant === 'Еженедельно'
+                ? 'WEEKLY'
+                : fields?.paymentVariant === '2 раза в месяц'
+                  ? 'TWICE_A_MONTH'
+                  : fields?.paymentVariant === '1 раз в месяц'
+                    ? 'ONCE_A_MONTH'
                     : null,
-      feeType:
-        fields?.paymentMethod === 'Физическому лицу'
-          ? 'INDIVIDUAL'
-          : fields?.paymentMethod === 'На р/сч. организации'
-            ? 'CHECKING'
-            : null,
-      paymentType:
-        fields?.paymentMethod === 'Самостоятельно'
-          ? 'INDEPENDENTLY'
-          : fields?.paymentMethod === 'Автоматически'
-            ? 'AUTO'
-            : fields?.paymentVariant === 'Еженедельно'
-              ? 'WEEKLY'
-              : fields?.paymentVariant === '2 раза в месяц'
-                ? 'TWICE_A_MONTH'
-                : fields?.paymentVariant === '1 раз в месяц'
-                  ? 'ONCE_A_MONTH'
-                  : null,
-      subStatus: null,
-      statusType: null,
-      subscriptionId: subscription.id,
-      eventId: activeType === 'object' ? 1573 : null,
-      guideId: activeType === 'guide' ? activeId : null,
-      competitionId: activeType === 'competition' ? activeId : null,
-    };
+        subscription: subscription.type,
+        entityType:
+          activeType === 'object'
+            ? 'OBJECT'
+            : activeType === 'guide'
+              ? 'GUIDE'
+              : activeType === 'competition'
+                ? 'COMPETITION'
+                : null,
+        entityId: activeId,
+      };
 
-    console.log('PAYLOAD', payload);
+      console.log('PAYLOAD', payload);
 
-    const { data: response } = await request({
-      url: `owned-subscriptions/create-sub`,
-      method: 'POST',
-      data: payload,
-    });
+      const { data: response } = await request({
+        url: `subscriptions/subscribe`,
+        method: 'POST',
+        data: payload,
+      }).catch(error => {
+        if (error?.data?.message === 'Cannot upgrade to a smaller or same subscription') {
+          setShowErrorModal(true);
+        } else throw error;
+      });
 
-    console.log('RESPONSE', response);
+      console.log('RESPONSE', response);
 
-    window.open(response?.payment_link, '_blank').focus();
+      if (response?.payment_link) window.open(response?.payment_link, '_blank').focus();
+    } catch (error) {
+      console.log('ERROR', error);
+    }
   };
-
-  console.log('$$$ status', fieldsArray);
-  console.log('$$$ subscription', subscriptions);
 
   const cardInformationData = useMemo(
     () => [
@@ -252,8 +249,9 @@ export const SubscriptionsPage = () => {
         id: subscriptionsInfoKeys.cooperation,
         title: { label: 'Условия подписки' },
         text:
-          type === 'PERCENTAGE' ? (
+          type === 'OBJECT_SUB' ? (
             <SubscriptionPercentCooperation
+              subscription={subscription}
               data={[
                 {
                   title: 'Сотрудничество',
@@ -266,7 +264,7 @@ export const SubscriptionsPage = () => {
                       title: 'Классика',
                       description:
                         'Полное подключение с заполнением форм,  гарантиии техническая поддержка',
-                      warningText: `Стоимость - ${default_status} % от поступлений`,
+                      warningText: `Стоимость - ${defaultStatus} % от поступлений`,
                       value: 'Классика',
                       link: 'test',
                       checked: true,
@@ -275,7 +273,7 @@ export const SubscriptionsPage = () => {
                       title: 'Премиум',
                       description:
                         'Классика + собственный виртуальный ассистент для работы с клиентами',
-                      warningText: `Стоимость - ${premium_status} % от поступлений`,
+                      warningText: `Стоимость - ${premiumStatus} % от поступлений`,
                       value: 'Премиум',
                       link: 'test',
                     },
@@ -291,13 +289,13 @@ export const SubscriptionsPage = () => {
                     {
                       title: 'На р/сч. организации',
                       description: 'По договору с ИП, ООО, АО, …',
-                      warningText: `Плюс - ${checking_account_fee} %`,
+                      warningText: `Плюс - ${checkingAccountFee} %`,
                       value: 'На р/сч. организации',
                     },
                     {
                       title: 'Физическому лицу',
                       description: 'Перевод через СБП, счет карты текущий счет, …',
-                      warningText: `Плюс - ${individual_account_fee} %`,
+                      warningText: `Плюс - ${individualAccountFee} %`,
                       value: 'Физическому лицу',
                       isNewLineWarning: false,
                     },
@@ -435,7 +433,7 @@ export const SubscriptionsPage = () => {
                   {
                     id: 'Соглашение',
                     title: { label: 'Соглашение' },
-                    text: <BlocksRenderer content={subscription?.agreement ?? []} />,
+                    text: <div dangerouslySetInnerHTML={parseMarkdown(agreement)} />,
                   },
                 ]}
               />
@@ -443,7 +441,7 @@ export const SubscriptionsPage = () => {
           </div>
           <div style={{ padding: `${px(15)} ${px(15)}` }}>
             <Button
-              onClick={handleSubscribe}
+              onClick={() => setShowPaymentModal(true)}
               className="w-full"
               height={60}
               borderRadius={0}
@@ -453,9 +451,39 @@ export const SubscriptionsPage = () => {
               color="#ffffff"
               disabled={!!subscription?.owned && unchanged}
             >
-              {type === 'RUBLE' ? 'Оплатить' : 'Подтвердить'}
+              {type === 'OBJECT_SUB' ? 'Подтвердить' : 'Оплатить'}
             </Button>
           </div>
+          {showPaymentModal && (
+            <Popup
+              onClose={() => setShowPaymentModal(false)}
+              onSubmit={() => {
+                handleSubscribe();
+                setShowPaymentModal(false);
+              }}
+              data={{
+                single: type === 'OBJECT_SUB',
+                title:
+                  type === 'OBJECT_SUB'
+                    ? 'Подписка оформлена'
+                    : 'Период и условия установлены. Перейти к оплате?',
+                buttonLeftText: type === 'OBJECT_SUB' ? null : 'Нет',
+                buttonRightText: 'Да',
+                blueRight: true,
+              }}
+            />
+          )}
+          {showErrorModal && (
+            <Popup
+              onClose={() => setShowErrorModal(false)}
+              onSubmit={() => setShowErrorModal(false)}
+              data={{
+                single: true,
+                title: 'У вас уже оформлена эта подписка',
+                buttonRightText: 'Ок',
+              }}
+            />
+          )}
         </>
       )}
     </div>

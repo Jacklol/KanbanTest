@@ -61,14 +61,14 @@ const CooperationItem = props => {
 };
 
 export const SubscriptionPercentCooperation = props => {
-  const { data } = props;
+  const { data, subscription } = props;
 
   return (
     <div>
       {data.map(item => (
         <CooperationItem key={item.title} {...item} />
       ))}
-      <SubscriptionPeriod />
+      <SubscriptionPeriod startDate={subscription?.owned?.startDate} />
     </div>
   );
 };

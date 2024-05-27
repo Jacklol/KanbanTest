@@ -169,7 +169,10 @@ export const SubscriptionMoneyCooperation = props => {
           ]}
           onChange={paymentMethod => setFields({ paymentMethod })}
         />
-        <SubscriptionPeriod period={items[activeId].period} />
+        <SubscriptionPeriod
+          period={items[activeId].period}
+          startDate={subscription?.owned?.startDate}
+        />
       </div>
     </div>
   );

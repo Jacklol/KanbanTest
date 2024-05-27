@@ -10,41 +10,23 @@ import { request } from '../../../helpers/api/request';
 // eslint-disable-next-line consistent-return
 export const getProfile = async ({ objectId, activeType }) => {
   try {
-    const [subscriptions, ownedSubscriptions] = await Promise.all([
-      request({
-        url: `entity-subscriptions`,
-      }).then(({ data: { data } }) => data),
-      request({
-        url: `owned-subscriptions/${
-          activeType === 'object'
-            ? 'event'
+    const subscriptions = await request({
+      url: `subscriptions`,
+    }).then(({ data }) =>
+      data?.filter(
+        ({ type }) =>
+          type ===
+          (activeType === 'object'
+            ? 'OBJECT_SUB'
             : activeType === 'guide'
-              ? 'guide'
+              ? 'GUIDE_SUB'
               : activeType === 'competition'
-                ? 'competition'
-                : 'event'
-        }/${objectId}`,
-      }).then(({ data }) => data?.filter(s => s?.subStatus === 'ACTIVE')),
-    ]);
+                ? 'COMPETITION_SUB'
+                : null),
+      ),
+    );
 
-    console.log('GOT all subs', subscriptions, ownedSubscriptions, objectId);
-
-    const mappedSubscriptions = subscriptions
-      ?.map(({ id, attributes: s }) => ({
-        ...s?.attributes,
-        entity_type: s?.entity_type,
-        type: s?.type,
-        image: s?.image?.data?.attributes?.url,
-        title: s?.title,
-        ...s?.fields?.[0],
-        agreement: s?.fields?.[0]?.agreement,
-        owned: ownedSubscriptions?.find(
-          ({ subscriptionId, cooperationType }) =>
-            subscriptionId === id || s?.entity_type === 'OBJECT',
-        ),
-        id,
-      }))
-      ?.filter(({ entity_type }) => entity_type === (activeType === 'object' ? 'OBJECT' : 'GUIDE'));
+    console.log('GOT all subs', subscriptions, objectId);
 
     if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
@@ -71,7 +53,10 @@ export const getProfile = async ({ objectId, activeType }) => {
       return {
         locations: injectedLocations,
         object,
-        subscriptions: mappedSubscriptions,
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: object?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         competition: {},
         guide: {},
       };
@@ -86,7 +71,10 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition,
-        subscriptions: mappedSubscriptions,
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: competition?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         guide: {},
       };
     }
@@ -100,7 +88,10 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition: {},
-        subscriptions: mappedSubscriptions,
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: guide?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         guide,
       };
     }

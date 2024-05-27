@@ -4,16 +4,12 @@ import React from 'react';
 import { px } from '../../../../utils';
 
 const Period = props => {
-  const { period } = props;
-
-  const title = period ? 'Конец периода' : 'Начало периода';
-
-  const date = period ? DateTime.now().plus({ months: period }) : DateTime.now();
+  const { start, date } = props;
 
   return (
     <div>
       <p className="font-[400] text-[#00000096]" style={{ fontSize: px(15), lineHeight: px(20) }}>
-        {title}
+        {start ? 'Конец периода' : 'Начало периода'}
       </p>
       <p className="font-[400] text-[#00000096]" style={{ fontSize: px(15), lineHeight: px(20) }}>
         Дата
@@ -30,7 +26,10 @@ const Period = props => {
 };
 
 export const SubscriptionPeriod = props => {
-  const { period } = props;
+  const { period, startDate: defaultStartDate } = props;
+
+  const startDate = defaultStartDate ? DateTime.fromISO(defaultStartDate) : DateTime.now();
+  const endDate = period ? DateTime.now().plus({ months: period }) : DateTime.now();
 
   return (
     <div>
@@ -50,8 +49,8 @@ export const SubscriptionPeriod = props => {
         Текущий период
       </p>
       <div className="flex" style={{ gap: px(38) }}>
-        <Period />
-        {period ? <Period period={period} /> : null}
+        <Period start date={startDate} />
+        {period ? <Period date={endDate} /> : null}
       </div>
     </div>
   );
