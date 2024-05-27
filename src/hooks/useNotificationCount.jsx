@@ -10,64 +10,30 @@ const useNotificationCount = trigger => {
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
 
-  /* useEffect(() => {
-    const socketFunction = async () => {
-      if (auth && profile?.id) {
-        const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
-          cors: {
-            origin: 'http://localhost:3000',
-          },
-          extraHeaders: {
-            'X-User-Id': profile?.id,
-          },
-        });
-
-        // eslint-disable-next-line no-inner-declarations
-        function onFooEvent(value) {
-          setUnreadNotificationsCount(value?.count);
-        }
-
-        socket?.on('unreadCount', onFooEvent);
-
-        return () => {
-          socket?.disconnect();
-          socket?.off('unreadCount', onFooEvent);
-        };
-      }
-    };
-
-    socketFunction();
-  }, [JSON.stringify(profile)]); */
-
-  /* const onMessage = useCallback(event => {
-    try {
-      const data = JSON.parse(event.data).unreadCount ?? 0;
-      setUnreadNotificationsCount(prevCount => prevCount + data);
-    } catch (error) {
-      console.error('Error parsing event data:', error);
-    }
-  }, []);
-
-  const onError = useCallback(error => {
-    console.error('EventSource error:', error);
-  }, []);
-
   useEffect(() => {
-    if (auth) {
-      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
-        withCredentials: true,
+    if (auth && profile?.id) {
+      const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
+        cors: {
+          origin: 'http://localhost:3000',
+        },
+        extraHeaders: {
+          'X-User-Id': profile?.id,
+        },
       });
 
-      eventSource.addEventListener('message', onMessage);
-      eventSource.addEventListener('error', onError);
+      // eslint-disable-next-line no-inner-declarations
+      function onFooEvent(value) {
+        setUnreadNotificationsCount(value?.count);
+      }
+
+      socket?.on('unreadCount', onFooEvent);
 
       return () => {
-        eventSource.close();
-        eventSource.removeEventListener('message', onMessage);
-        eventSource.removeEventListener('error', onError);
+        socket?.disconnect();
+        socket?.off('unreadCount', onFooEvent);
       };
     }
-  }, [onMessage, onError]); */
+  }, [JSON.stringify(profile)]);
 
   useEffect(() => setUnreadNotificationsCount(0), [trigger]);
 
