@@ -89,10 +89,16 @@ export const SubscriptionMoneyCooperation = props => {
             key={id}
           >
             <div className="w-fit">
-              <img src={SunIcon} alt="" style={{ marginBottom: px(12) }} />
+              <img
+                src={SunIcon}
+                alt=""
+                style={{ marginBottom: px(12), width: px(31), height: px(30) }}
+              />
             </div>
             <p
-              className={`${id === activeId ? 'text-[#000]' : 'text-[#FFF]'} text-center`}
+              className={`${
+                id === activeId ? 'text-[#000]' : 'text-[#FFF]'
+              } whitespace-nowrap text-center font-normal uppercase`}
               style={{ fontSize: px(20), lineHeight: px(26) }}
             >
               {title}
@@ -104,7 +110,7 @@ export const SubscriptionMoneyCooperation = props => {
               стоимость
             </p>
             <p
-              className="text-center text-[#0A84FE]"
+              className="text-center font-normal text-[#0A84FE]"
               style={{ fontSize: px(20), lineHeight: px(26) }}
             >
               {coast}

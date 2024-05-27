@@ -82,7 +82,12 @@ const Stack = () => {
     setUpdateFunction: setUpdateProfileFunction,
   } = useProfile();
 
-  const getData = () => getProfile({ objectId: activeId, activeType }).then(setProfile);
+  const getData = () => {
+    setProfile({ loading: true });
+    getProfile({ objectId: activeId, activeType })
+      .then(setProfile)
+      .finally(() => setProfile({ loading: false }));
+  };
 
   useEffect(() => {
     if (onStack) {
