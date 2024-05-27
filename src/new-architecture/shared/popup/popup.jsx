@@ -53,11 +53,11 @@ export const Popup = ({ onClose, data, onSubmit }) => {
           </p>
         )}
 
-        <div className="flex flex-row" style={{ borderTop: '1px solid #dddddd' }}>
+        <div className="flex flex-row" style={{ borderTop: `0.5px solid #dddddd` }}>
           {data?.buttonLeftText && (
             <Button
               bgColor="#fff"
-              className="flex w-full cursor-pointer items-center  justify-center border-[1px] border-solid border-[#dddddd]"
+              className="flex w-full cursor-pointer items-center justify-center border-[0.5px] border-solid border-[#dddddd]"
               color={data?.single ? '#0A84FE' : '#000'}
               style={{ padding: ` 0 ${px(15)}` }}
               borderRadius={0}
@@ -70,7 +70,7 @@ export const Popup = ({ onClose, data, onSubmit }) => {
             <Button
               bgColor="#fff"
               color={data?.single || data?.blueRight ? '#0A84FE' : '#000'}
-              className="flex w-full cursor-pointer items-center  justify-center border-[1px] border-solid border-[#dddddd]"
+              className="flex w-full cursor-pointer items-center  justify-center border-[0.5px] border-solid border-[#dddddd]"
               style={{ padding: ` 0 ${px(15)}` }}
               borderRadius={0}
               onClick={onSubmit}
