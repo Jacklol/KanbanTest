@@ -1,4 +1,4 @@
-import { decodeFirstSync, encode } from 'cborg';
+import { decodeFirst, encode } from 'cborg';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -56,7 +56,7 @@ export const FaceIdPage = () => {
 
       console.log('credentialRequestOptions', credentialRequestOptions);
 
-      const parsedOptions = await decodeFirstSync(credentialRequestOptions?.data);
+      const parsedOptions = await decodeFirst(credentialRequestOptions?.data);
 
       console.log('parsedOptions', parsedOptions);
 

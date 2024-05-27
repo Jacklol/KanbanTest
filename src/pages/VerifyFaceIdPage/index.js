@@ -1,4 +1,4 @@
-import { decodeFirstSync, encode } from 'cborg';
+import { decodeFirst, encode } from 'cborg';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -39,7 +39,7 @@ export const VerifyFaceIdPage = () => {
       const response = await signupChallenge(encode({}));
       console.log('response', response);
 
-      const parsedOptions = await decodeFirstSync(response?.data);
+      const parsedOptions = await decodeFirst(response?.data);
 
       const credential = await navigator.credentials.create({
         publicKey: parsedOptions,
