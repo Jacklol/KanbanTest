@@ -1,3 +1,3 @@
-export const config = {    
-    baseUrl: process.env.REACT_APP_API_URL,
+export const config = {
+  baseUrl: import.meta.env.VITE_REACT_APP_API_URL,
 };
