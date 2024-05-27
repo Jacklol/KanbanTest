@@ -10,7 +10,7 @@ import 'swiper/css/pagination';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { Pagination } from 'swiper/modules';
 // eslint-disable-next-line import/no-unresolved
@@ -33,8 +33,11 @@ export const SubscriptionsPage = () => {
   const scrollRef = useRef(null);
   const { pathname } = useLocation();
   const [isOpened, setIsOpened] = useState(false);
+  const navigate = useNavigate();
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
@@ -42,8 +45,24 @@ export const SubscriptionsPage = () => {
   console.log('ACTIVE TYPE', activeType, activeId);
 
   const {
-    data: { subscriptions, object, guide, competition },
+    data: { subscriptions: defaultSubscriptions, object, guide, competition },
   } = useProfile();
+
+  const subscriptions = useMemo(
+    () =>
+      defaultSubscriptions?.filter(
+        ({ type }) =>
+          type ===
+          (activeType === 'object'
+            ? 'OBJECT_SUB'
+            : activeType === 'guide'
+              ? 'GUIDE_SUB'
+              : activeType === 'competition'
+                ? 'COMPETITION_SUB'
+                : null),
+      ),
+    [JSON.stringify(defaultSubscriptions)],
+  );
 
   console.log('OBJECT', object, guide, competition);
 
@@ -216,7 +235,7 @@ export const SubscriptionsPage = () => {
 
       console.log('RESPONSE', response);
 
-      if (response?.payment_link) window.open(response?.payment_link, '_blank').focus();
+      if (response?.payment_link) window.open(response?.payment_link, '_self');
     } catch (error) {
       console.log('ERROR', error);
     }
@@ -351,9 +370,28 @@ export const SubscriptionsPage = () => {
 
   console.log('UNCHANGED', unchanged);
 
+  useEffect(() => {
+    if (searchParams.has('shp_start_date')) {
+      setShowSuccessModal(true);
+      setSearchParams();
+    }
+  }, []);
+
   return (
     <div className="global-container">
-      <BackButton onClick={() => window.history.back()} />
+      <BackButton
+        onClick={() =>
+          navigate(
+            activeType === 'competition' || activeType === 'administeredCompetition'
+              ? '/user-competition'
+              : activeType === 'object' || activeType === 'administeredObject'
+                ? '/user-object'
+                : activeType === 'guide' || activeType === 'administeredGuide'
+                  ? '/user-guide'
+                  : '/profile',
+          )
+        }
+      />
       <p
         style={{
           fontSize: px(32),
@@ -441,7 +479,13 @@ export const SubscriptionsPage = () => {
           </div>
           <div style={{ padding: `${px(15)} ${px(15)}` }}>
             <Button
-              onClick={() => setShowPaymentModal(true)}
+              onClick={() => {
+                if (type === 'OBJECT_SUB') {
+                  handleSubscribe().then(() => setShowSuccessModal(true));
+                } else {
+                  setShowPaymentModal(true);
+                }
+              }}
               className="w-full"
               height={60}
               borderRadius={0}
@@ -462,14 +506,21 @@ export const SubscriptionsPage = () => {
                 setShowPaymentModal(false);
               }}
               data={{
-                single: type === 'OBJECT_SUB',
-                title:
-                  type === 'OBJECT_SUB'
-                    ? 'Подписка оформлена'
-                    : 'Период и условия установлены. Перейти к оплате?',
-                buttonLeftText: type === 'OBJECT_SUB' ? null : 'Нет',
+                title: 'Период и условия установлены. Перейти к оплате?',
+                buttonLeftText: 'Нет',
                 buttonRightText: 'Да',
                 blueRight: true,
+              }}
+            />
+          )}
+          {showSuccessModal && (
+            <Popup
+              onClose={() => setShowSuccessModal(false)}
+              onSubmit={() => setShowSuccessModal(false)}
+              data={{
+                single: true,
+                title: 'Подписка оформлена',
+                buttonLeftText: 'Ок',
               }}
             />
           )}

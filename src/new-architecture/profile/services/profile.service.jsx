@@ -12,19 +12,7 @@ export const getProfile = async ({ objectId, activeType }) => {
   try {
     const subscriptions = await request({
       url: `subscriptions`,
-    }).then(({ data }) =>
-      data?.filter(
-        ({ type }) =>
-          type ===
-          (activeType === 'object'
-            ? 'OBJECT_SUB'
-            : activeType === 'guide'
-              ? 'GUIDE_SUB'
-              : activeType === 'competition'
-                ? 'COMPETITION_SUB'
-                : null),
-      ),
-    );
+    }).then(({ data }) => data);
 
     console.log('GOT all subs', subscriptions, objectId);
 
