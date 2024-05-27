@@ -71,7 +71,7 @@ export const userGuideData = props => [
     height: 25.827,
     viewBox: '0 0 25.827 25.827',
     // eslint-disable-next-line sonarjs/no-duplicate-string
-    link: 'user-guide',
+    link: 'subscriptions',
     bottom: px(23.8),
   },
   {

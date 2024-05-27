@@ -1,0 +1,18 @@
+import React from 'react';
+
+import { px } from '../../../../utils';
+
+export const SubscriptionCooperationTitle = props => {
+  const { title, description } = props;
+  return (
+    <>
+      {' '}
+      <p style={{ fontSize: px(32), lineHeight: px(43) }}>{title}</p>
+      <p className="font-[400]" style={{ fontSize: px(15), lineHeight: px(20) }}>
+        {description}
+      </p>
+    </>
+  );
+};
+
+export default SubscriptionCooperationTitle;

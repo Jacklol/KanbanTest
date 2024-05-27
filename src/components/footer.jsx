@@ -75,8 +75,6 @@ export const Footer = () => {
     fetchReq();
   }, []);
 
-  console.log(links);
-
   return (
     <footer>
       <div className="footer__content">
