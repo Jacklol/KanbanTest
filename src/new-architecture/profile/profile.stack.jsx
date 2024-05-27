@@ -14,6 +14,7 @@ import { useProfile } from './hooks';
 import { OffersEditPage, OffersPage } from './offers';
 import { ProfilePage } from './profile.page';
 import { getProfile } from './services/profile.service';
+import { SubscriptionsPage } from './subscriptions';
 
 const ROUTES = [
   {
@@ -59,6 +60,11 @@ const ROUTES = [
   {
     path: '/account-control',
     element: AccountControl,
+    private_: true,
+  },
+  {
+    path: '/subscriptions',
+    element: SubscriptionsPage,
     private_: true,
   },
 ];

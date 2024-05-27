@@ -69,7 +69,7 @@ export const Popup = ({ onClose, data, onSubmit }) => {
           {data?.buttonRightText && (
             <Button
               bgColor="#fff"
-              color={data?.single ? '#0A84FE' : '#000'}
+              color={data?.single || data?.blueRight ? '#0A84FE' : '#000'}
               className="flex w-full cursor-pointer items-center  justify-center border-[1px] border-solid border-[#dddddd]"
               style={{ padding: ` 0 ${px(15)}` }}
               borderRadius={0}

@@ -8,7 +8,6 @@ import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
-import { AccountControl } from './AccountControlPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
 import { AddCardPage } from './AddCardPage';
 import { AddCodePage } from './AddCodePage';
