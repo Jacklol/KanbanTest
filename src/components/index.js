@@ -37,7 +37,6 @@ export { Option } from './option';
 export { PeriodBlock } from './period-block';
 export { PeriodDatepicker } from './period-datepicker';
 export { ProfileClubCardsViewModal } from './profile-club-cards-view-modal';
-export { PropagateFilter } from './propagate-filter';
 export { RangeSlider } from './range-slider';
 export { Registration } from './registration';
 export { ScrollUpToTopArrow } from './scroll-up-to-top';

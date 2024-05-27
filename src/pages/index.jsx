@@ -67,9 +67,6 @@ import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
-import { UserCompetitionPage } from './UserCompetition';
-import { UserGuidePage } from './UserGuide';
-import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (

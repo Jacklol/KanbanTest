@@ -10,7 +10,6 @@ import { event, eventObject } from './event';
 import { eventReview, eventReviewNoAuth } from './event-review';
 import { favourites } from './favourites';
 import { guide } from './guide';
-import { image } from './image';
 import { loaders } from './loaders/index';
 import { location } from './location';
 import { modals } from './modal';
@@ -36,7 +35,6 @@ export const createRootReducer = () => {
   const reducers = combineReducers({
     profile,
     loaders,
-    image,
     visit,
     modals,
     auth: persistReducer(persistConfig, auth),
