@@ -187,7 +187,7 @@ export const HomePage = () => {
   useEffect(() => {
     const fetchReq = async () => {
       try {
-        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
+        await fetch(`${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
           .then(response => response.json())
           .then(data => {
             setSliderImages(

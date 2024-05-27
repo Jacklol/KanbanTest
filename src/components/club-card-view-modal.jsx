@@ -85,7 +85,7 @@ export const ClubCardViewModal = ({
                       )?.imageUrl && (
                         <img
                           className="h-full w-full object-cover"
-                          src={`${process.env.REACT_APP_STATIC_URL}${
+                          src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                             data?.card?.event?.EventAttachment?.find(
                               attachment => attachment.type === 'LOGO',
                             )?.imageUrl
@@ -133,7 +133,7 @@ export const ClubCardViewModal = ({
                   {data?.card?.image?.url && (
                     <img
                       className="absolute z-[1] h-full w-full object-cover"
-                      src={`${process.env.REACT_APP_STATIC_URL}${data?.card?.image?.url}`}
+                      src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${data?.card?.image?.url}`}
                       alt="card-type-view"
                     />
                   )}

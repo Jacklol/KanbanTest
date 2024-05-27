@@ -70,13 +70,13 @@ export const SettingProfileAddPhoto = ({ withBgImage, images, setValues, single 
           <img src={temp} style={{ height: px(290), width: px(320) }} alt="temp" />
         ) : single ? (
           <img
-            src={`${process.env.REACT_APP_STATIC_URL}${images?.url}`} // - will be changed
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${images?.url}`} // - will be changed
             style={{ height: px(290), width: px(320) }}
             alt="single"
           />
         ) : (
           <img
-            src={`${process.env.REACT_APP_STATIC_URL}${images[0]?.url}`} // - will be changed
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${images[0]?.url}`} // - will be changed
             style={{ height: px(290), width: px(320) }}
             alt="default"
           />

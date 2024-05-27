@@ -26,7 +26,7 @@ export const LoyalCard = ({
       padding: `${0} ${px(10)} ${px(5)} ${px(10)}`,
       color,
       background: bgColor,
-      backgroundImage: bgImg && `url(${process.env.REACT_APP_STATIC_URL}${bgImg})`,
+      backgroundImage: bgImg && `url(${import.meta.env.VITE_REACT_APP_STATIC_URL}${bgImg})`,
     }}
   >
     {showLogo && (
@@ -43,7 +43,7 @@ export const LoyalCard = ({
           {logoSrc && (
             <img
               className="h-full w-full object-cover"
-              src={`${process.env.REACT_APP_STATIC_URL}${logoSrc}`}
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoSrc}`}
               alt="avatarImage"
             />
           )}

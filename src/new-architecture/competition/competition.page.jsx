@@ -126,7 +126,7 @@ export const CompetitionPage = () => {
               <div>
                 {cabinet && cabinet?.attachments?.find(image => image.type === 'BANNER') ? (
                   <img
-                    src={`${process.env.REACT_APP_STATIC_URL}${
+                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'BANNER')?.url
                     }`}
                     alt="heroImage"
@@ -149,7 +149,7 @@ export const CompetitionPage = () => {
               >
                 {cabinet && cabinet?.attachments?.find(image => image.type === 'LOGO') && (
                   <img
-                    src={`${process.env.REACT_APP_STATIC_URL}${
+                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                       cabinet?.attachments?.find(image => image.type === 'LOGO')?.url
                     }`}
                     alt="logo"
@@ -303,7 +303,7 @@ export const CompetitionPage = () => {
                             ?.sort((a, b) => a.priority - b.priority)
                             ?.map(image => ({
                               type: 'image',
-                              src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.url}`,
                             }))}
                           setShowSearch={setShowSearch}
                           sliderInRegistrationCard
@@ -341,7 +341,9 @@ export const CompetitionPage = () => {
                             title: image.title,
                             subtitle: image.subtitle,
                             body: image.body,
-                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                              image.images[0].url
+                            }`,
                           }))}
                       />
                     </div>
@@ -376,8 +378,10 @@ export const CompetitionPage = () => {
                                 ?.filter(item => item.type === 'SCHEMA')
                                 ?.map(item => ({
                                   title: item.title,
-                                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
-                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                    item?.textFileUrl
+                                  }`,
                                   name: item?.textFileName,
                                 }))}
                             />
@@ -413,8 +417,10 @@ export const CompetitionPage = () => {
                                 ?.filter(item => item.type === 'PROTOCOL')
                                 ?.map(item => ({
                                   title: item.title,
-                                  src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
-                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}`,
+                                  file: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                    item?.textFileUrl
+                                  }`,
                                   name: item?.textFileName,
                                 }))}
                             />

@@ -345,7 +345,9 @@ export const SettingProfileComponent = ({ profile }) => {
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
                   : tempDoc?.map(item => ({
                       id: item.id,
-                      src: item.url ? `${process.env.REACT_APP_STATIC_URL}${item.url}` : item,
+                      src: item.url
+                        ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item.url}`
+                        : item,
                       type: 'GALLERY',
                     }))
               }
@@ -408,7 +410,9 @@ export const SettingProfileComponent = ({ profile }) => {
                   ? [{ id: undefined, src: '', type: 'blueBg' }]
                   : tempDep?.map(item => ({
                       id: item.id,
-                      src: item.url ? `${process.env.REACT_APP_STATIC_URL}${item.url}` : item,
+                      src: item.url
+                        ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item.url}`
+                        : item,
                       type: 'GALLERY',
                     }))
               }

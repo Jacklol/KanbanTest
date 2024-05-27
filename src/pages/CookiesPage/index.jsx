@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { BackButton } from '../../new-architecture/shared';
-import { parseMarkdown } from '../../new-architecture/utils';
-import { px } from '../../new-architecture/utils';
+import { parseMarkdown, px } from '../../new-architecture/utils';
 
 export const CookiesPage = () => {
   const [data, setData] = useState();
@@ -19,7 +18,9 @@ export const CookiesPage = () => {
 
   useEffect(() => {
     fetch(
-      `${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Cookies`,
+      `${
+        import.meta.env.VITE_REACT_APP_API_ADMIN
+      }/api/content-pages?populate=deep&filters[title][$eq]=Cookies`,
     )
       .then(response => response.json())
       .then(d => {

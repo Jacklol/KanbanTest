@@ -21,7 +21,7 @@ export const PrivacyPage = () => {
 
   useEffect(() => {
     fetch(
-      `${process.env.REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
+      `${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/content-pages?populate=deep&filters[title][$eq]=Privacy`,
     )
       .then(response => response.json())
       .then(d => {

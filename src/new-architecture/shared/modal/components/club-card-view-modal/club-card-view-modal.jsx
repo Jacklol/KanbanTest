@@ -223,7 +223,9 @@ export const ClubCardViewModal = ({
                         {clubCardData?.logoUrl && (
                           <img
                             className="h-full w-full object-cover"
-                            src={`${process.env.REACT_APP_STATIC_URL}${clubCardData?.logoUrl}`}
+                            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                              clubCardData?.logoUrl
+                            }`}
                             alt="avatarImage"
                           />
                         )}
@@ -268,7 +270,7 @@ export const ClubCardViewModal = ({
                             </p>
                             <p
                               className={`font-[300] ${
-                                clubCardData?.logoUrl || clubCardData  ? 'text-black' : 'text-white'
+                                clubCardData?.logoUrl || clubCardData ? 'text-black' : 'text-white'
                               }`}
                               style={{ fontSize: px(20), lineHeight: px(26) }}
                             >
@@ -281,7 +283,9 @@ export const ClubCardViewModal = ({
                     {clubCardData?.imageUrl && (
                       <img
                         className="absolute z-[1] h-full w-full object-cover"
-                        src={`${process.env.REACT_APP_STATIC_URL}${clubCardData?.imageUrl}`}
+                        src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                          clubCardData?.imageUrl
+                        }`}
                         alt="card-type-view"
                       />
                     )}

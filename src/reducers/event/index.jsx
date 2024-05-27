@@ -33,7 +33,7 @@ export const eventObject = createReducer({}, builder => {
       payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
         ? {
             id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
-            src: `${process.env.REACT_APP_STATIC_URL}${
+            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
               payload?.data?.EventAttachment?.filter(index => index.type === type)[0].imageUrl
             }`,
             type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,
@@ -44,19 +44,18 @@ export const eventObject = createReducer({}, builder => {
       payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').length > 0
         ? payload?.data?.EventAttachment?.filter(index => index?.type === 'GALLERY').map(item => ({
             id: item?.id,
-            src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.imageUrl}`,
             type: item?.type,
           }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
 
     schema:
       payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA').length > 0
-        ? payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA')
-            .slice()
+        ? [...payload?.data?.EventAttachment?.filter(index => index?.type === 'SCHEMA')]
             .sort((a, b) => a.priority - b.priority)
             .map(item => ({
               id: item?.id,
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
+              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.imageUrl}`,
               type: item?.type,
               title: item?.title,
               textFileName: decodeURIComponent(item?.textFileName),
@@ -71,7 +70,7 @@ export const eventObject = createReducer({}, builder => {
         payload?.data?.EventAttachment?.filter(index => index.type === type)[0]
           ? {
               id: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].id,
-              src: `${process.env.REACT_APP_STATIC_URL}${
+              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                 payload?.data?.EventAttachment?.filter(index => index.type === type)[0].imageUrl
               }`,
               type: payload?.data?.EventAttachment?.filter(index => index.type === type)[0].type,

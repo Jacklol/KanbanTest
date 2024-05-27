@@ -24,7 +24,7 @@ export const ImgLogoHeader = ({ activeType, logo, eventSelectorData, competition
         borderRadius: px(40),
         border: '1px solid gray',
       }}
-      src={`${process.env.REACT_APP_STATIC_URL}${logo || additionalLogo}`}
+      src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logo || additionalLogo}`}
     />
   ) : (
     <div

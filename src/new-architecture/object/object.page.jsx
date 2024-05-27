@@ -139,7 +139,7 @@ export const ObjectPage = () => {
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl ? (
                   <img
-                    src={`${process.env.REACT_APP_STATIC_URL}${
+                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                       object?.EventAttachment?.find(item => item.type === 'BANNER')?.imageUrl
                     }`}
                     alt="heroImage"
@@ -161,7 +161,7 @@ export const ObjectPage = () => {
                 {object?.EventAttachment &&
                 object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl ? (
                   <img
-                    src={`${process.env.REACT_APP_STATIC_URL}${
+                    src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                       object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl
                     }`}
                     alt="heroImage"
@@ -349,7 +349,7 @@ export const ObjectPage = () => {
                             object?.EventAttachment?.find(item => item.type === 'GAME')
                               ?.imageUrl ? (
                               <img
-                                src={`${process.env.REACT_APP_STATIC_URL}${
+                                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                                   object?.EventAttachment?.find(item => item.type === 'GAME')
                                     ?.imageUrl
                                 }`}
@@ -383,7 +383,7 @@ export const ObjectPage = () => {
                             object?.EventAttachment?.find(item => item.type === 'RECREATION')
                               ?.imageUrl ? (
                               <img
-                                src={`${process.env.REACT_APP_STATIC_URL}${
+                                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                                   object?.EventAttachment?.find(item => item.type === 'RECREATION')
                                     ?.imageUrl
                                 }`}
@@ -420,7 +420,7 @@ export const ObjectPage = () => {
                             {object?.EventAttachment &&
                             object?.EventAttachment?.find(item => item.type === 'SERVICE') ? (
                               <img
-                                src={`${process.env.REACT_APP_STATIC_URL}${
+                                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                                   object?.EventAttachment?.find(item => item.type === 'SERVICE')
                                     ?.imageUrl
                                 }`}
@@ -470,7 +470,7 @@ export const ObjectPage = () => {
                             ?.sort((a, b) => a.priority - b.priority)
                             ?.map(image => ({
                               type: 'image',
-                              src: `${process.env.REACT_APP_STATIC_URL}${image?.imageUrl}`,
+                              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.imageUrl}`,
                             }))}
                           setShowSearch={setShowSearch}
                           // sliderInRegistrationCard
@@ -509,7 +509,9 @@ export const ObjectPage = () => {
                             title: image.title,
                             subtitle: image.subtitle,
                             body: image.body,
-                            src: `${process.env.REACT_APP_STATIC_URL}${image.images[0].url}`,
+                            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                              image.images[0].url
+                            }`,
                           }),
                         )}
                       />
@@ -577,8 +579,12 @@ export const ObjectPage = () => {
                                 ?.sort((a, b) => a.priority - b.priority)
                                 ?.map(item => ({
                                   title: item.title,
-                                  src: `${process.env.REACT_APP_STATIC_URL}${item?.imageUrl}`,
-                                  file: `${process.env.REACT_APP_STATIC_URL}${item?.textFileUrl}`,
+                                  src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                    item?.imageUrl
+                                  }`,
+                                  file: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                                    item?.textFileUrl
+                                  }`,
                                   name: item?.textFileName,
                                 }))}
                             />
@@ -598,7 +604,7 @@ export const ObjectPage = () => {
                       }}
                     >
                       <img
-                        src={`${process.env.REACT_APP_SITE_URL}${clubCardsObject}`}
+                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${clubCardsObject}`}
                         alt="club-cards-object"
                         style={{ width: px(320), height: px(290) }}
                       />

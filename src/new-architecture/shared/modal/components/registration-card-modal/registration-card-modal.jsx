@@ -179,7 +179,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                 <div className="flex flex-col">
                   <h4 className="font-[400]">Книжка спортсмена</h4>
                   <a
-                    href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                    href={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                      registrationCardInformation?.sportAchievementsAthletesBook
+                    }`}
                     className="... truncate text-[#0A84FE]"
                     target="_blank"
                     style={{ fontSize: px(15), lineHeight: px(20) }}

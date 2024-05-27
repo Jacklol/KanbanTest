@@ -24,25 +24,25 @@ export const getImageUrl = (activeType, event, guide, competition, profile) => {
   if (activeType === 'object' || activeType === 'administeredObject') {
     const logo = event?.EventAttachment?.find(item => item.type === 'LOGO');
     if (logo) {
-      return `${process.env.REACT_APP_STATIC_URL}${logo.imageUrl}`;
+      return `${import.meta.env.VITE_REACT_APP_STATIC_URL}${logo.imageUrl}`;
     }
   }
   if (activeType === 'competition' || activeType === 'administeredCompetition') {
     const competitionLogo = competition?.attachments?.find(item => item.type === 'LOGO');
     if (competitionLogo) {
-      return `${process.env.REACT_APP_STATIC_URL}${competitionLogo.url}`;
+      return `${import.meta.env.VITE_REACT_APP_STATIC_URL}${competitionLogo.url}`;
     }
   }
   if (activeType === 'guide' || activeType === 'administeredGuide') {
     const guideLogo = guide?.attachments?.find(item => item.type === 'LOGO');
     if (guideLogo) {
-      return `${process.env.REACT_APP_STATIC_URL}${guideLogo.url}`;
+      return `${import.meta.env.VITE_REACT_APP_STATIC_URL}${guideLogo.url}`;
     }
   }
   if (!activeType || activeType === 'administeredProfile') {
     const avatar = profile?.avatar?.url;
     if (avatar) {
-      return `${process.env.REACT_APP_STATIC_URL}${avatar}`;
+      return `${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar}`;
     }
   }
 

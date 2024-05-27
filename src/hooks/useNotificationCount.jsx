@@ -13,7 +13,7 @@ const useNotificationCount = trigger => {
   useEffect(() => {
     const socketFunction = async () => {
       if (auth && profile?.id) {
-        const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
+        const socket = io(`${import.meta.env.VITE_REACT_APP_STATIC_URL}`, {
           cors: {
             origin: 'http://localhost:3000',
           },
@@ -54,7 +54,7 @@ const useNotificationCount = trigger => {
 
   useEffect(() => {
     if (auth) {
-      const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
+      const eventSource = new EventSource(`${process.env.VITE_REACT_APP_API_URL}/notification/count`, {
         withCredentials: true,
       });
 

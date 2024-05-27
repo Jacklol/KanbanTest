@@ -43,7 +43,7 @@ export const AddLoyalCard = ({
             {imageSrc && (
               <img
                 className="h-full w-full object-cover"
-                src={`${process.env.REACT_APP_STATIC_URL}${imageSrc}`}
+                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${imageSrc}`}
                 alt="avatarImage"
               />
             )}
@@ -58,7 +58,7 @@ export const AddLoyalCard = ({
         {cardBackground && (
           <img
             className="h-full w-full"
-            src={`${process.env.REACT_APP_STATIC_URL}${cardBackground}`}
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${cardBackground}`}
             alt="cardBackground"
           />
         )}
