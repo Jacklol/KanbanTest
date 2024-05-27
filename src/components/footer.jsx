@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
@@ -12,7 +12,6 @@ import visaImage from '../assets/images/payments/visa.png';
 import yapayImage from '../assets/images/payments/yapay.png';
 import {
   footerAdvertOptions,
-  footerCardsSliderIcons,
   footerChatOptions,
   footerNetworkIcons,
   footerProjectXOptions,
@@ -74,8 +73,6 @@ export const Footer = () => {
     };
     fetchReq();
   }, []);
-
-  console.log(links);
 
   return (
     <footer>

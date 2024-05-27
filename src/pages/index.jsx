@@ -24,7 +24,6 @@ import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
-import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { CookiesPage } from './CookiesPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { DemandPage } from './DemandPage';
@@ -171,14 +170,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <Notification />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.confidentialInfo}
-        element={
-          <RootRouter>
-            <ConfidentialInfoPage />
           </RootRouter>
         }
       />

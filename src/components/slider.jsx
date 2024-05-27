@@ -6,7 +6,7 @@ import 'swiper/scss';
 
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -34,10 +34,6 @@ export const Slider = ({
   prevModalOpen,
   loop,
 }) => {
-  const { state } = useLocation();
-  useEffect(() => {
-    console.log('state', state);
-  }, [state]);
   const navigate = useNavigate();
   const id = useSelector(authActiveIdSelector);
 
@@ -48,7 +44,7 @@ export const Slider = ({
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [screenHeight, setScreenHeight] = useState(window.innerHeight);
   const [activeIndex, setActiveIndex] = useState(0);
-  const { showSearch, show, handleClose, handleShow } = useContext(StateContext);
+  const { handleShow } = useContext(StateContext);
   const sliderReference = useRef(null);
   const emptyIndex = useSelector(emptyIndexObjectSelector);
 

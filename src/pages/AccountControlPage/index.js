@@ -15,7 +15,7 @@ import { CircleButton } from '../../new-architecture/shared';
 import { getImageUrl, getPlasholderName } from '../../new-architecture/utils/avatars';
 import { authActiveIdSelector, authActiveType } from '../../selectors/auth';
 import { competitionSelector } from '../../selectors/competition';
-import { eventObjectSelector, nameObjectSelector } from '../../selectors/get-event';
+import { eventObjectSelector } from '../../selectors/get-event';
 import { guideSelector } from '../../selectors/guide';
 import { profileSelector } from '../../selectors/profile';
 import { adminsSelector } from '../../selectors/profile-admin';
@@ -43,17 +43,6 @@ export const AccountControl = () => {
         : activeType === 'guide'
           ? guide?.admins
           : adm;
-  const name = useSelector(nameObjectSelector);
-  const linkToMenu =
-    activeId === 100_000_000 || activeId === undefined ? '/profile' : '/user-object';
-
-  const handleShowAdmins = () => {
-    setShowAdmins(!showAdmins);
-  };
-
-  const addAdmin = () => {
-    navigate('/add-administrator');
-  };
 
   const removeAdmin = async () => {
     await dispatch(

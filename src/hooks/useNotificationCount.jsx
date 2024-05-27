@@ -10,7 +10,7 @@ const useNotificationCount = trigger => {
   const auth = useSelector(authSelector);
   const profile = useSelector(profileSelector);
 
-  useEffect(() => {
+  /* useEffect(() => {
     const socketFunction = async () => {
       if (auth && profile?.id) {
         const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
@@ -37,7 +37,7 @@ const useNotificationCount = trigger => {
     };
 
     socketFunction();
-  }, [JSON.stringify(profile)]);
+  }, [JSON.stringify(profile)]); */
 
   /* const onMessage = useCallback(event => {
     try {
