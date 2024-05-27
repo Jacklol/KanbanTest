@@ -1,4 +1,5 @@
 export const INITIAL_STATE = {
+  loading: true,
   locations: [],
   selectedLocationId: undefined,
   object: undefined,

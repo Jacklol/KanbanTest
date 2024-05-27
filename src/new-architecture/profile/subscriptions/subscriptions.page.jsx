@@ -45,7 +45,7 @@ export const SubscriptionsPage = () => {
   console.log('ACTIVE TYPE', activeType, activeId);
 
   const {
-    data: { subscriptions: defaultSubscriptions, object, guide, competition },
+    data: { subscriptions: defaultSubscriptions, loading },
   } = useProfile();
 
   const subscriptions = useMemo(
@@ -53,18 +53,16 @@ export const SubscriptionsPage = () => {
       defaultSubscriptions?.filter(
         ({ type }) =>
           type ===
-          (activeType === 'object'
+          (activeType === 'object' || activeType === 'administeredObject'
             ? 'OBJECT_SUB'
-            : activeType === 'guide'
+            : activeType === 'guide' || activeType === 'administeredGuide'
               ? 'GUIDE_SUB'
-              : activeType === 'competition'
+              : activeType === 'competition' || activeType === 'administeredCompetition'
                 ? 'COMPETITION_SUB'
                 : null),
       ),
     [JSON.stringify(defaultSubscriptions)],
   );
-
-  console.log('OBJECT', object, guide, competition);
 
   const [fieldsArray, setFieldsArray] = useState([]);
   const [initialFieldsArray, setInitialFieldsArray] = useState([]);
@@ -418,7 +416,7 @@ export const SubscriptionsPage = () => {
         }}
       />
 
-      {subscription && (
+      {subscription ? (
         <>
           <div
             className="w-full"
@@ -495,7 +493,11 @@ export const SubscriptionsPage = () => {
               color="#ffffff"
               disabled={!!subscription?.owned && unchanged}
             >
-              {type === 'OBJECT_SUB' ? 'Подтвердить' : 'Оплатить'}
+              {type === 'OBJECT_SUB'
+                ? 'Подтвердить'
+                : subscription?.owned && unchanged
+                  ? 'Оплачена и активна'
+                  : 'Оплатить'}
             </Button>
           </div>
           {showPaymentModal && (
@@ -536,6 +538,15 @@ export const SubscriptionsPage = () => {
             />
           )}
         </>
+      ) : (
+        <p
+          style={{
+            marginTop: px(20),
+          }}
+          className="text-center font-normal opacity-50"
+        >
+          {loading ? 'Загрузка...' : 'Подписки не найдены'}
+        </p>
       )}
     </div>
   );
