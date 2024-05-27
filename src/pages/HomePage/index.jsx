@@ -502,7 +502,7 @@ export const HomePage = () => {
                   <Button
                     aria-hidden
                     marginTop={20}
-                    bgColorHover="#0a84fe"
+                    bgcolorhover="#0a84fe"
                     type="submit"
                     disabled={!isChecked || !isValidEmail || !subscription}
                     className="flex flex-row "
