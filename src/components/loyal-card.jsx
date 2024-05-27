@@ -7,6 +7,7 @@ import { px } from '../constants/Px';
 export const LoyalCard = ({
   bgColor,
   color,
+  personal,
   data: {
     openUntill,
     bgImg,
@@ -79,11 +80,11 @@ export const LoyalCard = ({
             color: bgImg ? '#fff' : '#000',
           }}
         >
-          {openUntill}
+          {personal ? openUntill : '00/00'}
         </p>
       </div>
       <p
-        className="font-light"
+        className="shrink-0 self-end font-light"
         style={{
           fontSize: px(8),
           lineHeight: px(10),

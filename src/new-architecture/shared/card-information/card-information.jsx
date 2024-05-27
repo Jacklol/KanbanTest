@@ -1,3 +1,5 @@
+/* eslint-disable sonarjs/no-nested-template-literals */
+/* eslint-disable no-shadow */
 import React, { useEffect, useState } from 'react';
 
 import { Icon } from '../../../components/Icon';
@@ -11,6 +13,8 @@ export const CardInformation = ({
   dropDown,
   handleComponentClick,
   index,
+  border,
+  pdd,
 }) => {
   const [openIndex, setOpenIndex] = useState(index);
 
@@ -32,8 +36,8 @@ export const CardInformation = ({
         ?.map((el, index) => (
           <div
             style={{
-              paddingTop: px(25),
-              paddingBottom: px(25),
+              paddingTop: pdd ? px(22) : px(25),
+              paddingBottom: pdd ? px(22) : px(25),
               gap: dropDown && px(10),
             }}
             key={clickable ? el?.drumId : el?.id}
@@ -47,7 +51,7 @@ export const CardInformation = ({
               aria-hidden
               className={`flex w-full items-center justify-between ${
                 dropDown && 'cursor-pointer'
-              } ${el?.disabled && 'pointer-events-none opacity-30'}`}
+              } ${el?.disabled && `pointer-events-none ${el?.noOpacity ? '' : 'opacity-30'}`}`}
               onClick={() => handleClose(index)}
             >
               <p
@@ -94,11 +98,17 @@ export const CardInformation = ({
                 <div aria-hidden onClick={() => onChange && onChange(el?.drumId)}>
                   <p
                     aria-hidden
-                    className="w-full break-words font-normal"
+                    className={`w-full break-words font-normal ${
+                      el?.title?.label === 'Имя владельца' && border
+                        ? 'border-[1px] border-[#007aff] border-[solid]'
+                        : ''
+                    }`}
                     style={{
                       fontSize: px(20),
                       lineHeight: px(26),
                       color: el?.color,
+                      paddingLeft: px(5),
+                      paddingRight: px(5),
                     }}
                     onClick={el?.onClick}
                   >
@@ -128,7 +138,13 @@ export const CardInformation = ({
                                 }}
                                 className="w-full break-words font-normal"
                               >
-                                {item.label} {item.value}
+                                {item.label}{' '}
+                                <span
+                                  className="text-[#0A84FE]"
+                                  style={{ fontSize: px(20), lineHeight: px(26) }}
+                                >
+                                  {item.value}
+                                </span>
                               </p>
                             ) : (
                               <p

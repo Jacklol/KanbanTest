@@ -27,7 +27,6 @@ import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { GuideCards } from '../../components';
 import { Banner } from '../../components/banner';
-import { CompetitionCards } from '../../components/competition-cards';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -71,7 +70,17 @@ export const HomePage = () => {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [showAllEventsCards, setShowAllEventsCards] = useState(false);
   const videoRef = useRef(null);
+  const frameRef = useRef();
+  const [videoLink, setVideoLink] = useState('');
   const [showVideo, setShowVideo] = useState(false);
+  const [showFrame, setShowFrame] = useState(false);
+  const [sliderImages, setSliderImages] = useState([]);
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+  const [formTitle, setFormTitle] = useState('');
+  const [formSubtitle, setFormSubtitle] = useState('');
+  const [block, setBlock] = useState([]);
+  const [isDynamic, setIsDynamic] = useState(false);
 
   const [showAllCompetitionsCards, setShowAllCompetitionsCards] = useState(false);
   const [showAllGuidesCards, setShowAllGuidesCards] = useState(false);
@@ -175,6 +184,32 @@ export const HomePage = () => {
     }
   }, [showSearch]);
 
+  useEffect(() => {
+    const fetchReq = async () => {
+      try {
+        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
+          .then(response => response.json())
+          .then(data => {
+            setSliderImages(
+              data?.data?.attributes?.slider?.images?.data?.map(item => ({
+                type: 'image',
+                src: `${item?.attributes?.url}`,
+              })),
+            );
+            setIsDynamic(data?.data?.attributes?.slider?.isDynamic);
+            setTitle(data?.data?.attributes?.title_subtitle?.title);
+            setSubtitle(data?.data?.attributes?.title_subtitle?.subtitle);
+            setFormTitle(data?.data?.attributes?.newslettter_form?.title);
+            setFormSubtitle(data?.data?.attributes?.newslettter_form?.subtitle);
+            setBlock(data?.data?.attributes?.blocks);
+          });
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchReq();
+  }, []);
+
   if (auth && (activeType === 'object' || activeType === 'administeredObject'))
     navigate(`/object/${activeID}`);
 
@@ -183,6 +218,8 @@ export const HomePage = () => {
 
   if (auth && (activeType === 'guide' || activeType === 'administeredGuide'))
     navigate(`/guide/${activeID}`);
+
+  /* console.log([...cards, ...competitionCabinets, ...guideCabinets]); */
 
   if (!auth || activeType === undefined || activeType === 'administeredProfile')
     return (
@@ -202,15 +239,7 @@ export const HomePage = () => {
         />
         <main>
           <div className="cursor-pointer">
-            <Slider
-              images={[
-                { type: 'image', src: sliderImage1 },
-                { type: 'image', src: sliderImage2 },
-                { type: 'image', src: sliderImage3 },
-                { type: 'image', src: sliderImage4 },
-              ]}
-              setShowSearch={setShowSearch}
-            />
+            <Slider images={sliderImages} setShowSearch={setShowSearch} loop={isDynamic} />
           </div>
           <section>
             <div className="container">
@@ -220,32 +249,52 @@ export const HomePage = () => {
                 }}
                 className="home_page_main-title"
               >
-                Найди идеи для
-                <br />
-                вдохновения на
-                <br />
-                БРОНИРУЙ
-                <br />
-                РЫБАЛКУ. РФ
+                {title}
               </h1>
               <h2
                 style={{
                   marginTop: px(5),
-                  marginLeft: px(-15),
-                  marginRight: px(-15),
+                  marginLeft: 'auto',
+                  marginRight: 'auto',
+                  width: px(239),
                 }}
                 className="home_page_main-title"
               >
-                Создай профиль и
-                <br />
-                получи доступ к лучшим
-                <br /> услугам и источникам
+                {subtitle}
               </h2>
             </div>
           </section>
           <section>
-            <div className="container">
-              <ImageBlock
+            <div
+              className="container flex flex-wrap"
+              style={{ gap: px(8), marginTop: px(20), marginBottom: px(10) }}
+            >
+              {block
+                ?.sort((a, b) => a.priority - b.priority)
+                ?.map(item => (
+                  <ImageBlock
+                    key={item.id}
+                    className="cursor-pointer"
+                    video={item.isVideoLink}
+                    onClick={() => {
+                      if (item.link === '[booking]') setShowVideo(true);
+                      else if (item.isVideoLink && item.link) {
+                        const url = new URL(item.link);
+                        const searchParams = url.searchParams.get('v');
+                        setVideoLink(searchParams);
+                        setShowFrame(true);
+                      }
+                    }}
+                    style={{
+                      width: item.width === 'half' ? px(141) : px(290),
+                      height: px(item.height),
+                      borderRadius: item.border === 'rounded' ? px(20) : px(0),
+                    }}
+                    src={`${item?.image?.data?.attributes?.url}`}
+                    adLink={item.isVideoLink || item.link}
+                  />
+                ))}
+              {/* <ImageBlock
                 className="cursor-pointer"
                 style={{
                   marginTop: px(20),
@@ -299,7 +348,7 @@ export const HomePage = () => {
                   marginBottom: px(10),
                 }}
                 src={ad6Image}
-              />
+              /> */}
             </div>
           </section>
           <section
@@ -325,7 +374,21 @@ export const HomePage = () => {
                 }`}
               >
                 <EventsCards
-                  cards={cards}
+                  cards={
+                    cards &&
+                    competitionCabinets &&
+                    guideCabinets &&
+                    [...cards, ...competitionCabinets, ...guideCabinets].sort(function (a, b) {
+                      if (b.updatedAt > a.updatedAt) {
+                        return 1;
+                      }
+                      if (b.updatedAt < a.updatedAt) {
+                        return -1;
+                      }
+                      // a должно быть равным b
+                      return 0;
+                    })
+                  }
                   setShowAllEventsCards={setShowAllEventsCards}
                   showAllEventsCards={showAllEventsCards}
                 />
@@ -350,86 +413,6 @@ export const HomePage = () => {
               </Link>
             </div>
           </section>
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-              backgroundColor: 'rgba(11, 131, 254, 0.3)',
-            }}
-          >
-            <div className="container">
-              <h2
-                style={{
-                  marginBottom: px(20),
-                }}
-                className="h1"
-              >
-                Соревнования
-              </h2>
-              <div
-                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
-                  showAllCompetitionsCards && 'show-all'
-                }`}
-              >
-                <CompetitionCards
-                  setShowAllEventsCards={setShowAllCompetitionsCards}
-                  showAllEventsCards={showAllCompetitionsCards}
-                  competitions
-                />
-              </div>
-              {!showAllCompetitionsCards && competitionCabinets?.length > 7 && (
-                <div
-                  className="m-auto cursor-pointer whitespace-nowrap"
-                  style={{
-                    marginTop: px(2),
-                    width: px(156),
-                  }}
-                >
-                  <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-              backgroundColor: 'rgba(11, 131, 254, 0.3)',
-            }}
-          >
-            <div className="container">
-              <h2
-                style={{
-                  marginBottom: px(20),
-                }}
-                className="h1"
-              >
-                Туры. Гиды
-              </h2>
-              <div
-                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
-                  showAllGuidesCards && 'show-all'
-                }`}
-              >
-                <GuideCards
-                  setShowAllEventsCards={setShowAllGuidesCards}
-                  showAllEventsCards={showAllGuidesCards}
-                />
-              </div>
-              {!showAllGuidesCards && guideCabinets?.length > 7 && (
-                <div
-                  className="m-auto cursor-pointer whitespace-nowrap"
-                  style={{
-                    marginTop: px(2),
-                    width: px(156),
-                  }}
-                >
-                  <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
-                </div>
-              )}
-            </div>
-          </section>
 
           <section
             style={{
@@ -447,21 +430,19 @@ export const HomePage = () => {
                 }}
                 className="text-center font-normal"
               >
-                <strong>
-                  Подпишитесь на нашу
-                  <br />
-                  рассылку
-                </strong>
+                <strong>{formTitle}</strong>
               </p>
               <p
                 className="text-center font-light"
                 style={{
                   fontSize: px(20),
                   lineHeight: px(25),
+                  marginLeft: 'auto',
+                  marginRight: 'auto',
+                  width: px(274),
                 }}
               >
-                Следите за последними новостями о компаниях и продуктах из мира рыбалки
-                <br />и получайте вознаграждения
+                {formSubtitle}
               </p>
               <form onSubmit={handleSubmit}>
                 <Input
@@ -658,6 +639,48 @@ export const HomePage = () => {
           >
             <source src="/home-video.mp4" type="video/mp4" />
           </video>
+        )}
+        {showFrame && (
+          <div
+            className="fixed z-[100] flex flex-col justify-center bg-black"
+            style={{ height: '100dvh', width: px(320) }}
+          >
+            <div
+              style={{ top: px(19), right: px(28) }}
+              className="absolute z-[70]"
+              aria-hidden
+              onClick={() => setShowFrame(false)}
+              onKeyDown={() => setShowFrame(false)}
+            >
+              <Icon
+                type={TypesIcon.CROSS}
+                width={px(17)}
+                height={px(17)}
+                viewBox="0 0 17 17"
+                color="white"
+                fill="white"
+              />
+            </div>
+            <div className="">
+              <iframe
+                style={{
+                  width: '100%',
+                  height: px(320),
+                }}
+                ref={frameRef}
+                title="video"
+                id="player"
+                type="text/html"
+                width="320"
+                height="320"
+                allow="autoplay"
+                playing
+                allowfullscreen
+                src={`http://www.youtube.com/embed/${videoLink}?enablejsapi=1&origin=http://example.com&autoplay=1`}
+                frameborder="0"
+              />
+            </div>
+          </div>
         )}
       </div>
     );

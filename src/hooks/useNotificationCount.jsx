@@ -1,13 +1,45 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { io } from 'socket.io-client';
 
 import { authSelector } from '../selectors/auth';
+import { profileSelector } from '../selectors/profile';
 
 const useNotificationCount = trigger => {
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const auth = useSelector(authSelector);
+  const profile = useSelector(profileSelector);
 
-  const onMessage = useCallback(event => {
+  useEffect(() => {
+    const socketFunction = async () => {
+      if (auth && profile?.id) {
+        const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
+          cors: {
+            origin: 'http://localhost:3000',
+          },
+          extraHeaders: {
+            'X-User-Id': profile?.id,
+          },
+        });
+
+        // eslint-disable-next-line no-inner-declarations
+        function onFooEvent(value) {
+          setUnreadNotificationsCount(value?.count);
+        }
+
+        socket?.on('unreadCount', onFooEvent);
+
+        return () => {
+          socket?.disconnect();
+          socket?.off('unreadCount', onFooEvent);
+        };
+      }
+    };
+
+    socketFunction();
+  }, [JSON.stringify(profile)]);
+
+  /* const onMessage = useCallback(event => {
     try {
       const data = JSON.parse(event.data).unreadCount ?? 0;
       setUnreadNotificationsCount(prevCount => prevCount + data);
@@ -20,7 +52,6 @@ const useNotificationCount = trigger => {
     console.error('EventSource error:', error);
   }, []);
 
-  // eslint-disable-next-line consistent-return
   useEffect(() => {
     if (auth) {
       const eventSource = new EventSource(`${process.env.REACT_APP_API_URL}/notification/count`, {
@@ -36,7 +67,7 @@ const useNotificationCount = trigger => {
         eventSource.removeEventListener('error', onError);
       };
     }
-  }, [onMessage, onError]);
+  }, [onMessage, onError]); */
 
   useEffect(() => setUnreadNotificationsCount(0), [trigger]);
 

@@ -69,6 +69,8 @@ export const NotificationsPage = () => {
     dispatch(getNotification());
   }, []);
 
+  console.log(registrationEventId);
+
   return (
     <div className="global-container">
       {!menuToggleOpen && <Banner />}

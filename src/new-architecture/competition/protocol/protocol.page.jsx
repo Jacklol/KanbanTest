@@ -119,9 +119,9 @@ export const ProtocolPage = () => {
 
   const handleNavigateObject = async () => {
     if (state.prevPath) {
-      navigate('/user-object');
+      navigate('/user-competition');
     } else {
-      await updateCompetition(dispatch, state?.competition, state?.fields);
+      /* await updateCompetition(dispatch, state?.competition, state?.fields); */
       navigate(`/profile/edit`);
     }
   };
@@ -133,7 +133,7 @@ export const ProtocolPage = () => {
       }),
     );
     await dispatch(getCompetitionCabinet({ id }));
-    handleNavigateObject();
+    /* handleNavigateObject(); */
   };
 
   const handleClear = () => {
@@ -236,12 +236,12 @@ export const ProtocolPage = () => {
               paddingLeft: px(15),
               paddingRight: px(15),
               paddingBottom: px(10),
-              paddingTop: px(30),
+              paddingTop: px(25),
             }}
           >
             <div
               style={{
-                paddingBottom: px(20),
+                paddingBottom: px(22),
               }}
             >
               <p
@@ -298,7 +298,7 @@ export const ProtocolPage = () => {
         >
           <Button
             className="w-full border-[1px] border-solid border-[#dddddd]"
-            marginTop={30}
+            marginTop={0}
             height={60}
             borderRadius={0}
             disabled={images && (!images[index]?.src || !currentTitle || !currentFile)}

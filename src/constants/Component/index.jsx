@@ -1483,87 +1483,6 @@ export const objectDescriptionPageSliders = [
   },
 ];
 
-export const styledAttachment = [
-  {
-    id: 0,
-    title: 'Логотип',
-    width: 320,
-    height: 304,
-    cropWidth: 130,
-    cropHeight: 130,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 1,
-    title: 'Открытка',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 2,
-    title: 'Обложка',
-    width: 320,
-    height: 304,
-    cropWidth: 320,
-    cropHeight: 183,
-    borderRadius: 0,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 3,
-    title: 'Предложения. Игра',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 4,
-    title: 'Предложения. Отдых',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-  {
-    id: 5,
-    title: 'Предложения. Услуги ',
-    width: 320,
-    height: 304,
-    cropWidth: 141,
-    cropHeight: 110,
-    borderRadius: 15,
-    types: 'RESIZE',
-    widthIcon: 70,
-    heightIcon: 70,
-    viewBox: '0 0 70 70',
-  },
-];
-
 export const styledGallery = {
   id: 8,
   title: 'Галерея',
@@ -1585,37 +1504,6 @@ export const objectImageTypeSlider = [
   'GAME',
   'RECREATION',
   'SERVICE',
-];
-
-export const galleryObjectDescription = [
-  {
-    id: 1,
-    title: ' Логотип. Открытка, …',
-    top: 33,
-    bottom: 26.26,
-    images: [
-      { id: 1, src: '', type: 'blueBg' },
-      { id: 2, src: '', type: 'blueBg' },
-      { id: 3, src: '', type: 'blueBg' },
-      { id: 4, src: '', type: 'blueBg' },
-      { id: 5, src: '', type: 'blueBg' },
-      { id: 6, src: '', type: 'blueBg' },
-    ],
-  },
-  {
-    id: 2,
-    title: ' Галерея',
-    top: 26,
-    bottom: 23.26,
-    images: [
-      { id: 1, src: '', type: 'blueBg' },
-      { id: 2, src: '', type: 'blueBg' },
-      { id: 3, src: '', type: 'blueBg' },
-      { id: 4, src: '', type: 'blueBg' },
-      { id: 5, src: '', type: 'blueBg' },
-      { id: 6, src: '', type: 'blueBg' },
-    ],
-  },
 ];
 
 export const objectNewsGallery = [
@@ -2627,20 +2515,6 @@ export const filterObjectBathData = [
     value: 10,
   },
 ];
-
-export const styledSchema = {
-  id: 7,
-  title: '  Карты. Схемы',
-  width: 320,
-  height: 304,
-  cropWidth: 141,
-  cropHeight: 216,
-  borderRadius: 0,
-  types: 'RESIZE',
-  widthIcon: 70,
-  heightIcon: 70,
-  viewBox: '0 0 70 70',
-};
 
 export const filterObjectService = [
   {

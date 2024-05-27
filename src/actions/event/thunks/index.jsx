@@ -3,6 +3,8 @@ export { BLOCK_EVENT, blockEvent } from './block-event';
 export { BLOCK_EVENT_ADMIN, blockEventAdmin } from './block-event-admin';
 export { CANCEL_DELETE, cancelDelete } from './cancel-delete';
 export { DELETE_EVENT, deleteEvent } from './delete-event';
+export { EVENT_EMAIL_END, eventEmailEnd } from './email-end';
+export { EVENT_EMAIL_START, eventEmailStart } from './email-start';
 export { GET_EVENT, getEvent } from './get-event';
 export { GET_EVENTS, getEvents } from './get-events';
 export { GET_PROFILE_EVENT, getProfileEvent } from './get-profile-event';

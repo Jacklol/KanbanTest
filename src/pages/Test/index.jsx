@@ -19,7 +19,6 @@ import {
   ObjectDescriptionTextarea,
 } from '../../components';
 import { DraggableModal } from '../../components/draggable-modal';
-import { FishingMenu } from '../../components/fishing-menu';
 
 export const Test = () => {
   const [showInformationForm, setShowInformationForm] = useState(false);

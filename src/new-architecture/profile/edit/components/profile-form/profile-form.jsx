@@ -68,19 +68,6 @@ export const ProfileForm = ({ profile }) => {
             }
           }}
         />
-        {/* <HeaderColorBack
-          onClick={async () => {
-            if (!isLoading) {
-              setIsLoading(true);
-              await updateProfile(dispatch, fields, profile?.id);
-              await updateProfileFunction();
-              if (activeType === 'administeredProfile')
-                await dispatch(getProfileById({ id: profile?.id }));
-              setIsLoading(false);
-              navigate(`/profile`);
-            }
-          }}
-        /> */}
       </div>
       <div
         style={{
@@ -166,14 +153,16 @@ export const ProfileForm = ({ profile }) => {
           <div
             aria-hidden
             onClick={() => {
-              setFields(prevFields => {
-                updateProfile(dispatch, prevFields, profile?.id);
-                updateProfileFunction();
-                if (activeType === 'administeredProfile')
-                  dispatch(getProfileById({ id: profile?.id }));
-                navigate(`/add-email`);
-                return prevFields;
-              });
+              if (activeType !== 'administeredProfile') {
+                setFields(prevFields => {
+                  updateProfile(dispatch, prevFields, profile?.id);
+                  updateProfileFunction();
+                  if (activeType === 'administeredProfile')
+                    dispatch(getProfileById({ id: profile?.id }));
+                  navigate(`/add-email`);
+                  return prevFields;
+                });
+              }
             }}
           >
             <StyledInput
@@ -183,6 +172,8 @@ export const ProfileForm = ({ profile }) => {
               isMarginBottom
               textOpacity={50}
               placeholderOpacity={50}
+              onChange={() => {}}
+              disabled
             />
           </div>
           <StyledInput

@@ -1,9 +1,10 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 import React from 'react';
 
 import { formatDate } from '../constants/Function';
 import { px } from '../constants/Px';
 
-export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, date }) => {
+export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, date, noTerm }) => {
   const data = [
     {
       id: 121,
@@ -37,6 +38,8 @@ export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, da
     },
   ];
 
+  console.log(noTerm);
+
   return (
     <div
       style={{
@@ -44,7 +47,7 @@ export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, da
       }}
       className="flex"
     >
-      {data.map(item => (
+      {data.map((item, i) => (
         <div
           style={{
             width: px(139),
@@ -68,41 +71,134 @@ export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, da
             }}
             className="flex flex-row"
           >
-            {item?.data?.map(element => (
+            {item?.data?.map((element, index) => (
               <div key={element?.id}>
                 {element?.subTitle && (
-                  <p
-                    style={{
-                      fontSize: px(15),
-                      lineHeight: px(20),
-                      paddingBottom: px(paddingBottom),
-                    }}
-                    className="font-normal  opacity-50"
-                  >
-                    {element?.subTitle}
-                  </p>
+                  <>
+                    {noTerm ? (
+                      i === 1 ? (
+                        index === 0 ? (
+                          <p
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(20),
+                              paddingBottom: px(paddingBottom),
+                              gap: px(15),
+                            }}
+                            className="flex font-normal  opacity-50"
+                          >
+                            <span>Время</span>
+                            <span>Дата</span>
+                          </p>
+                        ) : (
+                          <p
+                            style={{
+                              fontSize: px(15),
+                              lineHeight: px(20),
+                              paddingBottom: px(paddingBottom),
+                            }}
+                            className="font-normal  opacity-50"
+                          />
+                        )
+                      ) : (
+                        <p
+                          style={{
+                            fontSize: px(15),
+                            lineHeight: px(20),
+                            paddingBottom: px(paddingBottom),
+                          }}
+                          className="font-normal  opacity-50"
+                        >
+                          {element?.subTitle}
+                        </p>
+                      )
+                    ) : (
+                      <p
+                        style={{
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                          paddingBottom: px(paddingBottom),
+                        }}
+                        className="font-normal  opacity-50"
+                      >
+                        {element?.subTitle}
+                      </p>
+                    )}
+                  </>
                 )}
                 {element?.time && (
                   <>
-                    <div
-                      style={{
-                        fontSize: px(20),
-                        lineHeight: px(26),
-                      }}
-                      className={`font-normal ${
-                        element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
-                      } `}
-                      onClick={element?.onClick}
-                      onKeyDown={show}
-                    >
-                      {element?.time}
-                    </div>
-                    <hr
-                      className="text-black opacity-30"
-                      style={{
-                        marginTop: px(5),
-                      }}
-                    />
+                    {noTerm ? (
+                      index === 0 && i === 1 ? (
+                        <>
+                          <div
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                            }}
+                            className={`font-normal ${
+                              element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
+                            } `}
+                            onClick={element?.onClick}
+                            onKeyDown={show}
+                          >
+                            Бессрочно
+                          </div>
+                          <hr
+                            className="text-black opacity-30"
+                            style={{
+                              marginTop: px(5),
+                            }}
+                          />
+                        </>
+                      ) : index === 1 && i === 1 ? (
+                        <></>
+                      ) : (
+                        <>
+                          <div
+                            style={{
+                              fontSize: px(20),
+                              lineHeight: px(26),
+                            }}
+                            className={`font-normal ${
+                              element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
+                            } `}
+                            onClick={element?.onClick}
+                            onKeyDown={show}
+                          >
+                            {element?.time}
+                          </div>
+                          <hr
+                            className="text-black opacity-30"
+                            style={{
+                              marginTop: px(5),
+                            }}
+                          />
+                        </>
+                      )
+                    ) : (
+                      <>
+                        <div
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                          }}
+                          className={`font-normal ${
+                            element?.id === 1 ? 'text-[#0A84FE]' : 'text-black'
+                          } `}
+                          onClick={element?.onClick}
+                          onKeyDown={show}
+                        >
+                          {element?.time}
+                        </div>
+                        <hr
+                          className="text-black opacity-30"
+                          style={{
+                            marginTop: px(5),
+                          }}
+                        />
+                      </>
+                    )}
                   </>
                 )}
               </div>

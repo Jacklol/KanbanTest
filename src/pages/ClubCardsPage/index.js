@@ -53,6 +53,11 @@ export const ClubCardsPage = () => {
     [cards, sortOption, cardHolderId],
   );
   const sortedClubCardHolders = useMemo(() => {
+    /*     if (sortOption.id === 2) {
+      return sortedCards[activeIndex]?.ClubCardHolders?.sort(
+        sortOption.cb,
+      );
+    } */
     if (sortOption.id === 5) {
       return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c?.blockedUntill !== null).sort(
         sortOption.cb,
@@ -68,7 +73,11 @@ export const ClubCardsPage = () => {
         .filter(c => new Date(c?.openUntill) < new Date())
         .sort(sortOption.cb);
     }
-    return sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null) ?? [];
+    return (
+      sortedCards[activeIndex]?.ClubCardHolders.filter(c => c.deletedAt === null)?.sort(
+        sortOption.cb,
+      ) ?? []
+    );
   }, [cards, activeIndex, sortOption, cardHolderId]);
 
   const slider = useMemo(
@@ -91,6 +100,8 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId, cardHolderId]);
+
+  console.log(sortedCards);
 
   return (
     <>
@@ -184,31 +195,35 @@ export const ClubCardsPage = () => {
               }}
               className="flex flex-col"
             >
-              {sortedClubCardHolders.length > 0 ? (
-                sortedClubCardHolders?.map(item => (
-                  <LoyaltyCard
-                    key={item?.id}
-                    data={{
-                      location:
-                        item?.profile?.town || ('' && item?.profile?.country) || ''
-                          ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
-                          : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
-                      profileId: item?.profileId?.toString(),
-                      profileName: item?.profile?.name,
-                      profileLogo: item?.profile?.avatar?.url,
-                      createdAt: standartDate(item?.createdAt),
-                      openUntill: standartDate(item?.openUntill),
-                      cardNumber: item?.id?.toString(),
-                      cardName: sortedCards?.[activeIndex]?.name,
-                    }}
-                    type="Classic"
-                    onChangeCardId={() => {
-                      setActiveCardView(sortedCards?.[activeIndex]);
-                      setCardHolderId(item);
-                      setShowCardTypeView(true);
-                    }}
-                  />
-                ))
+              {sortedClubCardHolders?.filter(
+                item => item.status === 'ACTIVE' || item.status === 'BLOCKED',
+              ).length > 0 ? (
+                sortedClubCardHolders
+                  ?.filter(item => item.status === 'ACTIVE' || item.status === 'BLOCKED')
+                  ?.map(item => (
+                    <LoyaltyCard
+                      key={item?.id}
+                      data={{
+                        location:
+                          item?.profile?.town || ('' && item?.profile?.country) || ''
+                            ? `${item?.profile?.town || ''}, ${item?.profile?.country || ''}`
+                            : `${item?.profile?.town || ''}${item?.profile?.country || ''}`,
+                        profileId: item?.profileId?.toString(),
+                        profileName: item?.profile?.name,
+                        profileLogo: item?.profile?.avatar?.url,
+                        createdAt: standartDate(item?.createdAt),
+                        openUntill: standartDate(item?.openUntill),
+                        cardNumber: item?.id?.toString(),
+                        cardName: sortedCards?.[activeIndex]?.name,
+                      }}
+                      type="Classic"
+                      onChangeCardId={() => {
+                        setActiveCardView(sortedCards?.[activeIndex]);
+                        setCardHolderId(item);
+                        setShowCardTypeView(true);
+                      }}
+                    />
+                  ))
               ) : (
                 <div>
                   <p
