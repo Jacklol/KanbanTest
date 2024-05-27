@@ -1,3 +1,4 @@
+import { decodeFirstSync, encode } from 'cborg';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,8 +11,6 @@ import { Icon } from '../../components/Icon';
 import { verifyFaceId } from '../../constants/Component';
 import { px } from '../../constants/Px';
 import { isBiometricSelector } from '../../selectors/auth';
-
-const cbor = require('cbor');
 
 export const VerifyFaceIdPage = () => {
   const dispatch = useDispatch();
@@ -37,10 +36,10 @@ export const VerifyFaceIdPage = () => {
   const genKey = async event => {
     event.preventDefault();
     try {
-      const response = await signupChallenge(cbor.encode({}));
+      const response = await signupChallenge(encode({}));
       console.log('response', response);
 
-      const parsedOptions = await cbor.decodeFirstSync(response?.data);
+      const parsedOptions = await decodeFirstSync(response?.data);
 
       const credential = await navigator.credentials.create({
         publicKey: parsedOptions,
@@ -49,7 +48,7 @@ export const VerifyFaceIdPage = () => {
 
       const responseBiometric = await dispatch(
         signupBiometric(
-          cbor.encode({
+          encode({
             rawId: credential.rawId,
             type: credential.type,
             response: {
