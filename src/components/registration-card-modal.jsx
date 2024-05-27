@@ -8,7 +8,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../actions/profile';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px/index';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
@@ -23,7 +22,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
 
-  console.log(profileId);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -62,7 +60,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     [registrationCardData],
   );
 
-  console.log(registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
