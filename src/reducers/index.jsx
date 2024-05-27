@@ -2,7 +2,6 @@ import { combineReducers } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import { allowGroup } from './allow-group';
 import { auth } from './auth';
 import { card } from './card';
 import { competition } from './competition';
@@ -53,7 +52,6 @@ export const createRootReducer = () => {
     contacts,
     news,
     location,
-    allowGroup,
     section,
     card,
     competition,

@@ -45,7 +45,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     },
   ];
 
-  const [showSeventyPicker, setShowSeventyPicker] = useState(false);
   const [showFiftyPicker, setShowFiftyPicker] = useState(false);
   const [showZeroPicker, setShowZeroPicker] = useState(false);
   const [placeNum, setPlaceNum] = useState(chosenNumber || +number);

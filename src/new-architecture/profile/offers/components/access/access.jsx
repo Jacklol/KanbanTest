@@ -38,11 +38,6 @@ export const Access = ({ locationCategory }) => {
     [selectedLocation, selectedSector],
   );
 
-  const setSelectedSector = item =>
-    setProfile({
-      selectedSector: item,
-    });
-
   const disabledButton = useMemo(
     () => selectedLocation?.sections?.every(section => section.sectionAllowanceGroupId),
 
