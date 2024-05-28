@@ -455,18 +455,6 @@ export const PriceData = ({ locationType }) => {
           {/* {pickerDate?.ashoreСheckoutTimeLimit} */} 2 часа
         </div>
       </div>
-      {/* <DatePicker
-        isLine
-        modalId={1}
-        singleItem
-        title={"drumData?.[pickerId]?.title"}
-        show={dram}
-        setShow={setDram}
-        data={['1', '2']}
-        setPickerValue={setVal}
-        pickerValue={val}
-        buttonTitle="Применить"
-      /> */}
     </div>
   );
 };

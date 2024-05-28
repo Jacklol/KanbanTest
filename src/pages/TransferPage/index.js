@@ -2,8 +2,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { getCompetitions, transferCompetition } from '../../actions/competition/thunks';
+import { transferCompetition } from '../../actions/competition/thunks';
 import { getProfileEvent, transferEvent } from '../../actions/event';
+import { transferGuide } from '../../actions/guide';
 import { getProfile, getProfileById } from '../../actions/profile';
 import { Button, CustomAlert, DatePicker, Main } from '../../components';
 import { Checkbox } from '../../components/checkbox';
@@ -18,13 +19,11 @@ import {
 } from '../../constants/Component';
 import { addLeadingZeros, toISO8601 } from '../../constants/Function';
 import { px } from '../../constants/Px';
-import { authActiveIdSelector } from '../../selectors/auth';
 import { competitionsSelector } from '../../selectors/competition';
 import { eventsSelector } from '../../selectors/event';
 import { guidesSelector } from '../../selectors/guide';
 import { profileByIdSelector, profileSelector } from '../../selectors/profile';
 import { TypesIcon } from '../../types/TypesIcon';
-import { transferGuide } from '../../actions/guide';
 
 export const TransferPage = () => {
   const dispatch = useDispatch();

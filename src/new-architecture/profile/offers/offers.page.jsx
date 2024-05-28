@@ -202,8 +202,8 @@ export const OffersPage = () => {
       <Modal show={showAddLocaionModal} onClose={() => setShowAddLocationModal(false)}>
         <AddLocation
           onClose={() => {
-            setShowFishingMenuModal(true);
             setShowAddLocationModal(false);
+            setTimeout(() => setShowFishingMenuModal(true), 300);
           }}
         />
       </Modal>
