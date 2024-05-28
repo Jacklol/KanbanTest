@@ -9,6 +9,7 @@ import map3 from '@assets/images/yandex-maps.png';
 import map2 from '@assets/images/yandex-nav.png';
 import { Header, Slider, SliderMaps, SliderNews, Tabs } from '@components';
 import { Map, YMaps } from '@pbe/react-yandex-maps';
+import { data } from 'autoprefixer';
 import React, { useContext, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -78,8 +79,9 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
-    navigate('/booking');
+    navigate('/booking', { state: object });
   };
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();
