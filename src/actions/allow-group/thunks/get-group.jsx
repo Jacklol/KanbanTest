@@ -1,3 +1,4 @@
+// UNUSED CODE
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import * as authApi from '../../../api/allow-group';

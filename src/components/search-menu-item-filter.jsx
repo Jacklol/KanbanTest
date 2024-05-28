@@ -17,7 +17,6 @@ import { StateContext } from './state-provider';
 export const SearchMenuItemFilter = ({
   selectedItem,
   setResultsListItems,
-  resultsListItems,
   setResultsListOpen,
   setSelectedItem,
 }) => {

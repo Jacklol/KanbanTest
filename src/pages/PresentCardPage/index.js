@@ -214,7 +214,6 @@ export const PresentCardPage = () => {
     fetchEvent();
   }, [activeId]);
 
-  console.log(card);
   return (
     <Main title="Вручить карту" light center>
       <p

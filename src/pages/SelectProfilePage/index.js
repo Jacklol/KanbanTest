@@ -102,13 +102,6 @@ export const SelectProfile = () => {
     if (cabinetType === 'competition' || cabinetType === 'administeredCompetition')
       navigate(`/user-competition`);
     if (cabinetType === 'guide' || cabinetType === 'administeredGuide') navigate(`/user-guide`);
-    /* navigate(
-      active === 100_000_000 || cabinetType === 'administeredProfile'
-        ? '/profile'
-        : cabinetType === 'object' || cabinetType === 'administeredObject'
-          ? `/user-object`
-          : `/user-competition`,
-    ); */
   };
 
   useEffect(() => {

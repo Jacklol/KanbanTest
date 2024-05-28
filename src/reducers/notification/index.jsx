@@ -15,7 +15,11 @@ export const notification = createReducer(initialState, builder => {
     ...state,
     notification: payload?.data?.notifications?.all,
     events: payload?.data?.notifications?.events,
-    eventName: [...new Set(payload?.data?.notifications?.events?.map(item => item?.eventName))],
+    eventName: [
+      ...new Set(
+        payload?.data?.notifications?.all?.map(item => item?.body?.name || item?.body?.eventName),
+      ),
+    ],
     eventDate: [
       ...new Set(
         payload?.data?.notifications?.all?.map(item => getFormatDate(item?.createdAt, true)),

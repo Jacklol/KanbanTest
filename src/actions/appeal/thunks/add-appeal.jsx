@@ -1,6 +1,10 @@
+/* eslint-disable import/no-unresolved */
+// UNUSED CODE
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import * as authApi from '@/api/appeal';
 import { createRequest } from '@/helpers/api/createRequest';
-import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import { addModal } from '../../modal/addModal';
 
 export const ADD_APPEAL = 'appeal/addObjectFeedback';

@@ -15,7 +15,6 @@ export const NotificationTypeInviteRequest = ({
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  console.log(item);
   const notificationMessage = useMemo(
     () => ({
       cardActiveDate: item?.body?.cardActiveDate

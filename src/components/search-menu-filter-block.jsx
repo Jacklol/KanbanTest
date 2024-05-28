@@ -1,7 +1,5 @@
-import { log } from '@craco/craco/dist/lib/logger';
 import React, { useContext, useEffect, useState } from 'react';
 
-import { LOGOUT } from '../actions/auth';
 import { px } from '../constants/Px';
 import { TypesIcon } from '../types/TypesIcon';
 import Checkbox from './checkbox';
@@ -14,10 +12,6 @@ export const SearchMenuFilterBlock = ({
   onChange,
   selectedOptionsTitle,
   setSelectedOptionsTitle,
-  filtersObject,
-  scrollIndex,
-  setScrollIndex,
-  show,
   setShow,
   date,
   setDataPickerId,

@@ -15,7 +15,6 @@ export const routes = {
   openSoon: '/open-soon',
   filter: '/filter',
   sms: '/sms',
-  confidentialInfo: 'confidential-info',
   verifyFaceId: '/verify-face-id',
   deleteAccountPage: '/delete-account',
   history: '/history',

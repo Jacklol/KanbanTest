@@ -197,7 +197,6 @@ export const Menu = ({ activeId }) => {
         <CircleButton
           onClick={() => {
             if (activeId) navigate('/favourites');
-            else console.log('click');
           }}
           disabled={!activeId}
           style={{

@@ -1,11 +1,9 @@
+// eslint-disable-next-line import/no-unresolved
 import { request } from '@/helpers/api/request';
 
-export const addAppeal = async (data) => {
-  const response = await request({
+export const addAppeal = async data =>
+  request({
     url: `appeal`,
     method: 'POST',
-    data
+    data,
   });
-
-  return response;
-};

@@ -1,7 +1,5 @@
 import React from 'react';
 
-import avatarPlaceholder from '../assets/images/avatar-placeholder.png';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { px } from '../constants/Px';
 
 export const LoyalCard = ({

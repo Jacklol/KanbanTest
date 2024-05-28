@@ -38,6 +38,7 @@ export const SubscriptionsPage = () => {
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
+  const [fetchLoading, setFetchLoading] = useState(false);
 
   const activeType = useSelector(authActiveType);
   const activeId = useSelector(authActiveIdSelector);
@@ -46,6 +47,7 @@ export const SubscriptionsPage = () => {
 
   const {
     data: { subscriptions: defaultSubscriptions, loading },
+    updateFunction: updateProfile,
   } = useProfile();
 
   const subscriptions = useMemo(
@@ -177,6 +179,7 @@ export const SubscriptionsPage = () => {
 
   const handleSubscribe = async () => {
     try {
+      setFetchLoading(true);
       console.log('$$$ subscribe', fields);
 
       const payload = {
@@ -228,13 +231,18 @@ export const SubscriptionsPage = () => {
       }).catch(error => {
         if (error?.data?.message === 'Cannot upgrade to a smaller or same subscription') {
           setShowErrorModal(true);
+          setFetchLoading(false);
         } else throw error;
       });
 
       console.log('RESPONSE', response);
 
       if (response?.payment_link) window.open(response?.payment_link, '_self');
+
+      await updateProfile();
+      setFetchLoading(false);
     } catch (error) {
+      setFetchLoading(false);
       console.log('ERROR', error);
     }
   };
@@ -369,11 +377,11 @@ export const SubscriptionsPage = () => {
   console.log('UNCHANGED', unchanged);
 
   useEffect(() => {
-    if (searchParams.has('shp_start_date')) {
+    if (searchParams.has('shp_start_date') && subscription?.owned) {
       setShowSuccessModal(true);
       setSearchParams();
     }
-  }, []);
+  }, [!!subscription?.owned]);
 
   return (
     <div className="global-container">
@@ -439,8 +447,11 @@ export const SubscriptionsPage = () => {
                 <SwiperSlide key={item.id} style={{ width: '80%' }}>
                   <SubscriptionCard
                     onClick={() => {
-                      scrollRef?.current?.scrollIntoView?.({ behavior: 'smooth' });
                       setIsOpened(true);
+                      setTimeout(
+                        () => scrollRef?.current?.scrollIntoView?.({ behavior: 'smooth' }),
+                        100,
+                      );
                     }}
                     {...item}
                     status={fieldsArray[index]?.status}
@@ -458,7 +469,7 @@ export const SubscriptionsPage = () => {
             <CardInformation data={cardInformationData} />
             <div className="w-full" ref={scrollRef}>
               <CardInformation
-                index={activeIndex}
+                index={isOpened ? activeIndex : null}
                 handleComponentClick={() => setIsOpened(!isOpened)}
                 data={cardInformationBottomData}
                 dropDown
@@ -491,7 +502,7 @@ export const SubscriptionsPage = () => {
               marginBottom={20}
               bgColor="#0A84FE"
               color="#ffffff"
-              disabled={!!subscription?.owned && unchanged}
+              disabled={(!!subscription?.owned && unchanged) || fetchLoading}
             >
               {type === 'OBJECT_SUB'
                 ? 'Подтвердить'
@@ -517,8 +528,14 @@ export const SubscriptionsPage = () => {
           )}
           {showSuccessModal && (
             <Popup
-              onClose={() => setShowSuccessModal(false)}
-              onSubmit={() => setShowSuccessModal(false)}
+              onClose={() => {
+                window.scrollTo(0, 0);
+                setShowSuccessModal(false);
+              }}
+              onSubmit={() => {
+                window.scrollTo(0, 0);
+                setShowSuccessModal(false);
+              }}
               data={{
                 single: true,
                 title: 'Подписка оформлена',
