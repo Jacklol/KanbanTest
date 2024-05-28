@@ -23,7 +23,6 @@ import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
-import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { CookiesPage } from './CookiesPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { DemandPage } from './DemandPage';
@@ -67,9 +66,6 @@ import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
-import { UserCompetitionPage } from './UserCompetition';
-import { UserGuidePage } from './UserGuide';
-import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (
@@ -170,14 +166,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <Notification />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.confidentialInfo}
-        element={
-          <RootRouter>
-            <ConfidentialInfoPage />
           </RootRouter>
         }
       />

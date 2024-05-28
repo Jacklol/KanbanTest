@@ -151,8 +151,6 @@ export const ObjectNewsPage = () => {
 
   const currentImage = useMemo(() => images?.[index], [index, JSON.stringify(images)]);
 
-  console.log('CURRENT IMAGE', currentImage);
-
   const [fieldsArray, setFieldsArray] = useState();
 
   const setCurrentFields = value => {

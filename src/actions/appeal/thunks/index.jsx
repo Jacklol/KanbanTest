@@ -1,9 +1,5 @@
-export { getAppeal, GET_APPEAL } from './get-appeal';
-export { getAllAppeal, GET_ALL_APPEAL} from './get-all-appeal';
-export { deleteAppeal, DELETE_APPEAL} from './delete-appeal';
-export { addAppeal, ADD_APPEAL} from './add-appeal';
-export { getSingleAppeal, GET_SINGLE_APPEAL} from './get-single-appeal';
-
-
-
-
+export { ADD_APPEAL, addAppeal } from './add-appeal';
+export { DELETE_APPEAL, deleteAppeal } from './delete-appeal';
+export { GET_ALL_APPEAL, getAllAppeal } from './get-all-appeal';
+export { GET_APPEAL, getAppeal } from './get-appeal';
+export { GET_SINGLE_APPEAL, getSingleAppeal } from './get-single-appeal';

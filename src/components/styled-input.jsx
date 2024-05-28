@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import InputMask from 'react-input-mask';
 
 import { TypesIcon } from '@/types/TypesIcon';
 
-import { regexEmail, timeDate } from '../constants/Component';
+import { regexEmail } from '../constants/Component';
 import { px } from '../constants/Px';
-import { Dropdown } from './dropdown';
 import { Icon } from './Icon';
 import { InputWithDataPicker } from './input-with-dataPicker';
 

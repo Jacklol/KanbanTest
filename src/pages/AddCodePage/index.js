@@ -2,15 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { authCodeUpdate } from '../../actions/auth';
 import { CustomAlert, Main } from '../../components';
-
-import { Icon } from '../../components/Icon';
 import FaceIdDot from '../../components/face-id-dot';
+import { Icon } from '../../components/Icon';
 import { changeCodePageConstant } from '../../constants/Component';
 import { px } from '../../constants/Px';
-
 import { TypesIcon } from '../../types/TypesIcon';
-import { authCodeUpdate } from '../../actions/auth';
 
 export const AddCodePage = () => {
   const dispatch = useDispatch();
@@ -54,7 +52,7 @@ export const AddCodePage = () => {
   }, [pathname]);
 
   return (
-    <Main navigatePatch={'/profile'}>
+    <Main navigatePatch="/profile">
       <p
         style={{
           fontSize: px(20),

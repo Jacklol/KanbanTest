@@ -118,8 +118,6 @@ export const ClubCardsPage = () => {
     [sortedCards],
   );
 
-  console.log(sortedCards);
-
   return (
     <div className="global-container">
       <BackButton onClick={() => navigate('/profile')} />

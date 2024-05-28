@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 
 import { updateGroup } from '../../../../../../../actions/allow-group/thunks';
 import { AccessSettingsTime, Checkbox, RangeSlider } from '../../../../../../../components';
-import { hoursNumber, interestData } from '../../../../../../../constants/Component/date-picker';
+import { hoursNumber } from '../../../../../../../constants/Component/date-picker';
 import { Picker } from '../../../../../../shared';
 import { CheckboxFieldGroup } from '../../../../../../shared/checkbox-field-group';
 import { px } from '../../../../../../utils';
@@ -45,7 +45,6 @@ export const AccessSettings = ({ type, free, number, chosenNumber }) => {
     },
   ];
 
-  const [showSeventyPicker, setShowSeventyPicker] = useState(false);
   const [showFiftyPicker, setShowFiftyPicker] = useState(false);
   const [showZeroPicker, setShowZeroPicker] = useState(false);
   const [placeNum, setPlaceNum] = useState(chosenNumber || +number);

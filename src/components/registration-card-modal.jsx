@@ -8,7 +8,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../actions/profile';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px/index';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';

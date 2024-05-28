@@ -1,3 +1,4 @@
+// UNUSED CODE
 import { request } from '../../helpers/api/request';
 
 export const getGroup = async ({ id }) => {

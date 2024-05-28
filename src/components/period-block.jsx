@@ -38,8 +38,6 @@ export const PeriodBlock = ({ show, gap = 14, paddingBottom = 20, pickerDate, da
     },
   ];
 
-  console.log(noTerm);
-
   return (
     <div
       style={{

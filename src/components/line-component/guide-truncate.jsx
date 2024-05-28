@@ -1,16 +1,12 @@
 /* eslint-disable no-restricted-syntax */
-import React, { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Truncate from 'react-truncate';
+import React, { useLayoutEffect, useRef } from 'react';
 
-import { numberPx, px } from '../../constants/Px';
-import { useDidMountLayoutEffect } from '../../new-architecture/hooks/use-did-mount-effect';
+import { px } from '../../constants/Px';
 
-export const GuideTruncate = ({ fixTruncateKey, title, linesQuantity, spanClass }) => {
+export const GuideTruncate = ({ title }) => {
   const titleRef = useRef();
 
   useLayoutEffect(() => {
-    console.log('%%% data', 'test');
-
     if (titleRef?.current) {
       const titleArray = title.split(' ');
 
