@@ -1,25 +1,19 @@
-FROM --platform=linux/amd64 node:14-alpine AS builder
-ENV NODE_ENV production
-
+FROM node:20-alpine AS build-stage
 WORKDIR /app
-
-COPY package*.json .
-RUN npm i
-
+COPY package.json .
+RUN npm install --legacy-peer-deps
 COPY . .
 
-ARG REACT_APP_STATIC_URL
-ARG REACT_APP_API_URL
-ARG REACT_APP_SITE_URL
-ARG REACT_APP_API_ADMIN
-
-ENV REACT_APP_STATIC_URL $REACT_APP_STATIC_URL
-ENV REACT_APP_API_URL $REACT_APP_API_URL
-ENV REACT_APP_SITE_URL $REACT_APP_SITE_URL
-ENV REACT_APP_API_ADMIN $REACT_APP_API_ADMIN
+ARG VITE_REACT_APP_STATIC_URL
+ARG VITE_REACT_APP_API_URL
+ARG VITE_REACT_APP_SITE_URL
+ARG VITE_REACT_APP_API_ADMIN
 
 RUN npm run build
 
-RUN npm install -g serve
-
-CMD serve -s build
+FROM busybox:1.35
+RUN adduser -D static
+USER static
+WORKDIR /home/static
+COPY --from=build-stage /app/dist .
+CMD ["busybox", "httpd", "-f", "-v", "-p", "8080"]
