@@ -50,26 +50,26 @@ export const NotificationsPage = () => {
       if (eventId === 0) {
         setData(notification);
       } else {
-        setData(events?.filter(ev => ev?.eventName === eventId)[0]?.notifications);
+        setData(
+          notification?.filter(ev => ev?.body?.name === eventId || ev?.body?.eventName === eventId),
+        );
       }
     } else {
       setData(offers);
     }
   }, [eventId, events, id, notification, offers]);
-  const handleChangeId = id => {
-    setId(id);
+  const handleChangeId = changedId => {
+    setId(changedId);
     setEventId(0);
   };
 
-  const handleChangeEventId = eventId => {
-    setEventId(eventId);
+  const handleChangeEventId = changedEventId => {
+    setEventId(changedEventId);
   };
 
   useEffect(() => {
     dispatch(getNotification());
   }, []);
-
-  console.log(registrationEventId);
 
   return (
     <div className="global-container">
