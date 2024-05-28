@@ -14,6 +14,7 @@ import { useProfile } from './hooks';
 import { OffersEditPage, OffersPage } from './offers';
 import { ProfilePage } from './profile.page';
 import { getProfile } from './services/profile.service';
+import { SubscriptionsPage } from './subscriptions';
 
 const ROUTES = [
   {
@@ -61,6 +62,11 @@ const ROUTES = [
     element: AccountControl,
     private_: true,
   },
+  {
+    path: '/subscriptions',
+    element: SubscriptionsPage,
+    private_: true,
+  },
 ];
 
 const Stack = () => {
@@ -76,7 +82,12 @@ const Stack = () => {
     setUpdateFunction: setUpdateProfileFunction,
   } = useProfile();
 
-  const getData = () => getProfile({ objectId: activeId, activeType }).then(setProfile);
+  const getData = () => {
+    setProfile({ loading: true });
+    getProfile({ objectId: activeId, activeType })
+      .then(setProfile)
+      .finally(() => setProfile({ loading: false }));
+  };
 
   useEffect(() => {
     if (onStack) {

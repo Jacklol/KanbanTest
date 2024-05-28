@@ -200,10 +200,13 @@ footer {
   }
 }
 
-.pagination {
+.card-swiper {
   .swiper-wrapper {
     height: px(120);
   }
+}
+
+.pagination {
   & .swiper-pagination-bullets {
     position: absolute;
     bottom: px(10) !important;
