@@ -22,7 +22,7 @@ export const NotificationTypeInvite = ({ item }) => {
   );
   const handleAcceptInvite = async additionalLink => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}${additionalLink}`, {
+      const response = await fetch(`${import.meta.env.VITE_REACT_APP_API_URL}${additionalLink}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

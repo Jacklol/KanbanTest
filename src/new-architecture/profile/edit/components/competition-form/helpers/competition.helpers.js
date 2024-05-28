@@ -12,7 +12,7 @@ export const mapCompetitionToFields = object => ({
         att => att?.type !== 'GALLERY' && att?.type !== 'SCHEMA' && att?.type !== 'PROTOCOL',
       )
       ?.map(({ url, type: t }, index) => ({
-        src: `${process.env.REACT_APP_STATIC_URL}${url}`,
+        src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,
         first: index === 0,
         key: t?.toLowerCase(),
       })) ?? INITIAL_COMPETITION_FIELDS?.attachments,
@@ -21,18 +21,18 @@ export const mapCompetitionToFields = object => ({
       ?.filter?.(att => att?.type === 'GALLERY')
       ?.sort?.((a, b) => a.priority - b.priority)
       ?.map(({ url }, index) => ({
-        src: `${process.env.REACT_APP_STATIC_URL}${url}`,
+        src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`,
         first: index === 0,
       })) ?? INITIAL_COMPETITION_FIELDS?.gallery,
   schemas:
     object?.attachments
       ?.filter?.(att => att?.type === 'SCHEMA')
-      ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
+      ?.map(({ url }) => `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`) ??
     INITIAL_COMPETITION_FIELDS?.schemas,
   protocols:
     object?.attachments
       ?.filter?.(att => att?.type === 'PROTOCOL')
-      ?.map(({ url }) => `${process.env.REACT_APP_STATIC_URL}${url}`) ??
+      ?.map(({ url }) => `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}`) ??
     INITIAL_COMPETITION_FIELDS?.protocols,
   contacts: {
     coordinates:

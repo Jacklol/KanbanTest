@@ -286,7 +286,7 @@ export const ProfilePage = () => {
                   height: px(40),
                   borderRadius: px(40),
                 }}
-                src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
               />
             ) : (
               <Icon
@@ -325,7 +325,9 @@ export const ProfilePage = () => {
                 key: 'avatar',
                 image: profile?.profileImage?.url
                   ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`,
+                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        profile?.profileImage?.url
+                      }`,
                     }
                   : undefined,
                 crop: {

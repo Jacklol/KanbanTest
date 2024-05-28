@@ -130,7 +130,7 @@ export const OffersPage = () => {
         >
           {object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl ? (
             <img
-              src={`${process.env.REACT_APP_STATIC_URL}${
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                 object?.EventAttachment?.find?.(e => e?.type === 'LOGO')?.imageUrl
               }`}
               alt="map"

@@ -1,20 +1,38 @@
-const path = require(`path`);
-const NodePolyfillPlugin = require('node-polyfill-webpack-plugin');
+import path from 'node:path';
 
-module.exports = {
+import react from '@vitejs/plugin-react';
+import { defineConfig, transformWithEsbuild } from 'vite';
+import svgr from 'vite-plugin-svgr';
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  base: process.env.REACT_APP_API_URL,
   eslint: {
     enable: false,
   },
-  webpack: {
-    configure: webpackConfig => {
-      const scopePluginIndex = webpackConfig.resolve.plugins.findIndex(
-        ({ constructor }) => constructor && constructor.name === 'ModuleScopePlugin',
-      );
-
-      webpackConfig.resolve.plugins.splice(scopePluginIndex, 1);
-      return webpackConfig;
+  plugins: [
+    {
+      name: 'treat-js-files-as-jsx',
+      async transform(code, id) {
+        if (!/src\/.*\.js$/.test(id)) return null;
+        return transformWithEsbuild(code, id, {
+          loader: 'jsx',
+          jsx: 'automatic',
+        });
+      },
     },
-
+    react(),
+    svgr(),
+  ],
+  optimizeDeps: {
+    force: true,
+    esbuildOptions: {
+      loader: {
+        '.js': 'jsx',
+      },
+    },
+  },
+  resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src/'),
       '@actions': path.resolve(__dirname, 'src/actions'),
@@ -32,6 +50,5 @@ module.exports = {
       '@styles': path.resolve(__dirname, 'src/styles'),
       '@types': path.resolve(__dirname, 'src/types'),
     },
-    plugins: [new NodePolyfillPlugin()],
   },
-};
+});

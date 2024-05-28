@@ -984,7 +984,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                         ?.sort((a, b) => a.priority - b.priority)
                         ?.map(image => ({
                           type: 'image',
-                          src: `${process.env.REACT_APP_STATIC_URL}${image?.url}`,
+                          src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${image?.url}`,
                         }))}
                       setShowSearch={setShowSearch}
                       sliderInRegistrationCard
@@ -1018,7 +1018,7 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                           ?.sort((a, b) => a.priority - b.priority)
                           ?.map(schema => ({
                             type: 'image',
-                            src: `${process.env.REACT_APP_STATIC_URL}${schema?.url}`,
+                            src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${schema?.url}`,
                           }))}
                         setShowSearch={setShowSearch}
                         sliderInRegistrationCard

@@ -228,7 +228,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                         height: px(40),
                         borderRadius: px(40),
                       }}
-                      src={`${process.env.REACT_APP_STATIC_URL}${
+                      src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                         id && id !== 100_000_000 && activeType !== 'administeredProfile'
                           ? logo
                           : profile?.profileImage?.url

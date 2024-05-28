@@ -12,7 +12,7 @@ const useNotificationCount = trigger => {
 
   useEffect(() => {
     if (auth && profile?.id) {
-      const socket = io(`${process.env.REACT_APP_STATIC_URL}`, {
+      const socket = io(`${import.meta.env.VITE_REACT_APP_STATIC_URL}`, {
         cors: {
           origin: 'http://localhost:3000',
         },

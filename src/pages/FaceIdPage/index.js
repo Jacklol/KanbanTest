@@ -1,4 +1,4 @@
-import cbor from 'cbor';
+import { decodeFirst, encode } from 'cborg';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -49,14 +49,14 @@ export const FaceIdPage = () => {
   const loginByKey = async e => {
     try {
       const credentialRequestOptions = await loginChallenge(
-        cbor.encode({
+        encode({
           biometricToken: isBiometric,
         }),
       );
 
       console.log('credentialRequestOptions', credentialRequestOptions);
 
-      const parsedOptions = await cbor.decodeFirstSync(credentialRequestOptions?.data);
+      const parsedOptions = await decodeFirst(credentialRequestOptions?.data);
 
       console.log('parsedOptions', parsedOptions);
 
@@ -68,7 +68,7 @@ export const FaceIdPage = () => {
 
       const { payload } = await dispatch(
         loginBiometric(
-          cbor.encode({
+          encode({
             biometricToken: isBiometric,
             rawId: credential.rawId,
             type: credential.type,

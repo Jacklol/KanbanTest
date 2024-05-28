@@ -71,7 +71,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   ?.sort((a, b) => a.priority - b.priority)
                   ?.map(item => ({
                     type: 'image',
-                    src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                    src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}` || '',
                   }))
               : [
                   // {
@@ -214,7 +214,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   </h4>
                   {registrationCardInformation?.sportAchievementsAthletesBook ? (
                     <a
-                      href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                      href={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        registrationCardInformation?.sportAchievementsAthletesBook
+                      }`}
                       className="... truncate font-normal text-[#0A84FE]"
                       target="_blank"
                       style={{ fontSize: px(15), lineHeight: px(20) }}

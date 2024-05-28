@@ -27,7 +27,7 @@ export const competition = createReducer({}, builder => {
             .sort((a, b) => a.priority - b.priority)
             .map(item => ({
               id: item?.id,
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}`,
               type: item?.type,
               title: item?.title,
               textFileName: decodeURIComponent(item?.textFileName),
@@ -42,7 +42,7 @@ export const competition = createReducer({}, builder => {
             .sort((a, b) => a.priority - b.priority)
             .map(item => ({
               id: item?.id,
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}`,
               type: item?.type,
               title: item?.title,
               textFileName: decodeURIComponent(item?.textFileName),
@@ -56,7 +56,7 @@ export const competition = createReducer({}, builder => {
             ?.filter(index => index?.type === 'GALLERY')
             .map(item => ({
               id: item?.id,
-              src: `${process.env.REACT_APP_STATIC_URL}${item?.url}`,
+              src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}`,
               type: item?.type,
             }))
         : [{ id: undefined, src: '', type: 'blueBg' }],
