@@ -6,9 +6,14 @@ import svgr from 'vite-plugin-svgr';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: process.env.REACT_APP_API_URL,
+  root: './',
+  base: './',
+  publicDir: 'public',
   eslint: {
     enable: false,
+  },
+  server: {
+    port: 3000,
   },
   plugins: [
     {
@@ -21,7 +26,11 @@ export default defineConfig({
         });
       },
     },
-    react(),
+    react({
+      babel: {
+        compact: true,
+      },
+    }),
     svgr(),
   ],
   optimizeDeps: {
