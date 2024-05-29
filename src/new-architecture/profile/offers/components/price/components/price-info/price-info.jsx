@@ -11,6 +11,7 @@ import { Picker, PickerInput } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { periodData } from '../../../../constants/picker-data';
+import { AddTariff } from '../add-tariff';
 
 export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPriceEnd }) => {
   const [showHelp, setShowHelp] = useState(false);
@@ -29,19 +30,13 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   const [showStartPeriodPicker, setShowStartPeriodPicker] = useState(false);
   const [showEndPeriodPicker, setShowEndPeriodPicker] = useState(false);
   const dispatch = useDispatch();
+  const [showAddTariff, setShowAddTariff] = useState(false);
 
   const {
-    data: { priceGroup, currentPriceGroup },
+    data: { currentPriceGroup },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
-
-  /*  const setPriceGroup = () =>
-    setProfile({
-      priceGroup: priceGroup.map(item =>
-        item.id === currentPriceGroup.id ? currentPriceGroup : item,
-      ),
-    }); */
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -622,6 +617,20 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
                   )}
                 </div>
               ))}
+
+              <div
+                aria-hidden
+                style={{
+                  color: '#0a84fe',
+                  fontSize: px(15),
+                  lineHeight: px(20),
+                }}
+                className="font-normal"
+                onClick={() => setShowAddTariff(true)}
+              >
+                Добавить тариф
+              </div>
+
               <div
                 style={{
                   paddingTop: px(3),
@@ -837,6 +846,9 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             isLine
           />
         </div>
+        {showAddTariff && (
+          <AddTariff show={showAddTariff} onClose={() => setShowAddTariff(false)} />
+        )}
       </div>
     </>
   );
