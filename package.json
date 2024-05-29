@@ -79,7 +79,8 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "DISABLE_ESLINT_PLUGIN=true vite build",
+    "build": "vite build",
+    "preview": "vite build && vite preview",
     "lint": "eslint \"**/*.+(js|jsx|ts|tsx)\"",
     "lint:fix": "eslint --fix \"**/*.+(js|jsx|ts|tsx)\"",
     "prettier": "prettier --check \"**/*.+(js|jsx|ts|tsx|json|yml|yaml|md|css)\"",
