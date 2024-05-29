@@ -73,6 +73,7 @@ export const userGuideData = props => [
     // eslint-disable-next-line sonarjs/no-duplicate-string
     link: 'subscriptions',
     bottom: px(23.8),
+    personal: true,
   },
   {
     id: 8,
