@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { useMatch } from 'react-router';
 import { matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-import { authActiveIdSelector, authActiveType, authSelector } from '../../selectors/auth';
+import { authActiveType, authSelector } from '../../selectors/auth';
 import { AccessReservation } from './access-reservation';
 import { BookingPage } from './booking.page';
 import { BookingProvider } from './context/booking.context';
@@ -37,7 +37,7 @@ const ROUTES = [
 const Stack = () => {
   const auth = useSelector(authSelector);
   // const activeId = useSelector(authActiveIdSelector);
-  // const activeType = useSelector(authActiveType);
+  const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
 
@@ -47,7 +47,7 @@ const Stack = () => {
 
   const getData = () => {
     setBooking({ loading: true });
-    getBooking({ objectId })
+    getBooking({ objectId, activeType })
       .then(setBooking)
       .finally(() => setBooking({ loading: false }));
   };
