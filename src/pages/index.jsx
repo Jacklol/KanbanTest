@@ -458,8 +458,6 @@ export const Router = () => (
       <Route path={routes.faceId} element={<FaceIdPage />} />
       <Route path={routes.map} element={<MapPage />} />
       <Route path={routes.itemFilter} element={<ItemFilterPage />} />
-      {/* TODO: remove comented code */}
-      {/* <Route path={routes.booking} element={<BookingPage />} /> */}
       <Route path={routes.addAdministrator} element={<AddAdministratorPage />} />
       <Route path={routes.preferences} element={<PreferencesPage />} />
       <Route path={routes.slider} element={<SliderPage />} />

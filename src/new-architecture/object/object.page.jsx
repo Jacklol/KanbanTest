@@ -78,7 +78,7 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
-    navigate('/booking', { state: object });
+    navigate(`/booking/${object?.id}`);
   };
 
   useEffect(() => {
