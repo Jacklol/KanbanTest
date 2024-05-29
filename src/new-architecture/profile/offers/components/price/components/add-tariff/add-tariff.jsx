@@ -3,23 +3,16 @@
 import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { createGroup } from '../../../../../../../actions/allow-group/thunks';
-import { createDiscountGroup } from '../../../../../../../actions/section-discount/thunks';
-import { createSectionGroup } from '../../../../../../../actions/section-group/thunks/create-group';
-import { createPromotionGroup } from '../../../../../../../actions/section-promotion';
-import { CustomAlert, SectorModal } from '../../../../../../../components';
+import { StyledInput } from '../../../../../../../components/styled-input';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
-import { Button, CircleButton, Dropdown, Icon, Modal, ScrollButtonsContainer } from '../../../../../../shared';
+import { Button, Dropdown, Icon, Modal } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
+import { CheckboxField } from '../../../../../../shared/checkbox-field';
 
 export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
   const dispatch = useDispatch();
-  const [selectedItems, setSelectedItems] = useState([]);
-  const [selectedAll, setSelectedAll] = useState(false);
-  const [hideIfInAGroup, setHideIfInAGroup] = useState(false);
-  const [alert, setAlert] = useState(false);
-  const [disabledButtonSubmit, setDisabledButtonSubmit] = useState(false);
+  const [tariffName, setTariffName] = useState('');
   const {
     data: { locations, selectedLocationId },
     setData: setProfile,
@@ -104,6 +97,29 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                 }}
                 className="flex flex-wrap"
               >
+                <StyledInput
+                  value={tariffName}
+                  title="Название тарифа"
+                  placeholder="(не более 20 знаков)"
+                  onChange={e => setTariffName(e.target.value)}
+                />
+                <div className="w-full">
+                  <p style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 400 }}>
+                    Тарифы. Периоды
+                  </p>
+                  <div className="flex justify-between">
+                    <p>День</p>
+                    <CheckboxField />
+                  </div>
+                  <div className="flex justify-between">
+                    <p>Сутки</p>
+                    <CheckboxField />
+                  </div>
+                  <div className="flex justify-between">
+                    <p>Ночь</p>
+                    <CheckboxField />
+                  </div>
+                </div>
                 <div
                   style={{
                     marginRight: px(0),
