@@ -85,9 +85,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     [(LocationCustomRates, type)],
   );
 
-  console.log(currentCustomRates);
-  console.log(customRates);
-
   useEffect(() => {
     if (!weekendExtraCharge) setCurrentPriceGroup({ weekendExtraCharge: '0%' });
     if (isHelp === null) setCurrentPriceGroup({ isHelp: false });
@@ -123,12 +120,40 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             objectWeekendExtraCharge,
             objectCheckoutTimeLimit,
             sectionGroupId,
+            customRates,
           },
           id: currentPriceGroup.id,
         }),
       );
     setTimeout(() => updateProfile(), 100);
-  }, [currentPriceGroup]);
+  }, [JSON.stringify(currentPriceGroup)]);
+
+  useEffect(() => {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const currentCustomRate of currentCustomRates) {
+      if (
+        customRates.filter(customRate => customRate.name === currentCustomRate.name).length === 0
+      ) {
+        setCurrentPriceGroup({
+          customRates: [...customRates, { name: currentCustomRate.name, value: 0 }],
+        });
+      }
+    }
+    if (Array.isArray(customRates)) {
+      // eslint-disable-next-line no-restricted-syntax
+      for (const customRate of customRates) {
+        if (
+          currentCustomRates.filter(currentCustomRate => currentCustomRate.name === customRate.name)
+            .length === 0
+        ) {
+          const index = customRates.indexOf(customRate);
+          setCurrentPriceGroup({
+            customRates: [...customRates.slice(0, index), ...customRates.slice(index + 1)],
+          });
+        }
+      }
+    }
+  }, [currentCustomRates, customRates]);
 
   useEffect(() => {
     setProfile({

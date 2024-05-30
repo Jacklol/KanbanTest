@@ -5,6 +5,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { deleteCustomRates } from '../../../../../../../actions/location';
 import { updatePrice } from '../../../../../../../actions/section-price';
 import { Picker, PickerInput } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
@@ -15,10 +16,17 @@ export const CustomRate = ({ customRate, index }) => {
   const [show, setShow] = useState(false);
 
   const {
-    data: { currentPriceGroup },
+    data: { locations, selectedLocationId, currentPriceGroup },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
+
+  const LocationCustomRates = useMemo(
+    () =>
+      locations?.find(location => location.id === selectedLocationId)?.customRates ||
+      locations[0]?.customRates,
+    [locations, selectedLocationId, useProfile],
+  );
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -105,16 +113,24 @@ export const CustomRate = ({ customRate, index }) => {
     });
   }, []);
 
+  console.log('LocationCustomRates', LocationCustomRates);
+
   return (
     <div className="flex">
       <div className="flex w-full  items-center justify-between ">
         <div
+          aria-hidden
           style={{
             width: px(169),
             fontSize: px(15),
             lineHeight: px(20),
           }}
           className="font-normal"
+          onClick={() => {
+            LocationCustomRates.filter(item => item.name === customRate.name).map(item =>
+              dispatch(deleteCustomRates({ id: item.id })),
+            );
+          }}
         >
           {customRate.name}
         </div>
