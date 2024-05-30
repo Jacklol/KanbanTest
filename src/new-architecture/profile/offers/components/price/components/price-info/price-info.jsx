@@ -2,7 +2,7 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-useless-spread */
 /* eslint-disable sonarjs/no-duplicate-string */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { updatePrice } from '../../../../../../../actions/section-price';
@@ -33,10 +33,17 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   const [showAddTariff, setShowAddTariff] = useState(false);
 
   const {
-    data: { currentPriceGroup },
+    data: { locations, selectedLocationId, currentPriceGroup },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
+
+  const LocationCustomRates = useMemo(
+    () =>
+      locations?.find(location => location.id === selectedLocationId)?.customRates ||
+      locations[0]?.customRates,
+    [locations, selectedLocationId, useProfile],
+  );
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -69,7 +76,15 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     objectWeekendExtraCharge,
     objectCheckoutTimeLimit,
     sectionGroupId,
+    customRates,
   } = currentPriceGroup || {};
+
+  const currentCustomRates = useMemo(
+    () => LocationCustomRates.filter(cr => cr.type === type),
+    [(LocationCustomRates, type)],
+  );
+
+  console.log(customRates);
 
   useEffect(() => {
     if (!weekendExtraCharge) setCurrentPriceGroup({ weekendExtraCharge: '0%' });
@@ -84,7 +99,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
       dispatch(
         updatePrice({
           data: {
-            // caughtReleaseChecked,
             caughtValue,
             damagePenalty,
             deposit,
@@ -135,6 +149,16 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     },
     {
       id: 2,
+      title: 'Помощник (1 чел.)',
+      isCheckbox: true,
+      checkedValue: 'isHelp',
+      checkValue: 'helpValue',
+      value: 'helpValue',
+      show: showHelp,
+      setShow: setShowHelp,
+    },
+    {
+      id: 3,
       title: 'Без нормы вылова',
       isCheckbox: true,
       checkedValue: 'isWithoutNorm',
@@ -144,7 +168,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
       setShow: setShowWithoutNorm,
     },
     {
-      id: 3,
+      id: 4,
       title: 'С нормой вылова',
       isCheckbox: true,
       checkedValue: 'isWithNorm',
@@ -152,16 +176,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
       value: 'withNormValue',
       show: showWithNorm,
       setShow: setShowWithNorm,
-    },
-    {
-      id: 4,
-      title: 'Помощник (1 чел.)',
-      isCheckbox: true,
-      checkedValue: 'isHelp',
-      checkValue: 'helpValue',
-      value: 'helpValue',
-      show: showHelp,
-      setShow: setShowHelp,
     },
     {
       id: 5,
@@ -505,131 +519,287 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
               }}
               className="flex  flex-col justify-center"
             >
-              {tariffForFirstGuest?.map(item => (
+              {tariffForFirstGuest
+                ?.filter(item => item.isCheckbox)
+                ?.map(item => (
+                  <div key={item.id} className="flex">
+                    <div
+                      className="flex w-full  items-center justify-between "
+                      style={{ marginBottom: item.id === 2 ? px(40) : 0 }}
+                    >
+                      <div
+                        style={{
+                          width: px(item?.isCheckbox && 169),
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                        className="font-normal"
+                      >
+                        {item.title}
+                      </div>
+                      <div
+                        style={{
+                          width: px(item?.isCheckbox && 121),
+                        }}
+                        className={`flex items-center ${item?.isCheckbox && 'justify-between'} `}
+                      >
+                        {item?.isCheckbox && (
+                          <div
+                            aria-hidden
+                            onClick={() => {
+                              item.id === 1 &&
+                                caughtValue !== '0' &&
+                                caughtValue &&
+                                setCurrentPriceGroup({ isCaught: !isCaught });
+                              item.id === 2 &&
+                                withoutNormValue !== '0' &&
+                                withoutNormValue &&
+                                setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
+                              item.id === 3 &&
+                                withNormValue !== '0' &&
+                                withNormValue &&
+                                setCurrentPriceGroup({ isWithNorm: !isWithNorm });
+                              item.id === 4 &&
+                                helpValue !== '0' &&
+                                helpValue &&
+                                setCurrentPriceGroup({ isHelp: !isHelp });
+                            }}
+                            className={` cursor-pointer ${
+                              currentPriceGroup?.[item.checkedValue]
+                                ? 'bg-[#0a84fe]'
+                                : 'border-[1px] border-solid border-[#000] bg-white'
+                            }`}
+                            style={{
+                              width: px(17),
+                              height: px(17),
+                            }}
+                          />
+                        )}
+                        <div
+                          onClick={() => {
+                            item.setShow(true);
+                          }}
+                          onKeyDown={() => {
+                            item.setShow(true);
+                          }}
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            color:
+                              currentPriceGroup?.[item.checkedValue] ||
+                              (currentPriceGroup[item.value] &&
+                                currentPriceGroup[item.value] !== '0' &&
+                                currentPriceGroup[item.value] !== '0%')
+                                ? '#0a84fe'
+                                : 'black',
+                          }}
+                          className="font-normal"
+                        >
+                          {item.value === 'weekendExtraCharge'
+                            ? currentPriceGroup[item.value] || '0%'
+                            : currentPriceGroup[item.value] || '0'}
+                        </div>
+                      </div>
+                    </div>
+                    {item.title === 'Наценка на выходные' ? (
+                      <Picker
+                        singleItem
+                        title="Наценка на выходные"
+                        show={item.show}
+                        onClose={() => item.setShow(false)}
+                        data={{
+                          weekendExtraCharge: interestData.interest,
+                        }}
+                        onChange={({ weekendExtraCharge }) =>
+                          setCurrentPriceGroup({ weekendExtraCharge })
+                        }
+                        value={currentPriceGroup[item.value] || '0 %'}
+                        button
+                        isLine
+                      />
+                    ) : (
+                      <PickerInput
+                        singleItem
+                        title="Стоимость. Цена"
+                        show={item.show}
+                        onClose={() => item.setShow(false)}
+                        onClick={vl =>
+                          setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
+                        }
+                        value={currentPriceGroup[item.value]}
+                        button
+                        isLine
+                      />
+                    )}
+                  </div>
+                ))}
+              {currentCustomRates?.map(item => (
                 <div key={item.id} className="flex">
                   <div className="flex w-full  items-center justify-between ">
                     <div
                       style={{
-                        width: px(item?.isCheckbox && 169),
+                        width: px(169),
                         fontSize: px(15),
                         lineHeight: px(20),
                       }}
                       className="font-normal"
                     >
-                      {item.title}
+                      {item.name}
                     </div>
                     <div
                       style={{
-                        width: px(item?.isCheckbox && 121),
+                        width: px(121),
                       }}
-                      className={`flex items-center ${item?.isCheckbox && 'justify-between'} `}
+                      className="flex items-center justify-between"
                     >
-                      {item?.isCheckbox && (
-                        <div
-                          aria-hidden
-                          onClick={() => {
-                            item.id === 1 &&
-                              caughtValue !== '0' &&
-                              caughtValue &&
-                              setCurrentPriceGroup({ isCaught: !isCaught });
-                            item.id === 2 &&
-                              withoutNormValue !== '0' &&
-                              withoutNormValue &&
-                              setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
-                            item.id === 3 &&
-                              withNormValue !== '0' &&
-                              withNormValue &&
-                              setCurrentPriceGroup({ isWithNorm: !isWithNorm });
-                            item.id === 4 &&
-                              helpValue !== '0' &&
-                              helpValue &&
-                              setCurrentPriceGroup({ isHelp: !isHelp });
-                          }}
-                          className={` cursor-pointer ${
-                            currentPriceGroup?.[item.checkedValue]
-                              ? 'bg-[#0a84fe]'
-                              : 'border-[1px] border-solid border-[#000] bg-white'
-                          }`}
-                          style={{
-                            width: px(17),
-                            height: px(17),
-                          }}
-                        />
-                      )}
                       <div
-                        onClick={() => {
-                          item.setShow(true);
+                        aria-hidden
+                        className={` cursor-pointer ${'border-[1px] border-solid border-[#000] bg-white'}`}
+                        style={{
+                          width: px(17),
+                          height: px(17),
                         }}
-                        onKeyDown={() => {
-                          item.setShow(true);
-                        }}
+                      />
+                      <div
                         style={{
                           fontSize: px(20),
                           lineHeight: px(26),
-                          color:
-                            currentPriceGroup?.[item.checkedValue] ||
-                            (currentPriceGroup[item.value] &&
-                              currentPriceGroup[item.value] !== '0' &&
-                              currentPriceGroup[item.value] !== '0%')
-                              ? '#0a84fe'
-                              : 'black',
                         }}
                         className="font-normal"
                       >
-                        {item.value === 'weekendExtraCharge'
-                          ? currentPriceGroup[item.value] || '0%'
-                          : currentPriceGroup[item.value] || '0'}
+                        0
                       </div>
                     </div>
                   </div>
-                  {item.title === 'Наценка на выходные' ? (
-                    <Picker
-                      singleItem
-                      title="Наценка на выходные"
-                      show={item.show}
-                      onClose={() => item.setShow(false)}
-                      data={{
-                        weekendExtraCharge: interestData.interest,
-                      }}
-                      onChange={({ weekendExtraCharge }) =>
-                        setCurrentPriceGroup({ weekendExtraCharge })
-                      }
-                      value={currentPriceGroup[item.value] || '0 %'}
-                      button
-                      isLine
-                    />
-                  ) : (
-                    <PickerInput
-                      singleItem
-                      title="Стоимость. Цена"
-                      show={item.show}
-                      onClose={() => item.setShow(false)}
-                      onClick={vl =>
-                        setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
-                      }
-                      /* onChange={vl =>
-                      setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
-                    } */
-                      value={currentPriceGroup[item.value]}
-                      button
-                      isLine
-                    />
-                  )}
                 </div>
               ))}
-
               <div
                 aria-hidden
                 style={{
                   color: '#0a84fe',
                   fontSize: px(15),
                   lineHeight: px(20),
+                  marginBottom: px(40),
                 }}
                 className="font-normal"
                 onClick={() => setShowAddTariff(true)}
               >
                 Добавить тариф
               </div>
+              {tariffForFirstGuest
+                ?.filter(item => !item.isCheckbox)
+                ?.map(item => (
+                  <div key={item.id} className="flex">
+                    <div
+                      className="flex w-full  items-center justify-between "
+                      style={{ marginBottom: item.id === 2 ? px(40) : 0 }}
+                    >
+                      <div
+                        style={{
+                          width: px(item?.isCheckbox && 169),
+                          fontSize: px(15),
+                          lineHeight: px(20),
+                        }}
+                        className="font-normal"
+                      >
+                        {item.title}
+                      </div>
+                      <div
+                        style={{
+                          width: px(item?.isCheckbox && 121),
+                        }}
+                        className={`flex items-center ${item?.isCheckbox && 'justify-between'} `}
+                      >
+                        {item?.isCheckbox && (
+                          <div
+                            aria-hidden
+                            onClick={() => {
+                              item.id === 1 &&
+                                caughtValue !== '0' &&
+                                caughtValue &&
+                                setCurrentPriceGroup({ isCaught: !isCaught });
+                              item.id === 2 &&
+                                withoutNormValue !== '0' &&
+                                withoutNormValue &&
+                                setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
+                              item.id === 3 &&
+                                withNormValue !== '0' &&
+                                withNormValue &&
+                                setCurrentPriceGroup({ isWithNorm: !isWithNorm });
+                              item.id === 4 &&
+                                helpValue !== '0' &&
+                                helpValue &&
+                                setCurrentPriceGroup({ isHelp: !isHelp });
+                            }}
+                            className={` cursor-pointer ${
+                              currentPriceGroup?.[item.checkedValue]
+                                ? 'bg-[#0a84fe]'
+                                : 'border-[1px] border-solid border-[#000] bg-white'
+                            }`}
+                            style={{
+                              width: px(17),
+                              height: px(17),
+                            }}
+                          />
+                        )}
+                        <div
+                          onClick={() => {
+                            item.setShow(true);
+                          }}
+                          onKeyDown={() => {
+                            item.setShow(true);
+                          }}
+                          style={{
+                            fontSize: px(20),
+                            lineHeight: px(26),
+                            color:
+                              currentPriceGroup?.[item.checkedValue] ||
+                              (currentPriceGroup[item.value] &&
+                                currentPriceGroup[item.value] !== '0' &&
+                                currentPriceGroup[item.value] !== '0%')
+                                ? '#0a84fe'
+                                : 'black',
+                          }}
+                          className="font-normal"
+                        >
+                          {item.value === 'weekendExtraCharge'
+                            ? currentPriceGroup[item.value] || '0%'
+                            : currentPriceGroup[item.value] || '0'}
+                        </div>
+                      </div>
+                    </div>
+                    {item.title === 'Наценка на выходные' ? (
+                      <Picker
+                        singleItem
+                        title="Наценка на выходные"
+                        show={item.show}
+                        onClose={() => item.setShow(false)}
+                        data={{
+                          weekendExtraCharge: interestData.interest,
+                        }}
+                        onChange={({ weekendExtraCharge }) =>
+                          setCurrentPriceGroup({ weekendExtraCharge })
+                        }
+                        value={currentPriceGroup[item.value] || '0 %'}
+                        button
+                        isLine
+                      />
+                    ) : (
+                      <PickerInput
+                        singleItem
+                        title="Стоимость. Цена"
+                        show={item.show}
+                        onClose={() => item.setShow(false)}
+                        onClick={vl =>
+                          setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
+                        }
+                        value={currentPriceGroup[item.value]}
+                        button
+                        isLine
+                      />
+                    )}
+                  </div>
+                ))}
 
               <div
                 style={{
@@ -774,18 +944,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
                     isLine
                   />
                 )}
-                {/* <PickerInput
-                  singleItem
-                  title="Стоимость. Цена"
-                  show={item.show}
-                  onClose={() => item.setShow(false)}
-                  onChange={vl =>
-                    setCurrentPriceGroup({ ...currentPriceGroup, ...{ [item.value]: vl } })
-                  }
-                  value={currentPriceGroup[item.value]}
-                  button
-                  isLine
-                /> */}
               </div>
             ))}
         </div>

@@ -1,18 +1,23 @@
 /* eslint-disable no-lonely-if */
 /* eslint-disable no-unused-expressions */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
+import { createCustomRates } from '../../../../../../../actions/location';
 import { StyledInput } from '../../../../../../../components/styled-input';
 import { TypesIcon } from '../../../../../../../types/TypesIcon';
 import { Button, Dropdown, Icon, Modal } from '../../../../../../shared';
+import { CheckboxField } from '../../../../../../shared/checkbox-field';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
-import { CheckboxField } from '../../../../../../shared/checkbox-field';
 
 export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
   const dispatch = useDispatch();
   const [tariffName, setTariffName] = useState('');
+  const [checked, setChecked] = useState(true);
+  const [checkedNight, setCheckedNight] = useState(true);
+  const [checkedDay, setCheckedDay] = useState(true);
+  const [array, setArray] = useState(['DAY', 'NIGHT', 'TWHOUR']);
   const {
     data: { locations, selectedLocationId },
     setData: setProfile,
@@ -23,6 +28,14 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
     () => locations?.find(location => location.id === selectedLocationId) || locations[0],
     [locations, selectedLocationId, useProfile],
   );
+
+  useEffect(() => {
+    const newArr = [];
+    if (checkedDay) newArr.push('DAY');
+    if (checkedNight) newArr.push('NIGHT');
+    if (checked) newArr.push('TWHOUR');
+    setArray(newArr);
+  }, [checked, checkedNight, checkedDay]);
 
   return (
     <Modal {...props}>
@@ -91,7 +104,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
               />
               <div
                 style={{
-                  paddingTop: px(20),
+                  paddingTop: px(10),
                   gap: px(10),
                   paddingBottom: px(80),
                 }}
@@ -102,22 +115,33 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                   title="Название тарифа"
                   placeholder="(не более 20 знаков)"
                   onChange={e => setTariffName(e.target.value)}
+                  isMarginBottom
                 />
                 <div className="w-full">
-                  <p style={{ fontSize: px(20), lineHeight: px(27), fontWeight: 400 }}>
+                  <p
+                    style={{
+                      fontSize: px(20),
+                      lineHeight: px(27),
+                      fontWeight: 400,
+                      marginBottom: px(22),
+                    }}
+                  >
                     Тарифы. Периоды
                   </p>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>День</p>
-                    <CheckboxField />
+                    <CheckboxField checked={checkedDay} onChange={prev => setCheckedDay(!prev)} />
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>Сутки</p>
-                    <CheckboxField />
+                    <CheckboxField checked={checked} onChange={prev => setChecked(!prev)} />
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between" style={{ marginBottom: px(20) }}>
                     <p>Ночь</p>
-                    <CheckboxField />
+                    <CheckboxField
+                      checked={checkedNight}
+                      onChange={prev => setCheckedNight(!prev)}
+                    />
                   </div>
                 </div>
                 <div
@@ -132,6 +156,17 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                     marginTop={10}
                     height={60}
                     borderRadius={0}
+                    onClick={async () => {
+                      await dispatch(
+                        createCustomRates({
+                          locationId: selectedLocationId,
+                          name: tariffName,
+                          types: array,
+                        }),
+                      );
+                      await updateProfile();
+                      onClose();
+                    }}
                   >
                     Создать
                   </Button>
