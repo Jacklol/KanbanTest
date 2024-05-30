@@ -604,7 +604,7 @@ export const ObjectPage = () => {
                       }}
                     >
                       <img
-                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${clubCardsObject}`}
+                        src={`${clubCardsObject}`}
                         alt="club-cards-object"
                         style={{ width: px(320), height: px(290) }}
                       />
