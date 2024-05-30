@@ -35,11 +35,11 @@ export const Button = ({
       height: px(height || 50),
       marginTop: px(marginTop),
       marginBottom: px(marginBottom),
-      border: border ? '1px solid rgba(0, 0, 0, 0.3)' : 'none',
+      border: border ? '1px solid rgba(0, 0, 0, 0.3)' : null,
       borderRadius: borderRadius === undefined ? px(25) : px(borderRadius),
       color: color ? `${color}` : '#fff',
       background: bgColor === undefined ? '#0a84fe' : `${bgColor}`,
-      opacity: disabled ? bgOpacityDisabled || 0.5 : undefined,
+      opacity: disabled ? bgOpacityDisabled || 0.5 : null,
       cursor: disabled && 'default',
       ...style,
     }}

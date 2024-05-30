@@ -27,7 +27,6 @@ import { getProfile } from '../../actions/profile';
 import { addSubscription } from '../../actions/subscription';
 import { GuideCards } from '../../components';
 import { Banner } from '../../components/banner';
-import { CompetitionCards } from '../../components/competition-cards';
 import { EventsCards } from '../../components/events-cards';
 import { Icon } from '../../components/Icon';
 import { StateContext } from '../../components/state-provider';
@@ -188,7 +187,7 @@ export const HomePage = () => {
   useEffect(() => {
     const fetchReq = async () => {
       try {
-        await fetch(`${process.env.REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
+        await fetch(`${import.meta.env.VITE_REACT_APP_API_ADMIN}/api/main-page?populate=deep`)
           .then(response => response.json())
           .then(data => {
             setSliderImages(
@@ -414,86 +413,6 @@ export const HomePage = () => {
               </Link>
             </div>
           </section>
-          {/* <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-              backgroundColor: 'rgba(11, 131, 254, 0.3)',
-            }}
-          >
-            <div className="container">
-              <h2
-                style={{
-                  marginBottom: px(20),
-                }}
-                className="h1"
-              >
-                Соревнования
-              </h2>
-              <div
-                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
-                  showAllCompetitionsCards && 'show-all'
-                }`}
-              >
-                <CompetitionCards
-                  setShowAllEventsCards={setShowAllCompetitionsCards}
-                  showAllEventsCards={showAllCompetitionsCards}
-                  competitions
-                />
-              </div>
-              {!showAllCompetitionsCards && competitionCabinets?.length > 7 && (
-                <div
-                  className="m-auto cursor-pointer whitespace-nowrap"
-                  style={{
-                    marginTop: px(2),
-                    width: px(156),
-                  }}
-                >
-                  <Button onClick={() => setShowAllCompetitionsCards(true)}>Показать все</Button>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section
-            style={{
-              paddingTop: px(10),
-              paddingBottom: px(20),
-              backgroundColor: 'rgba(11, 131, 254, 0.3)',
-            }}
-          >
-            <div className="container">
-              <h2
-                style={{
-                  marginBottom: px(20),
-                }}
-                className="h1"
-              >
-                Туры. Гиды
-              </h2>
-              <div
-                className={`row ${cards?.length >= 7 && 'events-cards-container'} ${
-                  showAllGuidesCards && 'show-all'
-                }`}
-              >
-                <GuideCards
-                  setShowAllEventsCards={setShowAllGuidesCards}
-                  showAllEventsCards={showAllGuidesCards}
-                />
-              </div>
-              {!showAllGuidesCards && guideCabinets?.length > 7 && (
-                <div
-                  className="m-auto cursor-pointer whitespace-nowrap"
-                  style={{
-                    marginTop: px(2),
-                    width: px(156),
-                  }}
-                >
-                  <Button onClick={() => setShowAllGuidesCards(true)}>Показать все</Button>
-                </div>
-              )}
-            </div>
-          </section> */}
 
           <section
             style={{
@@ -583,7 +502,7 @@ export const HomePage = () => {
                   <Button
                     aria-hidden
                     marginTop={20}
-                    bgColorHover="#0a84fe"
+                    bgcolorhover="#0a84fe"
                     type="submit"
                     disabled={!isChecked || !isValidEmail || !subscription}
                     className="flex flex-row "

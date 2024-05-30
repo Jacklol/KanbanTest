@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import icon from '../../assets/images/favicon.png';
 import { Icon } from '../../components/Icon';
 import { px } from '../../constants/Px';
 import { LogoIcon } from '../../new-architecture/icons';

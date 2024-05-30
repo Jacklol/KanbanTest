@@ -7,7 +7,6 @@ export const createCard = async data => {
     method: 'POST',
     data,
   });
-  console.log(response);
 
   return response;
 };

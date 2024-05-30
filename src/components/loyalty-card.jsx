@@ -59,7 +59,7 @@ export const LoyaltyCard = ({
         </div>
         {profileLogo && (
           <img
-            src={`${process.env.REACT_APP_STATIC_URL}${profileLogo}`}
+            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profileLogo}`}
             className="absolute z-[1]"
             style={{
               width: px(30),

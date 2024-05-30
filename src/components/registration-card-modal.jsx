@@ -8,7 +8,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { getRegistrationCard } from '../actions/profile';
-import bannerPlaceholder from '../assets/images/banner-placeholder.png';
 import { addLeadingZeros } from '../constants/Function';
 import { px } from '../constants/Px/index';
 import { ClubCardViewModal } from '../new-architecture/shared/modal';
@@ -23,7 +22,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
   const [registrationCardData, setRegistrationCardData] = useState();
   const [activeClubCard, setActiveClubCard] = useState();
 
-  console.log(profileId);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -62,7 +60,6 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
     [registrationCardData],
   );
 
-  console.log(registrationCardData);
   const [showCardTypeView, setShowCardTypeView] = useState(false);
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Регистрационная карта">
@@ -74,7 +71,7 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   ?.sort((a, b) => a.priority - b.priority)
                   ?.map(item => ({
                     type: 'image',
-                    src: `${process.env.REACT_APP_STATIC_URL}${item?.url}` || '',
+                    src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${item?.url}` || '',
                   }))
               : [
                   // {
@@ -217,7 +214,9 @@ export const RegistrationCardModal = ({ isOpen, onClose, data: { profileId, even
                   </h4>
                   {registrationCardInformation?.sportAchievementsAthletesBook ? (
                     <a
-                      href={`${process.env.REACT_APP_STATIC_URL}${registrationCardInformation?.sportAchievementsAthletesBook}`}
+                      href={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        registrationCardInformation?.sportAchievementsAthletesBook
+                      }`}
                       className="... truncate font-normal text-[#0A84FE]"
                       target="_blank"
                       style={{ fontSize: px(15), lineHeight: px(20) }}

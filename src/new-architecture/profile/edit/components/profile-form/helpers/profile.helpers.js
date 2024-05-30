@@ -21,7 +21,7 @@ export const mapProfileToFields = profile => ({
       INITIAL_PROFILE_FIELDS?.passportDetails?.divisionCode,
     image:
       (profile?.passportDetails?.image?.url
-        ? `${process.env.REACT_APP_STATIC_URL}${profile?.passportDetails?.image?.url}`
+        ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.passportDetails?.image?.url}`
         : undefined) ?? INITIAL_PROFILE_FIELDS?.passportDetails?.image,
   },
   documents:
@@ -29,7 +29,7 @@ export const mapProfileToFields = profile => ({
       ?.slice?.()
       ?.sort?.((a, b) => a.priority - b.priority)
       ?.map(({ url }, index) => ({
-        src: url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
+        src: url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}` : undefined,
         first: index === 0,
       })) ?? INITIAL_PROFILE_FIELDS?.documents,
   departures:
@@ -37,7 +37,7 @@ export const mapProfileToFields = profile => ({
       ?.slice?.()
       ?.sort?.((a, b) => a.priority - b.priority)
       ?.map(({ url }, index) => ({
-        src: url ? `${process.env.REACT_APP_STATIC_URL}${url}` : undefined,
+        src: url ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${url}` : undefined,
         first: index === 0,
       })) ?? INITIAL_PROFILE_FIELDS?.departures,
   recommends:
@@ -48,7 +48,7 @@ export const mapProfileToFields = profile => ({
     club: profile?.sportAchivments?.club ?? INITIAL_PROFILE_FIELDS?.sportAchivments?.club,
     image:
       (profile?.sportAchivments?.image?.url
-        ? `${process.env.REACT_APP_STATIC_URL}${profile?.sportAchivments?.image?.url}`
+        ? `${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.sportAchivments?.image?.url}`
         : undefined) ?? INITIAL_PROFILE_FIELDS?.sportAchivments?.image,
   },
   socials: {

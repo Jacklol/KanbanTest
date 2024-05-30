@@ -97,7 +97,61 @@ export const Sector = ({ sector, active, onClick, id }) => {
     [JSON.stringify(sector)],
   );
 
-  console.log(isDefault, sector);
+  /**
+   *
+   * @returns JSX.Element
+   */
+  const getTspanPromotion = () => {
+    if (promotion <= 9 && promotion <= 99) {
+      return (
+        <tspan x="3" y="0">
+          {promotion}
+        </tspan>
+      );
+    }
+
+    if (promotion > 99) {
+      return (
+        <tspan x="-1" y="0">
+          {promotion}
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        {promotion}
+      </tspan>
+    );
+  };
+
+  /**
+   *
+   * @returns JSX.Element
+   */
+  const getTspanInterest = () => {
+    if (promotion <= 9 && promotion <= 99) {
+      return (
+        <tspan x="-3" y="0">
+          %
+        </tspan>
+      );
+    }
+
+    if (promotion > 99) {
+      return (
+        <tspan x="1" y="0">
+          %
+        </tspan>
+      );
+    }
+
+    return (
+      <tspan x="0" y="0">
+        %
+      </tspan>
+    );
+  };
 
   return (
     <div
@@ -160,25 +214,21 @@ export const Sector = ({ sector, active, onClick, id }) => {
                   data-name="20"
                   transform="translate(155 252)"
                   fill="#fff"
-                  fontSize="10"
+                  fontSize={promotion > 99 ? 8 : 10}
                   fontFamily="Helvetica-Bold, Helvetica"
                   fontWeight="700"
                 >
-                  <tspan x={`${promotion > 9 ? 0 : 3}`} y="0">
-                    {promotion}
-                  </tspan>
+                  {getTspanPromotion()}
                 </text>
                 <text
                   id="_"
                   data-name="%"
                   transform="translate(166 252)"
                   fill="#fff"
-                  fontSize="10"
+                  fontSize={promotion > 99 ? 8 : 10}
                   fontFamily="Helvetica"
                 >
-                  <tspan x={`${promotion > 9 ? 0 : -3}`} y="0">
-                    %
-                  </tspan>
+                  {getTspanInterest()}
                 </text>
               </g>
             </g>

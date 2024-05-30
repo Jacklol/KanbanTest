@@ -96,8 +96,9 @@ const OPTIONS = [
     width: 25.83,
     height: 25.83,
     viewBox: '0 0 25.827 25.827',
-    link: 'profile',
+    link: 'subscriptions',
     bottom: px(23.6),
+    personal: true,
   },
   {
     id: 9,
@@ -286,7 +287,7 @@ export const ProfilePage = () => {
                   height: px(40),
                   borderRadius: px(40),
                 }}
-                src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+                src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
               />
             ) : (
               <Icon
@@ -325,7 +326,9 @@ export const ProfilePage = () => {
                 key: 'avatar',
                 image: profile?.profileImage?.url
                   ? {
-                      src: `${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`,
+                      src: `${import.meta.env.VITE_REACT_APP_STATIC_URL}${
+                        profile?.profileImage?.url
+                      }`,
                     }
                   : undefined,
                 crop: {

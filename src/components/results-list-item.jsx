@@ -6,27 +6,27 @@ export const ResultsListItem = ({ resultsListItem }) => {
             <div className='results-list-item-left'>
                 {resultsListItem.eventType === "guides_education" && (
                     <img
-                        src={`${process.env.REACT_APP_SITE_URL}/guide.svg`}
+                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/guide.svg`}
                         alt='Education'
                     />
                 )}
 
                 {resultsListItem.eventType === "tournaments" && (
                     <img
-                        src={`${process.env.REACT_APP_SITE_URL}/tournament.svg`}
+                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tournament.svg`}
                         alt='Tournaments'
                     />
                 )}
 
                 {resultsListItem.eventType === "game" && (
                     <img
-                        src={`${process.env.REACT_APP_SITE_URL}/games.svg`}
+                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/games.svg`}
                         alt='Games'
                     />
                 )}
                 {resultsListItem.eventType === "tour" && (
                     <img
-                        src={`${process.env.REACT_APP_SITE_URL}/tour-golf.svg`}
+                        src={`${import.meta.env.VITE_REACT_APP_SITE_URL}/tour-golf.svg`}
                         alt='Games'
                     />
                 )}

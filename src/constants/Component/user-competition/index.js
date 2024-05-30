@@ -81,8 +81,9 @@ export const userCompetitionData = props => [
     width: 25.827,
     height: 25.827,
     viewBox: '0 0 25.827 25.827',
-    link: 'user-competition',
+    link: 'subscriptions',
     bottom: px(23.8),
+    personal: true,
   },
   {
     id: 9,

@@ -1,5 +1,6 @@
 /* eslint-disable sonarjs/no-nested-template-literals */
-import React, { useState } from 'react';
+/* eslint-disable no-shadow */
+import React, { useEffect, useState } from 'react';
 
 import { Icon } from '../../../components/Icon';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -10,11 +11,16 @@ export const CardInformation = ({
   onChange,
   clickable,
   dropDown,
-  border,
   handleComponentClick,
+  index,
+  border,
   pdd,
 }) => {
-  const [openIndex, setOpenIndex] = useState();
+  const [openIndex, setOpenIndex] = useState(index);
+
+  useEffect(() => {
+    setOpenIndex(index);
+  }, [index]);
 
   const handleClose = index => {
     if (handleComponentClick) {

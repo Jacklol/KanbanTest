@@ -1,3 +1,4 @@
+// UNUSED CODE
 import { createReducer } from '@reduxjs/toolkit';
 
 import { getGroup } from '../../actions/allow-group/thunks';

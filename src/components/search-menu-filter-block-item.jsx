@@ -1,8 +1,7 @@
-import React, { useContext, useEffect } from 'react';
+import React from 'react';
 
 import { px } from '../constants/Px';
 import { Checkbox } from './checkbox';
-import { StateContext } from './state-provider';
 
 export const SearchMenuFilterBlockItem = ({
   option,

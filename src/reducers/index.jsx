@@ -2,7 +2,6 @@ import { combineReducers } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import { allowGroup } from './allow-group';
 import { auth } from './auth';
 import { card } from './card';
 import { competition } from './competition';
@@ -11,7 +10,6 @@ import { event, eventObject } from './event';
 import { eventReview, eventReviewNoAuth } from './event-review';
 import { favourites } from './favourites';
 import { guide } from './guide';
-import { image } from './image';
 import { loaders } from './loaders/index';
 import { location } from './location';
 import { modals } from './modal';
@@ -21,7 +19,6 @@ import { profile } from './profile';
 import { profileAdmin } from './profile-admin';
 import { searchedValue } from './search';
 import { section } from './section';
-import { sector } from './sector';
 import { isSubscription } from './subscription';
 import { visit } from './visit';
 
@@ -38,7 +35,6 @@ export const createRootReducer = () => {
   const reducers = combineReducers({
     profile,
     loaders,
-    image,
     visit,
     modals,
     auth: persistReducer(persistConfig, auth),
@@ -53,9 +49,7 @@ export const createRootReducer = () => {
     eventObject,
     contacts,
     news,
-    sector,
     location,
-    allowGroup,
     section,
     card,
     competition,

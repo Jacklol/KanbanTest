@@ -1,14 +1,14 @@
+import ad8Image from '@assets/images/ads/8.png';
+import ad9Image from '@assets/images/ads/9.png';
 import React, { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
-import ad9Image from '../assets/images/ads/9.png';
 import { px } from '../constants/Px';
 import { CircleButton } from '../new-architecture/shared';
 import { TypesIcon } from '../types/TypesIcon';
 import { Icon } from './Icon';
 import { StateContext } from './state-provider';
-import { ad8Image } from '@assets/images/ads/8.png';
 
 export const HomeAddPopup = ({ children, search, path, book }) => {
   const { pathname } = useLocation();

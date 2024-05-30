@@ -1,13 +1,21 @@
+/* eslint-disable camelcase */
 /* eslint-disable security/detect-object-injection */
 /* eslint-disable no-restricted-syntax */
 import { getCompetitionCabinet } from '../../../api/competition';
 import { getEvent } from '../../../api/event';
 import { getGuideCabinet } from '../../../api/guide';
 import { getLocations } from '../../../api/location';
+import { request } from '../../../helpers/api/request';
 
 // eslint-disable-next-line consistent-return
 export const getProfile = async ({ objectId, activeType }) => {
   try {
+    const subscriptions = await request({
+      url: `subscriptions?entityId=${objectId}`,
+    }).then(({ data }) => data);
+
+    console.log('GOT all subs', subscriptions, objectId);
+
     if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
         await Promise.allSettled([getLocations({ id: objectId }), getEvent({ id: objectId })])
@@ -33,6 +41,10 @@ export const getProfile = async ({ objectId, activeType }) => {
       return {
         locations: injectedLocations,
         object,
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: object?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         competition: {},
         guide: {},
       };
@@ -47,6 +59,10 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition,
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: competition?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         guide: {},
       };
     }
@@ -60,6 +76,10 @@ export const getProfile = async ({ objectId, activeType }) => {
         locations: [],
         object: {},
         competition: {},
+        subscriptions: subscriptions?.map(s => ({
+          ...s,
+          owned: guide?.subscriptions?.find(o => o.subscription === s.type),
+        })),
         guide,
       };
     }
@@ -70,6 +90,7 @@ export const getProfile = async ({ objectId, activeType }) => {
       locations: [],
       object: {},
       competition: {},
+      subscriptions: [],
       guide: {},
     };
   }

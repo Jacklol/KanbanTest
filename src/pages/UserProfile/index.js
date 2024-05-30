@@ -98,7 +98,7 @@ export const UserProfile = () => {
                 height: px(40),
                 borderRadius: px(40),
               }}
-              src={`${process.env.REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${profile?.profileImage?.url}`}
             />
           ) : (
             <Icon

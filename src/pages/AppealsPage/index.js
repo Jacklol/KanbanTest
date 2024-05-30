@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import { Checkbox, Main } from '../../components';
 import { Icon } from '../../components/Icon';
@@ -37,6 +37,7 @@ export const AppealsPage = () => {
         }}
       >
         <div
+          aria-hidden
           className="flex flex-row justify-between  border-[1px] border-solid border-black border-opacity-30"
           onClick={mainSelect}
           style={{

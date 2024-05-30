@@ -30,7 +30,7 @@ export const SearchMenuItem = ({
       onClick={handleSearchMenuItemClick}
     >
       {title ? (
-        <img src={`${process.env.REACT_APP_SITE_URL}${svg}`} />
+        <img src={`${import.meta.env.VITE_REACT_APP_SITE_URL}${svg}`} />
       ) : (
         <>
           {selectedPreferences.svgUrl ? (

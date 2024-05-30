@@ -2,11 +2,11 @@ import React, { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { acceptNotification } from '../../../actions/card-holder/thunks';
 import { px } from '../../../constants/Px';
 import { formatCreditCardNumber } from '../../../new-architecture/utils';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../Icon';
-import { acceptNotification } from '../../../actions/card-holder/thunks';
 
 export const NotificationTypeInviteRequest = ({
   item,
@@ -15,7 +15,6 @@ export const NotificationTypeInviteRequest = ({
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  console.log(item);
   const notificationMessage = useMemo(
     () => ({
       cardActiveDate: item?.body?.cardActiveDate
@@ -85,7 +84,7 @@ export const NotificationTypeInviteRequest = ({
               .map(link => (
                 <a
                   key={link}
-                  href={`${process.env.REACT_APP_STATIC_URL}${link}`}
+                  href={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${link}`}
                   target="_blank"
                   className="flex w-full items-start text-[#0A84FE]"
                   style={{ gap: px(10) }}

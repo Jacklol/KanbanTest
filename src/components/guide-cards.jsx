@@ -36,14 +36,14 @@ const GuideCardsColumn = ({ item }) =>
         address={item?.contact?.town}
         image={
           item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-            ? `${process.env?.REACT_APP_STATIC_URL}${
+            ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                 item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
               }`
             : item?.image
         }
         competitionImage={
           item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-            ? `${process.env?.REACT_APP_STATIC_URL}${
+            ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                 item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
               }`
             : item?.image

@@ -8,7 +8,6 @@ import { GuideStack } from '../new-architecture/guide/guide.stack';
 import { ObjectStack } from '../new-architecture/object';
 import { ProfileStack } from '../new-architecture/profile';
 import { AboutPage } from './AboutPage';
-import { AccountControl } from './AccountControlPage';
 import { AddAdministratorPage } from './AddAdministratorPage';
 import { AddCardPage } from './AddCardPage';
 import { AddCodePage } from './AddCodePage';
@@ -24,11 +23,9 @@ import { CashPage } from './CashPage';
 import { ChangePhonePage } from './ChangePhonePage';
 import { ChatWithSupport } from './ChatWithSupport';
 import { ClubCardsPage } from './ClubCardsPage';
-import { ConfidentialInfoPage } from './ConfigentialInfoPage';
 import { CookiesPage } from './CookiesPage';
 import { DeleteAccountPage } from './DeleteAccountPage';
 import { DemandPage } from './DemandPage';
-import { Distribution } from './DistributionPage';
 import { ExtractBookingPage } from './ExtractBookingPage';
 import { ExtractOfferPage } from './ExtractOfferPage';
 import { ExtractStatisticsPage } from './ExtractStatisticsPage';
@@ -51,10 +48,8 @@ import { NotificationPushCodes } from './NotificationPushCodes';
 import { NotificationSendingTime } from './NotificationSendingTime';
 import { NotificationsPage } from './NotificationsPage';
 import { ObjectCreateFeedbackPage } from './ObjectCreateFeedbackPage';
-import { ObjectDescriptionPage } from './ObjectDescriptionPage';
 import { ObjectFeedbackPage } from './ObjectFeedbackPage';
 import { ObjectNewsPage } from './ObjectNewsPage';
-import { OfferMenuPage } from './OfferMenuPage';
 import { OpenSoonPage } from './OpenSoonPage';
 import { PreferencesPage } from './PreferencesPage';
 import { PresentCardPage } from './PresentCardPage';
@@ -63,10 +58,7 @@ import { RegistrationObjectPage } from './RegistrationObjectPage';
 import { RegistrationPage } from './RegistrationPage';
 import { RootRouter } from './RootRouter';
 import { SchemaPage } from './SchemaPage';
-import { SectorPage } from './SectorPage';
-import { SelectionPage } from './SelectionPage';
 import { SelectProfile } from './SelectProfilePage';
-import { SettingsProfilePage } from './SettingsProfilePage';
 import { SliderPage } from './SliderPage';
 import { SMSPage } from './SMSPage';
 import { SortPage } from './SortPage';
@@ -74,23 +66,12 @@ import { StatisticPage } from './StatisticPage';
 import { Test } from './Test';
 import { TransferPage } from './TransferPage';
 import { UserAccount } from './UserAccount';
-import { UserCompetitionPage } from './UserCompetition';
-import { UserGuidePage } from './UserGuide';
-import { UserObjectPage } from './UserObject';
 import { VerifyFaceIdPage } from './VerifyFaceIdPage';
 
 export const Router = () => (
   <StateProvider>
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route
-        path="/old-offers"
-        element={
-          <RootRouter>
-            <OfferMenuPage />
-          </RootRouter>
-        }
-      />
       <Route
         path={routes.selectProfile}
         element={
@@ -113,14 +94,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <AddLoyalCardPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.objectDescription}
-        element={
-          <RootRouter>
-            <ObjectDescriptionPage />
           </RootRouter>
         }
       />
@@ -193,22 +166,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <Notification />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.confidentialInfo}
-        element={
-          <RootRouter>
-            <ConfidentialInfoPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.settingsProfile}
-        element={
-          <RootRouter>
-            <SettingsProfilePage />
           </RootRouter>
         }
       />
@@ -450,15 +407,6 @@ export const Router = () => (
       />
 
       <Route
-        path={routes.distribution}
-        element={
-          <RootRouter>
-            <Distribution />
-          </RootRouter>
-        }
-      />
-
-      <Route
         path={routes.notificationExtractBooking}
         element={
           <RootRouter>
@@ -499,23 +447,6 @@ export const Router = () => (
         element={
           <RootRouter>
             <SchemaPage />
-          </RootRouter>
-        }
-      />
-      <Route
-        path={routes.sector}
-        element={
-          <RootRouter>
-            <SectorPage />
-          </RootRouter>
-        }
-      />
-
-      <Route
-        path={routes.selection}
-        element={
-          <RootRouter>
-            <SelectionPage />
           </RootRouter>
         }
       />

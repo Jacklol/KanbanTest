@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-unresolved
 import { SwiperSlide } from 'swiper/react';
 
-import { getCards, sendCards } from '../../actions/card';
+import { getCards } from '../../actions/card';
 import { getEvent } from '../../api/event';
 import { FooterSlider, SearchCardModal } from '../../components';
 import { LoyalCard } from '../../components/loyal-card';
@@ -25,7 +25,6 @@ export const ClubCardsPage = () => {
   const navigate = useNavigate();
   const activeId = useSelector(authActiveIdSelector);
   const cards = useSelector(cardsSelector);
-  const [showAlert, setShowAlert] = useState(false);
   const [showSortModal, setShowSortModal] = useState(false);
   const [sortOption, setSortOption] = useState(sortOptionsCards[0]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -100,8 +99,6 @@ export const ClubCardsPage = () => {
       dispatch(getCards({ eventId: activeId }));
     }
   }, [activeId, cardHolderId]);
-
-  console.log(sortedCards);
 
   return (
     <>

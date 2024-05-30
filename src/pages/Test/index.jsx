@@ -6,20 +6,10 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import competition from '../../assets/images/competition.png';
-import {
-  Button,
-  CardInformation,
-  Checkbox,
-  DatePicker,
-  DropdownList,
-  FooterSlider,
-  ObjectDescriptionTextarea,
-} from '../../components';
-import { DraggableModal } from '../../components/draggable-modal';
-import { FishingMenu } from '../../components/fishing-menu';
+import { Button, CardInformation, ObjectDescriptionTextarea } from '../../components';
 
 export const Test = () => {
   const [showInformationForm, setShowInformationForm] = useState(false);

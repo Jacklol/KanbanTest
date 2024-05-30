@@ -73,7 +73,7 @@ export const AdminManager = ({ className, style, admin, deleteAdmin, getId }) =>
           {avatar ? (
             <img
               className="rounded-[50%]"
-              src={`${process.env.REACT_APP_STATIC_URL}${avatar}`}
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${avatar}`}
               alt="user"
               style={{
                 height: px(60),
