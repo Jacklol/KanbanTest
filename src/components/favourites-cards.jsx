@@ -219,7 +219,7 @@ export const FavouritesCards = () => {
                       street={item?.event?.EventContact?.street}
                       image={
                         item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                               item?.event?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')
                                 ?.imageUrl
                             }`
@@ -242,7 +242,7 @@ export const FavouritesCards = () => {
                       street={item?.competition?.contacts?.street}
                       image={
                         item?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                               item?.competition?.attachments?.find?.(i => i?.type === 'POSTCARD')
                                 ?.url
                             }`
@@ -264,7 +264,7 @@ export const FavouritesCards = () => {
                       address={item?.guide?.contact?.town || item?.guide?.address}
                       image={
                         item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                          ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                               item?.guide?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                             }`
                           : item?.guide?.image
