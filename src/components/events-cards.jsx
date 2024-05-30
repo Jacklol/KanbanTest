@@ -105,14 +105,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     blocked={item.status}
                     image={
                       item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -149,14 +149,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     street={item?.EventContact?.street}
                     image={
                       item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -178,14 +178,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     street={item?.contacts?.street}
                     image={
                       item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -205,14 +205,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     address={item?.contact?.town}
                     image={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -266,7 +266,7 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     image={item?.image}
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -319,14 +319,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     street={item?.EventContact?.street}
                     image={
                       item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -348,7 +348,7 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     street={item?.contacts?.street}
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
@@ -368,14 +368,14 @@ export const EventsCards = ({ cards, showAllEventsCards, setShowAllEventsCards, 
                     address={item?.contact?.town}
                     image={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image
                     }
                     competitionImage={
                       item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                        ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                             item?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                           }`
                         : item?.image

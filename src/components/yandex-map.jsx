@@ -321,7 +321,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   street={selectedCard?.EventContact?.street}
                   image={
                     selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')?.imageUrl
-                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.EventAttachment?.find?.(i => i?.type === 'POSTCARD')
                             ?.imageUrl
                         }`
@@ -342,7 +342,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   street={selectedCard?.contacts?.street}
                   image={
                     selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : selectedCard?.image
@@ -361,7 +361,7 @@ export const YandexMap = ({ isMapOpen, className, setMapOpen, points, ...props }
                   address={selectedCard?.contact?.town}
                   image={
                     selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
-                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+                      ? `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
                           selectedCard?.attachments?.find?.(i => i?.type === 'POSTCARD')?.url
                         }`
                       : selectedCard?.image
