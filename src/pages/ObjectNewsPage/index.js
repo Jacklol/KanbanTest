@@ -167,7 +167,7 @@ export const ObjectNewsPage = () => {
   useEffect(() => {
     setImages(
       news?.map((item, key) => ({
-        src: `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${
+        src: `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${
           item.images.slice().sort((a, b) => a.id - b.id)[item.images.length - 1].url
         }`,
         key,

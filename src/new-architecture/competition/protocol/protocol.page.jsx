@@ -82,7 +82,7 @@ export const ProtocolPage = () => {
         (await Promise.all(
           protocol?.map(async (item, key) => {
             const pdfFile = await getFileFromUrl(
-              `${import.meta.env?.VITE_REACT_APP_STATIC_UR}${item?.textFileUrl}`,
+              `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${item?.textFileUrl}`,
               item?.textFileName,
             );
 
