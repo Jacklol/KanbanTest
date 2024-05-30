@@ -82,9 +82,9 @@ const Stack = () => {
     setUpdateFunction: setUpdateProfileFunction,
   } = useProfile();
 
-  const getData = () => {
+  const getData = async () => {
     setProfile({ loading: true });
-    getProfile({ objectId: activeId, activeType })
+    await getProfile({ objectId: activeId, activeType })
       .then(setProfile)
       .finally(() => setProfile({ loading: false }));
   };
