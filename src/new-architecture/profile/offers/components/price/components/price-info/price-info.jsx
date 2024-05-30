@@ -12,6 +12,7 @@ import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 import { periodData } from '../../../../constants/picker-data';
 import { AddTariff } from '../add-tariff';
+import { CustomRate } from '../custom-rate';
 
 export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPriceEnd }) => {
   const [showHelp, setShowHelp] = useState(false);
@@ -84,6 +85,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     [(LocationCustomRates, type)],
   );
 
+  console.log(currentCustomRates);
   console.log(customRates);
 
   useEffect(() => {
@@ -633,45 +635,8 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
                     )}
                   </div>
                 ))}
-              {currentCustomRates?.map(item => (
-                <div key={item.id} className="flex">
-                  <div className="flex w-full  items-center justify-between ">
-                    <div
-                      style={{
-                        width: px(169),
-                        fontSize: px(15),
-                        lineHeight: px(20),
-                      }}
-                      className="font-normal"
-                    >
-                      {item.name}
-                    </div>
-                    <div
-                      style={{
-                        width: px(121),
-                      }}
-                      className="flex items-center justify-between"
-                    >
-                      <div
-                        aria-hidden
-                        className={` cursor-pointer ${'border-[1px] border-solid border-[#000] bg-white'}`}
-                        style={{
-                          width: px(17),
-                          height: px(17),
-                        }}
-                      />
-                      <div
-                        style={{
-                          fontSize: px(20),
-                          lineHeight: px(26),
-                        }}
-                        className="font-normal"
-                      >
-                        0
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              {currentCustomRates?.map((item, index) => (
+                <CustomRate key={item.id} customRate={item} index={index} />
               ))}
               <div
                 aria-hidden

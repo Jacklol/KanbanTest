@@ -10,21 +10,15 @@ import { Picker, PickerInput } from '../../../../../../shared';
 import { px } from '../../../../../../utils';
 import { useProfile } from '../../../../../hooks';
 
-export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPriceEnd }) => {
+export const CustomRate = ({ customRate, index }) => {
   const dispatch = useDispatch();
+  const [show, setShow] = useState(false);
 
   const {
-    data: { locations, selectedLocationId, currentPriceGroup },
+    data: { currentPriceGroup },
     setData: setProfile,
     updateFunction: updateProfile,
   } = useProfile();
-
-  const LocationCustomRates = useMemo(
-    () =>
-      locations?.find(location => location.id === selectedLocationId)?.customRates ||
-      locations[0]?.customRates,
-    [locations, selectedLocationId, useProfile],
-  );
 
   const setCurrentPriceGroup = fields =>
     setProfile({
@@ -60,20 +54,13 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     customRates,
   } = currentPriceGroup || {};
 
-  const currentCustomRates = useMemo(
-    () => LocationCustomRates.filter(cr => cr.type === type),
-    [(LocationCustomRates, type)],
-  );
-
-  console.log(customRates);
-
-  useEffect(() => {
+  /* useEffect(() => {
     if (!weekendExtraCharge) setCurrentPriceGroup({ weekendExtraCharge: '0%' });
     if (isHelp === null) setCurrentPriceGroup({ isHelp: false });
     if (isCaught === null) setCurrentPriceGroup({ isCaught: false });
     if (isWithNorm === null) setCurrentPriceGroup({ isWithNorm: false });
     if (isWithoutNorm === null) setCurrentPriceGroup({ isWithoutNorm: false });
-  }, []);
+  }, []); */
 
   useEffect(() => {
     if (currentPriceGroup)
@@ -102,6 +89,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             objectWeekendExtraCharge,
             objectCheckoutTimeLimit,
             sectionGroupId,
+            customRates,
           },
           id: currentPriceGroup.id,
         }),
@@ -117,45 +105,6 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     });
   }, []);
 
-  useEffect(() => {
-    if (caughtValue === '0' || caughtValue === '') setCurrentPriceGroup({ isCaught: false });
-    if (withNormValue === '0' || withNormValue === '') setCurrentPriceGroup({ isWithNorm: false });
-    if (withoutNormValue === '0' || withoutNormValue === '')
-      setCurrentPriceGroup({ isWithoutNorm: false });
-    if (helpValue === '0' || helpValue === '') setCurrentPriceGroup({ isHelp: false });
-  }, [caughtValue, withNormValue, withoutNormValue, helpValue]);
-
-  useEffect(() => {
-    if (locationType === 'FISHING') {
-      const priceArray = [];
-      if (isCaught && caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
-      if (isHelp && helpValue !== '0' && helpValue) priceArray.push(+helpValue);
-      if (isWithNorm && withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
-      if (isWithoutNorm && withoutNormValue !== '0' && withoutNormValue)
-        priceArray.push(+withoutNormValue);
-      if (cost !== '0' && cost) priceArray.push(+cost);
-      if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
-      else setPriceValue(0);
-    } else {
-      setPriceValue(cost);
-    }
-  }, [
-    caughtValue,
-    withNormValue,
-    withoutNormValue,
-    helpValue,
-    cost,
-    isCaught,
-    isHelp,
-    isWithNorm,
-    isWithoutNorm,
-  ]);
-
-  useEffect(() => {
-    setPriceStart(periodStart);
-    setPriceEnd(periodEnd);
-  }, [periodStart, periodEnd]);
-
   return (
     <div className="flex">
       <div className="flex w-full  items-center justify-between ">
@@ -167,7 +116,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
           }}
           className="font-normal"
         >
-          {item.name}
+          {customRate.name}
         </div>
         <div
           style={{
@@ -184,6 +133,12 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
             }}
           />
           <div
+            onClick={() => {
+              setShow(true);
+            }}
+            onKeyDown={() => {
+              setShow(true);
+            }}
             style={{
               fontSize: px(20),
               lineHeight: px(26),
@@ -194,8 +149,27 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
           </div>
         </div>
       </div>
+      <PickerInput
+        singleItem
+        title="Стоимость. Цена"
+        show={show}
+        onClose={() => setShow(false)}
+        onClick={vl =>
+          setCurrentPriceGroup({
+            ...currentPriceGroup,
+            customRates: [
+              ...customRates.slice(0, index),
+              { name: customRate.name, value: vl },
+              ...customRates.slice(index + 1),
+            ],
+          })
+        }
+        value={currentPriceGroup.customRates[index]}
+        button
+        isLine
+      />
     </div>
   );
 };
 
-export default PriceInfo;
+export default CustomRate;
