@@ -19,7 +19,7 @@ export const BookingPage = () => {
   const [userId, setUserId] = useState(null);
   const [objectId, setObjectId] = useState(null);
   const [urlLogoImage, setUrlLogoImage] = useState(null);
-  const [isUserOwnerObject, setisUserOwnerObject] = useState(null);
+  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const dispatch = useDispatch();
 
   const fisshingOffer = {
@@ -118,7 +118,7 @@ export const BookingPage = () => {
 
   const setToStateIsUserObjectOwner = () => {
     const createdById = data.object?.value?.data?.createdById;
-    setisUserOwnerObject(createdById === userId);
+    setIsUserOwnerObject(createdById === userId);
   };
 
   const fishingFounded = name => {
