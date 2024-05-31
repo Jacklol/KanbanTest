@@ -1,52 +1,85 @@
-import { isObject } from 'lodash';
-import React, { useContext } from 'react';
+import React from 'react';
+import { useNavigate } from 'react-router';
 
-import { Icon } from '../../../../components/Icon';
+import { Icon } from '../../../shared';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { px } from '../../../utils';
-import { bookingContext } from '../../context';
 
-export const Header = () => {
-  const { data } = useContext(bookingContext);
+export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
+  const navigate = useNavigate();
 
-  let urlLogoImageFound;
+  const getLeftButtonTempalte = () => (
+    <button
+      type="button"
+      className="shadow-md"
+      style={{
+        width: px(45),
+        height: px(45),
+        borderRadius: px(15),
+        overflow: 'hidden',
+      }}
+    >
+      {urlLogoImage === null ? (
+        <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
+      ) : (
+        <img
+          src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${urlLogoImage}`}
+          alt="object-alt"
+          style={{ objectFit: 'cover', width: px(45), height: px(45) }}
+        />
+      )}
+    </button>
+  );
 
-  if (data.object?.object?.value?.data?.EventAttachment) {
-    const objectIconsArray = data.object?.object?.value?.data?.EventAttachment;
-    urlLogoImageFound = objectIconsArray.find(item => item.type === 'LOGO').imageUrl;
-  }
+  const getLeftButtonTempalteOwner = () => (
+    <button
+      type="button"
+      onClick={() => {
+        navigate(`/object/${objectId}`);
+      }}
+      style={{
+        width: px(12),
+        height: px(20),
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <Icon
+        type={TypesIcon.COLORBACK}
+        width={px(12)}
+        height={px(20)}
+        viewBox="0 0 17 17"
+        color="#0A84FE"
+        fill="#0A84FE"
+      />
+    </button>
+  );
 
   return (
     <div
       style={{
         display: 'flex',
         flexDirection: 'row',
-        justifyContent: 'space-around',
+        justifyContent: 'space-between',
+        alignContent: 'center',
         alignItems: 'center',
+        maxHeight: px(60),
+        paddingTop: px(10),
+        paddingRight: px(28),
+        paddingBottom: px(5),
+        paddingLeft: px(15),
       }}
     >
+      {isUserOwnerObject ? getLeftButtonTempalteOwner() : getLeftButtonTempalte()}
       <div
         style={{
-          width: px(45),
-          height: px(45),
-          borderColor: '#707070',
-          borderRadius: '25%',
-          borderWidth: px(1),
-          overflow: 'hidden',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          marginTop: px(18),
         }}
       >
-        {urlLogoImageFound === undefined ? (
-          <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
-        ) : (
-          <img
-            src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${urlLogoImageFound}`}
-            alt="object-alt"
-            style={{ objectFit: 'cover', width: px(45), height: px(45) }}
-          />
-        )}
-      </div>
-
-      <div>
         <h4
           style={{
             fontSize: px(17),
@@ -55,14 +88,28 @@ export const Header = () => {
           Бронирование
         </h4>
       </div>
-      <Icon
-        type={TypesIcon.CROSS}
-        width={px(17)}
-        height={px(17)}
-        viewBox="0 0 17 17"
-        color="black"
-        fill="black"
-      />
+      <button
+        type="button"
+        onClick={() => {
+          navigate(`/object/${objectId}`);
+        }}
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          width: px(17),
+          height: px(17),
+        }}
+      >
+        <Icon
+          type={TypesIcon.CROSS}
+          width={px(17)}
+          height={px(17)}
+          viewBox="0 0 17 17"
+          color="black"
+          fill="black"
+        />
+      </button>
     </div>
   );
 };
