@@ -1,8 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 
-import { Icon } from '../../../shared';
 import { TypesIcon } from '../../../../types/TypesIcon';
+import { Icon } from '../../../shared';
 import { px } from '../../../utils';
 
 export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
@@ -19,14 +19,14 @@ export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
         overflow: 'hidden',
       }}
     >
-      {urlLogoImage === null ? (
-        <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
-      ) : (
+      {urlLogoImage ? (
         <img
           src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${urlLogoImage}`}
           alt="object-alt"
           style={{ objectFit: 'cover', width: px(45), height: px(45) }}
         />
+      ) : (
+        <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
       )}
     </button>
   );

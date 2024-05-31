@@ -13,11 +13,6 @@ import { TermsAndConditions } from './terms-and-conditions';
 
 const ROUTES = [
   {
-    path: '/booking',
-    element: BookingPage,
-    private_: true,
-  },
-  {
     path: '/booking/:id',
     element: BookingPage,
     private_: true,

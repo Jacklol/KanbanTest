@@ -12,6 +12,67 @@ import { bookingContext } from './context';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
 
+const fisshingOffer = {
+  name: 'РЫБАЛКА',
+  icon: (
+    <Icon
+      type={TypesIcon.BIGFISH}
+      viewBox="0 0 50.226 22.966"
+      width={px(50.226)}
+      height={px(22.966)}
+    />
+  ),
+  handler: () => {
+    console.log('РЫБАЛКА');
+  },
+  offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
+};
+
+const arrayOfOffersClient = [
+  fisshingOffer,
+  {
+    name: 'ОТДЫХ',
+    icon: (
+      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
+    ),
+    handler: () => {},
+    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
+  },
+  {
+    name: 'УСЛУГИ',
+    icon: (
+      <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
+    ),
+    handler: () => {},
+    offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
+  },
+];
+
+const arrayOfOffersOwner = [
+  fisshingOffer,
+  {
+    name: 'ПАУЗА',
+    icon: (
+      <Icon
+        type={TypesIcon.REPAIR}
+        viewBox="0 0 36.96 35.78"
+        width={px(36.96)}
+        height={px(35.78)}
+      />
+    ),
+    handler: () => {},
+    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
+  },
+  {
+    name: 'СПОРТ',
+    icon: (
+      <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
+    ),
+    handler: () => {},
+    offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
+  },
+];
+
 export const BookingPage = () => {
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
@@ -22,106 +83,7 @@ export const BookingPage = () => {
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const dispatch = useDispatch();
 
-  const fisshingOffer = {
-    name: 'РЫБАЛКА',
-    icon: (
-      <Icon
-        type={TypesIcon.BIGFISH}
-        viewBox="0 0 50.226 22.966"
-        width={px(50.226)}
-        height={px(22.966)}
-      />
-    ),
-    handler: () => {
-      console.log('РЫБАЛКА');
-    },
-    offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
-  };
-
-  const arrayOfOffersClient = [
-    fisshingOffer,
-    {
-      name: 'ОТДЫХ',
-      icon: (
-        <Icon
-          type={TypesIcon.RELAX}
-          viewBox="0 0 17.99 42.92"
-          width={px(17.99)}
-          height={px(42.92)}
-        />
-      ),
-      handler: () => {},
-      offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
-    },
-    {
-      name: 'УСЛУГИ',
-      icon: (
-        <Icon
-          type={TypesIcon.BOAT}
-          viewBox="0 0 52.43 42.52"
-          width={px(52.43)}
-          height={px(42.52)}
-        />
-      ),
-      handler: () => {},
-      offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
-    },
-  ];
-
-  const arrayOfOffersOwner = [
-    fisshingOffer,
-    {
-      name: 'ПАУЗА',
-      icon: (
-        <Icon
-          type={TypesIcon.REPAIR}
-          viewBox="0 0 36.96 35.78"
-          width={px(36.96)}
-          height={px(35.78)}
-        />
-      ),
-      handler: () => {},
-      offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
-    },
-    {
-      name: 'СПОРТ',
-      icon: (
-        <Icon
-          type={TypesIcon.COMPETITION}
-          viewBox="0 0 31 35.78"
-          width={px(31)}
-          height={px(35.78)}
-        />
-      ),
-      handler: () => {},
-      offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
-    },
-  ];
-
-  const setUserToState = () => {
-    dispatch(getProfile()).then(res => {
-      setUserId(res.payload.data.id);
-    });
-  };
-
-  const setToStateObjectId = () => {
-    setObjectId(data.object?.value?.data?.id);
-  };
-
-  const setUrlLogoToState = () => {
-    if (data.object?.value?.data?.EventAttachment) {
-      const objectIconsArray = data.object.value.data.EventAttachment;
-      const image = objectIconsArray.find(item => item.type === 'LOGO');
-      setUrlLogoImage(image?.imageUrl ?? null);
-    }
-  };
-
-  const setToStateIsUserObjectOwner = () => {
-    const createdById = data.object?.value?.data?.createdById;
-    setIsUserOwnerObject(createdById === userId);
-  };
-
-  const fishingFounded = name => {
+  const fishingFound = name => {
     if (data?.locations?.value?.data) {
       const locations = data?.locations?.value?.data;
 
@@ -156,7 +118,7 @@ export const BookingPage = () => {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          opacity: fishingFounded(el.name) ? '100%' : '50%',
+          opacity: fishingFound(el.name) ? '100%' : '50%',
         }}
       >
         <div
@@ -169,9 +131,9 @@ export const BookingPage = () => {
           {el.icon}
         </div>
         <div style={{ marginBottom: px(15) }}>
-          {el.offers.map(elP => (
+          {el.offers.map(item => (
             <p
-              key={elP.name}
+              key={item}
               style={{
                 color: 'white',
                 fontSize: 10,
@@ -179,7 +141,7 @@ export const BookingPage = () => {
                 lineHeight: 'normal',
               }}
             >
-              {elP}
+              {item}
             </p>
           ))}
         </div>
@@ -188,10 +150,21 @@ export const BookingPage = () => {
     ));
 
   useLayoutEffect(() => {
-    setUserToState();
-    setUrlLogoToState();
-    setToStateObjectId();
-    setToStateIsUserObjectOwner();
+    // setUserToState
+    dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
+
+    const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
+
+    // setUrlLogoToState
+    if (objectIconsArray) {
+      const image = objectIconsArray.find(item => item.type === 'LOGO');
+      setUrlLogoImage(image?.imageUrl ?? null);
+    }
+    // setToStateObjectId
+    setObjectId(id);
+
+    // setToStateIsUserObjectOwner
+    setIsUserOwnerObject(createdById === userId);
   }, [userId, urlLogoImage, objectId]);
 
   return (
