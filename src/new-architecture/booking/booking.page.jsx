@@ -7,8 +7,6 @@ import { useLocation, useNavigate, useParams } from 'react-router';
 import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
-// import { Sector } from '../profile/offers/components/fishing-menu/components';
-// import { mapSectorToFields } from '../profile/offers/helpers/sector.helpers';
 import { px } from '../utils';
 import { bookingContext } from './context';
 import { useBooking } from './hooks';
