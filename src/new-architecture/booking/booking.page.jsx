@@ -150,20 +150,16 @@ export const BookingPage = () => {
     ));
 
   useLayoutEffect(() => {
-    // setUserToState
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
 
     const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
 
-    // setUrlLogoToState
     if (objectIconsArray) {
       const image = objectIconsArray.find(item => item.type === 'LOGO');
       setUrlLogoImage(image?.imageUrl ?? null);
     }
-    // setToStateObjectId
-    setObjectId(id);
 
-    // setToStateIsUserObjectOwner
+    setObjectId(id);
     setIsUserOwnerObject(createdById === userId);
   }, [userId, urlLogoImage, objectId]);
 
