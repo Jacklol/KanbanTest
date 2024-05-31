@@ -78,8 +78,9 @@ export const ObjectPage = () => {
   };
 
   const openBooking = () => {
-    navigate('/booking');
+    navigate(`/booking/${object?.id}`);
   };
+
   useEffect(() => {
     if (window.location.hash === '#ad') {
       toggleLockClass();

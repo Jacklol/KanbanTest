@@ -7,6 +7,7 @@ import { px } from '../../constants/Px';
 import { CircleButton } from '../../new-architecture/shared';
 import { TypesIcon } from '../../types/TypesIcon';
 
+// TODO: remove this page
 export const BookingPage = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();

@@ -196,6 +196,8 @@ export const TypesIcon = {
   VIBERSMALL: 'VIBERSMALL',
   ARROWDOWNLOAD: 'ARROWDOWNLOAD',
   WHATSAPP: 'WHATSAPP',
+  REPAIR: 'REPAIR',
+  COMPETITION: 'COMPETITION',
 };
 
 export default TypesIcon;
