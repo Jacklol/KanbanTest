@@ -164,11 +164,12 @@ export const BookingPage = () => {
   }, [userId, urlLogoImage, objectId]);
 
   return (
-    <div>
+    <>
       <Header
         urlLogoImage={urlLogoImage}
         objectId={objectId}
         isUserOwnerObject={isUserOwnerObject}
+        showHeaderTitle
       />
       <main>
         <div
@@ -231,7 +232,7 @@ export const BookingPage = () => {
           </div>
         </div>
       </main>
-    </div>
+    </>
   );
 };
 export default BookingPage;

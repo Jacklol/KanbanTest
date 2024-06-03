@@ -5,7 +5,12 @@ import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
 import { px } from '../../../utils';
 
-export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
+export const Header = ({
+  urlLogoImage,
+  objectId,
+  isUserOwnerObject = false,
+  showHeaderTitle = false,
+}) => {
   const navigate = useNavigate();
 
   const getLeftButtonTempalte = () => (
@@ -65,6 +70,7 @@ export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
         alignContent: 'center',
         alignItems: 'center',
         maxHeight: px(60),
+        width: '100%',
         paddingTop: px(10),
         paddingRight: px(28),
         paddingBottom: px(5),
@@ -80,13 +86,17 @@ export const Header = ({ urlLogoImage, objectId, isUserOwnerObject }) => {
           marginTop: px(18),
         }}
       >
-        <h4
-          style={{
-            fontSize: px(17),
-          }}
-        >
-          Бронирование
-        </h4>
+        {showHeaderTitle ? (
+          <h4
+            style={{
+              fontSize: px(17),
+            }}
+          >
+            Бронирование
+          </h4>
+        ) : (
+          <span />
+        )}
       </div>
       <button
         type="button"
