@@ -51,6 +51,7 @@ export const CustomPromotionRate = ({ customRate, index }) => {
         customRates: [
           ...customRates.slice(0, index),
           {
+            customRateId: customRate.id,
             name: customRate.name,
             value: customRates?.[index]?.value,
             checked: false,
@@ -130,6 +131,7 @@ export const CustomPromotionRate = ({ customRate, index }) => {
                   customRates: [
                     ...customRates.slice(0, index),
                     {
+                      customRateId: customRate.id,
                       name: customRate.name,
                       value: customRates?.[index]?.value,
                       checked: !customRates?.[index]?.checked,
@@ -175,7 +177,12 @@ export const CustomPromotionRate = ({ customRate, index }) => {
             ...currentPromotionGroup,
             customRates: [
               ...customRates.slice(0, index),
-              { name: customRate.name, value: vl, checked: customRates?.[index]?.checked },
+              {
+                customRateId: customRate.id,
+                name: customRate.name,
+                value: vl,
+                checked: customRates?.[index]?.checked,
+              },
               ...customRates.slice(index + 1),
             ],
           })

@@ -136,7 +136,15 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
         customRates.filter(customRate => customRate.name === currentCustomRate.name).length === 0
       ) {
         setCurrentPriceGroup({
-          customRates: [...customRates, { name: currentCustomRate.name, value: 0, checked: false }],
+          customRates: [
+            ...customRates,
+            {
+              customRateId: currentCustomRate.id,
+              name: currentCustomRate.name,
+              value: 0,
+              checked: false,
+            },
+          ],
         });
       }
     }

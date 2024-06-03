@@ -157,7 +157,12 @@ export const PromotionInfo = ({ locationType, setPromotion, priceInfo }) => {
         setCurrentPromotionGroup({
           customRates: [
             ...customRates,
-            { name: currentCustomRate.name, value: '0 %', checked: false },
+            {
+              customRateId: currentCustomRate.id,
+              name: currentCustomRate.name,
+              value: '0 %',
+              checked: false,
+            },
           ],
         });
       }
