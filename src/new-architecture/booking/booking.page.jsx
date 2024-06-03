@@ -114,7 +114,7 @@ export const BookingPage = () => {
 
           setDropdownSelected(locationsData?.find(item => item.type === el.type).id);
 
-          if (el.type === 'FISHING' && !isUserOwnerObject && countClickFound === 0) {
+          if (el.type === 'FISHING' && isUserOwnerObject && countClickFound === 0) {
             setArrayOfOffers(arrayOfOffersOwner);
           }
 
