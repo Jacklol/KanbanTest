@@ -14,6 +14,7 @@ import { Header } from './shared/header';
 
 const fisshingOffer = {
   name: 'РЫБАЛКА',
+  type: 'FISHING',
   icon: (
     <Icon
       type={TypesIcon.BIGFISH}
@@ -22,9 +23,7 @@ const fisshingOffer = {
       height={px(22.966)}
     />
   ),
-  handler: () => {
-    console.log('РЫБАЛКА');
-  },
+  href: '/',
   offers: ['МОСТИК', 'НАВЕС', 'ДОМИК', 'FREE ZONE', '...'],
 };
 
@@ -32,18 +31,20 @@ const arrayOfOffersClient = [
   fisshingOffer,
   {
     name: 'ОТДЫХ',
+    type: 'REST',
     icon: (
       <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
     ),
-    handler: () => {},
+    href: '/',
     offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
   },
   {
     name: 'УСЛУГИ',
+    type: 'SERVICE',
     icon: (
       <Icon type={TypesIcon.BOAT} viewBox="0 0 52.43 42.52" width={px(52.43)} height={px(42.52)} />
     ),
-    handler: () => {},
+    href: '/',
     offers: ['ЛОДКА', 'СНАСТИ', 'ПРИКОРМКА', 'ОБОРУДОВАНИЕ', '...'],
   },
 ];
@@ -52,6 +53,7 @@ const arrayOfOffersOwner = [
   fisshingOffer,
   {
     name: 'ПАУЗА',
+    type: 'PAUSE',
     icon: (
       <Icon
         type={TypesIcon.REPAIR}
@@ -60,15 +62,16 @@ const arrayOfOffersOwner = [
         height={px(35.78)}
       />
     ),
-    handler: () => {},
+    href: '/',
     offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
   {
     name: 'СПОРТ',
+    type: 'SPORT',
     icon: (
       <Icon type={TypesIcon.COMPETITION} viewBox="0 0 31 35.78" width={px(31)} height={px(35.78)} />
     ),
-    handler: () => {},
+    href: '/',
     offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
   },
 ];
@@ -81,32 +84,51 @@ export const BookingPage = () => {
   const [objectId, setObjectId] = useState(null);
   const [urlLogoImage, setUrlLogoImage] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
+  const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
+  const [dropdownSelected, setDropdownSelected] = useState();
+  const [countClicks, setCountClicks] = useState([
+    { type: 'FISHING', countClick: 0 },
+    { type: 'REST', countClick: 0 },
+    { type: 'SERVICE', countClick: 0 },
+  ]);
   const dispatch = useDispatch();
 
-  const fishingFound = name => {
-    if (data?.locations?.value?.data) {
-      const locations = data?.locations?.value?.data;
+  const fishingFound = type => {
+    const { data: locationsData } = data?.locations?.value ?? {};
 
-      if (name === 'РЫБАЛКА') {
-        return isObject(locations.find(item => item.type === 'FISHING'));
-      }
-
-      if (name === 'ОТДЫХ') {
-        return isObject(locations.find(item => item.type === 'REST'));
-      }
-
-      if (name === 'УСЛУГИ') {
-        return isObject(locations.find(item => item.type === 'SERVICE'));
-      }
+    if (locationsData) {
+      return isObject(locationsData.find(item => item.type === type));
     }
 
     return true;
   };
 
-  const getButtonsOffers = arrayOfOffers =>
+  const getButtonsOffers = () =>
     arrayOfOffers.map(el => (
       <button
-        onClick={el.handler}
+        disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
+        onClick={() => {
+          const { data: locationsData } = data?.locations?.value ?? {};
+          const clickIndex = countClicks.findIndex(item => item.type === el.type);
+          const { countClick: countClickFound } = countClicks[clickIndex];
+
+          setDropdownSelected(locationsData?.find(item => item.type === el.type).id);
+
+          if (el.type === 'FISHING' && !isUserOwnerObject && countClickFound === 0) {
+            setArrayOfOffers(arrayOfOffersOwner);
+          }
+
+          if (countClickFound) {
+            navigate(el.href);
+          }
+
+          // eslint-disable-next-line no-return-assign, no-param-reassign
+          countClicks.map(item => (item.countClick = 0));
+
+          setCountClicks(countClicks);
+          countClicks[clickIndex].countClick = 1;
+          setCountClicks(countClicks);
+        }}
         key={el.name}
         className="border-[#444444] hover:border-[#0A84FE]"
         type="button"
@@ -118,7 +140,8 @@ export const BookingPage = () => {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          opacity: fishingFound(el.name) ? '100%' : '50%',
+          opacity:
+            (el.type === 'PAUSE' || el.type === 'SPORT') && fishingFound(el.type) ? '50%' : '100%',
         }}
       >
         <div
@@ -153,6 +176,7 @@ export const BookingPage = () => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
 
     const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
+    const { data: locationsData } = data?.locations?.value ?? {};
 
     if (objectIconsArray) {
       const image = objectIconsArray.find(item => item.type === 'LOGO');
@@ -161,77 +185,77 @@ export const BookingPage = () => {
 
     setObjectId(id);
     setIsUserOwnerObject(createdById === userId);
+    setDropdownSelected(
+      () =>
+        locationsData?.find(item => item.type === 'FISHING').id ||
+        locationsData?.find(item => item.type === 'REST').id,
+    );
   }, [userId, urlLogoImage, objectId]);
 
   return (
-    <div>
+    <main>
       <Header
         urlLogoImage={urlLogoImage}
         objectId={objectId}
         isUserOwnerObject={isUserOwnerObject}
       />
-      <main>
+      <div
+        style={{
+          height: '100vh',
+          backgroundImage: `url(${bgBlue})`,
+          backgroundSize: '100%',
+        }}
+      >
         <div
           style={{
-            height: '100vh',
-            backgroundImage: `url(${bgBlue})`,
-            backgroundSize: '100%',
+            display: 'flex',
+            paddingTop: px(29),
+            paddingRight: px(46),
+            paddingLeft: px(42),
+          }}
+        >
+          <div style={{ width: px(30) }}>
+            <Icon
+              style={{
+                opacity: '50%',
+              }}
+              type={TypesIcon.SETTINGSFILTER}
+              width={px(20)}
+              height={px(19)}
+              viewBox="0 0 20 19"
+              color="white"
+              fill="white"
+            />
+          </div>
+          <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Предложения</h4>
+        </div>
+        <div
+          style={{
+            paddingRight: px(15),
+            paddingLeft: px(15),
           }}
         >
           <div
             style={{
-              display: 'flex',
-              paddingTop: px(29),
-              paddingRight: px(46),
-              paddingLeft: px(42),
+              marginBottom: px(20),
             }}
           >
-            <div style={{ width: px(30) }}>
-              <Icon
-                style={{
-                  opacity: '50%',
-                }}
-                type={TypesIcon.SETTINGSFILTER}
-                width={px(20)}
-                height={px(19)}
-                viewBox="0 0 20 19"
-                color="white"
-                fill="white"
-              />
-            </div>
-            <h4 style={{ fontSize: px(32), color: 'white', opacity: '50%' }}>Предложения</h4>
+            <Dropdown
+              light
+              items={data.locations?.value.data.map(({ name: label, id: value }) => ({
+                label,
+                value,
+              }))}
+              value={dropdownSelected}
+              onChange={() => {}}
+            />
           </div>
-          <div
-            style={{
-              paddingRight: px(15),
-              paddingLeft: px(15),
-            }}
-          >
-            <div
-              style={{
-                marginBottom: px(20),
-              }}
-            >
-              <Dropdown
-                light
-                items={data.locations?.value.data.map(({ name: label, id: value }) => ({
-                  label,
-                  value,
-                }))}
-                value={() =>
-                  data.locations?.value.data.find(item => item.type === 'FISHING').id ||
-                  data.locations?.value.data.find(item => item.type === 'REST').id
-                }
-                onChange={() => {}}
-              />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              {getButtonsOffers(isUserOwnerObject ? arrayOfOffersOwner : arrayOfOffersClient)}
-            </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            {getButtonsOffers()}
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 };
 export default BookingPage;
