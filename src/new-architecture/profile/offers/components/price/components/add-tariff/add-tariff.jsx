@@ -116,6 +116,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                   placeholder="(не более 20 знаков)"
                   onChange={e => setTariffName(e.target.value)}
                   isMarginBottom
+                  maxLength={20}
                 />
                 <div className="w-full">
                   <p
@@ -156,6 +157,7 @@ export const AddTariff = ({ options, price, onChange, onClose, ...props }) => {
                     marginTop={10}
                     height={60}
                     borderRadius={0}
+                    disabled={(!checked && !checkedDay && !checkedNight) || tariffName === ''}
                     onClick={async () => {
                       await dispatch(
                         createCustomRates({
