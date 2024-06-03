@@ -58,7 +58,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
         ?.find(loc => loc?.id === selectedLocationId)
         ?.prices?.find(price => price?.sections?.map(section => section?.id)?.includes(sector?.id))
         ?.rates?.filter(
-          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+          ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
             cost || caughtValue || helpValue || withNormValue || withoutNormValue,
         )?.length > 0
         ? Math?.min?.apply?.(
@@ -69,7 +69,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                 price?.sections?.map(section => section?.id)?.includes(sector?.id),
               )
               ?.rates?.filter(
-                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue }) =>
+                ({ cost, caughtValue, helpValue, withNormValue, withoutNormValue, customRates }) =>
                   cost || caughtValue || helpValue || withNormValue || withoutNormValue,
               )
               ?.map(
@@ -83,6 +83,7 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                   withNormValue,
                   isWithoutNorm,
                   withoutNormValue,
+                  customRates,
                 }) =>
                   Math?.min(
                     ...[
@@ -96,11 +97,24 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
                     ? 0
                     : Math?.min(
                         ...[
-                          Number(cost),
-                          Number(isCaught && caughtValue),
-                          Number(isHelp && helpValue),
-                          Number(isWithNorm && withNormValue),
-                          Number(isWithoutNorm && withoutNormValue),
+                          !isCaught &&
+                          !isHelp &&
+                          !isWithNorm &&
+                          !isWithoutNorm &&
+                          Math?.min(
+                            ...customRates.map(cr => Number(cr.checked && Number(cr.value))),
+                          ) === 0
+                            ? Number(cost)
+                            : 0,
+                          Number(isCaught && Number(caughtValue) + Number(cost)),
+                          Number(isHelp && Number(helpValue) + Number(cost)),
+                          Number(isWithNorm && Number(withNormValue) + Number(cost)),
+                          Number(isWithoutNorm && Number(withoutNormValue) + Number(cost)),
+                          Math?.min(
+                            ...customRates.map(cr =>
+                              Number(cr.checked && Number(cr.value) + Number(cost)),
+                            ),
+                          ),
                         ].filter(item => item !== 0),
                       ),
               ),

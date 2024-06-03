@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax */
 /* eslint-disable no-shadow */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable unicorn/no-useless-spread */
@@ -43,7 +44,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
     () =>
       locations?.find(location => location.id === selectedLocationId)?.customRates ||
       locations[0]?.customRates,
-    [locations, selectedLocationId, useProfile],
+    [locations, selectedLocationId],
   );
 
   const setCurrentPriceGroup = fields =>
@@ -82,7 +83,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
 
   const currentCustomRates = useMemo(
     () => LocationCustomRates.filter(cr => cr.type === type),
-    [(LocationCustomRates, type)],
+    [LocationCustomRates, type],
   );
 
   useEffect(() => {
@@ -135,7 +136,7 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
         customRates.filter(customRate => customRate.name === currentCustomRate.name).length === 0
       ) {
         setCurrentPriceGroup({
-          customRates: [...customRates, { name: currentCustomRate.name, value: 0 }],
+          customRates: [...customRates, { name: currentCustomRate.name, value: 0, checked: false }],
         });
       }
     }
@@ -335,12 +336,30 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
   useEffect(() => {
     if (locationType === 'FISHING') {
       const priceArray = [];
-      if (isCaught && caughtValue !== '0' && caughtValue) priceArray.push(+caughtValue);
-      if (isHelp && helpValue !== '0' && helpValue) priceArray.push(+helpValue);
-      if (isWithNorm && withNormValue !== '0' && withNormValue) priceArray.push(+withNormValue);
+      if (isCaught && caughtValue !== '0' && caughtValue)
+        priceArray.push(+caughtValue + (cost !== '0' && cost ? +cost : 0));
+      if (isHelp && helpValue !== '0' && helpValue)
+        priceArray.push(+helpValue + (cost !== '0' && cost ? +cost : 0));
+      if (isWithNorm && withNormValue !== '0' && withNormValue)
+        priceArray.push(+withNormValue + (cost !== '0' && cost ? +cost : 0));
       if (isWithoutNorm && withoutNormValue !== '0' && withoutNormValue)
-        priceArray.push(+withoutNormValue);
-      if (cost !== '0' && cost) priceArray.push(+cost);
+        priceArray.push(+withoutNormValue + (cost !== '0' && cost ? +cost : 0));
+      if (customRates) {
+        for (const cr of customRates) {
+          if (cr.checked && cr?.value !== '0' && cr?.value !== 0)
+            priceArray.push(+cr.value + (cost !== '0' && cost ? +cost : 0));
+        }
+      }
+      if (
+        cost !== '0' &&
+        cost &&
+        !isCaught &&
+        !isHelp &&
+        !isWithNorm &&
+        !isWithoutNorm &&
+        Math?.min(...customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
+      )
+        priceArray.push(+cost);
       if (priceArray.length > 0) setPriceValue(Math.min(...priceArray));
       else setPriceValue(0);
     } else {
@@ -579,17 +598,17 @@ export const PriceInfo = ({ locationType, setPriceValue, setPriceStart, setPrice
                                 caughtValue &&
                                 setCurrentPriceGroup({ isCaught: !isCaught });
                               item.id === 2 &&
-                                withoutNormValue !== '0' &&
-                                withoutNormValue &&
-                                setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
-                              item.id === 3 &&
-                                withNormValue !== '0' &&
-                                withNormValue &&
-                                setCurrentPriceGroup({ isWithNorm: !isWithNorm });
-                              item.id === 4 &&
                                 helpValue !== '0' &&
                                 helpValue &&
                                 setCurrentPriceGroup({ isHelp: !isHelp });
+                              item.id === 3 &&
+                                withoutNormValue !== '0' &&
+                                withoutNormValue &&
+                                setCurrentPriceGroup({ isWithoutNorm: !isWithoutNorm });
+                              item.id === 4 &&
+                                withNormValue !== '0' &&
+                                withNormValue &&
+                                setCurrentPriceGroup({ isWithNorm: !isWithNorm });
                             }}
                             className={` cursor-pointer ${
                               currentPriceGroup?.[item.checkedValue]

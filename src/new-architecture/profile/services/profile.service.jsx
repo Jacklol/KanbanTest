@@ -14,8 +14,6 @@ export const getProfile = async ({ objectId, activeType }) => {
       url: `subscriptions`,
     }).then(({ data }) => data);
 
-    console.log('GOT all subs', subscriptions, objectId);
-
     if (activeType === 'object' || activeType === 'administeredObject') {
       const [locations, object] = (
         await Promise.allSettled([getLocations({ id: objectId }), getEvent({ id: objectId })])

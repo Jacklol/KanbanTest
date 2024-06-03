@@ -1,3 +1,5 @@
+/* eslint-disable sonarjs/no-duplicate-string */
+/* eslint-disable no-restricted-syntax */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import offersBackground from '../../../../assets/images/offers-bg.png';
@@ -49,13 +51,30 @@ const priceType = {
 const countPrice = (price, eventType) => {
   const priceArray = [];
   if (price.isCaught && price.caughtValue !== '0' && price.caughtValue)
-    priceArray.push(+price.caughtValue);
-  if (price.isHelp && price.helpValue !== '0' && price.helpValue) priceArray.push(+price.helpValue);
+    priceArray.push(+price.caughtValue + (price.cost !== '0' && price.cost ? +price.cost : 0));
+  if (price.isHelp && price.helpValue !== '0' && price.helpValue)
+    priceArray.push(+price.helpValue + (price.cost !== '0' && price.cost ? +price.cost : 0));
   if (price.isWithNorm && price.withNormValue !== '0' && price.withNormValue)
-    priceArray.push(+price.withNormValue);
+    priceArray.push(+price.withNormValue + (price.cost !== '0' && price.cost ? +price.cost : 0));
   if (price.isWithoutNorm && price.withoutNormValue !== '0' && price.withoutNormValue)
-    priceArray.push(+price.withoutNormValue);
-  if (price.cost !== '0' && price.cost) priceArray.push(+price.cost);
+    priceArray.push(+price.withoutNormValue + (price.cost !== '0' && price.cost ? +price.cost : 0));
+  if (price.customRates) {
+    for (const cr of price.customRates) {
+      if (cr.checked && cr?.value !== '0' && cr?.value !== 0)
+        priceArray.push(+cr.value + (price.cost !== '0' && price.cost ? +price.cost : 0));
+    }
+  }
+  if (
+    price.cost !== '0' &&
+    price.cost &&
+    !price.isCaught &&
+    !price.isHelp &&
+    !price.isWithNorm &&
+    !price.isWithoutNorm &&
+    Math?.min(...price.customRates.map(cr => Number(cr.checked && Number(cr.value)))) === 0
+  )
+    priceArray.push(+price.cost);
+  // if (price.cost !== '0' && price.cost) priceArray.push(+price.cost);
   const fishingPrice = priceArray.length > 0 ? Math.min(...priceArray) : '0000';
   return {
     id: price?.id,
