@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
@@ -7,12 +6,10 @@ import { px } from '../../../utils';
 
 export const Header = ({
   urlLogoImage,
-  objectId,
+  backHandler,
   isUserOwnerObject = false,
   showHeaderTitle = false,
 }) => {
-  const navigate = useNavigate();
-
   const getLeftButtonTempalte = () => (
     <button
       type="button"
@@ -39,9 +36,7 @@ export const Header = ({
   const getLeftButtonTempalteOwner = () => (
     <button
       type="button"
-      onClick={() => {
-        navigate(`/object/${objectId}`);
-      }}
+      onClick={backHandler}
       style={{
         width: px(12),
         height: px(20),
@@ -101,7 +96,8 @@ export const Header = ({
       <button
         type="button"
         onClick={() => {
-          navigate(`/object/${objectId}`);
+          console.log(23);
+          backHandler();
         }}
         style={{
           display: 'flex',

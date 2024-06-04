@@ -1,7 +1,7 @@
 import Elips from '@assets/images/elips.png';
 import React, { useContext, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../../actions/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -43,12 +43,11 @@ export const AccessReservation = () => {
   const [inputValue, setInputValue] = useState(false);
   const dispatch = useDispatch();
   const { data } = useContext(bookingContext);
+  const navigate = useNavigate();
+  const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-
-    const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
-
     if (objectIconsArray) {
       const image = objectIconsArray.find(item => item.type === 'LOGO');
       setUrlLogoImage(image?.imageUrl ?? null);
@@ -62,7 +61,12 @@ export const AccessReservation = () => {
 
   return (
     <main>
-      <Header urlLogoImage={urlLogoImage} objectId={objectId} />
+      <Header
+        urlLogoImage={urlLogoImage}
+        backHandler={() => {
+          navigate(`/object/${id}`);
+        }}
+      />
       <div
         style={{
           paddingRight: px(15),

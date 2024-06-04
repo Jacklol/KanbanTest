@@ -1,7 +1,7 @@
 import Elips from '@assets/images/elips.png';
 import React, { useContext, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../../actions/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
@@ -17,14 +17,37 @@ export const TermsAndConditions = () => {
   const [userId, setUserId] = useState(null);
   const [inputValue, setInputValue] = useState(false);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { data } = useContext(bookingContext);
-
-  console.log(data);
-
+  const { id, termsAndRules } = data?.object?.value?.data?.EventContact ?? {};
   return (
     <main>
-      <Header urlLogoImage={urlLogoImage} objectId={objectId} />
-      <h1>Условия и Правила</h1>
+      <Header
+        urlLogoImage={urlLogoImage}
+        backHandler={() => {
+          navigate(`/booking/${id}/access-reservation`);
+        }}
+      />
+      <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
+        <h1
+          style={{
+            marginTop: px(33),
+            marginBottom: px(30),
+            fontSize: px(32),
+            fontWeight: 300,
+          }}
+        >
+          Условия и Правила
+        </h1>
+        <p
+          style={{
+            fontSize: px(15),
+            fontWeight: 300,
+          }}
+        >
+          {termsAndRules}
+        </p>
+      </div>
     </main>
   );
 };

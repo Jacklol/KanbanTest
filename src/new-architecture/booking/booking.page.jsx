@@ -83,6 +83,7 @@ export const BookingPage = () => {
   const [urlLogoImage, setUrlLogoImage] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const dispatch = useDispatch();
+  const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
 
   const fishingFound = name => {
     if (data?.locations?.value?.data) {
@@ -153,8 +154,6 @@ export const BookingPage = () => {
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
 
-    const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
-
     if (objectIconsArray) {
       const image = objectIconsArray.find(item => item.type === 'LOGO');
       setUrlLogoImage(image?.imageUrl ?? null);
@@ -168,7 +167,9 @@ export const BookingPage = () => {
     <>
       <Header
         urlLogoImage={urlLogoImage}
-        objectId={objectId}
+        backHandler={() => {
+          navigate(`/object/${id}`);
+        }}
         isUserOwnerObject={isUserOwnerObject}
         showHeaderTitle
       />
