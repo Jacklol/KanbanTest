@@ -44,8 +44,6 @@ export const AccessReservation = () => {
   const dispatch = useDispatch();
   const { data } = useContext(bookingContext);
 
-  console.log('data:', data);
-
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
 

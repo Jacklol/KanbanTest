@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { CheckboxFieldGroup } from '../../../../shared/checkbox-field-group';
-import SunIcon from '../../../../shared/icon/icons/sun-moon.svg';
+import SunIcon from '../../../../shared/icon/icons/sun-moon.svg?react';
 import { px } from '../../../../utils';
 import { SubscriptionCooperationTitle } from '../subscription-cooperation-title';
 import { SubscriptionPeriod } from '../subscription-period';

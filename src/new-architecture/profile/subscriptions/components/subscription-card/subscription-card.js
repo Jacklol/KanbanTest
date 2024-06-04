@@ -3,7 +3,7 @@ import React from 'react';
 
 import { Button } from '../../../../../components';
 import { px } from '../../../../utils';
-import mockImage from '../../mock/lv0B4l.svg';
+import mockImage from '../../mock/lv0B4l.svg?react';
 
 export const SubscriptionCard = props => {
   const { status, onClick, owned } = props;
