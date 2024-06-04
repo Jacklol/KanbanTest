@@ -3,6 +3,7 @@ import { isObject } from 'lodash';
 import React, { useContext, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
@@ -220,8 +221,8 @@ export const BookingPage = () => {
                   value,
                 }))}
                 value={() =>
-                  data.locations?.value.data.find(item => item.type === 'FISHING').id ||
-                  data.locations?.value.data.find(item => item.type === 'REST').id
+                  data.locations?.value.data.find(item => item.type === 'FISHING')?.id ||
+                  data.locations?.value.data.find(item => item.type === 'REST')?.id
                 }
                 onChange={() => {}}
               />
@@ -232,6 +233,37 @@ export const BookingPage = () => {
           </div>
         </div>
       </main>
+      {/* TODO: remove this test code start: */}
+      {data?.object?.value?.data?.id ? (
+        <div>
+          <Link
+            style={{
+              display: 'inline-block',
+              fontSize: px(15),
+              color: '#0A84FE',
+              fontWeight: 400,
+              lineHeight: px(18),
+            }}
+            to={`/booking/${data?.object?.value?.data?.id}/terms-and-conditions`}
+          >
+            terms
+          </Link>
+          <br />
+          <Link
+            style={{
+              display: 'inline-block',
+              fontSize: px(15),
+              color: '#0A84FE',
+              fontWeight: 400,
+              lineHeight: px(18),
+            }}
+            to={`/booking/${data?.object?.value?.data?.id}/access-reservation`}
+          >
+            acets
+          </Link>
+        </div>
+      ) : null}
+      {/* TODO: remove this test code end */}
     </>
   );
 };
