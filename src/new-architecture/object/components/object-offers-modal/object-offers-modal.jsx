@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-lonely-if */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable no-restricted-syntax */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -160,6 +161,14 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
         }
         if (pr.cost && pr.cost !== '0 %' && +pr.cost.slice(0, -1) > promo) {
           promo = pr.cost.slice(0, -1);
+        }
+        if (pr.customRates) {
+          for (const cr of pr.customRates) {
+            if (cr.checked && cr?.value !== '0 %')
+              if (+cr.value.slice(0, -1) > promo) {
+                promo = cr?.value.slice(0, -1);
+              }
+          }
         }
       }
     }
@@ -663,6 +672,68 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
 
     return returnedArray.map(price => countPrice(price, eventType));
   }, [currentSector, eventType]);
+
+  const tariffPrices = useMemo(() => {
+    const returnedObject = [];
+    const enteredArray = locationsSelector?.[0]?.prices?.find(
+      item => item.id === currentSector?.priceId,
+    )?.rates;
+
+    if (enteredArray) {
+      const caught = enteredArray.filter(
+        item => item.isCaught && item.caughtValue && item.caughtValue !== '0',
+      );
+      if (caught.length > 0)
+        returnedObject.push({
+          name: 'Поймал-отпусти',
+          price: Math.min(...caught.map(item => +item.caughtValue)),
+        });
+
+      const help = enteredArray.filter(
+        item => item.isHelp && item.helpValue && item.helpValue !== '0',
+      );
+      if (help.length > 0)
+        returnedObject.push({
+          name: 'Помощник',
+          price: Math.min(...help.map(item => +item.helpValue)),
+        });
+
+      const withoutNorm = enteredArray.filter(
+        item => item.isWithoutNorm && item.withoutNormValue && item.withoutNormValue !== '0',
+      );
+      if (withoutNorm.length > 0)
+        returnedObject.push({
+          name: 'Без нормы вылова',
+          price: Math.min(...withoutNorm.map(item => +item.withoutNormValue)),
+        });
+
+      const withNorm = enteredArray.filter(
+        item => item.isWithNorm && item.withNormValue && item.withNormValue !== '0',
+      );
+      if (withNorm.length > 0)
+        returnedObject.push({
+          name: 'С нормой вылова',
+          price: Math.min(...withNorm.map(item => +item.withNormValue)),
+        });
+
+      const customRates = new Set(selectedLocation.customRates.map(item => item.name));
+      customRates.forEach(item => {
+        const val = enteredArray
+          .map(ea => ea.customRates)
+          .flat()
+          .filter(i => i.name === item)
+          .filter(v => v.checked && item.withNormValue !== '0');
+
+        if (val.length > 0)
+          returnedObject.push({
+            name: item,
+            price: Math.min(...val.map(v => +v.value)),
+          });
+      });
+    }
+
+    return returnedObject;
+  }, [currentSector, eventType, selectedLocation]);
 
   useEffect(() => {
     if (topRef?.current) {
@@ -1473,14 +1544,20 @@ export const ObjectOffersModal = ({ setShowSearch, show, onClose, title, eventTy
                       ].filter(item => currentSector?.services?.includes(item?.value))}
                     />
                   )}
-                  <FieldGroupView
-                    options={{ fontLabel: 15 }}
-                    title="Тариф для 1-го гостя"
-                    items={
-                      [{ label: 'Без нормы вылова' }, { label: 'Штраф за поздний выезд (1 час)' }]
-                      // .filter(item => currentSector?.fishType?.includes(item?.value),)
-                    }
-                  />
+                  {eventType === 'FISHING' && (
+                    <FieldGroupView
+                      options={{ fontLabel: 15 }}
+                      title="Тариф для 1-го гостя"
+                      // items={
+                      //   [{ label: 'Без нормы вылова' }, { label: 'Штраф за поздний выезд (1 час)' }]
+                      // }
+                      items={tariffPrices.map(item => ({
+                        label: item.name,
+                        checkBox: false,
+                        value: item.price,
+                      }))}
+                    />
+                  )}
                   {currentSector?.accessGroup?.payment.length > 0 && (
                     <FieldGroupView
                       title="Оплата при заезде"

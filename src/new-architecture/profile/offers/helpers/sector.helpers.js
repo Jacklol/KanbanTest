@@ -44,14 +44,14 @@ export const mapSectorToFields = (sector, locations, selectedLocationId) => {
       sector?.images
         ?.sort?.((a, b) => a.priority - b.priority)
         ?.map?.(({ url }, index) => ({
-          src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+          src: `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${url}`,
           first: index === 0,
         })) ?? def?.photos,
     schemas:
       sector?.schemas
         ?.sort?.((a, b) => a.priority - b.priority)
         ?.map?.(({ url }) => ({
-          src: `${process?.env?.REACT_APP_STATIC_URL}${url}`,
+          src: `${import.meta.env?.VITE_REACT_APP_STATIC_URL}${url}`,
         })) ?? def?.schemas,
     price:
       locations
