@@ -56,6 +56,7 @@ import close from './icons/close.svg?react';
 import closeRed from './icons/close-red.svg?react';
 import clubCarts from './icons/clubCarts.svg?react';
 import colorBack from './icons/color-back.svg?react';
+import competition from './icons/competition.svg?react';
 import confirm from './icons/confirm.svg?react';
 import control from './icons/control.svg?react';
 import cross from './icons/cross.svg?react';
@@ -154,6 +155,7 @@ import redClose from './icons/red-close.svg?react';
 import registration from './icons/registration.svg?react';
 import relax from './icons/relax.svg?react';
 import removeAlphabet from './icons/remove-alphabet.svg?react';
+import repair from './icons/repair.svg?react';
 import resize from './icons/resize.svg?react';
 import reward from './icons/reward.svg?react';
 import roundedReturn from './icons/rounded-return.svg?react';
@@ -572,6 +574,8 @@ const sprite = {
   [TypesIcon.VIBERSMALL]: vibersmall,
   [TypesIcon.ARROWDOWNLOAD]: arrowDownload,
   [TypesIcon.WHATSAPP]: whatsapp,
+  [TypesIcon.REPAIR]: repair,
+  [TypesIcon.COMPETITION]: competition,
   [TypesIcon.ERRORATTENTION]: errorAttention,
 };
 
