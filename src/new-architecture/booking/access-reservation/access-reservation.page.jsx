@@ -1,23 +1,16 @@
 import Elips from '@assets/images/elips.png';
-import React, { useLayoutEffect, useState } from 'react';
+import { isObject } from 'lodash';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { getProfile } from '../../../actions/profile';
+import { cardHolderFind } from '../../../api/card-holder';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { px } from '../../utils';
 import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
-
-const rulesItemsArray = [
-  { label: 'Фото ваших выездов', type: 'tripsPhoto', value: true, required: false },
-  { label: 'Клубная Карта', type: 'card', value: false, required: true },
-  { label: 'Рекомендации', type: 'recomendation', value: true, required: false },
-  { label: 'Спортивная команда', type: 'team', value: true, required: false },
-  { label: 'Спортивный клуб', type: 'club', value: true, required: false },
-  { label: 'Книжка спортсмена', type: 'book', value: true, required: false },
-];
 
 const importantRulesArray = [
   {
@@ -37,23 +30,101 @@ const importantRulesArray = [
 
 export const AccessReservation = () => {
   const [userData, setUserData] = useState(null);
+  const [userCartHolder, setUserCartHolder] = useState(null);
   const [inputValue, setInputValue] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const {
-    data: { object },
+    data: { locations, object },
   } = useBooking();
+
+  const { departure, recommends, sportAchivments } = userData ?? {};
+
+  const userHaveClubCart = useMemo(
+    () =>
+      isObject(object?.ClubCards?.find(item => userCartHolder?.find(el => el.card.id === item.id))),
+    [object, userCartHolder],
+  );
+
+  const userAchivments = useMemo(
+    () => [
+      {
+        required: false,
+        type: 'tripsPhoto',
+        label: 'Фото ваших выездов',
+        value: departure?.images?.length > 0,
+      },
+      {
+        required: false,
+        type: 'card',
+        label: 'Клубная Карта',
+        value: userHaveClubCart,
+      },
+      {
+        required: false,
+        type: 'recomendation',
+        label: 'Рекомендации',
+        value: recommends?.length > 0,
+      },
+      {
+        required: false,
+        type: 'team',
+        label: 'Спортивная команда',
+        value: sportAchivments?.team.length > 0,
+      },
+      {
+        required: false,
+        type: 'club',
+        label: 'Спортивный клуб',
+        value: sportAchivments?.club.length > 0,
+      },
+      {
+        required: false,
+        type: 'book',
+        label: 'Книжка спортсмена',
+        value: typeof [sportAchivments?.image?.id].length === 'number',
+      },
+    ],
+    [userData, userHaveClubCart],
+  );
+
+  const isAllRulesComplies = useCallback(
+    () => userAchivments.some(item => !item.value && item.required),
+    [userAchivments],
+  );
+
+  const userAchivmentsRef = useRef(userAchivments);
+
+  useEffect(() => {
+    userAchivmentsRef.current = userAchivmentsRef.current.map(achivment => {
+      // TODO: Change locations[2]?.allowanceSectionGroups[0] to selected
+      const { booking } = locations[2]?.allowanceSectionGroups[0] ?? [];
+      const found = booking.find(item => item === achivment.type);
+
+      return {
+        ...achivment,
+        required: !!found,
+      };
+    });
+  }, [locations]);
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserData(res.payload.data));
 
-    console.log(userData);
-    console.log(userData?.recommendedBy);
-    console.log(userData?.sportAchivments);
-  }, [userData]);
-
-  const isAllRulesComplies = () => rulesItemsArray.some(item => !item.value && item.required);
+    if (userData?.id && userData?.phone) {
+      cardHolderFind({
+        profileId: userData.id,
+        phone: userData.phone,
+      })
+        .then(cart => {
+          if (cart?.data) {
+            setUserCartHolder(cart?.data);
+          }
+        })
+        .catch(error => console.error('error card:', error));
+    }
+  });
 
   return (
     <main>
@@ -138,7 +209,7 @@ export const AccessReservation = () => {
               </p>
             </div>
           </div>
-          {rulesItemsArray.map(el => (
+          {userAchivments.map(el => (
             <div key={el.label}>
               <div
                 style={{
@@ -167,7 +238,7 @@ export const AccessReservation = () => {
               </div>
             </div>
           ))}
-          {isAllRulesComplies() ? (
+          {isAllRulesComplies ? (
             <p style={{ fontSize: px(15), marginBottom: px(29) }}>
               * Красным шрифтом отмечены разделы которые необходимо заполнить, чтобы бронирование
               стало доступным
@@ -234,7 +305,7 @@ export const AccessReservation = () => {
         </div>
         <button
           // TODO: Add if user have club cart buton is active alwase
-          disabled={isAllRulesComplies() && inputValue}
+          disabled={isAllRulesComplies && inputValue}
           style={{
             width: px(290),
             height: px(60),
