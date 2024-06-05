@@ -52,8 +52,8 @@ const defaultMark = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="
       </g>
     </g>
     <g id="Личная_информация" data-name="Личная информация" transform="translate(82.93 425.979)">
-      <text id="percent" data-name="20" transform="translate(155 252)" fill="#fff" font-size="10" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan x="0" y="0">20</tspan></text>
-      <text id="_" data-name="%" transform="translate(166 252)" fill="#fff" font-size="10" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">%</tspan></text>
+      <text id="percent" data-name="20" transform="translate(155 252)" fill="#fff" font-size="10" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan id="pn" x="0" y="0">20</tspan></text>
+      <text id="_" data-name="%" transform="translate(166 252)" fill="#fff" font-size="10" font-family="SegoeUI, Segoe UI"><tspan id="pp" x="0" y="0">%</tspan></text>
     </g>
   </g>
 </g>
@@ -112,7 +112,11 @@ const generateIcon = (favouritesCards, EventContact, id, Location) => {
   }
 
   if (promo === 0) svg.querySelector('#redplashka').style.display = 'none';
-  else svg.querySelector('#percent').innerHTML = promo;
+  else svg.querySelector('#pn').innerHTML = promo;
+  svg.querySelector('#percent').setAttribute('font-size', `${promo > 99 ? '8' : '10'}`);
+  svg.querySelector('#_').setAttribute('font-size', `${promo > 99 ? '8' : '10'}`);
+  svg.querySelector('#pn')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '-1') : '3'}`);
+  svg.querySelector('#pp')?.setAttribute('x', `${promo > 9 ? (promo <= 99 ? '0' : '1') : '-3'}`);
 
   const svgString = new XMLSerializer().serializeToString(svg);
 
