@@ -498,7 +498,13 @@ export const AddLoyalCardPage = () => {
             borderRadius={0}
             marginTop={20}
             marginBottom={20}
-            disabled={disabledButtonCreate}
+            disabled={
+              values.generalInformation === '' ||
+              values.applicationScope === '' ||
+              values.agreement === '' ||
+              values.useTerms === '' ||
+              disabledButtonCreate
+            }
           >
             Создать
           </Button>
