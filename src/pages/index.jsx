@@ -17,7 +17,6 @@ import { AddLoyalCardPage } from './AddLoyalCardPage';
 import { AppealsPage } from './AppealsPage';
 import { BlockedPage } from './BlockedPage';
 import { BlockTheAccountPage } from './BlockTheAccountPage';
-import { BookingPage } from './BookingPage';
 import { CardsTypesProfilePage } from './CardsTypesProfilePage';
 import { CardsTypesPage } from './CardTypesPage';
 import { CashPage } from './CashPage';

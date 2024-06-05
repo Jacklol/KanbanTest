@@ -34,13 +34,10 @@ const Stack = () => {
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);
-
   const match1 = useMatch('/booking/:id');
   const match2 = useMatch('/booking/:id/access-reservation');
   const match3 = useMatch('/booking/:id/terms-and-conditions');
-
   const match = match1 || match2 || match3;
-
   const objectId = match?.params?.id;
   const { setData: setBooking, setUpdateFunction: setUpdateBookingFunction } = useBooking();
 

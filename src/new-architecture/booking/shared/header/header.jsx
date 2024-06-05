@@ -1,66 +1,18 @@
-import React, { useContext, useLayoutEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
 import { px } from '../../../utils';
-import { bookingContext } from '../../context';
+import { useBooking } from '../../hooks';
 
 export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitle = false }) => {
-  const [urlLogoImage, setUrlLogoImage] = useState(null);
-  const { data } = useContext(bookingContext);
-  const { EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
+  const {
+    data: { object },
+  } = useBooking();
 
-  useLayoutEffect(() => {
-    if (objectIconsArray) {
-      const image = objectIconsArray.find(item => item.type === 'LOGO');
-      setUrlLogoImage(image?.imageUrl ?? null);
-    }
-  }, [urlLogoImage]);
-
-  const getLeftButtonTempalte = () => (
-    <button
-      type="button"
-      className="shadow-md"
-      style={{
-        width: px(45),
-        height: px(45),
-        borderRadius: px(15),
-        overflow: 'hidden',
-      }}
-    >
-      {urlLogoImage ? (
-        <img
-          src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${urlLogoImage}`}
-          alt="object-alt"
-          style={{ objectFit: 'cover', width: px(45), height: px(45) }}
-        />
-      ) : (
-        <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
-      )}
-    </button>
-  );
-
-  const getLeftButtonTempalteOwner = () => (
-    <button
-      type="button"
-      onClick={backHandler}
-      style={{
-        width: px(12),
-        height: px(20),
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Icon
-        type={TypesIcon.COLORBACK}
-        width={px(12)}
-        height={px(20)}
-        viewBox="0 0 17 17"
-        color="#0A84FE"
-        fill="#0A84FE"
-      />
-    </button>
+  const logoUrl = useMemo(
+    () => object?.EventAttachment?.find(item => item.type === 'LOGO')?.imageUrl,
+    [object],
   );
 
   return (
@@ -79,7 +31,49 @@ export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitl
         paddingLeft: px(15),
       }}
     >
-      {showLeftBackButton ? getLeftButtonTempalteOwner() : getLeftButtonTempalte()}
+      {showLeftBackButton ? (
+        <button
+          type="button"
+          onClick={backHandler}
+          style={{
+            width: px(12),
+            height: px(20),
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <Icon
+            type={TypesIcon.COLORBACK}
+            width={px(12)}
+            height={px(20)}
+            viewBox="0 0 17 17"
+            color="#0A84FE"
+            fill="#0A84FE"
+          />
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="shadow-md"
+          style={{
+            width: px(45),
+            height: px(45),
+            borderRadius: px(15),
+            overflow: 'hidden',
+          }}
+        >
+          {logoUrl ? (
+            <img
+              src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${logoUrl}`}
+              alt="object-alt"
+              style={{ objectFit: 'cover', width: px(45), height: px(45) }}
+            />
+          ) : (
+            <div style={{ objectFit: 'cover', width: px(45), height: px(45) }} />
+          )}
+        </button>
+      )}
       <div
         style={{
           display: 'flex',

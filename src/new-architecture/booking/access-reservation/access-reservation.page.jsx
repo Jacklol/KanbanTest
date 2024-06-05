@@ -1,5 +1,5 @@
 import Elips from '@assets/images/elips.png';
-import React, { useContext, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -7,7 +7,7 @@ import { getProfile } from '../../../actions/profile';
 import { TypesIcon } from '../../../types/TypesIcon';
 import { Icon } from '../../shared';
 import { px } from '../../utils';
-import { bookingContext } from '../context';
+import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
 const rulesItemsArray = [
@@ -36,28 +36,22 @@ const importantRulesArray = [
 ];
 
 export const AccessReservation = () => {
-  const [urlLogoImage, setUrlLogoImage] = useState(null);
-  const [objectId, setObjectId] = useState(null);
-  const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
-  const [userId, setUserId] = useState(null);
+  const [userData, setUserData] = useState(null);
   const [inputValue, setInputValue] = useState(false);
   const dispatch = useDispatch();
-  const { data } = useContext(bookingContext);
   const navigate = useNavigate();
-  const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
 
-  console.log(data);
+  const {
+    data: { object },
+  } = useBooking();
 
   useLayoutEffect(() => {
-    dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-    if (objectIconsArray) {
-      const image = objectIconsArray.find(item => item.type === 'LOGO');
-      setUrlLogoImage(image?.imageUrl ?? null);
-    }
+    dispatch(getProfile()).then(res => setUserData(res.payload.data));
 
-    setObjectId(id);
-    setIsUserOwnerObject(createdById === userId);
-  }, [userId, urlLogoImage, objectId]);
+    console.log(userData);
+    console.log(userData?.recommendedBy);
+    console.log(userData?.sportAchivments);
+  }, [userData]);
 
   const isAllRulesComplies = () => rulesItemsArray.some(item => !item.value && item.required);
 
@@ -65,7 +59,7 @@ export const AccessReservation = () => {
     <main>
       <Header
         backHandler={() => {
-          navigate(`/object/${id}`);
+          navigate(`/object/${object?.id}`);
         }}
       />
       <div
@@ -233,7 +227,7 @@ export const AccessReservation = () => {
               fontWeight: 400,
               lineHeight: px(18),
             }}
-            to={`/booking/${data?.object?.value?.data.id}/terms-and-conditions`}
+            to={`/booking/${object?.id}/terms-and-conditions`}
           >
             Полные Условия и Правила
           </Link>

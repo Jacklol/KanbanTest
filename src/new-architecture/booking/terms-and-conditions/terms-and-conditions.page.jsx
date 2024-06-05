@@ -1,19 +1,22 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { px } from '../../utils';
-import { bookingContext } from '../context';
+import { useBooking } from '../hooks';
 import { Header } from '../shared/header';
 
 export const TermsAndConditions = () => {
   const navigate = useNavigate();
-  const { data } = useContext(bookingContext);
-  const { id, termsAndRules } = data?.object?.value?.data?.EventContact ?? {};
+
+  const {
+    data: { object },
+  } = useBooking();
+
   return (
     <main>
       <Header
         backHandler={() => {
-          navigate(`/booking/${id}/access-reservation`);
+          navigate(`/booking/${object?.id}/access-reservation`);
         }}
       />
       <div style={{ paddingLeft: px(15), paddingRight: px(15) }}>
@@ -33,7 +36,7 @@ export const TermsAndConditions = () => {
             fontWeight: 300,
           }}
         >
-          {termsAndRules}
+          {object?.EventContact?.termsAndRules}
         </p>
       </div>
     </main>
