@@ -124,7 +124,7 @@ export const AccessReservation = () => {
         })
         .catch(error => console.error('error card:', error));
     }
-  });
+  }, []);
 
   return (
     <main>
