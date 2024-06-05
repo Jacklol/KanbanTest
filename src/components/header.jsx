@@ -219,7 +219,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                   {(
                     id && id !== 100_000_000 && activeType !== 'administeredProfile'
                       ? logo
-                      : profile?.profileImage?.url
+                      : profile?.avatar?.url
                   ) ? (
                     <img
                       alt="avatar"
@@ -231,7 +231,7 @@ export const Header = ({ menuToggleOpen, showFilter, showSearch, setShowSearch, 
                       src={`${import.meta.env.VITE_REACT_APP_STATIC_URL}${
                         id && id !== 100_000_000 && activeType !== 'administeredProfile'
                           ? logo
-                          : profile?.profileImage?.url
+                          : profile?.avatar?.url
                       }`}
                     />
                   ) : (
