@@ -36,7 +36,7 @@ const Slide = ({ slide }) => {
       <div className="group" style={{ position: 'relative', overflow: 'hidden' }}>
         <img
           aria-hidden
-          style={{ width: '100%', height: px(215) }}
+          style={{ width: px(141), height: px(215) }}
           src={slide.src}
           className="sliderMaps__image_maps"
           alt={`slider-${slide.title}`}
