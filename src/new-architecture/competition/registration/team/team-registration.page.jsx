@@ -5,9 +5,10 @@ import { useLocation } from 'react-router-dom';
 import { addCompetitionRegistration } from '../../../../actions/competition';
 import { getProfileById } from '../../../../actions/profile';
 import { Checkbox, Main } from '../../../../components';
+import { PhoneInput } from '../../../../components/phoneInput';
 import { RulesAndConditionsModal } from '../../../../components/rules-and-conditions-modal';
 import { StyledInput } from '../../../../components/styled-input';
-import { regexEmail } from '../../../../constants/Component';
+import { regexEmail, regexPhone } from '../../../../constants/Component';
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Button, Icon } from '../../../shared';
 import { px } from '../../../utils';
@@ -25,6 +26,7 @@ export const TeamRegistrationPage = () => {
   const [agreement, setAgreement] = useState(false);
   const dispatch = useDispatch();
   const [isValid, setIsValid] = useState(true);
+  const [isValidPhone, setIsValidPhone] = useState(true);
 
   useEffect(() => {
     if (document.documentElement.classList.contains('lock')) {
@@ -52,6 +54,13 @@ export const TeamRegistrationPage = () => {
     } else {
       setIsValid(false);
     }
+  };
+
+  const handleChangePhone = event => {
+    const input = event.target.value.replaceAll(/\D/g, '');
+    setIsValidPhone(regexPhone.test(input));
+
+    setPhone(event.target.value);
   };
 
   const handlePhoneChange = event => {
@@ -121,11 +130,17 @@ export const TeamRegistrationPage = () => {
               value={captainId}
               onChange={changeIdHandler}
             />
-            <StyledInput
+            {/* <StyledInput
               isBorder
               placeholder="Телефон капитана"
               value={phone}
               onChange={handlePhoneChange}
+            /> */}
+            <PhoneInput
+              error={!isValidPhone}
+              setPhone={setPhone}
+              handleChangePhone={event => handleChangePhone(event)}
+              phone={phone}
             />
           </div>
           <div className="flex items-center" style={{ gap: px(10), marginBottom: px(25) }}>
