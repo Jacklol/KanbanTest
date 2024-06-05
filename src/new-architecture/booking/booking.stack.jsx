@@ -31,7 +31,6 @@ const ROUTES = [
 
 const Stack = () => {
   const auth = useSelector(authSelector);
-  // const activeId = useSelector(authActiveIdSelector);
   const activeType = useSelector(authActiveType);
   const location = useLocation();
   const onStack = !!matchRoutes(ROUTES, location);

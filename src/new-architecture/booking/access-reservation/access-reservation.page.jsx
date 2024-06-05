@@ -11,12 +11,12 @@ import { bookingContext } from '../context';
 import { Header } from '../shared/header';
 
 const rulesItemsArray = [
-  { label: 'Фото ваших выездов', value: true, required: false },
-  { label: 'Клубная Карта', value: false, required: true },
-  { label: 'Рекомендации', value: true, required: false },
-  { label: 'Спортивная команда', value: true, required: false },
-  { label: 'Спортивный клуб', value: true, required: false },
-  { label: 'Книжка спортсмена', value: true, required: false },
+  { label: 'Фото ваших выездов', type: 'tripsPhoto', value: true, required: false },
+  { label: 'Клубная Карта', type: 'card', value: false, required: true },
+  { label: 'Рекомендации', type: 'recomendation', value: true, required: false },
+  { label: 'Спортивная команда', type: 'team', value: true, required: false },
+  { label: 'Спортивный клуб', type: 'club', value: true, required: false },
+  { label: 'Книжка спортсмена', type: 'book', value: true, required: false },
 ];
 
 const importantRulesArray = [
@@ -46,6 +46,8 @@ export const AccessReservation = () => {
   const navigate = useNavigate();
   const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
 
+  console.log(data);
+
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
     if (objectIconsArray) {
@@ -62,7 +64,6 @@ export const AccessReservation = () => {
   return (
     <main>
       <Header
-        urlLogoImage={urlLogoImage}
         backHandler={() => {
           navigate(`/object/${id}`);
         }}

@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { useContext, useLayoutEffect, useState } from 'react';
 
 import { TypesIcon } from '../../../../types/TypesIcon';
 import { Icon } from '../../../shared';
 import { px } from '../../../utils';
+import { bookingContext } from '../../context';
 
-export const Header = ({
-  urlLogoImage,
-  backHandler,
-  isUserOwnerObject = false,
-  showHeaderTitle = false,
-}) => {
+export const Header = ({ backHandler, showLeftBackButton = false, showHeaderTitle = false }) => {
+  const [urlLogoImage, setUrlLogoImage] = useState(null);
+  const { data } = useContext(bookingContext);
+  const { EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
+
+  useLayoutEffect(() => {
+    if (objectIconsArray) {
+      const image = objectIconsArray.find(item => item.type === 'LOGO');
+      setUrlLogoImage(image?.imageUrl ?? null);
+    }
+  }, [urlLogoImage]);
+
   const getLeftButtonTempalte = () => (
     <button
       type="button"
@@ -72,7 +79,7 @@ export const Header = ({
         paddingLeft: px(15),
       }}
     >
-      {isUserOwnerObject ? getLeftButtonTempalteOwner() : getLeftButtonTempalte()}
+      {showLeftBackButton ? getLeftButtonTempalteOwner() : getLeftButtonTempalte()}
       <div
         style={{
           display: 'flex',
@@ -96,7 +103,6 @@ export const Header = ({
       <button
         type="button"
         onClick={() => {
-          console.log(23);
           backHandler();
         }}
         style={{

@@ -2,7 +2,7 @@ import bgBlue from '@assets/images/bg-blue.jpg';
 import { isObject } from 'lodash';
 import React, { useContext, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
@@ -10,7 +10,6 @@ import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { bookingContext } from './context';
-import { useBooking } from './hooks';
 import { Header } from './shared/header';
 
 const fisshingOffer = {
@@ -79,25 +78,22 @@ const arrayOfOffersOwner = [
 
 export const BookingPage = () => {
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
   const { data } = useContext(bookingContext);
   const [userId, setUserId] = useState(null);
   const [objectId, setObjectId] = useState(null);
-  const [urlLogoImage, setUrlLogoImage] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
   const [dropdownSelected, setDropdownSelected] = useState();
+  const dispatch = useDispatch();
+  const { id, createdById } = data?.object?.value?.data ?? {};
   const [countClicks, setCountClicks] = useState([
     { type: 'FISHING', countClick: 0 },
     { type: 'REST', countClick: 0 },
     { type: 'SERVICE', countClick: 0 },
   ]);
-  const dispatch = useDispatch();
-  const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
+  const { data: locationsData } = data?.locations?.value ?? {};
 
   const fishingFound = type => {
-    const { data: locationsData } = data?.locations?.value ?? {};
-
     if (locationsData) {
       return isObject(locationsData.find(item => item.type === type));
     }
@@ -110,7 +106,6 @@ export const BookingPage = () => {
       <button
         disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
         onClick={() => {
-          const { data: locationsData } = data?.locations?.value ?? {};
           const clickIndex = countClicks.findIndex(item => item.type === el.type);
           const { countClick: countClickFound } = countClicks[clickIndex];
 
@@ -176,32 +171,24 @@ export const BookingPage = () => {
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-
-    const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
-    const { data: locationsData } = data?.locations?.value ?? {};
-
-    if (objectIconsArray) {
-      const image = objectIconsArray.find(item => item.type === 'LOGO');
-      setUrlLogoImage(image?.imageUrl ?? null);
-    }
-
     setObjectId(id);
     setIsUserOwnerObject(createdById === userId);
     setDropdownSelected(
       () =>
-        locationsData?.find(item => item.type === 'FISHING').id ||
-        locationsData?.find(item => item.type === 'REST').id,
+        locationsData?.find(item => item.type === 'FISHING')?.id ||
+        locationsData?.find(item => item.type === 'REST')?.id,
     );
-  }, [userId, urlLogoImage, objectId]);
+  }, [userId, objectId]);
 
   return (
     <main>
       <Header
-        urlLogoImage={urlLogoImage}
         backHandler={() => {
           navigate(`/object/${id}`);
         }}
-        isUserOwnerObject={isUserOwnerObject}
+        showLeftBackButton={
+          isUserOwnerObject && countClicks.find(item => item.type === 'FISHING')?.countClick > 0
+        }
         showHeaderTitle
       />
       <div
@@ -263,18 +250,6 @@ export const BookingPage = () => {
       {/* TODO: remove this test code start: */}
       {data?.object?.value?.data?.id ? (
         <div>
-          <Link
-            style={{
-              display: 'inline-block',
-              fontSize: px(15),
-              color: '#0A84FE',
-              fontWeight: 400,
-              lineHeight: px(18),
-            }}
-            to={`/booking/${data?.object?.value?.data?.id}/terms-and-conditions`}
-          >
-            terms
-          </Link>
           <br />
           <Link
             style={{
