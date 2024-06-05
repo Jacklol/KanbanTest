@@ -476,12 +476,12 @@ export const AddLoyalCardPage = () => {
                 id: 11,
                 title: { label: 'Обслуживание клиентов' },
                 text: [
-                  {
+                  /* {
                     value: event?.EventContact?.mainPhone,
                   },
                   {
                     value: event?.EventContact?.secondaryPhone,
-                  },
+                  }, */
                   {
                     label: 'Email:',
                     value: event?.EventContact?.email,
