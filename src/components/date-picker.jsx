@@ -1,5 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Picker from 'react-mobile-picker';
 import { useLocation } from 'react-router';
 
@@ -35,7 +35,6 @@ export const DatePicker = ({
   const modifierData = isDate ? getData(pickerValue) : data;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [type, setType] = useState('');
-
 
   useEffect(() => {
     const handleResize = () => {

@@ -79,6 +79,12 @@ export const Price = ({ locationCategory }) => {
     [type],
   );
 
+  useEffect(() => {
+    document.documentElement.classList.add('lock');
+
+    return () => document.documentElement.classList.remove('lock');
+  }, []);
+
   return (
     <div style={{ overflowY: 'auto', height: '100%', paddingBottom: px(30) }}>
       <p

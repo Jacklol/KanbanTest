@@ -7,12 +7,14 @@ export const Modal = ({ noDraggable, children, isOpen, onClose, title, isLine })
   const modalRoot = document.querySelector('#modal');
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
-    if (isOpen) {
-      document.documentElement.classList.add('lock');
-    } else {
-      document.documentElement.classList.remove('lock');
+    if (!document.documentElement.classList.contains('lock')) {
+      if (isOpen) {
+        document.documentElement.classList.add('lock');
+      } else {
+        document.documentElement.classList.remove('lock');
+      }
+      return () => document.documentElement.classList.remove('lock');
     }
-    return () => document.documentElement.classList.remove('lock');
   }, [isOpen]);
 
   if (isOpen) {
