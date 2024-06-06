@@ -198,6 +198,7 @@ export const TypesIcon = {
   WHATSAPP: 'WHATSAPP',
   REPAIR: 'REPAIR',
   COMPETITION: 'COMPETITION',
+  ERRORATTENTION: 'ERRORATTENTION',
 };
 
 export default TypesIcon;

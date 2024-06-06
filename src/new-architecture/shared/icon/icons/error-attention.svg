@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="68" height="68" viewBox="0 0 68 68">
+  <defs>
+    <filter id="Эллипс_98" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.502"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Сгруппировать_2913" data-name="Сгруппировать 2913" transform="translate(-130 -102)">
+    <g id="Сгруппировать_2856" data-name="Сгруппировать 2856" transform="translate(17774 -10609)">
+      <g id="Сгруппировать_2854" data-name="Сгруппировать 2854" transform="translate(-17712 10249)">
+        <g id="Сгруппировать_531" data-name="Сгруппировать 531" transform="translate(-48 18)">
+          <g id="Сгруппировать_325" data-name="Сгруппировать 325" transform="translate(125 450)">
+            <g transform="matrix(1, 0, 0, 1, -9, -6)" filter="url(#Эллипс_98)">
+              <circle id="Эллипс_98-2" data-name="Эллипс 98" cx="25" cy="25" r="25" transform="translate(9 6)" fill="#fd0303"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="Сгруппировать_2853" data-name="Сгруппировать 2853" transform="translate(-17755.49 10717.247)">
+        <path id="воск._знак" data-name="воск. знак" d="M142.257,11.753a5.543,5.543,0,0,0-1.62,5.524c.58,3.013,2.419,12.033,2.419,12.033a3.073,3.073,0,0,0,2.947,2.3,3.11,3.11,0,0,0,2.951-2.3s1.884-9.025,2.528-12.03c.019-.087.034-.172.048-.257" transform="translate(0 -2)" fill="#fff"/>
+        <path id="Контур_3465" data-name="Контур 3465" d="M153.916,99.663a4.525,4.525,0,1,1-4.525-4.525A4.525,4.525,0,0,1,153.916,99.663Z" transform="translate(-3.312 -63.686)" fill="none" stroke="#fff" stroke-width="0.5"/>
+        <path id="Контур_3466" data-name="Контур 3466" d="M158.919,107.029a2.162,2.162,0,1,1-2.161-2.161,2.161,2.161,0,0,1,2.161,2.161" transform="translate(-10.68 -71.053)" fill="#fff"/>
+        <path id="Контур_3467" data-name="Контур 3467" d="M149.309,111.647l.04-.3-.5.083Z" transform="translate(-6.328 -75.961)" fill="#d9000d"/>
+        <path id="Контур_3468" data-name="Контур 3468" d="M168.485,124.562a.247.247,0,0,0,.11-.13.238.238,0,0,0-.007-.191.241.241,0,0,0-.146-.128.246.246,0,0,0-.187.008h0a.249.249,0,0,0-.128.148.233.233,0,0,0,.011.193.236.236,0,0,0,.159.126.244.244,0,0,0,.189-.026" transform="translate(-20.911 -85.611)" fill="#d9000d"/>
+        <path id="Контур_3469" data-name="Контур 3469" d="M169.682,126.522h0Z" transform="translate(-22.101 -87.447)" fill="#d8006b"/>
+        <path id="Контур_3470" data-name="Контур 3470" d="M164.677,127.806l-.022,0a.322.322,0,0,1-.04,0,.195.195,0,0,0-.132.23.189.189,0,0,0,.073.119.2.2,0,0,0,.135.04.188.188,0,0,0,.121-.068.2.2,0,0,0,.045-.133.191.191,0,0,0-.052-.134.187.187,0,0,0-.128-.061" transform="translate(-18.161 -88.419)" fill="#d9000d"/>
+        <path id="Контур_3471" data-name="Контур 3471" d="M165.044,127.831h0Z" transform="translate(-18.59 -88.438)" fill="#d8006b"/>
+        <path id="Контур_3472" data-name="Контур 3472" d="M151.892,121.614l.473-.184-.185-.234Z" transform="translate(-8.632 -83.415)" fill="#d9000d"/>
+        <path id="Контур_3473" data-name="Контур 3473" d="M165.3,127.8h0Z" transform="translate(-18.783 -88.417)" fill="#d8006b"/>
+        <path id="Контур_3474" data-name="Контур 3474" d="M169.9,126.388l0,.006Z" transform="translate(-22.266 -87.345)" fill="#d8006b"/>
+        <path id="Контур_3475" data-name="Контур 3475" d="M176.334,109.829l-.507-.019.077.288Z" transform="translate(-26.753 -74.795)" fill="#d9000d"/>
+        <path id="Контур_3476" data-name="Контур 3476" d="M150.014,95.961a4.325,4.325,0,1,0,4.325,4.325,4.326,4.326,0,0,0-4.325-4.325m-2.3,4.325a2.3,2.3,0,1,1,2.3,2.3,2.3,2.3,0,0,1-2.3-2.3" transform="translate(-3.936 -64.309)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

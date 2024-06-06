@@ -1,14 +1,14 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { isObject } from 'lodash';
-import React, { useContext, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
 import { TypesIcon } from '../../types/TypesIcon';
 import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
-import { bookingContext } from './context';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
 
@@ -78,26 +78,25 @@ const arrayOfOffersOwner = [
 
 export const BookingPage = () => {
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
-  const { data } = useContext(bookingContext);
+  const {
+    data: { locations, object },
+  } = useBooking();
+
   const [userId, setUserId] = useState(null);
   const [objectId, setObjectId] = useState(null);
-  const [urlLogoImage, setUrlLogoImage] = useState(null);
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
   const [dropdownSelected, setDropdownSelected] = useState();
+  const dispatch = useDispatch();
   const [countClicks, setCountClicks] = useState([
     { type: 'FISHING', countClick: 0 },
     { type: 'REST', countClick: 0 },
     { type: 'SERVICE', countClick: 0 },
   ]);
-  const dispatch = useDispatch();
 
   const fishingFound = type => {
-    const { data: locationsData } = data?.locations?.value ?? {};
-
-    if (locationsData) {
-      return isObject(locationsData.find(item => item.type === type));
+    if (locations) {
+      return isObject(locations.find(item => item.type === type));
     }
 
     return true;
@@ -108,11 +107,10 @@ export const BookingPage = () => {
       <button
         disabled={el.type !== 'PAUSE' || el.type !== 'SPORT' ? false : !fishingFound(el.type)}
         onClick={() => {
-          const { data: locationsData } = data?.locations?.value ?? {};
           const clickIndex = countClicks.findIndex(item => item.type === el.type);
           const { countClick: countClickFound } = countClicks[clickIndex];
 
-          setDropdownSelected(locationsData?.find(item => item.type === el.type).id);
+          setDropdownSelected(locations?.find(item => item.type === el.type).id);
 
           if (el.type === 'FISHING' && isUserOwnerObject && countClickFound === 0) {
             setArrayOfOffers(arrayOfOffersOwner);
@@ -174,30 +172,25 @@ export const BookingPage = () => {
 
   useLayoutEffect(() => {
     dispatch(getProfile()).then(res => setUserId(res.payload.data.id));
-
-    const { id, createdById, EventAttachment: objectIconsArray } = data?.object?.value?.data ?? {};
-    const { data: locationsData } = data?.locations?.value ?? {};
-
-    if (objectIconsArray) {
-      const image = objectIconsArray.find(item => item.type === 'LOGO');
-      setUrlLogoImage(image?.imageUrl ?? null);
-    }
-
-    setObjectId(id);
-    setIsUserOwnerObject(createdById === userId);
+    setObjectId(object?.id);
+    setIsUserOwnerObject(object?.createdById === userId);
     setDropdownSelected(
       () =>
-        locationsData?.find(item => item.type === 'FISHING').id ||
-        locationsData?.find(item => item.type === 'REST').id,
+        locations?.find(item => item.type === 'FISHING')?.id ||
+        locations?.find(item => item.type === 'REST')?.id,
     );
-  }, [userId, urlLogoImage, objectId]);
+  }, [userId, objectId]);
 
   return (
     <main>
       <Header
-        urlLogoImage={urlLogoImage}
-        objectId={objectId}
-        isUserOwnerObject={isUserOwnerObject}
+        backHandler={() => {
+          navigate(`/object/${object?.id}`);
+        }}
+        showLeftBackButton={
+          isUserOwnerObject && countClicks.find(item => item.type === 'FISHING')?.countClick > 0
+        }
+        showHeaderTitle
       />
       <div
         style={{
@@ -242,7 +235,7 @@ export const BookingPage = () => {
           >
             <Dropdown
               light
-              items={data.locations?.value.data.map(({ name: label, id: value }) => ({
+              items={locations?.map(({ name: label, id: value }) => ({
                 label,
                 value,
               }))}
@@ -255,6 +248,25 @@ export const BookingPage = () => {
           </div>
         </div>
       </div>
+      {/* TODO: remove this test code start: */}
+      {object?.id ? (
+        <div>
+          <br />
+          <Link
+            style={{
+              display: 'inline-block',
+              fontSize: px(15),
+              color: '#0A84FE',
+              fontWeight: 400,
+              lineHeight: px(18),
+            }}
+            to={`/booking/${object?.id}/access-reservation`}
+          >
+            acets
+          </Link>
+        </div>
+      ) : null}
+      {/* TODO: remove this test code end */}
     </main>
   );
 };

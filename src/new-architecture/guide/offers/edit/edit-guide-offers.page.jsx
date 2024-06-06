@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom';
 
 import { deleteGuideOffer, updateGuideOffer } from '../../../../actions/guide';
 import ad9Image from '../../../../assets/images/ads/9.png';
-import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg';
+import defPlacemark from '../../../../assets/images/placemarks/half-sport.svg?react';
 import { CardInformation, TruncatedComponent, TruncatedText } from '../../../../components';
 import { blockTheAccountPageTimeData } from '../../../../constants/Component';
 import { px } from '../../../../constants/Px';

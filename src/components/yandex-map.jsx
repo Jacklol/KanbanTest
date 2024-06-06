@@ -11,10 +11,10 @@ import { getCompetitions } from '../actions/competition';
 import { locationEvent } from '../actions/event';
 import { addFavourites, deleteFavourites, getFavourites } from '../actions/favourites';
 import { getGuides } from '../actions/guide';
-import defaultMarkComp from '../assets/images/placemarks/default.svg';
-import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg';
-import defaultMarkGuide from '../assets/images/placemarks/sport.svg';
-import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg';
+import defaultMarkComp from '../assets/images/placemarks/default.svg?react';
+import defaultMarkCompFav from '../assets/images/placemarks/default-fav.svg?react';
+import defaultMarkGuide from '../assets/images/placemarks/sport.svg?react';
+import defaultMarkGuideFav from '../assets/images/placemarks/sport-fav.svg?react';
 import { px } from '../constants/Px';
 // eslint-disable-next-line import/no-cycle
 import { BackButton, CircleButton } from '../new-architecture/shared';

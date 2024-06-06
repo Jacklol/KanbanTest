@@ -74,6 +74,7 @@ import dropDownTriangle from './icons/dropDownTriangle.svg?react';
 import education from './icons/education.svg?react';
 import envelop from './icons/envelop.svg?react';
 import eraser from './icons/eraser.svg?react';
+import errorAttention from './icons/error-attention.svg?react';
 import eyeClose from './icons/eye-close.svg?react';
 import eyeOpen from './icons/eye-open.svg?react';
 import faceId from './icons/face-id.svg?react';
@@ -575,6 +576,7 @@ const sprite = {
   [TypesIcon.WHATSAPP]: whatsapp,
   [TypesIcon.REPAIR]: repair,
   [TypesIcon.COMPETITION]: competition,
+  [TypesIcon.ERRORATTENTION]: errorAttention,
 };
 
 export const Icon = props => {
