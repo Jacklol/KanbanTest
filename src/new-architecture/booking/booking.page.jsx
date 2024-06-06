@@ -1,8 +1,8 @@
 import bgBlue from '@assets/images/bg-blue.jpg';
 import { isObject } from 'lodash';
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { getProfile } from '../../actions/profile';
@@ -11,6 +11,7 @@ import { Dropdown, Icon } from '../shared';
 import { px } from '../utils';
 import { useBooking } from './hooks';
 import { Header } from './shared/header';
+import { SearchSportModal } from './shared/search-sport-modal';
 
 const fisshingOffer = {
   name: 'РЫБАЛКА',
@@ -114,12 +115,21 @@ export const BookingPage = () => {
   const [isUserOwnerObject, setIsUserOwnerObject] = useState(null);
   const [arrayOfOffers, setArrayOfOffers] = useState(arrayOfOffersClient);
   const [dropdownSelected, setDropdownSelected] = useState();
+  const { pathname } = useLocation();
   const dispatch = useDispatch();
   const [countClicks, setCountClicks] = useState([
     { type: 'FISHING', countClick: 0 },
     { type: 'REST', countClick: 0 },
     { type: 'SERVICE', countClick: 0 },
   ]);
+
+  // TODO: remove demonstrate state show start
+  const [show, setShow] = useState(false);
+  // TODO: remove demonstrate state show end
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const fishingFound = type => {
     if (locations) {
@@ -290,13 +300,38 @@ export const BookingPage = () => {
               color: '#0A84FE',
               fontWeight: 400,
               lineHeight: px(18),
+              padding: px(10),
+              borderWidth: px(1),
+              borderColor: 'blue',
+              marginBottom: px(2),
             }}
             to={`/booking/${object?.id}/access-reservation`}
           >
-            acets
+            Demonstration Acets
           </Link>
         </div>
       ) : null}
+
+      <button
+        style={{
+          fontSize: px(15),
+          fontWeight: 400,
+          lineHeight: px(18),
+          color: '#0A84FE',
+          padding: px(10),
+          borderWidth: px(1),
+          borderColor: 'blue',
+          marginBottom: px(2),
+        }}
+        type="button"
+        onClick={() => {
+          setShow(true);
+        }}
+      >
+        Demonstration Search Sport Modal
+      </button>
+      {show && <SearchSportModal />}
+
       {/* TODO: remove this test code end */}
     </main>
   );
