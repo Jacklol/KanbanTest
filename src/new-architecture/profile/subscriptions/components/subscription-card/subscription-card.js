@@ -6,7 +6,7 @@ import { px } from '../../../../utils';
 import mockImage from '../../mock/lv0B4l.svg?react';
 
 export const SubscriptionCard = props => {
-  const { status, onClick, owned } = props;
+  const { status, onClick, owned, image } = props;
 
   const color = owned ? '#39CA24' : '#0A84FE';
   const statusTitle = owned ? 'Активная' : 'Подключить';
@@ -19,7 +19,7 @@ export const SubscriptionCard = props => {
       }}
       className="justify-center rounded-lg border border-black"
     >
-      <img className="w-full" src={mockImage} alt="Sunset in the mountains" />
+      <img className="w-full" src={image} alt="Sunset in the mountains" />
       <div
         style={{
           padding: px(15),

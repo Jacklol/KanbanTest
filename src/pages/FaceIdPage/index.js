@@ -48,11 +48,9 @@ export const FaceIdPage = () => {
 
   const loginByKey = async e => {
     try {
-      const credentialRequestOptions = await loginChallenge(
-        encode({
-          biometricToken: isBiometric,
-        }),
-      );
+      const credentialRequestOptions = await loginChallenge({
+        biometricToken: isBiometric,
+      });
 
       console.log('credentialRequestOptions', credentialRequestOptions);
 

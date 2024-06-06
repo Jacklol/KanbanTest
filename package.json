@@ -48,7 +48,6 @@
     "styled-components": "^6.0.8",
     "swiper": "^10.2.0",
     "vite": "^5.2.11",
-    "vite-plugin-require": "^1.2.14",
     "vite-plugin-svgr": "^4.2.0",
     "web-vitals": "^2.1.4",
     "xlsx": "^0.18.5",
