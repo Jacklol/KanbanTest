@@ -29,6 +29,7 @@ export const DatePicker = ({
   changeDocumentType,
   setDataPickerId,
   isLine,
+  period,
 }) => {
   const { pathname } = useLocation();
 
@@ -64,7 +65,7 @@ export const DatePicker = ({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
+  console.log(period);
   return (
     <Modal
       isOpen={show}
@@ -106,10 +107,11 @@ export const DatePicker = ({
                   key={option}
                   value={option}
                   style={{
-                    justifyContent: isDate && index === 0 ? 'flex-start' : 'flex-end',
+                    justifyContent: isDate && index === 0 ? 'flex-start' : period ? 'center' : 'flex-end',
                     fontSize: px(32),
                     lineHeight: px(20),
                     height: px(43),
+                    minWidth: period ? px(80) : 0,
                     width: isDate && index === 0 && px(140.08),
                   }}
                 >
