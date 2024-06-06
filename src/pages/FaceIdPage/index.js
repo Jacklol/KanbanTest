@@ -54,7 +54,7 @@ export const FaceIdPage = () => {
 
       console.log('credentialRequestOptions', credentialRequestOptions);
 
-      const parsedOptions = await decodeFirst(credentialRequestOptions?.data);
+      const parsedOptions = await decodeFirst(new Uint8Array(credentialRequestOptions?.data));
 
       console.log('parsedOptions', parsedOptions);
 
