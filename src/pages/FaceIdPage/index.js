@@ -59,7 +59,7 @@ export const FaceIdPage = () => {
       console.log('parsedOptions', parsedOptions);
 
       const credential = await navigator.credentials.get({
-        publicKey: parsedOptions,
+        publicKey: parsedOptions?.[0],
       });
 
       console.log('credential', credential);
