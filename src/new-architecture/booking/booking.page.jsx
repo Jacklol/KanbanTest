@@ -49,7 +49,7 @@ const arrayOfOffersClient = [
   },
 ];
 
-const arrayOfOffersOwner = [
+const arrayOfOffersOwnerFishing = [
   fisshingOffer,
   {
     name: 'ПАУЗА',
@@ -73,6 +73,33 @@ const arrayOfOffersOwner = [
     ),
     href: '/',
     offers: ['ТУРНИР', 'ЧЕМПИОНАТ', 'СОРЕВНОВАНИЕ', 'ВСТРЕЧА', '...'],
+  },
+];
+
+const arrayOfOffersOwnerRest = [
+  fisshingOffer,
+  {
+    name: 'ОТДЫХ',
+    type: 'REST',
+    icon: (
+      <Icon type={TypesIcon.RELAX} viewBox="0 0 17.99 42.92" width={px(17.99)} height={px(42.92)} />
+    ),
+    href: '/',
+    offers: ['ОТЕЛЬ', 'КОТТЕДЖ', 'БЕСЕДКА', 'БАНЯ, САУНА', '...'],
+  },
+  {
+    name: 'ПАУЗА',
+    type: 'PAUSE',
+    icon: (
+      <Icon
+        type={TypesIcon.REPAIR}
+        viewBox="0 0 36.96 35.78"
+        width={px(36.96)}
+        height={px(35.78)}
+      />
+    ),
+    href: '/',
+    offers: ['РЕМОНТ', 'АВАРИЯ', 'УЧЕТ', 'ПЕРЕРЫВ', '...'],
   },
 ];
 
@@ -113,12 +140,11 @@ export const BookingPage = () => {
           setDropdownSelected(locations?.find(item => item.type === el.type).id);
 
           if (el.type === 'FISHING' && isUserOwnerObject && countClickFound === 0) {
-            setArrayOfOffers(arrayOfOffersOwner);
+            setArrayOfOffers(arrayOfOffersOwnerFishing);
           }
 
           if (el.type === 'REST' && isUserOwnerObject && countClickFound === 0) {
-            arrayOfOffersOwner.splice(3, 1);
-            setArrayOfOffers(arrayOfOffersOwner);
+            setArrayOfOffers(arrayOfOffersOwnerRest);
           }
 
           if (countClickFound) {
