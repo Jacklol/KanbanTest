@@ -116,6 +116,11 @@ export const BookingPage = () => {
             setArrayOfOffers(arrayOfOffersOwner);
           }
 
+          if (el.type === 'REST' && isUserOwnerObject && countClickFound === 0) {
+            arrayOfOffersOwner.splice(3, 1);
+            setArrayOfOffers(arrayOfOffersOwner);
+          }
+
           if (countClickFound) {
             navigate(el.href);
           }
