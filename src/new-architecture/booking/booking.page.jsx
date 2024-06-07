@@ -235,8 +235,9 @@ export const BookingPage = () => {
       />
       <div
         style={{
-          height: '100vh',
           backgroundImage: `url(${bgBlue})`,
+          backgroundRepeat: 'no-repeat',
+          minHeight: px(568),
           backgroundSize: '100%',
         }}
       >
